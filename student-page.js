@@ -4668,8 +4668,9 @@ function injectSstcPdfJsStyles() {
 
     style.textContent = `
 
-        #sstcPdfJsPages {
+      #sstcPdfJsPages {
             scrollbar-width: thin;
+            touch-action: pan-x pan-y;
         }
 
         #sstcPdfJsPages .sstc-pdf-page {
@@ -7279,3 +7280,236 @@ function toggleStudentProfile(forceOpen) {
 }
 
 window.toggleStudentProfile = toggleStudentProfile;
+
+
+/* =========================================================
+   PINCH-TO-ZOOM  (PDF viewer + Free HTML viewer)
+   Mobile: 2 ungli se pinch  |  Desktop: Ctrl + wheel / trackpad pinch
+   ========================================================= */
+
+/* ---------- PDF viewer ---------- */
+
+function sstcPdfLiveZoom(newScale, cx, cy) {
+
+    const pages = getSstcPdfPagesContainer();
+
+    if (!pages) { return; }
+
+    newScale = Math.max(SSTC_PDF_MIN_SCALE, Math.min(SSTC_PDF_MAX_SCALE, newScale));
+
+    const prev = sstcPdfScale;
+
+    if (Math.abs(newScale - prev) < 0.001) { return; }
+
+    const f = newScale / prev;
+    const contentX = pages.scrollLeft + cx;
+    const contentY = pages.scrollTop + cy;
+    const k = newScale / sstcPdfRenderedScale;
+
+    pages.querySelectorAll(".sstc-pdf-page").forEach(function (box) {
+
+        const w = (Number(box.dataset.w) || 0) * k;
+        const h = (Number(box.dataset.h) || 0) * k;
+
+        if (!w || !h) { return; }
+
+        box.style.width = w + "px";
+        box.style.height = h + "px";
+
+        const canvas = box.firstElementChild;
+
+        if (canvas && canvas.tagName === "CANVAS") {
+            canvas.style.width = w + "px";
+            canvas.style.height = h + "px";
+        }
+    });
+
+    sstcPdfScale = newScale;
+
+    /* Ungliyon ke beech ka point apni jagah rahe */
+    pages.scrollLeft = contentX * f - cx;
+    pages.scrollTop = contentY * f - cy;
+
+    updateSstcPdfToolbar();
+}
+
+function sstcPdfCommitZoom() {
+
+    if (sstcPdfDocument && Math.abs(sstcPdfScale - sstcPdfRenderedScale) > 0.001) {
+        renderSstcPdfDocument();   // nayi scale par sharp re-render
+    }
+}
+
+function setupSstcPdfPinch() {
+
+    const viewer = document.getElementById("pdfViewer");
+
+    if (!viewer) { return; }
+
+    const inPages = function (e) {
+        return e.target && e.target.closest && e.target.closest("#sstcPdfJsPages");
+    };
+
+    const dist = function (t) {
+        return Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
+    };
+
+    viewer.addEventListener("touchstart", function (e) {
+
+        if (e.touches.length === 2 && sstcPdfDocument && inPages(e)) {
+            sstcPdfRenderId++;   // chal raha render rok do
+            sstcPdfPinch = { d: dist(e.touches), s: sstcPdfScale };
+        }
+
+    }, { passive: true });
+
+    viewer.addEventListener("touchmove", function (e) {
+
+        if (!sstcPdfPinch || e.touches.length !== 2) { return; }
+
+        const pages = getSstcPdfPagesContainer();
+
+        if (!pages) { return; }
+
+        e.preventDefault();
+
+        const rect = pages.getBoundingClientRect();
+        const cx = (e.touches[0].clientX + e.touches[1].clientX) / 2 - rect.left;
+        const cy = (e.touches[0].clientY + e.touches[1].clientY) / 2 - rect.top;
+
+        sstcPdfLiveZoom(sstcPdfPinch.s * (dist(e.touches) / sstcPdfPinch.d), cx, cy);
+
+    }, { passive: false });
+
+    const endPinch = function (e) {
+
+        if (sstcPdfPinch && e.touches.length < 2) {
+            sstcPdfPinch = null;
+            sstcPdfCommitZoom();
+        }
+    };
+
+    viewer.addEventListener("touchend", endPinch, { passive: true });
+    viewer.addEventListener("touchcancel", endPinch, { passive: true });
+
+    /* Desktop: Ctrl + wheel / trackpad pinch */
+    viewer.addEventListener("wheel", function (e) {
+
+        if (!e.ctrlKey || !sstcPdfDocument || !inPages(e)) { return; }
+
+        const pages = getSstcPdfPagesContainer();
+
+        if (!pages) { return; }
+
+        e.preventDefault();
+
+        sstcPdfRenderId++;
+
+        const rect = pages.getBoundingClientRect();
+
+        sstcPdfLiveZoom(
+            sstcPdfScale * Math.exp(-e.deltaY * 0.01),
+            e.clientX - rect.left,
+            e.clientY - rect.top
+        );
+
+        clearTimeout(sstcPdfWheelTimer);
+        sstcPdfWheelTimer = setTimeout(sstcPdfCommitZoom, 250);
+
+    }, { passive: false });
+}
+
+
+/* ---------- Free HTML viewer (iframe ke andar) ---------- */
+
+let sstcFreePinch = null;
+let sstcFreePinchRaf = 0;
+
+function sstcFreeSetZoom(value) {
+
+    sstcFreeZoomValue = Math.max(0.5, Math.min(2.5, value));
+    applySstcFreeZoom();
+}
+
+function attachSstcFreePinch(frame) {
+
+    let doc = null;
+
+    try {
+        doc = frame.contentDocument;
+    }
+    catch (error) {
+        return;   // cross-origin ho to kuch nahi kar sakte
+    }
+
+    if (!doc || !doc.documentElement || doc.location.href === "about:blank") {
+        return;
+    }
+
+    doc.documentElement.style.touchAction = "pan-x pan-y";
+
+    /* screenX/screenY use kiye hain, kyunki zoom badalne par clientX badal jaata hai */
+    const dist = function (t) {
+        return Math.hypot(t[0].screenX - t[1].screenX, t[0].screenY - t[1].screenY);
+    };
+
+    doc.addEventListener("touchstart", function (e) {
+
+        if (e.touches.length === 2) {
+            sstcFreePinch = { d: dist(e.touches), s: sstcFreeZoomValue };
+        }
+
+    }, { passive: true });
+
+    doc.addEventListener("touchmove", function (e) {
+
+        if (!sstcFreePinch || e.touches.length !== 2) { return; }
+
+        e.preventDefault();
+
+        const target = sstcFreePinch.s * (dist(e.touches) / sstcFreePinch.d);
+
+        if (sstcFreePinchRaf) { return; }
+
+        sstcFreePinchRaf = requestAnimationFrame(function () {
+            sstcFreePinchRaf = 0;
+            sstcFreeSetZoom(target);
+        });
+
+    }, { passive: false });
+
+    const endPinch = function (e) {
+
+        if (e.touches.length < 2) { sstcFreePinch = null; }
+    };
+
+    doc.addEventListener("touchend", endPinch, { passive: true });
+    doc.addEventListener("touchcancel", endPinch, { passive: true });
+
+    doc.addEventListener("wheel", function (e) {
+
+        if (!e.ctrlKey) { return; }
+
+        e.preventDefault();
+
+        sstcFreeSetZoom(sstcFreeZoomValue * Math.exp(-e.deltaY * 0.01));
+
+    }, { passive: false });
+}
+
+function setupSstcFreePinch() {
+
+    const frame = document.getElementById("frFrame");
+
+    if (!frame) { return; }
+
+    /* Har nayi chapter load par iframe ke andar listeners dobara lagte hain */
+    frame.addEventListener("load", function () {
+        attachSstcFreePinch(frame);
+    });
+}
+
+document.addEventListener("DOMContentLoaded", function () {
+    setupSstcPdfPinch();
+    setupSstcFreePinch();
+});
