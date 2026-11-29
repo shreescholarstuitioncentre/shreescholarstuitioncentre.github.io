@@ -7511,5 +7511,5 @@ function setupSstcFreePinch() {
 
 document.addEventListener("DOMContentLoaded", function () {
     setupSstcPdfPinch();
-    setupSstcFreePinch();
+    // setupSstcFreePinch();
 });
