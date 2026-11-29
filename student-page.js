@@ -28,6 +28,9 @@ const SSTC_PDF_MAX_SCALE = 2.5;
 const SSTC_PDF_STEP = 0.1;
 let sstcPdfBaseHeight = 0;
 let sstcPdfRenderId = 0;                // purane render ko cancel karne ke liye
+let sstcPdfRenderedScale = 1;   // jis scale par canvases abhi draw hain
+let sstcPdfPinch = null;        // pinch chal raha ho to uska data
+let sstcPdfWheelTimer = null;
 let sstcAllowPrint = false;             // hamara Print button chalte waqt true
 let sstcPrintBusy = false;
 let sstcPrintCleanup = null;
@@ -5065,7 +5068,9 @@ async function renderSstcPdfDocument() {
 
     const myId = ++sstcPdfRenderId;       // naya render aaya to purana khud ruk jayega
     const doc = sstcPdfDocument;
-
+       
+    const keepLeft = pages.scrollLeft;          // NEW
+    sstcPdfRenderedScale = sstcPdfScale;        // NEW
     /* Zoom se pehle kaunsa page dikh raha tha - zoom ke baad wahi position rahe */
 
     let keepIndex = 0;
@@ -5105,6 +5110,8 @@ async function renderSstcPdfDocument() {
             box.dataset.page = String(pageNumber);
             box.style.width = viewport.width + "px";
             box.style.height = viewport.height + "px";
+            box.dataset.w = String(viewport.width);     // NEW
+            box.dataset.h = String(viewport.height);    // NEW
 
             pages.appendChild(box);
 
@@ -5118,6 +5125,7 @@ async function renderSstcPdfDocument() {
     if (items[keepIndex]) {
         const keep = items[keepIndex].box;
         pages.scrollTop = keep.offsetTop + keepRatio * keep.offsetHeight;
+       pages.scrollLeft = keepLeft;                    // NEW
     }
 
     /* Step 2: jo page dikh raha hai wahi pehle draw ho, baaki baad me */
