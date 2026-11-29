@@ -149,12 +149,116 @@
         /* Naya chapter khulne par bhi same zoom lage */
         frame.addEventListener("load", function () {
             frApplyZoom(frZoom);
+            frAttachPinch(frame);
         });
 
         frUpdateLabel();
         return true;
     }
 
+    /* ---------- Pinch-to-zoom (mobile) + Ctrl+wheel (desktop) ---------- */
+
+    function frSetZoom(value, cx, cy, doc) {
+
+        var next = Math.min(FR_ZOOM_MAX, Math.max(FR_ZOOM_MIN, Math.round(value * 100) / 100));
+
+        if (Math.abs(next - frZoom) < 0.005) {
+            return;
+        }
+
+        var scroller = doc && (doc.scrollingElement || doc.documentElement);
+        var ratio = next / frZoom;
+
+        /* Ungliyon ke beech wala point apni jagah rahe */
+        var keepLeft = scroller ? (scroller.scrollLeft + cx) * ratio - cx : 0;
+        var keepTop = scroller ? (scroller.scrollTop + cy) * ratio - cy : 0;
+
+        frZoom = next;
+        frApplyZoom(frZoom);
+        frUpdateLabel();
+
+        if (scroller) {
+            scroller.scrollLeft = keepLeft;
+            scroller.scrollTop = keepTop;
+        }
+    }
+
+    function frAttachPinch(frame) {
+
+        var doc = null;
+
+        try {
+            doc = frame.contentDocument;
+        }
+        catch (error) {
+            return;
+        }
+
+        if (!doc || !doc.documentElement || !doc.body) {
+            return;
+        }
+
+        doc.documentElement.style.touchAction = "pan-x pan-y";
+
+        var pinch = null;
+        var raf = 0;
+
+        /* screenX/screenY use kiye, kyunki zoom badalne par clientX badal jaata hai */
+        function dist(t) {
+            return Math.hypot(t[0].screenX - t[1].screenX, t[0].screenY - t[1].screenY);
+        }
+
+        doc.addEventListener("touchstart", function (e) {
+            if (e.touches.length === 2) {
+                pinch = { d: dist(e.touches), s: frZoom };
+            }
+        }, { passive: true });
+
+        doc.addEventListener("touchmove", function (e) {
+
+            if (!pinch || e.touches.length !== 2) {
+                return;
+            }
+
+            e.preventDefault();
+
+            var target = pinch.s * (dist(e.touches) / pinch.d);
+            var cx = (e.touches[0].clientX + e.touches[1].clientX) / 2;
+            var cy = (e.touches[0].clientY + e.touches[1].clientY) / 2;
+
+            if (raf) {
+                return;
+            }
+
+            raf = requestAnimationFrame(function () {
+                raf = 0;
+                frSetZoom(target, cx, cy, doc);
+            });
+
+        }, { passive: false });
+
+        function endPinch(e) {
+            if (e.touches.length < 2) {
+                pinch = null;
+            }
+        }
+
+        doc.addEventListener("touchend", endPinch, { passive: true });
+        doc.addEventListener("touchcancel", endPinch, { passive: true });
+
+        /* Desktop: Ctrl + wheel / trackpad pinch */
+        doc.addEventListener("wheel", function (e) {
+
+            if (!e.ctrlKey) {
+                return;
+            }
+
+            e.preventDefault();
+            frSetZoom(frZoom * Math.exp(-e.deltaY * 0.01), e.clientX, e.clientY, doc);
+
+        }, { passive: false });
+    }
+   
     /* Viewer band hone par zoom 100% par wapas */
     var origClose = window.closeSstcFreeViewer;
 
