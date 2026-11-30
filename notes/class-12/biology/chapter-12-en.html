@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='UTF-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<title>Ecosystem - Class 12 Biology Notes (Chapter 12)</title>
+<link href='https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Patrick+Hand&family=Architects+Daughter&family=Kalam:wght@300;400;700&display=swap' rel='stylesheet'>
+<style>
+:root{
+  --paper:#fdf8ec;
+  --paper-2:#f6edd8;
+  --ink:#23303c;
+  --ink-soft:#5b6976;
+  --line:rgba(35,48,60,.22);
+  --margin-red:#dc7a72;
+  --blue:#1f5f8b;
+  --green:#2f7a4f;
+  --red:#c0392b;
+  --amber:#b57d00;
+  --hl-y:rgba(255,222,89,.62);
+  --hl-g:rgba(150,215,150,.55);
+  --hl-p:rgba(255,170,185,.5);
+  --font-body:'Patrick Hand','Segoe Print','Bradley Hand','Comic Sans MS',cursive;
+  --font-head:'Caveat','Segoe Print','Bradley Hand','Comic Sans MS',cursive;
+  --font-label:'Architects Daughter','Patrick Hand','Segoe Print',cursive;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  color:var(--ink);
+  font-family:var(--font-body);
+  font-size:20px;
+  line-height:1.62;
+  background-color:var(--paper);
+  background-image:
+    radial-gradient(circle at 16% 6%, rgba(255,255,255,.8), transparent 42%),
+    radial-gradient(circle at 86% 94%, rgba(238,222,190,.65), transparent 48%),
+    repeating-linear-gradient(0deg, rgba(120,90,40,.018) 0 1px, transparent 1px 3px);
+  -webkit-font-smoothing:antialiased;
+}
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--margin-red);z-index:60;transition:width .12s linear}
+
+.wrap{max-width:960px;margin:0 auto;padding:66px 22px 100px;position:relative}
+@media(min-width:860px){
+  .wrap{padding:70px 46px 110px 96px}
+  .wrap::before{content:"";position:absolute;top:0;bottom:0;left:66px;width:1px;background:var(--margin-red);opacity:.45}
+}
+
+/* ---------- header ---------- */
+.head{position:relative;padding-bottom:24px;margin-bottom:36px;border-bottom:2px solid var(--line)}
+.tape{position:absolute;width:118px;height:30px;top:-30px;left:6px;transform:rotate(-6deg);
+  background:rgba(255,236,160,.8);border-left:1px dashed rgba(0,0,0,.07);border-right:1px dashed rgba(0,0,0,.07);
+  box-shadow:0 2px 4px rgba(80,60,20,.08)}
+.tape-r{left:auto;right:10px;transform:rotate(5deg);background:rgba(200,232,205,.8)}
+.kicker{font-family:var(--font-label);font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft);margin:0 0 6px}
+h1{font-family:var(--font-head);font-weight:700;font-size:clamp(42px,7.6vw,70px);line-height:1.04;margin:0 0 10px;letter-spacing:.4px}
+h1 .swash{position:relative;display:inline-block}
+h1 .swash::after{content:"";position:absolute;left:-2%;right:-2%;bottom:2px;height:10px;border-radius:6px;
+  background:var(--hl-y);transform:scaleX(0);transform-origin:left;animation:sweep .9s .5s cubic-bezier(.3,.9,.3,1) forwards;z-index:-1}
+@keyframes sweep{to{transform:scaleX(1)}}
+.sub{font-size:21px;color:var(--ink-soft);margin:.35em 0 1.1em}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{border:1.6px solid var(--ink);border-radius:20px;padding:2px 15px;font-size:16px;background:rgba(255,255,255,.65)}
+
+/* ---------- toc ---------- */
+.toc{border:1.6px dashed var(--line);border-radius:8px;padding:18px 24px 16px;margin:0 0 50px;background:rgba(255,255,255,.55);transform:rotate(-.35deg)}
+.toc-title{font-family:var(--font-head);font-size:27px;margin:0 0 6px}
+.toc ol{margin:0;padding-left:20px;columns:2;column-gap:38px}
+@media(max-width:680px){.toc ol{columns:1}}
+.toc li{margin:.18em 0}
+.toc a{color:var(--blue);text-decoration:none;border-bottom:1.5px solid transparent}
+.toc a:hover{border-bottom-color:var(--blue)}
+
+/* ---------- sections ---------- */
+section{margin:0 0 56px;scroll-margin-top:20px}
+h2{font-family:var(--font-head);font-weight:700;font-size:clamp(29px,4.2vw,41px);line-height:1.16;margin:0 0 14px;display:flex;gap:14px;align-items:flex-start;flex-wrap:nowrap}
+h2 .hl{flex:0 1 auto;min-width:0}
+.num{margin-top:6px}
+.num{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;
+  background:var(--ink);color:var(--paper);font-family:var(--font-body);font-size:21px;flex:0 0 auto;transform:rotate(-4deg)}
+h3{font-family:var(--font-head);font-weight:700;font-size:26px;margin:26px 0 6px;color:var(--blue)}
+p{margin:.55em 0}
+ul{margin:.45em 0;padding-left:24px}
+li{margin:.32em 0}
+li::marker{color:var(--margin-red)}
+b,strong{font-weight:700}
+.en{font-family:var(--font-label);font-size:.88em;color:var(--ink-soft);font-style:normal}
+
+.hl{background-image:linear-gradient(transparent 50%, var(--hl-y) 50%, var(--hl-y) 94%, transparent 94%);
+  background-repeat:no-repeat;background-size:0 100%;transition:background-size .85s cubic-bezier(.3,.9,.3,1)}
+.hlg{background-image:linear-gradient(transparent 50%, var(--hl-g) 50%, var(--hl-g) 94%, transparent 94%)}
+.hlp{background-image:linear-gradient(transparent 50%, var(--hl-p) 50%, var(--hl-p) 94%, transparent 94%)}
+.in .hl{background-size:100% 100%}
+
+/* ---------- boxes ---------- */
+.imp{position:relative;background:rgba(255,255,255,.72);border:1.6px solid var(--line);border-left:5px solid var(--red);
+  border-radius:5px;padding:15px 20px 15px 22px;margin:20px 0}
+.imp-t{font-family:var(--font-label);font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--red);margin:0 0 4px;display:flex;gap:8px;align-items:center}
+.imp.green{border-left-color:var(--green)}
+.imp.green .imp-t{color:var(--green)}
+.imp.blue{border-left-color:var(--blue)}
+.imp.blue .imp-t{color:var(--blue)}
+
+.sticky{background:#fff6bf;padding:16px 22px 18px;margin:24px 0;border-radius:2px;transform:rotate(-1.1deg);
+  box-shadow:2px 7px 16px rgba(80,60,20,.14);position:relative;transition:transform .3s ease}
+.sticky:hover{transform:rotate(0) translateY(-3px)}
+.sticky.alt{background:#e6f4e2;transform:rotate(.9deg)}
+.sticky.alt:hover{transform:rotate(0) translateY(-3px)}
+.sticky.alt2{background:#fde8ec;transform:rotate(-.6deg)}
+.sticky::before{content:"";position:absolute;top:-11px;left:50%;transform:translateX(-50%) rotate(-3deg);
+  width:88px;height:22px;background:rgba(255,255,255,.55);border:1px solid rgba(0,0,0,.05)}
+
+/* ---------- layers strip ---------- */
+.layers{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0 8px}
+@media(max-width:720px){.layers{grid-template-columns:repeat(2,1fr)}}
+.layer{background:rgba(255,255,255,.7);border-left:4px solid var(--blue);padding:10px 12px;border-radius:4px;font-size:17px;line-height:1.4}
+.layer:nth-child(1){border-left-color:var(--green)}
+.layer:nth-child(2){border-left-color:var(--blue)}
+.layer:nth-child(3){border-left-color:var(--amber)}
+.layer:nth-child(4){border-left-color:var(--red)}
+.layer b{display:block;font-size:18px}
+.layer span{color:var(--ink-soft);font-size:15px;font-family:var(--font-label)}
+
+/* ---------- table ---------- */
+.tablewrap{overflow-x:auto;margin:20px 0}
+table{width:100%;border-collapse:collapse;font-size:19px;background:rgba(255,255,255,.55);min-width:440px}
+th{text-align:left;font-family:var(--font-label);font-size:13px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink-soft);border-bottom:2.2px solid var(--ink);padding:8px 12px}
+td{border-bottom:1.4px dashed rgba(35,48,60,.28);padding:9px 12px;vertical-align:top}
+tbody tr:nth-child(even) td{background:rgba(255,255,255,.5)}
+tbody tr:hover td{background:rgba(255,222,89,.16)}
+@media(max-width:640px){
+  h2{display:block}
+  h2 .num{float:left;margin:4px 12px 0 0}
+  h2::after{content:"";display:block;clear:both}
+  table{min-width:0;width:100%;font-size:15.5px;line-height:1.45}
+  td,th{overflow-wrap:break-word}
+  td:first-child,th:first-child{min-width:92px}
+  th{padding:6px 8px}
+  td{padding:7px 8px}
+}
+
+/* ---------- flow ---------- */
+.flow{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:20px 0;font-size:16px;line-height:1.35}
+.fitem{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.fstep{background:rgba(255,255,255,.85);border:1.5px solid var(--line);border-radius:15px;padding:4px 12px;white-space:nowrap}
+.fstep.k{background:rgba(255,222,89,.45);border-color:rgba(181,125,0,.5)}
+.fstep.g{background:rgba(150,215,150,.32);border-color:rgba(47,122,79,.45)}
+.farrow{color:var(--margin-red);font-size:17px}
+
+/* ---------- doodles ---------- */
+.doodle{background:rgba(255,255,255,.62);border:1.6px dashed var(--line);border-radius:8px;padding:12px 12px 8px;margin:24px 0}
+.doodle svg{width:100%;height:auto;display:block}
+.cap{font-size:15.5px;color:var(--ink-soft);text-align:center;margin:8px 0 4px;font-family:var(--font-label)}
+.doodle text{font-family:var(--font-label);font-size:13px;fill:var(--ink-soft)}
+.doodle text.k{fill:var(--ink);font-size:14px}
+.doodle .ink{fill:none;stroke:var(--ink);stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+.doodle .soft{fill:none;stroke:rgba(35,48,60,.5);stroke-width:1.4;stroke-linecap:round}
+.doodle .green{stroke:var(--green)}
+.doodle .blue{stroke:var(--blue)}
+.doodle .red{stroke:var(--red)}
+.doodle .fillp{fill:rgba(255,222,89,.35);stroke:var(--ink);stroke-width:2}
+.doodle .fillg{fill:rgba(150,215,150,.35);stroke:var(--green);stroke-width:2}
+.doodle .fillb{fill:rgba(31,95,139,.13);stroke:var(--blue);stroke-width:2}
+.doodle .fillr{fill:rgba(220,122,114,.22);stroke:var(--red);stroke-width:2}
+.doodle .leader{stroke:rgba(35,48,60,.45);stroke-width:1;fill:none}
+.doodle .draw{stroke-dasharray:1600;stroke-dashoffset:1600}
+.doodle.in .draw{animation:draw 1.5s cubic-bezier(.4,.7,.3,1) forwards}
+.doodle .lbl{opacity:0}
+.doodle.in .lbl{animation:fadeIn .55s .8s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fadeIn{to{opacity:1}}
+
+/* ---------- reveal ---------- */
+.reveal{opacity:0;transform:translateY(18px)}
+.reveal.in{animation:fadeUp .62s cubic-bezier(.2,.8,.3,1) forwards;animation-delay:var(--d,0s)}
+@keyframes fadeUp{to{opacity:1;transform:none}}
+
+.foot{text-align:center;margin:64px 0 0;font-family:var(--font-head);font-size:26px;color:var(--ink-soft);line-height:1.5}
+.foot .big{font-size:34px;color:var(--ink)}
+.rule{height:2px;background:var(--line);border:0;margin:44px 0}
+
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+  .doodle .draw{stroke-dashoffset:0}
+  .doodle .lbl{opacity:1}
+  .in .hl,.hl{background-size:100% 100%}
+  h1 .swash::after{transform:scaleX(1)}
+}
+@media print{
+  .progress{display:none}
+  body{background:#fff}
+  .reveal{opacity:1;transform:none}
+  .doodle .draw{stroke-dashoffset:0}
+  .doodle .lbl{opacity:1}
+  .hl{background-size:100% 100%}
+  section{break-inside:avoid}
+}
+
+@media(max-width:640px){
+  .doodle.wide{overflow-x:auto;padding-bottom:4px}
+  .doodle.wide svg{min-width:600px}
+}
+/* --- shared components --- */
+.nw{white-space:nowrap}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:20px 0}
+.card{background:rgba(255,255,255,.72);border:1.5px solid var(--line);border-radius:8px;padding:14px 16px}
+.card h4{font-family:var(--font-head);font-size:22px;margin:0 0 6px;color:var(--blue);line-height:1.2}
+.card ul{margin:0;padding-left:18px;font-size:17.5px;line-height:1.5}
+.formula{background:rgba(255,255,255,.8);border:1.8px dashed rgba(35,48,60,.35);border-radius:10px;
+  padding:16px 20px;margin:22px 0;text-align:center;transform:rotate(-.3deg)}
+.formula .f1{display:block;font-family:var(--font-head);font-size:32px;line-height:1.2;color:var(--ink)}
+.formula .f2{display:block;font-family:var(--font-label);font-size:14.5px;color:var(--ink-soft);margin-top:6px}
+/* --- chapter 12 --- */
+.doodle text.tt{font-size:14px;fill:var(--ink);font-weight:600;font-family:var(--font-label)}
+.doodle text.st{font-size:12px;fill:var(--ink-soft);font-family:var(--font-label)}
+.doodle .edge{stroke:var(--ink-soft);stroke-width:1.5;fill:none}
+.doodle .axis{stroke:var(--ink-soft);stroke-width:2;fill:none}
+.doodle .lv1{fill:rgba(150,215,150,.45);stroke:var(--green);stroke-width:2}
+.doodle .lv2{fill:rgba(255,222,89,.45);stroke:var(--amber);stroke-width:2}
+.doodle .lv3{fill:rgba(245,175,110,.45);stroke:#c2731c;stroke-width:2}
+.doodle .lv4{fill:rgba(220,122,114,.42);stroke:var(--red);stroke-width:2}
+.doodle .atm{fill:rgba(31,95,139,.14);stroke:var(--blue);stroke-width:2}
+.doodle .box{fill:rgba(255,255,255,.92);stroke:var(--ink);stroke-width:1.9}
+.doodle .rock{fill:rgba(160,160,150,.35);stroke:var(--ink-soft);stroke-width:1.8}
+.doodle .lich{fill:rgba(150,215,150,.7);stroke:var(--green);stroke-width:1.4}
+.doodle .bush{fill:rgba(150,215,150,.55);stroke:var(--green);stroke-width:1.8}
+.doodle .ink{stroke:var(--ink);stroke-width:2.2;fill:none}
+.doodle .soft{stroke:var(--ink-soft);stroke-width:1.6;fill:none}
+</style>
+</head>
+<body>
+<div class='progress' id='prog'></div>
+<div class='wrap'>
+
+<header class="head reveal">
+  <div class="tape"></div><div class="tape tape-r"></div>
+  <p class="kicker">CBSE &middot; Class 12 Biology &middot; Chapter 12</p>
+  <h1>Ecosystem</h1>
+  <p class="sub">Handwritten notes &mdash; who eats whom, and where the energy goes.</p>
+  <div class="chips">
+    <span class="chip">NCERT based</span>
+    <span class="chip">3 diagrams</span>
+    <span class="chip">10% law</span>
+    <span class="chip">Full chapter</span>
+  </div>
+</header>
+
+<nav class="toc reveal">
+  <p class="toc-title">What is inside</p>
+  <ol>
+    <li><a href="#s1">Structure and function</a></li>
+    <li><a href="#s2">Productivity</a></li>
+    <li><a href="#s3">Decomposition</a></li>
+    <li><a href="#s4">Energy flow and food chains</a></li>
+    <li><a href="#s5">Ecological pyramids</a></li>
+    <li><a href="#s6">Succession and nutrient cycling</a></li>
+    <li><a href="#s7">Quick revision + exam traps</a></li>
+  </ol>
+</nav>
+
+<!-- ============ 1 ============ -->
+<section id="s1" class="reveal">
+  <h2><span class="num">1</span><span class="hl">Structure and function</span></h2>
+  <p>An <b>ecosystem</b> is a functional unit where a living community and its physical environment interact. It has four parts:</p>
+
+  <div class="cards">
+    <div class="card">
+      <h4>Producers</h4>
+      <ul>
+        <li>Autotrophs &mdash; plants, algae</li>
+        <li>Fix sunlight into food</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Consumers</h4>
+      <ul>
+        <li>Primary (herbivores)</li>
+        <li>Secondary, tertiary (carnivores)</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Decomposers</h4>
+      <ul>
+        <li>Saprotrophs &mdash; bacteria, fungi</li>
+        <li>Break dead matter down</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Abiotic</h4>
+      <ul>
+        <li>Soil, water, air, light</li>
+        <li>The stage everything acts on</li>
+      </ul>
+    </div>
+  </div>
+
+  <p>Ecosystems also show <b>stratification</b> &mdash; a forest has a canopy, a shrub layer and a ground layer, each with its own light and humidity.</p>
+
+  <div class="imp">
+    <p class="imp-t">&#9733; Standing crop</p>
+    <p>The mass of living matter at each trophic level at a given time is the <b>standing crop</b>. It is measured as <b>dry weight</b> per unit area.</p>
+  </div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section id="s2" class="reveal">
+  <h2><span class="num">2</span><span class="hl">Productivity</span></h2>
+  <p>Productivity is the rate at which organic matter is made. It is measured in <b>g m<sup>&minus;2</sup> yr<sup>&minus;1</sup></b> or <b>kcal m<sup>&minus;2</sup> yr<sup>&minus;1</sup></b>.</p>
+
+  <div class="formula">
+    <span class="f1">NPP = GPP &minus; R</span>
+    <span class="f2">GPP = gross primary productivity &nbsp;&middot;&nbsp; R = respiration losses &nbsp;&middot;&nbsp; NPP = net primary productivity</span>
+  </div>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+      <tbody>
+        <tr><td><b>GPP</b></td><td>Total organic matter made by producers</td></tr>
+        <tr><td><b>NPP</b></td><td>What is left after producers pay their own respiration &mdash; this is the food available to the next level</td></tr>
+        <tr><td><b>Secondary productivity</b></td><td>New organic matter formed by consumers</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sticky">
+    <b>Numbers worth quoting.</b> The biosphere's annual NPP is about <b>170 billion tonnes</b> of organic matter (dry weight). Land contributes roughly <b>115</b> and oceans about <b>55</b> billion tonnes &mdash; oceans are vast but poor per unit area.
+  </div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section id="s3" class="reveal">
+  <h2><span class="num">3</span><span class="hl">Decomposition</span></h2>
+  <p>Dead leaves, dung and bodies are broken down in <b>five steps</b>. Each step hands the job to the next.</p>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Step</th><th>What happens</th></tr></thead>
+      <tbody>
+        <tr><td><b>1. Fragmentation</b></td><td>Detritivores (earthworms, millipedes) cut the litter into smaller pieces</td></tr>
+        <tr><td><b>2. Leaching</b></td><td>Water carries soluble inorganic nutrients down into the soil</td></tr>
+        <tr><td><b>3. Catabolism</b></td><td>Bacterial and fungal enzymes break the pieces into simpler substances</td></tr>
+        <tr><td><b>4. Humification</b></td><td><b>Humus</b> forms &mdash; dark, amorphous, and very resistant to decay</td></tr>
+        <tr><td><b>5. Mineralisation</b></td><td>Humus is broken further and inorganic nutrients are released again</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="imp blue">
+    <p class="imp-t">What decides the speed?</p>
+    <p><b>Warm and moist</b> conditions decompose fast; <b>cold or dry</b> conditions slow it down. Detritus rich in <b>lignin and chitin</b> decomposes slowly; nitrogen-rich soft litter goes quickly.</p>
+  </div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section id="s4" class="reveal">
+  <h2><span class="num">4</span><span class="hl">Energy flow and food chains</span></h2>
+  <p>Energy enters as sunlight and leaves as heat. It moves in <b>one direction only</b> &mdash; it is never recycled.</p>
+
+  
+<div class="doodle">
+<svg viewBox="0 0 640 440" role="img" aria-label="pyramid of energy with the ten per cent law">
+  <path class="lv1 draw" d="M122.5,285 L517.5,285 L560.0,360 L80.0,360 Z"/><path class="lv2 draw" d="M165.0,210 L475.0,210 L517.5,285 L122.5,285 Z"/><path class="lv3 draw" d="M207.5,135 L432.5,135 L475.0,210 L165.0,210 Z"/><path class="lv4 draw" d="M250.0,60 L390.0,60 L432.5,135 L207.5,135 Z"/>
+  <g class="lbl">
+    <text x="320" y="332" text-anchor="middle" class="tt">Producers</text>
+    <text x="320" y="352" text-anchor="middle" class="st">10,000 kcal</text>
+    <text x="320" y="258" text-anchor="middle" class="tt">Primary consumers</text>
+    <text x="320" y="278" text-anchor="middle" class="st">1,000 kcal</text>
+    <text x="320" y="183" text-anchor="middle" class="tt">Secondary consumers</text>
+    <text x="320" y="203" text-anchor="middle" class="st">100 kcal</text>
+    <text x="320" y="108" text-anchor="middle" class="tt">Tertiary consumers</text>
+    <text x="320" y="128" text-anchor="middle" class="st">10 kcal</text>
+    <path class="edge draw" d="M566,350 L566,80" marker-end="url(#arwP)"/>
+    <text x="584" y="212" class="st">only 10%</text>
+    <text x="320" y="404" text-anchor="middle" class="st">the other 90% is lost as heat at every step</text>
+  </g>
+  <defs>
+    <marker id="arwP" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5b6976"/>
+    </marker>
+  </defs>
+</svg>
+<p class="cap">Fig 1 — Pyramid of energy: the 10% law, drawn.</p>
+</div>
+
+  <div class="imp">
+    <p class="imp-t">&#9733; Lindeman's 10% law</p>
+    <p>Only about <b>10%</b> of the energy at one trophic level is passed to the next. The other 90% is lost as heat, used in respiration, or left in undigested parts. This is why food chains are short &mdash; there is not enough energy for many levels.</p>
+  </div>
+
+  <h3>Two kinds of food chain</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Chain</th><th>Starts with</th><th>Example</th></tr></thead>
+      <tbody>
+        <tr><td><b>Grazing (GFC)</b></td><td>Living plants</td><td>Grass &rarr; grasshopper &rarr; frog &rarr; snake</td></tr>
+        <tr><td><b>Detritus (DFC)</b></td><td>Dead organic matter</td><td>Leaf litter &rarr; earthworm &rarr; bird</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>In most ecosystems <b>both</b> operate together, and chains cross to form a <b>food web</b>.</p>
+</section>
+
+<!-- ============ 5 ============ -->
+<section id="s5" class="reveal">
+  <h2><span class="num">5</span><span class="hl">Ecological pyramids</span></h2>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Pyramid of&hellip;</th><th>Usually</th><th>Can it be inverted?</th></tr></thead>
+      <tbody>
+        <tr><td><b>Numbers</b></td><td>Upright</td><td>Yes &mdash; one big tree supports many insects</td></tr>
+        <tr><td><b>Biomass</b></td><td>Upright on land</td><td>Yes &mdash; in the ocean, phytoplankton biomass is less than zooplankton</td></tr>
+        <tr><td><b>Energy</b></td><td>Always upright</td><td><b>Never</b> &mdash; energy always decreases upward</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sticky alt">
+    <b>Why the ocean pyramid flips.</b> Phytoplankton are tiny and are eaten almost as fast as they multiply, so at any moment their standing crop is small &mdash; yet they produce plenty of energy over time.
+  </div>
+</section>
+
+<!-- ============ 6 ============ -->
+<section id="s6" class="reveal">
+  <h2><span class="num">6</span><span class="hl">Succession and nutrient cycling</span></h2>
+  <p><b>Ecological succession</b> is the orderly change of species in an area over time, until a stable <b>climax community</b> forms.</p>
+
+  
+<div class="doodle wide">
+<svg viewBox="0 0 740 300" role="img" aria-label="stages of ecological succession from bare rock to forest">
+  <defs>
+    <marker id="arwR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5b6976"/>
+    </marker>
+  </defs>
+  <path class="axis" d="M30,192 L710,192"/>
+  <path class="rock draw" d="M38,180 L46,156 L78,150 L106,180 Z"/><path class="edge draw" d="M112,172 L146,172" marker-end="url(#arwR)"/><path class="rock draw" d="M154,180 L162,156 L194,150 L222,180 Z"/><circle class="lich" cx="176" cy="168" r="7"/><circle class="lich" cx="192" cy="162" r="5"/><circle class="lich" cx="204" cy="172" r="6"/><path class="edge draw" d="M228,172 L262,172" marker-end="url(#arwR)"/><path class="soft draw" d="M282,180 C278,156 294,152 298,176 M306,180 C310,152 324,156 328,176"/><path class="edge draw" d="M344,172 L378,172" marker-end="url(#arwR)"/><path class="soft draw" d="M400,180 C394,158 402,148 406,174"/><path class="soft draw" d="M416,180 C414,152 422,144 424,174"/><path class="soft draw" d="M434,180 C438,156 446,150 444,174"/><path class="edge draw" d="M460,172 L494,172" marker-end="url(#arwR)"/><circle class="bush draw" cx="522" cy="162" r="18"/><circle class="bush draw" cx="548" cy="158" r="14"/><circle class="bush draw" cx="536" cy="172" r="13"/><path class="ink draw" d="M536,172 L536,184"/><path class="edge draw" d="M576,172 L610,172" marker-end="url(#arwR)"/><path class="ink draw" d="M652,184 L652,152"/><circle class="bush draw" cx="652" cy="144" r="22"/><circle class="bush draw" cx="636" cy="156" r="15"/><circle class="bush draw" cx="668" cy="156" r="15"/><text x="72" y="230" text-anchor="middle" class="st">bare rock</text><text x="188" y="230" text-anchor="middle" class="st">lichens</text><text x="304" y="230" text-anchor="middle" class="st">mosses</text><text x="420" y="230" text-anchor="middle" class="st">grasses</text><text x="536" y="230" text-anchor="middle" class="st">shrubs</text><text x="652" y="230" text-anchor="middle" class="st">forest</text>
+  <text x="370" y="276" text-anchor="middle" class="st">each stage changes the soil, making it fit for the next</text>
+</svg>
+<p class="cap">Fig 3 — Xerarch succession: from dry bare rock to a forest, one seral stage at a time.</p>
+</div>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Type</th><th>Starts on</th><th>Example</th></tr></thead>
+      <tbody>
+        <tr><td><b>Primary</b></td><td>Bare rock, no soil</td><td>New volcanic island; takes a very long time</td></tr>
+        <tr><td><b>Secondary</b></td><td>Soil already present</td><td>Abandoned field, burnt forest; much faster</td></tr>
+        <tr><td><b>Hydrarch</b></td><td>Water</td><td>Pond &rarr; marsh &rarr; meadow &rarr; forest</td></tr>
+        <tr><td><b>Xerarch</b></td><td>Dry rock</td><td>Rock &rarr; lichen &rarr; moss &rarr; forest</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  
+<div class="doodle wide">
+<svg viewBox="0 0 720 470" role="img" aria-label="the carbon cycle">
+  <defs>
+    <marker id="arwQ" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5b6976"/>
+    </marker>
+  </defs>
+  <rect class="atm draw" x="250" y="34" width="220" height="62" rx="12"/>
+  <text x="360" y="60" text-anchor="middle" class="tt">Atmosphere</text>
+  <text x="360" y="80" text-anchor="middle" class="st">CO2 reservoir</text>
+  <rect class="box draw" x="52" y="186" width="196" height="70" rx="10"/>
+  <text x="150" y="214" text-anchor="middle" class="tt">Producers</text>
+  <text x="150" y="236" text-anchor="middle" class="st">photosynthesis fixes CO2</text>
+  <rect class="box draw" x="472" y="186" width="196" height="70" rx="10"/>
+  <text x="570" y="214" text-anchor="middle" class="tt">Consumers</text>
+  <text x="570" y="236" text-anchor="middle" class="st">eat and respire</text>
+  <rect class="box draw" x="252" y="344" width="220" height="70" rx="10"/>
+  <text x="362" y="372" text-anchor="middle" class="tt">Fossil fuels + dead matter</text>
+  <text x="362" y="394" text-anchor="middle" class="st">coal, oil, litter, humus</text>
+  <path class="edge draw" d="M290,100 L200,180" marker-end="url(#arwQ)"/>
+  <text x="196" y="132" text-anchor="end" class="st">photosynthesis</text>
+  <path class="edge draw" d="M252,214 L468,214" marker-end="url(#arwQ)"/>
+  <text x="360" y="204" text-anchor="middle" class="st">feeding</text>
+  <path class="edge draw" d="M556,180 L440,102" marker-end="url(#arwQ)"/>
+  <text x="556" y="132" class="st">respiration</text>
+  <path class="edge draw" d="M150,260 L300,340" marker-end="url(#arwQ)"/>
+  <text x="176" y="320" class="st">death and litter</text>
+  <path class="edge draw" d="M420,342 C442,262 442,160 428,104" marker-end="url(#arwQ)"/>
+  <text x="474" y="312" class="st">burning / decomposition</text>
+</svg>
+<p class="cap">Fig 2 — Carbon cycle: the same carbon keeps moving between air, life and rock.</p>
+</div>
+
+  <h3>Two kinds of nutrient cycle</h3>
+  <ul>
+    <li><b>Gaseous</b> &mdash; carbon, nitrogen, oxygen; the reservoir is the <b>atmosphere</b>.</li>
+    <li><b>Sedimentary</b> &mdash; phosphorus, sulphur; the reservoir is the <b>Earth's crust</b>, and there is <b>no gaseous phase</b>.</li>
+  </ul>
+
+  <div class="imp blue">
+    <p class="imp-t">Ecosystem services</p>
+    <p>Nature works for free: it purifies air and water, cycles nutrients, builds soil, pollinates crops, controls floods and holds biodiversity. These services have no invoice &mdash; but they have enormous value.</p>
+  </div>
+</section>
+
+<!-- ============ 7 ============ -->
+<section id="s7" class="reveal">
+  <h2><span class="num">7</span><span class="hl">Quick revision + exam traps</span></h2>
+
+  <h3>One table for the whole chapter</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+      <tbody>
+        <tr><td>GPP &minus; R</td><td>NPP</td></tr>
+        <tr><td>10% law</td><td>Energy transfer between trophic levels</td></tr>
+        <tr><td>5 steps</td><td>Fragmentation, leaching, catabolism, humification, mineralisation</td></tr>
+        <tr><td>Energy pyramid</td><td>Always upright</td></tr>
+        <tr><td>Primary succession</td><td>Starts on bare rock</td></tr>
+        <tr><td>Phosphorus cycle</td><td>Sedimentary &mdash; no gaseous phase</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Traps that cost marks</h3>
+  <ul>
+    <li><b>NPP = GPP &minus; R</b> &mdash; not GPP alone.</li>
+    <li>The <b>energy pyramid is always upright</b>; numbers and biomass pyramids can invert.</li>
+    <li><b>Phosphorus</b> has no gaseous phase; carbon and nitrogen do.</li>
+    <li><b>Primary</b> succession starts on bare rock; <b>secondary</b> already has soil.</li>
+    <li><b>Decomposers are saprotrophs</b>; detritivores only fragment the litter.</li>
+    <li>The 10% law is about <b>energy</b>, not biomass.</li>
+    <li>Standing crop is measured as <b>dry weight</b>.</li>
+    <li>Oceans have <b>lower NPP per unit area</b> than land, though they cover more area.</li>
+  </ul>
+
+  <h3>The whole chapter in one line</h3>
+  <div class="flow">
+    <span class="fstep">Structure</span><span class="fitem"><span class="farrow">&rarr;</span><span class="fstep">Productivity</span></span><span class="fitem"><span class="farrow">&rarr;</span><span class="fstep">Decomposition</span></span><span class="fitem"><span class="farrow">&rarr;</span><span class="fstep">Energy flow</span></span><span class="fitem"><span class="farrow">&rarr;</span><span class="fstep">Succession</span></span><span class="fitem"><span class="farrow">&rarr;</span><span class="fstep g">Nutrient cycling</span></span>
+  </div>
+</section>
+
+<hr class="rule">
+<p class="foot">
+  <span class="big">Draw the energy pyramid with numbers once from memory.</span><br>
+  If you can also explain the 10% law and the five steps of decomposition, this chapter is done.
+</p>
+
+</div>
+
+<script>
+(function(){
+  var p=document.getElementById('prog');
+  function onScroll(){
+    var h=document.documentElement;
+    var max=h.scrollHeight-h.clientHeight;
+    var v=max>0?(h.scrollTop||document.body.scrollTop)/max*100:0;
+    p.style.width=v.toFixed(2)+'%';
+  }
+  document.addEventListener('scroll',onScroll,{passive:true});
+  onScroll();
+  var els=document.querySelectorAll('.reveal,.doodle');
+  if(!('IntersectionObserver' in window)){
+    els.forEach(function(e){e.classList.add('in')});
+    return;
+  }
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}
+    });
+  },{threshold:0.12,rootMargin:'0px 0px -40px 0px'});
+  els.forEach(function(e){io.observe(e)});
+})();
+</script>
+
+</body>
+</html>

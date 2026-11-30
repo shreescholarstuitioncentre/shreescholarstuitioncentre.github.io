@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='UTF-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<title>Principles of Inheritance and Variation - Class 12 Biology Notes (Chapter 4)</title>
+<link href='https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Patrick+Hand&family=Architects+Daughter&family=Kalam:wght@300;400;700&display=swap' rel='stylesheet'>
+<style>
+:root{
+  --paper:#fdf8ec;
+  --paper-2:#f6edd8;
+  --ink:#23303c;
+  --ink-soft:#5b6976;
+  --line:rgba(35,48,60,.22);
+  --margin-red:#dc7a72;
+  --blue:#1f5f8b;
+  --green:#2f7a4f;
+  --red:#c0392b;
+  --amber:#b57d00;
+  --hl-y:rgba(255,222,89,.62);
+  --hl-g:rgba(150,215,150,.55);
+  --hl-p:rgba(255,170,185,.5);
+  --font-body:'Patrick Hand','Segoe Print','Bradley Hand','Comic Sans MS',cursive;
+  --font-head:'Caveat','Segoe Print','Bradley Hand','Comic Sans MS',cursive;
+  --font-label:'Architects Daughter','Patrick Hand','Segoe Print',cursive;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  color:var(--ink);
+  font-family:var(--font-body);
+  font-size:20px;
+  line-height:1.62;
+  background-color:var(--paper);
+  background-image:
+    radial-gradient(circle at 16% 6%, rgba(255,255,255,.8), transparent 42%),
+    radial-gradient(circle at 86% 94%, rgba(238,222,190,.65), transparent 48%),
+    repeating-linear-gradient(0deg, rgba(120,90,40,.018) 0 1px, transparent 1px 3px);
+  -webkit-font-smoothing:antialiased;
+}
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--margin-red);z-index:60;transition:width .12s linear}
+
+.wrap{max-width:960px;margin:0 auto;padding:66px 22px 100px;position:relative}
+@media(min-width:860px){
+  .wrap{padding:70px 46px 110px 96px}
+  .wrap::before{content:"";position:absolute;top:0;bottom:0;left:66px;width:1px;background:var(--margin-red);opacity:.45}
+}
+
+/* ---------- header ---------- */
+.head{position:relative;padding-bottom:24px;margin-bottom:36px;border-bottom:2px solid var(--line)}
+.tape{position:absolute;width:118px;height:30px;top:-30px;left:6px;transform:rotate(-6deg);
+  background:rgba(255,236,160,.8);border-left:1px dashed rgba(0,0,0,.07);border-right:1px dashed rgba(0,0,0,.07);
+  box-shadow:0 2px 4px rgba(80,60,20,.08)}
+.tape-r{left:auto;right:10px;transform:rotate(5deg);background:rgba(200,232,205,.8)}
+.kicker{font-family:var(--font-label);font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft);margin:0 0 6px}
+h1{font-family:var(--font-head);font-weight:700;font-size:clamp(42px,7.6vw,70px);line-height:1.04;margin:0 0 10px;letter-spacing:.4px}
+h1 .swash{position:relative;display:inline-block}
+h1 .swash::after{content:"";position:absolute;left:-2%;right:-2%;bottom:2px;height:10px;border-radius:6px;
+  background:var(--hl-y);transform:scaleX(0);transform-origin:left;animation:sweep .9s .5s cubic-bezier(.3,.9,.3,1) forwards;z-index:-1}
+@keyframes sweep{to{transform:scaleX(1)}}
+.sub{font-size:21px;color:var(--ink-soft);margin:.35em 0 1.1em}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{border:1.6px solid var(--ink);border-radius:20px;padding:2px 15px;font-size:16px;background:rgba(255,255,255,.65)}
+
+/* ---------- toc ---------- */
+.toc{border:1.6px dashed var(--line);border-radius:8px;padding:18px 24px 16px;margin:0 0 50px;background:rgba(255,255,255,.55);transform:rotate(-.35deg)}
+.toc-title{font-family:var(--font-head);font-size:27px;margin:0 0 6px}
+.toc ol{margin:0;padding-left:20px;columns:2;column-gap:38px}
+@media(max-width:680px){.toc ol{columns:1}}
+.toc li{margin:.18em 0}
+.toc a{color:var(--blue);text-decoration:none;border-bottom:1.5px solid transparent}
+.toc a:hover{border-bottom-color:var(--blue)}
+
+/* ---------- sections ---------- */
+section{margin:0 0 56px;scroll-margin-top:20px}
+h2{font-family:var(--font-head);font-weight:700;font-size:clamp(29px,4.2vw,41px);line-height:1.16;margin:0 0 14px;display:flex;gap:14px;align-items:flex-start;flex-wrap:nowrap}
+h2 .hl{flex:0 1 auto;min-width:0}
+.num{margin-top:6px}
+.num{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;
+  background:var(--ink);color:var(--paper);font-family:var(--font-body);font-size:21px;flex:0 0 auto;transform:rotate(-4deg)}
+h3{font-family:var(--font-head);font-weight:700;font-size:26px;margin:26px 0 6px;color:var(--blue)}
+p{margin:.55em 0}
+ul{margin:.45em 0;padding-left:24px}
+li{margin:.32em 0}
+li::marker{color:var(--margin-red)}
+b,strong{font-weight:700}
+.en{font-family:var(--font-label);font-size:.88em;color:var(--ink-soft);font-style:normal}
+
+.hl{background-image:linear-gradient(transparent 50%, var(--hl-y) 50%, var(--hl-y) 94%, transparent 94%);
+  background-repeat:no-repeat;background-size:0 100%;transition:background-size .85s cubic-bezier(.3,.9,.3,1)}
+.hlg{background-image:linear-gradient(transparent 50%, var(--hl-g) 50%, var(--hl-g) 94%, transparent 94%)}
+.hlp{background-image:linear-gradient(transparent 50%, var(--hl-p) 50%, var(--hl-p) 94%, transparent 94%)}
+.in .hl{background-size:100% 100%}
+
+/* ---------- boxes ---------- */
+.imp{position:relative;background:rgba(255,255,255,.72);border:1.6px solid var(--line);border-left:5px solid var(--red);
+  border-radius:5px;padding:15px 20px 15px 22px;margin:20px 0}
+.imp-t{font-family:var(--font-label);font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--red);margin:0 0 4px;display:flex;gap:8px;align-items:center}
+.imp.green{border-left-color:var(--green)}
+.imp.green .imp-t{color:var(--green)}
+.imp.blue{border-left-color:var(--blue)}
+.imp.blue .imp-t{color:var(--blue)}
+
+.sticky{background:#fff6bf;padding:16px 22px 18px;margin:24px 0;border-radius:2px;transform:rotate(-1.1deg);
+  box-shadow:2px 7px 16px rgba(80,60,20,.14);position:relative;transition:transform .3s ease}
+.sticky:hover{transform:rotate(0) translateY(-3px)}
+.sticky.alt{background:#e6f4e2;transform:rotate(.9deg)}
+.sticky.alt:hover{transform:rotate(0) translateY(-3px)}
+.sticky.alt2{background:#fde8ec;transform:rotate(-.6deg)}
+.sticky::before{content:"";position:absolute;top:-11px;left:50%;transform:translateX(-50%) rotate(-3deg);
+  width:88px;height:22px;background:rgba(255,255,255,.55);border:1px solid rgba(0,0,0,.05)}
+
+/* ---------- layers strip ---------- */
+.layers{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0 8px}
+@media(max-width:720px){.layers{grid-template-columns:repeat(2,1fr)}}
+.layer{background:rgba(255,255,255,.7);border-left:4px solid var(--blue);padding:10px 12px;border-radius:4px;font-size:17px;line-height:1.4}
+.layer:nth-child(1){border-left-color:var(--green)}
+.layer:nth-child(2){border-left-color:var(--blue)}
+.layer:nth-child(3){border-left-color:var(--amber)}
+.layer:nth-child(4){border-left-color:var(--red)}
+.layer b{display:block;font-size:18px}
+.layer span{color:var(--ink-soft);font-size:15px;font-family:var(--font-label)}
+
+/* ---------- table ---------- */
+.tablewrap{overflow-x:auto;margin:20px 0}
+table{width:100%;border-collapse:collapse;font-size:19px;background:rgba(255,255,255,.55);min-width:440px}
+th{text-align:left;font-family:var(--font-label);font-size:13px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink-soft);border-bottom:2.2px solid var(--ink);padding:8px 12px}
+td{border-bottom:1.4px dashed rgba(35,48,60,.28);padding:9px 12px;vertical-align:top}
+tbody tr:nth-child(even) td{background:rgba(255,255,255,.5)}
+tbody tr:hover td{background:rgba(255,222,89,.16)}
+@media(max-width:640px){
+  h2{display:block}
+  h2 .num{float:left;margin:4px 12px 0 0}
+  h2::after{content:"";display:block;clear:both}
+  table{min-width:0;width:100%;font-size:15.5px;line-height:1.45}
+  th{padding:6px 8px}
+  td{padding:7px 8px}
+}
+
+/* ---------- flow ---------- */
+.flow{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:20px 0;font-size:16px;line-height:1.35}
+.fitem{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.fstep{background:rgba(255,255,255,.85);border:1.5px solid var(--line);border-radius:15px;padding:4px 12px;white-space:nowrap}
+.fstep.k{background:rgba(255,222,89,.45);border-color:rgba(181,125,0,.5)}
+.fstep.g{background:rgba(150,215,150,.32);border-color:rgba(47,122,79,.45)}
+.farrow{color:var(--margin-red);font-size:17px}
+
+/* ---------- doodles ---------- */
+.doodle{background:rgba(255,255,255,.62);border:1.6px dashed var(--line);border-radius:8px;padding:12px 12px 8px;margin:24px 0}
+.doodle svg{width:100%;height:auto;display:block}
+.cap{font-size:15.5px;color:var(--ink-soft);text-align:center;margin:8px 0 4px;font-family:var(--font-label)}
+.doodle text{font-family:var(--font-label);font-size:13px;fill:var(--ink-soft)}
+.doodle text.k{fill:var(--ink);font-size:14px}
+.doodle .ink{fill:none;stroke:var(--ink);stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+.doodle .soft{fill:none;stroke:rgba(35,48,60,.5);stroke-width:1.4;stroke-linecap:round}
+.doodle .green{stroke:var(--green)}
+.doodle .blue{stroke:var(--blue)}
+.doodle .red{stroke:var(--red)}
+.doodle .fillp{fill:rgba(255,222,89,.35);stroke:var(--ink);stroke-width:2}
+.doodle .fillg{fill:rgba(150,215,150,.35);stroke:var(--green);stroke-width:2}
+.doodle .fillb{fill:rgba(31,95,139,.13);stroke:var(--blue);stroke-width:2}
+.doodle .fillr{fill:rgba(220,122,114,.22);stroke:var(--red);stroke-width:2}
+.doodle .leader{stroke:rgba(35,48,60,.45);stroke-width:1;fill:none}
+.doodle .draw{stroke-dasharray:1600;stroke-dashoffset:1600}
+.doodle.in .draw{animation:draw 1.5s cubic-bezier(.4,.7,.3,1) forwards}
+.doodle .lbl{opacity:0}
+.doodle.in .lbl{animation:fadeIn .55s .8s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fadeIn{to{opacity:1}}
+
+/* ---------- reveal ---------- */
+.reveal{opacity:0;transform:translateY(18px)}
+.reveal.in{animation:fadeUp .62s cubic-bezier(.2,.8,.3,1) forwards;animation-delay:var(--d,0s)}
+@keyframes fadeUp{to{opacity:1;transform:none}}
+
+.foot{text-align:center;margin:64px 0 0;font-family:var(--font-head);font-size:26px;color:var(--ink-soft);line-height:1.5}
+.foot .big{font-size:34px;color:var(--ink)}
+.rule{height:2px;background:var(--line);border:0;margin:44px 0}
+
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+  .doodle .draw{stroke-dashoffset:0}
+  .doodle .lbl{opacity:1}
+  .in .hl,.hl{background-size:100% 100%}
+  h1 .swash::after{transform:scaleX(1)}
+}
+@media print{
+  .progress{display:none}
+  body{background:#fff}
+  .reveal{opacity:1;transform:none}
+  .doodle .draw{stroke-dashoffset:0}
+  .doodle .lbl{opacity:1}
+  .hl{background-size:100% 100%}
+  section{break-inside:avoid}
+}
+
+/* --- shared components --- */
+.nw{white-space:nowrap}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:20px 0}
+.card{background:rgba(255,255,255,.72);border:1.5px solid var(--line);border-radius:8px;padding:14px 16px}
+.card h4{font-family:var(--font-head);font-size:22px;margin:0 0 6px;color:var(--blue);line-height:1.2}
+.card ul{margin:0;padding-left:18px;font-size:17.5px;line-height:1.5}
+/* --- chapter 4: punnett squares, pedigrees --- */
+.pnwrap{overflow-x:auto;margin:20px 0 6px;padding-bottom:4px}
+.pn{display:grid;gap:6px}
+.pn-cell{background:rgba(255,255,255,.85);border:1.5px solid var(--line);border-radius:6px;
+  padding:9px 5px;text-align:center;font-family:var(--font-label);font-size:16px;line-height:1.2}
+.pn-head{background:rgba(255,222,89,.45);font-weight:700}
+.pn-dom{background:rgba(150,215,150,.45)}
+.pn-yw{background:rgba(255,222,89,.45)}
+.pn-gr{background:rgba(31,95,139,.15)}
+.pn-rec{background:rgba(220,122,114,.32)}
+.pn-red{background:rgba(220,122,114,.60)}
+.pn-pink{background:rgba(255,170,185,.50)}
+.pn-white{background:rgba(255,255,255,.95)}
+.pn-note{font-family:var(--font-label);font-size:14px;color:var(--ink-soft);margin:4px 0 18px}
+
+.doodle .edge{stroke:var(--ink-soft);stroke-width:1.5;fill:none}
+.doodle .cell{fill:rgba(255,255,255,.9);stroke:var(--ink);stroke-width:1.8}
+.doodle .rod{fill:rgba(31,95,139,.25);stroke:var(--blue);stroke-width:1.6}
+.doodle .open{fill:rgba(255,255,255,.95);stroke:var(--ink);stroke-width:1.8}
+.doodle .full{fill:rgba(192,57,43,.75);stroke:var(--red);stroke-width:1.8}
+.doodle .half{fill:rgba(220,122,114,.55);stroke:var(--red);stroke-width:1.8}
+.doodle .flr{fill:rgba(220,122,114,.78);stroke:var(--red);stroke-width:1.6}
+.doodle .flp{fill:rgba(255,170,185,.72);stroke:var(--red);stroke-width:1.6}
+.doodle .flw{fill:rgba(255,255,255,.96);stroke:var(--ink-soft);stroke-width:1.6}
+</style>
+</head>
+<body>
+<div class='progress' id='prog'></div>
+<div class='wrap'>
+
+<header class="head reveal">
+  <div class="tape"></div><div class="tape tape-r"></div>
+  <p class="kicker">CBSE &middot; Class 12 Biology &middot; Chapter 4</p>
+  <h1>Principles of<br>Inheritance &amp; <span class="swash">Variation</span></h1>
+  <p class="sub">Handwritten notes &mdash; why you look like your parents, and why not exactly.</p>
+  <div class="chips">
+    <span class="chip">NCERT based</span>
+    <span class="chip">Punnett squares</span>
+    <span class="chip">Pedigree</span>
+    <span class="chip">Full chapter</span>
+  </div>
+</header>
+
+<nav class="toc reveal">
+  <p class="toc-title">What is inside</p>
+  <ol>
+    <li><a href="#s1">Mendel and the pea plant</a></li>
+    <li><a href="#s2">Crosses and Mendel's laws</a></li>
+    <li><a href="#s3">Deviations from Mendel</a></li>
+    <li><a href="#s4">Chromosomes, linkage and recombination</a></li>
+    <li><a href="#s5">Sex determination</a></li>
+    <li><a href="#s6">Mutation and genetic disorders</a></li>
+    <li><a href="#s7">Quick revision + exam traps</a></li>
+  </ol>
+</nav>
+
+<!-- ============ 1 ============ -->
+<section id="s1" class="reveal">
+  <h2><span class="num">1</span><span class="hl">Mendel and the pea plant</span></h2>
+  <p><b>Gregor Johann Mendel</b> crossed pea plants in a monastery garden for years and counted thousands of offspring. He is called the <b>father of genetics</b>; his work was rediscovered in <b>1900</b> by de Vries, Correns and von Tschermak.</p>
+
+  <h3>Why the garden pea?</h3>
+  <ul>
+    <li><b>Pisum sativum</b> &mdash; short life cycle, many seeds at a time.</li>
+    <li><b>Self-pollinating</b>, so pure lines stay pure; but easy to cross by hand.</li>
+    <li>Clear <b>contrasting traits</b> that can be seen and counted.</li>
+  </ul>
+
+  <h3>The seven pairs of contrasting traits</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Character</th><th>Dominant</th><th>Recessive</th></tr></thead>
+      <tbody>
+        <tr><td>Stem height</td><td>Tall</td><td>Dwarf</td></tr>
+        <tr><td>Flower colour</td><td>Violet</td><td>White</td></tr>
+        <tr><td>Flower position</td><td>Axial</td><td>Terminal</td></tr>
+        <tr><td>Pod shape</td><td>Inflated</td><td>Constricted</td></tr>
+        <tr><td>Pod colour</td><td>Green</td><td>Yellow</td></tr>
+        <tr><td>Seed shape</td><td>Round</td><td>Wrinkled</td></tr>
+        <tr><td>Seed colour</td><td>Yellow</td><td>Green</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Words you must not mix</h3>
+  <div class="cards">
+    <div class="card">
+      <h4>Gene vs allele</h4>
+      <ul>
+        <li><b>Gene</b> &mdash; the unit of inheritance for a character</li>
+        <li><b>Allele</b> &mdash; the two alternative forms of one gene (T and t)</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Genotype vs phenotype</h4>
+      <ul>
+        <li><b>Genotype</b> &mdash; the alleles present (TT, Tt, tt)</li>
+        <li><b>Phenotype</b> &mdash; what you can see (tall or dwarf)</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Homozygous vs heterozygous</h4>
+      <ul>
+        <li><b>Homozygous</b> &mdash; both alleles same (TT or tt)</li>
+        <li><b>Heterozygous</b> &mdash; alleles different (Tt) &mdash; a hybrid</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="imp">
+    <p class="imp-t">&#9733; Must remember</p>
+    <p>Mendel worked with <b>true-breeding lines</b> &mdash; plants that give the same trait for generations. Without pure parents, his ratios would never have appeared.</p>
+  </div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section id="s2" class="reveal">
+  <h2><span class="num">2</span><span class="hl">Crosses and Mendel's laws</span></h2>
+
+  <h3>Monohybrid cross &mdash; one character at a time</h3>
+  <div class="flow">
+    <span class="fstep">TT tall &times; tt dwarf</span><span class="fitem"><span class="farrow">&rarr;</span><span class="fstep">F1: all Tt tall</span></span><span class="fitem"><span class="farrow">&rarr;</span><span class="fstep k">F1 &times; F1</span></span><span class="fitem"><span class="farrow">&rarr;</span><span class="fstep g">F2: 3 tall : 1 dwarf</span></span>
+  </div>
+
+  <div class="pnwrap"><div class="pn" style="grid-template-columns:repeat(3,1fr);min-width:300px"><div class="pn-cell pn-head"></div><div class="pn-cell pn-head">T</div><div class="pn-cell pn-head">t</div><div class="pn-cell pn-head">T</div><div class="pn-cell pn-dom">TT</div><div class="pn-cell pn-dom">Tt</div><div class="pn-cell pn-head">t</div><div class="pn-cell pn-dom">Tt</div><div class="pn-cell pn-rec">tt</div></div></div>
+  <p class="pn-note">F2 = 3 tall : 1 dwarf &nbsp;|&nbsp; genotypes = 1 TT : 2 Tt : 1 tt</p>
+
+  <p>Every plant in F1 was <b>tall</b>, so tallness is <b>dominant</b>. But dwarfness reappeared in F2 &mdash; it was never lost, only hidden. That one result gave Mendel both of his first laws.</p>
+
+  <div class="imp green">
+    <p class="imp-t">Law 1 &mdash; Dominance</p>
+    <p>In a heterozygote, one allele expresses itself (dominant) and the other stays hidden (recessive).</p>
+  </div>
+  <div class="imp">
+    <p class="imp-t">Law 2 &mdash; Segregation</p>
+    <p>Alleles of a gene <b>separate</b> during gamete formation, so each gamete carries <b>only one</b> allele. This law has <b>no exceptions</b> &mdash; it is the most reliable of the three.</p>
+  </div>
+
+  <h3>Test cross &mdash; how do you know TT from Tt?</h3>
+  <p>A tall plant may be TT or Tt; both look the same. Cross it with a <b>dwarf (tt)</b> plant:</p>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>If the tall plant is&hellip;</th><th>Offspring</th><th>Conclusion</th></tr></thead>
+      <tbody>
+        <tr><td>TT</td><td>All tall</td><td>Homozygous</td></tr>
+        <tr><td>Tt</td><td>1 tall : 1 dwarf</td><td>Heterozygous</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>A cross with the <b>recessive parent</b> is a test cross; a cross with the dominant parent is a <b>back cross</b>.</p>
+
+  <h3>Dihybrid cross &mdash; two characters together</h3>
+  <p>Round-yellow (RRYY) &times; wrinkled-green (rryy) &rarr; F1 all <b>round-yellow</b> (RrYy) &rarr; F2 gives <b class="nw">9 : 3 : 3 : 1</b>.</p>
+
+  <div class="pnwrap"><div class="pn" style="grid-template-columns:repeat(5,1fr);min-width:520px"><div class="pn-cell pn-head"></div><div class="pn-cell pn-head">YR</div><div class="pn-cell pn-head">Yr</div><div class="pn-cell pn-head">yR</div><div class="pn-cell pn-head">yr</div><div class="pn-cell pn-head">YR</div><div class="pn-cell pn-dom">YYRR</div><div class="pn-cell pn-dom">YYRr</div><div class="pn-cell pn-dom">YyRR</div><div class="pn-cell pn-dom">YyRr</div><div class="pn-cell pn-head">Yr</div><div class="pn-cell pn-dom">YYRr</div><div class="pn-cell pn-yw">YYrr</div><div class="pn-cell pn-dom">YyRr</div><div class="pn-cell pn-yw">Yyrr</div><div class="pn-cell pn-head">yR</div><div class="pn-cell pn-dom">YyRR</div><div class="pn-cell pn-dom">YyRr</div><div class="pn-cell pn-gr">yyRR</div><div class="pn-cell pn-gr">yyRr</div><div class="pn-cell pn-head">yr</div><div class="pn-cell pn-dom">YyRr</div><div class="pn-cell pn-yw">Yyrr</div><div class="pn-cell pn-gr">yyRr</div><div class="pn-cell pn-rec">yyrr</div></div></div>
+  <p class="pn-note">9 round-yellow &nbsp;|&nbsp; 3 round-green &nbsp;|&nbsp; 3 wrinkled-yellow &nbsp;|&nbsp; 1 wrinkled-green</p>
+
+  <div class="imp blue">
+    <p class="imp-t">Law 3 &mdash; Independent assortment</p>
+    <p>When two pairs of traits are considered, the alleles of one pair <b>assort independently</b> of the other pair &mdash; but only when the genes lie on <b>different chromosomes</b>. Linked genes break this law.</p>
+  </div>
+
+  <div class="sticky">
+    <b>The two new combinations are the proof.</b> Round-green and wrinkled-yellow were not present in the parents. They appeared because the two genes shuffled independently.
+  </div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section id="s3" class="reveal">
+  <h2><span class="num">3</span><span class="hl">Deviations from Mendel</span></h2>
+
+  <h3>1. Incomplete dominance</h3>
+  <p>In <b>snapdragon</b> (<i>Antirrhinum</i>) and <i>Mirabilis</i>, red &times; white gives <b>pink</b> &mdash; neither allele is completely dominant. The F2 ratio is <b>1 : 2 : 1</b> for both phenotype and genotype, because the heterozygote looks different from both parents.</p>
+
+  
+<div class="doodle">
+<svg viewBox="0 0 660 300" role="img" aria-label="three snapdragon flowers showing incomplete dominance">
+  <ellipse class="flr draw" cx="150" cy="60" rx="17" ry="17"/><ellipse class="flr draw" cx="178" cy="81" rx="17" ry="17"/><ellipse class="flr draw" cx="167" cy="114" rx="17" ry="17"/><ellipse class="flr draw" cx="133" cy="114" rx="17" ry="17"/><ellipse class="flr draw" cx="122" cy="81" rx="17" ry="17"/><circle class="fillp draw" cx="150" cy="90" r="13"/><path class="edge draw" d="M150,130 L150,198"/><path class="soft draw" d="M150,166 C134,158 120,170 120,170 C132,182 144,176 150,166 Z"/><ellipse class="flp draw" cx="330" cy="60" rx="17" ry="17"/><ellipse class="flp draw" cx="358" cy="81" rx="17" ry="17"/><ellipse class="flp draw" cx="347" cy="114" rx="17" ry="17"/><ellipse class="flp draw" cx="313" cy="114" rx="17" ry="17"/><ellipse class="flp draw" cx="302" cy="81" rx="17" ry="17"/><circle class="fillp draw" cx="330" cy="90" r="13"/><path class="edge draw" d="M330,130 L330,198"/><path class="soft draw" d="M330,166 C314,158 300,170 300,170 C312,182 324,176 330,166 Z"/><ellipse class="flw draw" cx="510" cy="60" rx="17" ry="17"/><ellipse class="flw draw" cx="538" cy="81" rx="17" ry="17"/><ellipse class="flw draw" cx="527" cy="114" rx="17" ry="17"/><ellipse class="flw draw" cx="493" cy="114" rx="17" ry="17"/><ellipse class="flw draw" cx="482" cy="81" rx="17" ry="17"/><circle class="fillp draw" cx="510" cy="90" r="13"/><path class="edge draw" d="M510,130 L510,198"/><path class="soft draw" d="M510,166 C494,158 480,170 480,170 C492,182 504,176 510,166 Z"/>
+  <g class="lbl">
+    <text x="150" y="228" text-anchor="middle" class="tt">RR</text>
+    <text x="150" y="250" text-anchor="middle" class="st">red flower</text>
+    <text x="330" y="228" text-anchor="middle" class="tt">Rr</text>
+    <text x="330" y="250" text-anchor="middle" class="st">pink flower</text>
+    <text x="510" y="228" text-anchor="middle" class="tt">rr</text>
+    <text x="510" y="250" text-anchor="middle" class="st">white flower</text>
+    <text x="330" y="286" text-anchor="middle" class="st">F2 → 1 red : 2 pink : 1 white</text>
+  </g>
+</svg>
+<p class="cap">Fig 3 — Incomplete dominance in snapdragon: the heterozygote is in between.</p>
+</div>
+
+  <div class="pnwrap"><div class="pn" style="grid-template-columns:repeat(3,1fr);min-width:300px"><div class="pn-cell pn-head"></div><div class="pn-cell pn-head">R</div><div class="pn-cell pn-head">r</div><div class="pn-cell pn-head">R</div><div class="pn-cell pn-red">RR</div><div class="pn-cell pn-pink">Rr</div><div class="pn-cell pn-head">r</div><div class="pn-cell pn-pink">Rr</div><div class="pn-cell pn-white">rr</div></div></div>
+  <p class="pn-note">Phenotype ratio = genotype ratio = 1 : 2 : 1</p>
+
+  <h3>2. Codominance and multiple alleles &mdash; the ABO blood group</h3>
+  <p>The gene for blood group has <b>three alleles</b>: <b>I<sup>A</sup></b>, <b>I<sup>B</sup></b> and <b>i</b>. I<sup>A</sup> and I<sup>B</sup> are <b>codominant</b> &mdash; both express fully in AB. Allele i is recessive to both.</p>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Blood group</th><th>Possible genotypes</th><th>Why</th></tr></thead>
+      <tbody>
+        <tr><td><b>A</b></td><td>I<sup>A</sup>I<sup>A</sup> or I<sup>A</sup>i</td><td>A antigen on the red cells</td></tr>
+        <tr><td><b>B</b></td><td>I<sup>B</sup>I<sup>B</sup> or I<sup>B</sup>i</td><td>B antigen</td></tr>
+        <tr><td><b>AB</b></td><td>I<sup>A</sup>I<sup>B</sup></td><td>Both antigens &mdash; codominance</td></tr>
+        <tr><td><b>O</b></td><td>ii</td><td>No antigen</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p><b>4 phenotypes but 6 genotypes.</b> A single gene with more than two alleles is called a <b>multiple allele</b> system.</p>
+
+  <h3>3. Pleiotropy and polygenic inheritance</h3>
+  <ul>
+    <li><b>Pleiotropy</b> &mdash; one gene, many effects. Example: <b>phenylketonuria</b> affects the nervous system, skin and hair colour together.</li>
+    <li><b>Polygenic inheritance</b> &mdash; many genes, one effect. Example: <b>human skin colour and height</b>, which show a continuous range.</li>
+  </ul>
+
+  <div class="imp">
+    <p class="imp-t">&#9733; Must remember</p>
+    <p>Incomplete dominance and codominance are <b>not</b> the same. Pink flower = <b>blended</b> (in between). AB blood group = <b>both</b> antigens present at once.</p>
+  </div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section id="s4" class="reveal">
+  <h2><span class="num">4</span><span class="hl">Chromosomes, linkage and recombination</span></h2>
+  <p><b>Sutton and Boveri (1902)</b> noticed that chromosomes behave exactly like Mendel's factors: they come in pairs, separate during gamete formation, and are restored at fertilisation. This is the <b>chromosomal theory of inheritance</b>.</p>
+
+  <h3>Morgan and the fruit fly</h3>
+  <ul>
+    <li><b>T. H. Morgan</b> worked on <i>Drosophila melanogaster</i> and proved that genes are carried on chromosomes.</li>
+    <li>Genes that sit <b>close together on the same chromosome</b> tend to be inherited together &mdash; this is <b>linkage</b>.</li>
+    <li>Such genes do not assort independently, so the dihybrid ratio departs from 9:3:3:1.</li>
+    <li><b>Crossing over</b> during meiosis can separate them; the further apart two genes are, the more often they recombine.</li>
+    <li><b>Sturtevant</b> used recombination frequency to make the first <b>genetic maps</b>.</li>
+  </ul>
+
+  <div class="sticky alt">
+    <b>One line answer.</b> Linkage = genes on the same chromosome travel together; recombination frequency measures how far apart they are.
+  </div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section id="s5" class="reveal">
+  <h2><span class="num">5</span><span class="hl">Sex determination</span></h2>
+  <p>In humans, females are <b>XX</b> and males are <b>XY</b>. The mother can give only an <b>X</b>, so <span class="hl">the father's sperm decides the sex of the child</span> &mdash; 50% X (girl) and 50% Y (boy).</p>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Organism</th><th>Female</th><th>Male</th><th>Who is heterogametic?</th></tr></thead>
+      <tbody>
+        <tr><td><b>Human</b></td><td>XX</td><td>XY</td><td>Male</td></tr>
+        <tr><td><b>Grasshopper</b></td><td>XX</td><td>XO</td><td>Male (one X, no Y)</td></tr>
+        <tr><td><b>Birds</b></td><td>ZW</td><td>ZZ</td><td>Female</td></tr>
+        <tr><td><b>Honeybee</b></td><td>Diploid (32)</td><td>Haploid (16)</td><td>Male &mdash; from unfertilised eggs</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>The honeybee is special</h3>
+  <ul>
+    <li>Females develop from <b>fertilised</b> eggs (diploid); males (drones) from <b>unfertilised</b> eggs (haploid).</li>
+    <li>A drone makes sperm by <b>mitosis</b>, not meiosis.</li>
+    <li>So a drone has <b>no father</b> and <b>no sons</b> &mdash; but he does have a grandfather.</li>
+  </ul>
+
+  <div class="imp blue">
+    <p class="imp-t">Why this matters</p>
+    <p>Because the father's sperm decides the sex, blaming the mother for a daughter is scientifically wrong &mdash; and sex determination of a foetus is illegal in India.</p>
+  </div>
+</section>
+
+<!-- ============ 6 ============ -->
+<section id="s6" class="reveal">
+  <h2><span class="num">6</span><span class="hl">Mutation and genetic disorders</span></h2>
+  <p>A <b>mutation</b> is a sudden change in the DNA sequence. A change in a single base is a <b>point mutation</b>; a change in chromosome number or structure is a <b>chromosomal disorder</b>.</p>
+
+  <h3>Sickle cell anaemia &mdash; one letter changes everything</h3>
+  <p>In the beta-globin gene, <b>GAG becomes GUG</b>, so <b>glutamic acid is replaced by valine</b> at the <b>6th position</b>. The haemoglobin becomes HbS, red cells turn sickle-shaped and block small vessels.</p>
+  <ul>
+    <li><b>Autosomal recessive</b> &mdash; HbS HbS is the disease; HbA HbS is a carrier.</li>
+    <li>Carriers are usually healthy and are <b>resistant to malaria</b> &mdash; which is why the allele survives in malarial regions.</li>
+  </ul>
+
+  <h3>Chromosomal disorders</h3>
+  
+<div class="doodle wide">
+<svg viewBox="0 0 700 420" role="img" aria-label="normal meiosis compared with non-disjunction">
+  <defs>
+    <marker id="arw2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5b6976"/>
+    </marker>
+  </defs>
+  <text x="170" y="34" text-anchor="middle" class="st">normal meiosis</text>
+  <text x="520" y="34" text-anchor="middle" class="st">non-disjunction</text>
+  <circle class="cell draw" cx="170" cy="88" r="44"/>
+  <rect class="rod draw" x="156" y="70" width="9" height="34" rx="4"/><rect class="rod draw" x="172" y="70" width="9" height="34" rx="4"/>
+  <circle class="cell draw" cx="520" cy="88" r="44"/>
+  <rect class="rod draw" x="506" y="70" width="9" height="34" rx="4"/><rect class="rod draw" x="522" y="70" width="9" height="34" rx="4"/>
+  <path class="edge draw" d="M148,126 L120,168" marker-end="url(#arw2)"/>
+  <path class="edge draw" d="M192,126 L224,168" marker-end="url(#arw2)"/>
+  <path class="edge draw" d="M498,126 L456,168" marker-end="url(#arw2)"/>
+  <path class="edge draw" d="M542,126 L576,168" marker-end="url(#arw2)"/>
+  <circle class="cell draw" cx="108" cy="206" r="32"/>
+  <rect class="rod draw" x="103" y="189" width="9" height="34" rx="4"/>
+  <circle class="cell draw" cx="240" cy="206" r="32"/>
+  <rect class="rod draw" x="235" y="189" width="9" height="34" rx="4"/>
+  <circle class="cell draw" cx="444" cy="206" r="32"/>
+  <rect class="rod draw" x="430" y="189" width="9" height="34" rx="4"/><rect class="rod draw" x="446" y="189" width="9" height="34" rx="4"/>
+  <circle class="cell draw" cx="588" cy="206" r="32"/>
+  <text x="174" y="256" text-anchor="middle" class="st">1 chromosome each</text>
+  <text x="516" y="256" text-anchor="middle" class="st">2 and 0</text>
+  <path class="edge draw" d="M436,236 L470,290" marker-end="url(#arw2)"/>
+  <circle class="cell draw" cx="352" cy="330" r="30"/>
+  <rect class="rod draw" x="347" y="313" width="9" height="34" rx="4"/>
+  <path class="edge draw" d="M382,330 L452,330" marker-end="url(#arw2)"/>
+  <circle class="cell draw" cx="512" cy="330" r="42"/>
+  <rect class="rod draw" x="494" y="310" width="9" height="34" rx="4"/><rect class="rod draw" x="510" y="310" width="9" height="34" rx="4"/><rect class="rod draw" x="526" y="310" width="9" height="34" rx="4"/>
+  <text x="512" y="404" text-anchor="middle" class="st">trisomy 21 → Down syndrome</text>
+</svg>
+<p class="cap">Fig 2 — When a pair fails to separate, one gamete carries two copies of the chromosome.</p>
+</div>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Disorder</th><th>Karyotype</th><th>Key features</th></tr></thead>
+      <tbody>
+        <tr><td><b>Down syndrome</b></td><td>47 (trisomy of 21)</td><td>Short stature, furrowed tongue, partially open mouth, palm crease, intellectual disability</td></tr>
+        <tr><td><b>Klinefelter</b></td><td>47, XXY</td><td>Masculine with some feminine features (gynaecomastia); sterile</td></tr>
+        <tr><td><b>Turner</b></td><td>45, XO</td><td>Sterile female, rudimentary ovaries, secondary characters poorly developed</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Mendelian disorders</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Disorder</th><th>Inheritance</th><th>What goes wrong</th></tr></thead>
+      <tbody>
+        <tr><td><b>Haemophilia</b></td><td>X-linked recessive</td><td>A clotting factor is missing; blood does not clot</td></tr>
+        <tr><td><b>Colour blindness</b></td><td>X-linked recessive</td><td>Red-green cones are defective</td></tr>
+        <tr><td><b>Sickle cell anaemia</b></td><td>Autosomal recessive</td><td>HbS instead of HbA</td></tr>
+        <tr><td><b>Thalassemia</b></td><td>Autosomal recessive</td><td>Too little globin chain made &mdash; a quantity problem</td></tr>
+        <tr><td><b>Phenylketonuria</b></td><td>Autosomal recessive</td><td>No phenylalanine hydroxylase; phenylalanine builds up</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="imp">
+    <p class="imp-t">&#9733; Why more boys get haemophilia</p>
+    <p>The gene sits on the <b>X</b> chromosome. A boy has only <b>one X</b>, so a single defective copy makes him ill. A girl has two X chromosomes, so she usually needs both to be defective &mdash; she is more often a <b>carrier</b>.</p>
+  </div>
+
+  <h3>Pedigree analysis</h3>
+  
+<div class="doodle">
+<svg viewBox="0 0 700 430" role="img" aria-label="pedigree chart of an X-linked recessive disorder">
+  <text x="46" y="76" text-anchor="middle" class="st">I</text>
+  <text x="46" y="186" text-anchor="middle" class="st">II</text>
+  <rect class="open draw" x="228" y="48" width="44" height="44"/>
+  <circle class="open draw" cx="390" cy="70" r="22"/><path class="half" d="M390,48 A22,22 0 0 1 390,92 Z"/>
+  <line class="ink draw" x1="272" y1="70" x2="368" y2="70"/>
+  <path class="edge draw" d="M320,70 L320,120"/>
+  <path class="edge draw" d="M160,120 L480,120"/>
+  <path class="edge draw" d="M160,120 L160,158"/>
+  <path class="edge draw" d="M267,120 L267,158"/>
+  <path class="edge draw" d="M373,120 L373,158"/>
+  <path class="edge draw" d="M480,120 L480,158"/>
+  <rect class="full draw" x="138" y="158" width="44" height="44"/>
+  <rect class="open draw" x="245" y="158" width="44" height="44"/>
+  <circle class="open draw" cx="373" cy="180" r="22"/><path class="half" d="M373,158 A22,22 0 0 1 373,202 Z"/>
+  <circle class="open draw" cx="480" cy="180" r="22"/>
+  <g class="lbl">
+    <rect class="open" x="56" y="308" width="30" height="30"/>
+    <text x="94" y="329" class="st">normal male</text>
+    <rect class="full" x="226" y="308" width="30" height="30"/>
+    <text x="264" y="329" class="st">affected male</text>
+    <circle class="open" cx="405" cy="323" r="15"/>
+    <path class="half" d="M405,308 A15,15 0 0 1 405,338 Z"/>
+    <text x="428" y="329" class="st">carrier female</text>
+    <circle class="open" cx="572" cy="323" r="15"/>
+    <text x="595" y="329" class="st">normal female</text>
+  </g>
+</svg>
+<p class="cap">Fig 1 — Pedigree of an X-linked recessive disorder: a carrier mother passes it to half her sons.</p>
+</div>
+  <p>Square = male, circle = female, filled = affected, half-filled = carrier. A trait that appears mostly in males, skipping generations through carrier mothers, is usually <b>X-linked recessive</b>.</p>
+</section>
+
+<!-- ============ 7 ============ -->
+<section id="s7" class="reveal">
+  <h2><span class="num">7</span><span class="hl">Quick revision + exam traps</span></h2>
+
+  <h3>Ratios to keep on your fingertips</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Cross</th><th>F2 phenotypic ratio</th></tr></thead>
+      <tbody>
+        <tr><td>Monohybrid (Tt &times; Tt)</td><td>3 : 1</td></tr>
+        <tr><td>Monohybrid genotypes</td><td>1 : 2 : 1</td></tr>
+        <tr><td>Test cross (Tt &times; tt)</td><td>1 : 1</td></tr>
+        <tr><td>Dihybrid (RrYy &times; RrYy)</td><td>9 : 3 : 3 : 1</td></tr>
+        <tr><td>Incomplete dominance</td><td>1 : 2 : 1</td></tr>
+        <tr><td>ABO blood group</td><td>6 genotypes, 4 phenotypes</td></tr>
+        <tr><td>Down / Klinefelter / Turner</td><td>47 / 47, XXY / 45, XO</td></tr>
+        <tr><td>Sickle cell &mdash; position changed</td><td>6th amino acid of beta globin</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Traps that cost marks</h3>
+  <ul>
+    <li>In incomplete dominance the <b>phenotypic ratio equals the genotypic ratio</b> (1:2:1).</li>
+    <li>ABO has <b>3 alleles</b> but a person carries only <b>2</b>.</li>
+    <li>Haemophilia and colour blindness are <b>X-linked recessive</b> &mdash; far more common in males.</li>
+    <li>The <b>father</b> determines the sex of the child.</li>
+    <li>Linkage is an <b>exception</b> to independent assortment, not to segregation.</li>
+    <li>Down syndrome is <b>trisomy 21 = 47</b> chromosomes; Turner is 45.</li>
+    <li>Thalassemia is a <b>quantitative</b> problem (less globin); sickle cell is a <b>qualitative</b> one (wrong globin).</li>
+    <li>Pleiotropy = one gene, many effects. Polygenic = many genes, one effect.</li>
+  </ul>
+
+  <h3>The whole chapter in one line</h3>
+  <div class="flow">
+    <span class="fstep">Mendel's laws</span><span class="fitem"><span class="farrow">&rarr;</span><span class="fstep">Deviations</span></span><span class="fitem"><span class="farrow">&rarr;</span><span class="fstep">Chromosomes &amp; linkage</span></span><span class="fitem"><span class="farrow">&rarr;</span><span class="fstep">Sex determination</span></span><span class="fitem"><span class="farrow">&rarr;</span><span class="fstep">Mutation</span></span><span class="fitem"><span class="farrow">&rarr;</span><span class="fstep g">Disorders &amp; pedigree</span></span>
+  </div>
+</section>
+
+<hr class="rule">
+<p class="foot">
+  <span class="big">Draw one Punnett square and one pedigree from memory.</span><br>
+  If the 3:1, 1:2:1 and 9:3:3:1 ratios come out on their own, this chapter is done.
+</p>
+
+</div>
+
+<script>
+(function(){
+  var p=document.getElementById('prog');
+  function onScroll(){
+    var h=document.documentElement;
+    var max=h.scrollHeight-h.clientHeight;
+    var v=max>0?(h.scrollTop||document.body.scrollTop)/max*100:0;
+    p.style.width=v.toFixed(2)+'%';
+  }
+  document.addEventListener('scroll',onScroll,{passive:true});
+  onScroll();
+  var els=document.querySelectorAll('.reveal,.doodle');
+  if(!('IntersectionObserver' in window)){
+    els.forEach(function(e){e.classList.add('in')});
+    return;
+  }
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}
+    });
+  },{threshold:0.12,rootMargin:'0px 0px -40px 0px'});
+  els.forEach(function(e){io.observe(e)});
+})();
+</script>
+
+</body>
+</html>

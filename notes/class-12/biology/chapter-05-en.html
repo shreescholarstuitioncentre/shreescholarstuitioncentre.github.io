@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='UTF-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<title>Molecular Basis of Inheritance - Class 12 Biology Notes (Chapter 5)</title>
+<link href='https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Patrick+Hand&family=Architects+Daughter&family=Kalam:wght@300;400;700&display=swap' rel='stylesheet'>
+<style>
+:root{
+  --paper:#fdf8ec;
+  --paper-2:#f6edd8;
+  --ink:#23303c;
+  --ink-soft:#5b6976;
+  --line:rgba(35,48,60,.22);
+  --margin-red:#dc7a72;
+  --blue:#1f5f8b;
+  --green:#2f7a4f;
+  --red:#c0392b;
+  --amber:#b57d00;
+  --hl-y:rgba(255,222,89,.62);
+  --hl-g:rgba(150,215,150,.55);
+  --hl-p:rgba(255,170,185,.5);
+  --font-body:'Patrick Hand','Segoe Print','Bradley Hand','Comic Sans MS',cursive;
+  --font-head:'Caveat','Segoe Print','Bradley Hand','Comic Sans MS',cursive;
+  --font-label:'Architects Daughter','Patrick Hand','Segoe Print',cursive;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  color:var(--ink);
+  font-family:var(--font-body);
+  font-size:20px;
+  line-height:1.62;
+  background-color:var(--paper);
+  background-image:
+    radial-gradient(circle at 16% 6%, rgba(255,255,255,.8), transparent 42%),
+    radial-gradient(circle at 86% 94%, rgba(238,222,190,.65), transparent 48%),
+    repeating-linear-gradient(0deg, rgba(120,90,40,.018) 0 1px, transparent 1px 3px);
+  -webkit-font-smoothing:antialiased;
+}
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--margin-red);z-index:60;transition:width .12s linear}
+
+.wrap{max-width:960px;margin:0 auto;padding:66px 22px 100px;position:relative}
+@media(min-width:860px){
+  .wrap{padding:70px 46px 110px 96px}
+  .wrap::before{content:"";position:absolute;top:0;bottom:0;left:66px;width:1px;background:var(--margin-red);opacity:.45}
+}
+
+/* ---------- header ---------- */
+.head{position:relative;padding-bottom:24px;margin-bottom:36px;border-bottom:2px solid var(--line)}
+.tape{position:absolute;width:118px;height:30px;top:-30px;left:6px;transform:rotate(-6deg);
+  background:rgba(255,236,160,.8);border-left:1px dashed rgba(0,0,0,.07);border-right:1px dashed rgba(0,0,0,.07);
+  box-shadow:0 2px 4px rgba(80,60,20,.08)}
+.tape-r{left:auto;right:10px;transform:rotate(5deg);background:rgba(200,232,205,.8)}
+.kicker{font-family:var(--font-label);font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft);margin:0 0 6px}
+h1{font-family:var(--font-head);font-weight:700;font-size:clamp(42px,7.6vw,70px);line-height:1.04;margin:0 0 10px;letter-spacing:.4px}
+h1 .swash{position:relative;display:inline-block}
+h1 .swash::after{content:"";position:absolute;left:-2%;right:-2%;bottom:2px;height:10px;border-radius:6px;
+  background:var(--hl-y);transform:scaleX(0);transform-origin:left;animation:sweep .9s .5s cubic-bezier(.3,.9,.3,1) forwards;z-index:-1}
+@keyframes sweep{to{transform:scaleX(1)}}
+.sub{font-size:21px;color:var(--ink-soft);margin:.35em 0 1.1em}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{border:1.6px solid var(--ink);border-radius:20px;padding:2px 15px;font-size:16px;background:rgba(255,255,255,.65)}
+
+/* ---------- toc ---------- */
+.toc{border:1.6px dashed var(--line);border-radius:8px;padding:18px 24px 16px;margin:0 0 50px;background:rgba(255,255,255,.55);transform:rotate(-.35deg)}
+.toc-title{font-family:var(--font-head);font-size:27px;margin:0 0 6px}
+.toc ol{margin:0;padding-left:20px;columns:2;column-gap:38px}
+@media(max-width:680px){.toc ol{columns:1}}
+.toc li{margin:.18em 0}
+.toc a{color:var(--blue);text-decoration:none;border-bottom:1.5px solid transparent}
+.toc a:hover{border-bottom-color:var(--blue)}
+
+/* ---------- sections ---------- */
+section{margin:0 0 56px;scroll-margin-top:20px}
+h2{font-family:var(--font-head);font-weight:700;font-size:clamp(29px,4.2vw,41px);line-height:1.16;margin:0 0 14px;display:flex;gap:14px;align-items:flex-start;flex-wrap:nowrap}
+h2 .hl{flex:0 1 auto;min-width:0}
+.num{margin-top:6px}
+.num{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;
+  background:var(--ink);color:var(--paper);font-family:var(--font-body);font-size:21px;flex:0 0 auto;transform:rotate(-4deg)}
+h3{font-family:var(--font-head);font-weight:700;font-size:26px;margin:26px 0 6px;color:var(--blue)}
+p{margin:.55em 0}
+ul{margin:.45em 0;padding-left:24px}
+li{margin:.32em 0}
+li::marker{color:var(--margin-red)}
+b,strong{font-weight:700}
+.en{font-family:var(--font-label);font-size:.88em;color:var(--ink-soft);font-style:normal}
+
+.hl{background-image:linear-gradient(transparent 50%, var(--hl-y) 50%, var(--hl-y) 94%, transparent 94%);
+  background-repeat:no-repeat;background-size:0 100%;transition:background-size .85s cubic-bezier(.3,.9,.3,1)}
+.hlg{background-image:linear-gradient(transparent 50%, var(--hl-g) 50%, var(--hl-g) 94%, transparent 94%)}
+.hlp{background-image:linear-gradient(transparent 50%, var(--hl-p) 50%, var(--hl-p) 94%, transparent 94%)}
+.in .hl{background-size:100% 100%}
+
+/* ---------- boxes ---------- */
+.imp{position:relative;background:rgba(255,255,255,.72);border:1.6px solid var(--line);border-left:5px solid var(--red);
+  border-radius:5px;padding:15px 20px 15px 22px;margin:20px 0}
+.imp-t{font-family:var(--font-label);font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--red);margin:0 0 4px;display:flex;gap:8px;align-items:center}
+.imp.green{border-left-color:var(--green)}
+.imp.green .imp-t{color:var(--green)}
+.imp.blue{border-left-color:var(--blue)}
+.imp.blue .imp-t{color:var(--blue)}
+
+.sticky{background:#fff6bf;padding:16px 22px 18px;margin:24px 0;border-radius:2px;transform:rotate(-1.1deg);
+  box-shadow:2px 7px 16px rgba(80,60,20,.14);position:relative;transition:transform .3s ease}
+.sticky:hover{transform:rotate(0) translateY(-3px)}
+.sticky.alt{background:#e6f4e2;transform:rotate(.9deg)}
+.sticky.alt:hover{transform:rotate(0) translateY(-3px)}
+.sticky.alt2{background:#fde8ec;transform:rotate(-.6deg)}
+.sticky::before{content:"";position:absolute;top:-11px;left:50%;transform:translateX(-50%) rotate(-3deg);
+  width:88px;height:22px;background:rgba(255,255,255,.55);border:1px solid rgba(0,0,0,.05)}
+
+/* ---------- layers strip ---------- */
+.layers{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0 8px}
+@media(max-width:720px){.layers{grid-template-columns:repeat(2,1fr)}}
+.layer{background:rgba(255,255,255,.7);border-left:4px solid var(--blue);padding:10px 12px;border-radius:4px;font-size:17px;line-height:1.4}
+.layer:nth-child(1){border-left-color:var(--green)}
+.layer:nth-child(2){border-left-color:var(--blue)}
+.layer:nth-child(3){border-left-color:var(--amber)}
+.layer:nth-child(4){border-left-color:var(--red)}
+.layer b{display:block;font-size:18px}
+.layer span{color:var(--ink-soft);font-size:15px;font-family:var(--font-label)}
+
+/* ---------- table ---------- */
+.tablewrap{overflow-x:auto;margin:20px 0}
+table{width:100%;border-collapse:collapse;font-size:19px;background:rgba(255,255,255,.55);min-width:440px}
+th{text-align:left;font-family:var(--font-label);font-size:13px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink-soft);border-bottom:2.2px solid var(--ink);padding:8px 12px}
+td{border-bottom:1.4px dashed rgba(35,48,60,.28);padding:9px 12px;vertical-align:top}
+tbody tr:nth-child(even) td{background:rgba(255,255,255,.5)}
+tbody tr:hover td{background:rgba(255,222,89,.16)}
+@media(max-width:640px){
+  h2{display:block}
+  h2 .num{float:left;margin:4px 12px 0 0}
+  h2::after{content:"";display:block;clear:both}
+  table{min-width:0;width:100%;font-size:15.5px;line-height:1.45}
+  th{padding:6px 8px}
+  td{padding:7px 8px}
+}
+
+/* ---------- flow ---------- */
+.flow{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:20px 0;font-size:16px;line-height:1.35}
+.fitem{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.fstep{background:rgba(255,255,255,.85);border:1.5px solid var(--line);border-radius:15px;padding:4px 12px;white-space:nowrap}
+.fstep.k{background:rgba(255,222,89,.45);border-color:rgba(181,125,0,.5)}
+.fstep.g{background:rgba(150,215,150,.32);border-color:rgba(47,122,79,.45)}
+.farrow{color:var(--margin-red);font-size:17px}
+
+/* ---------- doodles ---------- */
+.doodle{background:rgba(255,255,255,.62);border:1.6px dashed var(--line);border-radius:8px;padding:12px 12px 8px;margin:24px 0}
+.doodle svg{width:100%;height:auto;display:block}
+.cap{font-size:15.5px;color:var(--ink-soft);text-align:center;margin:8px 0 4px;font-family:var(--font-label)}
+.doodle text{font-family:var(--font-label);font-size:13px;fill:var(--ink-soft)}
+.doodle text.k{fill:var(--ink);font-size:14px}
+.doodle .ink{fill:none;stroke:var(--ink);stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+.doodle .soft{fill:none;stroke:rgba(35,48,60,.5);stroke-width:1.4;stroke-linecap:round}
+.doodle .green{stroke:var(--green)}
+.doodle .blue{stroke:var(--blue)}
+.doodle .red{stroke:var(--red)}
+.doodle .fillp{fill:rgba(255,222,89,.35);stroke:var(--ink);stroke-width:2}
+.doodle .fillg{fill:rgba(150,215,150,.35);stroke:var(--green);stroke-width:2}
+.doodle .fillb{fill:rgba(31,95,139,.13);stroke:var(--blue);stroke-width:2}
+.doodle .fillr{fill:rgba(220,122,114,.22);stroke:var(--red);stroke-width:2}
+.doodle .leader{stroke:rgba(35,48,60,.45);stroke-width:1;fill:none}
+.doodle .draw{stroke-dasharray:1600;stroke-dashoffset:1600}
+.doodle.in .draw{animation:draw 1.5s cubic-bezier(.4,.7,.3,1) forwards}
+.doodle .lbl{opacity:0}
+.doodle.in .lbl{animation:fadeIn .55s .8s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fadeIn{to{opacity:1}}
+
+/* ---------- reveal ---------- */
+.reveal{opacity:0;transform:translateY(18px)}
+.reveal.in{animation:fadeUp .62s cubic-bezier(.2,.8,.3,1) forwards;animation-delay:var(--d,0s)}
+@keyframes fadeUp{to{opacity:1;transform:none}}
+
+.foot{text-align:center;margin:64px 0 0;font-family:var(--font-head);font-size:26px;color:var(--ink-soft);line-height:1.5}
+.foot .big{font-size:34px;color:var(--ink)}
+.rule{height:2px;background:var(--line);border:0;margin:44px 0}
+
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+  .doodle .draw{stroke-dashoffset:0}
+  .doodle .lbl{opacity:1}
+  .in .hl,.hl{background-size:100% 100%}
+  h1 .swash::after{transform:scaleX(1)}
+}
+@media print{
+  .progress{display:none}
+  body{background:#fff}
+  .reveal{opacity:1;transform:none}
+  .doodle .draw{stroke-dashoffset:0}
+  .doodle .lbl{opacity:1}
+  .hl{background-size:100% 100%}
+  section{break-inside:avoid}
+}
+
+@media(max-width:640px){
+  .doodle.wide{overflow-x:auto;padding-bottom:4px}
+  .doodle.wide svg{min-width:600px}
+}
+/* --- shared components --- */
+.nw{white-space:nowrap}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:20px 0}
+.card{background:rgba(255,255,255,.72);border:1.5px solid var(--line);border-radius:8px;padding:14px 16px}
+.card h4{font-family:var(--font-head);font-size:22px;margin:0 0 6px;color:var(--blue);line-height:1.2}
+.card ul{margin:0;padding-left:18px;font-size:17.5px;line-height:1.5}
+/* --- chapter 5 --- */
+.doodle text.tt{font-size:14px;fill:var(--ink);font-weight:600;font-family:var(--font-label)}
+.doodle text.st{font-size:12px;fill:var(--ink-soft);font-family:var(--font-label)}
+.doodle .edge{stroke:var(--ink-soft);stroke-width:1.5;fill:none}
+.doodle .dim{stroke:var(--ink-soft);stroke-width:1.3;fill:none}
+.doodle .rung{stroke:var(--ink-soft);stroke-width:2.4;fill:none}
+.doodle .rung.r2{stroke:var(--red)}
+.doodle .rung.r3{stroke:var(--green)}
+.doodle .new{stroke:var(--blue);stroke-width:2.6;fill:none}
+.doodle .new.frag{stroke:var(--amber);stroke-width:3.2}
+.doodle .gbox{fill:rgba(255,255,255,.92);stroke:var(--ink);stroke-width:1.8}
+.doodle .gbox.on{fill:rgba(150,215,150,.45)}
+.doodle .rep{fill:rgba(220,122,114,.5);stroke:var(--red);stroke-width:1.8}
+.doodle .rep.off{fill:rgba(255,255,255,.75);stroke:var(--red);stroke-dasharray:5 4}
+.doodle .cross{stroke:var(--red);stroke-width:2.2;fill:none}
+</style>
+</head>
+<body>
+<div class='progress' id='prog'></div>
+<div class='wrap'>
+
+<header class="head reveal">
+  <div class="tape"></div><div class="tape tape-r"></div>
+  <p class="kicker">CBSE &middot; Class 12 Biology &middot; Chapter 5</p>
+  <h1>Molecular Basis<br>of <span class="swash">Inheritance</span></h1>
+  <p class="sub">Handwritten notes &mdash; how four letters run a whole body.</p>
+  <div class="chips">
+    <span class="chip">NCERT based</span>
+    <span class="chip">4 diagrams</span>
+    <span class="chip">Code table</span>
+    <span class="chip">Full chapter</span>
+  </div>
+</header>
+
+<nav class="toc reveal">
+  <p class="toc-title">What is inside</p>
+  <ol>
+    <li><a href="#s1">DNA &mdash; the molecule of heredity</a></li>
+    <li><a href="#s2">The search for genetic material</a></li>
+    <li><a href="#s3">DNA replication</a></li>
+    <li><a href="#s4">Transcription</a></li>
+    <li><a href="#s5">Genetic code and translation</a></li>
+    <li><a href="#s6">Regulation: the lac operon</a></li>
+    <li><a href="#s7">Human genome &amp; DNA fingerprinting</a></li>
+    <li><a href="#s8">Quick revision + exam traps</a></li>
+  </ol>
+</nav>
+
+<!-- ============ 1 ============ -->
+<section id="s1" class="reveal">
+  <h2><span class="num">1</span><span class="hl">DNA &mdash; the molecule of heredity</span></h2>
+  <p><b>DNA</b> is a long polymer of <b>nucleotides</b>. Each nucleotide has three parts: a nitrogenous base, a <b>deoxyribose</b> sugar and a phosphate group. Base + sugar = <b>nucleoside</b>; add phosphate and it becomes a <b>nucleotide</b>.</p>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Bases</th><th>Type</th><th>Pairs with</th></tr></thead>
+      <tbody>
+        <tr><td><b>A</b> adenine, <b>G</b> guanine</td><td>Purines (double ring)</td><td>A&ndash;T, G&ndash;C</td></tr>
+        <tr><td><b>C</b> cytosine, <b>T</b> thymine</td><td>Pyrimidines (single ring)</td><td>C&ndash;G, T&ndash;A</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p><b>Watson and Crick (1953)</b> built the model: two strands wound into a <b>right-handed double helix</b>, running <b>antiparallel</b> (one 5'&rarr;3', the other 3'&rarr;5'). The two strands are held by hydrogen bonds between bases: <b>A=T with 2 bonds, G&equiv;C with 3 bonds</b>.</p>
+
+  <div class="doodle wide">
+<svg viewBox="0 0 700 400" role="img" aria-label="schematic of the DNA double helix">
+<path class="ink draw" d="M70.0,205.0 L75.6,215.8 L81.2,226.4 L86.8,236.5 L92.4,245.8 L98.0,254.3 L103.6,261.6 L109.2,267.7 L114.8,272.3 L120.4,275.4 L126.0,276.9 L131.6,276.7 L137.2,275.0 L142.8,271.6 L148.4,266.7 L154.0,260.5 L159.6,253.0 L165.2,244.3 L170.8,234.8 L176.4,224.7 L182.0,214.0 L187.6,203.2 L193.2,192.4 L198.8,181.9 L204.4,171.9 L210.0,162.7 L215.6,154.4 L221.2,147.3 L226.8,141.5 L232.4,137.1 L238.0,134.3 L243.6,133.1 L249.2,133.5 L254.8,135.5 L260.4,139.1 L266.0,144.2 L271.6,150.7 L277.2,158.4 L282.8,167.2 L288.4,176.8 L294.0,187.1 L299.6,197.8 L305.2,208.6 L310.8,219.4 L316.4,229.8 L322.0,239.7 L327.6,248.8 L333.2,256.9 L338.8,263.8 L344.4,269.4 L350.0,273.5 L355.6,276.0 L361.2,277.0 L366.8,276.3 L372.4,274.0 L378.0,270.1 L383.6,264.8 L389.2,258.1 L394.8,250.2 L400.4,241.3 L406.0,231.5 L411.6,221.1 L417.2,210.4 L422.8,199.6 L428.4,188.9 L434.0,178.5 L439.6,168.7 L445.2,159.8 L450.8,151.9 L456.4,145.2 L462.0,139.9 L467.6,136.0 L473.2,133.7 L478.8,133.0 L484.4,134.0 L490.0,136.5 L495.6,140.6 L501.2,146.2 L506.8,153.1 L512.4,161.2 L518.0,170.3 L523.6,180.2 L529.2,190.6 L534.8,201.4 L540.4,212.2 L546.0,222.9 L551.6,233.2 L557.2,242.8 L562.8,251.6 L568.4,259.3 L574.0,265.8 L579.6,270.9 L585.2,274.5 L590.8,276.5 L596.4,276.9 L602.0,275.7 L607.6,272.9 L613.2,268.5 L618.8,262.7 L624.4,255.6 L630.0,247.3"/><path class="ink draw" d="M70.0,205.0 L75.6,194.2 L81.2,183.6 L86.8,173.5 L92.4,164.2 L98.0,155.7 L103.6,148.4 L109.2,142.3 L114.8,137.7 L120.4,134.6 L126.0,133.1 L131.6,133.3 L137.2,135.0 L142.8,138.4 L148.4,143.3 L154.0,149.5 L159.6,157.0 L165.2,165.7 L170.8,175.2 L176.4,185.3 L182.0,196.0 L187.6,206.8 L193.2,217.6 L198.8,228.1 L204.4,238.1 L210.0,247.3 L215.6,255.6 L221.2,262.7 L226.8,268.5 L232.4,272.9 L238.0,275.7 L243.6,276.9 L249.2,276.5 L254.8,274.5 L260.4,270.9 L266.0,265.8 L271.6,259.3 L277.2,251.6 L282.8,242.8 L288.4,233.2 L294.0,222.9 L299.6,212.2 L305.2,201.4 L310.8,190.6 L316.4,180.2 L322.0,170.3 L327.6,161.2 L333.2,153.1 L338.8,146.2 L344.4,140.6 L350.0,136.5 L355.6,134.0 L361.2,133.0 L366.8,133.7 L372.4,136.0 L378.0,139.9 L383.6,145.2 L389.2,151.9 L394.8,159.8 L400.4,168.7 L406.0,178.5 L411.6,188.9 L417.2,199.6 L422.8,210.4 L428.4,221.1 L434.0,231.5 L439.6,241.3 L445.2,250.2 L450.8,258.1 L456.4,264.8 L462.0,270.1 L467.6,274.0 L473.2,276.3 L478.8,277.0 L484.4,276.0 L490.0,273.5 L495.6,269.4 L501.2,263.8 L506.8,256.9 L512.4,248.8 L518.0,239.7 L523.6,229.8 L529.2,219.4 L534.8,208.6 L540.4,197.8 L546.0,187.1 L551.6,176.8 L557.2,167.2 L562.8,158.4 L568.4,150.7 L574.0,144.2 L579.6,139.1 L585.2,135.5 L590.8,133.5 L596.4,133.1 L602.0,134.3 L607.6,137.1 L613.2,141.5 L618.8,147.3 L624.4,154.4 L630.0,162.7"/><line class="rung r2 draw" x1="126.0" y1="276.9" x2="126.0" y2="133.1"/><line class="rung r2 draw" x1="238.0" y1="134.3" x2="238.0" y2="275.7"/><line class="rung r3 draw" x1="294.0" y1="187.1" x2="294.0" y2="222.9"/><line class="rung r2 draw" x1="350.0" y1="273.5" x2="350.0" y2="136.5"/><line class="rung r3 draw" x1="406.0" y1="231.5" x2="406.0" y2="178.5"/><line class="rung r2 draw" x1="462.0" y1="139.9" x2="462.0" y2="270.1"/><line class="rung r3 draw" x1="518.0" y1="170.3" x2="518.0" y2="239.7"/><line class="rung r2 draw" x1="574.0" y1="265.8" x2="574.0" y2="144.2"/><line class="rung r3 draw" x1="630.0" y1="247.3" x2="630.0" y2="162.7"/><path class="dim draw" d="M34,133.0 L34,277.0 M26,133.0 L42,133.0 M26,277.0 L42,277.0"/><text x="34" y="121.0" text-anchor="middle" class="st">2 nm</text><g class="lbl"><path class="leader" d="128.0,140.0 L96.0,74.0"/><text x="90.0" y="68.0">sugar–phosphate backbone</text><path class="leader" d="350.0,133.0 L350.0,62.0"/><text x="350.0" y="52.0" text-anchor="middle">one turn = 3.4 nm = 10 base pairs</text><path class="leader" d="294.0,213.0 L300.0,328.0"/><text x="300.0" y="344.0" text-anchor="middle">base pair (A–T / G–C)</text></g></svg>
+<p class="cap">Fig 1 — The double helix: two antiparallel strands, rungs of base pairs.</p>
+</div>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Measurement</th><th>Value</th></tr></thead>
+      <tbody>
+        <tr><td>Width of the helix</td><td>2 nm</td></tr>
+        <tr><td>Distance between two bases</td><td>0.34 nm</td></tr>
+        <tr><td>One full turn (pitch)</td><td>3.4 nm</td></tr>
+        <tr><td>Base pairs per turn</td><td>10</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="imp">
+    <p class="imp-t">&#9733; Chargaff's rule</p>
+    <p>In any DNA, <b>A = T</b> and <b>G = C</b>, so the total purines equal the total pyrimidines. That is why the two strands are always complementary.</p>
+  </div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section id="s2" class="reveal">
+  <h2><span class="num">2</span><span class="hl">The search for genetic material</span></h2>
+
+  <h3>1. Griffith &mdash; transformation (1928)</h3>
+  <p>Griffith worked with <i>Streptococcus pneumoniae</i>: <b>S strain</b> (virulent, smooth colonies) and <b>R strain</b> (harmless, rough colonies).</p>
+  <ul>
+    <li>Heat-killed S + live R &rarr; the mouse died, and live <b>S bacteria</b> were recovered.</li>
+    <li>Something from the dead S had changed the R bacteria permanently. He called it the <b>transforming principle</b>, but did not know what it was.</li>
+  </ul>
+
+  <h3>2. Avery, MacLeod and McCarty &mdash; it is DNA</h3>
+  <p>They purified the principle and tested it with enzymes: <b>DNase destroyed</b> the transforming ability, while protease and RNase did not. So the transforming principle was <b>DNA</b>.</p>
+
+  <h3>3. Hershey and Chase &mdash; the proof (1952)</h3>
+  <p>They grew bacteriophage T2 on bacteria with two radioactive labels:</p>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Label</th><th>Goes into</th><th>Result</th></tr></thead>
+      <tbody>
+        <tr><td><b>32P</b></td><td>DNA</td><td>Radioactivity found <b>inside</b> the bacteria</td></tr>
+        <tr><td><b>35S</b></td><td>Protein coat</td><td>Radioactivity stayed <b>outside</b></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>So DNA, not protein, entered the bacteria and carried the instructions &mdash; <b>DNA is the genetic material</b>.</p>
+
+  <div class="sticky alt">
+    <b>Why RNA came first.</b> RNA can be both a genetic material and a <b>catalyst</b> (ribozyme), so it could have started life alone. DNA replaced it because DNA is more stable &mdash; no 2'-OH to react, and thymine instead of uracil.
+  </div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section id="s3" class="reveal">
+  <h2><span class="num">3</span><span class="hl">DNA replication</span></h2>
+  <p>Replication copies DNA before a cell divides. It is <b>semiconservative</b>: each new molecule keeps <b>one old strand and one new strand</b>.</p>
+
+  <div class="imp blue">
+    <p class="imp-t">Meselson and Stahl (1958)</p>
+    <p>They grew <i>E. coli</i> in heavy nitrogen (<b>15N</b>) and then shifted it to light <b>14N</b>. The DNA bands in a density gradient moved exactly as semiconservative replication predicts &mdash; one hybrid band first, then hybrid + light.</p>
+  </div>
+
+  <ul>
+    <li><b>Helicase</b> unwinds the double helix at the <b>origin of replication</b>.</li>
+    <li><b>DNA polymerase</b> adds nucleotides using each old strand as a template, only in the <b>5'&rarr;3'</b> direction.</li>
+    <li>One strand is copied continuously (<b>leading</b>); the other is copied in short pieces (<b>Okazaki fragments</b>) that are later joined by <b>DNA ligase</b>.</li>
+    <li>In eukaryotes this happens in the <b>S phase</b> of interphase, at many origins at once.</li>
+  </ul>
+
+  
+<div class="doodle wide">
+<svg viewBox="0 0 700 400" role="img" aria-label="schematic of a DNA replication fork">
+  <defs>
+    <marker id="arw3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5b6976"/>
+    </marker>
+  </defs>
+  <path class="ink draw" d="M690,140 L486,140"/>
+  <path class="ink draw" d="M690,252 L486,252"/>
+  <path class="ink draw" d="M486,140 C432,132 380,106 150,74"/>
+  <path class="ink draw" d="M486,252 C432,262 380,290 150,322"/>
+  <path class="new draw" d="M486,158 C432,150 380,124 158,92"/>
+  <path class="new frag draw" d="M462,232 L406,246"/>
+  <path class="new frag draw" d="M390,250 L334,264"/>
+  <path class="new frag draw" d="M318,268 L262,282"/>
+  <path class="new frag draw" d="M246,286 L190,300"/>
+  <path class="edge draw" d="M196,96 L152,104" marker-end="url(#arw3)"/>
+  <path class="edge draw" d="M212,300 L166,310" marker-end="url(#arw3)"/>
+  <g class="lbl">
+    <text x="600" y="112" text-anchor="middle" class="st">parent DNA</text>
+    <path class="leader" d="M486,196 L556,196"/>
+    <text x="562" y="200">replication fork</text>
+    <path class="leader" d="M330,134 L398,86"/>
+    <text x="404" y="82">leading strand (continuous)</text>
+    <path class="leader" d="M300,276 L330,348"/>
+    <text x="336" y="354">lagging strand (Okazaki fragments)</text>
+    <path class="leader" d="M240,110 L196,52"/>
+    <text x="190" y="46" text-anchor="end">helicase opens the fork</text>
+  </g>
+</svg>
+<p class="cap">Fig 2 — Replication fork: one strand is copied smoothly, the other in short pieces.</p>
+</div>
+
+  <div class="sticky">
+    <b>Why the lagging strand is in pieces.</b> DNA polymerase can only add to a 3' end. On the strand that runs the "wrong" way, it has to keep restarting &mdash; so you get fragments, then ligase stitches them.
+  </div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section id="s4" class="reveal">
+  <h2><span class="num">4</span><span class="hl">Transcription</span></h2>
+  <p>Transcription copies one gene from DNA into RNA. Only a <b>segment</b> is copied, not the whole chromosome.</p>
+
+  <div class="flow">
+    <span class="fstep">RNA polymerase binds the promoter</span><span class="fitem"><span class="farrow">&rarr;</span><span class="fstep">Template strand read 3'&rarr;5'</span></span><span class="fitem"><span class="farrow">&rarr;</span><span class="fstep k">RNA made 5'&rarr;3'</span></span><span class="fitem"><span class="farrow">&rarr;</span><span class="fstep g">Stops at the terminator</span></span>
+  </div>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Strand</th><th>Direction</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td><b>Template</b></td><td>3'&rarr;5'</td><td>Read by the enzyme; RNA is complementary to it</td></tr>
+        <tr><td><b>Coding</b></td><td>5'&rarr;3'</td><td>Same sequence as the RNA (T in place of U)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Three RNA polymerases in eukaryotes</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Enzyme</th><th>Makes</th></tr></thead>
+      <tbody>
+        <tr><td>RNA polymerase I</td><td>rRNA</td></tr>
+        <tr><td>RNA polymerase II</td><td>hnRNA &mdash; the precursor of mRNA</td></tr>
+        <tr><td>RNA polymerase III</td><td>tRNA, 5S rRNA, snRNA</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>In prokaryotes a <b>single</b> RNA polymerase does the job, helped by the <b>sigma</b> factor (to start) and the <b>rho</b> factor (to stop).</p>
+
+  <h3>Turning hnRNA into mRNA &mdash; three edits</h3>
+  <ul>
+    <li><b>Capping</b> &mdash; a methyl guanosine triphosphate is added at the 5' end.</li>
+    <li><b>Tailing</b> &mdash; a tail of adenine nucleotides (poly-A) is added at the 3' end.</li>
+    <li><b>Splicing</b> &mdash; <b>introns</b> are cut out and <b>exons</b> are joined.</li>
+  </ul>
+
+  <div class="imp">
+    <p class="imp-t">&#9733; Must remember</p>
+    <p>hnRNA is <b>not</b> ready mRNA. It must be capped, tailed and spliced before it leaves the nucleus &mdash; and only then can it be translated.</p>
+  </div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section id="s5" class="reveal">
+  <h2><span class="num">5</span><span class="hl">Genetic code and translation</span></h2>
+  <p>The code is read in <b>triplets</b>: three bases = one <b>codon</b> = one amino acid. There are <b>64 codons</b>: <b>61 sense</b> codons and <b>3 stop</b> codons (UAA, UAG, UGA). <b>AUG</b> is both the start codon and the codon for methionine.</p>
+
+  <div class="cards">
+    <div class="card">
+      <h4>Degenerate</h4>
+      <ul>
+        <li>Some amino acids have more than one codon</li>
+        <li>Protects against some mutations</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Unambiguous</h4>
+      <ul>
+        <li>One codon &rarr; one amino acid only</li>
+        <li>No confusion at the ribosome</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Non-overlapping, comma-less</h4>
+      <ul>
+        <li>Read three at a time, straight through</li>
+        <li>No punctuation between codons</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Universal</h4>
+      <ul>
+        <li>Same code from bacteria to humans</li>
+        <li>With a few exceptions in mitochondria</li>
+      </ul>
+    </div>
+  </div>
+
+  
+<div class="doodle">
+<svg viewBox="0 0 560 400" role="img" aria-label="cloverleaf structure of tRNA">
+  <circle class="fillp draw" cx="280" cy="52" r="16"/>
+  <path class="ink draw" d="M264,66 L264,132"/>
+  <path class="ink draw" d="M296,66 L296,132"/>
+  <path class="ink draw" d="M264,132 C264,150 232,152 218,166 C200,184 206,214 232,224 C256,234 280,220 280,196"/>
+  <path class="ink draw" d="M296,132 C296,150 328,152 342,166 C360,184 354,214 328,224 C304,234 280,220 280,196"/>
+  <path class="ink draw" d="M280,196 C280,232 246,244 244,272 C242,302 262,318 280,318 C298,318 318,302 316,272 C314,244 280,232 280,196"/>
+  <line class="soft draw" x1="252" y1="300" x2="308" y2="300"/>
+  <line class="soft draw" x1="250" y1="288" x2="310" y2="288"/>
+  <line class="soft draw" x1="252" y1="276" x2="308" y2="276"/>
+  <g class="lbl">
+    <path class="leader" d="M296,50 L360,44"/>
+    <text x="366" y="48">amino acid attachment end</text>
+    <path class="leader" d="M212,190 L120,178"/>
+    <text x="114" y="182" text-anchor="end">D loop</text>
+    <path class="leader" d="M316,286 L400,300"/>
+    <text x="406" y="304">anticodon loop (3 bases)</text>
+    <path class="leader" d="M350,182 L440,168"/>
+    <text x="446" y="172">T loop</text>
+    <path class="leader" d="M264,100 L180,92"/>
+    <text x="174" y="96" text-anchor="end">acceptor stem</text>
+  </g>
+</svg>
+<p class="cap">Fig 3 — tRNA: the adaptor that reads the codon and carries the amino acid.</p>
+</div>
+
+  <p><b>tRNA</b> is the <b>adaptor</b>: its anticodon loop reads the codon on mRNA, and its other end carries the matching amino acid. Each tRNA is specific for one amino acid.</p>
+
+  <h3>Translation &mdash; four steps</h3>
+  <div class="flow">
+    <span class="fstep">Charging: amino acid joins tRNA</span><span class="fitem"><span class="farrow">&rarr;</span><span class="fstep">Initiation at AUG on the ribosome</span></span><span class="fitem"><span class="farrow">&rarr;</span><span class="fstep k">Elongation: peptide bonds form</span></span><span class="fitem"><span class="farrow">&rarr;</span><span class="fstep g">Termination at a stop codon</span></span>
+  </div>
+
+  <div class="imp blue">
+    <p class="imp-t">No tRNA for a stop codon</p>
+    <p>UAA, UAG and UGA have <b>no tRNA</b>. When the ribosome reaches one, no amino acid is added and the finished protein is released. That is how the cell knows where to stop.</p>
+  </div>
+</section>
+
+<!-- ============ 6 ============ -->
+<section id="s6" class="reveal">
+  <h2><span class="num">6</span><span class="hl">Regulation: the lac operon</span></h2>
+  <p><i>E. coli</i> should make the lactose-digesting enzymes <b>only when lactose is present</b>. Jacob and Monod showed how, using the <b>lac operon</b> &mdash; a set of genes switched together.</p>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Part</th><th>Job</th></tr></thead>
+      <tbody>
+        <tr><td><b>i</b> &mdash; regulator gene</td><td>Makes the <b>repressor</b> protein</td></tr>
+        <tr><td><b>p</b> &mdash; promoter</td><td>Where RNA polymerase binds</td></tr>
+        <tr><td><b>o</b> &mdash; operator</td><td>Where the repressor sits and blocks the polymerase</td></tr>
+        <tr><td><b>z</b> &mdash; &beta;-galactosidase</td><td>Breaks lactose into glucose + galactose</td></tr>
+        <tr><td><b>y</b> &mdash; permease</td><td>Lets lactose into the cell</td></tr>
+        <tr><td><b>a</b> &mdash; transacetylase</td><td>Helps remove toxic by-products</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  
+<div class="doodle wide">
+<svg viewBox="0 0 700 340" role="img" aria-label="the lac operon in the off and on states">
+  <defs>
+    <marker id="arw4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5b6976"/>
+    </marker>
+  </defs>
+  <text x="18" y="34" class="st">LACTOSE ABSENT</text>
+  <rect class="gbox draw" x="40" y="52" width="70" height="46" rx="6"/><text x="75" y="82" text-anchor="middle" class="tt">i</text><rect class="gbox draw" x="112" y="52" width="52" height="46" rx="6"/><text x="138" y="82" text-anchor="middle" class="tt">p</text><rect class="gbox draw" x="166" y="52" width="56" height="46" rx="6"/><text x="194" y="82" text-anchor="middle" class="tt">o</text><rect class="gbox draw" x="224" y="52" width="92" height="46" rx="6"/><text x="270" y="82" text-anchor="middle" class="tt">z</text><rect class="gbox draw" x="318" y="52" width="78" height="46" rx="6"/><text x="357" y="82" text-anchor="middle" class="tt">y</text><rect class="gbox draw" x="398" y="52" width="86" height="46" rx="6"/><text x="441" y="82" text-anchor="middle" class="tt">a</text>
+  <path class="cross draw" d="M224,40 L430,40"/>
+  <path class="cross draw" d="M312,30 L328,52 M328,30 L312,52"/>
+  <text x="440" y="44" class="st">no RNA made — genes OFF</text>
+  <rect class="rep draw" x="160" y="112" width="68" height="32" rx="16"/>
+  <text x="194" y="133" text-anchor="middle" class="st">repressor</text>
+  <path class="edge draw" d="M194,112 L194,100" marker-end="url(#arw4)"/>
+
+  <text x="18" y="212" class="st">LACTOSE PRESENT</text>
+  <rect class="rep off draw" x="160" y="170" width="68" height="30" rx="15"/>
+  <text x="194" y="190" text-anchor="middle" class="st">repressor</text>
+  <circle class="fillg draw" cx="126" cy="182" r="12"/>
+  <path class="edge draw" d="M138,182 L155,182" marker-end="url(#arw4)"/>
+  <text x="126" y="158" text-anchor="middle" class="st">lactose (inducer)</text>
+  <rect class="gbox draw" x="40" y="222" width="70" height="46" rx="6"/><text x="75" y="252" text-anchor="middle" class="tt">i</text><rect class="gbox draw" x="112" y="222" width="52" height="46" rx="6"/><text x="138" y="252" text-anchor="middle" class="tt">p</text><rect class="gbox draw" x="166" y="222" width="56" height="46" rx="6"/><text x="194" y="252" text-anchor="middle" class="tt">o</text><rect class="gbox on draw" x="224" y="222" width="92" height="46" rx="6"/><text x="270" y="252" text-anchor="middle" class="tt">z</text><rect class="gbox on draw" x="318" y="222" width="78" height="46" rx="6"/><text x="357" y="252" text-anchor="middle" class="tt">y</text><rect class="gbox on draw" x="398" y="222" width="86" height="46" rx="6"/><text x="441" y="252" text-anchor="middle" class="tt">a</text>
+  <path class="edge draw" d="M240,268 L240,296 L420,296" marker-end="url(#arw4)"/>
+  <text x="428" y="300" class="st">RNA polymerase can now move</text>
+  <path class="edge draw" d="M500,268 L560,268" marker-end="url(#arw4)"/>
+  <text x="566" y="272" class="st">mRNA → enzymes made</text>
+</svg>
+<p class="cap">Fig 4 — The lac operon: lactose itself switches the genes on.</p>
+</div>
+
+  <p><b>Lactose is the inducer.</b> It binds the repressor, the repressor can no longer sit on the operator, and RNA polymerase transcribes z, y and a. This is <b>negative regulation</b> &mdash; the default state is OFF.</p>
+
+  <div class="imp">
+    <p class="imp-t">&#9733; One line answer</p>
+    <p>No lactose &rarr; repressor on operator &rarr; genes <b>off</b>. Lactose present &rarr; repressor inactivated &rarr; genes <b>on</b>. The cell never wastes energy on enzymes it does not need.</p>
+  </div>
+</section>
+
+<!-- ============ 7 ============ -->
+<section id="s7" class="reveal">
+  <h2><span class="num">7</span><span class="hl">Human genome &amp; DNA fingerprinting</span></h2>
+
+  <h3>Human Genome Project (1990&ndash;2003)</h3>
+  <ul>
+    <li>A worldwide project to sequence the whole human genome.</li>
+    <li>The human genome has about <b>3 billion base pairs</b> and roughly <b>30,000 genes</b> &mdash; far fewer than the 1 lakh once expected.</li>
+    <li>It gives us the sequence of genes, so disease-causing genes can be located and studied.</li>
+  </ul>
+
+  <h3>DNA fingerprinting</h3>
+  <ul>
+    <li>Developed by <b>Alec Jeffreys</b>. It compares short repeated sequences (<b>satellite DNA / VNTRs</b>) that differ from person to person.</li>
+    <li>Except identical twins, no two people have the same pattern.</li>
+    <li>Uses: identifying criminals from blood, semen or hair at a crime scene; deciding paternity; identifying dead bodies.</li>
+  </ul>
+
+  <div class="sticky alt2">
+    <b>Why it works.</b> Only about 0.1% of the genome differs between two humans &mdash; but that is still millions of bases, and the repeat patterns are unique enough to identify one person.
+  </div>
+</section>
+
+<!-- ============ 8 ============ -->
+<section id="s8" class="reveal">
+  <h2><span class="num">8</span><span class="hl">Quick revision + exam traps</span></h2>
+
+  <h3>Numbers to keep on your fingertips</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Ask</th><th>Answer</th></tr></thead>
+      <tbody>
+        <tr><td>DNA width / pitch / rise</td><td>2 nm / 3.4 nm / 0.34 nm</td></tr>
+        <tr><td>Base pairs per turn</td><td>10</td></tr>
+        <tr><td>Total codons</td><td>64 (61 sense + 3 stop)</td></tr>
+        <tr><td>Start codon</td><td>AUG (methionine)</td></tr>
+        <tr><td>Stop codons</td><td>UAA, UAG, UGA</td></tr>
+        <tr><td>Amino acids in proteins</td><td>20</td></tr>
+        <tr><td>Human genome</td><td>~3 billion bp, ~30,000 genes</td></tr>
+        <tr><td>Replication proof</td><td>Meselson&ndash;Stahl, 15N, 1958</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Traps that cost marks</h3>
+  <ul>
+    <li>Template strand is read <b>3'&rarr;5'</b>; new RNA/DNA is made <b>5'&rarr;3'</b>.</li>
+    <li>AUG is <b>both</b> the start codon and the codon for methionine.</li>
+    <li>Stop codons have <b>no tRNA</b>.</li>
+    <li>Semiconservative = each daughter DNA has <b>one old + one new</b> strand.</li>
+    <li>The lagging strand is in <b>Okazaki fragments</b> joined by <b>ligase</b>.</li>
+    <li>In the lac operon, <b>lactose is the inducer</b>, not the repressor.</li>
+    <li>hnRNA becomes mRNA only after <b>capping, tailing and splicing</b>.</li>
+    <li>DNA is more stable than RNA because it lacks the <b>2'-OH</b> group.</li>
+  </ul>
+
+  <h3>The whole chapter in one line</h3>
+  <div class="flow">
+    <span class="fstep">DNA structure</span><span class="fitem"><span class="farrow">&rarr;</span><span class="fstep">Replication</span></span><span class="fitem"><span class="farrow">&rarr;</span><span class="fstep">Transcription</span></span><span class="fitem"><span class="farrow">&rarr;</span><span class="fstep">Genetic code</span></span><span class="fitem"><span class="farrow">&rarr;</span><span class="fstep">Translation</span></span><span class="fitem"><span class="farrow">&rarr;</span><span class="fstep g">Regulation &amp; genome</span></span>
+  </div>
+</section>
+
+<hr class="rule">
+<p class="foot">
+  <span class="big">Write the central dogma once from memory.</span><br>
+  If DNA &rarr; RNA &rarr; protein, with all three steps and their enzymes, comes out on its own, this chapter is done.
+</p>
+
+</div>
+
+<script>
+(function(){
+  var p=document.getElementById('prog');
+  function onScroll(){
+    var h=document.documentElement;
+    var max=h.scrollHeight-h.clientHeight;
+    var v=max>0?(h.scrollTop||document.body.scrollTop)/max*100:0;
+    p.style.width=v.toFixed(2)+'%';
+  }
+  document.addEventListener('scroll',onScroll,{passive:true});
+  onScroll();
+  var els=document.querySelectorAll('.reveal,.doodle');
+  if(!('IntersectionObserver' in window)){
+    els.forEach(function(e){e.classList.add('in')});
+    return;
+  }
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}
+    });
+  },{threshold:0.12,rootMargin:'0px 0px -40px 0px'});
+  els.forEach(function(e){io.observe(e)});
+})();
+</script>
+
+</body>
+</html>

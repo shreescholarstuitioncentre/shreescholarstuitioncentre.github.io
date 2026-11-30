@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='UTF-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<title>Organisms and Populations - Class 12 Biology Notes (Chapter 11)</title>
+<link href='https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Patrick+Hand&family=Architects+Daughter&family=Kalam:wght@300;400;700&display=swap' rel='stylesheet'>
+<style>
+:root{
+  --paper:#fdf8ec;
+  --paper-2:#f6edd8;
+  --ink:#23303c;
+  --ink-soft:#5b6976;
+  --line:rgba(35,48,60,.22);
+  --margin-red:#dc7a72;
+  --blue:#1f5f8b;
+  --green:#2f7a4f;
+  --red:#c0392b;
+  --amber:#b57d00;
+  --hl-y:rgba(255,222,89,.62);
+  --hl-g:rgba(150,215,150,.55);
+  --hl-p:rgba(255,170,185,.5);
+  --font-body:'Patrick Hand','Segoe Print','Bradley Hand','Comic Sans MS',cursive;
+  --font-head:'Caveat','Segoe Print','Bradley Hand','Comic Sans MS',cursive;
+  --font-label:'Architects Daughter','Patrick Hand','Segoe Print',cursive;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  color:var(--ink);
+  font-family:var(--font-body);
+  font-size:20px;
+  line-height:1.62;
+  background-color:var(--paper);
+  background-image:
+    radial-gradient(circle at 16% 6%, rgba(255,255,255,.8), transparent 42%),
+    radial-gradient(circle at 86% 94%, rgba(238,222,190,.65), transparent 48%),
+    repeating-linear-gradient(0deg, rgba(120,90,40,.018) 0 1px, transparent 1px 3px);
+  -webkit-font-smoothing:antialiased;
+}
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--margin-red);z-index:60;transition:width .12s linear}
+
+.wrap{max-width:960px;margin:0 auto;padding:66px 22px 100px;position:relative}
+@media(min-width:860px){
+  .wrap{padding:70px 46px 110px 96px}
+  .wrap::before{content:"";position:absolute;top:0;bottom:0;left:66px;width:1px;background:var(--margin-red);opacity:.45}
+}
+
+/* ---------- header ---------- */
+.head{position:relative;padding-bottom:24px;margin-bottom:36px;border-bottom:2px solid var(--line)}
+.tape{position:absolute;width:118px;height:30px;top:-30px;left:6px;transform:rotate(-6deg);
+  background:rgba(255,236,160,.8);border-left:1px dashed rgba(0,0,0,.07);border-right:1px dashed rgba(0,0,0,.07);
+  box-shadow:0 2px 4px rgba(80,60,20,.08)}
+.tape-r{left:auto;right:10px;transform:rotate(5deg);background:rgba(200,232,205,.8)}
+.kicker{font-family:var(--font-label);font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft);margin:0 0 6px}
+h1{font-family:var(--font-head);font-weight:700;font-size:clamp(42px,7.6vw,70px);line-height:1.04;margin:0 0 10px;letter-spacing:.4px}
+h1 .swash{position:relative;display:inline-block}
+h1 .swash::after{content:"";position:absolute;left:-2%;right:-2%;bottom:2px;height:10px;border-radius:6px;
+  background:var(--hl-y);transform:scaleX(0);transform-origin:left;animation:sweep .9s .5s cubic-bezier(.3,.9,.3,1) forwards;z-index:-1}
+@keyframes sweep{to{transform:scaleX(1)}}
+.sub{font-size:21px;color:var(--ink-soft);margin:.35em 0 1.1em}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{border:1.6px solid var(--ink);border-radius:20px;padding:2px 15px;font-size:16px;background:rgba(255,255,255,.65)}
+
+/* ---------- toc ---------- */
+.toc{border:1.6px dashed var(--line);border-radius:8px;padding:18px 24px 16px;margin:0 0 50px;background:rgba(255,255,255,.55);transform:rotate(-.35deg)}
+.toc-title{font-family:var(--font-head);font-size:27px;margin:0 0 6px}
+.toc ol{margin:0;padding-left:20px;columns:2;column-gap:38px}
+@media(max-width:680px){.toc ol{columns:1}}
+.toc li{margin:.18em 0}
+.toc a{color:var(--blue);text-decoration:none;border-bottom:1.5px solid transparent}
+.toc a:hover{border-bottom-color:var(--blue)}
+
+/* ---------- sections ---------- */
+section{margin:0 0 56px;scroll-margin-top:20px}
+h2{font-family:var(--font-head);font-weight:700;font-size:clamp(29px,4.2vw,41px);line-height:1.16;margin:0 0 14px;display:flex;gap:14px;align-items:flex-start;flex-wrap:nowrap}
+h2 .hl{flex:0 1 auto;min-width:0}
+.num{margin-top:6px}
+.num{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;
+  background:var(--ink);color:var(--paper);font-family:var(--font-body);font-size:21px;flex:0 0 auto;transform:rotate(-4deg)}
+h3{font-family:var(--font-head);font-weight:700;font-size:26px;margin:26px 0 6px;color:var(--blue)}
+p{margin:.55em 0}
+ul{margin:.45em 0;padding-left:24px}
+li{margin:.32em 0}
+li::marker{color:var(--margin-red)}
+b,strong{font-weight:700}
+.en{font-family:var(--font-label);font-size:.88em;color:var(--ink-soft);font-style:normal}
+
+.hl{background-image:linear-gradient(transparent 50%, var(--hl-y) 50%, var(--hl-y) 94%, transparent 94%);
+  background-repeat:no-repeat;background-size:0 100%;transition:background-size .85s cubic-bezier(.3,.9,.3,1)}
+.hlg{background-image:linear-gradient(transparent 50%, var(--hl-g) 50%, var(--hl-g) 94%, transparent 94%)}
+.hlp{background-image:linear-gradient(transparent 50%, var(--hl-p) 50%, var(--hl-p) 94%, transparent 94%)}
+.in .hl{background-size:100% 100%}
+
+/* ---------- boxes ---------- */
+.imp{position:relative;background:rgba(255,255,255,.72);border:1.6px solid var(--line);border-left:5px solid var(--red);
+  border-radius:5px;padding:15px 20px 15px 22px;margin:20px 0}
+.imp-t{font-family:var(--font-label);font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--red);margin:0 0 4px;display:flex;gap:8px;align-items:center}
+.imp.green{border-left-color:var(--green)}
+.imp.green .imp-t{color:var(--green)}
+.imp.blue{border-left-color:var(--blue)}
+.imp.blue .imp-t{color:var(--blue)}
+
+.sticky{background:#fff6bf;padding:16px 22px 18px;margin:24px 0;border-radius:2px;transform:rotate(-1.1deg);
+  box-shadow:2px 7px 16px rgba(80,60,20,.14);position:relative;transition:transform .3s ease}
+.sticky:hover{transform:rotate(0) translateY(-3px)}
+.sticky.alt{background:#e6f4e2;transform:rotate(.9deg)}
+.sticky.alt:hover{transform:rotate(0) translateY(-3px)}
+.sticky.alt2{background:#fde8ec;transform:rotate(-.6deg)}
+.sticky::before{content:"";position:absolute;top:-11px;left:50%;transform:translateX(-50%) rotate(-3deg);
+  width:88px;height:22px;background:rgba(255,255,255,.55);border:1px solid rgba(0,0,0,.05)}
+
+/* ---------- layers strip ---------- */
+.layers{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0 8px}
+@media(max-width:720px){.layers{grid-template-columns:repeat(2,1fr)}}
+.layer{background:rgba(255,255,255,.7);border-left:4px solid var(--blue);padding:10px 12px;border-radius:4px;font-size:17px;line-height:1.4}
+.layer:nth-child(1){border-left-color:var(--green)}
+.layer:nth-child(2){border-left-color:var(--blue)}
+.layer:nth-child(3){border-left-color:var(--amber)}
+.layer:nth-child(4){border-left-color:var(--red)}
+.layer b{display:block;font-size:18px}
+.layer span{color:var(--ink-soft);font-size:15px;font-family:var(--font-label)}
+
+/* ---------- table ---------- */
+.tablewrap{overflow-x:auto;margin:20px 0}
+table{width:100%;border-collapse:collapse;font-size:19px;background:rgba(255,255,255,.55);min-width:440px}
+th{text-align:left;font-family:var(--font-label);font-size:13px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink-soft);border-bottom:2.2px solid var(--ink);padding:8px 12px}
+td{border-bottom:1.4px dashed rgba(35,48,60,.28);padding:9px 12px;vertical-align:top}
+tbody tr:nth-child(even) td{background:rgba(255,255,255,.5)}
+tbody tr:hover td{background:rgba(255,222,89,.16)}
+@media(max-width:640px){
+  h2{display:block}
+  h2 .num{float:left;margin:4px 12px 0 0}
+  h2::after{content:"";display:block;clear:both}
+  table{min-width:0;width:100%;font-size:15.5px;line-height:1.45}
+  td,th{overflow-wrap:break-word}
+  td:first-child,th:first-child{min-width:92px}
+  th{padding:6px 8px}
+  td{padding:7px 8px}
+}
+
+/* ---------- flow ---------- */
+.flow{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:20px 0;font-size:16px;line-height:1.35}
+.fitem{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.fstep{background:rgba(255,255,255,.85);border:1.5px solid var(--line);border-radius:15px;padding:4px 12px;white-space:nowrap}
+.fstep.k{background:rgba(255,222,89,.45);border-color:rgba(181,125,0,.5)}
+.fstep.g{background:rgba(150,215,150,.32);border-color:rgba(47,122,79,.45)}
+.farrow{color:var(--margin-red);font-size:17px}
+
+/* ---------- doodles ---------- */
+.doodle{background:rgba(255,255,255,.62);border:1.6px dashed var(--line);border-radius:8px;padding:12px 12px 8px;margin:24px 0}
+.doodle svg{width:100%;height:auto;display:block}
+.cap{font-size:15.5px;color:var(--ink-soft);text-align:center;margin:8px 0 4px;font-family:var(--font-label)}
+.doodle text{font-family:var(--font-label);font-size:13px;fill:var(--ink-soft)}
+.doodle text.k{fill:var(--ink);font-size:14px}
+.doodle .ink{fill:none;stroke:var(--ink);stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+.doodle .soft{fill:none;stroke:rgba(35,48,60,.5);stroke-width:1.4;stroke-linecap:round}
+.doodle .green{stroke:var(--green)}
+.doodle .blue{stroke:var(--blue)}
+.doodle .red{stroke:var(--red)}
+.doodle .fillp{fill:rgba(255,222,89,.35);stroke:var(--ink);stroke-width:2}
+.doodle .fillg{fill:rgba(150,215,150,.35);stroke:var(--green);stroke-width:2}
+.doodle .fillb{fill:rgba(31,95,139,.13);stroke:var(--blue);stroke-width:2}
+.doodle .fillr{fill:rgba(220,122,114,.22);stroke:var(--red);stroke-width:2}
+.doodle .leader{stroke:rgba(35,48,60,.45);stroke-width:1;fill:none}
+.doodle .draw{stroke-dasharray:1600;stroke-dashoffset:1600}
+.doodle.in .draw{animation:draw 1.5s cubic-bezier(.4,.7,.3,1) forwards}
+.doodle .lbl{opacity:0}
+.doodle.in .lbl{animation:fadeIn .55s .8s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fadeIn{to{opacity:1}}
+
+/* ---------- reveal ---------- */
+.reveal{opacity:0;transform:translateY(18px)}
+.reveal.in{animation:fadeUp .62s cubic-bezier(.2,.8,.3,1) forwards;animation-delay:var(--d,0s)}
+@keyframes fadeUp{to{opacity:1;transform:none}}
+
+.foot{text-align:center;margin:64px 0 0;font-family:var(--font-head);font-size:26px;color:var(--ink-soft);line-height:1.5}
+.foot .big{font-size:34px;color:var(--ink)}
+.rule{height:2px;background:var(--line);border:0;margin:44px 0}
+
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+  .doodle .draw{stroke-dashoffset:0}
+  .doodle .lbl{opacity:1}
+  .in .hl,.hl{background-size:100% 100%}
+  h1 .swash::after{transform:scaleX(1)}
+}
+@media print{
+  .progress{display:none}
+  body{background:#fff}
+  .reveal{opacity:1;transform:none}
+  .doodle .draw{stroke-dashoffset:0}
+  .doodle .lbl{opacity:1}
+  .hl{background-size:100% 100%}
+  section{break-inside:avoid}
+}
+
+@media(max-width:640px){
+  .doodle.wide{overflow-x:auto;padding-bottom:4px}
+  .doodle.wide svg{min-width:600px}
+}
+/* --- shared components --- */
+.nw{white-space:nowrap}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:20px 0}
+.card{background:rgba(255,255,255,.72);border:1.5px solid var(--line);border-radius:8px;padding:14px 16px}
+.card h4{font-family:var(--font-head);font-size:22px;margin:0 0 6px;color:var(--blue);line-height:1.2}
+.card ul{margin:0;padding-left:18px;font-size:17.5px;line-height:1.5}
+.formula{background:rgba(255,255,255,.8);border:1.8px dashed rgba(35,48,60,.35);border-radius:10px;
+  padding:16px 20px;margin:22px 0;text-align:center;transform:rotate(-.3deg)}
+.formula .f1{display:block;font-family:var(--font-head);font-size:32px;line-height:1.2;color:var(--ink)}
+.formula .f2{display:block;font-family:var(--font-label);font-size:14.5px;color:var(--ink-soft);margin-top:6px}
+/* --- chapter 11 --- */
+.doodle text.tt{font-size:14px;fill:var(--ink);font-weight:600;font-family:var(--font-label)}
+.doodle text.st{font-size:12px;fill:var(--ink-soft);font-family:var(--font-label)}
+.doodle .ink{stroke:var(--ink);stroke-width:2.2;fill:none}
+.doodle .axis{stroke:var(--ink-soft);stroke-width:2;fill:none}
+.doodle .jcurve{stroke:var(--red);stroke-width:3.4;fill:none;stroke-linecap:round}
+.doodle .scurve{stroke:var(--blue);stroke-width:3.4;fill:none;stroke-linecap:round}
+.doodle .dash{stroke:var(--ink-soft);stroke-width:1.6;fill:none;stroke-dasharray:7 6}
+.doodle .bar{fill:rgba(31,95,139,.28);stroke:var(--blue);stroke-width:1.6}
+.doodle .s1{stroke:var(--blue);stroke-width:3.4;fill:none;stroke-linecap:round}
+.doodle .s2{stroke:var(--green);stroke-width:3.4;fill:none;stroke-linecap:round}
+.doodle .s3{stroke:var(--red);stroke-width:3.4;fill:none;stroke-linecap:round}
+</style>
+</head>
+<body>
+<div class='progress' id='prog'></div>
+<div class='wrap'>
+
+<header class="head reveal">
+  <div class="tape"></div><div class="tape tape-r"></div>
+  <p class="kicker">CBSE &middot; Class 12 Biology &middot; Chapter 11</p>
+  <h1>Organisms and<br><span class="swash">Populations</span></h1>
+  <p class="sub">Handwritten notes &mdash; how a single organism survives, and how a crowd behaves.</p>
+  <div class="chips">
+    <span class="chip">NCERT based</span>
+    <span class="chip">3 graphs</span>
+    <span class="chip">Interactions table</span>
+    <span class="chip">Full chapter</span>
+  </div>
+</header>
+
+<nav class="toc reveal">
+  <p class="toc-title">What is inside</p>
+  <ol>
+    <li><a href="#s1">Organism and environment</a></li>
+    <li><a href="#s2">Adaptations</a></li>
+    <li><a href="#s3">Population attributes</a></li>
+    <li><a href="#s4">Population growth</a></li>
+    <li><a href="#s5">Life tables and survivorship</a></li>
+    <li><a href="#s6">Population interactions</a></li>
+    <li><a href="#s7">Quick revision + exam traps</a></li>
+  </ol>
+</nav>
+
+<!-- ============ 1 ============ -->
+<section id="s1" class="reveal">
+  <h2><span class="num">1</span><span class="hl">Organism and environment</span></h2>
+  <p>Every organism lives inside a habitat and is shaped by <b>abiotic factors</b>. Change the factor, and the organism must respond.</p>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Factor</th><th>Why it matters</th></tr></thead>
+      <tbody>
+        <tr><td><b>Temperature</b></td><td>Controls enzyme activity; the single most important factor</td></tr>
+        <tr><td><b>Water</b></td><td>Needed for all metabolism; too little or too much is a stress</td></tr>
+        <tr><td><b>Light</b></td><td>Photosynthesis, flowering, and when animals forage</td></tr>
+        <tr><td><b>Soil</b></td><td>Its particles, pH and water-holding capacity decide what can grow</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Four ways to answer a stress</h3>
+  <div class="cards">
+    <div class="card">
+      <h4>Regulate</h4>
+      <ul>
+        <li>Keep the body constant (homeostasis)</li>
+        <li>Mammals: sweat, shiver</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Conform</h4>
+      <ul>
+        <li>Body changes with the surroundings</li>
+        <li>Most invertebrates, fish, amphibians</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Migrate</h4>
+      <ul>
+        <li>Move away for the bad season</li>
+        <li>Birds flying to warmer places</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Suspend</h4>
+      <ul>
+        <li>Slow down and wait</li>
+        <li>Hibernation, aestivation, spores, seeds</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="imp">
+    <p class="imp-t">&#9733; One line to remember</p>
+    <p><b>Regulators</b> keep a constant internal state; <b>conformers</b> let the environment decide. Conformers survive because they are cheap to run &mdash; but they cannot live everywhere.</p>
+  </div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section id="s2" class="reveal">
+  <h2><span class="num">2</span><span class="hl">Adaptations</span></h2>
+
+  <h3>Water &mdash; the desert problem</h3>
+  <ul>
+    <li><b>Kangaroo rat</b> never drinks. It gets water by <b>oxidising its own fat</b>, passes very concentrated urine, and does not sweat.</li>
+    <li><b>Desert plants</b> have a thick cuticle, sunken stomata, and use <b>CAM</b> &mdash; stomata open at night, so water is not lost in the day.</li>
+  </ul>
+
+  <h3>Temperature</h3>
+  <ul>
+    <li><b>Endotherms</b> make their own heat; <b>ectotherms</b> depend on the sun.</li>
+    <li>Cold-climate mammals tend to be larger and rounder (small surface area compared with volume) &mdash; less heat lost.</li>
+  </ul>
+
+  <h3>High altitude</h3>
+  <p>At high mountains the air is thin. The body compensates by <b>making more red blood cells</b>, <b>breathing faster</b>, and <b>reducing haemoglobin's binding affinity</b> so oxygen is released to tissues more easily.</p>
+
+  <div class="sticky">
+    <b>Adaptation is not a choice.</b> It is a heritable feature that already existed in some individuals, and natural selection made it common over generations.
+  </div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section id="s3" class="reveal">
+  <h2><span class="num">3</span><span class="hl">Population attributes</span></h2>
+  <p>A <b>population</b> is a group of individuals of the same species living in a given area, able to interbreed. It has properties an individual does not.</p>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Attribute</th><th>Meaning</th></tr></thead>
+      <tbody>
+        <tr><td><b>Population density (N)</b></td><td>Number of individuals per unit area or volume; measured by counting or by sampling (quadrats, mark&ndash;recapture)</td></tr>
+        <tr><td><b>Birth rate</b></td><td>New individuals added by reproduction</td></tr>
+        <tr><td><b>Death rate</b></td><td>Individuals lost</td></tr>
+        <tr><td><b>Sex ratio</b></td><td>Number of females per thousand males</td></tr>
+        <tr><td><b>Age distribution</b></td><td>Proportion in pre-reproductive, reproductive and post-reproductive ages</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="imp blue">
+    <p class="imp-t">Why the age pyramid matters</p>
+    <p>A <b>wide base</b> means many young people who will soon reproduce &mdash; the population will grow. A <b>narrow base</b> means the population will shrink. The shape predicts the future.</p>
+  </div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section id="s4" class="reveal">
+  <h2><span class="num">4</span><span class="hl">Population growth</span></h2>
+  <p>Population size changes with births, deaths, immigration and emigration. Two models describe the pattern:</p>
+
+  <div class="formula">
+    <span class="f1">N<sub>t</sub> = N<sub>0</sub> e<sup>rt</sup></span>
+    <span class="f2">exponential: dN/dt = rN &nbsp;&middot;&nbsp; logistic: dN/dt = rN(K&minus;N)/K</span>
+  </div>
+
+  
+<div class="doodle wide">
+<svg viewBox="0 0 720 430" role="img" aria-label="exponential and logistic population growth curves">
+  <path class="ink" d="M80,350 L670,350"/>
+  <path class="ink" d="M80,350 L80,70"/>
+  <path class="axis" d="M80,350 L668,350"/>
+  <path class="axis" d="M80,350 L80,72"/>
+  <text x="656" y="68" text-anchor="end" class="st">K = carrying capacity</text>
+  <text x="370" y="390" text-anchor="middle" class="st">time</text>
+  <text x="28" y="215" text-anchor="middle" transform="rotate(-90 28 215)" class="st">population density (N)</text>
+  <path class="jcurve draw" d="M80.0,341.9 L85.8,341.3 L91.6,340.6 L97.4,339.9 L103.2,339.1 L109.0,338.2 L114.8,337.3 L120.6,336.3 L126.4,335.2 L132.2,334.1 L138.0,332.9 L143.8,331.5 L149.6,330.1 L155.4,328.5 L161.2,326.9 L167.0,325.1 L172.8,323.1 L178.6,321.0 L184.4,318.8 L190.2,316.3 L196.0,313.7 L201.8,310.9 L207.6,307.8 L213.4,304.5 L219.2,301.0 L225.0,297.2 L230.8,293.1 L236.6,288.6 L242.4,283.9 L248.2,278.7 L254.0,273.1 L259.8,267.2 L265.6,260.7 L271.4,253.8 L277.2,246.3 L283.0,238.2 L288.8,229.5 L294.6,220.1 L300.4,210.0 L306.2,199.1 L312.0,187.3 L317.8,174.6 L323.6,161.0 L329.4,146.3 L335.2,130.4 L341.0,113.3 L346.8,94.8 L352.6,75.0 L358.4,74.6"/>
+  <path class="scurve draw" d="M80.0,344.0 L85.8,343.4 L91.6,342.8 L97.4,342.2 L103.2,341.4 L109.0,340.7 L114.8,339.8 L120.6,338.9 L126.4,337.9 L132.2,336.8 L138.0,335.6 L143.8,334.4 L149.6,333.0 L155.4,331.5 L161.2,329.9 L167.0,328.2 L172.8,326.3 L178.6,324.3 L184.4,322.1 L190.2,319.7 L196.0,317.2 L201.8,314.6 L207.6,311.7 L213.4,308.6 L219.2,305.4 L225.0,301.9 L230.8,298.3 L236.6,294.4 L242.4,290.3 L248.2,286.0 L254.0,281.6 L259.8,276.9 L265.6,272.0 L271.4,266.9 L277.2,261.6 L283.0,256.2 L288.8,250.6 L294.6,244.9 L300.4,239.0 L306.2,233.1 L312.0,227.1 L317.8,221.1 L323.6,215.0 L329.4,208.9 L335.2,202.9 L341.0,196.9 L346.8,191.0 L352.6,185.1 L358.4,179.4 L364.2,173.8 L370.0,168.4 L375.8,163.1 L381.6,158.0 L387.4,153.1 L393.2,148.4 L399.0,144.0 L404.8,139.7 L410.6,135.6 L416.4,131.7 L422.2,128.1 L428.0,124.6 L433.8,121.4 L439.6,118.3 L445.4,115.4 L451.2,112.8 L457.0,110.3 L462.8,107.9 L468.6,105.7 L474.4,103.7 L480.2,101.8 L486.0,100.1 L491.8,98.5 L497.6,97.0 L503.4,95.6 L509.2,94.4 L515.0,93.2 L520.8,92.1 L526.6,91.1 L532.4,90.2 L538.2,89.3 L544.0,88.6 L549.8,87.8 L555.6,87.2 L561.4,86.6 L567.2,86.0 L573.0,85.5 L578.8,85.1 L584.6,84.6 L590.4,84.2 L596.2,83.9 L602.0,83.5 L607.8,83.2 L613.6,83.0 L619.4,82.7 L625.2,82.5 L631.0,82.3 L636.8,82.1 L642.6,81.9 L648.4,81.7 L654.2,81.6 L660.0,81.5"/>
+  <path class="dash draw" d="M80,80 L660,80"/>
+  <g class="lbl">
+    <text x="470" y="96" class="tt">J-shaped (exponential)</text>
+    <text x="470" y="118" class="st">no limit — keeps rising</text>
+    <text x="430" y="250" class="tt">S-shaped (logistic)</text>
+    <text x="430" y="272" class="st">levels off at K</text>
+  </g>
+</svg>
+<p class="cap">Fig 1 — Two growth models: one with no limit, one that respects resources.</p>
+</div>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th></th><th>Exponential (J-shaped)</th><th>Logistic (S-shaped)</th></tr></thead>
+      <tbody>
+        <tr><td>Assumes</td><td>Unlimited resources</td><td>Resources are limited</td></tr>
+        <tr><td>Shape</td><td>Keeps rising faster and faster</td><td>Levels off at K</td></tr>
+        <tr><td>Used for</td><td>Bacteria in a fresh culture; a new invader</td><td>Most real populations</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="imp">
+    <p class="imp-t">&#9733; Must remember</p>
+    <p><b>r</b> = intrinsic rate of natural increase (per head). <b>K</b> = carrying capacity &mdash; the most individuals the habitat can support. <b>Exponential growth has no K; logistic does.</b></p>
+  </div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section id="s5" class="reveal">
+  <h2><span class="num">5</span><span class="hl">Life tables and survivorship</span></h2>
+  <p>A <b>life table</b> records how many individuals survive to each age. Plot the survivors against age and you get a <b>survivorship curve</b>.</p>
+
+  
+<div class="doodle wide">
+<svg viewBox="0 0 680 410" role="img" aria-label="three survivorship curves">
+  <path class="axis" d="M90,340 L622,340"/>
+  <path class="axis" d="M90,340 L90,80"/>
+  <path class="s1 draw" d="M90.0,95.0 L350.0,102.5 L480.0,127.5 L558.0,202.5 L610.0,320.0"/>
+  <path class="s2 draw" d="M90.0,95.0 L220.0,160.0 L350.0,215.0 L480.0,265.0 L610.0,320.0"/>
+  <path class="s3 draw" d="M90.0,95.0 L121.2,265.0 L194.0,310.0 L350.0,322.5 L610.0,330.0"/>
+  <g class="lbl">
+    <text x="350" y="380" class="st">age</text>
+    <text x="36" y="215" text-anchor="middle" transform="rotate(-90 36 215)" class="st">survivors</text>
+    <text x="430" y="92" class="tt">Type I — human</text>
+    <text x="340" y="275" class="tt">Type II — bird</text>
+    <text x="136" y="265" class="tt">Type III — oyster</text>
+  </g>
+</svg>
+<p class="cap">Fig 3 — Survivorship curves: when in life does death hit hardest?</p>
+</div>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Type</th><th>Pattern</th><th>Example</th></tr></thead>
+      <tbody>
+        <tr><td><b>Type I</b></td><td>Survive well, then die mostly in old age</td><td>Human, large mammals</td></tr>
+        <tr><td><b>Type II</b></td><td>Death rate roughly constant at every age</td><td>Birds, some rodents</td></tr>
+        <tr><td><b>Type III</b></td><td>Very high death of the young, then a flat line</td><td>Oyster, fish, most insects</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  
+<div class="doodle wide">
+<svg viewBox="0 0 740 420" role="img" aria-label="three age pyramids: expanding, stable and declining">
+  <rect class="bar draw" x="66" y="304" width="148" height="26" rx="4"/><rect class="bar draw" x="77" y="270" width="126" height="26" rx="4"/><rect class="bar draw" x="88" y="236" width="104" height="26" rx="4"/><rect class="bar draw" x="99" y="202" width="82" height="26" rx="4"/><rect class="bar draw" x="110" y="168" width="60" height="26" rx="4"/><rect class="bar draw" x="324" y="304" width="92" height="26" rx="4"/><rect class="bar draw" x="316" y="270" width="108" height="26" rx="4"/><rect class="bar draw" x="316" y="236" width="108" height="26" rx="4"/><rect class="bar draw" x="324" y="202" width="92" height="26" rx="4"/><rect class="bar draw" x="334" y="168" width="72" height="26" rx="4"/><rect class="bar draw" x="566" y="304" width="68" height="26" rx="4"/><rect class="bar draw" x="557" y="270" width="86" height="26" rx="4"/><rect class="bar draw" x="548" y="236" width="104" height="26" rx="4"/><rect class="bar draw" x="539" y="202" width="122" height="26" rx="4"/><rect class="bar draw" x="530" y="168" width="140" height="26" rx="4"/>
+  <path class="axis" d="M40,336 L700,336"/>
+  <g class="lbl">
+    <text x="140" y="372" text-anchor="middle" class="tt">Expanding</text>
+    <text x="140" y="394" text-anchor="middle" class="st">wide base — growing</text>
+    <text x="370" y="372" text-anchor="middle" class="tt">Stable</text>
+    <text x="370" y="394" text-anchor="middle" class="st">bell shape — steady</text>
+    <text x="600" y="372" text-anchor="middle" class="tt">Declining</text>
+    <text x="600" y="394" text-anchor="middle" class="st">narrow base — shrinking</text>
+  </g>
+</svg>
+<p class="cap">Fig 2 — Age pyramids: the shape of the base tells you where the population is going.</p>
+</div>
+</section>
+
+<!-- ============ 6 ============ -->
+<section id="s6" class="reveal">
+  <h2><span class="num">6</span><span class="hl">Population interactions</span></h2>
+  <p>Species rarely live alone. The signs show who gains (+) and who loses (&minus;).</p>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Interaction</th><th>Signs</th><th>Example</th></tr></thead>
+      <tbody>
+        <tr><td><b>Mutualism</b></td><td>+, +</td><td>Lichen (alga + fungus), mycorrhiza, fig and its wasp</td></tr>
+        <tr><td><b>Competition</b></td><td>&minus;, &minus;</td><td>Two <i>Paramecium</i> species; weeds in a field</td></tr>
+        <tr><td><b>Predation</b></td><td>+, &minus;</td><td>Lion and deer; herbivory is also predation</td></tr>
+        <tr><td><b>Parasitism</b></td><td>+, &minus;</td><td><i>Cuscuta</i> on a host plant; ticks, lice, <i>Plasmodium</i></td></tr>
+        <tr><td><b>Commensalism</b></td><td>+, 0</td><td>Sea anemone and clownfish; cattle egret and cattle</td></tr>
+        <tr><td><b>Amensalism</b></td><td>&minus;, 0</td><td><i>Penicillium</i> killing bacteria; cattle trampling grass</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Three stories worth remembering</h3>
+  <ul>
+    <li><b>Gause's competitive exclusion</b> &mdash; two species competing for the same resource cannot coexist forever; the weaker one is eliminated.</li>
+    <li><b>Resource partitioning</b> &mdash; MacArthur's warblers avoid competition by feeding in different parts of the same tree.</li>
+    <li><b>Chemical defence</b> &mdash; <i>Calotropis</i> makes cardiac glycosides; the monarch butterfly stores the toxin and becomes unpalatable to predators.</li>
+  </ul>
+
+  <div class="sticky alt">
+    <b>Predation is not always bad.</b> Removing a predator can let a herbivore explode, and biological control uses this: the cactus moth controlled prickly pear in Australia.
+  </div>
+</section>
+
+<!-- ============ 7 ============ -->
+<section id="s7" class="reveal">
+  <h2><span class="num">7</span><span class="hl">Quick revision + exam traps</span></h2>
+
+  <h3>One table for the whole chapter</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+      <tbody>
+        <tr><td>Regulate / conform / migrate / suspend</td><td>Four responses to abiotic stress</td></tr>
+        <tr><td>Population density (N)</td><td>Individuals per unit area or volume</td></tr>
+        <tr><td>r</td><td>Intrinsic rate of natural increase</td></tr>
+        <tr><td>K</td><td>Carrying capacity</td></tr>
+        <tr><td>Type I / II / III</td><td>Survivorship curves</td></tr>
+        <tr><td>6 interactions</td><td>Mutualism, competition, predation, parasitism, commensalism, amensalism</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Traps that cost marks</h3>
+  <ul>
+    <li><b>Exponential has no K</b>; logistic levels off at K.</li>
+    <li><b>r</b> is per individual; <b>N</b> is total number.</li>
+    <li><b>Type III</b> = high death of the young (oyster), not the human pattern.</li>
+    <li>Competition is <b>(&minus;, &minus;)</b>; amensalism is <b>(&minus;, 0)</b>.</li>
+    <li><b>Cattle egret</b> = commensalism, not parasitism.</li>
+    <li><b><i>Cuscuta</i></b> is a parasite, not a mutualist.</li>
+    <li>Herbivory counts as <b>predation</b>.</li>
+    <li>An age pyramid with a <b>wide base</b> means growth, not decline.</li>
+  </ul>
+
+  <h3>The whole chapter in one line</h3>
+  <div class="flow">
+    <span class="fstep">Abiotic stress</span><span class="fitem"><span class="farrow">&rarr;</span><span class="fstep">Adaptation</span></span><span class="fitem"><span class="farrow">&rarr;</span><span class="fstep">Population attributes</span></span><span class="fitem"><span class="farrow">&rarr;</span><span class="fstep">Growth models</span></span><span class="fitem"><span class="farrow">&rarr;</span><span class="fstep g">Interactions</span></span>
+  </div>
+</section>
+
+<hr class="rule">
+<p class="foot">
+  <span class="big">Draw the J and S curves once from memory.</span><br>
+  If you can also label K and explain the six interactions with one example each, this chapter is done.
+</p>
+
+</div>
+
+<script>
+(function(){
+  var p=document.getElementById('prog');
+  function onScroll(){
+    var h=document.documentElement;
+    var max=h.scrollHeight-h.clientHeight;
+    var v=max>0?(h.scrollTop||document.body.scrollTop)/max*100:0;
+    p.style.width=v.toFixed(2)+'%';
+  }
+  document.addEventListener('scroll',onScroll,{passive:true});
+  onScroll();
+  var els=document.querySelectorAll('.reveal,.doodle');
+  if(!('IntersectionObserver' in window)){
+    els.forEach(function(e){e.classList.add('in')});
+    return;
+  }
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}
+    });
+  },{threshold:0.12,rootMargin:'0px 0px -40px 0px'});
+  els.forEach(function(e){io.observe(e)});
+})();
+</script>
+
+</body>
+</html>

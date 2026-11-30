@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='UTF-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<title>Evolution - Class 12 Biology Notes (Chapter 6)</title>
+<link href='https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Patrick+Hand&family=Architects+Daughter&family=Kalam:wght@300;400;700&display=swap' rel='stylesheet'>
+<style>
+:root{
+  --paper:#fdf8ec;
+  --paper-2:#f6edd8;
+  --ink:#23303c;
+  --ink-soft:#5b6976;
+  --line:rgba(35,48,60,.22);
+  --margin-red:#dc7a72;
+  --blue:#1f5f8b;
+  --green:#2f7a4f;
+  --red:#c0392b;
+  --amber:#b57d00;
+  --hl-y:rgba(255,222,89,.62);
+  --hl-g:rgba(150,215,150,.55);
+  --hl-p:rgba(255,170,185,.5);
+  --font-body:'Patrick Hand','Segoe Print','Bradley Hand','Comic Sans MS',cursive;
+  --font-head:'Caveat','Segoe Print','Bradley Hand','Comic Sans MS',cursive;
+  --font-label:'Architects Daughter','Patrick Hand','Segoe Print',cursive;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  color:var(--ink);
+  font-family:var(--font-body);
+  font-size:20px;
+  line-height:1.62;
+  background-color:var(--paper);
+  background-image:
+    radial-gradient(circle at 16% 6%, rgba(255,255,255,.8), transparent 42%),
+    radial-gradient(circle at 86% 94%, rgba(238,222,190,.65), transparent 48%),
+    repeating-linear-gradient(0deg, rgba(120,90,40,.018) 0 1px, transparent 1px 3px);
+  -webkit-font-smoothing:antialiased;
+}
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--margin-red);z-index:60;transition:width .12s linear}
+
+.wrap{max-width:960px;margin:0 auto;padding:66px 22px 100px;position:relative}
+@media(min-width:860px){
+  .wrap{padding:70px 46px 110px 96px}
+  .wrap::before{content:"";position:absolute;top:0;bottom:0;left:66px;width:1px;background:var(--margin-red);opacity:.45}
+}
+
+/* ---------- header ---------- */
+.head{position:relative;padding-bottom:24px;margin-bottom:36px;border-bottom:2px solid var(--line)}
+.tape{position:absolute;width:118px;height:30px;top:-30px;left:6px;transform:rotate(-6deg);
+  background:rgba(255,236,160,.8);border-left:1px dashed rgba(0,0,0,.07);border-right:1px dashed rgba(0,0,0,.07);
+  box-shadow:0 2px 4px rgba(80,60,20,.08)}
+.tape-r{left:auto;right:10px;transform:rotate(5deg);background:rgba(200,232,205,.8)}
+.kicker{font-family:var(--font-label);font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft);margin:0 0 6px}
+h1{font-family:var(--font-head);font-weight:700;font-size:clamp(42px,7.6vw,70px);line-height:1.04;margin:0 0 10px;letter-spacing:.4px}
+h1 .swash{position:relative;display:inline-block}
+h1 .swash::after{content:"";position:absolute;left:-2%;right:-2%;bottom:2px;height:10px;border-radius:6px;
+  background:var(--hl-y);transform:scaleX(0);transform-origin:left;animation:sweep .9s .5s cubic-bezier(.3,.9,.3,1) forwards;z-index:-1}
+@keyframes sweep{to{transform:scaleX(1)}}
+.sub{font-size:21px;color:var(--ink-soft);margin:.35em 0 1.1em}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{border:1.6px solid var(--ink);border-radius:20px;padding:2px 15px;font-size:16px;background:rgba(255,255,255,.65)}
+
+/* ---------- toc ---------- */
+.toc{border:1.6px dashed var(--line);border-radius:8px;padding:18px 24px 16px;margin:0 0 50px;background:rgba(255,255,255,.55);transform:rotate(-.35deg)}
+.toc-title{font-family:var(--font-head);font-size:27px;margin:0 0 6px}
+.toc ol{margin:0;padding-left:20px;columns:2;column-gap:38px}
+@media(max-width:680px){.toc ol{columns:1}}
+.toc li{margin:.18em 0}
+.toc a{color:var(--blue);text-decoration:none;border-bottom:1.5px solid transparent}
+.toc a:hover{border-bottom-color:var(--blue)}
+
+/* ---------- sections ---------- */
+section{margin:0 0 56px;scroll-margin-top:20px}
+h2{font-family:var(--font-head);font-weight:700;font-size:clamp(29px,4.2vw,41px);line-height:1.16;margin:0 0 14px;display:flex;gap:14px;align-items:flex-start;flex-wrap:nowrap}
+h2 .hl{flex:0 1 auto;min-width:0}
+.num{margin-top:6px}
+.num{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;
+  background:var(--ink);color:var(--paper);font-family:var(--font-body);font-size:21px;flex:0 0 auto;transform:rotate(-4deg)}
+h3{font-family:var(--font-head);font-weight:700;font-size:26px;margin:26px 0 6px;color:var(--blue)}
+p{margin:.55em 0}
+ul{margin:.45em 0;padding-left:24px}
+li{margin:.32em 0}
+li::marker{color:var(--margin-red)}
+b,strong{font-weight:700}
+.en{font-family:var(--font-label);font-size:.88em;color:var(--ink-soft);font-style:normal}
+
+.hl{background-image:linear-gradient(transparent 50%, var(--hl-y) 50%, var(--hl-y) 94%, transparent 94%);
+  background-repeat:no-repeat;background-size:0 100%;transition:background-size .85s cubic-bezier(.3,.9,.3,1)}
+.hlg{background-image:linear-gradient(transparent 50%, var(--hl-g) 50%, var(--hl-g) 94%, transparent 94%)}
+.hlp{background-image:linear-gradient(transparent 50%, var(--hl-p) 50%, var(--hl-p) 94%, transparent 94%)}
+.in .hl{background-size:100% 100%}
+
+/* ---------- boxes ---------- */
+.imp{position:relative;background:rgba(255,255,255,.72);border:1.6px solid var(--line);border-left:5px solid var(--red);
+  border-radius:5px;padding:15px 20px 15px 22px;margin:20px 0}
+.imp-t{font-family:var(--font-label);font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--red);margin:0 0 4px;display:flex;gap:8px;align-items:center}
+.imp.green{border-left-color:var(--green)}
+.imp.green .imp-t{color:var(--green)}
+.imp.blue{border-left-color:var(--blue)}
+.imp.blue .imp-t{color:var(--blue)}
+
+.sticky{background:#fff6bf;padding:16px 22px 18px;margin:24px 0;border-radius:2px;transform:rotate(-1.1deg);
+  box-shadow:2px 7px 16px rgba(80,60,20,.14);position:relative;transition:transform .3s ease}
+.sticky:hover{transform:rotate(0) translateY(-3px)}
+.sticky.alt{background:#e6f4e2;transform:rotate(.9deg)}
+.sticky.alt:hover{transform:rotate(0) translateY(-3px)}
+.sticky.alt2{background:#fde8ec;transform:rotate(-.6deg)}
+.sticky::before{content:"";position:absolute;top:-11px;left:50%;transform:translateX(-50%) rotate(-3deg);
+  width:88px;height:22px;background:rgba(255,255,255,.55);border:1px solid rgba(0,0,0,.05)}
+
+/* ---------- layers strip ---------- */
+.layers{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0 8px}
+@media(max-width:720px){.layers{grid-template-columns:repeat(2,1fr)}}
+.layer{background:rgba(255,255,255,.7);border-left:4px solid var(--blue);padding:10px 12px;border-radius:4px;font-size:17px;line-height:1.4}
+.layer:nth-child(1){border-left-color:var(--green)}
+.layer:nth-child(2){border-left-color:var(--blue)}
+.layer:nth-child(3){border-left-color:var(--amber)}
+.layer:nth-child(4){border-left-color:var(--red)}
+.layer b{display:block;font-size:18px}
+.layer span{color:var(--ink-soft);font-size:15px;font-family:var(--font-label)}
+
+/* ---------- table ---------- */
+.tablewrap{overflow-x:auto;margin:20px 0}
+table{width:100%;border-collapse:collapse;font-size:19px;background:rgba(255,255,255,.55);min-width:440px}
+th{text-align:left;font-family:var(--font-label);font-size:13px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink-soft);border-bottom:2.2px solid var(--ink);padding:8px 12px}
+td{border-bottom:1.4px dashed rgba(35,48,60,.28);padding:9px 12px;vertical-align:top}
+tbody tr:nth-child(even) td{background:rgba(255,255,255,.5)}
+tbody tr:hover td{background:rgba(255,222,89,.16)}
+@media(max-width:640px){
+  h2{display:block}
+  h2 .num{float:left;margin:4px 12px 0 0}
+  h2::after{content:"";display:block;clear:both}
+  table{min-width:0;width:100%;font-size:15.5px;line-height:1.45}
+  th{padding:6px 8px}
+  td{padding:7px 8px}
+}
+
+/* ---------- flow ---------- */
+.flow{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:20px 0;font-size:16px;line-height:1.35}
+.fitem{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.fstep{background:rgba(255,255,255,.85);border:1.5px solid var(--line);border-radius:15px;padding:4px 12px;white-space:nowrap}
+.fstep.k{background:rgba(255,222,89,.45);border-color:rgba(181,125,0,.5)}
+.fstep.g{background:rgba(150,215,150,.32);border-color:rgba(47,122,79,.45)}
+.farrow{color:var(--margin-red);font-size:17px}
+
+/* ---------- doodles ---------- */
+.doodle{background:rgba(255,255,255,.62);border:1.6px dashed var(--line);border-radius:8px;padding:12px 12px 8px;margin:24px 0}
+.doodle svg{width:100%;height:auto;display:block}
+.cap{font-size:15.5px;color:var(--ink-soft);text-align:center;margin:8px 0 4px;font-family:var(--font-label)}
+.doodle text{font-family:var(--font-label);font-size:13px;fill:var(--ink-soft)}
+.doodle text.k{fill:var(--ink);font-size:14px}
+.doodle .ink{fill:none;stroke:var(--ink);stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+.doodle .soft{fill:none;stroke:rgba(35,48,60,.5);stroke-width:1.4;stroke-linecap:round}
+.doodle .green{stroke:var(--green)}
+.doodle .blue{stroke:var(--blue)}
+.doodle .red{stroke:var(--red)}
+.doodle .fillp{fill:rgba(255,222,89,.35);stroke:var(--ink);stroke-width:2}
+.doodle .fillg{fill:rgba(150,215,150,.35);stroke:var(--green);stroke-width:2}
+.doodle .fillb{fill:rgba(31,95,139,.13);stroke:var(--blue);stroke-width:2}
+.doodle .fillr{fill:rgba(220,122,114,.22);stroke:var(--red);stroke-width:2}
+.doodle .leader{stroke:rgba(35,48,60,.45);stroke-width:1;fill:none}
+.doodle .draw{stroke-dasharray:1600;stroke-dashoffset:1600}
+.doodle.in .draw{animation:draw 1.5s cubic-bezier(.4,.7,.3,1) forwards}
+.doodle .lbl{opacity:0}
+.doodle.in .lbl{animation:fadeIn .55s .8s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fadeIn{to{opacity:1}}
+
+/* ---------- reveal ---------- */
+.reveal{opacity:0;transform:translateY(18px)}
+.reveal.in{animation:fadeUp .62s cubic-bezier(.2,.8,.3,1) forwards;animation-delay:var(--d,0s)}
+@keyframes fadeUp{to{opacity:1;transform:none}}
+
+.foot{text-align:center;margin:64px 0 0;font-family:var(--font-head);font-size:26px;color:var(--ink-soft);line-height:1.5}
+.foot .big{font-size:34px;color:var(--ink)}
+.rule{height:2px;background:var(--line);border:0;margin:44px 0}
+
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+  .doodle .draw{stroke-dashoffset:0}
+  .doodle .lbl{opacity:1}
+  .in .hl,.hl{background-size:100% 100%}
+  h1 .swash::after{transform:scaleX(1)}
+}
+@media print{
+  .progress{display:none}
+  body{background:#fff}
+  .reveal{opacity:1;transform:none}
+  .doodle .draw{stroke-dashoffset:0}
+  .doodle .lbl{opacity:1}
+  .hl{background-size:100% 100%}
+  section{break-inside:avoid}
+}
+
+@media(max-width:640px){
+  .doodle.wide{overflow-x:auto;padding-bottom:4px}
+  .doodle.wide svg{min-width:600px}
+}
+/* --- shared components --- */
+.nw{white-space:nowrap}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:20px 0}
+.card{background:rgba(255,255,255,.72);border:1.5px solid var(--line);border-radius:8px;padding:14px 16px}
+.card h4{font-family:var(--font-head);font-size:22px;margin:0 0 6px;color:var(--blue);line-height:1.2}
+.card ul{margin:0;padding-left:18px;font-size:17.5px;line-height:1.5}
+.tl{position:relative;margin:24px 0 8px;padding-left:28px}
+.tl::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.tl-item{position:relative;margin:0 0 18px}
+.tl-item::before{content:"";position:absolute;left:-27px;top:6px;width:13px;height:13px;border-radius:50%;
+  background:var(--paper);border:2.5px solid var(--margin-red)}
+.tl-year{font-family:var(--font-label);font-size:15px;letter-spacing:.06em;color:var(--red);margin:0 0 2px}
+.tl p{margin:0 0 2px}
+/* --- chapter 6 --- */
+.formula{background:rgba(255,255,255,.8);border:1.8px dashed rgba(35,48,60,.35);border-radius:10px;
+  padding:16px 20px;margin:22px 0;text-align:center;transform:rotate(-.3deg)}
+.formula .f1{display:block;font-family:var(--font-head);font-size:34px;line-height:1.2;color:var(--ink)}
+.formula .f2{display:block;font-family:var(--font-label);font-size:14.5px;color:var(--ink-soft);margin-top:6px}
+.doodle text.tt{font-size:14px;fill:var(--ink);font-weight:600;font-family:var(--font-label)}
+.doodle text.st{font-size:12px;fill:var(--ink-soft);font-family:var(--font-label)}
+.doodle .edge{stroke:var(--ink-soft);stroke-width:1.5;fill:none}
+.doodle .spark{stroke:var(--amber);stroke-width:2.4;fill:none}
+.doodle .b1{fill:rgba(31,95,139,.35);stroke:var(--blue);stroke-width:1.8}
+.doodle .b2{fill:rgba(150,215,150,.5);stroke:var(--green);stroke-width:1.8}
+.doodle .b3{fill:rgba(255,222,89,.75);stroke:var(--amber);stroke-width:1.8}
+.doodle .b4{stroke:var(--red);stroke-width:2.6;fill:none;stroke-linecap:round}
+.doodle .membrane{fill:none;stroke:var(--ink-soft);stroke-width:1.3;stroke-dasharray:4 4}
+.doodle .beak{fill:none;stroke:var(--ink);stroke-width:2}
+.doodle .anc{fill:rgba(255,222,89,.6);stroke:var(--ink);stroke-width:2}
+</style>
+</head>
+<body>
+<div class='progress' id='prog'></div>
+<div class='wrap'>
+
+<header class="head reveal">
+  <div class="tape"></div><div class="tape tape-r"></div>
+  <p class="kicker">CBSE &middot; Class 12 Biology &middot; Chapter 6</p>
+  <h1>Evolution</h1>
+  <p class="sub">Handwritten notes &mdash; from a spark in a flask to every living thing.</p>
+  <div class="chips">
+    <span class="chip">NCERT based</span>
+    <span class="chip">3 diagrams</span>
+    <span class="chip">Hardy&ndash;Weinberg</span>
+    <span class="chip">Full chapter</span>
+  </div>
+</header>
+
+<nav class="toc reveal">
+  <p class="toc-title">What is inside</p>
+  <ol>
+    <li><a href="#s1">How life began</a></li>
+    <li><a href="#s2">Lamarck, Darwin and natural selection</a></li>
+    <li><a href="#s3">Evidence for evolution</a></li>
+    <li><a href="#s4">Adaptive radiation</a></li>
+    <li><a href="#s5">Mechanism of evolution</a></li>
+    <li><a href="#s6">Hardy&ndash;Weinberg principle</a></li>
+    <li><a href="#s7">A brief account of evolution</a></li>
+    <li><a href="#s8">Quick revision + exam traps</a></li>
+  </ol>
+</nav>
+
+<!-- ============ 1 ============ -->
+<section id="s1" class="reveal">
+  <h2><span class="num">1</span><span class="hl">How life began</span></h2>
+  <p>The universe began with the <b>Big Bang</b> about <b>20 billion years ago</b>; the Earth formed about <b>4.5 billion years ago</b>. Early Earth had no oxygen &mdash; it was hot, with <b>methane, ammonia, hydrogen</b> and water vapour, plus volcanic storms and lightning.</p>
+
+  <h3>Oparin and Haldane</h3>
+  <p>They proposed that life arose from <b>non-living organic molecules</b> that formed gradually in the primitive ocean &mdash; the "hot dilute soup". Life appeared about <b>4 billion years ago</b>, roughly 500 million years after the Earth formed.</p>
+
+  
+<div class="doodle wide">
+<svg viewBox="0 0 700 430" role="img" aria-label="sketch of the Miller and Urey apparatus">
+  <defs>
+    <marker id="arw5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5b6976"/>
+    </marker>
+  </defs>
+  <circle class="ink draw" cx="170" cy="262" r="76"/>
+  <path class="fillb draw" d="M102,288 L238,288 C230,322 202,336 170,336 C138,336 110,322 102,288 Z"/>
+  <path class="ink draw" d="M150,190 L150,132 M190,190 L190,132"/>
+  <path class="ink draw" d="M190,140 L322,140"/>
+  <circle class="ink draw" cx="390" cy="140" r="64"/>
+  <path class="ink draw" d="M390,76 L390,112"/>
+  <path class="ink draw" d="M390,168 L390,204"/>
+  <path class="spark draw" d="M390,112 L378,128 L400,140 L380,154 L392,168"/>
+  <path class="ink draw" d="M454,140 L560,140"/>
+  <path class="ink draw" d="M560,140 L560,236"/>
+  <rect class="ink draw" x="534" y="158" width="52" height="66" rx="6"/>
+  <path class="soft draw" d="M540,166 L580,166 M540,180 L580,180 M540,194 L580,194 M540,208 L580,208"/>
+  <path class="ink draw" d="M560,236 L560,252"/>
+  <circle class="ink draw" cx="560" cy="296" r="44"/>
+  <path class="fillb draw" d="M518,306 L602,306 C598,326 582,336 560,336 C538,336 522,326 518,306 Z"/>
+  <path class="soft draw" d="M120,352 C132,342 144,362 156,352 C168,342 180,362 192,352 C204,342 216,362 228,352"/>
+  <path class="soft draw" d="M120,372 C132,362 144,382 156,372 C168,362 180,382 192,372 C204,362 216,382 228,372"/>
+  <g class="lbl">
+    <path class="leader" d="M252,232 L242,250"/>
+    <text x="256" y="228">water + CH4, NH3, H2</text>
+    <path class="leader" d="M390,74 L390,40"/>
+    <text x="390" y="32" text-anchor="middle">electrodes — electric sparks</text>
+    <path class="leader" d="M586,192 L648,182"/>
+    <text x="652" y="186" text-anchor="end">condenser</text>
+    <path class="leader" d="M560,342 L560,376"/>
+    <text x="560" y="392" text-anchor="middle">organic molecules collect here</text>
+    <text x="170" y="404" text-anchor="middle" class="st">heat</text>
+  </g>
+</svg>
+<p class="cap">Fig 1 — Miller and Urey (1953): a spark in a flask of gases made amino acids.</p>
+</div>
+
+  <div class="imp">
+    <p class="imp-t">&#9733; What Miller and Urey proved</p>
+    <p>In 1953 they passed electric sparks through a mixture of methane, ammonia, hydrogen and water vapour, and got <b>amino acids</b>. That showed the <b>building blocks</b> of life can form on their own &mdash; not that life itself had been created.</p>
+  </div>
+
+  <div class="sticky">
+    <b>Careful with the wording.</b> Miller and Urey made <i>amino acids</i>, not proteins and certainly not cells. In an exam, "he produced life" is a wrong answer.
+  </div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section id="s2" class="reveal">
+  <h2><span class="num">2</span><span class="hl">Lamarck, Darwin and natural selection</span></h2>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th></th><th>Lamarck</th><th>Darwin</th></tr></thead>
+      <tbody>
+        <tr><td>Main idea</td><td>Use and disuse of organs; acquired characters are inherited</td><td><b>Natural selection</b> of pre-existing variation</td></tr>
+        <tr><td>Example</td><td>Giraffe stretched its neck to reach leaves</td><td>Long-necked giraffes survived and left more young</td></tr>
+        <tr><td>Status</td><td>Rejected &mdash; acquired changes do not reach the genes</td><td>Accepted, and later explained by genetics</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Darwin's argument in four steps</h3>
+  <div class="flow">
+    <span class="fstep">Over-reproduction</span><span class="fitem"><span class="farrow">&rarr;</span><span class="fstep">Limited resources</span></span><span class="fitem"><span class="farrow">&rarr;</span><span class="fstep">Struggle for existence</span></span><span class="fitem"><span class="farrow">&rarr;</span><span class="fstep g">Survival of the fittest</span></span>
+  </div>
+  <p>Darwin was influenced by <b>Malthus</b>, who pointed out that populations grow faster than food supply. Individuals with useful variations survive and reproduce more, so those variations become common &mdash; that is <b>natural selection</b>.</p>
+
+  <div class="imp blue">
+    <p class="imp-t">Fitness is not strength</p>
+    <p>In biology, <b>fitness</b> means <b>reproductive success</b> &mdash; how many fertile offspring you leave. A small, well-camouflaged beetle can be fitter than a big strong one.</p>
+  </div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section id="s3" class="reveal">
+  <h2><span class="num">3</span><span class="hl">Evidence for evolution</span></h2>
+
+  <h3>1. Fossils &mdash; the direct record</h3>
+  <ul>
+    <li>Remains or impressions in rocks; deeper layers hold <b>older</b> fossils.</li>
+    <li><b>Archaeopteryx</b> &mdash; a fossil with feathers and wings but also teeth and a long bony tail: a link between reptiles and birds.</li>
+    <li>Horse fossils show a clear series from small, four-toed ancestors to the modern horse.</li>
+  </ul>
+
+  <h3>2. Homology vs analogy</h3>
+  
+<div class="doodle wide">
+<svg viewBox="0 0 700 400" role="img" aria-label="forelimbs of human, bat and whale compared">
+  <rect class="b1 draw" x="120" y="52" width="20" height="80" rx="9"/><rect class="b2 draw" x="114" y="140" width="11" height="62" rx="5"/><rect class="b2 draw" x="135" y="140" width="11" height="62" rx="5"/><circle class="b3 draw" cx="118" cy="212" r="7"/><circle class="b3 draw" cx="130" cy="212" r="7"/><circle class="b3 draw" cx="142" cy="212" r="7"/><path class="b4 draw" d="M122,222 L106,262"/><path class="b4 draw" d="M126,222 L118,265"/><path class="b4 draw" d="M130,222 L130,268"/><path class="b4 draw" d="M134,222 L142,265"/><path class="b4 draw" d="M138,222 L154,262"/><rect class="b1 draw" x="340" y="52" width="20" height="80" rx="9"/><rect class="b2 draw" x="334" y="140" width="11" height="62" rx="5"/><rect class="b2 draw" x="355" y="140" width="11" height="62" rx="5"/><circle class="b3 draw" cx="338" cy="212" r="7"/><circle class="b3 draw" cx="350" cy="212" r="7"/><circle class="b3 draw" cx="362" cy="212" r="7"/><path class="b4 draw" d="M350,220 L280,297"/><path class="b4 draw" d="M350,220 L315,309"/><path class="b4 draw" d="M350,220 L350,320"/><path class="b4 draw" d="M350,220 L385,309"/><path class="b4 draw" d="M350,220 L420,297"/><path class="membrane draw" d="M350,222 C280,300 315,320 350,320 C385,320 420,300 350,222"/><rect class="b1 draw" x="570" y="52" width="20" height="80" rx="9"/><rect class="b2 draw" x="564" y="140" width="11" height="62" rx="5"/><rect class="b2 draw" x="585" y="140" width="11" height="62" rx="5"/><circle class="b3 draw" cx="568" cy="212" r="7"/><circle class="b3 draw" cx="580" cy="212" r="7"/><circle class="b3 draw" cx="592" cy="212" r="7"/><path class="b4 draw" d="M566,222 C546,250 536,262 532,266"/><path class="b4 draw" d="M580,222 C572,252 570,266 568,272"/><path class="b4 draw" d="M594,222 C610,250 620,262 626,266"/>
+  <g class="lbl">
+    <text x="130" y="352" text-anchor="middle" class="tt">human arm</text>
+    <text x="350" y="352" text-anchor="middle" class="tt">bat wing</text>
+    <text x="580" y="352" text-anchor="middle" class="tt">whale flipper</text>
+    <text x="130" y="374" text-anchor="middle" class="st">holding, writing</text>
+    <text x="350" y="374" text-anchor="middle" class="st">flying</text>
+    <text x="580" y="374" text-anchor="middle" class="st">swimming</text>
+    <rect class="b1" x="470" y="24" width="16" height="14" rx="4"/><text x="492" y="36" class="st">humerus</text>
+    <rect class="b2" x="470" y="48" width="16" height="14" rx="4"/><text x="492" y="60" class="st">radius + ulna</text>
+    <circle class="b3" cx="478" cy="80" r="7"/><text x="492" y="85" class="st">carpals</text>
+    <path class="b4" d="M470,104 L486,104"/><text x="492" y="109" class="st">digits</text>
+  </g>
+</svg>
+<p class="cap">Fig 2 — Homologous forelimbs: same bones, same colours, very different jobs.</p>
+</div>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th></th><th>Homologous organs</th><th>Analogous organs</th></tr></thead>
+      <tbody>
+        <tr><td>Origin</td><td><b>Same</b> basic structure and common ancestry</td><td><b>Different</b> structure, no common ancestry for that organ</td></tr>
+        <tr><td>Function</td><td>Different functions</td><td>Same function</td></tr>
+        <tr><td>Examples</td><td>Forelimbs of human, bat, whale; thorn of <i>Bougainvillea</i> and tendril of cucumber</td><td>Wings of butterfly and bird; eye of octopus and mammal; flippers of penguin and dolphin</td></tr>
+        <tr><td>Shows</td><td><b>Divergent</b> evolution</td><td><b>Convergent</b> evolution</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>3. Embryology and molecules</h3>
+  <ul>
+    <li>Embryos of fish, reptiles, birds and mammals look strikingly similar in early stages &mdash; common ancestry.</li>
+    <li>Similar <b>genes, proteins and metabolic pathways</b> across all life &mdash; the strongest molecular evidence.</li>
+  </ul>
+
+  <div class="imp">
+    <p class="imp-t">&#9733; One line to remember</p>
+    <p><b>Homology = same origin, different job. Analogy = different origin, same job.</b> Do not mix the two words in the exam.</p>
+  </div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section id="s4" class="reveal">
+  <h2><span class="num">4</span><span class="hl">Adaptive radiation</span></h2>
+  <p><b>Adaptive radiation</b> is the rapid spread of one ancestral species into many new forms, each adapted to a different way of life. It happens when many niches are open &mdash; for example on a new island.</p>
+
+  
+<div class="doodle wide">
+<svg viewBox="0 0 700 420" role="img" aria-label="Darwin's finches with different beaks">
+  <defs>
+    <marker id="arw6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5b6976"/>
+    </marker>
+  </defs>
+  <path class="edge draw" d="M350,330 C280,300 190,240 140,180" marker-end="url(#arw6)"/>
+  <path class="edge draw" d="M350,330 C320,280 300,220 300,180" marker-end="url(#arw6)"/>
+  <path class="edge draw" d="M350,330 C380,280 400,220 400,180" marker-end="url(#arw6)"/>
+  <path class="edge draw" d="M350,330 C420,300 510,240 560,180" marker-end="url(#arw6)"/>
+  <circle class="fillg draw" cx="110" cy="140" r="21"/><path class="beak draw" d="M128,133 L176,142 L128,149 Z"/><circle class="fillp draw" cx="290" cy="140" r="21"/><path class="beak draw" d="M306,125 L342,141 L306,157 Z"/><circle class="fillb draw" cx="410" cy="140" r="21"/><path class="beak draw" d="M428,136 C458,130 480,146 482,162 C462,150 444,146 428,146 Z"/><circle class="fillg draw" cx="580" cy="140" r="21"/><path class="beak draw" d="M598,135 L626,141 L598,147 Z"/>
+  <circle class="anc draw" cx="350" cy="352" r="17"/>
+  <g class="lbl">
+    <text x="350" y="392" text-anchor="middle" class="st">common ancestor</text>
+    <text x="110" y="196" text-anchor="middle" class="st">insect eater</text>
+    <text x="290" y="196" text-anchor="middle" class="st">seed cracker</text>
+    <text x="410" y="196" text-anchor="middle" class="st">cactus feeder</text>
+    <text x="580" y="196" text-anchor="middle" class="st">bud eater</text>
+  </g>
+</svg>
+<p class="cap">Fig 3 — Darwin's finches: one ancestor, many beaks — adaptive radiation.</p>
+</div>
+
+  <div class="cards">
+    <div class="card">
+      <h4>Darwin's finches</h4>
+      <ul>
+        <li>Galapagos Islands</li>
+        <li>One ancestor, many beaks</li>
+        <li>Each beak fits a different food</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Australian marsupials</h4>
+      <ul>
+        <li>Many marsupial forms from one ancestor</li>
+        <li>Each resembles a placental mammal elsewhere</li>
+        <li>Same niche, different continent</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Placental mammals</h4>
+      <ul>
+        <li>Also radiated into many niches</li>
+        <li>Convergent with marsupials</li>
+        <li>Shows evolution repeats its solutions</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section id="s5" class="reveal">
+  <h2><span class="num">5</span><span class="hl">Mechanism of evolution</span></h2>
+  <p>Evolution is a change in the <b>frequency of alleles</b> in a population. Four forces can change it:</p>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Force</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td><b>Mutation</b></td><td>Creates brand-new alleles; the raw material of evolution</td></tr>
+        <tr><td><b>Recombination</b></td><td>Shuffles alleles during meiosis and fertilisation &mdash; new combinations</td></tr>
+        <tr><td><b>Natural selection</b></td><td>Favours alleles that give better survival and reproduction</td></tr>
+        <tr><td><b>Genetic drift</b></td><td>Random change in allele frequency, strongest in <b>small</b> populations</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Two special cases of drift</h3>
+  <ul>
+    <li><b>Founder effect</b> &mdash; a few individuals start a new population, so it carries only a small sample of the original alleles.</li>
+    <li><b>Bottleneck effect</b> &mdash; a population crashes and the survivors carry a random, reduced set of alleles.</li>
+  </ul>
+
+  <div class="sticky alt">
+    <b>Selection vs drift.</b> Natural selection is <i>not random</i> &mdash; it consistently favours the fitter. Genetic drift <i>is</i> random &mdash; luck, not fitness.
+  </div>
+
+  <div class="imp blue">
+    <p class="imp-t">Gene flow</p>
+    <p>Migration of individuals between populations moves alleles in and out. It <b>reduces</b> the difference between populations, while drift and selection can increase it.</p>
+  </div>
+</section>
+
+<!-- ============ 6 ============ -->
+<section id="s6" class="reveal">
+  <h2><span class="num">6</span><span class="hl">Hardy&ndash;Weinberg principle</span></h2>
+  <p>In a large, freely interbreeding population with no disturbing forces, <b>allele frequencies stay constant</b> from generation to generation. If they change, evolution is happening.</p>
+
+  <div class="formula">
+    <span class="f1">p&sup2; + 2pq + q&sup2; = 1</span>
+    <span class="f2">p = frequency of allele A &nbsp;&middot;&nbsp; q = frequency of allele a &nbsp;&middot;&nbsp; p + q = 1</span>
+  </div>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Genotype</th><th>Frequency</th><th>Meaning</th></tr></thead>
+      <tbody>
+        <tr><td>AA</td><td>p&sup2;</td><td>Homozygous dominant</td></tr>
+        <tr><td>Aa</td><td>2pq</td><td>Heterozygote</td></tr>
+        <tr><td>aa</td><td>q&sup2;</td><td>Homozygous recessive &mdash; this is the one you can see</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Five factors that disturb the equilibrium</h3>
+  <ol>
+    <li>Gene migration (gene flow)</li>
+    <li>Genetic drift</li>
+    <li>Mutation</li>
+    <li>Genetic recombination</li>
+    <li>Natural selection</li>
+  </ol>
+
+  <div class="imp">
+    <p class="imp-t">&#9733; Solved in one line</p>
+    <p>If <b>36%</b> of a population shows the recessive trait, then q&sup2; = 0.36 &rarr; <b>q = 0.6</b>, p = 0.4. Heterozygotes = 2pq = 2(0.4)(0.6) = <b>0.48</b>, i.e. 48% carriers.</p>
+  </div>
+
+  <div class="sticky">
+    <b>Biggest mistake.</b> The visible recessive percentage is <b>q&sup2;</b>, not q. Always take the square root first.
+  </div>
+</section>
+
+<!-- ============ 7 ============ -->
+<section id="s7" class="reveal">
+  <h2><span class="num">7</span><span class="hl">A brief account of evolution</span></h2>
+  <p>Life stayed in water for billions of years. Then came the big steps:</p>
+
+  <div class="tl">
+    <div class="tl-item">
+      <p class="tl-year">~2000 mya</p>
+      <p>First <b>eukaryotic cells</b> appear.</p>
+    </div>
+    <div class="tl-item">
+      <p class="tl-year">~500 mya</p>
+      <p><b>Invertebrates</b> and then jawless <b>fishes</b>.</p>
+    </div>
+    <div class="tl-item">
+      <p class="tl-year">~350 mya</p>
+      <p><b>Amphibians</b> move onto land; later <b>reptiles</b> with tough eggs.</p>
+    </div>
+    <div class="tl-item">
+      <p class="tl-year">~150 mya</p>
+      <p><b>Birds</b> and <b>mammals</b> appear; dinosaurs dominate and then die out.</p>
+    </div>
+    <div class="tl-item">
+      <p class="tl-year">~65 mya</p>
+      <p>Age of <b>mammals</b> begins; primates appear.</p>
+    </div>
+  </div>
+
+  <h3>Origin and evolution of man</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Stage</th><th>When</th><th>Key features</th></tr></thead>
+      <tbody>
+        <tr><td><b>Dryopithecus / Ramapithecus</b></td><td>~15 mya</td><td>Ape-like; Ramapithecus more man-like</td></tr>
+        <tr><td><b>Australopithecus</b></td><td>~3&ndash;4 mya</td><td>Hunted with stone weapons, ate fruit</td></tr>
+        <tr><td><b>Homo habilis</b></td><td>~2 mya</td><td>First human-like; brain 650&ndash;800 cc; no meat</td></tr>
+        <tr><td><b>Homo erectus</b></td><td>~1.5 mya</td><td>Brain ~900 cc; probably ate meat</td></tr>
+        <tr><td><b>Neanderthal</b></td><td>~1,00,000&ndash;40,000 ya</td><td>Brain ~1400 cc; used hides, buried their dead</td></tr>
+        <tr><td><b>Homo sapiens</b></td><td>~75,000 ya</td><td>Arose in Africa, spread worldwide, developed races</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sticky alt2">
+    <b>Trend to notice.</b> Brain size rises steadily: 650&ndash;800 cc &rarr; 900 cc &rarr; 1400 cc. But modern humans are not the "end" of evolution &mdash; evolution has no goal.
+  </div>
+</section>
+
+<!-- ============ 8 ============ -->
+<section id="s8" class="reveal">
+  <h2><span class="num">8</span><span class="hl">Quick revision + exam traps</span></h2>
+
+  <h3>Numbers to keep on your fingertips</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Ask</th><th>Answer</th></tr></thead>
+      <tbody>
+        <tr><td>Big Bang</td><td>About 20 billion years ago</td></tr>
+        <tr><td>Earth formed</td><td>About 4.5 billion years ago</td></tr>
+        <tr><td>Life appeared</td><td>About 4 billion years ago</td></tr>
+        <tr><td>Miller and Urey</td><td>1953 &mdash; amino acids from gases</td></tr>
+        <tr><td>Hardy&ndash;Weinberg equation</td><td>p&sup2; + 2pq + q&sup2; = 1</td></tr>
+        <tr><td>Factors disturbing equilibrium</td><td>5 (migration, drift, mutation, recombination, selection)</td></tr>
+        <tr><td>Human brain size trend</td><td>650&ndash;800 cc &rarr; 900 cc &rarr; 1400 cc</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Traps that cost marks</h3>
+  <ul>
+    <li><b>Homologous</b> = same origin, different function (divergent). <b>Analogous</b> = different origin, same function (convergent).</li>
+    <li>Genetic drift is <b>random</b>; natural selection is <b>not</b>.</li>
+    <li>In Hardy&ndash;Weinberg, the visible recessive frequency is <b>q&sup2;</b>.</li>
+    <li>Fitness = <b>reproductive success</b>, not physical strength.</li>
+    <li>Miller and Urey made <b>amino acids</b>, not life.</li>
+    <li>Lamarck's "inheritance of acquired characters" is <b>rejected</b>.</li>
+    <li>Adaptive radiation examples: <b>Darwin's finches</b>, <b>Australian marsupials</b>.</li>
+    <li>Evolution is a <b>population</b> process, not an individual one.</li>
+  </ul>
+
+  <h3>The whole chapter in one line</h3>
+  <div class="flow">
+    <span class="fstep">Origin of life</span><span class="fitem"><span class="farrow">&rarr;</span><span class="fstep">Variation</span></span><span class="fitem"><span class="farrow">&rarr;</span><span class="fstep">Natural selection</span></span><span class="fitem"><span class="farrow">&rarr;</span><span class="fstep">Adaptive radiation</span></span><span class="fitem"><span class="farrow">&rarr;</span><span class="fstep">Change in allele frequency</span></span><span class="fitem"><span class="farrow">&rarr;</span><span class="fstep g">New species</span></span>
+  </div>
+</section>
+
+<hr class="rule">
+<p class="foot">
+  <span class="big">Explain homology vs analogy in two lines from memory.</span><br>
+  If you can also solve one Hardy&ndash;Weinberg sum, this chapter is done.
+</p>
+
+</div>
+
+<script>
+(function(){
+  var p=document.getElementById('prog');
+  function onScroll(){
+    var h=document.documentElement;
+    var max=h.scrollHeight-h.clientHeight;
+    var v=max>0?(h.scrollTop||document.body.scrollTop)/max*100:0;
+    p.style.width=v.toFixed(2)+'%';
+  }
+  document.addEventListener('scroll',onScroll,{passive:true});
+  onScroll();
+  var els=document.querySelectorAll('.reveal,.doodle');
+  if(!('IntersectionObserver' in window)){
+    els.forEach(function(e){e.classList.add('in')});
+    return;
+  }
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}
+    });
+  },{threshold:0.12,rootMargin:'0px 0px -40px 0px'});
+  els.forEach(function(e){io.observe(e)});
+})();
+</script>
+
+</body>
+</html>
