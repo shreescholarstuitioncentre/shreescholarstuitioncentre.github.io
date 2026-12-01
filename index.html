@@ -2609,7 +2609,443 @@ iframe{height:450px}
 </div>
 </section>
 	
+<!-- =====================================================
+     ✨ OUR PRECIOUS STUDENTS JOURNEY (auto gallery)
+     Photos folder: students-pics/  (repo ke root mein)
+===================================================== -->
+<section class="gallery spj-section container" id="studentsJourney">
 
+  <div class="card">
+    <h3>🌟 Our Precious Students Journey</h3>
+    <p>Har chehra ek kahani • Har pal ek yaadgaar</p>
+  </div>
+
+  <div class="spj-frame">
+    <div class="spj-stage" id="spjStage" tabindex="0" aria-label="Students journey photo gallery">
+      <div class="spj-view" id="spjView"></div>
+      <div class="spj-flash" id="spjFlash"></div>
+      <div class="spj-sparks" id="spjSparks"></div>
+
+      <div class="spj-tag" id="spjTag">✨ SSTC Memories</div>
+      <div class="spj-msg" id="spjMsg">✨ Photos load ho rahi hain…</div>
+
+      <div class="spj-ctrl">
+        <button type="button" id="spjPrev" aria-label="Previous photo">&#10094;</button>
+        <button type="button" id="spjPlay" aria-label="Pause or play">&#10074;&#10074;</button>
+        <button type="button" id="spjNext" aria-label="Next photo">&#10095;</button>
+        <button type="button" id="spjFull" aria-label="Full screen">&#9974;</button>
+      </div>
+
+      <div class="spj-bar"><i id="spjBarFill"></i></div>
+    </div>
+  </div>
+
+</section>
+
+<style>
+/* ===== OUR PRECIOUS STUDENTS JOURNEY ===== */
+.spj-section{padding:60px 20px;text-align:center}
+
+/* chalta hua rangeen border */
+.spj-frame{
+  margin-top:30px;padding:3px;border-radius:24px;
+  background:linear-gradient(120deg,#d32f2f,#ff9800,#6c2bd9,#00bcd4,#d32f2f);
+  background-size:300% 300%;
+  animation:spjBorder 7s ease-in-out infinite alternate;
+  box-shadow:0 18px 50px rgba(0,0,0,.28);
+}
+@keyframes spjBorder{0%{background-position:0% 50%}100%{background-position:100% 50%}}
+
+.spj-stage{
+  position:relative;width:100%;aspect-ratio:16/10;max-height:80vh;
+  overflow:hidden;border-radius:21px;background:#071733;
+  isolation:isolate;touch-action:pan-y;outline:none;
+}
+.spj-stage:fullscreen{aspect-ratio:auto;max-height:none;border-radius:0}
+.spj-stage:-webkit-full-screen{aspect-ratio:auto;max-height:none;border-radius:0}
+
+.spj-view{position:absolute;inset:0}
+.spj-slide{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  overflow:hidden;will-change:transform,opacity;
+}
+/* piche blurred wahi photo, aage poori photo (crop nahi) */
+.spj-bgimg{
+  position:absolute;inset:-8%;width:116%;height:116%;object-fit:cover;
+  filter:blur(28px) brightness(.55) saturate(1.3);
+}
+.spj-fg{
+  position:relative;width:94%;height:94%;object-fit:contain;
+  filter:drop-shadow(0 10px 28px rgba(0,0,0,.6));
+  transform-origin:50% 50%;
+}
+
+/* collage (mosaic) mode */
+.spj-mosaic{display:grid;gap:6px;padding:6px;background:#071733}
+.spj-m4{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
+.spj-m3{grid-template-columns:1fr 1fr 1fr}
+.spj-tile{position:relative;overflow:hidden;border-radius:12px}
+.spj-tile img{width:100%;height:100%;object-fit:cover;object-position:center 25%;display:block}
+
+.spj-flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:5}
+.spj-sparks{position:absolute;inset:0;pointer-events:none;z-index:6;overflow:hidden}
+.spj-sparks i{position:absolute;color:#ffd54f;font-style:normal;text-shadow:0 0 8px #ff9800}
+
+.spj-tag{
+  position:absolute;top:12px;left:12px;z-index:7;
+  background:rgba(7,23,51,.65);backdrop-filter:blur(6px);
+  color:#ffd9a0;font-size:12px;font-weight:700;padding:8px 12px;border-radius:20px;
+}
+.spj-msg{
+  position:absolute;inset:0;z-index:9;display:flex;align-items:center;justify-content:center;
+  color:#fff;font-weight:700;padding:20px;text-align:center;background:#071733;
+}
+.spj-msg.spj-hide{display:none}
+
+.spj-ctrl{
+  position:absolute;bottom:16px;left:50%;transform:translateX(-50%);z-index:7;
+  display:flex;gap:8px;padding:6px 8px;border-radius:30px;
+  background:rgba(7,23,51,.6);backdrop-filter:blur(8px);
+}
+.spj-ctrl button{
+  width:38px;height:38px;border-radius:50%;border:0;cursor:pointer;
+  background:rgba(255,255,255,.14);color:#fff;font-size:14px;transition:.2s;
+}
+.spj-ctrl button:hover{background:#ff9800;transform:scale(1.1)}
+
+.spj-bar{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.15);z-index:8}
+.spj-bar i{
+  display:block;height:100%;transform-origin:left;transform:scaleX(0);
+  background:linear-gradient(90deg,#ff9800,#d32f2f,#6c2bd9);
+}
+
+@media(max-width:600px){
+  .spj-section{padding:40px 12px}
+  .spj-stage{aspect-ratio:4/5}
+  .spj-m3{grid-template-columns:1fr;grid-template-rows:repeat(3,1fr)}
+  .spj-ctrl button{width:34px;height:34px}
+}
+</style>
+
+<script>
+(function () {
+  /* ================== SETTINGS (sirf yahan badalna) ================== */
+  var CFG = {
+    owner:  'shreescholarstuitioncentre',
+    repo:   'shreescholarstuitioncentre.github.io',
+    folder: 'students-pics',   // photos ka folder
+    branch: '',                // khali = default branch (main). Agar alag ho to likho
+    delay:  4500,              // ek photo kitni der (milliseconds)
+    cacheMin: 5                // photo list kitne minute cache rahe
+  };
+  var EXT = /\.(jpe?g|jfif|pjpeg|pjp|png|apng|webp|gif|avif|bmp|svg|ico)$/i;
+  var REDUCE = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var root = document.getElementById('studentsJourney');
+  if (!root) return;
+  var stage = document.getElementById('spjStage');
+  var view  = document.getElementById('spjView');
+  var flash = document.getElementById('spjFlash');
+  var sparks= document.getElementById('spjSparks');
+  var msg   = document.getElementById('spjMsg');
+  var tag   = document.getElementById('spjTag');
+  var barEl = document.getElementById('spjBarFill');
+  var bPrev = document.getElementById('spjPrev');
+  var bNext = document.getElementById('spjNext');
+  var bPlay = document.getElementById('spjPlay');
+  var bFull = document.getElementById('spjFull');
+
+  var files = [], queue = [], last = null;
+  var hist = [], hi = -1, busy = false, nextPlan = null, count = 0;
+  var playing = true, hovering = false, visible = true, barAnim = null;
+
+  function rnd(a, b) { return a + Math.random() * (b - a); }
+  function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+  function shuffle(a) {
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  /* ================== PHOTO LIST (GitHub API) ================== */
+  function listFromManifest() {
+    /* optional backup: students-pics/list.json  ->  ["a.jpg","b.png"] */
+    return fetch(CFG.folder + '/list.json', { cache: 'no-cache' })
+      .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+      .then(function (arr) {
+        return arr.filter(function (n) { return EXT.test(n); })
+                  .map(function (n) { return CFG.folder + '/' + encodeURIComponent(n); });
+      })
+      .catch(function () { return []; });
+  }
+
+  function fetchList() {
+    var key = 'spj_list_v1', now = Date.now(), cached = null;
+    try { cached = JSON.parse(localStorage.getItem(key) || 'null'); } catch (e) {}
+    if (cached && cached.files && cached.files.length && now - cached.t < CFG.cacheMin * 60000) {
+      return Promise.resolve(cached.files);
+    }
+    var api = 'https://api.github.com/repos/' + CFG.owner + '/' + CFG.repo +
+              '/contents/' + encodeURIComponent(CFG.folder) +
+              (CFG.branch ? '?ref=' + encodeURIComponent(CFG.branch) : '');
+    return fetch(api, { headers: { Accept: 'application/vnd.github+json' } })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (items) {
+        var list = items
+          .filter(function (i) { return i.type === 'file' && EXT.test(i.name); })
+          .map(function (i) { return CFG.folder + '/' + encodeURIComponent(i.name); });
+        try { localStorage.setItem(key, JSON.stringify({ t: now, files: list })); } catch (e) {}
+        return list;
+      })
+      .catch(function () {
+        if (cached && cached.files && cached.files.length) return cached.files;
+        return listFromManifest();
+      });
+  }
+
+  /* ================== RANDOM QUEUE (repeat nahi hoga) ================== */
+  function takeUrl() {
+    if (!queue.length) {
+      queue = shuffle(files.slice());
+      if (queue.length > 1 && queue[queue.length - 1] === last) {
+        var t = queue[0]; queue[0] = queue[queue.length - 1]; queue[queue.length - 1] = t;
+      }
+    }
+    last = queue.pop();
+    return last;
+  }
+
+  function loadImg(url) {
+    return new Promise(function (res) {
+      var im = new Image(), done = false;
+      var timer = setTimeout(function () { fin(null, 'timeout'); }, 12000);
+      function fin(v, why) { if (done) return; done = true; clearTimeout(timer); res({ img: v, why: why }); }
+      im.onload = function () { fin(im); };
+      im.onerror = function () { fin(null, 'error'); };
+      im.decoding = 'async';
+      im.src = url;
+    });
+  }
+
+  function getImg(tries) {
+    tries = tries || 0;
+    if (!files.length || tries > 6) return Promise.resolve(null);
+    var u = takeUrl();
+    return loadImg(u).then(function (r) {
+      if (r.img) return { url: u };
+      if (r.why === 'error') {            /* kharab / unsupported file: hata do */
+        files = files.filter(function (f) { return f !== u; });
+        queue = queue.filter(function (f) { return f !== u; });
+      }
+      return getImg(tries + 1);
+    });
+  }
+
+  function makePlan() {
+    count++;
+    if (files.length >= 8 && count % 5 === 0) {      /* har 5th baar collage */
+      return Promise.all([getImg(), getImg(), getImg(), getImg()]).then(function (arr) {
+        arr = arr.filter(Boolean);
+        if (arr.length >= 3) return { mode: 'mosaic', items: arr };
+        return arr.length ? { mode: 'single', items: [arr[0]] } : null;
+      });
+    }
+    return getImg().then(function (x) { return x ? { mode: 'single', items: [x] } : null; });
+  }
+
+  /* ================== TRANSITION EFFECTS ================== */
+  var E = [
+    { f: [{ opacity: 0 }, { opacity: 1 }] },
+    { f: [{ opacity: 0, transform: 'scale(.55)' }, { opacity: 1, transform: 'scale(1)' }], e: 'cubic-bezier(.2,1.3,.4,1)' },
+    { f: [{ opacity: 0, transform: 'scale(1.7)' }, { opacity: 1, transform: 'scale(1)' }] },
+    { f: [{ transform: 'translateX(105%)' }, { transform: 'translateX(0)' }] },
+    { f: [{ transform: 'translateX(-105%)' }, { transform: 'translateX(0)' }] },
+    { f: [{ transform: 'translateY(105%)' }, { transform: 'translateY(0)' }] },
+    { f: [{ transform: 'translateY(-105%)' }, { transform: 'translateY(0)' }], e: 'cubic-bezier(.34,1.4,.64,1)' },
+    { f: [{ opacity: 0, transform: 'perspective(1100px) rotateY(-95deg)' }, { opacity: 1, transform: 'perspective(1100px) rotateY(0deg)' }] },
+    { f: [{ opacity: 0, transform: 'perspective(1100px) rotateX(80deg)' }, { opacity: 1, transform: 'perspective(1100px) rotateX(0deg)' }] },
+    { f: [{ opacity: 0, transform: 'rotate(-18deg) scale(.3)' }, { opacity: 1, transform: 'rotate(0deg) scale(1)' }] },
+    { f: [{ opacity: 0, filter: 'blur(30px) brightness(2.2)' }, { opacity: 1, filter: 'blur(0px) brightness(1)' }] },
+    { f: [{ clipPath: 'circle(0% at 50% 50%)' }, { clipPath: 'circle(100% at 50% 50%)' }] },
+    { f: [{ clipPath: 'polygon(50% 50%,50% 50%,50% 50%,50% 50%)' }, { clipPath: 'polygon(50% -70%,170% 50%,50% 170%,-70% 50%)' }] },
+    { f: [{ clipPath: 'inset(0 50% 0 50%)' }, { clipPath: 'inset(0 0 0 0)' }] },
+    { f: [{ clipPath: 'inset(50% 0 50% 0)' }, { clipPath: 'inset(0 0 0 0)' }] },
+    { f: [{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0 0 0)' }] },
+    { f: [{ opacity: 0, transform: 'scale(1.15) rotate(2deg)', filter: 'brightness(3) saturate(0)' }, { opacity: 1, transform: 'none', filter: 'none' }], flash: true }
+  ];
+  var FADE = [E[0]];
+
+  function doFlash() {
+    flash.animate([{ opacity: 0 }, { opacity: .85, offset: .15 }, { opacity: 0 }], { duration: 520 });
+  }
+  function doSparkle(n) {
+    for (var i = 0; i < n; i++) {
+      var s = document.createElement('i');
+      s.textContent = pick(['✦', '✧', '★', '✨']);
+      s.style.left = rnd(3, 95) + '%';
+      s.style.top = rnd(35, 92) + '%';
+      s.style.fontSize = rnd(10, 26) + 'px';
+      sparks.appendChild(s);
+      (function (el) {
+        var a = el.animate([
+          { transform: 'translateY(0) scale(.3) rotate(0deg)', opacity: 0 },
+          { opacity: 1, offset: .3 },
+          { transform: 'translateY(-' + rnd(60, 160) + 'px) scale(1) rotate(180deg)', opacity: 0 }
+        ], { duration: rnd(1400, 2400), easing: 'ease-out' });
+        a.onfinish = function () { el.remove(); };
+      })(s);
+    }
+  }
+
+  /* ================== SLIDE BANANA + DIKHANA ================== */
+  function buildSingle(item) {
+    var el = document.createElement('div');
+    el.className = 'spj-slide';
+    var bg = new Image(); bg.className = 'spj-bgimg'; bg.alt = ''; bg.src = item.url;
+    var fg = new Image(); fg.className = 'spj-fg'; fg.alt = 'SSTC student memory'; fg.src = item.url;
+    el.appendChild(bg); el.appendChild(fg);
+    return el;
+  }
+  function buildMosaic(items) {
+    var el = document.createElement('div');
+    el.className = 'spj-slide spj-mosaic ' + (items.length >= 4 ? 'spj-m4' : 'spj-m3');
+    items.slice(0, 4).forEach(function (it) {
+      var t = document.createElement('div'); t.className = 'spj-tile';
+      var im = new Image(); im.alt = 'SSTC student memory'; im.src = it.url;
+      t.appendChild(im); el.appendChild(t);
+    });
+    return el;
+  }
+
+  function show(plan) {
+    var el = plan.mode === 'mosaic' ? buildMosaic(plan.items) : buildSingle(plan.items[0]);
+    el.style.zIndex = 2;
+    var old = Array.prototype.slice.call(view.children);
+    view.appendChild(el);
+
+    var fx = pick(REDUCE ? FADE : E), dur = REDUCE ? 400 : 1100;
+
+    var a = el.animate(fx.f, { duration: dur, easing: fx.e || 'cubic-bezier(.22,.8,.25,1)', fill: 'both' });
+    a.onfinish = function () { try { a.cancel(); } catch (e) {} };
+
+    old.forEach(function (o) {
+      o.style.zIndex = 1;
+      var oa = o.animate([{ opacity: 1 }, { opacity: 0 }], { duration: dur + 250, fill: 'forwards' });
+      oa.onfinish = function () { o.remove(); };
+    });
+
+    if (!REDUCE) {
+      if (plan.mode === 'single') {              /* auto zoom (Ken Burns) */
+        var fg = el.querySelector('.spj-fg');
+        var zin = Math.random() > .35, dx = rnd(-3, 3), dy = rnd(-3, 3);
+        fg.style.transformOrigin = rnd(30, 70) + '% ' + rnd(30, 70) + '%';
+        fg.animate(zin
+          ? [{ transform: 'scale(1) translate(0,0)' }, { transform: 'scale(1.12) translate(' + dx + '%,' + dy + '%)' }]
+          : [{ transform: 'scale(1.12) translate(' + dx + '%,' + dy + '%)' }, { transform: 'scale(1) translate(0,0)' }],
+          { duration: CFG.delay + 2500, easing: 'ease-out', fill: 'forwards' });
+      } else {                                    /* collage: tiles ek ek karke pop */
+        var kinds = [
+          [{ transform: 'scale(.2) rotate(-10deg)', opacity: 0 }, { transform: 'none', opacity: 1 }],
+          [{ transform: 'translateY(60%)', opacity: 0 }, { transform: 'none', opacity: 1 }],
+          [{ transform: 'scale(1.6)', opacity: 0, filter: 'blur(14px)' }, { transform: 'none', opacity: 1, filter: 'none' }],
+          [{ transform: 'rotateY(90deg)', opacity: 0 }, { transform: 'rotateY(0deg)', opacity: 1 }]
+        ];
+        Array.prototype.forEach.call(el.children, function (t, i) {
+          t.animate(pick(kinds), { duration: 700, delay: i * 170, easing: 'cubic-bezier(.2,1.2,.4,1)', fill: 'backwards' });
+        });
+      }
+      if (fx.flash || Math.random() < .25) doFlash();
+      if (Math.random() < .7) doSparkle(Math.round(rnd(8, 18)));
+    }
+  }
+
+  /* ================== TIMER (progress bar hi timer hai) ================== */
+  function applyPause() {
+    if (!barAnim) return;
+    if (!playing || hovering || !visible) barAnim.pause(); else barAnim.play();
+  }
+  function startBar() {
+    if (barAnim) barAnim.cancel();
+    barAnim = barEl.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }],
+                            { duration: CFG.delay, fill: 'forwards', easing: 'linear' });
+    barAnim.onfinish = function () { go(1); };
+    applyPause();
+  }
+
+  function display(plan) { show(plan); startBar(); }
+
+  function go(dir) {
+    if (busy) return;
+    if (dir < 0) { if (hi <= 0) return; hi--; display(hist[hi]); return; }
+    if (hi < hist.length - 1) { hi++; display(hist[hi]); return; }
+    busy = true;
+    (nextPlan || makePlan()).then(function (plan) {
+      nextPlan = null; busy = false;
+      if (!plan) { showEmpty(); return; }
+      hist.push(plan); if (hist.length > 40) hist.shift();
+      hi = hist.length - 1;
+      display(plan);
+      nextPlan = makePlan();                       /* agli photo pehle se load */
+    });
+  }
+
+  function showEmpty() {
+    msg.classList.remove('spj-hide');
+    msg.textContent = '📷 Photos jald hi yahan dikhengi!';
+  }
+
+  /* ================== CONTROLS ================== */
+  bNext.onclick = function () { if (barAnim) barAnim.cancel(); go(1); };
+  bPrev.onclick = function () { if (barAnim) barAnim.cancel(); go(-1); };
+  bPlay.onclick = function () {
+    playing = !playing;
+    bPlay.innerHTML = playing ? '&#10074;&#10074;' : '&#9654;';
+    applyPause();
+  };
+  var fsEl = stage.requestFullscreen || stage.webkitRequestFullscreen;
+  if (!fsEl) { bFull.style.display = 'none'; }
+  bFull.onclick = function () {
+    var d = document;
+    if (d.fullscreenElement || d.webkitFullscreenElement) {
+      (d.exitFullscreen || d.webkitExitFullscreen).call(d);
+    } else {
+      fsEl.call(stage);
+    }
+  };
+
+  stage.addEventListener('mouseenter', function () { hovering = true; applyPause(); });
+  stage.addEventListener('mouseleave', function () { hovering = false; applyPause(); });
+  stage.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight') bNext.click();
+    else if (e.key === 'ArrowLeft') bPrev.click();
+    else if (e.key === ' ') { e.preventDefault(); bPlay.click(); }
+  });
+
+  var sx = 0;
+  stage.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
+  stage.addEventListener('touchend', function (e) {
+    var d = e.changedTouches[0].clientX - sx;
+    if (d < -50) bNext.click(); else if (d > 50) bPrev.click();
+  });
+
+  if ('IntersectionObserver' in window) {          /* screen se bahar ho to ruk jao */
+    new IntersectionObserver(function (en) {
+      visible = en[0].isIntersecting; applyPause();
+    }, { threshold: .15 }).observe(stage);
+  }
+
+  /* ================== START ================== */
+  fetchList().then(function (list) {
+    files = list || [];
+    if (!files.length) { showEmpty(); return; }
+    tag.textContent = '✨ ' + files.length + ' Precious Memories';
+    msg.classList.add('spj-hide');
+    go(1);
+  });
+})();
+</script>
+<!-- ===== /OUR PRECIOUS STUDENTS JOURNEY ===== -->
   
 <section class="premium-gallery container">
 	  <div class="card"><h3>📸 Memomories of Journey</h3></div>
