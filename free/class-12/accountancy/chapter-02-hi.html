@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>कक्षा 12 लेखांकन - सूत्र एवं समीकरण पत्रक</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:ital@0;1&family=Mukta:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+:root{
+  --bg:#f8f6f2;
+  --bg2:#ebe5db;
+  --surface:#fffdf8;
+  --surface2:#f3eee4;
+  --ink:#1c1917;
+  --dim:#5f5750;
+  --line:rgba(28,25,23,.14);
+  --clay:#6b2737;
+  --clay-dim:#f4e7ea;
+  --sage:#1f5f5b;
+  --sage-dim:#e2efed;
+  --ochre:#8a6a1f;
+  --ochre-dim:#f7efd9;
+  --serif:'Tiro Devanagari Hindi', Georgia, serif;
+  --sans:'Mukta', 'Nirmala UI', sans-serif;
+  --mono:'JetBrains Mono', ui-monospace, monospace;
+}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.64;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+
+.hero{padding:58px 0 30px;border-bottom:1px solid var(--line)}
+.eyebrow{font-family:var(--mono);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ochre);margin:0 0 12px}
+h1{font-family:var(--serif);font-weight:700;font-size:clamp(1.8rem,4.5vw,2.85rem);line-height:1.18;margin:0 0 14px;letter-spacing:-.01em}
+h1 em{font-style:italic;color:var(--clay)}
+.lead{font-size:1rem;color:var(--dim);max-width:66ch;margin:0 0 22px}
+.meta{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-family:var(--mono);font-size:.7rem;letter-spacing:.02em;padding:6px 12px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--dim)}
+.chip b{color:var(--ink);font-weight:600}
+
+nav.toc{position:sticky;top:0;z-index:30;background:rgba(248,246,242,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.toc .wrap{display:flex;gap:4px;overflow-x:auto;padding:9px 24px;scrollbar-width:thin}
+nav.toc a{flex:0 0 auto;font-family:var(--mono);font-size:.74rem;text-decoration:none;color:var(--dim);padding:6px 9px;border-radius:6px;white-space:nowrap;border:1px solid transparent}
+nav.toc a:hover{background:var(--surface);color:var(--ink);border-color:var(--line)}
+nav.toc a b{color:var(--clay);margin-right:6px;font-weight:500}
+
+.chapter{padding:48px 0 10px;scroll-margin-top:58px;border-bottom:1px solid var(--line)}
+.chapter:last-of-type{border-bottom:0}
+.chead{display:flex;gap:16px;align-items:flex-start;margin-bottom:10px}
+.cnum{font-family:var(--mono);font-size:.72rem;font-weight:500;line-height:1.7;color:#fff;background:var(--clay);border-radius:4px;padding:2px 7px;flex:0 0 auto;margin-top:8px}
+.chead h2{font-family:var(--serif);font-weight:700;font-size:clamp(1.18rem,2.4vw,1.62rem);margin:0 0 6px;line-height:1.3}
+.chead p{margin:0;color:var(--dim);font-size:.9rem}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 22px}
+.tag{font-family:var(--mono);font-size:.64rem;letter-spacing:.06em;text-transform:uppercase;padding:4px 9px;border-radius:4px;background:var(--ochre-dim);color:var(--ochre);border:1px solid rgba(138,106,31,.22)}
+.tag--clay{background:var(--clay-dim);color:var(--clay);border-color:rgba(107,39,55,.22)}
+.tag--ochre{background:var(--sage-dim);color:var(--sage);border-color:rgba(31,95,91,.22)}
+
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px 18px;min-width:0}
+.card--wide{grid-column:1/-1}
+.card h3{font-family:var(--mono);font-size:.67rem;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin:0 0 12px;display:flex;align-items:center;gap:8px;font-weight:500}
+.card h3::before{content:"";width:6px;height:6px;border-radius:1px;background:var(--clay);flex:0 0 auto}
+.card--sage h3::before{background:var(--sage)}
+.card--ochre h3::before{background:var(--ochre)}
+ul{margin:0;padding-left:1.05em}
+li{margin:0 0 6px}
+li:last-child{margin-bottom:0}
+li::marker{color:var(--clay)}
+.card b{font-weight:600}
+
+.t{width:100%;border-collapse:collapse;font-size:.86rem;margin:0}
+.t th{font-family:var(--mono);font-size:.62rem;letter-spacing:.07em;text-transform:uppercase;color:var(--dim);text-align:left;padding:0 8px 6px;border-bottom:1px solid var(--line);font-weight:500;vertical-align:bottom}
+.t td{padding:7px 8px;border-bottom:1px dashed var(--line);vertical-align:top;overflow-wrap:break-word}
+.t tr:last-child td{border-bottom:0}
+.t th:first-child,.t td:first-child{padding-left:0}
+.t th:last-child,.t td:last-child{padding-right:0}
+
+.f{font-family:var(--mono);font-size:.81rem;line-height:1.76;background:#f5f1e8;border:1px solid var(--line);border-left:3px solid var(--clay);padding:8px 11px;border-radius:0 6px 6px 0;margin:0 0 8px;overflow-wrap:anywhere}
+.f:last-child{margin-bottom:0}
+.f b{color:var(--clay);font-weight:600}
+
+.trap{background:var(--sage-dim);border:1px solid rgba(31,95,91,.22);border-radius:10px;padding:14px 18px 16px}
+.trap strong{font-family:var(--mono);font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;color:var(--sage);display:block;margin-bottom:9px;font-weight:500}
+.trap li::marker{color:var(--sage)}
+
+footer{padding:40px 0 70px;color:var(--dim);font-size:.84rem}
+footer p{margin:0;max-width:84ch}
+
+@media (max-width:820px){
+  .grid{grid-template-columns:1fr}
+  .cnum{font-size:.64rem;padding:2px 5px}
+  .chead{gap:11px}
+  .hero{padding:38px 0 24px}
+}
+@media print{
+  body{background:#fff}
+  nav.toc{display:none}
+  .chapter{break-before:page;padding-top:0;border-bottom:0}
+  .card,.trap{break-inside:avoid}
+  .hero{padding-top:0}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">सीबीएसई &middot; कक्षा 12 &middot; लेखांकन (055) &middot; सूत्र-पत्रक</p>
+    <h1>सूत्र एवं समीकरण<br><em>ख्याति से अनुपात तक</em></h1>
+    <p class="lead">हर सूत्र एक पंक्ति में &mdash; ख्याति, त्याग अनुपात, अंशों की जब्ती, ऋणपत्र, बीस अनुपात और रोकड़ प्रवाह का ढाँचा।</p>
+    <div class="meta">
+      <span class="chip">भाग क &middot; साझेदारी+कंपनी <b>60</b></span>
+      <span class="chip">भाग ख &middot; विश्लेषण <b>20</b></span>
+      <span class="chip">प्रोजेक्ट <b>20</b></span>
+    </div>
+  </div>
+</header>
+
+<nav class="toc"><div class="wrap"><a href="#ch1"><b>1</b>साझेदारी के मूल सूत्र</a>
+<a href="#ch2"><b>2</b>ख्याति के तीन तरीके</a>
+<a href="#ch3"><b>3</b>त्याग व प्रवेश</a>
+<a href="#ch4"><b>4</b>सेवानिवृत्ति-मृत्यु</a>
+<a href="#ch5"><b>5</b>विघटन</a>
+<a href="#ch6"><b>6</b>अंश पूँजी</a>
+<a href="#ch7"><b>7</b>ऋणपत्र</a>
+<a href="#ch8"><b>8</b>तुलन पत्र का ढाँचा</a>
+<a href="#ch9"><b>9</b>तरलता के अनुपात</a>
+<a href="#ch10"><b>10</b>आवर्त अनुपात</a>
+<a href="#ch11"><b>11</b>लाभप्रदता अनुपात</a>
+<a href="#ch12"><b>12</b>रोकड़ प्रवाह</a>
+<a href="#ch13"><b>13</b>लेखांकन समीकरण</a>
+<a href="#ch14"><b>14</b>एक नज़र में</a></div></nav>
+<main>
+
+<section class="chapter" id="ch1">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">1</div><div>
+      <h2>साझेदारी के मूल सूत्र</h2>
+      <p>पूँजी, ब्याज, आहरण</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">ब्याज</span><span class="tag">आहरण</span><span class="tag tag--ochre">विनियोजन</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>पाँच मुख्य सूत्र</h3>
+        <div class="f"><b>पूँजी पर ब्याज = पूँजी &times; दर &divide; 100</b></div>
+        <div class="f"><b>आहरण पर ब्याज = कुल आहरण &times; दर &divide; 100 &times; औसत अवधि &divide; 12</b></div>
+        <div class="f"><b>लाभ = कुल लाभ &times; साझेदार का हिस्सा</b></div>
+        <div class="f"><b>साझेदार का ऋण पर ब्याज = ऋण &times; 6% </b> (विलेख मौन हो तो)</div>
+        <div class="f"><b>समायोजन = ब्याज + वेतन + कमीशन &minus; आहरण पर ब्याज</b></div>
+      </div>
+
+      <div class="card card--sage">
+        <h3>औसत अवधि की तालिका</h3>
+        <table class="t">
+          <tr><th>आहरण</th><th>प्रारंभ</th><th>अंत</th></tr>
+          <tr><td>मासिक</td><td>6.5</td><td>5.5</td></tr>
+          <tr><td>त्रैमासिक</td><td>7.5</td><td>4.5</td></tr>
+          <tr><td>अर्धवार्षिक</td><td>9</td><td>3</td></tr>
+          <tr><td>वार्षिक</td><td>12</td><td>6</td></tr>
+        </table>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>उदाहरण</h3>
+        <div class="f">पूँजी 5 लाख, 10% &rarr; ब्याज <b>₹50,000</b></div>
+        <div class="f">आहरण 60,000 (मासिक प्रारंभ), 12% &rarr; 60,000&times;12%&times;6.5/12 = <b>₹3,900</b></div>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>सावधानी</strong>
+        <ul>
+          <li>ब्याज प्रारंभिक पूँजी पर, कुल पूँजी पर नहीं।</li>
+          <li>साझेदार के ऋण पर ब्याज लाभ-हानि पर भार है।</li>
+          <li>औसत अवधि में 12 से भाग देना न भूलें।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch2">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">2</div><div>
+      <h2>ख्याति के तीन तरीके</h2>
+      <p>औसत, अधिलाभ, पूँजीकरण</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">औसत लाभ</span><span class="tag">अधिलाभ</span><span class="tag tag--ochre">पूँजीकरण</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>चार सूत्र</h3>
+        <div class="f"><b>औसत लाभ = कुल लाभ &divide; वर्षों की संख्या</b></div>
+        <div class="f"><b>भारित औसत = &Sigma;(लाभ &times; भार) &divide; &Sigma;भार</b></div>
+        <div class="f"><b>सामान्य लाभ = विनियोजित पूँजी &times; सामान्य दर &divide; 100</b></div>
+        <div class="f"><b>अधिलाभ = औसत लाभ &minus; सामान्य लाभ</b></div>
+        <div class="f"><b>ख्याति = अधिलाभ &times; वर्षों की संख्या</b></div>
+        <div class="f"><b>पूँजीकरण विधि = (औसत लाभ &times; 100 &divide; दर) &minus; विनियोजित पूँजी</b></div>
+      </div>
+
+      <div class="card card--sage">
+        <h3>उदाहरण</h3>
+        <div class="f">लाभ 40,000, पूँजी 3 लाख, दर 10% &rarr; सामान्य लाभ <b>30,000</b></div>
+        <div class="f">अधिलाभ <b>10,000</b> &times; 3 वर्ष = ख्याति <b>₹30,000</b></div>
+        <div class="f">पूँजीकरण: (40,000&times;10) &minus; 3,00,000 = <b>₹1,00,000</b></div>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>विनियोजित पूँजी</h3>
+        <div class="f">= पूँजी + संचय + लाभ &minus; हानि &minus; काल्पनिक संपत्ति</div>
+        <div class="f">या = कुल संपत्ति &minus; बाह्य देयताएँ</div>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>सावधानी</strong>
+        <ul>
+          <li>अधिलाभ ऋणात्मक हो तो ख्याति शून्य मानी जाती है।</li>
+          <li>विनियोजित पूँजी में काल्पनिक संपत्ति घटाएँ।</li>
+          <li>पूँजीकरण में 100 &divide; दर का गुणक याद रखें।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch3">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">3</div><div>
+      <h2>त्याग व प्रवेश के सूत्र</h2>
+      <p>अनुपात + गुप्त ख्याति</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">त्याग अनुपात</span><span class="tag">गुप्त ख्याति</span><span class="tag tag--ochre">पूँजी समायोजन</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>मुख्य सूत्र</h3>
+        <div class="f"><b>त्याग अनुपात = पुराना &minus; नया</b></div>
+        <div class="f"><b>लाभ अनुपात = नया &minus; पुराना</b></div>
+        <div class="f"><b>गुप्त ख्याति = (नए साझेदार की पूँजी &times; 100 &divide; उसका हिस्सा) &minus; सभी की पूँजी</b></div>
+        <div class="f"><b>कुल पूँजी = नए साझेदार की पूँजी &times; (100 &divide; उसका हिस्सा %)</b></div>
+        <div class="f"><b>पूँजी समायोजन = आवश्यक पूँजी &minus; वास्तविक पूँजी</b></div>
+      </div>
+
+      <div class="card card--sage">
+        <h3>उदाहरण</h3>
+        <div class="f">A 3/5, B 2/5; C 1/5 लाता है &rarr; त्याग = 1/5 (पुराने अनुपात में)</div>
+        <div class="f">नया अनुपात = 3/5&times;4/5 : 2/5&times;4/5 : 1/5 = <b>12:8:5</b></div>
+        <div class="f">C की पूँजी 40,000, हिस्सा 1/5 &rarr; कुल पूँजी <b>2,00,000</b></div>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>प्रवेश पर तीन काम</h3>
+        <ul>
+          <li>पुनर्मूल्यांकन (पुराने अनुपात में)</li>
+          <li>संचय व लाभ का बँटवारा (पुराने अनुपात में)</li>
+          <li>ख्याति का समायोजन (त्याग अनुपात में)</li>
+        </ul>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>सावधानी</strong>
+        <ul>
+          <li>त्याग अनुपात हमेशा पुराने अनुपात के बराबर नहीं होता।</li>
+          <li>गुप्त ख्याति में सभी की पूँजी घटाएँ।</li>
+          <li>ख्याति केवल त्याग करने वालों को मिलती है।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch4">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">4</div><div>
+      <h2>सेवानिवृत्ति व मृत्यु</h2>
+      <p>लाभ अनुपात, मृत्यु तक लाभ</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">लाभ अनुपात</span><span class="tag">समय-आधार</span><span class="tag tag--ochre">निष्पादक</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>मुख्य सूत्र</h3>
+        <div class="f"><b>लाभ अनुपात = नया अनुपात &minus; पुराना अनुपात</b></div>
+        <div class="f"><b>मृत्यु तक लाभ = पिछले वर्ष का लाभ &times; महीने &divide; 12</b></div>
+        <div class="f"><b>बिक्री-आधार = बिक्री &times; (पिछले वर्ष का लाभ &divide; पिछले वर्ष की बिक्री)</b></div>
+        <div class="f"><b>देय राशि = पूँजी + ब्याज + वेतन + लाभ &minus; आहरण</b></div>
+      </div>
+
+      <div class="card card--sage">
+        <h3>उदाहरण</h3>
+        <div class="f">A:B:C = 5:3:2; A निकलता है, B:C = 2:1</div>
+        <div class="f">लाभ अनुपात = (2/3 &minus; 3/10) : (1/3 &minus; 2/10) = <b>11:4</b></div>
+        <div class="f">लाभ 1,20,000, 6 माह &rarr; हिस्सा <b>₹60,000</b></div>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>भुगतान के विकल्प</h3>
+        <ul>
+          <li>पूरा नकद &mdash; चुकता</li>
+          <li>ऋण खाते में स्थानांतरण</li>
+          <li>धारा 37: 6 माह बाद 6% ब्याज (विलेख के अनुसार)</li>
+        </ul>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>सावधानी</strong>
+        <ul>
+          <li>पुनर्मूल्यांकन लाभ निकलने वाले को भी मिलता है।</li>
+          <li>ख्याति में लाभ अनुपात, पुराना अनुपात नहीं।</li>
+          <li>मृत्यु तक लाभ में महीने सही गिनें।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch5">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">5</div><div>
+      <h2>विघटन के सूत्र</h2>
+      <p>वसूली खाता, भुगतान क्रम</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">वसूली</span><span class="tag">क्रम</span><span class="tag tag--ochre">गार्नर</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>मुख्य सूत्र</h3>
+        <div class="f"><b>वसूली लाभ/हानि = वसूली &minus; (संपत्ति का पुस्तक मूल्य)</b></div>
+        <div class="f"><b>भुगतान क्रम: बाह्य देय &rarr; साझेदार का ऋण &rarr; साझेदार की पूँजी</b></div>
+        <div class="f"><b>गार्नर बनाम मरे: अपिवर्तनीय साझेदार की कमी पूँजी अनुपात में</b></div>
+        <div class="f"><b>कुल हानि = वसूली हानि + काल्पनिक संपत्ति + विघटन व्यय</b></div>
+      </div>
+
+      <div class="card card--sage">
+        <h3>उदाहरण</h3>
+        <div class="f">संपत्ति 2 लाख, वसूली 1.5 लाख &rarr; हानि <b>₹50,000</b></div>
+        <div class="f">कमी 30,000, पूँजी 3:2 &rarr; 18,000 : 12,000</div>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>याद रखें</h3>
+        <ul>
+          <li>नकद व बैंक वसूली खाते में नहीं आते।</li>
+          <li>साझेदार का ऋण देयता नहीं, अलग मद है।</li>
+          <li>काल्पनिक संपत्ति पूँजी से अपलिखित।</li>
+        </ul>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>सावधानी</strong>
+        <ul>
+          <li>अपिवर्तनीय साझेदार की कमी पूँजी अनुपात में, लाभ अनुपात में नहीं।</li>
+          <li>वसूली खाते में पहले संपत्ति, फिर देयताएँ।</li>
+          <li>विघटन व्यय वहन करने वाले साझेदार का नाम लिखें।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch6">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">6</div><div>
+      <h2>अंश पूँजी के सूत्र</h2>
+      <p>प्रीमियम, जब्ती, पुनर्निर्गमन</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">प्रीमियम</span><span class="tag">जब्ती</span><span class="tag tag--ochre">पूँजी संचय</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>मुख्य सूत्र</h3>
+        <div class="f"><b>आवेदन राशि = अंश &times; आवेदन दर</b></div>
+        <div class="f"><b>जब्ती: अंश पूँजी (माँगी गई राशि) Dr &rarr; जब्ती खाता Cr (प्राप्त) + बकाया माँग Cr</b></div>
+        <div class="f"><b>पुनर्निर्गमन पर अधिकतम छूट = जब्ती खाते का शेष</b></div>
+        <div class="f"><b>पूँजी संचय = जब्ती शेष &minus; पुनर्निर्गमन पर छूट</b></div>
+      </div>
+
+      <div class="card card--sage">
+        <h3>उदाहरण</h3>
+        <div class="f">100 अंश (₹10) पर ₹6 माँगा, ₹4 प्राप्त &rarr; जब्ती ₹400</div>
+        <div class="f">₹8 पर पुनर्निर्गमन &rarr; छूट ₹2&times;100 = ₹200</div>
+        <div class="f">पूँजी संचय = 400 &minus; 200 = <b>₹200</b></div>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>तुलन पत्र में प्रस्तुति</h3>
+        <div class="f">अंश पूँजी = निर्गमित &minus; जब्ती &minus; बकाया माँग</div>
+        <div class="f">प्रीमियम &rarr; "प्रतिभूति प्रीमियम संचय" (संचय में)</div>
+        <div class="f">पूँजी संचय &rarr; संचय व अधिशेष में</div>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>सावधानी</strong>
+        <ul>
+          <li>जब्ती में अंश पूँजी माँगी गई राशि से डेबिट होती है।</li>
+          <li>प्रीमियम न मिला हो तो प्रीमियम जमा न करें।</li>
+          <li>छूट जब्ती शेष से अधिक नहीं हो सकती।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch7">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">7</div><div>
+      <h2>ऋणपत्र के सूत्र</h2>
+      <p>छूट, प्रीमियम, ब्याज</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">निर्गम पर हानि</span><span class="tag">ब्याज</span><span class="tag tag--ochre">DRR</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>मुख्य सूत्र</h3>
+        <div class="f"><b>निर्गम पर हानि = निर्गम पर छूट + मोचन पर प्रीमियम</b></div>
+        <div class="f"><b>ऋणपत्र पर ब्याज = अंकित मूल्य &times; दर &divide; 100</b></div>
+        <div class="f"><b>निर्गम राशि = ऋणपत्र &times; निर्गम मूल्य</b></div>
+        <div class="f"><b>DRR = अंकित मूल्य का 25%</b> (कंपनी अधिनियम)</div>
+      </div>
+
+      <div class="card card--sage">
+        <h3>उदाहरण</h3>
+        <div class="f">10,000 ऋणपत्र ₹100 पर, 5% छूट &rarr; हानि <b>₹50,000</b></div>
+        <div class="f">मोचन ₹105 पर &rarr; प्रीमियम ₹5 &rarr; कुल हानि <b>₹1,00,000</b></div>
+        <div class="f">12% पर ब्याज = 10,00,000&times;12% = <b>₹1,20,000</b></div>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>अपलिखन का क्रम</h3>
+        <ul>
+          <li>पहले प्रतिभूति प्रीमियम संचय से</li>
+          <li>शेष लाभ-हानि विवरण से</li>
+          <li>हानि शेष रहे तो पूँजी से घटाएँ</li>
+        </ul>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>सावधानी</strong>
+        <ul>
+          <li>ब्याज अंकित मूल्य पर, निर्गम मूल्य पर नहीं।</li>
+          <li>मोचन पर प्रीमियम को निर्गम पर हानि में जोड़ें।</li>
+          <li>ऋणपत्र और अंश के सूत्र न मिलाएँ।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch8">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">8</div><div>
+      <h2>तुलन पत्र का ढाँचा</h2>
+      <p>अनुसूची III</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">5 शीर्ष</span><span class="tag">2 भाग</span><span class="tag tag--ochre">टिप्पणी</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>देयता पक्ष के पाँच</h3>
+        <div class="f"><b>1</b> अंशधारी निधि (अंश पूँजी, संचय, शेयर वारंट)</div>
+        <div class="f"><b>2</b> अंश आवेदन धन (आवंटन प्रतीक्षित)</div>
+        <div class="f"><b>3</b> गैर-चालू देयताएँ &nbsp;<b>4</b> चालू देयताएँ</div>
+        <div class="f"><b>5</b> शुद्ध लाभ का ब्यौरा (टिप्पणी में)</div>
+      </div>
+
+      <div class="card card--sage">
+        <h3>संपत्ति पक्ष</h3>
+        <div class="f"><b>गैर-चालू</b>: स्थिर संपत्ति, अमूर्त, विनियोग, दीर्घकालीन ऋण</div>
+        <div class="f"><b>चालू</b>: रहतिया, व्यापारिक प्राप्य, रोकड़, अल्पकालीन विनियोग</div>
+        <div class="f">व्यापारिक प्राप्य = देनदार &minus; संदिग्ध ऋण आयोजन</div>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>अनुपात के लिए आधार</h3>
+        <div class="f">चालू संपत्ति = रहतिया + प्राप्य + रोकड़ + अल्पकालीन विनियोग</div>
+        <div class="f">चालू देय = व्यापारिक देय + अल्पकालीन उधार + प्रावधान</div>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>सावधानी</strong>
+        <ul>
+          <li>प्रस्तावित लाभांश अब देयता नहीं (44वें संशोधन के बाद)।</li>
+          <li>अंश पूँजी बकाया माँग घटाकर दिखाएँ।</li>
+          <li>अनुपात में औसत निकालते समय खाते का शेष लें।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch9">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">9</div><div>
+      <h2>तरलता व शोधन क्षमता</h2>
+      <p>पाँच अनुपात</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">चालू</span><span class="tag">तरल</span><span class="tag tag--ochre">ऋण-समता</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>पाँच सूत्र</h3>
+        <div class="f"><b>चालू अनुपात = चालू संपत्ति &divide; चालू देय</b> (आदर्श 2:1)</div>
+        <div class="f"><b>तरल अनुपात = (चालू संपत्ति &minus; रहतिया &minus; पूर्वदत्त) &divide; चालू देय</b> (1:1)</div>
+        <div class="f"><b>ऋण-समता = दीर्घकालीन ऋण &divide; अंशधारी निधि</b></div>
+        <div class="f"><b>स्वामित्व अनुपात = अंशधारी निधि &divide; कुल संपत्ति</b></div>
+        <div class="f"><b>ब्याज कवर = EBIT &divide; ब्याज</b></div>
+      </div>
+
+      <div class="card card--sage">
+        <h3>उदाहरण</h3>
+        <div class="f">CA 6 लाख, CL 2 लाख, रहतिया 1 लाख &rarr; चालू <b>3:1</b>, तरल <b>2.5:1</b></div>
+        <div class="f">ऋण 8 लाख, निधि 16 लाख &rarr; <b>0.5:1</b></div>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>अर्थ</h3>
+        <ul>
+          <li>चालू अनुपात &gt; 2 = अच्छी तरलता</li>
+          <li>ऋण-समता कम = कम जोखिम</li>
+          <li>ब्याज कवर अधिक = सुरक्षित</li>
+        </ul>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>सावधानी</strong>
+        <ul>
+          <li>तरल अनुपात में रहतिया हटता है।</li>
+          <li>ऋण में चालू देय नहीं गिनते।</li>
+          <li>उत्तर में "गुना" लिखें, प्रतिशत नहीं।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch10">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">10</div><div>
+      <h2>आवर्त अनुपात</h2>
+      <p>क्रियाशीलता के पाँच</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">रहतिया</span><span class="tag">देनदार</span><span class="tag tag--ochre">पूँजी</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>पाँच सूत्र</h3>
+        <div class="f"><b>रहतिया आवर्त = लागत बिक्री &divide; औसत रहतिया</b></div>
+        <div class="f"><b>देनदार आवर्त = शुद्ध साख बिक्री &divide; औसत देनदार</b></div>
+        <div class="f"><b>देनदार वसूली अवधि = 12 या 365 &divide; देनदार आवर्त</b></div>
+        <div class="f"><b>लेनदार आवर्त = शुद्ध साख क्रय &divide; औसत लेनदार</b></div>
+        <div class="f"><b>कार्यशील पूँजी आवर्त = बिक्री &divide; कार्यशील पूँजी</b></div>
+        <div class="f"><b>औसत = (प्रारंभिक + अंतिम) &divide; 2</b></div>
+      </div>
+
+      <div class="card card--sage">
+        <h3>उदाहरण</h3>
+        <div class="f">बिक्री 12 लाख, औसत देनदार 1.5 लाख &rarr; आवर्त <b>8 गुना</b></div>
+        <div class="f">वसूली अवधि = 365 &divide; 8 &asymp; <b>46 दिन</b></div>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>अर्थ</h3>
+        <ul>
+          <li>आवर्त अधिक = पूँजी का तेज़ चक्र</li>
+          <li>वसूली अवधि कम = बेहतर</li>
+          <li>लेनदार आवर्त अधिक = भुगतान में देरी</li>
+        </ul>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>सावधानी</strong>
+        <ul>
+          <li>रहतिया आवर्त में लागत बिक्री, बिक्री नहीं।</li>
+          <li>देनदार में बिल प्राप्य जोड़ें।</li>
+          <li>औसत निकालना न भूलें।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch11">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">11</div><div>
+      <h2>लाभप्रदता अनुपात</h2>
+      <p>पाँच सूत्र</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">सकल</span><span class="tag">प्रचालन</span><span class="tag tag--ochre">शुद्ध</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>पाँच सूत्र</h3>
+        <div class="f"><b>सकल लाभ अनुपात = (सकल लाभ &divide; बिक्री) &times; 100</b></div>
+        <div class="f"><b>प्रचालन अनुपात = (प्रचालन लागत &divide; बिक्री) &times; 100</b></div>
+        <div class="f"><b>प्रचालन लाभ अनुपात = 100 &minus; प्रचालन अनुपात</b></div>
+        <div class="f"><b>शुद्ध लाभ अनुपात = (शुद्ध लाभ &divide; बिक्री) &times; 100</b></div>
+        <div class="f"><b>विनियोग पर प्रत्याय = (ब्याज-कर से पूर्व लाभ &divide; विनियोजित पूँजी) &times; 100</b></div>
+      </div>
+
+      <div class="card card--sage">
+        <h3>उदाहरण</h3>
+        <div class="f">बिक्री 10 लाख, सकल लाभ 3 लाख &rarr; <b>30%</b></div>
+        <div class="f">प्रचालन लागत 8 लाख &rarr; प्रचालन अनुपात 80%, लाभ <b>20%</b></div>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>प्रचालन लागत</h3>
+        <div class="f">= लागत बिक्री + कार्यालय व्यय + विक्रय व्यय</div>
+        <div class="f">ब्याज व कर इसमें नहीं</div>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>सावधानी</strong>
+        <ul>
+          <li>प्रचालन अनुपात में ब्याज न जोड़ें।</li>
+          <li>सकल लाभ = बिक्री &minus; लागत बिक्री।</li>
+          <li>ROI में कर-पूर्व लाभ लें।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch12">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">12</div><div>
+      <h2>रोकड़ प्रवाह के सूत्र</h2>
+      <p>तीन गतिविधियाँ</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">प्रचालन</span><span class="tag">निवेश</span><span class="tag tag--ochre">वित्तीय</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>मुख्य सूत्र</h3>
+        <div class="f"><b>प्रचालन = कर-पूर्व लाभ + गैर-नकद मदें &plusmn; कार्यशील पूँजी परिवर्तन &minus; कर</b></div>
+        <div class="f"><b>निवेश = स्थिर संपत्ति की खरीद/बिक्री &plusmn; विनियोग</b></div>
+        <div class="f"><b>वित्तीय = अंश/ऋणपत्र निर्गम &minus; मोचन &minus; लाभांश &minus; ब्याज</b></div>
+        <div class="f"><b>शुद्ध परिवर्तन = तीनों का योग</b></div>
+      </div>
+
+      <div class="card card--sage">
+        <h3>गैर-नकद मदें</h3>
+        <div class="f">जोड़ें: मूल्यह्रास, हानि, अमूर्त अपलिखन</div>
+        <div class="f">घटाएँ: लाभ, ब्याज आय, लाभांश आय</div>
+        <div class="f">संपत्ति खरीद = अंतिम &minus; प्रारंभिक + मूल्यह्रास</div>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>वर्गीकरण</h3>
+        <ul>
+          <li>चालू विनियोग &rarr; निवेश</li>
+          <li>बैंक अधिविकर्ष &rarr; वित्तीय</li>
+          <li>प्रस्तावित लाभांश &rarr; वित्तीय (पिछले वर्ष का)</li>
+        </ul>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>सावधानी</strong>
+        <ul>
+          <li>मूल्यह्रास जोड़ें, घटाएँ नहीं।</li>
+          <li>संपत्ति की खरीद में मूल्यह्रास जोड़ना न भूलें।</li>
+          <li>तीनों गतिविधियों का योग = रोकड़ में शुद्ध परिवर्तन।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch13">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">13</div><div>
+      <h2>लेखांकन समीकरण</h2>
+      <p>डेबिट-क्रेडिट के नियम</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">A = L + C</span><span class="tag">स्वर्ण नियम</span><span class="tag tag--ochre">खाते</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>मुख्य सूत्र</h3>
+        <div class="f"><b>संपत्ति = देयता + पूँजी</b></div>
+        <div class="f"><b>पूँजी = संपत्ति &minus; देयता</b></div>
+        <div class="f"><b>लाभ = आय &minus; व्यय</b></div>
+        <div class="f"><b>समापन पूँजी = प्रारंभिक + लाभ + अतिरिक्त पूँजी &minus; आहरण</b></div>
+      </div>
+
+      <div class="card card--sage">
+        <h3>तीन स्वर्ण नियम</h3>
+        <div class="f">व्यक्तिगत खाता: आने वाला Dr, जाने वाला Cr</div>
+        <div class="f">वास्तविक खाता: आया Dr, गया Cr</div>
+        <div class="f">नाममात्र खाता: व्यय Dr, आय Cr</div>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>उदाहरण</h3>
+        <div class="f">प्रारंभिक 1,00,000 + लाभ 40,000 &minus; आहरण 10,000 = <b>1,30,000</b></div>
+        <div class="f">संपत्ति 5 लाख, देयता 2 लाख &rarr; पूँजी <b>3 लाख</b></div>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>सावधानी</strong>
+        <ul>
+          <li>समीकरण हमेशा संतुलित रहेगा &mdash; जाँचें।</li>
+          <li>आहरण पूँजी घटाता है।</li>
+          <li>नाममात्र खाते वर्ष के अंत में बंद होते हैं।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch14">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">14</div><div>
+      <h2>एक नज़र में &mdash; सभी सूत्र</h2>
+      <p>अंतिम पाँच मिनट</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">सूत्र</span><span class="tag">अंक</span><span class="tag tag--ochre">जाँच</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>बारह अनिवार्य सूत्र</h3>
+        <div class="f">ब्याज = पूँजी &times; दर &divide; 100</div>
+        <div class="f">अधिलाभ = औसत लाभ &minus; (विनियोजित पूँजी &times; दर &divide; 100)</div>
+        <div class="f">त्याग अनुपात = पुराना &minus; नया</div>
+        <div class="f">निर्गम पर हानि = छूट + मोचन प्रीमियम</div>
+        <div class="f">चालू अनुपात = CA &divide; CL &nbsp;|&nbsp; तरल = (CA &minus; रहतिया) &divide; CL</div>
+        <div class="f">रहतिया आवर्त = लागत बिक्री &divide; औसत रहतिया</div>
+        <div class="f">प्रचालन लाभ अनुपात = 100 &minus; प्रचालन अनुपात</div>
+        <div class="f">प्रचालन रोकड़ = कर-पूर्व लाभ + गैर-नकद &plusmn; WC &minus; कर</div>
+      </div>
+
+      <div class="card card--sage">
+        <h3>अंकों का ढाँचा</h3>
+        <div class="f">साझेदारी (4 अध्याय) = <b>36</b></div>
+        <div class="f">कंपनी (2 अध्याय) = <b>24</b></div>
+        <div class="f">विश्लेषण (3 अध्याय) = <b>20</b></div>
+        <div class="f">कुल = <b>80</b> + प्रोजेक्ट <b>20</b></div>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>सावधानी</strong>
+        <ul>
+          <li>हर अनुपात के साथ "गुना" या "%" लिखें।</li>
+          <li>औसत निकालने में (प्रारंभिक + अंतिम) ÷ 2।</li>
+          <li>सूत्र पहले लिखें, फिर गणना &mdash; अंक बँटते हैं।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>सीबीएसई कक्षा 12 लेखांकन (055), सत्र 2026-27 के लिए सूत्र-पत्रक: साझेदारी के ब्याज व आहरण, ख्याति के चार तरीके, त्याग-लाभ अनुपात, गुप्त ख्याति, सेवानिवृत्ति, विघटन, अंश जब्ती, ऋणपत्र, तुलन पत्र का ढाँचा, बीस अनुपात, रोकड़ प्रवाह तथा लेखांकन समीकरण।</p>
+  </div>
+</footer>
+
+</main>
+</body>
+</html>

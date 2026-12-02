@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>कक्षा 12 लेखांकन - सभी अध्यायों का एक पृष्ठ पुनरावृत्ति चार्ट</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:ital@0;1&family=Mukta:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+:root{
+  --bg:#f7f4ef;
+  --bg2:#efe9df;
+  --surface:#fffdf9;
+  --surface2:#f6f1e7;
+  --ink:#241f1b;
+  --dim:#6d625a;
+  --line:rgba(36,31,27,.14);
+  --clay:#a8452a;
+  --clay-dim:#f7e7e0;
+  --sage:#4f7256;
+  --sage-dim:#e7efe6;
+  --ochre:#8f6412;
+  --ochre-dim:#f7eed7;
+  --serif:'Tiro Devanagari Hindi', Georgia, serif;
+  --sans:'Mukta', 'Nirmala UI', sans-serif;
+  --mono:'IBM Plex Mono', ui-monospace, monospace;
+}
+body{
+  margin:0;
+  background:
+    radial-gradient(1100px 520px at 12% -8%, #fff9ef 0%, rgba(255,249,239,0) 70%),
+    radial-gradient(900px 500px at 92% 4%, #f3ece0 0%, rgba(243,236,224,0) 65%),
+    var(--bg);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+
+/* ---------- hero ---------- */
+.hero{padding:64px 0 36px;border-bottom:1px solid var(--line)}
+.eyebrow{font-family:var(--mono);font-size:.71rem;letter-spacing:.18em;text-transform:uppercase;color:var(--clay);margin:0 0 16px}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,5vw,3.5rem);line-height:1.08;margin:0 0 18px;letter-spacing:-.01em}
+h1 em{font-style:italic;color:var(--clay)}
+.lead{font-size:1.05rem;color:var(--dim);max-width:64ch;margin:0 0 26px}
+.meta{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-family:var(--mono);font-size:.71rem;letter-spacing:.03em;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--dim)}
+.chip b{color:var(--ink);font-weight:600}
+
+/* ---------- nav ---------- */
+nav.toc{position:sticky;top:0;z-index:30;background:rgba(247,244,239,.93);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav.toc .wrap{display:flex;gap:4px;overflow-x:auto;padding:10px 24px;scrollbar-width:thin}
+nav.toc a{flex:0 0 auto;font-size:.83rem;text-decoration:none;color:var(--dim);padding:6px 11px;border-radius:8px;white-space:nowrap;border:1px solid transparent}
+nav.toc a:hover{background:var(--surface);color:var(--ink);border-color:var(--line)}
+nav.toc a b{font-family:var(--mono);font-size:.7rem;color:var(--clay);margin-right:7px;font-weight:500}
+
+/* ---------- chapter ---------- */
+.chapter{padding:56px 0 12px;scroll-margin-top:62px;border-bottom:1px solid var(--line)}
+.chapter:last-of-type{border-bottom:0}
+.chead{display:flex;gap:20px;align-items:flex-start;margin-bottom:10px}
+.cnum{font-family:var(--serif);font-size:2.7rem;line-height:.85;color:var(--clay);opacity:.45;flex:0 0 auto;min-width:58px}
+.chead h2{font-family:var(--serif);font-weight:400;font-size:clamp(1.4rem,2.7vw,2rem);margin:0 0 8px;line-height:1.25;letter-spacing:-.005em}
+.chead p{margin:0;color:var(--dim);font-size:.93rem}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0 26px}
+.tag{font-family:var(--mono);font-size:.67rem;letter-spacing:.07em;text-transform:uppercase;padding:4px 10px;border-radius:5px;background:var(--sage-dim);color:var(--sage);border:1px solid rgba(79,114,86,.16)}
+.tag--clay{background:var(--clay-dim);color:var(--clay);border-color:rgba(168,69,42,.16)}
+.tag--ochre{background:var(--ochre-dim);color:var(--ochre);border-color:rgba(143,100,18,.18)}
+
+/* ---------- cards ---------- */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.grid > .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px 20px;min-width:0;box-shadow:0 1px 0 rgba(36,31,27,.03)}
+.card--wide{grid-column:1/-1}
+.card h3{font-family:var(--mono);font-size:.71rem;letter-spacing:.13em;text-transform:uppercase;color:var(--dim);margin:0 0 14px;display:flex;align-items:center;gap:8px;font-weight:500}
+.card h3::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--clay);flex:0 0 auto}
+.card--sage h3::before{background:var(--sage)}
+.card--ochre h3::before{background:var(--ochre)}
+ul{margin:0;padding-left:1.1em}
+li{margin:0 0 7px}
+li:last-child{margin-bottom:0}
+li::marker{color:var(--clay)}
+.card b, .card strong b{font-weight:600}
+
+/* ---------- tables ---------- */
+.t{width:100%;border-collapse:collapse;font-size:.89rem;margin:0}
+.t th{font-family:var(--mono);font-size:.65rem;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);text-align:left;padding:0 9px 7px;border-bottom:1px solid var(--line);font-weight:500;vertical-align:bottom}
+.t td{padding:8px 9px;border-bottom:1px dashed var(--line);vertical-align:top;overflow-wrap:break-word}
+.t tr:last-child td{border-bottom:0}
+.t th:first-child,.t td:first-child{padding-left:0}
+.t th:last-child,.t td:last-child{padding-right:0}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* ---------- formula strip ---------- */
+.f{font-family:var(--mono);font-size:.83rem;line-height:1.5;background:var(--surface2);border-left:3px solid var(--clay);padding:9px 12px;border-radius:0 7px 7px 0;margin:0 0 10px;overflow-wrap:anywhere}
+.f:last-child{margin-bottom:0}
+
+/* ---------- trap ---------- */
+.trap{background:var(--clay-dim);border:1px solid rgba(168,69,42,.2);border-radius:12px;padding:16px 20px 18px}
+.trap strong{font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--clay);display:block;margin-bottom:10px;font-weight:500}
+.trap li::marker{color:var(--clay)}
+
+footer{padding:46px 0 76px;color:var(--dim);font-size:.86rem}
+footer p{margin:0;max-width:80ch}
+
+@media (max-width:820px){
+  .grid,.grid > .grid{grid-template-columns:1fr}
+  .cnum{font-size:1.9rem;min-width:40px}
+  .chead{gap:12px}
+  .hero{padding:44px 0 28px}
+}
+@media print{
+  body{background:#fff}
+  nav.toc{display:none}
+  .chapter{break-before:page;padding-top:0;border-bottom:0}
+  .card,.trap{break-inside:avoid;box-shadow:none}
+  .hero{padding-top:0}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">सीबीएसई &middot; कक्षा 12 &middot; लेखांकन (055) &middot; 2026-27</p>
+    <h1>एक पृष्ठ पुनरावृत्ति चार्ट<br><em>सभी दस अध्याय</em></h1>
+    <p class="lead">बोर्ड परीक्षा में जो कुछ बार-बार आता है, अध्याय-दर-अध्याय: परिभाषाएँ, वे प्रारूप जो ज्यों के त्यों लिखने होते हैं, सूत्र, और वे गलतियाँ जो अंक काटती हैं। नीचे स्क्रॉल करें या पट्टी से सीधे किसी अध्याय पर जाएँ।</p>
+    <div class="meta">
+      <span class="chip">भाग क &middot; <b>60 अंक</b> &middot; साझेदारी 36 + कंपनी 24</span>
+      <span class="chip">भाग ख &middot; <b>20 अंक</b> &middot; विश्लेषण 12 + रोकड़ प्रवाह 8</span>
+      <span class="chip">सिद्धांत <b>80</b> + प्रोजेक्ट <b>20</b></span>
+      <span class="chip">10 अध्याय</span>
+    </div>
+  </div>
+</header>
+
+<nav class="toc"><div class="wrap"><a href="#ch1"><b>1</b>साझेदारी की मूल बातें</a>
+<a href="#ch2"><b>2</b>लाभ अनुपात में परिवर्तन</a>
+<a href="#ch3"><b>3</b>साझेदार का प्रवेश</a>
+<a href="#ch4"><b>4</b>निवृत्ति व मृत्यु</a>
+<a href="#ch5"><b>5</b>विघटन</a>
+<a href="#ch6"><b>6</b>अंश पूँजी</a>
+<a href="#ch7"><b>7</b>ऋणपत्र</a>
+<a href="#ch8"><b>8</b>कंपनी के वित्तीय विवरण</a>
+<a href="#ch9"><b>9</b>अनुपात विश्लेषण</a>
+<a href="#ch10"><b>10</b>रोकड़ प्रवाह</a></div></nav>
+<main>
+
+<section class="chapter" id="ch1">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">01</div><div>
+      <h2>साझेदारी फर्म का लेखांकन &mdash; मूल बातें</h2>
+      <p>भाग क &middot; इकाई 1 &middot; हर साझेदारी प्रश्न का आधार</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">इकाई 1 &middot; अध्याय 2&ndash;5 के साथ 36 अंक</span><span class="tag tag--ochre">विलेख &middot; विनियोजन &middot; ख्याति</span></div>
+    <div class="grid">
+
+      <div class="card">
+        <h3>साझेदारी कब बनती है</h3>
+        <ul>
+          <li>दो या अधिक व्यक्ति, अधिकतम 50 (कंपनी अधिनियम 2013; साझेदारी संशोधन अधिनियम 2021)।</li>
+          <li>वैध व्यवसाय चलाने और लाभ बाँटने का समझौता &mdash; लिखित या मौखिक।</li>
+          <li>पारस्परिक एजेंसी: प्रत्येक साझेदार स्वयं प्रधान भी है और दूसरों का प्रतिनिधि भी।</li>
+          <li>असीमित दायित्व, संयुक्त एवं पृथक; पृथक वैधानिक अस्तित्व नहीं।</li>
+          <li>लाभ-विभाजन अनुपात तय; मौन रहने पर लाभ <em>और हानि</em> दोनों बराबर।</li>
+          <li><b>साझेदारी विलेख</b> में पूँजी, अनुपात, पूँजी व आहरण पर ब्याज, वेतन, प्रवेश-निवृत्ति की शर्तें और विवाद-समाधान लिखा जाता है।</li>
+        </ul>
+      </div>
+
+      <div class="card card--sage">
+        <h3>विलेख मौन हो तो &mdash; साझेदारी अधिनियम 1932</h3>
+        <table class="t">
+          <tr><th>मद</th><th>नियम</th></tr>
+          <tr><td>लाभ का विभाजन</td><td>बराबर, चाहे पूँजी असमान हो</td></tr>
+          <tr><td>पूँजी पर ब्याज</td><td>नहीं दिया जाएगा</td></tr>
+          <tr><td>साझेदार को वेतन / कमीशन</td><td>नहीं दिया जाएगा</td></tr>
+          <tr><td>आहरण पर ब्याज</td><td>नहीं लिया जाएगा</td></tr>
+          <tr><td>साझेदार के ऋण पर ब्याज</td><td><b>6% वार्षिक</b> &mdash; लाभ पर भार</td></tr>
+          <tr><td>साझेदार के अग्रिम पर ब्याज</td><td>6% वार्षिक</td></tr>
+        </table>
+      </div>
+
+      <div class="card">
+        <h3>लाभ-हानि विनियोजन खाता</h3>
+        <table class="t">
+          <tr><th>नामे पक्ष</th><th>जमा पक्ष</th></tr>
+          <tr><td>पूँजी पर ब्याज</td><td>शुद्ध लाभ (लाभ-हानि खाते से)</td></tr>
+          <tr><td>साझेदार का वेतन / कमीशन</td><td>आहरण पर ब्याज</td></tr>
+          <tr><td>संचय में हस्तांतरण</td><td>शुद्ध हानि (यदि हो)</td></tr>
+          <tr><td>लाभ का भाग &rarr; पूँजी / चालू खाते</td><td></td></tr>
+        </table>
+        <p class="f">साझेदार के ऋण पर ब्याज यहाँ <b>कभी</b> नामे नहीं होता &mdash; वह लाभ-हानि खाते में व्यय है।</p>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>आहरण पर ब्याज &mdash; औसत अवधि</h3>
+        <table class="t">
+          <tr><th>आहरण</th><th>आरंभ में</th><th>अंत में</th></tr>
+          <tr><td>प्रतिमाह</td><td class="num">6.5 माह</td><td class="num">5.5 माह</td></tr>
+          <tr><td>प्रति तिमाही</td><td class="num">7.5</td><td class="num">4.5</td></tr>
+          <tr><td>अर्धवार्षिक</td><td class="num">9</td><td class="num">3</td></tr>
+          <tr><td>वार्षिक</td><td class="num">12</td><td class="num">6</td></tr>
+        </table>
+        <p class="f">ब्याज = कुल आहरण &times; दर/100 &times; औसत अवधि / 12</p>
+      </div>
+
+      <div class="card card--wide">
+        <h3>ख्याति &mdash; छह सूत्र</h3>
+        <div class="grid" style="gap:12px">
+          <div>
+            <p class="f">औसत लाभ = (ल&#8321; + ल&#8322; + &hellip; + ल&#8345;) / n</p>
+            <p class="f">ख्याति = औसत लाभ &times; क्रय वर्षों की संख्या</p>
+            <p class="f">भारित औसत = &Sigma;(लाभ &times; भार) / &Sigma;भार</p>
+          </div>
+          <div>
+            <p class="f">सामान्य लाभ = विनियोजित पूँजी &times; सामान्य दर / 100</p>
+            <p class="f">अधिलाभ = औसत लाभ &minus; सामान्य लाभ</p>
+            <p class="f">ख्याति = अधिलाभ &times; क्रय वर्ष &nbsp;|&nbsp; = अधिलाभ &times; 100 / सामान्य दर</p>
+          </div>
+        </div>
+        <p class="f">औसत लाभ के पूँजीकरण से: ख्याति = (औसत लाभ &times; 100 / सामान्य दर) &minus; विनियोजित पूँजी</p>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>परीक्षा में सावधानी</strong>
+        <ul>
+          <li>पूँजी पर ब्याज <b>प्रारंभिक पूँजी</b> पर लगता है, जब तक विलेख में कुछ और न लिखा हो।</li>
+          <li>साझेदार के ऋण पर ब्याज 6% वार्षिक, लाभ-हानि खाते में भार, और जमा <b>ऋण खाते</b> में &mdash; पूँजी खाते में नहीं।</li>
+          <li>स्थायी पूँजी पद्धति में हर समायोजन (वेतन, ब्याज, लाभांश) <b>चालू खाते</b> से होता है।</li>
+          <li>लाभ की गारंटी में कमी केवल <b>गारंटी देने वाले</b> साझेदार सहते हैं, तय अनुपात में।</li>
+          <li>पूर्व समायोजन पूँजी/चालू खातों से ठीक होते हैं, लाभ-हानि खाते से नहीं।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch2">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">02</div><div>
+      <h2>पुनर्गठन &mdash; लाभ विभाजन अनुपात में परिवर्तन</h2>
+      <p>भाग क &middot; इकाई 1 &middot; नए साझेदार के बिना पुनर्गठन</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">पुनर्मूल्यांकन खाता</span><span class="tag">त्याग व लाभ अनुपात</span><span class="tag tag--ochre">3&ndash;4 अंक या 6 अंक</span></div>
+    <div class="grid">
+
+      <div class="card">
+        <h3>दो अनुपात</h3>
+        <p class="f">त्याग अनुपात = पुराना भाग &minus; नया भाग</p>
+        <p class="f">लाभ अनुपात = नया भाग &minus; पुराना भाग</p>
+        <ul>
+          <li>केवल अनुपात बदलता है &mdash; साझेदार, पूँजी और परिसंपत्तियाँ वही रहती हैं।</li>
+          <li>लाभ पाने वाला साझेदार त्याग करने वाले को पूँजी खाते से क्षतिपूर्ति देता है।</li>
+          <li>परिसंपत्ति व दायित्वों का पुनर्मूल्यांकन होता है, ताकि लाभ-हानि <b>पुराने</b> अनुपात में बँटे।</li>
+        </ul>
+      </div>
+
+      <div class="card card--sage">
+        <h3>पुनर्मूल्यांकन खाता &mdash; प्रारूप</h3>
+        <table class="t">
+          <tr><th>नामे</th><th>जमा</th></tr>
+          <tr><td>परिसंपत्ति के मूल्य में कमी</td><td>परिसंपत्ति के मूल्य में वृद्धि</td></tr>
+          <tr><td>दायित्वों में वृद्धि</td><td>दायित्वों में कमी</td></tr>
+          <tr><td>अलेखित दायित्व</td><td>अलेखित परिसंपत्ति</td></tr>
+          <tr><td>पुनर्मूल्यांकन लाभ &rarr; पुराने साझेदार</td><td>पुनर्मूल्यांकन हानि &rarr; पुराने साझेदार</td></tr>
+        </table>
+      </div>
+
+      <div class="card">
+        <h3>रोज़नामचा प्रविष्टियाँ</h3>
+        <table class="t">
+          <tr><th>प्रविष्टि</th><th>नामे</th><th>जमा</th></tr>
+          <tr><td>परिसंपत्ति का मूल्य बढ़ा</td><td>परिसंपत्ति खाता</td><td>पुनर्मूल्यांकन खाता</td></tr>
+          <tr><td>परिसंपत्ति का मूल्य घटा</td><td>पुनर्मूल्यांकन खाता</td><td>परिसंपत्ति खाता</td></tr>
+          <tr><td>दायित्व बढ़ा</td><td>पुनर्मूल्यांकन खाता</td><td>दायित्व खाता</td></tr>
+          <tr><td>अलेखित परिसंपत्ति</td><td>परिसंपत्ति खाता</td><td>पुनर्मूल्यांकन खाता</td></tr>
+          <tr><td>पुनर्मूल्यांकन लाभ</td><td>पुनर्मूल्यांकन खाता</td><td>साझेदारों के पूँजी खाते (पुराना अनुपात)</td></tr>
+        </table>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>संचय, ख्याति, संचित मदें</h3>
+        <table class="t">
+          <tr><th>मद</th><th>व्यवहार</th></tr>
+          <tr><td>सामान्य संचय, लाभ-हानि (जमा), संचित लाभ</td><td><b>पुराने</b> अनुपात में पूँजी खातों में जमा</td></tr>
+          <tr><td>लाभ-हानि (नामे), काल्पनिक परिसंपत्तियाँ</td><td>पुराने अनुपात में पूँजी खातों में नामे</td></tr>
+          <tr><td>ख्याति</td><td>पुस्तकों में ख्याति खाता नहीं (AS 26); <b>लाभ / त्याग</b> अनुपात में समायोजन</td></tr>
+          <tr><td>कर्मचारी क्षतिपूर्ति संचय</td><td>दावे तक दायित्व; शेष पूँजी में (पुराना अनुपात)</td></tr>
+          <tr><td>विनियोग उच्चावचन संचय</td><td>विनियोग के मूल्य-ह्रास तक; शेष पूँजी में</td></tr>
+        </table>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>परीक्षा में सावधानी</strong>
+        <ul>
+          <li>पुनर्मूल्यांकन लाभ <b>सभी</b> साझेदारों को पुराने अनुपात में &mdash; उसे भी जो केवल लाभ पा रहा है।</li>
+          <li>ख्याति को परिसंपत्ति बनाकर बाद में अपलिखित नहीं करते, जब तक प्रश्न में न कहा हो; सीधी समायोजन प्रविष्टि ही नियम है।</li>
+          <li>नए तुलन पत्र में परिसंपत्ति व दायित्व <b>पुनर्मूल्यांकित</b> मूल्य पर दिखाएँ।</li>
+          <li>पुनर्मूल्यांकन न पूछा हो तो समायोजन सीधे साझेदारों के पूँजी खातों से करें।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch3">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">03</div><div>
+      <h2>पुनर्गठन &mdash; साझेदार का प्रवेश</h2>
+      <p>भाग क &middot; इकाई 1 &middot; साझेदारी का सबसे अधिक पूछा जाने वाला अध्याय</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">त्याग अनुपात</span><span class="tag">ख्याति व अन्तर्निहित ख्याति</span><span class="tag tag--ochre">पूँजी समायोजन</span></div>
+    <div class="grid">
+
+      <div class="card">
+        <h3>नया अनुपात और त्याग</h3>
+        <p class="f">त्याग अनुपात = पुराना भाग &minus; नया भाग</p>
+        <ul>
+          <li>नए साझेदार का भाग पुराने साझेदारों में से <b>त्याग</b> अनुपात में आता है, जो पुराने अनुपात के बराबर होना ज़रूरी नहीं।</li>
+          <li>पुराने साझेदारों का नया भाग = पुराना भाग &times; (1 &minus; नए साझेदार का भाग), जब तक नया अनुपात न दिया हो।</li>
+          <li>प्रवेश से पहले का सारा लाभ केवल पुराने साझेदारों का है।</li>
+        </ul>
+      </div>
+
+      <div class="card card--sage">
+        <h3>ख्याति &mdash; चारों स्थितियाँ</h3>
+        <table class="t">
+          <tr><th>स्थिति</th><th>प्रविष्टि</th></tr>
+          <tr><td>ख्याति नकद लाई गई</td><td>नामे बैंक / जमा ख्याति हेतु प्रीमियम; फिर नामे ख्याति हेतु प्रीमियम / जमा त्याग करने वाले साझेदारों की पूँजी</td></tr>
+          <tr><td>नकद नहीं लाई, समायोजित</td><td>नामे नए साझेदार की पूँजी / जमा त्याग करने वालों की पूँजी</td></tr>
+          <tr><td>आंशिक नकद</td><td>प्राप्त भाग के लिए बैंक प्रविष्टि, शेष के लिए पूँजी प्रविष्टि</td></tr>
+          <tr><td>ख्याति पहले से पुस्तकों में</td><td>नामे पुराने साझेदारों की पूँजी (पुराना अनुपात) / जमा ख्याति खाता &mdash; पहले अपलिखित</td></tr>
+        </table>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>अन्तर्निहित (निहित) ख्याति</h3>
+        <p class="f">फर्म की कुल पूँजी = नए साझेदार की पूँजी &times; 100 / उसका भाग (%)</p>
+        <p class="f">अन्तर्निहित ख्याति = फर्म की कुल पूँजी &minus; (पुराने साझेदारों की पूँजी + नए की पूँजी)</p>
+        <p class="f">यदि नया साझेदार ख्याति का कुछ भाग ही लाता है: लाना है = अन्तर्निहित ख्याति &times; उसका भाग</p>
+      </div>
+
+      <div class="card">
+        <h3>पूँजी समायोजन &mdash; दो रास्ते</h3>
+        <ul>
+          <li><b>रास्ता 1:</b> नए साझेदार की पूँजी दी हो &rarr; कुल पूँजी = उसकी पूँजी &times; उसके भाग का व्युत्क्रम &rarr; पुराने साझेदारों की पूँजी समानुपाती बनाएँ।</li>
+          <li><b>रास्ता 2:</b> पुराने साझेदारों की पूँजी दी हो &rarr; कुल पूँजी = उनकी कुल पूँजी &divide; उनका कुल भाग &rarr; नए की पूँजी = कुल &times; उसका भाग।</li>
+          <li>अधिक पूँजी निकाली जाती है, कमी नकद लाई जाती है। समायोजन: नामे/जमा साझेदारों की पूँजी, जमा/नामे बैंक।</li>
+          <li>पुनर्मूल्यांकन लाभ-हानि और संचय <b>पुराने</b> साझेदारों में <b>पुराने</b> अनुपात में।</li>
+        </ul>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>परीक्षा में सावधानी</strong>
+        <ul>
+          <li>ख्याति का प्रीमियम केवल <b>त्याग करने वाले</b> साझेदारों को &mdash; सभी पुराने साझेदारों को बराबर नहीं।</li>
+          <li>नकद ख्याति को नए साझेदार की पूँजी में जमा न करें; वह प्रीमियम है, पूँजी नहीं।</li>
+          <li>ख्याति वस्तु (परिसंपत्ति) के रूप में आए तो परिसंपत्ति दर्ज करें और त्याग करने वालों की पूँजी जमा करें।</li>
+          <li>पुनर्मूल्यांकन <b>पूँजी समायोजन से पहले</b> होता है &mdash; हल का क्रम भी अंक देता है।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch4">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">04</div><div>
+      <h2>पुनर्गठन &mdash; साझेदार की निवृत्ति / मृत्यु</h2>
+      <p>भाग क &middot; इकाई 1 &middot; लाभ अनुपात, भुगतान, निष्पादक खाता</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">लाभ अनुपात</span><span class="tag">धारा 37 का ब्याज</span><span class="tag tag--ochre">मृत्यु तक लाभ</span></div>
+    <div class="grid">
+
+      <div class="card">
+        <h3>लाभ अनुपात और ख्याति</h3>
+        <p class="f">लाभ अनुपात = नया भाग &minus; पुराना भाग</p>
+        <p class="f">निवृत्त साझेदार का ख्याति में भाग = फर्म की ख्याति &times; उसका भाग</p>
+        <table class="t">
+          <tr><th>प्रविष्टि</th><th>नामे</th><th>जमा</th></tr>
+          <tr><td>ख्याति का सीधा समायोजन</td><td>शेष साझेदारों की पूँजी (लाभ अनुपात)</td><td>निवृत्त / मृत साझेदार की पूँजी</td></tr>
+          <tr><td>ख्याति पहले बढ़ाई गई</td><td>ख्याति खाता</td><td>सभी साझेदार (पुराना अनुपात), फिर शेष साझेदारों द्वारा अपलिखित</td></tr>
+        </table>
+      </div>
+
+      <div class="card card--sage">
+        <h3>पुनर्मूल्यांकन और संचय</h3>
+        <ul>
+          <li>पुनर्मूल्यांकन लाभ या हानि &rarr; <b>सभी</b> साझेदारों को, निवृत्त साझेदार सहित, <b>पुराने</b> अनुपात में।</li>
+          <li>सामान्य संचय, संचित लाभ, लाभ-हानि का नामे शेष &rarr; पुराना अनुपात।</li>
+          <li>कर्मचारी क्षतिपूर्ति संचय व विनियोग उच्चावचन संचय &rarr; पहले दावा, शेष पूँजी में।</li>
+          <li>इन सब समायोजनों के बाद ही निवृत्त साझेदार का पूँजी खाता बंद होता है।</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>देय राशि का भुगतान</h3>
+        <table class="t">
+          <tr><th>स्थिति</th><th>व्यवहार</th></tr>
+          <tr><td>राशि तुरंत दी</td><td>नामे निवृत्त साझेदार की पूँजी / जमा बैंक</td></tr>
+          <tr><td>राशि नहीं दी</td><td>नामे उसकी पूँजी / जमा उसका <b>ऋण खाता</b></td></tr>
+          <tr><td>धारा 37, साझेदारी अधिनियम</td><td>6 माह तक भुगतान न हो तो शेष पर 6% वार्षिक ब्याज &mdash; केवल जब प्रश्न में पूछा हो</td></tr>
+          <tr><td>पुनर्मूल्यांकन लाभ अदत्त</td><td>देय राशि का भाग बनता है, फिर वही नियम</td></tr>
+        </table>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>मृत्यु &mdash; तीन अतिरिक्त बातें</h3>
+        <ul>
+          <li><b>मृत्यु तक लाभ:</b> समय आधार (पिछले वर्ष का लाभ &times; माह / 12) या बिक्री आधार (मृत्यु तक बिक्री &times; पिछले वर्ष का लाभ / पिछले वर्ष की बिक्री)।</li>
+          <li><b>पूँजी पर ब्याज और वेतन</b> मृत्यु तिथि तक।</li>
+          <li><b>संयुक्त जीवन पॉलिसी:</b> प्राप्त राशि सभी साझेदारों में पुराने अनुपात में; समर्पण मूल्य भी उसी तरह।</li>
+          <li>देय राशि <b>निष्पादक खाते</b> (दायित्व) में स्थानांतरित होती है, बाद में ब्याज सहित भुगतान।</li>
+        </ul>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>परीक्षा में सावधानी</strong>
+        <ul>
+          <li>ख्याति <b>लाभ</b> अनुपात में बँटती है, पर पुनर्मूल्यांकन व संचय <b>पुराने</b> अनुपात में &mdash; इन दोनों को मिलाना सबसे आम गलती है।</li>
+          <li>शेष साझेदार लाभ बराबर न बाँटते हों तो लाभ अनुपात साझेदार-वार निकालें, 1:1 न मानें।</li>
+          <li>निवृत्त साझेदार का ऋण फर्म का दायित्व है, किसी साझेदार का नहीं &mdash; तुलन पत्र में अलग दिखाएँ।</li>
+          <li>मृत्यु की स्थिति में ख्याति, मृत्यु तक लाभ और पूँजी पर ब्याज &mdash; तीनों मृत साझेदार के खाते में जमा।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch5">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">05</div><div>
+      <h2>साझेदारी फर्म का विघटन</h2>
+      <p>भाग क &middot; इकाई 1 &middot; वसूली खाता और भुगतान का क्रम</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">वसूली खाता</span><span class="tag">गार्नर बनाम मरे</span><span class="tag tag--ochre">6 अंक</span></div>
+    <div class="grid">
+
+      <div class="card">
+        <h3>दो अलग-अलग विघटन</h3>
+        <ul>
+          <li><b>साझेदारी का विघटन</b> &mdash; केवल संबंध बदलता है (प्रवेश, निवृत्ति, अनुपात परिवर्तन)। फर्म चलती रहती है।</li>
+          <li><b>फर्म का विघटन</b> &mdash; व्यवसाय समाप्त, परिसंपत्तियाँ बिकीं, दायित्व चुकाए, खाते बंद। वसूली खाता खुलता है।</li>
+          <li>कारण: आपसी सहमति, न्यायालय द्वारा, दिवालियापन, अवधि समाप्ति, कार्य पूर्ण होना, सूचना द्वारा।</li>
+        </ul>
+      </div>
+
+      <div class="card card--sage">
+        <h3>वसूली खाता &mdash; प्रारूप</h3>
+        <table class="t">
+          <tr><th>नामे</th><th>जमा</th></tr>
+          <tr><td>रोकड़/बैंक और काल्पनिक परिसंपत्तियों के अतिरिक्त सभी परिसंपत्तियाँ</td><td>साझेदार के ऋण और पूँजी के अतिरिक्त सभी दायित्व</td></tr>
+          <tr><td>दायित्व व व्यय के लिए दिया गया रोकड़/बैंक</td><td>परिसंपत्तियों से प्राप्त रोकड़/बैंक</td></tr>
+          <tr><td>वसूली पर हानि &rarr; साझेदारों की पूँजी</td><td>वसूली पर लाभ &rarr; साझेदारों की पूँजी</td></tr>
+        </table>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>भुगतान और हानि का क्रम</h3>
+        <ul>
+          <li>1. बाहरी दायित्व</li>
+          <li>2. साझेदार का ऋण (फर्म का दायित्व, पर बाहरी लोगों के बाद)</li>
+          <li>3. साझेदारों की पूँजी &mdash; नामे शेष पहले समायोजित करके</li>
+          <li><b>गार्नर बनाम मरे:</b> दिवालिया साझेदार की कमी अन्य शोधक्षम साझेदार उनकी <b>पूँजी</b> के अनुपात में सहते हैं (अंतिम सहमत), लाभ-विभाजन अनुपात में नहीं।</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>मुख्य प्रविष्टियाँ</h3>
+        <table class="t">
+          <tr><th>प्रविष्टि</th><th>नामे</th><th>जमा</th></tr>
+          <tr><td>परिसंपत्तियाँ हस्तांतरित</td><td>वसूली खाता</td><td>संबंधित परिसंपत्ति खाते</td></tr>
+          <tr><td>दायित्व हस्तांतरित</td><td>संबंधित दायित्व खाते</td><td>वसूली खाता</td></tr>
+          <tr><td>परिसंपत्ति बिकी</td><td>बैंक खाता</td><td>वसूली खाता</td></tr>
+          <tr><td>अलेखित परिसंपत्ति बिकी</td><td>बैंक खाता</td><td>वसूली खाता</td></tr>
+          <tr><td>दायित्व छूट पर चुकाया</td><td>दायित्व खाता</td><td>बैंक खाता + वसूली खाता (लाभ)</td></tr>
+          <tr><td>साझेदार का ऋण चुकाया</td><td>साझेदार का ऋण खाता</td><td>बैंक खाता</td></tr>
+        </table>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>परीक्षा में सावधानी</strong>
+        <ul>
+          <li><b>रोकड़ और बैंक कभी</b> वसूली खाते में हस्तांतरित नहीं होते &mdash; वही व्यय व दायित्व चुकाते हैं।</li>
+          <li>काल्पनिक परिसंपत्तियाँ (लाभ-हानि का नामे शेष, विज्ञापन उचंत) पुराने अनुपात में पूँजी से अपलिखित &mdash; वसूली खाते से नहीं।</li>
+          <li>साझेदार का ऋण वसूली खाते में नहीं जाता; भुगतान बाहरी दायित्वों के बाद।</li>
+          <li>साझेदार स्वयं वसूली व्यय सहने को तैयार हो तो व्यय की प्रविष्टि नहीं &mdash; केवल उसका भुगतान बदलता है।</li>
+          <li>साझेदार द्वारा ली गई परिसंपत्ति उसके पूँजी खाते में नामे, बैंक में नहीं।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch6">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">06</div><div>
+      <h2>अंश पूँजी का लेखांकन</h2>
+      <p>भाग क &middot; इकाई 2 &middot; निर्गमन, जब्ती, पुनः निर्गमन, प्रकटन</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">इकाई 2 &middot; अध्याय 7 के साथ 24 अंक</span><span class="tag">जब्ती व पुनः निर्गमन</span><span class="tag tag--ochre">अनुसूची III प्रकटन</span></div>
+    <div class="grid">
+
+      <div class="card">
+        <h3>अंश पूँजी &mdash; शब्दावली</h3>
+        <table class="t">
+          <tr><th>शब्द</th><th>अर्थ</th></tr>
+          <tr><td>अधिकृत</td><td>ज्ञापन में लिखी अधिकतम पूँजी</td></tr>
+          <tr><td>निर्गमित</td><td>अधिकृत का वह भाग जो जनता को दिया</td></tr>
+          <tr><td>अभिदत्त</td><td>निर्गमित का वह भाग जिसके लिए आवेदन आए</td></tr>
+          <tr><td>मांगी गई</td><td>अभिदत्त अंशों पर माँगी गई राशि</td></tr>
+          <tr><td>चुकता</td><td>मांगी गई राशि &minus; बकाया माँग</td></tr>
+          <tr><td>आरक्षित पूँजी</td><td>वह भाग जो केवल समापन पर माँगा जाएगा</td></tr>
+        </table>
+        <p class="f">समता अंश: मताधिकार, लाभ पर लाभांश &middot; अधिमान अंश: निश्चित लाभांश, पुनर्भुगतान में प्राथमिकता, मताधिकार नहीं</p>
+      </div>
+
+      <div class="card card--sage">
+        <h3>निर्गमन &mdash; मानक प्रविष्टियाँ</h3>
+        <table class="t">
+          <tr><th>चरण</th><th>प्रविष्टि</th></tr>
+          <tr><td>आवेदन राशि प्राप्त</td><td>नामे बैंक / जमा अंश आवेदन खाता</td></tr>
+          <tr><td>आबंटन</td><td>नामे अंश आवेदन / जमा अंश पूँजी; नामे अंश आबंटन / जमा अंश पूँजी + प्रतिभूति प्रीमियम</td></tr>
+          <tr><td>आबंटन राशि प्राप्त</td><td>नामे बैंक / जमा अंश आबंटन</td></tr>
+          <tr><td>माँग</td><td>नामे प्रथम व अंतिम माँग / जमा अंश पूँजी; नामे बैंक / जमा माँग खाता</td></tr>
+          <tr><td>बकाया माँग</td><td>नामे बकाया माँग / जमा प्रथम व अंतिम माँग</td></tr>
+        </table>
+      </div>
+
+      <div class="card">
+        <h3>जब्ती और पुनः निर्गमन</h3>
+        <table class="t">
+          <tr><th>प्रविष्टि</th><th>नामे</th><th>जमा</th></tr>
+          <tr><td>जब्ती</td><td>अंश पूँजी (मांगी गई राशि, न प्राप्त प्रीमियम घटाकर)</td><td>अंश जब्ती (प्राप्त राशि) + बकाया माँग (अदत्त)</td></tr>
+          <tr><td>प्रीमियम मिला था, अब जब्त</td><td>प्रतिभूति प्रीमियम खाता</td><td>अंश जब्ती खाता</td></tr>
+          <tr><td>छूट पर पुनः निर्गमन</td><td>बैंक + अंश जब्ती (छूट)</td><td>अंश पूँजी</td></tr>
+          <tr><td>जब्ती का शेष</td><td>अंश जब्ती खाता</td><td>पूँजी संचय</td></tr>
+        </table>
+        <p class="f">पुनः निर्गमन पर छूट &le; उन अंशों पर जब्त राशि, अन्यथा पूँजी घटेगी &mdash; जो मान्य नहीं।</p>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>तुलन पत्र में प्रकटन</h3>
+        <ul>
+          <li><b>अंश पूँजी</b> टिप्पणी: अधिकृत &rarr; निर्गमित &rarr; अभिदत्त &rarr; घटाएँ बकाया माँग = चुकता।</li>
+          <li>प्रतिभूति प्रीमियम <b>संचय व अधिशेष</b> में जाता है, अंश पूँजी में नहीं।</li>
+          <li>अग्रिम माँग <b>अन्य चालू दायित्वों</b> में दिखती है।</li>
+          <li>पुनः निर्गमन के बाद अंश जब्ती खाता अलग नहीं दिखता &mdash; केवल पूँजी संचय रहता है।</li>
+          <li>नाम याद रखें: ESOP (कर्मचारी विकल्प), स्वेट इक्विटी (तकनीकी ज्ञान के लिए), निजी नियोजन, नकद के अतिरिक्त प्रतिफल पर निर्गमन।</li>
+        </ul>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>परीक्षा में सावधानी</strong>
+        <ul>
+          <li>अधि-अभिदत्ति में श्रेणी-वार समानुपाती नियम लगाएँ &mdash; अस्वीकृत आवेदकों की राशि आबंटन में जाती है या वापस।</li>
+          <li>जब्त किए अंशों पर प्राप्त प्रतिभूति प्रीमियम जब्ती पर <b>उलटा</b> करना होता है; न प्राप्त प्रीमियम जमा ही नहीं होता।</li>
+          <li>पूँजी संचय = पुनः निर्गमित अंशों पर जब्त राशि &minus; पुनः निर्गमन पर दी छूट। जो अंश अभी जब्त हैं, उन पर नहीं।</li>
+          <li>बकाया माँग अभिदत्त पूँजी से घटाई जाती है, परिसंपत्ति नहीं दिखाई जाती।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch7">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">07</div><div>
+      <h2>ऋणपत्रों का निर्गमन और मोचन</h2>
+      <p>भाग क &middot; इकाई 2 &middot; उधार, निर्गमन पर हानि, मोचन की विधियाँ</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">निर्गमन पर हानि</span><span class="tag">संपार्श्विक प्रतिभूति</span><span class="tag tag--ochre">मोचन</span></div>
+    <div class="grid">
+
+      <div class="card">
+        <h3>ऋणपत्रों के प्रकार</h3>
+        <ul>
+          <li>प्रतिभूतियुक्त / अप्रतिभूतियुक्त (नग्न)</li>
+          <li>मोचनीय / अमोचनीय</li>
+          <li>परिवर्तनीय / अपरिवर्तनीय</li>
+          <li>पंजीकृत / वाहक</li>
+          <li>ब्याज <b>लाभ पर भार</b> है &mdash; लाभ हो या न हो, देना पड़ता है।</li>
+        </ul>
+        <p class="f">ऋणपत्रधारी लेनदार हैं, स्वामी नहीं &mdash; मताधिकार नहीं।</p>
+      </div>
+
+      <div class="card card--sage">
+        <h3>निर्गमन और हानि</h3>
+        <table class="t">
+          <tr><th>निर्गमन</th><th>प्रविष्टि</th></tr>
+          <tr><td>सममूल्य पर</td><td>नामे बैंक / जमा ऋणपत्र</td></tr>
+          <tr><td>प्रीमियम पर</td><td>नामे बैंक / जमा ऋणपत्र + प्रतिभूति प्रीमियम</td></tr>
+          <tr><td>छूट पर</td><td>नामे बैंक + निर्गमन पर हानि / जमा ऋणपत्र</td></tr>
+          <tr><td>प्रीमियम पर मोचनीय</td><td>नामे निर्गमन पर हानि (मोचन प्रीमियम) / जमा मोचन प्रीमियम</td></tr>
+          <tr><td>नकद के अतिरिक्त प्रतिफल पर</td><td>नामे परिसंपत्ति / विक्रेता / जमा ऋणपत्र</td></tr>
+        </table>
+        <p class="f">निर्गमन पर हानि = निर्गमन पर छूट + मोचन पर प्रीमियम। पहले प्रतिभूति प्रीमियम संचय से, फिर लाभ-हानि विवरण में वित्तीय व्यय के रूप में अपलिखित।</p>
+      </div>
+
+      <div class="card">
+        <h3>ब्याज और संपार्श्विक प्रतिभूति</h3>
+        <ul>
+          <li><b>ब्याज:</b> नामे ऋणपत्र ब्याज / जमा बैंक (TDS पाठ्यक्रम से बाहर)। वर्ष के अंत में देय ब्याज: नामे देय ब्याज / जमा ऋणपत्र ब्याज।</li>
+          <li><b>संपार्श्विक प्रतिभूति, विधि 1:</b> कोई प्रविष्टि नहीं &mdash; तुलन पत्र के नीचे केवल टिप्पणी।</li>
+          <li><b>विधि 2:</b> नामे ऋणपत्र निलंबन खाता / जमा ऋणपत्र खाता; निलंबन परिसंपत्ति पक्ष में ऋणपत्रों से घटाया जाता है।</li>
+        </ul>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>मोचन &mdash; चार विधियाँ</h3>
+        <table class="t">
+          <tr><th>विधि</th><th>विचार</th></tr>
+          <tr><td>एकमुश्त</td><td>राशि ऋणपत्र मोचन विनियोग में लगाई जाती है, देयता पर भुगतान</td></tr>
+          <tr><td>किश्तों में</td><td>हर वर्ष चिट्ठी निकालकर कुछ ऋणपत्र चुकाए जाते हैं</td></tr>
+          <tr><td>परिवर्तन</td><td>ऋणपत्र अंशों या नए ऋणपत्रों में बदले &mdash; रोकड़ बहिर्प्रवाह नहीं</td></tr>
+          <tr><td>खुले बाजार से क्रय</td><td>अपने ऋणपत्र खरीदना; निरसन या विनियोग के रूप में रखना; निरसन पर लाभ-हानि</td></tr>
+        </table>
+        <p class="f">मोचन से पहले लाभों से ऋणपत्र मोचन संचय बनाया जाता है &mdash; यह अधिशेष से हस्तांतरण है, व्यय नहीं।</p>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>परीक्षा में सावधानी</strong>
+        <ul>
+          <li>निर्गमन पर हानि अपलिखित होने तक <b>परिसंपत्ति</b> है &mdash; अन्य चालू / गैर-चालू परिसंपत्तियों में दिखाएँ।</li>
+          <li>ऋणपत्रों पर ब्याज लाभ-हानि विवरण में व्यय है, विनियोजन खाते में नहीं।</li>
+          <li>संपार्श्विक प्रतिभूति के रूप में जारी ऋणपत्र नया दायित्व नहीं &mdash; टिप्पणी से प्रकट करें (विधि 1)।</li>
+          <li>प्रीमियम पर मोचन की स्थिति में मोचन प्रीमियम निर्गमन के दिन से ही दायित्व है।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch8">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">08</div><div>
+      <h2>कंपनी के वित्तीय विवरण</h2>
+      <p>भाग ख &middot; इकाई 3 &middot; अनुसूची III का प्रारूप &mdash; अंक शीर्षकों पर मिलते हैं</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">इकाई 3 &middot; अध्याय 9 के साथ 12 अंक</span><span class="tag">अनुसूची III</span><span class="tag tag--ochre">प्रमुख शीर्षक</span></div>
+    <div class="grid">
+
+      <div class="card">
+        <h3>तुलन पत्र &mdash; समता व दायित्व</h3>
+        <table class="t">
+          <tr><th>शीर्षक</th><th>उप-शीर्षक</th></tr>
+          <tr><td>1. अंशधारियों की निधियाँ</td><td>अंश पूँजी; संचय व अधिशेष; शेयर वारंट पर प्राप्त राशि</td></tr>
+          <tr><td>2. आबंटन हेतु प्राप्त अंश आवेदन राशि</td><td>&mdash;</td></tr>
+          <tr><td>3. गैर-चालू दायित्व</td><td>दीर्घकालीन उधार; आस्थगित कर दायित्व; दीर्घकालीन प्रावधान</td></tr>
+          <tr><td>4. चालू दायित्व</td><td>अल्पकालीन उधार; व्यापारिक देय; अन्य चालू दायित्व; अल्पकालीन प्रावधान</td></tr>
+        </table>
+      </div>
+
+      <div class="card card--sage">
+        <h3>तुलन पत्र &mdash; परिसंपत्तियाँ</h3>
+        <table class="t">
+          <tr><th>शीर्षक</th><th>उप-शीर्षक</th></tr>
+          <tr><td>1. गैर-चालू परिसंपत्तियाँ</td><td>संपत्ति, संयंत्र व उपकरण तथा अमूर्त परिसंपत्तियाँ; गैर-चालू विनियोग; आस्थगित कर परिसंपत्ति; दीर्घकालीन ऋण व अग्रिम; अन्य गैर-चालू परिसंपत्तियाँ</td></tr>
+          <tr><td>2. चालू परिसंपत्तियाँ</td><td>चालू विनियोग; रहतिया; व्यापारिक प्राप्य; रोकड़ व रोकड़ समतुल्य; अल्पकालीन ऋण व अग्रिम; अन्य चालू परिसंपत्तियाँ</td></tr>
+        </table>
+        <p class="f">व्यापारिक प्राप्य = देनदार &minus; संदिग्ध ऋणों का प्रावधान। ढीले औज़ार, भंडार व पुर्जे रहतिया में आते हैं।</p>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>लाभ-हानि विवरण</h3>
+        <table class="t">
+          <tr><th>पंक्ति</th><th>विवरण</th></tr>
+          <tr><td>प्रचालन से राजस्व</td><td>बिक्री &minus; वापसी</td></tr>
+          <tr><td>अन्य आय</td><td>प्राप्त ब्याज, किराया, लाभांश</td></tr>
+          <tr><td>कुल राजस्व</td><td>दोनों का योग</td></tr>
+          <tr><td>व्यय</td><td>सामग्री लागत, क्रय, रहतिया में परिवर्तन, कर्मचारी लाभ, वित्तीय व्यय, ह्रास, अन्य व्यय</td></tr>
+          <tr><td>कर से पूर्व लाभ</td><td>कुल राजस्व &minus; कुल व्यय</td></tr>
+          <tr><td>कर के बाद लाभ</td><td>कर पूर्व लाभ &minus; कर</td></tr>
+        </table>
+      </div>
+
+      <div class="card">
+        <h3>इन विवरणों की सीमाएँ</h3>
+        <ul>
+          <li>केवल <b>अभिलिखित</b> तथ्य &mdash; गुणात्मक बातें, ब्रांड मूल्य, कर्मचारियों का कौशल दिखते नहीं।</li>
+          <li>ऐतिहासिक लागत; पर्दे के पीछे का खेल (window dressing) संभव; भिन्न लेखा नीतियाँ तुलना कठिन बनाती हैं।</li>
+          <li>वार्षिक तैयार होते हैं &mdash; तात्कालिक चित्र नहीं।</li>
+          <li>प्रयोक्ता: स्वामी, ऋणदाता, कर्मचारी, सरकार, जनता।</li>
+        </ul>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>परीक्षा में सावधानी</strong>
+        <ul>
+          <li>अंक <b>वर्गीकरण</b> से मिलते हैं &mdash; ऊपर की दोनों सूचियाँ कंठस्थ करें।</li>
+          <li>चालू वर्ष का प्रस्तावित लाभांश अब दायित्व नहीं दिखाया जाता; टिप्पणी में प्रकट होता है।</li>
+          <li>विनियोग पर उपचित ब्याज अन्य चालू परिसंपत्ति है; उधार पर ब्याज वित्तीय व्यय।</li>
+          <li>दोनों पक्षों का योग न लगाएँ; ऊर्ध्वाधर विवरण में केवल दो खंड होते हैं।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch9">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">09</div><div>
+      <h2>वित्तीय विवरणों का विश्लेषण &mdash; तुलनात्मक, सामान्य आकार, अनुपात</h2>
+      <p>भाग ख &middot; इकाई 3 &middot; भाग ख का सबसे अंक-दायक अध्याय</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">तुलनात्मक व सामान्य आकार</span><span class="tag">20+ अनुपात</span><span class="tag tag--ochre">सूत्रों के अंक</span></div>
+    <div class="grid">
+
+      <div class="card">
+        <h3>उपकरण और दोनों विवरण</h3>
+        <p class="f">तुलनात्मक: निरपेक्ष परिवर्तन = चालू &minus; पिछला; % परिवर्तन = परिवर्तन / पिछला &times; 100</p>
+        <p class="f">सामान्य आकार लाभ-हानि: प्रत्येक मद, प्रचालन से राजस्व का %</p>
+        <p class="f">सामान्य आकार तुलन पत्र: प्रत्येक मद, कुल परिसंपत्तियों का % (= कुल समता व दायित्व)</p>
+        <ul>
+          <li>उपकरण: तुलनात्मक विवरण, सामान्य आकार विवरण, अनुपात विश्लेषण, रोकड़ प्रवाह विश्लेषण।</li>
+          <li>सीमाएँ: मूल्य-स्तर परिवर्तन व गुणात्मक तथ्यों की उपेक्षा; window dressing।</li>
+        </ul>
+      </div>
+
+      <div class="card card--sage">
+        <h3>तरलता और शोधनक्षमता</h3>
+        <table class="t">
+          <tr><th>अनुपात</th><th>सूत्र</th></tr>
+          <tr><td>चालू अनुपात</td><td>चालू परिसंपत्तियाँ / चालू दायित्व</td></tr>
+          <tr><td>तरल अनुपात</td><td>(चालू परिसंपत्तियाँ &minus; रहतिया &minus; पूर्वदत्त) / चालू दायित्व</td></tr>
+          <tr><td>ऋण-समता</td><td>ऋण / समता &nbsp;(ऋण = दीर्घकालीन उधार + दीर्घकालीन प्रावधान; समता = अंश पूँजी + संचय &minus; हानि)</td></tr>
+          <tr><td>कुल परिसंपत्ति व ऋण</td><td>कुल परिसंपत्तियाँ / ऋण</td></tr>
+          <tr><td>स्वामित्व अनुपात</td><td>अंशधारियों की निधियाँ / कुल परिसंपत्तियाँ</td></tr>
+          <tr><td>ब्याज कवर</td><td>ब्याज व कर से पूर्व लाभ / दीर्घकालीन ऋण पर ब्याज</td></tr>
+          <tr><td>ऋण व विनियोजित पूँजी</td><td>ऋण / (ऋण + समता)</td></tr>
+        </table>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>क्रियाशीलता (आवर्त) अनुपात</h3>
+        <table class="t">
+          <tr><th>अनुपात</th><th>सूत्र</th></tr>
+          <tr><td>रहतिया आवर्त</td><td>प्रचालन से राजस्व की लागत / औसत रहतिया</td></tr>
+          <tr><td>व्यापारिक प्राप्य आवर्त</td><td>शुद्ध उधार राजस्व / औसत व्यापारिक प्राप्य</td></tr>
+          <tr><td>व्यापारिक देय आवर्त</td><td>शुद्ध उधार क्रय / औसत व्यापारिक देय</td></tr>
+          <tr><td>स्थिर परिसंपत्ति आवर्त</td><td>प्रचालन से राजस्व / शुद्ध स्थिर परिसंपत्तियाँ</td></tr>
+          <tr><td>कार्यशील पूँजी आवर्त</td><td>प्रचालन से राजस्व / कार्यशील पूँजी</td></tr>
+          <tr><td>शुद्ध परिसंपत्ति आवर्त</td><td>प्रचालन से राजस्व / शुद्ध परिसंपत्तियाँ (विनियोजित पूँजी)</td></tr>
+        </table>
+        <p class="f">औसत = (प्रारंभिक + अंतिम) / 2 &nbsp;&middot;&nbsp; व्यापारिक प्राप्य में विपत्र प्राप्य भी; व्यापारिक देय में विपत्र देय भी।</p>
+      </div>
+
+      <div class="card">
+        <h3>लाभप्रदता अनुपात</h3>
+        <table class="t">
+          <tr><th>अनुपात</th><th>सूत्र</th></tr>
+          <tr><td>सकल लाभ</td><td>सकल लाभ / प्रचालन से राजस्व &times; 100</td></tr>
+          <tr><td>प्रचालन</td><td>प्रचालन लागत / राजस्व &times; 100</td></tr>
+          <tr><td>प्रचालन लाभ</td><td>प्रचालन लाभ / राजस्व &times; 100 = 100 &minus; प्रचालन अनुपात</td></tr>
+          <tr><td>शुद्ध लाभ</td><td>शुद्ध लाभ / राजस्व &times; 100 (कर से पहले व बाद)</td></tr>
+          <tr><td>विनियोग पर प्रत्याय</td><td>ब्याज, कर व लाभांश से पूर्व लाभ / विनियोजित पूँजी &times; 100</td></tr>
+        </table>
+        <p class="f">प्रचालन लागत = प्रचालन से राजस्व की लागत + प्रचालन व्यय (कार्यालय, विक्रय, वितरण)। प्रचालन लाभ = सकल लाभ &minus; प्रचालन व्यय।</p>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>परीक्षा में सावधानी</strong>
+        <ul>
+          <li>प्रारंभिक व अंतिम दोनों दिए हों तो <b>औसत</b> लें; एक वर्ष का आँकड़ा अंक गँवाता है।</li>
+          <li>ऋण का अर्थ केवल <b>दीर्घकालीन</b> ऋण &mdash; चालू दायित्व शामिल नहीं।</li>
+          <li>तुलनात्मक विवरण में आधार शून्य या ऋणात्मक हो तो प्रतिशत अर्थहीन &mdash; स्पष्ट लिखें।</li>
+          <li>अनुपात संख्या या प्रतिशत होते हैं, रुपये नहीं &mdash; इकाई लिखें।</li>
+          <li>सकल लाभ अनुपात राजस्व पर है, लागत पर नहीं; लागत पर मार्कअप और बिक्री पर मार्जिन अलग होते हैं।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch10">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">10</div><div>
+      <h2>रोकड़ प्रवाह विवरण</h2>
+      <p>भाग ख &middot; इकाई 4 &middot; AS 3 (संशोधित), केवल अप्रत्यक्ष विधि</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">इकाई 4 &middot; 8 अंक</span><span class="tag">प्रचालन &middot; विनियोग &middot; वित्तीय</span><span class="tag tag--ochre">कार्यशील पूँजी परिवर्तन</span></div>
+    <div class="grid">
+
+      <div class="card">
+        <h3>तीन गतिविधियाँ</h3>
+        <table class="t">
+          <tr><th>गतिविधि</th><th>सामान्य मदें</th></tr>
+          <tr><td>प्रचालन</td><td>राजस्व से रोकड़, आपूर्तिकर्ताओं व कर्मचारियों को भुगतान, आयकर भुगतान</td></tr>
+          <tr><td>विनियोग</td><td>स्थिर परिसंपत्ति व विनियोग का क्रय/विक्रय, प्राप्त ब्याज व लाभांश</td></tr>
+          <tr><td>वित्तीय</td><td>अंश व ऋणपत्र निर्गमन, उधार व भुगतान, उधार पर ब्याज, दिया गया लाभांश</td></tr>
+        </table>
+        <p class="f">रोकड़ व रोकड़ समतुल्य = हाथ में रोकड़ + बैंक शेष + अल्पकालीन अत्यधिक तरल विपणनयोग्य प्रतिभूतियाँ (चालू विनियोग)।</p>
+      </div>
+
+      <div class="card card--sage">
+        <h3>प्रचालन खंड &mdash; सीढ़ी</h3>
+        <table class="t">
+          <tr><th>चरण</th><th>मद</th></tr>
+          <tr><td>1</td><td>कर से पूर्व शुद्ध लाभ (लाभ-हानि विवरण के अनुसार)</td></tr>
+          <tr><td>2</td><td>जोड़ें: गैर-रोकड़ व गैर-प्रचालन भार &mdash; ह्रास, अपलिखन, विक्रय पर हानि, उधार पर ब्याज, ख्याति अपलिखित</td></tr>
+          <tr><td>3</td><td>घटाएँ: गैर-प्रचालन आय &mdash; ब्याज, लाभांश, किराया, परिसंपत्ति विक्रय पर लाभ</td></tr>
+          <tr><td>4</td><td>= कार्यशील पूँजी परिवर्तन से पूर्व प्रचालन लाभ</td></tr>
+          <tr><td>5</td><td>जोड़ें / घटाएँ: चालू परिसंपत्तियों व चालू दायित्वों में परिवर्तन</td></tr>
+          <tr><td>6</td><td>घटाएँ: आयकर भुगतान &rarr; प्रचालन से शुद्ध रोकड़</td></tr>
+        </table>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>कार्यशील पूँजी का नियम</h3>
+        <table class="t">
+          <tr><th>परिवर्तन</th><th>रोकड़ पर प्रभाव</th></tr>
+          <tr><td>चालू परिसंपत्ति बढ़ी</td><td>कमी &mdash; घटाएँ</td></tr>
+          <tr><td>चालू परिसंपत्ति घटी</td><td>वृद्धि &mdash; जोड़ें</td></tr>
+          <tr><td>चालू दायित्व बढ़ा</td><td>वृद्धि &mdash; जोड़ें</td></tr>
+          <tr><td>चालू दायित्व घटा</td><td>कमी &mdash; घटाएँ</td></tr>
+        </table>
+        <p class="f">व्यापारिक देय में लेनदार व विपत्र देय; कर प्रावधान व प्रस्तावित लाभांश कार्यशील पूँजी में नहीं।</p>
+      </div>
+
+      <div class="card">
+        <h3>बार-बार पूछे जाने वाले समायोजन</h3>
+        <table class="t">
+          <tr><th>मद</th><th>व्यवहार</th></tr>
+          <tr><td>ह्रास / अपलिखन</td><td>प्रचालन में वापस जोड़ें</td></tr>
+          <tr><td>परिसंपत्ति विक्रय पर लाभ या हानि</td><td>प्रचालन में उलटें; विक्रय आय विनियोग में</td></tr>
+          <tr><td>उधार पर दिया ब्याज</td><td>वित्तीय बहिर्प्रवाह</td></tr>
+          <tr><td>दिया गया लाभांश</td><td>वित्तीय बहिर्प्रवाह</td></tr>
+          <tr><td>बैंक अधिविकर्ष / रोकड़ साख</td><td>अल्पकालीन उधार &mdash; वित्तीय</td></tr>
+          <tr><td>चालू विनियोग</td><td>विपणनयोग्य प्रतिभूतियाँ &mdash; विनियोग</td></tr>
+          <tr><td>प्रस्तावित लाभांश</td><td>केवल पिछले वर्ष का, जो अब चुकाया गया</td></tr>
+        </table>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>परीक्षा में सावधानी</strong>
+        <ul>
+          <li>क्रय की गई परिसंपत्तियाँ निकालने के लिए <b>ह्रास प्रावधान खाता</b> बनाएँ: प्रारंभिक + वर्ष का ह्रास &minus; अंतिम = बिकी परिसंपत्तियों की लागत, शेष = क्रय।</li>
+          <li>कर भुगतान = वर्ष का कर प्रावधान + प्रारंभिक प्रावधान &minus; अंतिम प्रावधान, यदि सीधे न दिया हो।</li>
+          <li>विनियोग पर प्राप्त ब्याज विनियोग गतिविधि; व्यापारिक अग्रिमों पर प्राप्त ब्याज प्रचालन।</li>
+          <li>विनियोग या वित्तीय गतिविधियों की <b>शुद्ध</b> राशि न दिखाएँ &mdash; मद-वार लिखें, फिर योग।</li>
+          <li>अंत में मिलान: प्रारंभिक रोकड़ + शुद्ध वृद्धि = अंतिम रोकड़।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>सीबीएसई कक्षा 12 लेखांकन पाठ्यक्रम (कोड 055), सत्र 2026-27 के अनुसार तैयार: भाग क इकाई 1&ndash;2, भाग ख इकाई 3&ndash;4। अंक-भार सीबीएसई पाठ्यक्रम के अनुसार। दस अध्याय, हर एक के लिए एक पृष्ठ &mdash; पहले प्रारूप दोहराएँ, फिर हर अध्याय से एक पूरा प्रश्न हल करें।</p>
+  </div>
+</footer>
+
+</main>
+</body>
+</html>
