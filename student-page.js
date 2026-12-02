@@ -6912,13 +6912,6 @@ const SSTC_FREE_CHAPTERS_BY_CLASS = {
             ]
         },
         {
-            subject: "Hindi",
-            chapters: [
-                { title: "SSTC Hindi One Page Revision", en: "free/class-11/hindi/chapter-01-en.html", hi: "free/class-11/hindi/chapter-01-hi.html" },
-               { title: "SSTC Hindi Vyakaran", en: "free/class-11/hindi/chapter-02-en.html", hi: "free/class-11/hindi/chapter-02-hi.html" }
-            ]
-        },
-        {
             subject: "Business Studies",
             chapters: [
                 { title: "SSTC Business Studies One Page Revision", en: "free/class-11/business-studies/chapter-01-en.html", hi: "free/class-11/business-studies/chapter-01-hi.html" },
@@ -6937,6 +6930,104 @@ const SSTC_FREE_CHAPTERS_BY_CLASS = {
             chapters: [
                 { title: "SSTC Economics One Page Revision", en: "free/class-11/economics/chapter-01-en.html", hi: "free/class-11/economics/chapter-01-hi.html" },
                { title: "SSTC Economics Formulas & Equations", en: "free/class-11/economics/chapter-02-en.html", hi: "free/class-11/economics/chapter-02-hi.html" }
+            ]
+        },
+              {
+            subject: "Chitrakala",
+            chapters: [
+                { title: "SSTC Chitrakala One Page Revision", en: "free/class-11/chitrakala/chapter-01-en.html", hi: "free/class-11/chitrakala/chapter-01-hi.html" },
+                { title: "SSTC Chitrakala Techniques & Important Terms", en: "free/class-11/chitrakala/chapter-02-en.html", hi: "free/class-11/chitrakala/chapter-02-hi.html" }
+            ]
+        },
+        {
+            subject: "Civics",
+            chapters: [
+                { title: "SSTC Civics One Page Revision", en: "free/class-11/civics/chapter-01-en.html", hi: "free/class-11/civics/chapter-01-hi.html" },
+                { title: "SSTC Civics Key Concepts & Important Articles", en: "free/class-11/civics/chapter-02-en.html", hi: "free/class-11/civics/chapter-02-hi.html" }
+            ]
+        },
+        {
+            subject: "Computer",
+            chapters: [
+                { title: "SSTC Computer One Page Revision", en: "free/class-11/computer/chapter-01-en.html", hi: "free/class-11/computer/chapter-01-hi.html" },
+                { title: "SSTC Computer Syntax & Important Programs", en: "free/class-11/computer/chapter-02-en.html", hi: "free/class-11/computer/chapter-02-hi.html" }
+            ]
+        },
+        {
+            subject: "General Hindi",
+            chapters: [
+                { title: "SSTC General Hindi One Page Revision", en: "free/class-11/general-hindi/chapter-01-en.html", hi: "free/class-11/general-hindi/chapter-01-hi.html" },
+                { title: "SSTC General Hindi Vyakaran", en: "free/class-11/general-hindi/chapter-02-en.html", hi: "free/class-11/general-hindi/chapter-02-hi.html" }
+            ]
+        },
+        {
+            subject: "Geography",
+            chapters: [
+                { title: "SSTC Geography One Page Revision", en: "free/class-11/geography/chapter-01-en.html", hi: "free/class-11/geography/chapter-01-hi.html" },
+                { title: "SSTC Geography Maps & Important Facts", en: "free/class-11/geography/chapter-02-en.html", hi: "free/class-11/geography/chapter-02-hi.html" }
+            ]
+        },
+        {
+            subject: "History",
+            chapters: [
+                { title: "SSTC History One Page Revision", en: "free/class-11/history/chapter-01-en.html", hi: "free/class-11/history/chapter-01-hi.html" },
+                { title: "SSTC History Timeline & Important Dates", en: "free/class-11/history/chapter-02-en.html", hi: "free/class-11/history/chapter-02-hi.html" }
+            ]
+        },
+        {
+            subject: "Home Science",
+            chapters: [
+                { title: "SSTC Home Science One Page Revision", en: "free/class-11/home-science/chapter-01-en.html", hi: "free/class-11/home-science/chapter-01-hi.html" },
+                { title: "SSTC Home Science Key Terms & Diagrams", en: "free/class-11/home-science/chapter-02-en.html", hi: "free/class-11/home-science/chapter-02-hi.html" }
+            ]
+        },
+        {
+            subject: "Music",
+            chapters: [
+                { title: "SSTC Music One Page Revision", en: "free/class-11/music/chapter-01-en.html", hi: "free/class-11/music/chapter-01-hi.html" },
+                { title: "SSTC Music Ragas & Taals", en: "free/class-11/music/chapter-02-en.html", hi: "free/class-11/music/chapter-02-hi.html" }
+            ]
+        },
+        {
+            subject: "Pedagogy",
+            chapters: [
+                { title: "SSTC Pedagogy One Page Revision", en: "free/class-11/pedagogy/chapter-01-en.html", hi: "free/class-11/pedagogy/chapter-01-hi.html" },
+                { title: "SSTC Pedagogy Key Terms & Theorists", en: "free/class-11/pedagogy/chapter-02-en.html", hi: "free/class-11/pedagogy/chapter-02-hi.html" }
+            ]
+        },
+        {
+            subject: "Physical Education",
+            chapters: [
+                { title: "SSTC Physical Education One Page Revision", en: "free/class-11/physical-education/chapter-01-en.html", hi: "free/class-11/physical-education/chapter-01-hi.html" },
+                { title: "SSTC Physical Education Key Terms & Rules", en: "free/class-11/physical-education/chapter-02-en.html", hi: "free/class-11/physical-education/chapter-02-hi.html" }
+            ]
+        },
+        {
+            subject: "Psychology",
+            chapters: [
+                { title: "SSTC Psychology One Page Revision", en: "free/class-11/psychology/chapter-01-en.html", hi: "free/class-11/psychology/chapter-01-hi.html" },
+                { title: "SSTC Psychology Key Terms & Theories", en: "free/class-11/psychology/chapter-02-en.html", hi: "free/class-11/psychology/chapter-02-hi.html" }
+            ]
+        },
+        {
+            subject: "Sahityik Hindi",
+            chapters: [
+                { title: "SSTC Sahityik Hindi One Page Revision", en: "free/class-11/sahityik-hindi/chapter-01-en.html", hi: "free/class-11/sahityik-hindi/chapter-01-hi.html" },
+                { title: "SSTC Sahityik Hindi Kavi Parichay & Rachnayen", en: "free/class-11/sahityik-hindi/chapter-02-en.html", hi: "free/class-11/sahityik-hindi/chapter-02-hi.html" }
+            ]
+        },
+        {
+            subject: "Sanskrit",
+            chapters: [
+                { title: "SSTC Sanskrit One Page Revision", en: "free/class-11/sanskrit/chapter-01-en.html", hi: "free/class-11/sanskrit/chapter-01-hi.html" },
+                { title: "SSTC Sanskrit Vyakaran", en: "free/class-11/sanskrit/chapter-02-en.html", hi: "free/class-11/sanskrit/chapter-02-hi.html" }
+            ]
+        },
+        {
+            subject: "Sociology",
+            chapters: [
+                { title: "SSTC Sociology One Page Revision", en: "free/class-11/sociology/chapter-01-en.html", hi: "free/class-11/sociology/chapter-01-hi.html" },
+                { title: "SSTC Sociology Key Terms & Thinkers", en: "free/class-11/sociology/chapter-02-en.html", hi: "free/class-11/sociology/chapter-02-hi.html" }
             ]
         }
     ],
@@ -6979,13 +7070,6 @@ const SSTC_FREE_CHAPTERS_BY_CLASS = {
             ]
         },
         {
-            subject: "Hindi",
-            chapters: [
-                { title: "SSTC Hindi One Page Revision", en: "free/class-12/hindi/chapter-01-en.html", hi: "free/class-12/hindi/chapter-01-hi.html" },
-               { title: "SSTC Hindi Vyakaran", en: "free/class-12/hindi/chapter-02-en.html", hi: "free/class-12/hindi/chapter-02-hi.html" }
-            ]
-        },
-        {
             subject: "Business Studies",
             chapters: [
                 { title: "SSTC Business Studies One Page Revision", en: "free/class-12/business-studies/chapter-01-en.html", hi: "free/class-12/business-studies/chapter-01-hi.html" },
@@ -7004,6 +7088,104 @@ const SSTC_FREE_CHAPTERS_BY_CLASS = {
             chapters: [
                 { title: "SSTC Economics One Page Revision", en: "free/class-12/economics/chapter-01-en.html", hi: "free/class-12/economics/chapter-01-hi.html" },
                { title: "SSTC Economics Formulas & Equations", en: "free/class-12/economics/chapter-02-en.html", hi: "free/class-12/economics/chapter-02-hi.html" }
+            ]
+        },
+               {
+            subject: "Chitrakala",
+            chapters: [
+                { title: "SSTC Chitrakala One Page Revision", en: "free/class-12/chitrakala/chapter-01-en.html", hi: "free/class-12/chitrakala/chapter-01-hi.html" },
+                { title: "SSTC Chitrakala Techniques & Important Terms", en: "free/class-12/chitrakala/chapter-02-en.html", hi: "free/class-12/chitrakala/chapter-02-hi.html" }
+            ]
+        },
+        {
+            subject: "Civics",
+            chapters: [
+                { title: "SSTC Civics One Page Revision", en: "free/class-12/civics/chapter-01-en.html", hi: "free/class-12/civics/chapter-01-hi.html" },
+                { title: "SSTC Civics Key Concepts & Important Articles", en: "free/class-12/civics/chapter-02-en.html", hi: "free/class-12/civics/chapter-02-hi.html" }
+            ]
+        },
+        {
+            subject: "Computer",
+            chapters: [
+                { title: "SSTC Computer One Page Revision", en: "free/class-12/computer/chapter-01-en.html", hi: "free/class-12/computer/chapter-01-hi.html" },
+                { title: "SSTC Computer Syntax & Important Programs", en: "free/class-12/computer/chapter-02-en.html", hi: "free/class-12/computer/chapter-02-hi.html" }
+            ]
+        },
+        {
+            subject: "General Hindi",
+            chapters: [
+                { title: "SSTC General Hindi One Page Revision", en: "free/class-12/general-hindi/chapter-01-en.html", hi: "free/class-12/general-hindi/chapter-01-hi.html" },
+                { title: "SSTC General Hindi Vyakaran", en: "free/class-12/general-hindi/chapter-02-en.html", hi: "free/class-12/general-hindi/chapter-02-hi.html" }
+            ]
+        },
+        {
+            subject: "Geography",
+            chapters: [
+                { title: "SSTC Geography One Page Revision", en: "free/class-12/geography/chapter-01-en.html", hi: "free/class-12/geography/chapter-01-hi.html" },
+                { title: "SSTC Geography Maps & Important Facts", en: "free/class-12/geography/chapter-02-en.html", hi: "free/class-12/geography/chapter-02-hi.html" }
+            ]
+        },
+        {
+            subject: "History",
+            chapters: [
+                { title: "SSTC History One Page Revision", en: "free/class-12/history/chapter-01-en.html", hi: "free/class-12/history/chapter-01-hi.html" },
+                { title: "SSTC History Timeline & Important Dates", en: "free/class-12/history/chapter-02-en.html", hi: "free/class-12/history/chapter-02-hi.html" }
+            ]
+        },
+        {
+            subject: "Home Science",
+            chapters: [
+                { title: "SSTC Home Science One Page Revision", en: "free/class-12/home-science/chapter-01-en.html", hi: "free/class-12/home-science/chapter-01-hi.html" },
+                { title: "SSTC Home Science Key Terms & Diagrams", en: "free/class-12/home-science/chapter-02-en.html", hi: "free/class-12/home-science/chapter-02-hi.html" }
+            ]
+        },
+        {
+            subject: "Music",
+            chapters: [
+                { title: "SSTC Music One Page Revision", en: "free/class-12/music/chapter-01-en.html", hi: "free/class-12/music/chapter-01-hi.html" },
+                { title: "SSTC Music Ragas & Taals", en: "free/class-12/music/chapter-02-en.html", hi: "free/class-12/music/chapter-02-hi.html" }
+            ]
+        },
+        {
+            subject: "Pedagogy",
+            chapters: [
+                { title: "SSTC Pedagogy One Page Revision", en: "free/class-12/pedagogy/chapter-01-en.html", hi: "free/class-12/pedagogy/chapter-01-hi.html" },
+                { title: "SSTC Pedagogy Key Terms & Theorists", en: "free/class-12/pedagogy/chapter-02-en.html", hi: "free/class-12/pedagogy/chapter-02-hi.html" }
+            ]
+        },
+        {
+            subject: "Physical Education",
+            chapters: [
+                { title: "SSTC Physical Education One Page Revision", en: "free/class-12/physical-education/chapter-01-en.html", hi: "free/class-12/physical-education/chapter-01-hi.html" },
+                { title: "SSTC Physical Education Key Terms & Rules", en: "free/class-12/physical-education/chapter-02-en.html", hi: "free/class-12/physical-education/chapter-02-hi.html" }
+            ]
+        },
+        {
+            subject: "Psychology",
+            chapters: [
+                { title: "SSTC Psychology One Page Revision", en: "free/class-12/psychology/chapter-01-en.html", hi: "free/class-12/psychology/chapter-01-hi.html" },
+                { title: "SSTC Psychology Key Terms & Theories", en: "free/class-12/psychology/chapter-02-en.html", hi: "free/class-12/psychology/chapter-02-hi.html" }
+            ]
+        },
+        {
+            subject: "Sahityik Hindi",
+            chapters: [
+                { title: "SSTC Sahityik Hindi One Page Revision", en: "free/class-12/sahityik-hindi/chapter-01-en.html", hi: "free/class-12/sahityik-hindi/chapter-01-hi.html" },
+                { title: "SSTC Sahityik Hindi Kavi Parichay & Rachnayen", en: "free/class-12/sahityik-hindi/chapter-02-en.html", hi: "free/class-12/sahityik-hindi/chapter-02-hi.html" }
+            ]
+        },
+        {
+            subject: "Sanskrit",
+            chapters: [
+                { title: "SSTC Sanskrit One Page Revision", en: "free/class-12/sanskrit/chapter-01-en.html", hi: "free/class-12/sanskrit/chapter-01-hi.html" },
+                { title: "SSTC Sanskrit Vyakaran", en: "free/class-12/sanskrit/chapter-02-en.html", hi: "free/class-12/sanskrit/chapter-02-hi.html" }
+            ]
+        },
+        {
+            subject: "Sociology",
+            chapters: [
+                { title: "SSTC Sociology One Page Revision", en: "free/class-12/sociology/chapter-01-en.html", hi: "free/class-12/sociology/chapter-01-hi.html" },
+                { title: "SSTC Sociology Key Terms & Thinkers", en: "free/class-12/sociology/chapter-02-en.html", hi: "free/class-12/sociology/chapter-02-hi.html" }
             ]
         }
     ]
