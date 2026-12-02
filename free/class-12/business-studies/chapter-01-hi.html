@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>कक्षा 12 व्यवसाय अध्ययन - सभी इकाइयों का एक पृष्ठ पुनरावृत्ति चार्ट</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:ital@0;1&family=Mukta:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+:root{
+  --bg:#f7f6f2;
+  --bg2:#eeece4;
+  --surface:#fffefb;
+  --surface2:#f3f1e8;
+  --ink:#1b2330;
+  --dim:#5f6673;
+  --line:rgba(27,35,48,.14);
+  --clay:#1f3d63;
+  --clay-dim:#e6ecf4;
+  --sage:#8a6b21;
+  --sage-dim:#f6efdb;
+  --ochre:#a3482a;
+  --ochre-dim:#f9e9e2;
+  --serif:'Tiro Devanagari Hindi', Georgia, serif;
+  --sans:'Mukta', 'Nirmala UI', sans-serif;
+  --mono:'IBM Plex Mono', ui-monospace, monospace;
+}
+body{
+  margin:0;
+  background:
+    radial-gradient(1000px 500px at 10% -8%, #fdfcf6 0%, rgba(253,252,246,0) 70%),
+    radial-gradient(900px 480px at 92% 0%, #f0eee3 0%, rgba(240,238,227,0) 65%),
+    var(--bg);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+
+.hero{padding:64px 0 36px;border-bottom:1px solid var(--line)}
+.eyebrow{font-family:var(--mono);font-size:.71rem;letter-spacing:.18em;text-transform:uppercase;color:var(--clay);margin:0 0 16px}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,5vw,3.5rem);line-height:1.1;margin:0 0 18px;letter-spacing:-.01em}
+h1 em{font-style:italic;color:var(--sage)}
+.lead{font-size:1.05rem;color:var(--dim);max-width:64ch;margin:0 0 26px}
+.meta{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-family:var(--mono);font-size:.71rem;letter-spacing:.03em;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--dim)}
+.chip b{color:var(--ink);font-weight:600}
+
+nav.toc{position:sticky;top:0;z-index:30;background:rgba(247,246,242,.93);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav.toc .wrap{display:flex;gap:4px;overflow-x:auto;padding:10px 24px;scrollbar-width:thin}
+nav.toc a{flex:0 0 auto;font-size:.83rem;text-decoration:none;color:var(--dim);padding:6px 11px;border-radius:8px;white-space:nowrap;border:1px solid transparent}
+nav.toc a:hover{background:var(--surface);color:var(--ink);border-color:var(--line)}
+nav.toc a b{font-family:var(--mono);font-size:.7rem;color:var(--clay);margin-right:7px;font-weight:500}
+
+.chapter{padding:56px 0 12px;scroll-margin-top:62px;border-bottom:1px solid var(--line)}
+.chapter:last-of-type{border-bottom:0}
+.chead{display:flex;gap:20px;align-items:flex-start;margin-bottom:10px}
+.cnum{font-family:var(--serif);font-size:2.7rem;line-height:.85;color:var(--sage);opacity:.6;flex:0 0 auto;min-width:58px}
+.chead h2{font-family:var(--serif);font-weight:400;font-size:clamp(1.4rem,2.7vw,2rem);margin:0 0 8px;line-height:1.25}
+.chead p{margin:0;color:var(--dim);font-size:.93rem}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0 26px}
+.tag{font-family:var(--mono);font-size:.67rem;letter-spacing:.07em;text-transform:uppercase;padding:4px 10px;border-radius:5px;background:var(--sage-dim);color:var(--sage);border:1px solid rgba(138,107,33,.2)}
+.tag--clay{background:var(--clay-dim);color:var(--clay);border-color:rgba(31,61,99,.18)}
+.tag--ochre{background:var(--ochre-dim);color:var(--ochre);border-color:rgba(163,72,42,.18)}
+
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.grid > .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px 20px;min-width:0;box-shadow:0 1px 0 rgba(27,35,48,.03)}
+.card--wide{grid-column:1/-1}
+.card h3{font-family:var(--mono);font-size:.71rem;letter-spacing:.13em;text-transform:uppercase;color:var(--dim);margin:0 0 14px;display:flex;align-items:center;gap:8px;font-weight:500}
+.card h3::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--clay);flex:0 0 auto}
+.card--sage h3::before{background:var(--sage)}
+.card--ochre h3::before{background:var(--ochre)}
+ul{margin:0;padding-left:1.1em}
+li{margin:0 0 7px}
+li:last-child{margin-bottom:0}
+li::marker{color:var(--sage)}
+.card b{font-weight:600}
+
+.t{width:100%;border-collapse:collapse;font-size:.89rem;margin:0}
+.t th{font-family:var(--mono);font-size:.65rem;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);text-align:left;padding:0 9px 7px;border-bottom:1px solid var(--line);font-weight:500;vertical-align:bottom}
+.t td{padding:8px 9px;border-bottom:1px dashed var(--line);vertical-align:top;overflow-wrap:break-word}
+.t tr:last-child td{border-bottom:0}
+.t th:first-child,.t td:first-child{padding-left:0}
+.t th:last-child,.t td:last-child{padding-right:0}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+
+.f{font-family:var(--mono);font-size:.83rem;line-height:1.55;background:var(--surface2);border-left:3px solid var(--clay);padding:9px 12px;border-radius:0 7px 7px 0;margin:0 0 10px;overflow-wrap:anywhere}
+.f:last-child{margin-bottom:0}
+
+.trap{background:var(--ochre-dim);border:1px solid rgba(163,72,42,.2);border-radius:12px;padding:16px 20px 18px}
+.trap strong{font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ochre);display:block;margin-bottom:10px;font-weight:500}
+.trap li::marker{color:var(--ochre)}
+
+footer{padding:46px 0 76px;color:var(--dim);font-size:.86rem}
+footer p{margin:0;max-width:82ch}
+
+@media (max-width:820px){
+  .grid,.grid > .grid{grid-template-columns:1fr}
+  .cnum{font-size:1.9rem;min-width:40px}
+  .chead{gap:12px}
+  .hero{padding:44px 0 28px}
+}
+@media print{
+  body{background:#fff}
+  nav.toc{display:none}
+  .chapter{break-before:page;padding-top:0;border-bottom:0}
+  .card,.trap{break-inside:avoid;box-shadow:none}
+  .hero{padding-top:0}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">सीबीएसई &middot; कक्षा 12 &middot; व्यवसाय अध्ययन (054) &middot; 2026-27</p>
+    <h1>एक पृष्ठ पुनरावृत्ति चार्ट<br><em>सभी बारह इकाइयाँ</em></h1>
+    <p class="lead">परिभाषाएँ, मुख्य शब्दों की सूची, तुलनाएँ और वे गलतियाँ जो अंक काटती हैं &mdash; इकाई-दर-इकाई, एक ही स्क्रॉल होने वाले पृष्ठ पर। इस विषय में शब्द ही अंक हैं, इसलिए हर सूची वैसे ही लिखी गई है जैसे अंक-योजना में अपेक्षित है।</p>
+    <div class="meta">
+      <span class="chip">भाग क &middot; <b>50 अंक</b> &middot; इकाई 1&ndash;8</span>
+      <span class="chip">भाग ख &middot; <b>30 अंक</b> &middot; इकाई 9&ndash;12</span>
+      <span class="chip">सिद्धांत <b>80</b> + प्रोजेक्ट <b>20</b></span>
+      <span class="chip">इकाई 1&ndash;3 <b>16</b> &middot; 4&ndash;5 <b>14</b> &middot; 6&ndash;8 <b>20</b></span>
+    </div>
+  </div>
+</header>
+
+<nav class="toc"><div class="wrap"><a href="#ch1"><b>1</b>प्रबंधन की प्रकृति</a>
+<a href="#ch2"><b>2</b>प्रबंधन के सिद्धांत</a>
+<a href="#ch3"><b>3</b>व्यावसायिक पर्यावरण</a>
+<a href="#ch4"><b>4</b>नियोजन</a>
+<a href="#ch5"><b>5</b>संगठन</a>
+<a href="#ch6"><b>6</b>कर्मचारी प्रबंधन</a>
+<a href="#ch7"><b>7</b>निर्देशन</a>
+<a href="#ch8"><b>8</b>नियंत्रण</a>
+<a href="#ch9"><b>9</b>वित्तीय प्रबंधन</a>
+<a href="#ch10"><b>10</b>वित्तीय बाजार</a>
+<a href="#ch11"><b>11</b>विपणन</a>
+<a href="#ch12"><b>12</b>उपभोक्ता संरक्षण</a></div></nav>
+<main>
+
+<section class="chapter" id="ch1">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">01</div><div>
+      <h2>प्रबंधन की प्रकृति एवं महत्व</h2>
+      <p>भाग क &middot; इकाई 1 &middot; संकल्पना, स्तर, कार्य, समन्वय</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">इकाई 1&ndash;3 &middot; 16 अंक</span><span class="tag">प्रभाविकता व कार्यकुशलता</span><span class="tag tag--ochre">समन्वय</span></div>
+    <div class="grid">
+
+      <div class="card">
+        <h3>परिभाषा और दो निर्णायक शब्द</h3>
+        <p class="f">प्रबंधन = कार्यों को <b>दूसरों के माध्यम से</b> पूरा कराने की प्रक्रिया, जिसका लक्ष्य हो लक्ष्यों की प्राप्ति <b>प्रभाविकता और कार्यकुशलता</b> के साथ।</p>
+        <table class="t">
+          <tr><th>शब्द</th><th>अर्थ</th></tr>
+          <tr><td>प्रभाविकता</td><td><b>सही कार्य</b> करना, समय पर पूरा करना &mdash; लक्ष्य प्राप्ति</td></tr>
+          <tr><td>कार्यकुशलता</td><td>कार्य <b>न्यूनतम लागत व संसाधनों</b> से करना &mdash; लागत-लाभ संतुलन</td></tr>
+        </table>
+        <p class="f">फर्म कार्यकुशल होकर भी अप्रभावी हो सकती है, या प्रभावी होकर अकार्यकुशल &mdash; अच्छे प्रबंधन में <b>दोनों</b> चाहिए।</p>
+      </div>
+
+      <div class="card card--sage">
+        <h3>विशेषताएँ और उद्देश्य</h3>
+        <ul>
+          <li>लक्ष्य-उन्मुख, सर्वव्यापी, बहुआयामी (कार्य, लोग, संचालन), सतत, समूह गतिविधि, गतिशील, अमूर्त।</li>
+          <li><b>आर्थिक उद्देश्य:</b> लाभ, बाजार हिस्सा, नवाचार, उत्पादकता।</li>
+          <li><b>सामाजिक उद्देश्य:</b> रोजगार, पर्यावरण, समुदाय सेवा, मूल सुविधाएँ।</li>
+          <li><b>व्यक्तिगत उद्देश्य:</b> वेतन, विकास, सम्मान, अच्छी कार्य परिस्थितियाँ।</li>
+          <li><b>महत्व:</b> लक्ष्य प्राप्ति, कार्यकुशलता में वृद्धि, गतिशील संगठन का निर्माण, समाज की सहायता।</li>
+        </ul>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>विज्ञान, कला या व्यवसाय?</h3>
+        <table class="t">
+          <tr><th>दावा</th><th>कारण</th></tr>
+          <tr><td>विज्ञान</td><td>व्यवस्थित ज्ञान-भंडार, अवलोकन पर आधारित सिद्धांत &mdash; पर भौतिकी जैसा सटीक नहीं</td></tr>
+          <tr><td>कला</td><td>व्यक्तिगत कौशल, सृजनशीलता, अभ्यास से निखरती है</td></tr>
+          <tr><td>व्यवसाय</td><td>आंशिक &mdash; सभी प्रबंधकों के लिए अनिवार्य डिग्री या आचार संहिता नहीं</td></tr>
+        </table>
+        <p class="f">लिखें "प्रबंधन <b>विज्ञान और कला दोनों</b> है" &mdash; परीक्षक "दोनों" शब्द देखता है।</p>
+      </div>
+
+      <div class="card">
+        <h3>स्तर और कार्य</h3>
+        <table class="t">
+          <tr><th>स्तर</th><th>कार्य</th></tr>
+          <tr><td>शीर्ष</td><td>नीति, उद्देश्य, बाहरी दुनिया से समन्वय</td></tr>
+          <tr><td>मध्य</td><td>विभागीय लक्ष्य, शीर्ष योजनाओं का क्रियान्वयन</td></tr>
+          <tr><td>पर्यवेक्षकीय</td><td>फोरमैन, श्रमिकों का दैनिक पर्यवेक्षण</td></tr>
+        </table>
+        <p class="f">कार्य: <b>नि</b>योजन &middot; <b>सं</b>गठन &middot; <b>क</b>र्मचारी प्रबंधन &middot; <b>नि</b>र्देशन &middot; <b>नि</b>यंत्रण</p>
+      </div>
+
+      <div class="card card--wide">
+        <h3>समन्वय &mdash; प्रबंधन की आत्मा</h3>
+        <ul>
+          <li>यह अलग कार्य नहीं; पाँचों कार्यों और तीनों स्तरों में व्याप्त रहता है।</li>
+          <li>समूह प्रयासों को जोड़ता है, कार्य की एकता सुनिश्चित करता है, सतत व सुविचारित प्रक्रिया है।</li>
+          <li>आवश्यकता: <b>आकार में वृद्धि</b>, <b>कार्यात्मक विभेदन</b> और <b>विशिष्टीकरण</b>।</li>
+          <li>शीर्ष स्तर पर समन्वय व्यापक, पर्यवेक्षकीय स्तर पर संकीर्ण पर निरंतर।</li>
+        </ul>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>परीक्षा में सावधानी</strong>
+        <ul>
+          <li>प्रभाविकता और कार्यकुशलता पर्यायवाची नहीं &mdash; दोनों को परिभाषित करें, फिर लिखें कि प्रबंधक को संतुलन बनाना होता है।</li>
+          <li>प्रबंधन "पूर्णतः" व्यवसाय नहीं है &mdash; तीन अनुपस्थित विशेषताएँ लिखें, "हाँ" न लिखें।</li>
+          <li>समन्वय <b>छठा कार्य नहीं</b> है; "प्रबंधन की आत्मा" लिखें।</li>
+          <li>पर्यवेक्षकीय स्तर को परिचालन स्तर भी कहते हैं &mdash; दोनों नाम मान्य हैं।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch2">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">02</div><div>
+      <h2>प्रबंधन के सिद्धांत</h2>
+      <p>भाग क &middot; इकाई 2 &middot; फेयोल के चौदह सिद्धांत और टेलर की तकनीकें</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">फेयोल के 14 सिद्धांत</span><span class="tag">टेलर की तकनीकें</span><span class="tag tag--ochre">6 अंकीय तुलना</span></div>
+    <div class="grid">
+
+      <div class="card">
+        <h3>सिद्धांत क्या है</h3>
+        <ul>
+          <li>निर्णय लेने के लिए सामान्य निर्देश, तैयार समाधान नहीं।</li>
+          <li>सार्वभौमिक उपयोगिता, लचीले, अवलोकन व अभ्यास से निकले।</li>
+          <li><b>महत्व:</b> बेहतर कार्यकुशलता, प्रबंधकीय स्थितियों की समझ, सामाजिक उत्तरदायित्व, विषय के रूप में प्रबंधन की समझ।</li>
+        </ul>
+      </div>
+
+      <div class="card card--sage">
+        <h3>फेयोल के 14 सिद्धांत &mdash; समूह में</h3>
+        <table class="t">
+          <tr><th>समूह</th><th>सिद्धांत</th></tr>
+          <tr><td>कार्य व अधिकार</td><td>कार्य विभाजन, अधिकार व उत्तरदायित्व, अनुशासन</td></tr>
+          <tr><td>निर्देशन</td><td>आदेश की एकता, निर्देश की एकता, व्यक्तिगत हित का सामान्य हित के अधीन होना</td></tr>
+          <tr><td>पारिश्रमिक</td><td>पारिश्रमिक, समता, कर्मचारियों की स्थिरता</td></tr>
+          <tr><td>संरचना</td><td>केंद्रीकरण व विकेंद्रीकरण, पदानुक्रम श्रृंखला, व्यवस्था</td></tr>
+          <tr><td>संस्कृति</td><td>पहल, सामूहिक भावना (एस्प्री डी कोर)</td></tr>
+        </table>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>टेलर का वैज्ञानिक प्रबंधन</h3>
+        <p class="f">सिद्धांत: अंगूठे का नियम नहीं, विज्ञान &middot; कलह नहीं, सामंजस्य &middot; व्यक्तिवाद नहीं, सहयोग &middot; प्रत्येक व्यक्ति का अधिकतम कार्यकुशलता तक विकास</p>
+        <table class="t">
+          <tr><th>तकनीक</th><th>क्या करती है</th></tr>
+          <tr><td>समय अध्ययन</td><td>कार्य का मानक समय</td></tr>
+          <tr><td>गति अध्ययन</td><td>अनावश्यक गतियाँ हटाता है</td></tr>
+          <tr><td>विधि अध्ययन</td><td>एक सर्वोत्तम विधि खोजता है</td></tr>
+          <tr><td>कार्यात्मक फोरमैनशिप</td><td>8 फोरमैन &mdash; 4 नियोजन में, 4 उत्पादन में</td></tr>
+          <tr><td>मानकीकरण व सरलीकरण</td><td>एकरूप मानक, कम किस्में</td></tr>
+          <tr><td>विभेदी टुकड़ा मजदूरी</td><td>मानक से अधिक पर ऊँची दर</td></tr>
+        </table>
+      </div>
+
+      <div class="card">
+        <h3>फेयोल बनाम टेलर</h3>
+        <table class="t">
+          <tr><th>आधार</th><th>फेयोल</th><th>टेलर</th></tr>
+          <tr><td>केंद्र</td><td>सामान्य प्रशासन</td><td>कारखाने का तल</td></tr>
+          <tr><td>स्तर</td><td>शीर्ष प्रबंधन</td><td>पर्यवेक्षकीय</td></tr>
+          <tr><td>उपयोग</td><td>सार्वभौमिक</td><td>मुख्यतः विनिर्माण</td></tr>
+          <tr><td>दृष्टिकोण</td><td>अभ्यास से नीचे से ऊपर</td><td>वैज्ञानिक प्रयोग</td></tr>
+        </table>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>परीक्षा में सावधानी</strong>
+        <ul>
+          <li><b>आदेश की एकता</b> = प्रत्येक कर्मचारी का एक ही बॉस; <b>निर्देश की एकता</b> = समान कार्यों के समूह के लिए एक योजना व एक प्रमुख। दोनों न बदलें।</li>
+          <li><b>गैंग प्लैंक</b> पदानुक्रम श्रृंखला का आपातकालीन शॉर्टकट है &mdash; यह फेयोल का है, टेलर का नहीं।</li>
+          <li>कार्यात्मक फोरमैनशिप में <b>8</b> फोरमैन: नियोजन में मार्ग लिपिक, निर्देश कार्ड लिपिक, समय व लागत लिपिक, अनुशासन प्रभारी; उत्पादन में गैंग बॉस, स्पीड बॉस, मरम्मत बॉस, निरीक्षक।</li>
+          <li>मानसिक क्रांति प्रबंधन और श्रमिक &mdash; दोनों पक्षों की लिखें।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch3">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">03</div><div>
+      <h2>व्यावसायिक पर्यावरण</h2>
+      <p>भाग क &middot; इकाई 3 &middot; आयाम, महत्व, विमुद्रीकरण</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">पाँच आयाम</span><span class="tag">विशिष्ट व सामान्य बल</span><span class="tag tag--ochre">प्रकरण-आधारित प्रश्न</span></div>
+    <div class="grid">
+
+      <div class="card">
+        <h3>अर्थ और विशेषताएँ</h3>
+        <p class="f">व्यावसायिक पर्यावरण = वे सभी <b>बाह्य बल</b> &mdash; आर्थिक, सामाजिक, तकनीकी, राजनीतिक, कानूनी &mdash; जो व्यावसायिक निर्णयों को प्रभावित करते हैं।</p>
+        <ul>
+          <li>बाह्य बलों की समग्रता; विशिष्ट (ग्राहक, आपूर्तिकर्ता, प्रतिस्पर्धी) व सामान्य (आर्थिक, सामाजिक) बल।</li>
+          <li>अंतर्संबंधित, गतिशील, अनिश्चित, सापेक्ष (देश-दर-देश भिन्न)।</li>
+          <li><b>महत्व:</b> अवसर व संकट की पहचान, संसाधनों का उपयोग, परिवर्तन से सामंजस्य, नियोजन व नीति, कार्य-निष्पादन में सुधार।</li>
+        </ul>
+      </div>
+
+      <div class="card card--sage">
+        <h3>पाँच आयाम और उदाहरण</h3>
+        <table class="t">
+          <tr><th>आयाम</th><th>लिखने योग्य उदाहरण</th></tr>
+          <tr><td>आर्थिक</td><td>ब्याज दर, मुद्रास्फीति, आय स्तर, शेयर बाजार</td></tr>
+          <tr><td>सामाजिक</td><td>परिवार संरचना, रीति-रिवाज, फैशन, स्वास्थ्य चेतना</td></tr>
+          <tr><td>तकनीकी</td><td>UPI, ई-कॉमर्स, स्वचालन, अनुसंधान व्यय</td></tr>
+          <tr><td>राजनीतिक</td><td>सरकार का व्यवसाय के प्रति रवैया, राजनीतिक स्थिरता</td></tr>
+          <tr><td>कानूनी</td><td>तंबाकू विज्ञापन पर प्रतिबंध, श्रम कानून, उपभोक्ता कानून</td></tr>
+        </table>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>विमुद्रीकरण &mdash; लिखने योग्य बातें</h3>
+        <ul>
+          <li>8 नवंबर 2016: &#8377;500 व &#8377;1000 के नोट वैध मुद्रा नहीं रहे।</li>
+          <li>उद्देश्य: काला धन, नकली मुद्रा, आतंकी वित्तपोषण, कम-नकद अर्थव्यवस्था।</li>
+          <li>अल्पकाल: नकद संकट, खपत में गिरावट; दीर्घकाल: डिजिटल भुगतान, कर आधार में विस्तार।</li>
+          <li>इसे <b>कानूनी / राजनीतिक</b> पर्यावरण का उदाहरण लिखें।</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>प्रकरण-आधारित प्रश्न कैसे हल करें</h3>
+        <ul>
+          <li>प्रकरण की पंक्ति उद्धृत करें, आयाम का नाम लिखें, फिर व्यवसाय पर प्रभाव समझाएँ।</li>
+          <li>एक बिंदु में एक ही आयाम &mdash; सामाजिक को आर्थिक से न मिलाएँ।</li>
+          <li>"महत्व" वाले प्रश्नों में बिंदु के साथ एक पंक्ति का उदाहरण दें।</li>
+          <li>पर्यावरण स्कैनिंग नियोजन की पहली कड़ी है &mdash; परिवर्तन के प्रश्न में इसका उल्लेख करें।</li>
+        </ul>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>परीक्षा में सावधानी</strong>
+        <ul>
+          <li>प्रतिस्पर्धी और ग्राहक <b>विशिष्ट</b> बल हैं, सामान्य नहीं &mdash; सबसे आम गलती।</li>
+          <li>तकनीकी और सामाजिक आयाम प्रकरणों में मिल जाते हैं (ऑनलाइन खरीदारी); जिस पर प्रकरण का ज़ोर हो, वही चुनें।</li>
+          <li>विमुद्रीकरण केवल "आर्थिक सुधार" नहीं &mdash; यह सरकार का निर्णय है, अतः कानूनी/राजनीतिक।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch4">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">04</div><div>
+      <h2>नियोजन</h2>
+      <p>भाग क &middot; इकाई 4 &middot; प्रक्रिया, महत्व, सीमाएँ, योजनाओं के प्रकार</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">इकाई 4&ndash;5 &middot; 14 अंक</span><span class="tag">एकल-प्रयोग व स्थायी योजनाएँ</span><span class="tag tag--ochre">नियोजन प्रक्रिया</span></div>
+    <div class="grid">
+
+      <div class="card">
+        <h3>संकल्पना और विशेषताएँ</h3>
+        <ul>
+          <li>पहले से तय करना कि <b>क्या करना है, कैसे करना है और कब करना है</b>।</li>
+          <li>प्राथमिक कार्य, सर्वव्यापी, सतत, भविष्य-उन्मुख, निर्णय लेना, मानसिक व्यायाम।</li>
+          <li><b>महत्व:</b> दिशा, अनिश्चितता का जोखिम कम, अतिव्याप्ति में कमी, नवाचार को बढ़ावा, निर्णय में सहायता, नियंत्रण के मानक।</li>
+        </ul>
+      </div>
+
+      <div class="card card--sage">
+        <h3>सीमाएँ &mdash; पाँच बिंदु</h3>
+        <ul>
+          <li>दृढ़ता &mdash; योजनाएँ आसानी से नहीं बदलतीं।</li>
+          <li>गतिशील पर्यावरण में काम न कर सकना।</li>
+          <li>सृजनशीलता में कमी &mdash; कार्य नियमित हो जाता है।</li>
+          <li>तैयारी की भारी लागत व समय की हानि।</li>
+          <li>सफलता की गारंटी नहीं।</li>
+        </ul>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>नियोजन प्रक्रिया &mdash; सात चरण</h3>
+        <ul>
+          <li>1. उद्देश्य निर्धारण &rarr; 2. आधारिकाएँ विकसित करना &rarr; 3. वैकल्पिक मार्गों की पहचान &rarr; 4. विकल्पों का मूल्यांकन &rarr; 5. विकल्प का चयन &rarr; 6. योजना का क्रियान्वयन &rarr; 7. अनुवर्ती कार्रवाई।</li>
+          <li>आधारिकाएँ भविष्य के बारे में मान्यताएँ हैं &mdash; पूर्वानुमान, तथ्य नहीं।</li>
+          <li>क्रम से अंक मिलते हैं; आगे-पीछे न करें।</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>योजनाओं के प्रकार</h3>
+        <table class="t">
+          <tr><th>योजना</th><th>एक पंक्ति</th></tr>
+          <tr><td>उद्देश्य</td><td>जिसकी ओर गतिविधि लक्षित है</td></tr>
+          <tr><td>रणनीति</td><td>पर्यावरण से सामंजस्य की व्यापक योजना</td></tr>
+          <tr><td>नीति</td><td>निर्णय के लिए सामान्य मार्गदर्शक</td></tr>
+          <tr><td>प्रक्रिया</td><td>नियमित कार्यों का चरणबद्ध क्रम</td></tr>
+          <tr><td>विधि</td><td>एक चरण करने का निर्धारित तरीका</td></tr>
+          <tr><td>नियम</td><td>विशिष्ट कथन: करें या न करें</td></tr>
+          <tr><td>कार्यक्रम</td><td>किसी परियोजना का विस्तृत विवरण &mdash; एकल प्रयोग</td></tr>
+          <tr><td>बजट</td><td>अपेक्षित परिणामों का संख्यात्मक कथन &mdash; एकल प्रयोग</td></tr>
+        </table>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>परीक्षा में सावधानी</strong>
+        <ul>
+          <li>केवल <b>कार्यक्रम और बजट</b> एकल-प्रयोग हैं; शेष स्थायी योजनाएँ।</li>
+          <li>नीति दिशा देती है, प्रक्रिया चरण देती है, नियम में कोई विवेक नहीं &mdash; एक-एक पंक्ति में अंतर लिखें।</li>
+          <li>नियोजन "पूर्वानुमान" नहीं है; पूर्वानुमान उसका एक चरण (आधारिका) है।</li>
+          <li>"नियोजन जोखिम कम करता है", "समाप्त करता है" नहीं &mdash; शब्द पर अंक टिका है।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch5">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">05</div><div>
+      <h2>संगठन</h2>
+      <p>भाग क &middot; इकाई 5 &middot; संरचना, प्रत्यायोजन, विकेंद्रीकरण</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">कार्यात्मक बनाम प्रभागीय</span><span class="tag">प्रत्यायोजन के तत्व</span><span class="tag tag--ochre">औपचारिक बनाम अनौपचारिक</span></div>
+    <div class="grid">
+
+      <div class="card">
+        <h3>संकल्पना और प्रक्रिया</h3>
+        <ul>
+          <li>कार्य की पहचान व समूहीकरण, उत्तरदायित्व व अधिकार का निर्धारण, संबंधों का निर्माण।</li>
+          <li>प्रक्रिया: कार्य विभाजन &rarr; विभागीकरण &rarr; कर्तव्यों का आवंटन &rarr; रिपोर्टिंग संबंध स्थापित करना।</li>
+          <li><b>महत्व:</b> विशिष्टीकरण, कार्य-संबंधों में स्पष्टता, संसाधनों का इष्टतम उपयोग, परिवर्तन से अनुकूलन, कर्मियों का विकास, विस्तार व वृद्धि।</li>
+        </ul>
+      </div>
+
+      <div class="card card--sage">
+        <h3>कार्यात्मक बनाम प्रभागीय संरचना</h3>
+        <table class="t">
+          <tr><th>आधार</th><th>कार्यात्मक</th><th>प्रभागीय</th></tr>
+          <tr><td>निर्माण</td><td>कार्यों से (विपणन, वित्त)</td><td>उत्पाद या क्षेत्र से</td></tr>
+          <tr><td>लाभ</td><td>विशिष्टीकरण, पैमाने की बचत</td><td>उत्पाद विशिष्टीकरण, आसान मूल्यांकन</td></tr>
+          <tr><td>हानि</td><td>विभागीय टकराव, निर्णय में देरी</td><td>संसाधनों का दोहराव, ऊँची लागत</td></tr>
+          <tr><td>उपयुक्त</td><td>एकल-उत्पाद फर्म</td><td>बहु-उत्पाद, बहु-क्षेत्रीय फर्म</td></tr>
+        </table>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>प्रत्यायोजन &mdash; तीन तत्व</h3>
+        <table class="t">
+          <tr><th>तत्व</th><th>अर्थ</th></tr>
+          <tr><td>अधिकार</td><td>आदेश देने का अधिकार; प्रत्यायोजित हो सकता है</td></tr>
+          <tr><td>उत्तरदायित्व</td><td>कार्य करने का दायित्व; नीचे स्थानांतरित हो सकता है</td></tr>
+          <tr><td>जवाबदेही</td><td>परिणामों के लिए उत्तरदायी; <b>प्रत्यायोजित नहीं</b> हो सकती</td></tr>
+        </table>
+        <p class="f">महत्व: प्रभावी प्रबंधन, कर्मचारी अभिप्रेरणा, विकास, बेहतर समन्वय, शीर्ष प्रबंधन को राहत।</p>
+      </div>
+
+      <div class="card">
+        <h3>औपचारिक बनाम अनौपचारिक संगठन</h3>
+        <table class="t">
+          <tr><th>बिंदु</th><th>औपचारिक</th><th>अनौपचारिक</th></tr>
+          <tr><td>उद्गम</td><td>सुविचारित रूपरेखा</td><td>सामाजिक अंतःक्रिया</td></tr>
+          <tr><td>अधिकार</td><td>पद से</td><td>व्यक्तिगत, स्वीकृति से</td></tr>
+          <tr><td>प्रवाह</td><td>ऊर्ध्वाधर, नियमबद्ध</td><td>किसी भी दिशा, तेज़</td></tr>
+          <tr><td>प्रकृति</td><td>कठोर, स्थिर</td><td>लचीला, स्तरों को पार करता</td></tr>
+        </table>
+      </div>
+
+      <div class="card card--wide">
+        <h3>केंद्रीकरण बनाम विकेंद्रीकरण</h3>
+        <ul>
+          <li><b>विकेंद्रीकरण:</b> निर्णय-अधिकार का निम्नतम स्तर तक व्यवस्थित वितरण; यह प्रत्यायोजन का विस्तार है।</li>
+          <li><b>महत्व:</b> पहल, तेज़ निर्णय, शीर्ष प्रबंधन को राहत, प्रबंधकों का विकास, बेहतर नियंत्रण, वृद्धि।</li>
+          <li>केंद्रीकरण अधिकार शीर्ष पर रखता है &mdash; छोटी फर्म या रणनीतिक निर्णयों के लिए उपयुक्त।</li>
+          <li>दोनों एक सातत्य के छोर हैं; कोई संगठन पूर्णतः एक नहीं होता।</li>
+        </ul>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>परीक्षा में सावधानी</strong>
+        <ul>
+          <li><b>जवाबदेही प्रत्यायोजित नहीं की जा सकती</b> &mdash; प्रत्यायोजन पूछे जाने पर यह पंक्ति अवश्य लिखें।</li>
+          <li>प्रत्यायोजन एक वरिष्ठ व एक अधीनस्थ के बीच है; विकेंद्रीकरण पूरे संगठन में &mdash; दोनों एक नहीं।</li>
+          <li>अनौपचारिक संगठन "बुरा" नहीं; यह सामाजिक आवश्यकताएँ पूरी करता और संचार तेज़ करता है।</li>
+          <li>प्रभागीय संरचना में हर प्रभाग के अपने कार्य होते हैं &mdash; यही दोहराव की हानि है।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch6">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">06</div><div>
+      <h2>कर्मचारी प्रबंधन (स्टाफिंग)</h2>
+      <p>भाग क &middot; इकाई 6 &middot; भर्ती, चयन, प्रशिक्षण</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">इकाई 6&ndash;8 &middot; 20 अंक</span><span class="tag">भर्ती बनाम चयन</span><span class="tag tag--ochre">प्रशिक्षण की विधियाँ</span></div>
+    <div class="grid">
+
+      <div class="card">
+        <h3>संकल्पना और प्रक्रिया</h3>
+        <ul>
+          <li>सही व्यक्तियों से पद भरना और उन्हें संतुष्ट रखना &mdash; प्रबंधन का मानवीय पक्ष।</li>
+          <li>प्रक्रिया: जनशक्ति आवश्यकता &rarr; भर्ती &rarr; चयन &rarr; नियुक्ति व परिचय &rarr; प्रशिक्षण व विकास &rarr; कार्य-निष्पादन मूल्यांकन &rarr; पदोन्नति व कैरियर नियोजन &rarr; पारिश्रमिक।</li>
+          <li>कर्मचारी प्रबंधन <b>मानव संसाधन प्रबंधन</b> का भाग है; HRM व्यापक क्षेत्र है।</li>
+        </ul>
+      </div>
+
+      <div class="card card--sage">
+        <h3>भर्ती &mdash; दो स्रोत</h3>
+        <table class="t">
+          <tr><th>आंतरिक</th><th>बाह्य</th></tr>
+          <tr><td>पदोन्नति, स्थानांतरण</td><td>सीधी भर्ती, कैंपस, विज्ञापन, रोजगार कार्यालय, नियुक्ति एजेंसियाँ, सिफारिशें, वेब पोर्टल</td></tr>
+          <tr><td>सस्ती, प्रेरक, परिचित उम्मीदवार</td><td>नई प्रतिभा, व्यापक विकल्प</td></tr>
+          <tr><td>सीमित विकल्प, राजनीति का जोखिम</td><td>महँगी, समय लेने वाली, कम विश्वसनीय</td></tr>
+        </table>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>चयन &mdash; आठ चरण</h3>
+        <ul>
+          <li>1. प्रारंभिक छँटाई &rarr; 2. चयन परीक्षण &rarr; 3. रोजगार साक्षात्कार &rarr; 4. संदर्भ व पृष्ठभूमि जाँच &rarr; 5. चयन निर्णय &rarr; 6. चिकित्सीय परीक्षण &rarr; 7. नियुक्ति प्रस्ताव &rarr; 8. रोजगार अनुबंध।</li>
+          <li>चयन <b>ऋणात्मक</b> प्रक्रिया है (अनुपयुक्त को हटाना); भर्ती <b>धनात्मक</b> (उम्मीदवार जुटाना)।</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>प्रशिक्षण बनाम विकास, और विधियाँ</h3>
+        <table class="t">
+          <tr><th>कार्य पर (ऑन द जॉब)</th><th>कार्य से हटकर (ऑफ द जॉब)</th></tr>
+          <tr><td>प्रशिक्षुता, कोचिंग, इंटर्नशिप, कार्य परिवर्तन</td><td>वेस्टिब्यूल प्रशिक्षण, कक्षा व्याख्यान, सम्मेलन, फिल्म, प्रकरण अध्ययन, कंप्यूटर मॉडलिंग</td></tr>
+          <tr><td>काम करते हुए सीखना, सस्ता</td><td>उत्पादन हानि नहीं, तैयारी महँगी</td></tr>
+        </table>
+        <p class="f">प्रशिक्षण = कार्य-कौशल, अल्पकालिक। विकास = समग्र वृद्धि, दीर्घकालिक। दोनों कार्यकुशलता बढ़ाते और दुर्घटनाएँ घटाते हैं।</p>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>परीक्षा में सावधानी</strong>
+        <ul>
+          <li>भर्ती पहले, चयन बाद में; भर्ती उम्मीदवारों का पूल बनाती है, चयन उसमें से चुनता है।</li>
+          <li>वेस्टिब्यूल प्रशिक्षण <b>कार्य से हटकर</b> है, भले ही नकली कार्यस्थल हो &mdash; पसंदीदा ट्रिक प्रश्न।</li>
+          <li>इंटर्नशिप और प्रशिक्षुता कार्य पर हैं; इन्हें कक्षा विधियों में न रखें।</li>
+          <li>चयन परीक्षण: योग्यता, बुद्धि, व्यापार, रुचि, व्यक्तित्व &mdash; कम से कम तीन लिखें।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch7">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">07</div><div>
+      <h2>निर्देशन</h2>
+      <p>भाग क &middot; इकाई 7 &middot; पर्यवेक्षण, अभिप्रेरणा, नेतृत्व, संचार</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">मास्लो की आवश्यकता-सीढ़ी</span><span class="tag">नेतृत्व शैलियाँ</span><span class="tag tag--ochre">संचार के अवरोध</span></div>
+    <div class="grid">
+
+      <div class="card">
+        <h3>संकल्पना और चार तत्व</h3>
+        <ul>
+          <li>लोगों को निर्देश देना, मार्गदर्शन करना, प्रेरित करना और लक्ष्य की ओर बढ़ाना।</li>
+          <li>विशेषताएँ: कार्य प्रारंभ करता है, सभी स्तरों पर, सतत, ऊपर से नीचे प्रवाहित।</li>
+          <li>तत्व: <b>पर्यवेक्षण, अभिप्रेरणा, नेतृत्व, संचार</b>।</li>
+          <li><b>महत्व:</b> कार्य प्रारंभ, प्रयासों का एकीकरण, परिवर्तन में सहायता, स्थिरता व संतुलन।</li>
+        </ul>
+      </div>
+
+      <div class="card card--sage">
+        <h3>मास्लो की सीढ़ी &mdash; नीचे से ऊपर</h3>
+        <table class="t">
+          <tr><th>आवश्यकता</th><th>उदाहरण प्रोत्साहन</th></tr>
+          <tr><td>शारीरिक</td><td>वेतन, मूल सुविधाएँ</td></tr>
+          <tr><td>सुरक्षा</td><td>नौकरी की सुरक्षा, पेंशन, बीमा</td></tr>
+          <tr><td>सामाजिक / अपनापन</td><td>टीम भावना, मैत्रीपूर्ण वातावरण</td></tr>
+          <tr><td>सम्मान</td><td>मान्यता, प्रतिष्ठा, पदोन्नति</td></tr>
+          <tr><td>आत्म-सिद्धि</td><td>चुनौतीपूर्ण कार्य, स्वायत्तता</td></tr>
+        </table>
+        <p class="f">संतुष्ट आवश्यकता अब प्रेरित नहीं करती &mdash; इसलिए प्रोत्साहन सीढ़ी पर ऊपर बढ़ते रहने चाहिए।</p>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>प्रोत्साहन और नेतृत्व शैलियाँ</h3>
+        <table class="t">
+          <tr><th>आर्थिक</th><th>गैर-आर्थिक</th></tr>
+          <tr><td>वेतन, भत्ते, बोनस, लाभ में भागीदारी, सह-भागीदारी, सेवानिवृत्ति लाभ, परिलब्धियाँ</td><td>प्रतिष्ठा, संगठनात्मक वातावरण, कैरियर विकास, कार्य समृद्धि, मान्यता, नौकरी सुरक्षा, भागीदारी, स्वायत्तता</td></tr>
+        </table>
+        <p class="f">शैलियाँ: <b>निरंकुश</b> (नेता निर्णय लेता है), <b>लोकतांत्रिक</b> (अधीनस्थों से परामर्श), <b>निरंकुश-रहित / लेसे-फेयर</b> (पूर्ण स्वतंत्रता)।</p>
+      </div>
+
+      <div class="card">
+        <h3>संचार और अवरोध</h3>
+        <ul>
+          <li>औपचारिक जाल: श्रृंखला, चक्र, वृत्त, मुक्त प्रवाह, उल्टा V।</li>
+          <li>अनौपचारिक: ग्रेपवाइन &mdash; एकल लड़ी, गपशप, संभाव्यता।</li>
+          <li>अवरोध: <b>शाब्दिक</b> (अस्पष्ट संदेश), <b>मनोवैज्ञानिक</b> (पूर्वाग्रह, अविश्वास), <b>संगठनात्मक</b> (नियम, स्तर, जटिलता), <b>व्यक्तिगत</b> (भय, कमजोर श्रवण)।</li>
+          <li>निवारण: स्पष्टता, प्रतिपुष्टि, सक्रिय श्रवण, सहानुभूति, सरल भाषा, पूर्ण सूचना।</li>
+        </ul>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>परीक्षा में सावधानी</strong>
+        <ul>
+          <li>मास्लो का क्रम निश्चित है; शारीरिक पहले और आत्म-सिद्धि अंत में लिखें।</li>
+          <li>पर्यवेक्षण श्रमिकों के सर्वाधिक निकट तत्व है &mdash; इसे नेतृत्व से न मिलाएँ।</li>
+          <li>ग्रेपवाइन अनौपचारिक है और प्रायः औपचारिक माध्यमों से तेज़ &mdash; दोनों बातें पूछी जाती हैं।</li>
+          <li>लोकतांत्रिक शैली में भी अंतिम निर्णय नेता का होता है &mdash; यह लिखें।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch8">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">08</div><div>
+      <h2>नियंत्रण</h2>
+      <p>भाग क &middot; इकाई 8 &middot; प्रक्रिया, नियोजन से संबंध, अपवाद</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">पाँच चरण</span><span class="tag">नियोजन बनाम नियंत्रण</span><span class="tag tag--ochre">क्रांतिक बिंदु</span></div>
+    <div class="grid">
+
+      <div class="card">
+        <h3>संकल्पना और महत्व</h3>
+        <ul>
+          <li>यह सुनिश्चित करना कि गतिविधियाँ योजनाओं के अनुरूप हों और विचलन सुधारे जाएँ।</li>
+          <li>विशेषताएँ: लक्ष्य-उन्मुख, सर्वव्यापी, सतत, पीछे व आगे दोनों देखता है।</li>
+          <li><b>महत्व:</b> लक्ष्य प्राप्ति, मानकों की शुद्धता का मूल्यांकन, संसाधनों का कुशल उपयोग, कर्मचारी मनोबल, अनुशासन, समन्वय में सहायता।</li>
+        </ul>
+      </div>
+
+      <div class="card card--sage">
+        <h3>नियोजन और नियंत्रण &mdash; संबंध</h3>
+        <table class="t">
+          <tr><th>नियोजन</th><th>नियंत्रण</th></tr>
+          <tr><td>निर्देशात्मक, भविष्य-उन्मुख</td><td>मूल्यांकनात्मक, भूतकाल-उन्मुख</td></tr>
+          <tr><td>पहला कार्य</td><td>अंतिम कार्य</td></tr>
+          <tr><td>मानक तय करता है</td><td>मानकों से तुलना करता है</td></tr>
+        </table>
+        <p class="f">नियंत्रण के बिना नियोजन अर्थहीन; नियोजन के बिना नियंत्रण अंधा। दोनों अन्योन्याश्रित हैं।</p>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>प्रक्रिया &mdash; पाँच चरण</h3>
+        <ul>
+          <li>1. कार्य-निष्पादन मानक तय करना (संख्यात्मक व गुणात्मक)।</li>
+          <li>2. वास्तविक निष्पादन मापना।</li>
+          <li>3. मानकों से तुलना &mdash; विचलन खोजना।</li>
+          <li>4. विचलन का विश्लेषण &mdash; क्रांतिक बिंदु नियंत्रण और अपवाद द्वारा प्रबंधन।</li>
+          <li>5. सुधारात्मक कार्रवाई।</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>दो विचार जो अंक दिलाते हैं</h3>
+        <ul>
+          <li><b>क्रांतिक बिंदु नियंत्रण:</b> केवल प्रमुख परिणाम क्षेत्रों पर ध्यान &mdash; 20% कारण 80% समस्याएँ देते हैं।</li>
+          <li><b>अपवाद द्वारा प्रबंधन:</b> केवल स्वीकार्य सीमा से बाहर के विचलन देखें; समय व श्रम बचता है।</li>
+          <li>विचलन धनात्मक (मानक से ऊपर) या ऋणात्मक हो सकते हैं; दोनों पर ध्यान चाहिए।</li>
+        </ul>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>परीक्षा में सावधानी</strong>
+        <ul>
+          <li>मानक मापनीय होने चाहिए; लिखें "जहाँ संभव हो संख्यात्मक, अन्यथा गुणात्मक"।</li>
+          <li>नियंत्रण केवल "कार्रवाई" नहीं &mdash; मापन व तुलना भी चरण हैं।</li>
+          <li>यदि मानक ही गलत था तो सुधारात्मक कार्रवाई मानक संशोधन हो सकती है &mdash; यह लिखें।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch9">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">09</div><div>
+      <h2>वित्तीय प्रबंधन</h2>
+      <p>भाग ख &middot; इकाई 9 &middot; निर्णय, पूँजी संरचना, कार्यशील पूँजी</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">इकाई 9&ndash;10 &middot; 15 अंक</span><span class="tag">तीन निर्णय</span><span class="tag tag--ochre">प्रभावित करने वाले कारक</span></div>
+    <div class="grid">
+
+      <div class="card">
+        <h3>संकल्पना, भूमिका, उद्देश्य</h3>
+        <ul>
+          <li>निधियों की प्राप्ति और प्रभावी उपयोग &mdash; मुद्रा प्रबंधन का विज्ञान।</li>
+          <li>उद्देश्य: <b>धन-अधिकतमीकरण</b> (शेयरधारक मूल्य), जो लाभ-अधिकतमीकरण से व्यापक है।</li>
+          <li>भूमिका: परिसंपत्तियों का आकार व संरचना, वित्तपोषण मिश्रण, तरलता, वित्तीय नियोजन।</li>
+        </ul>
+      </div>
+
+      <div class="card card--sage">
+        <h3>तीन वित्तीय निर्णय</h3>
+        <table class="t">
+          <tr><th>निर्णय</th><th>क्या तय करता है</th></tr>
+          <tr><td>विनियोग (पूँजी बजटन)</td><td>कौन-सी स्थिर परिसंपत्तियाँ खरीदें, कितना निवेश</td></tr>
+          <tr><td>वित्तपोषण</td><td>ऋण-समता मिश्रण; लागत व जोखिम पर प्रभाव</td></tr>
+          <tr><td>लाभांश</td><td>कितना लाभ बाँटें, कितना संचित रखें</td></tr>
+        </table>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>पूँजी संरचना &mdash; कारक</h3>
+        <ul>
+          <li>नकद प्रवाह की स्थिति, ब्याज कवरेज अनुपात, ऋण सेवा कवरेज अनुपात।</li>
+          <li>विनियोग पर प्रत्याय, ऋण की लागत, कर दर, निर्गमन लागत।</li>
+          <li>लचीलापन, जोखिम, नियंत्रण, शेयर बाजार की स्थिति, नियामक ढाँचा।</li>
+          <li>ऋण सस्ता है क्योंकि ब्याज पर कर छूट मिलती है &mdash; पर अधिक ऋण जोखिम बढ़ाता है (<b>समता पर व्यापार</b>)।</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>स्थिर बनाम कार्यशील पूँजी</h3>
+        <table class="t">
+          <tr><th>स्थिर पूँजी</th><th>कार्यशील पूँजी</th></tr>
+          <tr><td>व्यवसाय की प्रकृति, पैमाना, तकनीक, तकनीक का चयन, वृद्धि संभावनाएँ, विविधीकरण, वित्तपोषण के विकल्प</td><td>व्यवसाय की प्रकृति, व्यापार चक्र, परिचालन चक्र, दिया गया उधार, लिया गया उधार, परिचालन कुशलता, प्रतिस्पर्धा</td></tr>
+          <tr><td>दीर्घकालिक, स्थिर परिसंपत्तियों में</td><td>अल्पकालिक, चालू परिसंपत्तियों में</td></tr>
+        </table>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>परीक्षा में सावधानी</strong>
+        <ul>
+          <li>वित्तीय नियोजन केवल निधि जुटाना नहीं &mdash; इष्टतम उपयोग भी उसका भाग है।</li>
+          <li>अधिक ऋण EPS तभी बढ़ाता है जब प्रत्याय &gt; ऋण की लागत &mdash; समता पर व्यापार की शर्त लिखें।</li>
+          <li>परिचालन चक्र लंबा हो तो कार्यशील पूँजी की आवश्यकता अधिक।</li>
+          <li>कारकों की सूची में "ऋण की लागत" और "निर्गमन लागत" को न मिलाएँ।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch10">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">10</div><div>
+      <h2>वित्तीय बाजार</h2>
+      <p>भाग ख &middot; इकाई 10 &middot; मुद्रा बाजार, पूँजी बाजार, सेबी</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">मुद्रा बाजार के उपकरण</span><span class="tag">प्राथमिक बनाम द्वितीयक</span><span class="tag tag--ochre">सेबी के कार्य</span></div>
+    <div class="grid">
+
+      <div class="card">
+        <h3>संकल्पना और कार्य</h3>
+        <ul>
+          <li>वह बाजार जो बचत जुटाकर निवेश की ओर मोड़ता है।</li>
+          <li>कार्य: निधि जुटाना, मूल्य खोज, वित्तीय परिसंपत्तियों को तरलता, लेनदेन लागत में कमी।</li>
+          <li>परिपक्वता के आधार पर वर्गीकरण: <b>मुद्रा बाजार</b> (अल्पकालिक, 1 वर्ष तक) और <b>पूँजी बाजार</b> (दीर्घकालिक)।</li>
+        </ul>
+      </div>
+
+      <div class="card card--sage">
+        <h3>मुद्रा बाजार के उपकरण</h3>
+        <table class="t">
+          <tr><th>उपकरण</th><th>जारीकर्ता</th></tr>
+          <tr><td>मांग मुद्रा (कॉल मनी)</td><td>बैंक, अति अल्पकाल (1&ndash;15 दिन)</td></tr>
+          <tr><td>कोषागार बिल</td><td>सरकार, छूट पर जारी, ब्याज नहीं</td></tr>
+          <tr><td>वाणिज्यिक पत्र</td><td>बड़ी फर्में, अप्रतिभूत वचन-पत्र</td></tr>
+          <tr><td>जमा प्रमाणपत्र</td><td>बैंक व वित्तीय संस्थाएँ</td></tr>
+          <tr><td>वाणिज्यिक बिल</td><td>फर्में, व्यापारिक विनिमय-पत्र</td></tr>
+        </table>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>पूँजी बाजार</h3>
+        <ul>
+          <li><b>प्राथमिक:</b> नई प्रतिभूतियाँ जारी &mdash; विवरण-पत्र द्वारा निर्गमन, विक्रय हेतु प्रस्ताव, निजी नियोजन, अधिकार निर्गमन, ई-आईपीओ।</li>
+          <li><b>द्वितीयक:</b> शेयर बाजार में विद्यमान प्रतिभूतियों का क्रय-विक्रय &mdash; तरलता व मूल्य खोज।</li>
+          <li>शेयर बाजार के कार्य: तरलता, मूल्य निर्धारण, लेनदेन की सुरक्षा, समता संस्कृति का प्रसार, पूँजी का बेहतर आवंटन।</li>
+          <li>क्रय-विक्रय: डीमैट खाता, ब्रोकर, आदेश, स्क्रीन-आधारित मिलान, निपटान।</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>सेबी &mdash; उद्देश्य व कार्य</h3>
+        <ul>
+          <li>स्थापना 1988, 1992 में सांविधिक शक्तियाँ; प्रतिभूति बाजार का नियामक।</li>
+          <li><b>उद्देश्य:</b> निवेशकों की सुरक्षा, बाजार का विकास, बाजार का नियमन।</li>
+          <li><b>कार्य:</b> संरक्षात्मक, नियामकीय, विकासात्मक।</li>
+          <li>अर्ध-विधायी, अर्ध-न्यायिक व अर्ध-कार्यकारी शक्तियाँ।</li>
+        </ul>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>परीक्षा में सावधानी</strong>
+        <ul>
+          <li>प्राथमिक बाजार <b>नई</b> प्रतिभूतियों का है; द्वितीयक बाजार नई पूँजी नहीं जुटाता।</li>
+          <li>कोषागार बिल पर ब्याज नहीं मिलता &mdash; वे छूट पर जारी होते हैं।</li>
+          <li>अधिकार निर्गमन विद्यमान शेयरधारकों को; निजी नियोजन चुनिंदा निवेशकों को।</li>
+          <li>सेबी बैंकों के ऋण को नियंत्रित नहीं करता; वह RBI का कार्य है।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch11">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">11</div><div>
+      <h2>विपणन प्रबंधन</h2>
+      <p>भाग ख &middot; इकाई 11 &middot; कार्य, 4P, वितरण, संवर्धन</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">इकाई 11&ndash;12 &middot; 15 अंक</span><span class="tag">विपणन मिश्रण</span><span class="tag tag--ochre">प्रकरण-आधारित ब्रांडिंग</span></div>
+    <div class="grid">
+
+      <div class="card">
+        <h3>संकल्पना और कार्य</h3>
+        <ul>
+          <li>विपणन = आवश्यकताओं की पहचान और लाभपूर्वक संतुष्टि; यह उत्पादन से पहले शुरू होकर बिक्री के बाद भी चलता है।</li>
+          <li>कार्य: बाजार सूचना, विपणन नियोजन, उत्पाद डिज़ाइन, मानकीकरण व श्रेणीकरण, पैकेजिंग व लेबलिंग, ब्रांडिंग, ग्राहक सहायता, मूल्य निर्धारण, संवर्धन, भौतिक वितरण, परिवहन, भंडारण।</li>
+          <li><b>विपणन बनाम विक्रय:</b> विक्रय विपणन का एक भाग है और उत्पाद पर केंद्रित; विपणन ग्राहक पर केंद्रित।</li>
+        </ul>
+      </div>
+
+      <div class="card card--sage">
+        <h3>विपणन मिश्रण &mdash; 4P</h3>
+        <table class="t">
+          <tr><th>P</th><th>निर्णय</th></tr>
+          <tr><td>उत्पाद</td><td>गुणवत्ता, विशेषताएँ, ब्रांडिंग, लेबलिंग, पैकेजिंग, बिक्री-पश्चात सेवा</td></tr>
+          <tr><td>मूल्य</td><td>लागत, माँग, प्रतिस्पर्धा, सरकारी नियम, उद्देश्य</td></tr>
+          <tr><td>स्थान</td><td>वितरण माध्यम, परिवहन, भंडारण, रहतिया</td></tr>
+          <tr><td>संवर्धन</td><td>विज्ञापन, व्यक्तिगत विक्रय, विक्रय संवर्धन, जनसंपर्क</td></tr>
+        </table>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>उत्पाद &mdash; ब्रांडिंग, लेबलिंग, पैकेजिंग</h3>
+        <ul>
+          <li><b>ब्रांड</b> = नाम, पद, चिह्न, प्रतीक या इनका संयोजन; <b>ब्रांड नाम</b> वह भाग जो बोला जा सके; <b>ब्रांड चिह्न</b> प्रतीक।</li>
+          <li>ब्रांडिंग से उत्पाद विभेदन, निष्ठा, विज्ञापन में सहायता, मूल्य निर्धारण में बल।</li>
+          <li><b>लेबलिंग:</b> पहचान, श्रेणीकरण, उपयोग का विवरण, चेतावनी, वैधानिक सूचना।</li>
+          <li><b>पैकेजिंग:</b> सुरक्षा, पहचान, सुविधा, उत्पाद का संवर्धन।</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>वितरण माध्यम और संवर्धन</h3>
+        <table class="t">
+          <tr><th>स्तर</th><th>मार्ग</th></tr>
+          <tr><td>शून्य स्तर</td><td>निर्माता &rarr; उपभोक्ता</td></tr>
+          <tr><td>एक स्तर</td><td>निर्माता &rarr; फुटकर विक्रेता &rarr; उपभोक्ता</td></tr>
+          <tr><td>दो स्तर</td><td>निर्माता &rarr; थोक विक्रेता &rarr; फुटकर &rarr; उपभोक्ता</td></tr>
+          <tr><td>तीन स्तर</td><td>थोक विक्रेता से पहले एक अभिकर्ता</td></tr>
+        </table>
+        <p class="f">संवर्धन के साधन: विज्ञापन (सशुल्क, अवैयक्तिक), व्यक्तिगत विक्रय (आमने-सामने), विक्रय संवर्धन (अल्पकालिक प्रोत्साहन), जनसंपर्क (छवि निर्माण)।</p>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>परीक्षा में सावधानी</strong>
+        <ul>
+          <li>विपणन विक्रय से व्यापक है &mdash; 4/6 अंक के उत्तर में यही अंतर पहले लिखें।</li>
+          <li>वितरण स्तर की गणना <b>बिचौलियों</b> से होती है, फर्मों की संख्या से नहीं।</li>
+          <li>विक्रय संवर्धन अल्पकालिक; विज्ञापन दीर्घकालिक ब्रांड मूल्य बनाता है।</li>
+          <li>मूल्य केवल लागत से तय नहीं होता &mdash; कम से कम चार कारक लिखें।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch12">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">12</div><div>
+      <h2>उपभोक्ता संरक्षण</h2>
+      <p>भाग ख &middot; इकाई 12 &middot; अधिकार, उत्तरदायित्व, त्रिस्तरीय निवारण</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">उपभोक्ता संरक्षण अधिनियम 2019</span><span class="tag">छह अधिकार</span><span class="tag tag--ochre">धन-संबंधी सीमाएँ</span></div>
+    <div class="grid">
+
+      <div class="card">
+        <h3>उपभोक्ता कौन है</h3>
+        <ul>
+          <li>जो <b>प्रतिफल</b> देकर वस्तु खरीदे या सेवा ले, व्यक्तिगत उपयोग के लिए, पुनर्विक्रय के लिए नहीं।</li>
+          <li>2019 अधिनियम <b>ई-कॉमर्स</b> व ऑनलाइन लेनदेन को शामिल करता है, और स्वरोजगार हेतु खरीदने वाले को भी।</li>
+          <li>शिकायत कौन कर सकता है: उपभोक्ता, पंजीकृत उपभोक्ता संस्था, केंद्र या राज्य सरकार, तथा मृत उपभोक्ता का विधिक वारिस।</li>
+        </ul>
+      </div>
+
+      <div class="card card--sage">
+        <h3>छह अधिकार और पाँच उत्तरदायित्व</h3>
+        <table class="t">
+          <tr><th>अधिकार</th><th>उत्तरदायित्व</th></tr>
+          <tr><td>सुरक्षा, सूचना, चयन</td><td>बिल माँगें, ISI / AGMARK / एक्सपायरी जाँचें</td></tr>
+          <tr><td>सुने जाने, निवारण, उपभोक्ता शिक्षा</td><td>लेबल पढ़ें, ईमानदार रहें, गलती पर शिकायत करें</td></tr>
+        </table>
+        <p class="f">सूचना के अधिकार में मूल्य, गुणवत्ता, मात्रा, शुद्धता व मानक शामिल हैं।</p>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>त्रिस्तरीय निवारण तंत्र</h3>
+        <table class="t">
+          <tr><th>आयोग</th><th>दावे का मूल्य</th></tr>
+          <tr><td>जिला आयोग</td><td>&#8377;50 लाख तक</td></tr>
+          <tr><td>राज्य आयोग</td><td>&#8377;50 लाख से &#8377;2 करोड़</td></tr>
+          <tr><td>राष्ट्रीय आयोग</td><td>&#8377;2 करोड़ से अधिक</td></tr>
+        </table>
+        <p class="f">उपभोक्ता संरक्षण अधिनियम 2019 के अंतर्गत 2021 के नियमों से संशोधित सीमाएँ।</p>
+      </div>
+
+      <div class="card">
+        <h3>उपचार और जागरूकता</h3>
+        <ul>
+          <li>मरम्मत, प्रतिस्थापन, धनवापसी, हानि की क्षतिपूर्ति, दोष हटाना, अनुचित व्यापार व्यवहार रोकना, खतरनाक वस्तु वापस लेना।</li>
+          <li>शिकायत कारण उत्पन्न होने के <b>दो वर्ष</b> के भीतर।</li>
+          <li>उपभोक्ता संस्थाएँ व गैर-सरकारी संगठन: शिक्षा, उत्पाद परीक्षण, मुकदमे, उपभोक्ता का प्रतिनिधित्व।</li>
+          <li>राष्ट्रीय उपभोक्ता दिवस &mdash; 24 दिसंबर; विश्व उपभोक्ता अधिकार दिवस &mdash; 15 मार्च।</li>
+        </ul>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>परीक्षा में सावधानी</strong>
+        <ul>
+          <li>सुरक्षा का अधिकार और सूचना का अधिकार अलग हैं &mdash; सुरक्षा हानि से, सूचना विवरण से जुड़ी।</li>
+          <li>आयोग का निर्धारण <b>दावे के मूल्य</b> से होता है, उपभोक्ता के निवास से नहीं।</li>
+          <li>क्षतिपूर्ति और प्रतिस्थापन दोनों उपचार हैं &mdash; अलग-अलग लिखें।</li>
+          <li>शिकायत केवल दोषपूर्ण वस्तु पर नहीं, त्रुटिपूर्ण सेवा पर भी हो सकती है।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>सीबीएसई कक्षा 12 व्यवसाय अध्ययन पाठ्यक्रम (कोड 054), सत्र 2026-27 के अनुसार तैयार: भाग क इकाई 1&ndash;8 (50 अंक), भाग ख इकाई 9&ndash;12 (30 अंक), प्रोजेक्ट 20 अंक। सीबीएसई अंक इकाइयों के समूह पर देता है &mdash; 1&ndash;3: 16, 4&ndash;5: 14, 6&ndash;8: 20, 9&ndash;10: 15, 11&ndash;12: 15। सूचियाँ दोहराएँ, फिर हर इकाई से एक प्रकरण-अध्ययन हल करें।</p>
+  </div>
+</footer>
+
+</main>
+</body>
+</html>

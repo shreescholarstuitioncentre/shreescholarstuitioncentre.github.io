@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>कक्षा 12 व्यवसाय अध्ययन - सूत्र एवं समीकरण पत्रक</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:ital@0;1&family=Mukta:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+:root{
+  --bg:#f7f7f4;
+  --bg2:#e9eae3;
+  --surface:#ffffff;
+  --surface2:#eff0e9;
+  --ink:#171a1f;
+  --dim:#585f66;
+  --line:rgba(23,26,31,.13);
+  --clay:#1e3a5f;
+  --clay-dim:#e3e9f1;
+  --sage:#a33b2a;
+  --sage-dim:#f7e6e2;
+  --ochre:#8a6a10;
+  --ochre-dim:#f8f0d8;
+  --serif:'Tiro Devanagari Hindi', Georgia, serif;
+  --sans:'Mukta', 'Nirmala UI', sans-serif;
+  --mono:'JetBrains Mono', ui-monospace, monospace;
+}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.64;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+
+.hero{padding:58px 0 30px;border-bottom:1px solid var(--line)}
+.eyebrow{font-family:var(--mono);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ochre);margin:0 0 12px}
+h1{font-family:var(--serif);font-weight:600;font-size:clamp(1.8rem,4.5vw,2.85rem);line-height:1.18;margin:0 0 14px;letter-spacing:-.01em}
+h1 em{font-style:italic;color:var(--clay)}
+.lead{font-size:1rem;color:var(--dim);max-width:66ch;margin:0 0 22px}
+.meta{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-family:var(--mono);font-size:.7rem;letter-spacing:.02em;padding:6px 12px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--dim)}
+.chip b{color:var(--ink);font-weight:600}
+
+nav.toc{position:sticky;top:0;z-index:30;background:rgba(247,247,244,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.toc .wrap{display:flex;gap:4px;overflow-x:auto;padding:9px 24px;scrollbar-width:thin}
+nav.toc a{flex:0 0 auto;font-family:var(--mono);font-size:.74rem;text-decoration:none;color:var(--dim);padding:6px 9px;border-radius:6px;white-space:nowrap;border:1px solid transparent}
+nav.toc a:hover{background:var(--surface);color:var(--ink);border-color:var(--line)}
+nav.toc a b{color:var(--clay);margin-right:6px;font-weight:500}
+
+.chapter{padding:48px 0 10px;scroll-margin-top:58px;border-bottom:1px solid var(--line)}
+.chapter:last-of-type{border-bottom:0}
+.chead{display:flex;gap:16px;align-items:flex-start;margin-bottom:10px}
+.cnum{font-family:var(--mono);font-size:.72rem;font-weight:500;line-height:1.7;color:#fff;background:var(--clay);border-radius:4px;padding:2px 7px;flex:0 0 auto;margin-top:8px}
+.chead h2{font-family:var(--serif);font-weight:600;font-size:clamp(1.18rem,2.4vw,1.62rem);margin:0 0 6px;line-height:1.3}
+.chead p{margin:0;color:var(--dim);font-size:.9rem}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 22px}
+.tag{font-family:var(--mono);font-size:.64rem;letter-spacing:.06em;text-transform:uppercase;padding:4px 9px;border-radius:4px;background:var(--ochre-dim);color:var(--ochre);border:1px solid rgba(138,106,16,.22)}
+.tag--clay{background:var(--clay-dim);color:var(--clay);border-color:rgba(30,58,95,.22)}
+.tag--ochre{background:var(--sage-dim);color:var(--sage);border-color:rgba(163,59,42,.22)}
+
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px 18px;min-width:0}
+.card--wide{grid-column:1/-1}
+.card h3{font-family:var(--mono);font-size:.67rem;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin:0 0 12px;display:flex;align-items:center;gap:8px;font-weight:500}
+.card h3::before{content:"";width:6px;height:6px;border-radius:1px;background:var(--clay);flex:0 0 auto}
+.card--sage h3::before{background:var(--sage)}
+.card--ochre h3::before{background:var(--ochre)}
+ul{margin:0;padding-left:1.05em}
+li{margin:0 0 6px}
+li:last-child{margin-bottom:0}
+li::marker{color:var(--sage)}
+.card b{font-weight:600}
+
+.t{width:100%;border-collapse:collapse;font-size:.86rem;margin:0}
+.t th{font-family:var(--mono);font-size:.62rem;letter-spacing:.07em;text-transform:uppercase;color:var(--dim);text-align:left;padding:0 8px 6px;border-bottom:1px solid var(--line);font-weight:500;vertical-align:bottom}
+.t td{padding:7px 8px;border-bottom:1px dashed var(--line);vertical-align:top;overflow-wrap:break-word}
+.t tr:last-child td{border-bottom:0}
+.t th:first-child,.t td:first-child{padding-left:0}
+.t th:last-child,.t td:last-child{padding-right:0}
+
+.f{font-family:var(--mono);font-size:.81rem;line-height:1.76;background:#f3f4ed;border:1px solid var(--line);border-left:3px solid var(--clay);padding:8px 11px;border-radius:0 6px 6px 0;margin:0 0 8px;overflow-wrap:anywhere}
+.f:last-child{margin-bottom:0}
+.f b{color:var(--clay);font-weight:600}
+
+.trap{background:var(--sage-dim);border:1px solid rgba(163,59,42,.22);border-radius:10px;padding:14px 18px 16px}
+.trap strong{font-family:var(--mono);font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;color:var(--sage);display:block;margin-bottom:9px;font-weight:500}
+.trap li::marker{color:var(--sage)}
+
+footer{padding:40px 0 70px;color:var(--dim);font-size:.84rem}
+footer p{margin:0;max-width:84ch}
+
+@media (max-width:820px){
+  .grid{grid-template-columns:1fr}
+  .cnum{font-size:.64rem;padding:2px 5px}
+  .chead{gap:11px}
+  .hero{padding:38px 0 24px}
+}
+@media print{
+  body{background:#fff}
+  nav.toc{display:none}
+  .chapter{break-before:page;padding-top:0;border-bottom:0}
+  .card,.trap{break-inside:avoid}
+  .hero{padding-top:0}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">सीबीएसई &middot; कक्षा 12 &middot; व्यवसाय अध्ययन (054) &middot; सूत्र-पत्रक</p>
+    <h1>सूत्र एवं समीकरण<br><em>अनुपात से रणनीति तक</em></h1>
+    <p class="lead">वित्तीय अनुपात, कार्यशील पूँजी, लागत-कीमत और उपभोक्ता कानून के आँकड़े &mdash; साथ में हर अध्याय के ढाँचे (framework) का समीकरण।</p>
+    <div class="meta">
+      <span class="chip">भाग क &middot; प्रबंधन <b>50</b></span>
+      <span class="chip">भाग ख &middot; वित्त-विपणन <b>30</b></span>
+      <span class="chip">प्रोजेक्ट <b>20</b></span>
+    </div>
+  </div>
+</header>
+
+<nav class="toc"><div class="wrap"><a href="#ch1"><b>1</b>पूँजी संरचना</a>
+<a href="#ch2"><b>2</b>कार्यशील पूँजी</a>
+<a href="#ch3"><b>3</b>लागत व कीमत</a>
+<a href="#ch4"><b>4</b>लाभांश व निवेश</a>
+<a href="#ch5"><b>5</b>नियोजन के सूत्र</a>
+<a href="#ch6"><b>6</b>संगठन के सूत्र</a>
+<a href="#ch7"><b>7</b>कर्मचारी प्रबंधन</a>
+<a href="#ch8"><b>8</b>निर्देशन के सूत्र</a>
+<a href="#ch9"><b>9</b>नियंत्रण के सूत्र</a>
+<a href="#ch10"><b>10</b>वित्तीय बाज़ार</a>
+<a href="#ch11"><b>11</b>विपणन मिश्रण</a>
+<a href="#ch12"><b>12</b>उपभोक्ता संरक्षण</a>
+<a href="#ch13"><b>13</b>प्रबंधन के सिद्धांत</a>
+<a href="#ch14"><b>14</b>एक नज़र में</a></div></nav>
+<main>
+
+<section class="chapter" id="ch1">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">1</div><div>
+      <h2>पूँजी संरचना के सूत्र</h2>
+      <p>वित्तीय प्रबंधन &middot; भाग ख</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">ऋण-समता</span><span class="tag">EPS</span><span class="tag tag--ochre">ब्याज कवर</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>पाँच मुख्य सूत्र</h3>
+        <div class="f"><b>ऋण-समता अनुपात = ऋण &divide; समता</b></div>
+        <div class="f"><b>EPS = (कर-पश्चात लाभ &minus; अधिमान लाभांश) &divide; समता अंशों की संख्या</b></div>
+        <div class="f"><b>ब्याज कवर अनुपात = EBIT &divide; ब्याज</b></div>
+        <div class="f"><b>विनियोग पर प्रत्याय = (EBIT &divide; विनियोजित पूँजी) &times; 100</b></div>
+        <div class="f"><b>विनियोजित पूँजी = दीर्घकालीन ऋण + समता</b></div>
+      </div>
+
+      <div class="card card--sage">
+        <h3>उदाहरण</h3>
+        <div class="f">ऋण 40 लाख, समता 60 लाख &rarr; अनुपात <b>0.67 : 1</b></div>
+        <div class="f">EBIT 12 लाख, ब्याज 3 लाख &rarr; कवर <b>4 गुना</b></div>
+        <div class="f">PAT 8 लाख, अंश 4 लाख &rarr; EPS <b>₹2</b></div>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>पूँजी संरचना के 8 कारक</h3>
+        <ul>
+          <li>नकदी प्रवाह, ब्याज कवर, लाभप्रदता</li>
+          <li>कर दर, लचीलापन, जोखिम</li>
+          <li>नियंत्रण, शेयर बाज़ार की स्थिति</li>
+        </ul>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>सावधानी</strong>
+        <ul>
+          <li>ऋण में केवल दीर्घकालीन ऋण गिनें, चालू देय नहीं।</li>
+          <li>EPS में अधिमान लाभांश घटाना न भूलें।</li>
+          <li>ब्याज कवर जितना अधिक, जोखिम उतना कम।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch2">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">2</div><div>
+      <h2>कार्यशील पूँजी के सूत्र</h2>
+      <p>चालू संपत्ति &minus; चालू देय</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">चालू अनुपात</span><span class="tag">तरल अनुपात</span><span class="tag tag--ochre">चक्र</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>चार मुख्य सूत्र</h3>
+        <div class="f"><b>कार्यशील पूँजी = चालू संपत्ति &minus; चालू देय</b></div>
+        <div class="f"><b>चालू अनुपात = चालू संपत्ति &divide; चालू देय</b> (आदर्श 2 : 1)</div>
+        <div class="f"><b>तरल अनुपात = (चालू संपत्ति &minus; स्टॉक &minus; पूर्वदत्त) &divide; चालू देय</b></div>
+        <div class="f"><b>परिचालन चक्र = R + W + F + D &minus; C</b> (दिनों में)</div>
+        <div class="f">R कच्चा माल, W अर्ध-निर्मित, F तैयार माल, D देनदार, C लेनदार</div>
+      </div>
+
+      <div class="card card--sage">
+        <h3>उदाहरण</h3>
+        <div class="f">CA 5 लाख, CL 2 लाख &rarr; WC <b>3 लाख</b>, अनुपात <b>2.5</b></div>
+        <div class="f">स्टॉक 1 लाख &rarr; तरल अनुपात = 4/2 = <b>2</b></div>
+        <div class="f">चक्र 40+15+20+30&minus;25 = <b>80 दिन</b></div>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>चक्र घटाने के उपाय</h3>
+        <ul>
+          <li>देनदारों से जल्दी वसूली</li>
+          <li>स्टॉक कम रखना</li>
+          <li>लेनदारों को थोड़ा विलंब से भुगतान</li>
+        </ul>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>सावधानी</strong>
+        <ul>
+          <li>तरल अनुपात में स्टॉक और पूर्वदत्त हटते हैं।</li>
+          <li>अनुपात 2 : 1 आदर्श है, नियम नहीं।</li>
+          <li>परिचालन चक्र में लेनदार घटता है, जुड़ता नहीं।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch3">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">3</div><div>
+      <h2>लागत व कीमत के सूत्र</h2>
+      <p>BEP, सुरक्षा मार्जिन, cost-plus</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">BEP</span><span class="tag">मार्जिन</span><span class="tag tag--ochre">लागत+</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>चार सूत्र</h3>
+        <div class="f"><b>BEP (इकाई) = स्थिर लागत &divide; (विक्रय मूल्य &minus; परिवर्ती लागत प्रति इकाई)</b></div>
+        <div class="f"><b>BEP (मूल्य) = स्थिर लागत &divide; P/V अनुपात</b></div>
+        <div class="f"><b>P/V अनुपात = अंशदान &divide; विक्रय &times; 100</b></div>
+        <div class="f"><b>सुरक्षा मार्जिन = वास्तविक विक्रय &minus; BEP विक्रय</b></div>
+        <div class="f"><b>लागत + कीमत = कुल लागत &times; (1 + लाभ %)</b></div>
+      </div>
+
+      <div class="card card--sage">
+        <h3>उदाहरण</h3>
+        <div class="f">FC 1 लाख, मूल्य ₹50, VC ₹30 &rarr; BEP = 1,00,000/20 = <b>5000 इकाई</b></div>
+        <div class="f">विक्रय 8000 इकाई &rarr; सुरक्षा मार्जिन <b>3000 इकाई</b></div>
+        <div class="f">लागत ₹200, लाभ 20% &rarr; कीमत <b>₹240</b></div>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>कीमत तय करने के कारक</h3>
+        <ul>
+          <li>उत्पाद लागत, माँग, प्रतिस्पर्धा</li>
+          <li>सरकारी नियम, वितरण लागत</li>
+          <li>विपणन लक्ष्य</li>
+        </ul>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>सावधानी</strong>
+        <ul>
+          <li>अंशदान = विक्रय &minus; परिवर्ती लागत (स्थिर लागत नहीं)।</li>
+          <li>BEP पर लाभ शून्य होता है।</li>
+          <li>लागत+ में लाभ लागत पर, विक्रय पर नहीं।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch4">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">4</div><div>
+      <h2>लाभांश व निवेश के सूत्र</h2>
+      <p>तीन वित्तीय निर्णय</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">D/P अनुपात</span><span class="tag">पेबैक</span><span class="tag tag--ochre">तीन निर्णय</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>मुख्य सूत्र</h3>
+        <div class="f"><b>लाभांश भुगतान अनुपात = (DPS &divide; EPS) &times; 100</b></div>
+        <div class="f"><b>अवधारण अनुपात = 100 &minus; भुगतान अनुपात</b></div>
+        <div class="f"><b>पेबैक अवधि = प्रारंभिक निवेश &divide; वार्षिक नकद प्रवाह</b></div>
+        <div class="f"><b>वित्तीय निर्णय = निवेश + वित्त + लाभांश</b></div>
+      </div>
+
+      <div class="card card--sage">
+        <h3>उदाहरण</h3>
+        <div class="f">EPS ₹5, DPS ₹2 &rarr; भुगतान अनुपात <b>40%</b>, अवधारण <b>60%</b></div>
+        <div class="f">निवेश ₹10 लाख, प्रवाह ₹2.5 लाख &rarr; पेबैक <b>4 वर्ष</b></div>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>लाभांश के कारक</h3>
+        <ul>
+          <li>नकदी की उपलब्धता, कर, वृद्धि की संभावना</li>
+          <li>शेयरधारकों की अपेक्षा, कानूनी सीमा</li>
+        </ul>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>सावधानी</strong>
+        <ul>
+          <li>EPS और DPS में भ्रम न करें।</li>
+          <li>पेबैक अवधि में वार्षिक प्रवाह समान मानें।</li>
+          <li>तीनों निर्णयों के नाम क्रम से लिखें।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch5">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">5</div><div>
+      <h2>नियोजन के सूत्र</h2>
+      <p>सात चरण + SMART</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">7 चरण</span><span class="tag">SMART</span><span class="tag tag--ochre">प्रकार</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>चरणों का क्रम</h3>
+        <div class="f"><b>1</b> उद्देश्य &rarr; <b>2</b> आधारिकाएँ &rarr; <b>3</b> विकल्प पहचान</div>
+        <div class="f"><b>4</b> विकल्प मूल्यांकन &rarr; <b>5</b> चयन &rarr; <b>6</b> कार्यान्वयन &rarr; <b>7</b> अनुवर्तन</div>
+        <div class="f"><b>SMART</b> = Specific, Measurable, Achievable, Relevant, Time-bound</div>
+      </div>
+
+      <div class="card card--sage">
+        <h3>योजना के प्रकार</h3>
+        <table class="t">
+          <tr><th>प्रकार</th><th>उदाहरण</th></tr>
+          <tr><td>एक बार</td><td>कार्यक्रम, बजट</td></tr>
+          <tr><td>स्थायी</td><td>नीति, प्रक्रिया, नियम, विधि</td></tr>
+        </table>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>सीमाएँ</h3>
+        <ul>
+          <li>कठोरता, समय व लागत</li>
+          <li>गतिशील वातावरण में असफल</li>
+          <li>रचनात्मकता घटा सकती है</li>
+        </ul>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>सावधानी</strong>
+        <ul>
+          <li>नीति (policy) स्थायी, बजट एक बार &mdash; यही भेद।</li>
+          <li>नियोजन प्रबंधन का पहला कार्य है।</li>
+          <li>चरणों का क्रम बदलने पर अंक कटते हैं।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch6">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">6</div><div>
+      <h2>संगठन के सूत्र</h2>
+      <p>चार चरण, दो संरचनाएँ</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">विभाजन</span><span class="tag">प्रत्यायोजन</span><span class="tag tag--ochre">विकेंद्रीकरण</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>ढाँचे का क्रम</h3>
+        <div class="f"><b>1</b> कार्य विभाजन &rarr; <b>2</b> विभागीकरण &rarr; <b>3</b> कर्तव्य-निर्धारण &rarr; <b>4</b> रिपोर्टिंग संबंध</div>
+        <div class="f"><b>प्रत्यायोजन = अधिकार + उत्तरदायित्व + जवाबदेही</b></div>
+        <div class="f"><b>कार्यात्मक संरचना</b> = विशेषज्ञता, पर विभागवाद</div>
+        <div class="f"><b>प्रभागीय संरचना</b> = उत्पाद-आधारित, दोहराव की लागत</div>
+      </div>
+
+      <div class="card card--sage">
+        <h3>तुलना</h3>
+        <table class="t">
+          <tr><th>पहलू</th><th>औपचारिक</th><th>अनौपचारिक</th></tr>
+          <tr><td>उद्देश्य</td><td>काम पूरा करना</td><td>सामाजिक जरूरत</td></tr>
+          <tr><td>नियम</td><td>लिखित</td><td>अलिखित</td></tr>
+          <tr><td>अधिकार</td><td>पद से</td><td>व्यक्तित्व से</td></tr>
+        </table>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>केंद्रीकरण vs विकेंद्रीकरण</h3>
+        <div class="f">केंद्रीकरण = निर्णय शीर्ष पर</div>
+        <div class="f">विकेंद्रीकरण = निर्णय नीचे तक</div>
+        <div class="f">विकेंद्रीकरण = प्रत्यायोजन + स्वायत्तता</div>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>सावधानी</strong>
+        <ul>
+          <li>जवाबदेही प्रत्यायोजित नहीं होती।</li>
+          <li>प्रत्यायोजन व्यक्ति को, विकेंद्रीकरण संगठन को।</li>
+          <li>कार्यात्मक संरचना में एक कार्य सब विभागों में।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch7">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">7</div><div>
+      <h2>कर्मचारी प्रबंधन के सूत्र</h2>
+      <p>भर्ती से प्रशिक्षण तक</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">भर्ती</span><span class="tag">चयन 8</span><span class="tag tag--ochre">प्रशिक्षण</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>चयन के आठ चरण</h3>
+        <div class="f"><b>1</b> प्रारंभिक जाँच &rarr; <b>2</b> परीक्षण &rarr; <b>3</b> साक्षात्कार &rarr; <b>4</b> संदर्भ जाँच</div>
+        <div class="f"><b>5</b> चयन निर्णय &rarr; <b>6</b> चिकित्सा &rarr; <b>7</b> नियुक्ति पत्र &rarr; <b>8</b> अनुबंध</div>
+        <div class="f"><b>भर्ती</b> = स्रोत खोजना &nbsp;|&nbsp; <b>चयन</b> = अयोग्य हटाना</div>
+      </div>
+
+      <div class="card card--sage">
+        <h3>स्रोत</h3>
+        <table class="t">
+          <tr><th>आंतरिक</th><th>बाह्य</th></tr>
+          <tr><td>पदोन्नति</td><td>सीधी भर्ती</td></tr>
+          <tr><td>स्थानांतरण</td><td>कैंपस, विज्ञापन</td></tr>
+          <tr><td>&mdash;</td><td>प्लेसमेंट एजेंसी, वेब</td></tr>
+        </table>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>प्रशिक्षण के दो रास्ते</h3>
+        <div class="f">काम के दौरान: प्रशिक्षुता, कोचिंग, इंटर्नशिप, कार्य-परिवर्तन</div>
+        <div class="f">काम से बाहर: वेस्टिब्यूल, व्याख्यान, सम्मेलन, केस स्टडी</div>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>सावधानी</strong>
+        <ul>
+          <li>वेस्टिब्यूल प्रशिक्षण बाहर का है &mdash; अंदर का नहीं।</li>
+          <li>भर्ती में चयन नहीं होता, केवल आवेदन आते हैं।</li>
+          <li>पदोन्नति आंतरिक, सीधी भर्ती बाह्य।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch8">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">8</div><div>
+      <h2>निर्देशन के सूत्र</h2>
+      <p>मास्लो, प्रोत्साहन, संचार</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">5 स्तर</span><span class="tag">वित्तीय-गैरवित्तीय</span><span class="tag tag--ochre">अवरोध</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>मास्लो का क्रम</h3>
+        <div class="f"><b>1</b> शारीरिक &rarr; <b>2</b> सुरक्षा &rarr; <b>3</b> सामाजिक &rarr; <b>4</b> सम्मान &rarr; <b>5</b> आत्म-सिद्धि</div>
+        <div class="f">निचली जरूरत पहले संतुष्ट होती है</div>
+        <div class="f"><b>निर्देशन = पर्यवेक्षण + अभिप्रेरणा + नेतृत्व + संचार</b></div>
+      </div>
+
+      <div class="card card--sage">
+        <h3>प्रोत्साहन के प्रकार</h3>
+        <div class="f"><b>वित्तीय</b>: वेतन, बोनस, लाभांश, सेवानिवृत्ति लाभ</div>
+        <div class="f"><b>गैर-वित्तीय</b>: प्रशंसा, पद, चुनौती, भागीदारी</div>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>संचार के अवरोध</h3>
+        <ul>
+          <li>शब्दार्थ (semantic), मनोवैज्ञानिक</li>
+          <li>संगठनात्मक, व्यक्तिगत</li>
+          <li>उपाय: प्रतिपुष्टि, सरल भाषा, सक्रिय सुनना</li>
+        </ul>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>सावधानी</strong>
+        <ul>
+          <li>मास्लो का क्रम उल्टा न लिखें।</li>
+          <li>गपशप (grapevine) अनौपचारिक संचार है।</li>
+          <li>नेतृत्व के तीन शैली: निरंकुश, लोकतांत्रिक, स्वतंत्र।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch9">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">9</div><div>
+      <h2>नियंत्रण के सूत्र</h2>
+      <p>विचलन = वास्तविक &minus; मानक</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">विचलन</span><span class="tag">5 चरण</span><span class="tag tag--ochre">अपवाद</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>मुख्य सूत्र</h3>
+        <div class="f"><b>विचलन = वास्तविक प्रदर्शन &minus; मानक प्रदर्शन</b></div>
+        <div class="f"><b>विचलन % = (विचलन &divide; मानक) &times; 100</b></div>
+        <div class="f"><b>1</b> मानक &rarr; <b>2</b> मापन &rarr; <b>3</b> तुलना &rarr; <b>4</b> विश्लेषण &rarr; <b>5</b> सुधार</div>
+      </div>
+
+      <div class="card card--sage">
+        <h3>उदाहरण</h3>
+        <div class="f">मानक 1000 इकाई, वास्तविक 900 &rarr; विचलन <b>&minus;100 (&minus;10%)</b></div>
+        <div class="f">वास्तविक 1100 &rarr; <b>+100 (+10%)</b></div>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>दो सिद्धांत</h3>
+        <div class="f"><b>क्रांतिक बिंदु नियंत्रण</b> = मुख्य बिंदुओं पर ध्यान</div>
+        <div class="f"><b>अपवाद द्वारा प्रबंधन</b> = केवल विचलन देखना</div>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>सावधानी</strong>
+        <ul>
+          <li>नियंत्रण अंतिम कार्य है, नियोजन पहला।</li>
+          <li>नियोजन बिना नियंत्रण अंधा, नियंत्रण बिना नियोजन निरर्थक।</li>
+          <li>विचलन का चिह्न (±) अवश्य लिखें।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch10">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">10</div><div>
+      <h2>वित्तीय बाज़ार के सूत्र</h2>
+      <p>प्राथमिक, द्वितीयक, SEBI</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">मुद्रा बाज़ार</span><span class="tag">पूँजी बाज़ार</span><span class="tag tag--ochre">SEBI</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>वर्गीकरण का सूत्र</h3>
+        <div class="f"><b>वित्तीय बाज़ार = मुद्रा बाज़ार + पूँजी बाज़ार</b></div>
+        <div class="f"><b>पूँजी बाज़ार = प्राथमिक + द्वितीयक</b></div>
+        <div class="f">मुद्रा बाज़ार (अल्पकाल): call money, T-bill, CP, CD, वाणिज्यिक बिल</div>
+        <div class="f">प्राथमिक बाज़ार के तरीके: प्रॉस्पेक्टस, offer for sale, निजी प्लेसमेंट, rights, e-IPO</div>
+      </div>
+
+      <div class="card card--sage">
+        <h3>SEBI के तीन कार्य</h3>
+        <div class="f"><b>संरक्षात्मक</b> = निवेशक की सुरक्षा</div>
+        <div class="f"><b>नियामक</b> = नियम बनाना व लागू करना</div>
+        <div class="f"><b>विकासात्मक</b> = बाज़ार का विकास व प्रशिक्षण</div>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>DEMAT का ढाँचा</h3>
+        <div class="f">निवेशक &rarr; डिपॉज़िटरी पार्टिसिपेंट &rarr; डिपॉज़िटरी &rarr; कंपनी</div>
+        <div class="f">शेयर कागज़ के रूप में नहीं, इलेक्ट्रॉनिक रूप में</div>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>सावधानी</strong>
+        <ul>
+          <li>प्राथमिक = नया निर्गम; द्वितीयक = पुराने शेयरों का सौदा।</li>
+          <li>T-bill केंद्र सरकार का, CP कंपनी का।</li>
+          <li>SEBI पूँजी बाज़ार का, RBI मुद्रा बाज़ार का नियामक।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch11">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">11</div><div>
+      <h2>विपणन मिश्रण के सूत्र</h2>
+      <p>4P और वितरण चैनल</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">4P</span><span class="tag">चैनल स्तर</span><span class="tag tag--ochre">संवर्धन</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>मुख्य सूत्र</h3>
+        <div class="f"><b>विपणन मिश्रण = Product + Price + Place + Promotion</b></div>
+        <div class="f"><b>चैनल स्तर = बिचौलियों की संख्या</b></div>
+        <div class="f">0 स्तर: उत्पादक &rarr; उपभोक्ता (प्रत्यक्ष)</div>
+        <div class="f">1 स्तर: उत्पादक &rarr; फुटकर &rarr; उपभोक्ता</div>
+        <div class="f">2 स्तर: उत्पादक &rarr; थोक &rarr; फुटकर &rarr; उपभोक्ता</div>
+        <div class="f">3 स्तर: उत्पादक &rarr; एजेंट &rarr; थोक &rarr; फुटकर &rarr; उपभोक्ता</div>
+      </div>
+
+      <div class="card card--sage">
+        <h3>संवर्धन के चार</h3>
+        <div class="f">विज्ञापन, व्यक्तिगत विक्रय, विक्रय संवर्धन, जनसंपर्क</div>
+        <div class="f">विज्ञापन = सामूहिक, अवैयक्तिक</div>
+        <div class="f">व्यक्तिगत विक्रय = आमने-सामने, लचीला</div>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>ब्रांडिंग का ढाँचा</h3>
+        <div class="f">ब्रांड = नाम + चिह्न + पहचान</div>
+        <div class="f">लेबलिंग = विवरण + गुणवत्ता + कानूनी जानकारी</div>
+        <div class="f">पैकेजिंग = सुरक्षा + आकर्षण + पहचान</div>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>सावधानी</strong>
+        <ul>
+          <li>चैनल स्तर बिचौलियों से गिना जाता है, उत्पादक-उपभोक्ता से नहीं।</li>
+          <li>विपणन &ne; विक्रय &mdash; विपणन ग्राहक से शुरू होता है।</li>
+          <li>विज्ञापन में प्रतिपुष्टि नहीं होती, व्यक्तिगत विक्रय में होती है।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch12">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">12</div><div>
+      <h2>उपभोक्ता संरक्षण के सूत्र</h2>
+      <p>CPA 2019 के आँकड़े</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">6 अधिकार</span><span class="tag">3 स्तर</span><span class="tag tag--ochre">सीमाएँ</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>तीन स्तरीय तंत्र</h3>
+        <table class="t">
+          <tr><th>आयोग</th><th>मूल्य सीमा</th></tr>
+          <tr><td>जिला</td><td>₹50 लाख तक</td></tr>
+          <tr><td>राज्य</td><td>₹50 लाख &ndash; ₹2 करोड़</td></tr>
+          <tr><td>राष्ट्रीय</td><td>₹2 करोड़ से अधिक</td></tr>
+        </table>
+      </div>
+
+      <div class="card card--sage">
+        <h3>छह अधिकार</h3>
+        <div class="f">सुरक्षा, सूचना, चयन, सुने जाने, निवारण, शिक्षा</div>
+        <div class="f"><b>उपभोक्ता = मूल्य देकर वस्तु/सेवा लेने वाला</b></div>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>निवारण के उपाय</h3>
+        <ul>
+          <li>दोष दूर करना, बदलना, वापसी</li>
+          <li>हर्जाना, अनुचित व्यापार रोकना</li>
+        </ul>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>सावधानी</strong>
+        <ul>
+          <li>सीमाएँ 2019 कानून (2021 नियम) की हैं &mdash; पुरानी न लिखें।</li>
+          <li>राष्ट्रीय उपभोक्ता दिवस 24 दिसंबर।</li>
+          <li>अधिकार और जिम्मेदारी अलग-अलग लिखें।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch13">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">13</div><div>
+      <h2>प्रबंधन के सिद्धांत</h2>
+      <p>फेयोल 14, टेलर 4 + 6</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">14 सिद्धांत</span><span class="tag">वैज्ञानिक प्रबंधन</span><span class="tag tag--ochre">तकनीक</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>गिनती के सूत्र</h3>
+        <div class="f"><b>फेयोल के 14 सिद्धांत</b> (कार्य विभाजन से सामूहिक भावना तक)</div>
+        <div class="f"><b>टेलर के 4 सिद्धांत</b> = विज्ञान, सामंजस्य, सहयोग, विकास</div>
+        <div class="f"><b>टेलर की 6 तकनीक</b> = समय, गति, विधि अध्ययन, कार्यात्मक फोरमैनशिप, मानकीकरण, विभेदी मजदूरी</div>
+        <div class="f"><b>प्रबंधन के 5 कार्य</b> = नियोजन, संगठन, कर्मचारी, निर्देशन, नियंत्रण</div>
+      </div>
+
+      <div class="card card--sage">
+        <h3>फेयोल बनाम टेलर</h3>
+        <table class="t">
+          <tr><th>पहलू</th><th>फेयोल</th><th>टेलर</th></tr>
+          <tr><td>स्तर</td><td>सामान्य प्रशासन</td><td>कार्यशाला</td></tr>
+          <tr><td>दृष्टि</td><td>ऊपर से नीचे</td><td>नीचे से ऊपर</td></tr>
+          <tr><td>आधार</td><td>अनुभव</td><td>प्रयोग</td></tr>
+        </table>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>समन्वय का सूत्र</h3>
+        <div class="f">समन्वय = सभी प्रयासों का एकीकरण</div>
+        <div class="f">यह अलग कार्य नहीं, सभी कार्यों में व्याप्त है</div>
+        <div class="f">प्रबंधन की आत्मा कहा जाता है</div>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>सावधानी</strong>
+        <ul>
+          <li>आदेश की एकता (unity of command) &ne; निर्देश की एकता (unity of direction)।</li>
+          <li>कार्यात्मक फोरमैनशिप में 8 फोरमैन (4 + 4)।</li>
+          <li>टेलर की विभेदी मजदूरी = कुशल को अधिक दर।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch14">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">14</div><div>
+      <h2>एक नज़र में &mdash; सभी सूत्र</h2>
+      <p>अंतिम पाँच मिनट</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">सूत्र</span><span class="tag">आँकड़े</span><span class="tag tag--ochre">जाँच</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>दस अनिवार्य सूत्र</h3>
+        <div class="f">कार्यशील पूँजी = CA &minus; CL</div>
+        <div class="f">चालू अनुपात = CA &divide; CL &nbsp;|&nbsp; तरल = (CA &minus; स्टॉक) &divide; CL</div>
+        <div class="f">ऋण-समता = ऋण &divide; समता &nbsp;|&nbsp; EPS = (PAT &minus; अधिमान लाभांश) &divide; अंश</div>
+        <div class="f">BEP = FC &divide; (मूल्य &minus; VC)</div>
+        <div class="f">विचलन = वास्तविक &minus; मानक</div>
+        <div class="f">भुगतान अनुपात = DPS &divide; EPS</div>
+        <div class="f">परिचालन चक्र = R + W + F + D &minus; C</div>
+      </div>
+
+      <div class="card card--sage">
+        <h3>गिनती के आँकड़े</h3>
+        <table class="t">
+          <tr><th>मद</th><th>संख्या</th></tr>
+          <tr><td>प्रबंधन के कार्य</td><td>5</td></tr>
+          <tr><td>फेयोल सिद्धांत</td><td>14</td></tr>
+          <tr><td>चयन के चरण</td><td>8</td></tr>
+          <tr><td>मास्लो स्तर</td><td>5</td></tr>
+          <tr><td>नियंत्रण चरण</td><td>5</td></tr>
+          <tr><td>CPA स्तर</td><td>3</td></tr>
+        </table>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>सावधानी</strong>
+        <ul>
+          <li>हर अनुपात में इकाई या "गुना" लिखें।</li>
+          <li>सूत्र पहले, गणना बाद में।</li>
+          <li>प्रश्न में दिए आँकड़े ही लें &mdash; अपने न बनाएँ।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>सीबीएसई कक्षा 12 व्यवसाय अध्ययन (054), सत्र 2026-27 के लिए सूत्र-पत्रक: पूँजी संरचना व EPS, कार्यशील पूँजी व अनुपात, लागत-कीमत व BEP, लाभांश, नियोजन-संगठन-कर्मचारी-निर्देशन-नियंत्रण के ढाँचे, वित्तीय बाज़ार, विपणन मिश्रण, उपभोक्ता संरक्षण तथा फेयोल-टेलर के सिद्धांत।</p>
+  </div>
+</footer>
+
+</main>
+</body>
+</html>
