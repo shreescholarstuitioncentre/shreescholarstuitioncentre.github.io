@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>कक्षा 12 भौतिक विज्ञान - सूत्र एवं समीकरण पत्रक</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:ital@0;1&family=Mukta:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+:root{
+  --bg:#f7f8fa;
+  --bg2:#e8ecf2;
+  --surface:#ffffff;
+  --surface2:#eef1f6;
+  --ink:#131820;
+  --dim:#586173;
+  --line:rgba(19,24,32,.13);
+  --clay:#16426e;
+  --clay-dim:#e3ebf4;
+  --sage:#b45309;
+  --sage-dim:#faeadc;
+  --ochre:#0f6b5c;
+  --ochre-dim:#e0efec;
+  --serif:'Tiro Devanagari Hindi', Georgia, serif;
+  --sans:'Mukta', 'Nirmala UI', sans-serif;
+  --mono:'JetBrains Mono', ui-monospace, monospace;
+}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+
+.hero{padding:58px 0 30px;border-bottom:1px solid var(--line)}
+.eyebrow{font-family:var(--mono);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--sage);margin:0 0 12px}
+h1{font-family:var(--serif);font-weight:700;font-size:clamp(1.8rem,4.6vw,2.9rem);line-height:1.16;margin:0 0 14px;letter-spacing:-.015em}
+h1 em{font-style:normal;color:var(--clay)}
+.lead{font-size:1rem;color:var(--dim);max-width:66ch;margin:0 0 22px}
+.meta{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-family:var(--mono);font-size:.7rem;letter-spacing:.02em;padding:6px 12px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--dim)}
+.chip b{color:var(--ink);font-weight:600}
+
+nav.toc{position:sticky;top:0;z-index:30;background:rgba(247,248,250,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.toc .wrap{display:flex;gap:4px;overflow-x:auto;padding:9px 24px;scrollbar-width:thin}
+nav.toc a{flex:0 0 auto;font-family:var(--mono);font-size:.76rem;text-decoration:none;color:var(--dim);padding:6px 9px;border-radius:6px;white-space:nowrap;border:1px solid transparent}
+nav.toc a:hover{background:var(--surface);color:var(--ink);border-color:var(--line)}
+nav.toc a b{color:var(--clay);margin-right:6px;font-weight:500}
+
+.chapter{padding:48px 0 10px;scroll-margin-top:58px;border-bottom:1px solid var(--line)}
+.chapter:last-of-type{border-bottom:0}
+.chead{display:flex;gap:16px;align-items:flex-start;margin-bottom:10px}
+.cnum{font-family:var(--mono);font-size:.72rem;font-weight:500;line-height:1.7;color:#fff;background:var(--clay);border-radius:4px;padding:2px 7px;flex:0 0 auto;margin-top:8px}
+.chead h2{font-family:var(--serif);font-weight:700;font-size:clamp(1.2rem,2.4vw,1.66rem);margin:0 0 6px;line-height:1.3}
+.chead p{margin:0;color:var(--dim);font-size:.9rem}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 22px}
+.tag{font-family:var(--mono);font-size:.65rem;letter-spacing:.06em;text-transform:uppercase;padding:4px 9px;border-radius:4px;background:var(--ochre-dim);color:var(--ochre);border:1px solid rgba(15,107,92,.2)}
+.tag--clay{background:var(--clay-dim);color:var(--clay);border-color:rgba(22,66,110,.2)}
+.tag--ochre{background:var(--sage-dim);color:var(--sage);border-color:rgba(180,83,9,.2)}
+
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px 18px;min-width:0}
+.card--wide{grid-column:1/-1}
+.card h3{font-family:var(--mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin:0 0 12px;display:flex;align-items:center;gap:8px;font-weight:500}
+.card h3::before{content:"";width:6px;height:6px;border-radius:1px;background:var(--clay);flex:0 0 auto}
+.card--sage h3::before{background:var(--sage)}
+.card--ochre h3::before{background:var(--ochre)}
+ul{margin:0;padding-left:1.05em}
+li{margin:0 0 6px}
+li:last-child{margin-bottom:0}
+li::marker{color:var(--sage)}
+.card b{font-weight:600}
+
+.t{width:100%;border-collapse:collapse;font-size:.87rem;margin:0}
+.t th{font-family:var(--mono);font-size:.63rem;letter-spacing:.07em;text-transform:uppercase;color:var(--dim);text-align:left;padding:0 8px 6px;border-bottom:1px solid var(--line);font-weight:500;vertical-align:bottom}
+.t td{padding:7px 8px;border-bottom:1px dashed var(--line);vertical-align:top;overflow-wrap:break-word}
+.t tr:last-child td{border-bottom:0}
+.t th:first-child,.t td:first-child{padding-left:0}
+.t th:last-child,.t td:last-child{padding-right:0}
+
+.f{font-family:var(--mono);font-size:.82rem;line-height:1.74;background:#f3f6fa;border:1px solid var(--line);border-left:3px solid var(--clay);padding:8px 11px;border-radius:0 6px 6px 0;margin:0 0 8px;overflow-wrap:anywhere}
+.f:last-child{margin-bottom:0}
+.f b{color:var(--clay);font-weight:600}
+
+.trap{background:var(--sage-dim);border:1px solid rgba(180,83,9,.2);border-radius:10px;padding:14px 18px 16px}
+.trap strong{font-family:var(--mono);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--sage);display:block;margin-bottom:9px;font-weight:500}
+.trap li::marker{color:var(--sage)}
+
+footer{padding:40px 0 70px;color:var(--dim);font-size:.84rem}
+footer p{margin:0;max-width:84ch}
+
+@media (max-width:820px){
+  .grid{grid-template-columns:1fr}
+  .cnum{font-size:.64rem;padding:2px 5px}
+  .chead{gap:11px}
+  .hero{padding:38px 0 24px}
+}
+@media print{
+  body{background:#fff}
+  nav.toc{display:none}
+  .chapter{break-before:page;padding-top:0;border-bottom:0}
+  .card,.trap{break-inside:avoid}
+  .hero{padding-top:0}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">सीबीएसई &middot; कक्षा 12 &middot; भौतिक विज्ञान (042) &middot; सूत्र-पत्रक</p>
+    <h1>सूत्र एवं समीकरण<br><em>14 अध्याय, 70 अंक</em></h1>
+    <p class="lead">हर अध्याय के सभी मुख्य सूत्र &mdash; इकाई, चिह्न-परिपाटी और स्थिरांकों के साथ। आखिरी खण्ड में सभी स्थिरांक व परीक्षा की रणनीति।</p>
+    <div class="meta">
+      <span class="chip">इकाई I&ndash;II &middot; <b>16</b></span>
+      <span class="chip">III&ndash;IV &middot; <b>17</b></span>
+      <span class="chip">V&ndash;VI &middot; <b>18</b></span>
+      <span class="chip">VII&ndash;VIII &middot; <b>12</b></span>
+      <span class="chip">IX &middot; <b>7</b></span>
+    </div>
+  </div>
+</header>
+
+<nav class="toc"><div class="wrap"><a href="#ch1"><b>1</b>आवेश व क्षेत्र</a>
+<a href="#ch2"><b>2</b>विभव व धारिता</a>
+<a href="#ch3"><b>3</b>धारा विद्युत</a>
+<a href="#ch4"><b>4</b>गतिमान आवेश</a>
+<a href="#ch5"><b>5</b>चुम्बकत्व</a>
+<a href="#ch6"><b>6</b>विद्युत चुम्बकीय प्रेरण</a>
+<a href="#ch7"><b>7</b>प्रत्यावर्ती धारा</a>
+<a href="#ch8"><b>8</b>विद्युत चुम्बकीय तरंग</a>
+<a href="#ch9"><b>9</b>किरण प्रकाशिकी</a>
+<a href="#ch10"><b>10</b>तरंग प्रकाशिकी</a>
+<a href="#ch11"><b>11</b>द्वैत प्रकृति</a>
+<a href="#ch12"><b>12</b>परमाणु</a>
+<a href="#ch13"><b>13</b>नाभिक</a>
+<a href="#ch14"><b>14</b>अर्धचालक</a>
+<a href="#ch15"><b>15</b>स्थिरांक</a></div></nav>
+<main>
+
+<section class="chapter" id="ch1">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">1</div><div>
+      <h2>विद्युत आवेश एवं क्षेत्र</h2>
+      <p>इकाई I &middot; 16 अंक (अध्याय 1&ndash;3)</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">कूलॉम</span><span class="tag">गाउस</span><span class="tag tag--ochre">द्विध्रुव</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>मूल सूत्र</h3>
+        <div class="f"><b>F = (1/4&pi;&epsilon;&#8320;) &middot; q&#8321;q&#8322;/r&sup2;</b> &nbsp;&nbsp;1/4&pi;&epsilon;&#8320; = 9&times;10&#8313; N m&sup2;/C&sup2;</div>
+        <div class="f"><b>E = F/q&#8320;</b> &nbsp;|&nbsp; बिन्दु आवेश: <b>E = kq/r&sup2;</b></div>
+        <div class="f">आवेशन: q = ne &nbsp;|&nbsp; e = 1.6&times;10&#8315;&#185;&#8313; C</div>
+        <div class="f"><b>द्विध्रुव आघूर्ण: p = q(2a)</b> &nbsp;|&nbsp; बलाघूर्ण: <b>&tau; = pE sin&theta;</b></div>
+        <div class="f">स्थितिज ऊर्जा: <b>U = &minus;pE cos&theta;</b></div>
+      </div>
+
+      <div class="card card--sage">
+        <h3>क्षेत्र की तीन स्थितियाँ</h3>
+        <div class="f">अक्षीय: <b>E = 2kp/r&sup3;</b></div>
+        <div class="f">निरक्षीय: <b>E = kp/r&sup3;</b></div>
+        <div class="f">अतः अक्षीय = 2 &times; निरक्षीय</div>
+        <div class="f">आवेशित गोलीय खोल: बाहर <b>kq/r&sup2;</b>, भीतर <b>0</b></div>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>गाउस के नियम से</h3>
+        <div class="f"><b>&phi; = &oint;E&middot;dA = q/&epsilon;&#8320;</b></div>
+        <div class="f">अनन्त रेखीय आवेश: <b>E = &lambda;/(2&pi;&epsilon;&#8320;r)</b></div>
+        <div class="f">अनन्त आवेशित चादर: <b>E = &sigma;/(2&epsilon;&#8320;)</b></div>
+        <div class="f">चालक की सतह: <b>E = &sigma;/&epsilon;&#8320;</b></div>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>सावधानी</strong>
+        <ul>
+          <li>कूलॉम बल सदिश है &mdash; दिशा अवश्य लिखें।</li>
+          <li>गाउस का नियम केवल बन्द पृष्ठ पर लागू होता है।</li>
+          <li>खोल के भीतर क्षेत्र शून्य है, विभव नहीं।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch2">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">2</div><div>
+      <h2>स्थिर विद्युत विभव एवं धारिता</h2>
+      <p>इकाई I &middot; 16 अंक</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">विभव</span><span class="tag">धारिता</span><span class="tag tag--ochre">ऊर्जा</span></div>
+    <div class="grid">
+
+      <div class="card">
+        <h3>विभव</h3>
+        <div class="f"><b>V = kq/r</b> &nbsp;|&nbsp; <b>E = &minus;dV/dr</b></div>
+        <div class="f">द्विध्रुव: अक्षीय <b>V = kp/r&sup2;</b>, निरक्षीय <b>V = 0</b></div>
+        <div class="f"><b>U = kq&#8321;q&#8322;/r</b> &nbsp;|&nbsp; <b>W = q(V&#8322; &minus; V&#8321;)</b></div>
+        <div class="f">आवेशित गोला: <b>V = kq/R</b> (सतह व भीतर)</div>
+      </div>
+
+      <div class="card card--sage">
+        <h3>धारिता</h3>
+        <div class="f"><b>C = Q/V</b> &nbsp;|&nbsp; समान्तर पट्टिका: <b>C = &epsilon;&#8320;A/d</b></div>
+        <div class="f">परावैद्युत सहित: <b>C = K&epsilon;&#8320;A/d</b></div>
+        <div class="f">श्रेणी: <b>1/C = 1/C&#8321; + 1/C&#8322; + ...</b></div>
+        <div class="f">समान्तर: <b>C = C&#8321; + C&#8322; + ...</b></div>
+        <div class="f">गोला: <b>C = 4&pi;&epsilon;&#8320;R</b></div>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>संचित ऊर्जा</h3>
+        <div class="f"><b>U = &frac12;CV&sup2; = Q&sup2;/2C = &frac12;QV</b></div>
+        <div class="f">ऊर्जा घनत्व: <b>u = &frac12;&epsilon;&#8320;E&sup2;</b></div>
+        <div class="f">दो संधारित्र जोड़ने पर हानि: <b>&Delta;U = C&#8321;C&#8322;(V&#8321;&minus;V&#8322;)&sup2; / 2(C&#8321;+C&#8322;)</b></div>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>सावधानी</strong>
+        <ul>
+          <li>बैटरी जुड़ी रहे तो V नियत; हटा दें तो Q नियत &mdash; यही प्रश्न का मूल है।</li>
+          <li>परावैद्युत डालने पर C बढ़ता है (K गुना)।</li>
+          <li>श्रेणी में आवेश समान, समान्तर में विभव समान।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch3">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">3</div><div>
+      <h2>धारा विद्युत</h2>
+      <p>इकाई II &middot; 16 अंक का हिस्सा</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">अपवाह वेग</span><span class="tag">प्रतिरोध</span><span class="tag tag--ochre">सेल</span></div>
+    <div class="grid">
+
+      <div class="card">
+        <h3>धारा व अपवाह</h3>
+        <div class="f"><b>I = q/t = nAev_d</b></div>
+        <div class="f"><b>v_d = eE&tau;/m = eV&tau;/mL</b> &nbsp;(&asymp;10&#8315;&#8308; m/s)</div>
+        <div class="f"><b>&rho; = m/(ne&sup2;&tau;)</b> &nbsp;|&nbsp; <b>R = &rho;L/A</b></div>
+        <div class="f"><b>R = R&#8320;(1 + &alpha;&Delta;T)</b></div>
+      </div>
+
+      <div class="card card--sage">
+        <h3>परिपथ के सूत्र</h3>
+        <div class="f"><b>V = IR</b> &nbsp;|&nbsp; <b>P = VI = I&sup2;R = V&sup2;/R</b></div>
+        <div class="f">सेल: <b>V = &epsilon; &minus; Ir</b></div>
+        <div class="f">श्रेणी: <b>&epsilon;&#8331;&#8339; = &Sigma;&epsilon;</b>, <b>r&#8331;&#8339; = &Sigma;r</b></div>
+        <div class="f">समान्तर: <b>1/r&#8331;&#8339; = &Sigma;1/r</b></div>
+        <div class="f">व्हीटस्टोन: <b>P/Q = R/S</b></div>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>मापन के सूत्र</h3>
+        <div class="f">मीटर सेतु: <b>R/S = l/(100 &minus; l)</b></div>
+        <div class="f">विभवमापी: <b>&epsilon;&#8321;/&epsilon;&#8322; = l&#8321;/l&#8322;</b></div>
+        <div class="f">आंतरिक प्रतिरोध: <b>r = R(l&#8321;/l&#8322; &minus; 1)</b></div>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>सावधानी</strong>
+        <ul>
+          <li>अपवाह वेग बहुत छोटा है, धारा की गति नहीं &mdash; यह अंतर लिखें।</li>
+          <li>टर्मिनल विभव = &epsilon; &minus; Ir, केवल &epsilon; नहीं।</li>
+          <li>समान्तर में r घटता है, श्रेणी में बढ़ता है।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch4">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">4</div><div>
+      <h2>गतिमान आवेश एवं चुम्बकत्व</h2>
+      <p>इकाई III &middot; 17 अंक (अध्याय 4&ndash;7)</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">बायो-सावर्ट</span><span class="tag">लॉरेंज</span><span class="tag tag--ochre">गैल्वेनोमीटर</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>क्षेत्र के सूत्र</h3>
+        <div class="f"><b>dB = (&mu;&#8320;/4&pi;) &middot; I dl sin&theta;/r&sup2;</b> &nbsp;(&mu;&#8320; = 4&pi;&times;10&#8315;&#8311;)</div>
+        <div class="f">वृत्तीय लूप के केन्द्र पर: <b>B = &mu;&#8320;I/2R</b></div>
+        <div class="f">लम्बे तार से: <b>B = &mu;&#8320;I/(2&pi;r)</b></div>
+        <div class="f">परिनालिका: <b>B = &mu;&#8320;nI</b> &nbsp;|&nbsp; टोरॉयड: <b>B = &mu;&#8320;nI</b></div>
+      </div>
+
+      <div class="card card--sage">
+        <h3>बल व गति</h3>
+        <div class="f"><b>F = qvB sin&theta;</b> &nbsp;|&nbsp; <b>F = BIL sin&theta;</b></div>
+        <div class="f">वृत्तीय पथ: <b>r = mv/qB = &radic;(2mK)/qB</b></div>
+        <div class="f"><b>T = 2&pi;m/qB</b> (चाल से स्वतन्त्र)</div>
+        <div class="f">दो तारों के बीच: <b>F/L = &mu;&#8320;I&#8321;I&#8322;/(2&pi;d)</b></div>
+        <div class="f">लूप पर बलाघूर्ण: <b>&tau; = NIAB sin&theta;</b>, <b>m = NIA</b></div>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>उपकरण</h3>
+        <div class="f">अमीटर के लिए शण्ट: <b>S = I_gG/(I &minus; I_g)</b></div>
+        <div class="f">वोल्टमीटर: <b>R = V/I_g &minus; G</b></div>
+        <div class="f">आवेशित कण की पिच: <b>pitch = v&#8741; &times; T</b></div>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>सावधानी</strong>
+        <ul>
+          <li>चुम्बकीय बल कार्य नहीं करता &mdash; गतिज ऊर्जा नहीं बदलती।</li>
+          <li>F = qvB में v और B के बीच का कोण अवश्य लिखें।</li>
+          <li>T में चाल नहीं आती &mdash; यह विशेषता अंक दिलाती है।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch5">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">5</div><div>
+      <h2>चुम्बकत्व एवं द्रव्य</h2>
+      <p>इकाई III &middot; 17 अंक</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">द्विध्रुव</span><span class="tag">बलाघूर्ण</span><span class="tag tag--ochre">क्यूरी</span></div>
+    <div class="grid">
+
+      <div class="card">
+        <h3>चुम्बकीय द्विध्रुव</h3>
+        <div class="f">अक्षीय: <b>B = &mu;&#8320;2m/(4&pi;r&sup3;)</b></div>
+        <div class="f">निरक्षीय: <b>B = &mu;&#8320;m/(4&pi;r&sup3;)</b></div>
+        <div class="f"><b>&tau; = mB sin&theta;</b> &nbsp;|&nbsp; <b>U = &minus;mB cos&theta;</b></div>
+        <div class="f">कार्य: <b>W = mB(cos&theta;&#8321; &minus; cos&theta;&#8322;)</b></div>
+      </div>
+
+      <div class="card card--sage">
+        <h3>द्रव्य के सूत्र</h3>
+        <div class="f"><b>&chi; = M/H</b> &nbsp;|&nbsp; <b>&mu;_r = 1 + &chi;</b></div>
+        <div class="f">क्यूरी नियम: <b>&chi; &prop; 1/T</b>, अर्थात् <b>&chi; = C/T</b></div>
+        <div class="f">पृथ्वी का क्षेत्र: <b>B = &radic;(B_H&sup2; + B_V&sup2;)</b>, <b>tan&delta; = B_V/B_H</b></div>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>तुलना</h3>
+        <div class="f">प्रतिचुम्बकीय: &chi; ऋणात्मक, अति अल्प</div>
+        <div class="f">अनुचुम्बकीय: &chi; धनात्मक, अल्प</div>
+        <div class="f">लौहचुम्बकीय: &chi; अत्यधिक धनात्मक, हिस्टैरिसिस</div>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>सावधानी</strong>
+        <ul>
+          <li>अक्षीय क्षेत्र निरक्षीय का दो गुना होता है।</li>
+          <li>U = &minus;mB cos&theta; में ऋण चिह्न भूलें नहीं।</li>
+          <li>क्यूरी नियम केवल अनुचुम्बकीय पदार्थ पर लागू।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch6">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">6</div><div>
+      <h2>विद्युत चुम्बकीय प्रेरण</h2>
+      <p>इकाई IV &middot; 17 अंक</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">फैराडे</span><span class="tag">लेंज</span><span class="tag tag--ochre">स्वप्रेरकत्व</span></div>
+    <div class="grid">
+
+      <div class="card">
+        <h3>प्रेरण के सूत्र</h3>
+        <div class="f"><b>&phi; = BA cos&theta;</b></div>
+        <div class="f"><b>&epsilon; = &minus;d&phi;/dt</b> &nbsp;(फैराडे-लेंज)</div>
+        <div class="f">गतिक emf: <b>&epsilon; = Blv</b></div>
+        <div class="f">घूर्णन छड़: <b>&epsilon; = &frac12;Bl&sup2;&omega;</b></div>
+      </div>
+
+      <div class="card card--sage">
+        <h3>प्रेरकत्व</h3>
+        <div class="f"><b>L = N&phi;/I</b> &nbsp;|&nbsp; <b>&epsilon; = &minus;L dI/dt</b></div>
+        <div class="f">परिनालिका: <b>L = &mu;&#8320;n&sup2;Al = &mu;&#8320;N&sup2;A/l</b></div>
+        <div class="f">संचित ऊर्जा: <b>U = &frac12;LI&sup2;</b></div>
+        <div class="f">अन्योन्य: <b>&epsilon;&#8322; = &minus;M dI&#8321;/dt</b>, <b>U = MI&#8321;I&#8322;</b></div>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>अनुप्रयोग</h3>
+        <div class="f">AC जनित्र: <b>&epsilon; = NBA&omega; sin&omega;t</b></div>
+        <div class="f">धारा-समय ग्राफ का क्षेत्रफल = आवेश <b>q = &int;I dt</b></div>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>सावधानी</strong>
+        <ul>
+          <li>लेंज का नियम ऊर्जा-संरक्षण है &mdash; यह वाक्य अंक दिलाता है।</li>
+          <li>emf में ऋण चिह्न दिशा बताता है, परिमाण नहीं।</li>
+          <li>L का मात्रक हेनरी, M का भी हेनरी।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch7">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">7</div><div>
+      <h2>प्रत्यावर्ती धारा</h2>
+      <p>इकाई IV &middot; 17 अंक</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">rms</span><span class="tag">प्रतिबाधा</span><span class="tag tag--ochre">अनुनाद</span></div>
+    <div class="grid">
+
+      <div class="card">
+        <h3>मूल सूत्र</h3>
+        <div class="f"><b>I = I&#8320; sin&omega;t</b> &nbsp;|&nbsp; <b>I_rms = I&#8320;/&radic;2</b>, <b>V_rms = V&#8320;/&radic;2</b></div>
+        <div class="f"><b>X_L = &omega;L</b> &nbsp;|&nbsp; <b>X_C = 1/&omega;C</b></div>
+        <div class="f"><b>Z = &radic;(R&sup2; + (X_L &minus; X_C)&sup2;)</b></div>
+        <div class="f"><b>tan&phi; = (X_L &minus; X_C)/R</b> &nbsp;|&nbsp; <b>cos&phi; = R/Z</b></div>
+      </div>
+
+      <div class="card card--sage">
+        <h3>अनुनाद व शक्ति</h3>
+        <div class="f"><b>&omega;&#8320; = 1/&radic;(LC)</b> &nbsp;|&nbsp; <b>f&#8320; = 1/(2&pi;&radic;(LC))</b></div>
+        <div class="f">गुणता: <b>Q = &omega;&#8320;L/R = (1/R)&radic;(L/C)</b></div>
+        <div class="f"><b>P = V_rms I_rms cos&phi;</b> &nbsp;|&nbsp; <b>P = I_rms&sup2; R</b></div>
+        <div class="f">शक्ति गुणांक = cos&phi;; शुद्ध प्रेरक/संधारित्र में <b>P = 0</b></div>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>ट्रांसफार्मर</h3>
+        <div class="f"><b>V_s/V_p = N_s/N_p = I_p/I_s</b></div>
+        <div class="f">दक्षता: <b>&eta; = P_s/P_p &times; 100</b></div>
+        <div class="f">ऊर्जा हानि: ताम्र, लौह, भँवर धारा, हिस्टैरिसिस</div>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>सावधानी</strong>
+        <ul>
+          <li>rms मान औसत नहीं &mdash; औसत शून्य होता है।</li>
+          <li>अनुनाद पर Z = R (न्यूनतम) और धारा अधिकतम।</li>
+          <li>ट्रांसफार्मर केवल AC पर काम करता है।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch8">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">8</div><div>
+      <h2>विद्युत चुम्बकीय तरंगें</h2>
+      <p>इकाई V &middot; 18 अंक (अध्याय 8&ndash;10)</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">c</span><span class="tag">E/B</span><span class="tag tag--ochre">वर्णक्रम</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>मूल सूत्र</h3>
+        <div class="f"><b>c = 1/&radic;(&mu;&#8320;&epsilon;&#8320;) = 3&times;10&#8312; m/s</b></div>
+        <div class="f"><b>E&#8320;/B&#8320; = c</b> &nbsp;|&nbsp; <b>c = &nu;&lambda;</b></div>
+        <div class="f">ऊर्जा घनत्व: <b>u_E = &frac12;&epsilon;&#8320;E&sup2;</b>, <b>u_B = B&sup2;/2&mu;&#8320;</b></div>
+        <div class="f">तीव्रता: <b>I = P/4&pi;r&sup2;</b>; संवेग: <b>p = U/c</b></div>
+      </div>
+
+      <div class="card card--sage">
+        <h3>वर्णक्रम का क्रम</h3>
+        <div class="f">रेडियो &rarr; सूक्ष्म &rarr; अवरक्त &rarr; दृश्य &rarr; पराबैंगनी &rarr; X &rarr; गामा</div>
+        <div class="f">तरंगदैर्ध्य घटता है, आवृत्ति बढ़ती है</div>
+        <ul>
+          <li>दृश्य प्रकाश: 400&ndash;700 nm</li>
+        </ul>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>सावधानी</strong>
+        <ul>
+          <li>E और B परस्पर लम्बवत व संचरण की दिशा के लम्बवत होते हैं।</li>
+          <li>विद्युत चुम्बकीय तरंगें निर्वात में चलती हैं &mdash; माध्यम नहीं चाहिए।</li>
+          <li>वर्णक्रम में तरंगदैर्ध्य का क्रम सही लिखें।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch9">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">9</div><div>
+      <h2>किरण प्रकाशिकी</h2>
+      <p>इकाई VI &middot; 18 अंक</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">दर्पण</span><span class="tag">लेंस</span><span class="tag tag--ochre">प्रिज़्म</span></div>
+    <div class="grid">
+
+      <div class="card">
+        <h3>दर्पण व लेंस</h3>
+        <div class="f">दर्पण: <b>1/v + 1/u = 1/f</b> &nbsp;|&nbsp; <b>m = &minus;v/u</b></div>
+        <div class="f">लेंस: <b>1/v &minus; 1/u = 1/f</b> &nbsp;|&nbsp; <b>m = v/u</b></div>
+        <div class="f">लेंस निर्माता: <b>1/f = (n &minus; 1)(1/R&#8321; &minus; 1/R&#8322;)</b></div>
+        <div class="f">क्षमता: <b>P = 1/f (डायोप्टर)</b> &nbsp;|&nbsp; <b>P = P&#8321; + P&#8322;</b></div>
+      </div>
+
+      <div class="card card--sage">
+        <h3>अपवर्तन</h3>
+        <div class="f"><b>n = c/v</b> &nbsp;|&nbsp; <b>n&#8321; sin i = n&#8322; sin r</b></div>
+        <div class="f">क्रान्तिक कोण: <b>sin C = 1/n</b></div>
+        <div class="f">प्रिज़्म: <b>A = r&#8321; + r&#8322;</b>, <b>&delta; = i + e &minus; A</b></div>
+        <div class="f">पतला प्रिज़्म: <b>&delta; = (n &minus; 1)A</b></div>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>उपकरण</h3>
+        <div class="f">सूक्ष्मदर्शी: <b>M = (L/f&#8320;)(D/f_e)</b></div>
+        <div class="f">दूरदर्शी: <b>M = f&#8320;/f_e</b></div>
+        <div class="f">D = 25 cm (स्पष्ट दृष्टि की न्यूनतम दूरी)</div>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>सावधानी</strong>
+        <ul>
+          <li>दर्पण और लेंस के सूत्र में चिह्न-परिपाटी बदलती है &mdash; मिलाएँ नहीं।</li>
+          <li>P का मात्रक डायोप्टर, f मीटर में रखें।</li>
+          <li>क्रान्तिक कोण घने से विरल में जाते समय बनता है।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch10">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">10</div><div>
+      <h2>तरंग प्रकाशिकी</h2>
+      <p>इकाई VI &middot; 18 अंक</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">YDSE</span><span class="tag">विवर्तन</span><span class="tag tag--ochre">ध्रुवण</span></div>
+    <div class="grid">
+
+      <div class="card">
+        <h3>व्यतिकरण</h3>
+        <div class="f">पथान्तर: <b>&Delta; = d sin&theta;</b></div>
+        <div class="f">चमकीली: <b>d sin&theta; = n&lambda;</b></div>
+        <div class="f">काली: <b>d sin&theta; = (2n&minus;1)&lambda;/2</b></div>
+        <div class="f"><b>फ्रिंज चौड़ाई: &beta; = &lambda;D/d</b></div>
+      </div>
+
+      <div class="card card--sage">
+        <h3>विवर्तन व ध्रुवण</h3>
+        <div class="f">एकल झिरी न्यूनतम: <b>a sin&theta; = n&lambda;</b></div>
+        <div class="f">केन्द्रीय उच्चिष्ठ की चौड़ाई: <b>2&lambda;D/a</b></div>
+        <div class="f">ब्रूस्टर: <b>tan i_p = n</b></div>
+        <div class="f">मैलस: <b>I = I&#8320; cos&sup2;&theta;</b></div>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>तुलना</h3>
+        <div class="f">व्यतिकरण: दो स्रोत, फ्रिंज चौड़ाई समान</div>
+        <div class="f">विवर्तन: एक झिरी, केन्द्रीय चमकीला चौड़ा</div>
+        <div class="f">विसरण क्षमता (दूरदर्शी): <b>D/1.22&lambda;</b></div>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>सावधानी</strong>
+        <ul>
+          <li>YDSE में स्रोत सुसंगत होने चाहिए।</li>
+          <li>&beta; सूत्र में D स्लिट से पर्दे की दूरी है, d स्लिट-अन्तराल।</li>
+          <li>विवर्तन और व्यतिकरण के फ्रिंज पैटर्न अलग हैं &mdash; चित्र से बताएँ।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch11">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">11</div><div>
+      <h2>विकिरण की द्वैत प्रकृति</h2>
+      <p>इकाई VII &middot; 12 अंक (अध्याय 11&ndash;13)</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">h&nu;</span><span class="tag">कार्य फलन</span><span class="tag tag--ochre">डी-ब्रॉगली</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>प्रकाश-विद्युत सूत्र</h3>
+        <div class="f"><b>E = h&nu; = hc/&lambda;</b> &nbsp;(h = 6.63&times;10&#8315;&#179;&#8308; J s)</div>
+        <div class="f"><b>&phi;&#8320; = h&nu;&#8320;</b> &nbsp;|&nbsp; <b>K_max = h&nu; &minus; &phi;&#8320; = eV&#8320;</b></div>
+        <div class="f">निरोधी विभव: <b>V&#8320; = (h&nu; &minus; &phi;&#8320;)/e</b></div>
+        <div class="f">आइंस्टीन समीकरण से &nu;-V&#8320; ग्राफ का ढाल = h/e</div>
+      </div>
+
+      <div class="card card--sage">
+        <h3>डी-ब्रॉगली</h3>
+        <div class="f"><b>&lambda; = h/p = h/mv</b></div>
+        <div class="f">गतिज ऊर्जा से: <b>&lambda; = h/&radic;(2mK)</b></div>
+        <div class="f">त्वरित इलेक्ट्रॉन: <b>&lambda; = 12.27/&radic;V &Aring;</b></div>
+        <div class="f">फोटॉन का संवेग: <b>p = h/&lambda; = E/c</b></div>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>सावधानी</strong>
+        <ul>
+          <li>&phi;&#8320; को eV से जूल में बदलें (1 eV = 1.6&times;10&#8315;&#185;&#8313; J)।</li>
+          <li>तीव्रता बढ़ाने से धारा बढ़ती है, निरोधी विभव नहीं।</li>
+          <li>&lambda; और संवेग व्युत्क्रमानुपाती हैं।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch12">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">12</div><div>
+      <h2>परमाणु</h2>
+      <p>इकाई VII &middot; 12 अंक</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">बोर</span><span class="tag">त्रिज्या</span><span class="tag tag--ochre">स्पेक्ट्रम</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>बोर मॉडल के सूत्र</h3>
+        <div class="f"><b>r_n = 0.529 n&sup2;/Z &Aring;</b> &nbsp;(H में 0.53 &Aring;)</div>
+        <div class="f"><b>v_n = 2.18&times;10&#8310; Z/n m/s</b></div>
+        <div class="f"><b>E_n = &minus;13.6 Z&sup2;/n&sup2; eV</b></div>
+        <div class="f">कोणीय संवेग: <b>mvr = nh/2&pi;</b></div>
+        <div class="f">K = &minus;E, U = 2E (कुल ऊर्जा ऋणात्मक)</div>
+      </div>
+
+      <div class="card card--sage">
+        <h3>स्पेक्ट्रम</h3>
+        <div class="f"><b>1/&lambda; = R(1/n&#8321;&sup2; &minus; 1/n&#8322;&sup2;)</b> &nbsp;(R = 1.097&times;10&#8311; m&#8315;&sup1;)</div>
+        <div class="f">लाइमन n&#8321;=1 (UV) &middot; बामर n&#8321;=2 (दृश्य)</div>
+        <div class="f">पाश्चन 3 &middot; ब्रैकेट 4 &middot; फुण्ड 5 (अवरक्त)</div>
+        <div class="f">फोटॉन ऊर्जा: <b>h&nu; = E&#8322; &minus; E&#8321;</b></div>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>सावधानी</strong>
+        <ul>
+          <li>r_n, v_n, E_n सभी n पर निर्भर &mdash; n का घात बदलता है।</li>
+          <li>बामर श्रेणी दृश्य में पड़ती है &mdash; यह पूछा जाता है।</li>
+          <li>ऊर्जा ऋणात्मक है; मुक्ति के लिए 13.6 eV चाहिए।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch13">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">13</div><div>
+      <h2>नाभिक</h2>
+      <p>इकाई VII &middot; 12 अंक</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">द्रव्यमान क्षति</span><span class="tag">अर्धायु</span><span class="tag tag--ochre">बन्धन ऊर्जा</span></div>
+    <div class="grid">
+
+      <div class="card">
+        <h3>नाभिक का आकार व ऊर्जा</h3>
+        <div class="f"><b>R = R&#8320;A^(1/3)</b> &nbsp;(R&#8320; = 1.2 fm)</div>
+        <div class="f"><b>&Delta;m = Zm_p + (A&minus;Z)m_n &minus; M</b></div>
+        <div class="f"><b>E_b = &Delta;m c&sup2;</b> &nbsp;|&nbsp; <b>1 u = 931.5 MeV</b></div>
+        <div class="f">बन्धन ऊर्जा प्रति न्यूक्लियॉन Fe-56 पर अधिकतम</div>
+      </div>
+
+      <div class="card card--sage">
+        <h3>रेडियोऐक्टिवता</h3>
+        <div class="f"><b>N = N&#8320; e^( &minus;&lambda;t )</b></div>
+        <div class="f"><b>T&#189; = 0.693/&lambda;</b> &nbsp;|&nbsp; <b>A = &lambda;N</b></div>
+        <div class="f">n अर्धायु बाद बचा भाग: <b>(&frac12;)^n</b></div>
+        <div class="f">औसत आयु: <b>&tau; = 1/&lambda;</b></div>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>अभिक्रियाएँ</h3>
+        <div class="f">विखण्डन: भारी नाभिक &rarr; दो मध्यम + ऊर्जा</div>
+        <div class="f">संलयन: हल्के नाभिक &rarr; भारी + अधिक ऊर्जा</div>
+        <div class="f">द्रव्यमान क्षति ऊर्जा में बदलती है: <b>E = &Delta;m c&sup2;</b></div>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>सावधानी</strong>
+        <ul>
+          <li>R &prop; A^(1/3) &mdash; घनमूल, वर्गमूल नहीं।</li>
+          <li>T&#189; में 0.693 (ln 2) आता है।</li>
+          <li>1 u = 931.5 MeV &mdash; इकाई बदलने में भूल न करें।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch14">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">14</div><div>
+      <h2>अर्धचालक इलेक्ट्रॉनिकी</h2>
+      <p>इकाई IX &middot; 7 अंक</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">बैंड गैप</span><span class="tag">डायोड</span><span class="tag tag--ochre">दिष्टकारी</span></div>
+    <div class="grid">
+
+      <div class="card">
+        <h3>मूल आँकड़े</h3>
+        <div class="f">बैंड गैप: Si = <b>1.1 eV</b>, Ge = <b>0.7 eV</b>, C = 5.5 eV</div>
+        <div class="f">चालक: गैप शून्य &nbsp;|&nbsp; विद्युतरोधी: &gt; 3 eV</div>
+        <div class="f">n-प्रकार: दाता (P, As) &nbsp;|&nbsp; p-प्रकार: ग्राही (B, Al)</div>
+      </div>
+
+      <div class="card card--sage">
+        <h3>डायोड के सूत्र</h3>
+        <div class="f">अग्र अभिनति: अवक्षय परत पतली, प्रतिरोध कम</div>
+        <div class="f">पश्च अभिनति: परत मोटी, धारा लगभग शून्य</div>
+        <div class="f">अर्ध-तरंग दिष्टकारी: दक्षता <b>40.6%</b>, उर्मिका गुणक <b>1.21</b></div>
+        <div class="f">पूर्ण-तरंग: दक्षता <b>81.2%</b>, उर्मिका गुणक <b>0.48</b></div>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>अन्य</h3>
+        <div class="f">जेनर डायोड: पश्च भंजन में वोल्टता नियंत्रक</div>
+        <div class="f">LED, फोटोडायोड, सोलर सेल &mdash; विशेष डायोड</div>
+        <div class="f">धारा लाभ: <b>&beta; = &alpha;/(1&minus;&alpha;)</b></div>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>सावधानी</strong>
+        <ul>
+          <li>Si का गैप Ge से अधिक है &mdash; उलटा न लिखें।</li>
+          <li>पूर्ण-तरंग की दक्षता दोगुनी से अधिक है।</li>
+          <li>डायोड अरैखिक युक्ति है &mdash; ओम के नियम का पालन नहीं करता।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch15">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">15</div><div>
+      <h2>स्थिरांक, इकाइयाँ व रणनीति</h2>
+      <p>अंतिम पाँच मिनट</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">स्थिरांक</span><span class="tag">इकाइयाँ</span><span class="tag tag--ochre">जाँच</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>सभी स्थिरांक</h3>
+        <div class="f">e = 1.6&times;10&#8315;&#185;&#8313; C &nbsp;|&nbsp; m_e = 9.1&times;10&#8315;&sup3;&#185; kg &nbsp;|&nbsp; m_p = 1.67&times;10&#8315;&sup2;&#8311; kg</div>
+        <div class="f">h = 6.63&times;10&#8315;&#179;&#8308; J s &nbsp;|&nbsp; c = 3&times;10&#8312; m/s &nbsp;|&nbsp; k = 1.38&times;10&#8315;&sup2;&#179; J/K</div>
+        <div class="f">&epsilon;&#8320; = 8.85&times;10&#8315;&sup1;&sup2; C&sup2;/N m&sup2; &nbsp;|&nbsp; &mu;&#8320; = 4&pi;&times;10&#8315;&#8311; T m/A</div>
+        <div class="f">1 eV = 1.6&times;10&#8315;&#185;&#8313; J &nbsp;|&nbsp; 1 u = 931.5 MeV &nbsp;|&nbsp; 1 &Aring; = 10&#8315;&#185;&#8304; m</div>
+        <div class="f">R = 1.097&times;10&#8311; m&#8315;&sup1; &nbsp;|&nbsp; N_A = 6.02&times;10&sup2;&sup3;</div>
+      </div>
+
+      <div class="card card--sage">
+        <h3>अंकों का ढाँचा</h3>
+        <div class="f">इकाई I&ndash;II (1&ndash;3) = 16 &nbsp;|&nbsp; III&ndash;IV (4&ndash;7) = 17</div>
+        <div class="f">V&ndash;VI (8&ndash;10) = 18 &nbsp;|&nbsp; VII&ndash;VIII (11&ndash;13) = 12 &nbsp;|&nbsp; IX (14) = 7</div>
+        <div class="f">कुल 70 अंक, 3 घंटे</div>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>सावधानी</strong>
+        <ul>
+          <li>सूत्र लिखें, फिर मान रखें, अन्त में इकाई दें &mdash; तीनों के अंक हैं।</li>
+          <li>10 की घातों में गड़बड़ी सबसे आम गलती है &mdash; जाँच करें।</li>
+          <li>प्रत्येक अध्याय से कम-से-कम एक आंकिक प्रश्न अभ्यास करें।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>सीबीएसई कक्षा 12 भौतिक विज्ञान (042), सत्र 2026-27 के लिए सूत्र-पत्रक: स्थिर विद्युत, धारा विद्युत, चुम्बकत्व, प्रेरण व प्रत्यावर्ती धारा, विद्युत चुम्बकीय तरंगें, किरण व तरंग प्रकाशिकी, द्वैत प्रकृति, परमाणु, नाभिक तथा अर्धचालक &mdash; सभी मुख्य सूत्र, स्थिरांक व चिह्न-परिपाटी के साथ।</p>
+  </div>
+</footer>
+
+</main>
+</body>
+</html>
