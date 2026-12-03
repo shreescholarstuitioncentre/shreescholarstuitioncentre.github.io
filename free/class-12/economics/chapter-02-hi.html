@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>कक्षा 12 अर्थशास्त्र - सूत्र एवं समीकरण पत्रक</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:ital@0;1&family=Mukta:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+:root{
+  --bg:#f7f8f5;
+  --bg2:#e9ece4;
+  --surface:#fffefb;
+  --surface2:#f1f4ec;
+  --ink:#17201b;
+  --dim:#57635a;
+  --line:rgba(23,32,27,.14);
+  --clay:#14454a;
+  --clay-dim:#e0ecec;
+  --sage:#7a2f3a;
+  --sage-dim:#f6e7ea;
+  --ochre:#a8761f;
+  --ochre-dim:#f8efd9;
+  --serif:'Tiro Devanagari Hindi', Georgia, serif;
+  --sans:'Mukta', 'Nirmala UI', sans-serif;
+  --mono:'JetBrains Mono', ui-monospace, monospace;
+}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.64;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+
+.hero{padding:58px 0 30px;border-bottom:1px solid var(--line)}
+.eyebrow{font-family:var(--mono);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ochre);margin:0 0 12px}
+h1{font-family:var(--serif);font-weight:700;font-size:clamp(1.8rem,4.6vw,2.9rem);line-height:1.18;margin:0 0 14px;letter-spacing:-.01em}
+h1 em{font-style:italic;color:var(--clay)}
+.lead{font-size:1rem;color:var(--dim);max-width:66ch;margin:0 0 22px}
+.meta{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-family:var(--mono);font-size:.7rem;letter-spacing:.02em;padding:6px 12px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--dim)}
+.chip b{color:var(--ink);font-weight:600}
+
+nav.toc{position:sticky;top:0;z-index:30;background:rgba(247,248,245,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.toc .wrap{display:flex;gap:4px;overflow-x:auto;padding:9px 24px;scrollbar-width:thin}
+nav.toc a{flex:0 0 auto;font-family:var(--mono);font-size:.75rem;text-decoration:none;color:var(--dim);padding:6px 9px;border-radius:6px;white-space:nowrap;border:1px solid transparent}
+nav.toc a:hover{background:var(--surface);color:var(--ink);border-color:var(--line)}
+nav.toc a b{color:var(--clay);margin-right:6px;font-weight:500}
+
+.chapter{padding:48px 0 10px;scroll-margin-top:58px;border-bottom:1px solid var(--line)}
+.chapter:last-of-type{border-bottom:0}
+.chead{display:flex;gap:16px;align-items:flex-start;margin-bottom:10px}
+.cnum{font-family:var(--mono);font-size:.72rem;font-weight:500;line-height:1.7;color:#fff;background:var(--clay);border-radius:4px;padding:2px 7px;flex:0 0 auto;margin-top:8px}
+.chead h2{font-family:var(--serif);font-weight:700;font-size:clamp(1.2rem,2.4vw,1.66rem);margin:0 0 6px;line-height:1.3}
+.chead p{margin:0;color:var(--dim);font-size:.9rem}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 22px}
+.tag{font-family:var(--mono);font-size:.65rem;letter-spacing:.06em;text-transform:uppercase;padding:4px 9px;border-radius:4px;background:var(--ochre-dim);color:var(--ochre);border:1px solid rgba(168,118,31,.2)}
+.tag--clay{background:var(--clay-dim);color:var(--clay);border-color:rgba(20,69,74,.2)}
+.tag--ochre{background:var(--sage-dim);color:var(--sage);border-color:rgba(122,47,58,.2)}
+
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px 18px;min-width:0}
+.card--wide{grid-column:1/-1}
+.card h3{font-family:var(--mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin:0 0 12px;display:flex;align-items:center;gap:8px;font-weight:500}
+.card h3::before{content:"";width:6px;height:6px;border-radius:1px;background:var(--clay);flex:0 0 auto}
+.card--sage h3::before{background:var(--sage)}
+.card--ochre h3::before{background:var(--ochre)}
+ul{margin:0;padding-left:1.05em}
+li{margin:0 0 6px}
+li:last-child{margin-bottom:0}
+li::marker{color:var(--sage)}
+.card b{font-weight:600}
+
+.t{width:100%;border-collapse:collapse;font-size:.87rem;margin:0}
+.t th{font-family:var(--mono);font-size:.63rem;letter-spacing:.07em;text-transform:uppercase;color:var(--dim);text-align:left;padding:0 8px 6px;border-bottom:1px solid var(--line);font-weight:500;vertical-align:bottom}
+.t td{padding:7px 8px;border-bottom:1px dashed var(--line);vertical-align:top;overflow-wrap:break-word}
+.t tr:last-child td{border-bottom:0}
+.t th:first-child,.t td:first-child{padding-left:0}
+.t th:last-child,.t td:last-child{padding-right:0}
+
+.f{font-family:var(--mono);font-size:.82rem;line-height:1.76;background:#f4f6ef;border:1px solid var(--line);border-left:3px solid var(--clay);padding:8px 11px;border-radius:0 6px 6px 0;margin:0 0 8px;overflow-wrap:anywhere}
+.f:last-child{margin-bottom:0}
+.f b{color:var(--clay);font-weight:600}
+.f sub{font-size:.72em}
+
+.trap{background:var(--sage-dim);border:1px solid rgba(122,47,58,.2);border-radius:10px;padding:14px 18px 16px}
+.trap strong{font-family:var(--mono);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--sage);display:block;margin-bottom:9px;font-weight:500}
+.trap li::marker{color:var(--sage)}
+
+footer{padding:40px 0 70px;color:var(--dim);font-size:.84rem}
+footer p{margin:0;max-width:84ch}
+
+@media (max-width:820px){
+  .grid{grid-template-columns:1fr}
+  .cnum{font-size:.64rem;padding:2px 5px}
+  .chead{gap:11px}
+  .hero{padding:38px 0 24px}
+}
+@media print{
+  body{background:#fff}
+  nav.toc{display:none}
+  .chapter{break-before:page;padding-top:0;border-bottom:0}
+  .card,.trap{break-inside:avoid}
+  .hero{padding-top:0}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">सीबीएसई &middot; कक्षा 12 &middot; अर्थशास्त्र (030) &middot; सूत्र-पत्रक</p>
+    <h1>सूत्र एवं समीकरण<br><em>समष्टि से भारतीय अर्थव्यवस्था तक</em></h1>
+    <p class="lead">राष्ट्रीय आय के समुच्चय, मुद्रा गुणक, बजट के तीन घाटे, भुगतान संतुलन और भारतीय अर्थव्यवस्था के आँकड़े &mdash; सब एक जगह, उदाहरण के साथ।</p>
+    <div class="meta">
+      <span class="chip">भाग क &middot; समष्टि <b>40</b></span>
+      <span class="chip">भाग ख &middot; भारतीय अर्थव्यवस्था <b>40</b></span>
+      <span class="chip">प्रोजेक्ट <b>20</b></span>
+    </div>
+  </div>
+</header>
+
+<nav class="toc"><div class="wrap"><a href="#ch1"><b>1</b>राष्ट्रीय आय के समुच्चय</a>
+<a href="#ch2"><b>2</b>मापन की तीन विधियाँ</a>
+<a href="#ch3"><b>3</b>वास्तविक व नाममात्र</a>
+<a href="#ch4"><b>4</b>मुद्रा आपूर्ति</a>
+<a href="#ch5"><b>5</b>साख निर्माण</a>
+<a href="#ch6"><b>6</b>उपभोग व बचत</a>
+<a href="#ch7"><b>7</b>गुणक व संतुलन</a>
+<a href="#ch8"><b>8</b>माँग में अधिकता-कमी</a>
+<a href="#ch9"><b>9</b>बजट के घाटे</a>
+<a href="#ch10"><b>10</b>भुगतान संतुलन</a>
+<a href="#ch11"><b>11</b>वृद्धि दर के सूत्र</a>
+<a href="#ch12"><b>12</b>क्षेत्रीय हिस्से</a>
+<a href="#ch13"><b>13</b>गरीबी व रोजगार</a>
+<a href="#ch14"><b>14</b>एक नज़र में</a></div></nav>
+<main>
+
+<section class="chapter" id="ch1">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">1</div><div>
+      <h2>राष्ट्रीय आय के समुच्चय</h2>
+      <p>भाग क &middot; 10 अंक &middot; आधार</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">GDP-GNP</span><span class="tag">NNP</span><span class="tag tag--ochre">NFIA</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>छह मुख्य समीकरण</h3>
+        <div class="f"><b>GDP<sub>MP</sub> = C + I + G + (X &minus; M)</b></div>
+        <div class="f"><b>GNP<sub>MP</sub> = GDP<sub>MP</sub> + NFIA</b></div>
+        <div class="f"><b>NNP<sub>MP</sub> = GNP<sub>MP</sub> &minus; मूल्यह्रास</b></div>
+        <div class="f"><b>NDP<sub>MP</sub> = GDP<sub>MP</sub> &minus; मूल्यह्रास</b></div>
+        <div class="f"><b>NNP<sub>FC</sub> = NNP<sub>MP</sub> &minus; अप्रत्यक्ष कर + सब्सिडी</b></div>
+        <div class="f"><b>प्रति व्यक्ति आय = राष्ट्रीय आय &divide; जनसंख्या</b></div>
+      </div>
+
+      <div class="card card--sage">
+        <h3>NFIA कब जोड़ें</h3>
+        <div class="f">NFIA = विदेशों से शुद्ध साधन आय</div>
+        <div class="f">धनात्मक &rarr; GNP &gt; GDP &nbsp;|&nbsp; ऋणात्मक &rarr; GNP &lt; GDP</div>
+        <ul>
+          <li>भारत में प्रायः ऋणात्मक रहती है।</li>
+          <li>बाजार कीमत &rarr; साधन लागत के लिए कर घटाएँ, सब्सिडी जोड़ें।</li>
+        </ul>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>उदाहरण</h3>
+        <div class="f">GDP<sub>MP</sub> 1000, NFIA &minus;50, मूल्यह्रास 100</div>
+        <div class="f">GNP = 1000 &minus; 50 = <b>950</b></div>
+        <div class="f">NNP = 950 &minus; 100 = <b>850</b></div>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>सावधानी</strong>
+        <ul>
+          <li>GDP "घरेलू" है, GNP "राष्ट्रीय" &mdash; अंतर NFIA का है।</li>
+          <li>मूल्यह्रास घटता है, कर-सब्सिडी का समायोजन अलग होता है।</li>
+          <li>प्रति व्यक्ति आय में कुल जनसंख्या से भाग दें।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch2">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">2</div><div>
+      <h2>मापन की तीन विधियाँ</h2>
+      <p>मूल्य वर्धित, आय व व्यय</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">मूल्य वर्धित</span><span class="tag">आय विधि</span><span class="tag tag--ochre">व्यय विधि</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>तीन सूत्र</h3>
+        <div class="f"><b>मूल्य वर्धित = उत्पादन मूल्य &minus; मध्यवर्ती उपभोग</b></div>
+        <div class="f"><b>GDP<sub>MP</sub> = सभी फर्मों का मूल्य वर्धित का योग</b></div>
+        <div class="f"><b>NDP<sub>FC</sub> = कर्मचारी मुआवजा + परिचालन अधिशेष + मिश्रित आय</b></div>
+        <div class="f"><b>GDP<sub>MP</sub> = C + I + G + (X &minus; M)</b></div>
+      </div>
+
+      <div class="card card--sage">
+        <h3>क्या छोड़ें</h3>
+        <div class="f">हस्तांतरण भुगतान, पुरानी वस्तुओं की बिक्री, शेयर-बॉन्ड, मध्यवर्ती वस्तुएँ</div>
+        <div class="f">दोहरी गणना से बचने के लिए केवल मूल्य वर्धित गिनें</div>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>उदाहरण</h3>
+        <div class="f">बिक्री 500 + स्टॉक परिवर्तन 50 &minus; मध्यवर्ती 300 = <b>250</b></div>
+        <div class="f">मुआवजा 400 + अधिशेष 200 + मिश्रित 100 = NDP<sub>FC</sub> <b>700</b></div>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>सावधानी</strong>
+        <ul>
+          <li>आय विधि NDP<sub>FC</sub> देती है, GDP नहीं &mdash; बाद में समायोजित करें।</li>
+          <li>स्टॉक परिवर्तन उत्पादन में जोड़ें।</li>
+          <li>मिश्रित आय स्वनियोजित क्षेत्र की होती है।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch3">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">3</div><div>
+      <h2>वास्तविक, नाममात्र व अपस्फीतिकारक</h2>
+      <p>कीमत-प्रभाव हटाने का सूत्र</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">अपस्फीतिकारक</span><span class="tag">वास्तविक GDP</span><span class="tag tag--ochre">कल्याण</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>मुख्य सूत्र</h3>
+        <div class="f"><b>GDP अपस्फीतिकारक = (नाममात्र GDP &divide; वास्तविक GDP) &times; 100</b></div>
+        <div class="f"><b>वास्तविक GDP = (नाममात्र GDP &divide; अपस्फीतिकारक) &times; 100</b></div>
+        <div class="f"><b>वृद्धि दर = ((वर्तमान &minus; पूर्व) &divide; पूर्व) &times; 100</b></div>
+        <div class="f">वास्तविक GDP = स्थिर कीमतों पर; नाममात्र = चालू कीमतों पर</div>
+      </div>
+
+      <div class="card card--sage">
+        <h3>उदाहरण</h3>
+        <div class="f">नाममात्र 1200, वास्तविक 1000 &rarr; अपस्फीतिकारक <b>120</b></div>
+        <div class="f">अर्थात् कीमतें 20% बढ़ीं</div>
+        <div class="f">GDP 1000 से 1100 &rarr; वृद्धि <b>10%</b></div>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>GDP और कल्याण</h3>
+        <ul>
+          <li>GDP वितरण, प्रदूषण, अवकाश को नहीं गिनता।</li>
+          <li>इसलिए GDP कल्याण का अपूर्ण माप है &mdash; यह वाक्य लिखें।</li>
+        </ul>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>सावधानी</strong>
+        <ul>
+          <li>अपस्फीतिकारक में 100 से गुणा करना न भूलें।</li>
+          <li>वास्तविक GDP तुलना के लिए है, नाममात्र नहीं।</li>
+          <li>वृद्धि दर में पुराना मान हर में आता है।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch4">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">4</div><div>
+      <h2>मुद्रा आपूर्ति के सूत्र</h2>
+      <p>M1 से M4 तक</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">M1</span><span class="tag">मुद्रा गुणक</span><span class="tag tag--ochre">उच्च शक्ति मुद्रा</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>मुख्य सूत्र</h3>
+        <div class="f"><b>M1 = जनता के पास मुद्रा + माँग जमा + RBI के पास अन्य जमा</b></div>
+        <div class="f"><b>M2 = M1 + डाकघर की बचत जमा</b></div>
+        <div class="f"><b>M3 = M1 + सावधि जमा</b> &nbsp;|&nbsp; <b>M4 = M3 + डाकघर की कुल जमा</b></div>
+        <div class="f"><b>मुद्रा गुणक = 1 &divide; CRR</b></div>
+        <div class="f"><b>कुल जमा = प्रारंभिक जमा &times; (1 &divide; CRR)</b></div>
+      </div>
+
+      <div class="card card--sage">
+        <h3>उदाहरण</h3>
+        <div class="f">CRR 10% &rarr; गुणक = 1 &divide; 0.10 = <b>5</b></div>
+        <div class="f">प्रारंभिक जमा 1000 &rarr; कुल साख <b>5000</b></div>
+        <div class="f">CRR 20% &rarr; गुणक = <b>5</b> नहीं, <b>2.5</b> नहीं &mdash; 1/0.2 = 5</div>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>M1 क्यों सर्वाधिक तरल</h3>
+        <ul>
+          <li>M1 = संकीर्ण मुद्रा, सबसे अधिक तरलता।</li>
+          <li>M3 = व्यापक मुद्रा, सामान्यतः प्रचलन में।</li>
+        </ul>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>सावधानी</strong>
+        <ul>
+          <li>CRR प्रतिशत में दिया हो तो दशमलव में बदलें।</li>
+          <li>मुद्रा गुणक CRR के व्युत्क्रमानुपाती है।</li>
+          <li>M1 में सावधि जमा नहीं आती।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch5">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">5</div><div>
+      <h2>साख निर्माण व बैंकिंग</h2>
+      <p>CRR, SLR, रेपो के सूत्र</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">साख गुणक</span><span class="tag">CRR-SLR</span><span class="tag tag--ochre">रेपो</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>मुख्य सूत्र</h3>
+        <div class="f"><b>साख गुणक = 1 &divide; आरक्षित अनुपात (LRR)</b></div>
+        <div class="f"><b>कुल साख = प्रारंभिक जमा &times; साख गुणक</b></div>
+        <div class="f"><b>वैधानिक तरलता = जमा &times; (CRR + SLR)</b></div>
+        <div class="f"><b>मुद्रा आपूर्ति में परिवर्तन = &Delta;आरक्षित &times; गुणक</b></div>
+      </div>
+
+      <div class="card card--sage">
+        <h3>उदाहरण</h3>
+        <div class="f">जमा 10,000, LRR 25% &rarr; गुणक 4 &rarr; कुल साख <b>40,000</b></div>
+        <div class="f">RBI 500 करोड़ आरक्षित बढ़ाए, गुणक 5 &rarr; मुद्रा आपूर्ति <b>2500 करोड़</b> बढ़ेगी</div>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>औज़ारों की दिशा</h3>
+        <div class="f">CRR/SLR बढ़े &rarr; साख घटेगी (संकुचनकारी)</div>
+        <div class="f">रेपो दर बढ़े &rarr; उधार महँगा &rarr; साख घटेगी</div>
+        <div class="f">खुले बाजार में प्रतिभूति खरीद &rarr; साख बढ़ेगी</div>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>सावधानी</strong>
+        <ul>
+          <li>CRR RBI के पास जाता है, SLR बैंक के पास रहता है।</li>
+          <li>गुणक सिद्धांततः है &mdash; व्यवहार में नकद-निकासी से कम रहता है।</li>
+          <li>रेपो बढ़ने का अर्थ साख-संकुचन है।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch6">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">6</div><div>
+      <h2>उपभोग व बचत के सूत्र</h2>
+      <p>APC, MPC और उनका योग</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">APC-APS</span><span class="tag">MPC-MPS</span><span class="tag tag--ochre">उपभोग फलन</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>मुख्य सूत्र</h3>
+        <div class="f"><b>APC = C &divide; Y</b> &nbsp;|&nbsp; <b>APS = S &divide; Y</b> &nbsp;|&nbsp; <b>APC + APS = 1</b></div>
+        <div class="f"><b>MPC = &Delta;C &divide; &Delta;Y</b> &nbsp;|&nbsp; <b>MPS = &Delta;S &divide; &Delta;Y</b></div>
+        <div class="f"><b>MPC + MPS = 1</b></div>
+        <div class="f">उपभोग फलन: <b>C = C&#772; + bY</b> (C&#772; = स्वायत्त उपभोग, b = MPC)</div>
+        <div class="f">बचत फलन: <b>S = &minus;C&#772; + (1&minus;b)Y</b></div>
+      </div>
+
+      <div class="card card--sage">
+        <h3>उदाहरण</h3>
+        <div class="f">Y 1000, C 800 &rarr; APC 0.8, APS <b>0.2</b></div>
+        <div class="f">आय 1000&rarr;1200, उपभोग 800&rarr;900 &rarr; MPC = 100/200 = <b>0.5</b></div>
+        <div class="f">MPS = 1 &minus; 0.5 = <b>0.5</b></div>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>तीन तथ्य</h3>
+        <ul>
+          <li>0 &lt; MPC &lt; 1 (आम तौर पर)।</li>
+          <li>APC 1 से बड़ा हो सकता है (जब बचत ऋणात्मक हो)।</li>
+          <li>स्वायत्त उपभोग आय शून्य पर भी होता है।</li>
+        </ul>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>सावधानी</strong>
+        <ul>
+          <li>MPC में परिवर्तन का अनुपात है, कुल का नहीं।</li>
+          <li>APC + APS = 1 और MPC + MPS = 1 &mdash; दोनों अलग जोड़ हैं।</li>
+          <li>बचत ऋणात्मक हो सकती है।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch7">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">7</div><div>
+      <h2>गुणक व संतुलन</h2>
+      <p>K = 1 &divide; MPS</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">निवेश गुणक</span><span class="tag">संतुलन</span><span class="tag tag--ochre">AD-AS</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>मुख्य सूत्र</h3>
+        <div class="f"><b>K = 1 &divide; (1 &minus; MPC) = 1 &divide; MPS</b></div>
+        <div class="f"><b>&Delta;Y = K &times; &Delta;I</b></div>
+        <div class="f"><b>संतुलन: Y = AD</b> &nbsp;|&nbsp; <b>S = I</b> (दो-क्षेत्र अर्थव्यवस्था)</div>
+        <div class="f"><b>AD = C + I + G + (X &minus; M)</b></div>
+      </div>
+
+      <div class="card card--sage">
+        <h3>उदाहरण</h3>
+        <div class="f">MPC 0.8 &rarr; K = 1 &divide; 0.2 = <b>5</b></div>
+        <div class="f">निवेश 100 बढ़े &rarr; आय <b>500</b> बढ़ेगी</div>
+        <div class="f">MPC 0.5 &rarr; K = <b>2</b> (छोटा गुणक)</div>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>गुणक की दिशा</h3>
+        <ul>
+          <li>MPC जितना अधिक, गुणक उतना बड़ा।</li>
+          <li>गुणक दोनों दिशाओं में काम करता है (बढ़त व कटौती)।</li>
+          <li>कर गुणक अलग होता है (कम प्रभावी)।</li>
+        </ul>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>सावधानी</strong>
+        <ul>
+          <li>K = 1/MPS, न कि 1/MPC।</li>
+          <li>संतुलन आय = कुल माँग, कुल पूर्ति नहीं &mdash; दोनों रूप लिख सकते हैं।</li>
+          <li>&Delta;Y में गुणक से गुणा करें, जोड़ें नहीं।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch8">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">8</div><div>
+      <h2>माँग में अधिकता व कमी</h2>
+      <p>स्फीतिकारी व अपस्फीतिकारी अंतराल</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">अंतराल</span><span class="tag">उपाय</span><span class="tag tag--ochre">पूर्ण रोजगार</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>मुख्य सूत्र</h3>
+        <div class="f"><b>स्फीतिकारी अंतराल = AD (पूर्ण रोजगार पर) &minus; AS</b></div>
+        <div class="f"><b>अपस्फीतिकारी अंतराल = AS &minus; AD</b></div>
+        <div class="f"><b>आवश्यक निवेश = अंतराल &divide; गुणक</b></div>
+        <div class="f">पूर्ण रोजगार = सभी काम करना चाहते हैं और कर रहे हैं</div>
+      </div>
+
+      <div class="card card--sage">
+        <h3>उपायों की दिशा</h3>
+        <table class="t">
+          <tr><th>स्थिति</th><th>राजकोषीय</th><th>मौद्रिक</th></tr>
+          <tr><td>अधिकता</td><td>कर बढ़ाएँ, व्यय घटाएँ</td><td>CRR/रेपो बढ़ाएँ</td></tr>
+          <tr><td>कमी</td><td>कर घटाएँ, व्यय बढ़ाएँ</td><td>CRR/रेपो घटाएँ</td></tr>
+        </table>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>उदाहरण</h3>
+        <div class="f">अंतराल 200, गुणक 4 &rarr; निवेश <b>50</b> बढ़ाना होगा</div>
+        <div class="f">अंतराल 100, गुणक 2 &rarr; निवेश <b>50</b></div>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>सावधानी</strong>
+        <ul>
+          <li>अंतराल को गुणक से गुणा नहीं, भाग दें।</li>
+          <li>दोनों अंतरालों में AD-AS का क्रम उलटा है।</li>
+          <li>उपाय का प्रकार (राजकोषीय/मौद्रिक) स्पष्ट लिखें।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch9">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">9</div><div>
+      <h2>बजट के तीन घाटे</h2>
+      <p>राजस्व, राजकोषीय, प्राथमिक</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">राजस्व घाटा</span><span class="tag">राजकोषीय घाटा</span><span class="tag tag--ochre">प्राथमिक</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>तीन सूत्र</h3>
+        <div class="f"><b>राजस्व घाटा = राजस्व व्यय &minus; राजस्व प्राप्तियाँ</b></div>
+        <div class="f"><b>राजकोषीय घाटा = कुल व्यय &minus; (उधार को छोड़कर कुल प्राप्तियाँ)</b></div>
+        <div class="f"><b>प्राथमिक घाटा = राजकोषीय घाटा &minus; ब्याज भुगतान</b></div>
+        <div class="f">बजट = प्राप्तियाँ &minus; व्यय (संतुलित/अधिशेष/घाटा)</div>
+      </div>
+
+      <div class="card card--sage">
+        <h3>उदाहरण</h3>
+        <div class="f">राजस्व व्यय 500, राजस्व प्राप्ति 400 &rarr; राजस्व घाटा <b>100</b></div>
+        <div class="f">कुल व्यय 800, गैर-उधार प्राप्ति 600 &rarr; राजकोषीय घाटा <b>200</b></div>
+        <div class="f">ब्याज 60 &rarr; प्राथमिक घाटा <b>140</b></div>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>अर्थ</h3>
+        <ul>
+          <li>राजकोषीय घाटा = सरकार की कुल उधारी की जरूरत।</li>
+          <li>प्राथमिक घाटा = पुराने कर्ज़ का बोझ हटाकर देखी गई स्थिति।</li>
+          <li>राजस्व घाटा = उपभोग-व्यय से पैदा हुआ अंतर।</li>
+        </ul>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>सावधानी</strong>
+        <ul>
+          <li>राजकोषीय घाटा = उधारी, इसलिए उधार को प्राप्तियों में न गिनें।</li>
+          <li>प्राथमिक घाटा, राजकोषीय घाटे से छोटा होता है।</li>
+          <li>तीनों घाटों को एक ही मानकर न लिखें।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch10">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">10</div><div>
+      <h2>भुगतान संतुलन व विनिमय दर</h2>
+      <p>चालू व पूँजी खाता</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">BoT</span><span class="tag">BoP</span><span class="tag tag--ochre">विनिमय दर</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>मुख्य सूत्र</h3>
+        <div class="f"><b>व्यापार संतुलन = निर्यात &minus; आयात</b></div>
+        <div class="f"><b>चालू खाता = वस्तु + सेवाएँ + आय + हस्तांतरण</b></div>
+        <div class="f"><b>BoP = चालू खाता + पूँजी खाता + त्रुटियाँ = 0</b></div>
+        <div class="f">BoP अधिशेष = विदेशी मुद्रा भंडार में वृद्धि</div>
+      </div>
+
+      <div class="card card--sage">
+        <h3>उदाहरण</h3>
+        <div class="f">निर्यात 500, आयात 600 &rarr; व्यापार संतुलन <b>&minus;100 (घाटा)</b></div>
+        <div class="f">चालू खाता &minus;80, पूँजी खाता +80 &rarr; BoP <b>संतुलित</b></div>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>विनिमय दर</h3>
+        <div class="f">माँग बढ़े &rarr; विदेशी मुद्रा महँगी &rarr; रुपया कमजोर</div>
+        <div class="f">पूर्ति बढ़े &rarr; विदेशी मुद्रा सस्ती &rarr; रुपया मजबूत</div>
+        <div class="f">अवमूल्यन = सरकार तय करती है; मूल्यह्रास = बाजार तय करता है</div>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>सावधानी</strong>
+        <ul>
+          <li>व्यापार संतुलन केवल वस्तुओं का, भुगतान संतुलन सबका।</li>
+          <li>BoP हमेशा संतुलित होता है &mdash; घाटा/अधिशेष चालू खाते का होता है।</li>
+          <li>अवमूल्यन और मूल्यह्रास में भ्रम न करें।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch11">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">11</div><div>
+      <h2>वृद्धि दर के सूत्र</h2>
+      <p>भाग ख &middot; भारतीय अर्थव्यवस्था</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">CAGR</span><span class="tag">वृद्धि दर</span><span class="tag tag--ochre">प्रति व्यक्ति</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>मुख्य सूत्र</h3>
+        <div class="f"><b>वृद्धि दर = ((वर्तमान &minus; पूर्व) &divide; पूर्व) &times; 100</b></div>
+        <div class="f"><b>CAGR = ((अंतिम &divide; प्रारंभिक)^(1/n) &minus; 1) &times; 100</b></div>
+        <div class="f"><b>प्रति व्यक्ति आय = राष्ट्रीय आय &divide; जनसंख्या</b></div>
+        <div class="f"><b>दुगुनी होने के वर्ष = 70 &divide; वार्षिक वृद्धि दर</b></div>
+      </div>
+
+      <div class="card card--sage">
+        <h3>उदाहरण</h3>
+        <div class="f">500 से 600 &rarr; <b>20%</b></div>
+        <div class="f">100 से 200, 10 वर्ष &rarr; CAGR &asymp; <b>7.2%</b></div>
+        <div class="f">वृद्धि 7% &rarr; दुगुनी होने में <b>10 वर्ष</b></div>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>1950 से आज तक</h3>
+        <ul>
+          <li>सकल घरेलू उत्पाद की वृद्धि दर बढ़ी, पर प्रति व्यक्ति आय धीमी रही।</li>
+          <li>क्षेत्रीय हिस्सा: कृषि घटा, सेवा बढ़ा।</li>
+        </ul>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>सावधानी</strong>
+        <ul>
+          <li>CAGR में n वर्षों की संख्या है, अवधि का अंतर नहीं।</li>
+          <li>वृद्धि दर और CAGR अलग &mdash; दीर्घकाल में CAGR।</li>
+          <li>प्रति व्यक्ति आय में जनसंख्या से भाग दें।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch12">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">12</div><div>
+      <h2>क्षेत्रीय हिस्से व संरचना</h2>
+      <p>GDP व रोजगार में हिस्सा</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">क्षेत्रीय हिस्सा</span><span class="tag">कार्यबल</span><span class="tag tag--ochre">संरचनात्मक बदलाव</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>मुख्य सूत्र</h3>
+        <div class="f"><b>क्षेत्र का हिस्सा % = (क्षेत्र का GDP &divide; कुल GDP) &times; 100</b></div>
+        <div class="f"><b>रोजगार में हिस्सा % = (क्षेत्र के श्रमिक &divide; कुल श्रमिक) &times; 100</b></div>
+        <div class="f"><b>कार्यबल भागीदारी दर = (श्रमिक &divide; जनसंख्या) &times; 100</b></div>
+        <div class="f">संरचनात्मक बदलाव = कृषि से उद्योग-सेवा की ओर श्रम का स्थानांतरण</div>
+      </div>
+
+      <div class="card card--sage">
+        <h3>उदाहरण</h3>
+        <div class="f">कृषि GDP 1500, कुल 6000 &rarr; <b>25%</b></div>
+        <div class="f">कृषि श्रमिक 45 करोड़, कुल 50 करोड़ &rarr; <b>90%</b></div>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>भारत की स्थिति</h3>
+        <ul>
+          <li>GDP में सेवा क्षेत्र का हिस्सा सबसे बड़ा।</li>
+          <li>रोजगार में कृषि का हिस्सा अब भी बड़ा &mdash; यही "असंगति" है।</li>
+        </ul>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>सावधानी</strong>
+        <ul>
+          <li>GDP का हिस्सा और रोजगार का हिस्सा अलग-अलग निकालें।</li>
+          <li>तीनों क्षेत्रों का योग 100% होना चाहिए।</li>
+          <li>प्राथमिक-द्वितीयक-तृतीयक का क्रम बनाए रखें।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch13">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">13</div><div>
+      <h2>गरीबी, रोजगार व मानव पूँजी</h2>
+      <p>भाग ख &middot; आँकड़ों के सूत्र</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">HCR</span><span class="tag">बेरोजगारी</span><span class="tag tag--ochre">HDI</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>मुख्य सूत्र</h3>
+        <div class="f"><b>गरीबी अनुपात (HCR) = (गरीबों की संख्या &divide; कुल जनसंख्या) &times; 100</b></div>
+        <div class="f"><b>बेरोजगारी दर = (बेरोजगार &divide; श्रम बल) &times; 100</b></div>
+        <div class="f"><b>साक्षरता दर = (7+ साक्षर &divide; 7+ जनसंख्या) &times; 100</b></div>
+        <div class="f"><b>HDI का आयु सूचकांक = (जीवन प्रत्याशा &minus; 20) &divide; 65</b></div>
+      </div>
+
+      <div class="card card--sage">
+        <h3>उदाहरण</h3>
+        <div class="f">गरीब 20 करोड़, कुल 140 करोड़ &rarr; HCR <b>14.3%</b></div>
+        <div class="f">बेरोजगार 5 करोड़, श्रम बल 50 करोड़ &rarr; <b>10%</b></div>
+        <div class="f">जीवन प्रत्याशा 70 &rarr; सूचकांक <b>0.769</b></div>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>तीन श्रेणियाँ</h3>
+        <div class="f">गरीबी: अत्यधिक, सापेक्ष, निरपेक्ष</div>
+        <div class="f">बेरोजगारी: संरचनात्मक, चक्रीय, मौसमी, प्रच्छन्न</div>
+        <div class="f">मानव पूँजी: शिक्षा, स्वास्थ्य, प्रशिक्षण, प्रवास</div>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>सावधानी</strong>
+        <ul>
+          <li>बेरोजगारी दर में हर श्रम बल होता है, कुल जनसंख्या नहीं।</li>
+          <li>HDI सूचकांक 0 से 1 के बीच रहता है।</li>
+          <li>प्रच्छन्न बेरोजगारी = जरूरत से अधिक लोग काम में।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch14">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">14</div><div>
+      <h2>एक नज़र में &mdash; सभी सूत्र</h2>
+      <p>अंतिम पाँच मिनट</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">सूत्र</span><span class="tag">अंक</span><span class="tag tag--ochre">जाँच</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>सबसे उपयोगी आठ</h3>
+        <div class="f">GDP<sub>MP</sub> = C + I + G + (X &minus; M)</div>
+        <div class="f">GNP = GDP + NFIA &nbsp;|&nbsp; NNP = GNP &minus; मूल्यह्रास</div>
+        <div class="f">अपस्फीतिकारक = नाममात्र &divide; वास्तविक &times; 100</div>
+        <div class="f">मुद्रा गुणक = 1 &divide; CRR</div>
+        <div class="f">K = 1 &divide; MPS &nbsp;|&nbsp; &Delta;Y = K &times; &Delta;I</div>
+        <div class="f">राजकोषीय घाटा = कुल व्यय &minus; गैर-उधार प्राप्तियाँ</div>
+        <div class="f">BoP = चालू + पूँजी + त्रुटियाँ = 0</div>
+        <div class="f">CAGR = ((अंतिम &divide; प्रारंभिक)^(1/n) &minus; 1) &times; 100</div>
+      </div>
+
+      <div class="card card--sage">
+        <h3>अंकों का ढाँचा</h3>
+        <div class="f">भाग क: राष्ट्रीय आय 10, मुद्रा-बैंकिंग 6, आय-रोजगार 12</div>
+        <div class="f">भाग क: सरकारी बजट 6, भुगतान संतुलन 6</div>
+        <div class="f">भाग ख: विकास अनुभव 12, चुनौतियाँ 20, तुलना 8</div>
+        <div class="f"><b>कुल 80 + प्रोजेक्ट 20</b></div>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>सावधानी</strong>
+        <ul>
+          <li>हर सूत्र में इकाई (करोड़ रु, %, वर्ष) लिखें।</li>
+          <li>NFIA ऋणात्मक हो तो GNP घटता है।</li>
+          <li>संख्यात्मक प्रश्न में सूत्र पहले, गणना बाद में।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>सीबीएसई कक्षा 12 अर्थशास्त्र (030), सत्र 2026-27 के लिए सूत्र-पत्रक: राष्ट्रीय आय के समुच्चय, मापन की तीन विधियाँ, अपस्फीतिकारक, मुद्रा आपूर्ति व गुणक, साख निर्माण, उपभोग-बचत, निवेश गुणक, स्फीतिकारी-अपस्फीतिकारी अंतराल, बजट के तीन घाटे, भुगतान संतुलन, वृद्धि दर व CAGR, क्षेत्रीय हिस्से तथा गरीबी-रोजगार के आँकड़े।</p>
+  </div>
+</footer>
+
+</main>
+</body>
+</html>
