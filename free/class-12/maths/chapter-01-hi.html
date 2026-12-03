@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>कक्षा 12 गणित - सूत्र एवं समीकरण पत्रक</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:ital@0;1&family=Mukta:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+:root{
+  --bg:#f6f7fb;
+  --bg2:#e8eaf3;
+  --surface:#ffffff;
+  --surface2:#eef0f7;
+  --ink:#161a24;
+  --dim:#586072;
+  --line:rgba(22,26,36,.13);
+  --clay:#2a3f7a;
+  --clay-dim:#e4e8f4;
+  --sage:#0f6b62;
+  --sage-dim:#e0efed;
+  --ochre:#a35a0c;
+  --ochre-dim:#f9ecdc;
+  --serif:'Tiro Devanagari Hindi', Georgia, serif;
+  --sans:'Mukta', 'Nirmala UI', sans-serif;
+  --mono:'JetBrains Mono', ui-monospace, monospace;
+}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+
+.hero{padding:58px 0 30px;border-bottom:1px solid var(--line)}
+.eyebrow{font-family:var(--mono);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--sage);margin:0 0 12px}
+h1{font-family:var(--serif);font-weight:600;font-size:clamp(1.8rem,4.6vw,2.9rem);line-height:1.18;margin:0 0 14px;letter-spacing:-.01em}
+h1 em{font-style:italic;color:var(--clay)}
+.lead{font-size:1rem;color:var(--dim);max-width:66ch;margin:0 0 22px}
+.meta{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-family:var(--mono);font-size:.7rem;letter-spacing:.02em;padding:6px 12px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--dim)}
+.chip b{color:var(--ink);font-weight:600}
+
+nav.toc{position:sticky;top:0;z-index:30;background:rgba(246,247,251,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.toc .wrap{display:flex;gap:4px;overflow-x:auto;padding:9px 24px;scrollbar-width:thin}
+nav.toc a{flex:0 0 auto;font-family:var(--mono);font-size:.75rem;text-decoration:none;color:var(--dim);padding:6px 9px;border-radius:6px;white-space:nowrap;border:1px solid transparent}
+nav.toc a:hover{background:var(--surface);color:var(--ink);border-color:var(--line)}
+nav.toc a b{color:var(--clay);margin-right:6px;font-weight:500}
+
+.chapter{padding:48px 0 10px;scroll-margin-top:58px;border-bottom:1px solid var(--line)}
+.chapter:last-of-type{border-bottom:0}
+.chead{display:flex;gap:16px;align-items:flex-start;margin-bottom:10px}
+.cnum{font-family:var(--mono);font-size:.72rem;font-weight:500;line-height:1.7;color:#fff;background:var(--clay);border-radius:4px;padding:2px 7px;flex:0 0 auto;margin-top:8px}
+.chead h2{font-family:var(--serif);font-weight:600;font-size:clamp(1.2rem,2.4vw,1.66rem);margin:0 0 6px;line-height:1.32}
+.chead p{margin:0;color:var(--dim);font-size:.9rem}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 22px}
+.tag{font-family:var(--mono);font-size:.65rem;letter-spacing:.06em;text-transform:uppercase;padding:4px 9px;border-radius:4px;background:var(--ochre-dim);color:var(--ochre);border:1px solid rgba(163,90,12,.2)}
+.tag--clay{background:var(--clay-dim);color:var(--clay);border-color:rgba(42,63,122,.2)}
+.tag--ochre{background:var(--sage-dim);color:var(--sage);border-color:rgba(15,107,98,.2)}
+
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px 18px;min-width:0}
+.card--wide{grid-column:1/-1}
+.card h3{font-family:var(--mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin:0 0 12px;display:flex;align-items:center;gap:8px;font-weight:500}
+.card h3::before{content:"";width:6px;height:6px;border-radius:1px;background:var(--clay);flex:0 0 auto}
+.card--sage h3::before{background:var(--sage)}
+.card--ochre h3::before{background:var(--ochre)}
+ul{margin:0;padding-left:1.05em}
+li{margin:0 0 6px}
+li:last-child{margin-bottom:0}
+li::marker{color:var(--sage)}
+.card b{font-weight:600}
+
+.t{width:100%;border-collapse:collapse;font-size:.87rem;margin:0}
+.t th{font-family:var(--mono);font-size:.63rem;letter-spacing:.07em;text-transform:uppercase;color:var(--dim);text-align:left;padding:0 8px 6px;border-bottom:1px solid var(--line);font-weight:500;vertical-align:bottom}
+.t td{padding:7px 8px;border-bottom:1px dashed var(--line);vertical-align:top;overflow-wrap:break-word}
+.t tr:last-child td{border-bottom:0}
+.t th:first-child,.t td:first-child{padding-left:0}
+.t th:last-child,.t td:last-child{padding-right:0}
+
+.f{font-family:var(--mono);font-size:.82rem;line-height:1.76;background:#f2f4fa;border:1px solid var(--line);border-left:3px solid var(--clay);padding:8px 11px;border-radius:0 6px 6px 0;margin:0 0 8px;overflow-wrap:anywhere}
+.f:last-child{margin-bottom:0}
+.f b{color:var(--clay);font-weight:600}
+
+.trap{background:var(--sage-dim);border:1px solid rgba(15,107,98,.2);border-radius:10px;padding:14px 18px 16px}
+.trap strong{font-family:var(--mono);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--sage);display:block;margin-bottom:9px;font-weight:500}
+.trap li::marker{color:var(--sage)}
+
+footer{padding:40px 0 70px;color:var(--dim);font-size:.84rem}
+footer p{margin:0;max-width:84ch}
+
+@media (max-width:820px){
+  .grid{grid-template-columns:1fr}
+  .cnum{font-size:.64rem;padding:2px 5px}
+  .chead{gap:11px}
+  .hero{padding:38px 0 24px}
+}
+@media print{
+  body{background:#fff}
+  nav.toc{display:none}
+  .chapter{break-before:page;padding-top:0;border-bottom:0}
+  .card,.trap{break-inside:avoid}
+  .hero{padding-top:0}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">सीबीएसई &middot; कक्षा 12 &middot; गणित (041) &middot; सूत्र-पत्रक</p>
+    <h1>सूत्र एवं समीकरण<br><em>13 अध्याय, 80 अंक</em></h1>
+    <p class="lead">हर अध्याय के सभी मुख्य सूत्र &mdash; कलन का पूरा फॉर्मूला-बोर्ड, सारणिक के गुण, समाकलन के मानक रूप, सदिश के गुणनफल और प्रायिकता के प्रमेय।</p>
+    <div class="meta">
+      <span class="chip">कलन &middot; <b>35</b></span>
+      <span class="chip">बीजगणित &middot; <b>10</b></span>
+      <span class="chip">सदिश-त्रिविम &middot; <b>14</b></span>
+      <span class="chip">LPP <b>5</b> + प्रायिकता <b>8</b></span>
+    </div>
+  </div>
+</header>
+
+<nav class="toc"><div class="wrap"><a href="#ch1"><b>1</b>संबंध व फलन</a>
+<a href="#ch2"><b>2</b>प्रतिलोम त्रिकोणमिति</a>
+<a href="#ch3"><b>3</b>आव्यूह</a>
+<a href="#ch4"><b>4</b>सारणिक</a>
+<a href="#ch5"><b>5</b>सांतत्य व अवकलनीयता</a>
+<a href="#ch6"><b>6</b>अवकलन के अनुप्रयोग</a>
+<a href="#ch7"><b>7</b>समाकलन</a>
+<a href="#ch8"><b>8</b>निश्चित समाकल व क्षेत्रफल</a>
+<a href="#ch9"><b>9</b>अवकल समीकरण</a>
+<a href="#ch10"><b>10</b>सदिश बीजगणित</a>
+<a href="#ch11"><b>11</b>त्रिविम ज्यामिति</a>
+<a href="#ch12"><b>12</b>रैखिक प्रोग्रामन</a>
+<a href="#ch13"><b>13</b>प्रायिकता</a>
+<a href="#ch14"><b>14</b>एक नज़र में</a></div></nav>
+<main>
+
+<section class="chapter" id="ch1">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">1</div><div>
+      <h2>संबंध एवं फलन</h2>
+      <p>इकाई I &middot; 8 अंक</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">संबंध के प्रकार</span><span class="tag">गणना सूत्र</span><span class="tag tag--ochre">एकैक-आच्छादक</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>मुख्य सूत्र</h3>
+        <div class="f"><b>संबंधों की संख्या</b> (A &rarr; B) = <b>2^(mn)</b> &nbsp;(|A| = m, |B| = n)</div>
+        <div class="f"><b>स्वतुल्य संबंध</b> = <b>2^(n&sup2; &minus; n)</b></div>
+        <div class="f"><b>सममित संबंध</b> = <b>2^(n(n+1)/2)</b></div>
+        <div class="f">तुल्यता = स्वतुल्य + सममित + संक्रामक</div>
+        <div class="f">एकैक = f(a&#8321;) = f(a&#8322;) &rArr; a&#8321; = a&#8322; &nbsp;|&nbsp; आच्छादक = परिसर = सहप्रांत</div>
+      </div>
+
+      <div class="card card--sage">
+        <h3>संयोजन व प्रतिलोम</h3>
+        <div class="f"><b>(fog)(x) = f(g(x))</b> &nbsp;|&nbsp; <b>(f&#8315;&#185;)&#8315;&#185; = f</b></div>
+        <div class="f"><b>(fog)&#8315;&#185; = g&#8315;&#185; o f&#8315;&#185;</b></div>
+        <div class="f">f&#8315;&#185; का अस्तित्व &hArr; f एकैक व आच्छादक</div>
+        <div class="f">f&#8315;&#185; का प्रांत = f का परिसर</div>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>पहचान का सूत्र</h3>
+        <ul>
+          <li>क्रमित युग्मों की जाँच करें &mdash; (a,a) है तो स्वतुल्य।</li>
+          <li>(a,b) के साथ (b,a) है तो सममित।</li>
+          <li>(a,b), (b,c) के साथ (a,c) है तो संक्रामक।</li>
+        </ul>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>सावधानी</strong>
+        <ul>
+          <li>स्वतुल्य और सममित की संख्याओं में भ्रम न करें।</li>
+          <li>एकैक व आच्छादक दोनों दिखाए बिना एकैकी न लिखें।</li>
+          <li>संयोजन में क्रम महत्वपूर्ण है: fog &ne; gof।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch2">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">2</div><div>
+      <h2>प्रतिलोम त्रिकोणमितीय फलन</h2>
+      <p>इकाई I &middot; 8 अंक का हिस्सा</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">प्रांत-परिसर</span><span class="tag">मुख्य मान</span><span class="tag tag--ochre">सर्वसमिकाएँ</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>प्रांत व परिसर</h3>
+        <div class="f">sin&#8315;&#185;x : [&minus;1, 1] &rarr; [&minus;&pi;/2, &pi;/2]</div>
+        <div class="f">cos&#8315;&#185;x : [&minus;1, 1] &rarr; [0, &pi;] &nbsp;|&nbsp; tan&#8315;&#185;x : R &rarr; (&minus;&pi;/2, &pi;/2)</div>
+        <div class="f">cot&#8315;&#185;x : R &rarr; (0, &pi;) &nbsp;|&nbsp; sec&#8315;&#185;x : R&minus;(&minus;1,1) &rarr; [0,&pi;]&minus;{&pi;/2}</div>
+        <div class="f">cosec&#8315;&#185;x : R&minus;(&minus;1,1) &rarr; [&minus;&pi;/2,&pi;/2]&minus;{0}</div>
+      </div>
+
+      <div class="card card--sage">
+        <h3>सर्वसमिकाएँ</h3>
+        <div class="f"><b>sin&#8315;&#185;x + cos&#8315;&#185;x = &pi;/2</b> &nbsp;|&nbsp; <b>tan&#8315;&#185;x + cot&#8315;&#185;x = &pi;/2</b></div>
+        <div class="f"><b>sec&#8315;&#185;x + cosec&#8315;&#185;x = &pi;/2</b></div>
+        <div class="f">sin&#8315;&#185;(&minus;x) = &minus;sin&#8315;&#185;x &nbsp;|&nbsp; cos&#8315;&#185;(&minus;x) = &pi; &minus; cos&#8315;&#185;x</div>
+        <div class="f">tan&#8315;&#185;(&minus;x) = &minus;tan&#8315;&#185;x</div>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>योग के सूत्र</h3>
+        <div class="f"><b>tan&#8315;&#185;x + tan&#8315;&#185;y = tan&#8315;&#185;((x+y)/(1&minus;xy))</b>, xy &lt; 1</div>
+        <div class="f">xy &gt; 1 हो तो उत्तर में &pi; जोड़ें (चिह्न के अनुसार)</div>
+        <div class="f"><b>2tan&#8315;&#185;x = tan&#8315;&#185;(2x/(1&minus;x&sup2;))</b></div>
+        <div class="f">sin&#8315;&#185;x = cosec&#8315;&#185;(1/x) &nbsp;|&nbsp; tan&#8315;&#185;x = cot&#8315;&#185;(1/x)</div>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>सावधानी</strong>
+        <ul>
+          <li>मुख्य मान की शाखा लिखना अनिवार्य है।</li>
+          <li>tan&#8315;&#185; के योग का सूत्र xy &lt; 1 पर ही सीधा लागू होता है।</li>
+          <li>&pi;/2 के रूप में उत्तर दें, दशमलव में नहीं।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch3">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">3</div><div>
+      <h2>आव्यूह</h2>
+      <p>इकाई II &middot; 10 अंक (अध्याय 3&ndash;4)</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">परिवर्त</span><span class="tag">सममित-विषम</span><span class="tag tag--ochre">प्रतिलोम</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>परिवर्त के नियम</h3>
+        <div class="f"><b>(A&#8242;)&#8242; = A</b> &nbsp;|&nbsp; <b>(A + B)&#8242; = A&#8242; + B&#8242;</b> &nbsp;|&nbsp; <b>(kA)&#8242; = kA&#8242;</b></div>
+        <div class="f"><b>(AB)&#8242; = B&#8242;A&#8242;</b></div>
+        <div class="f">सममित: A&#8242; = A &nbsp;|&nbsp; विषम सममित: A&#8242; = &minus;A</div>
+        <div class="f">A + A&#8242; सममित, A &minus; A&#8242; विषम सममित</div>
+      </div>
+
+      <div class="card card--sage">
+        <h3>प्रतिलोम</h3>
+        <div class="f"><b>AA&#8315;&#185; = A&#8315;&#185;A = I</b></div>
+        <div class="f"><b>(AB)&#8315;&#185; = B&#8315;&#185;A&#8315;&#185;</b></div>
+        <div class="f"><b>(A&#8242;)&#8315;&#185; = (A&#8315;&#185;)&#8242;</b> &nbsp;|&nbsp; <b>(kA)&#8315;&#185; = (1/k)A&#8315;&#185;</b></div>
+        <div class="f">A&#8315;&#185; का अस्तित्व &hArr; |A| &ne; 0</div>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>ध्यान देने योग्य</h3>
+        <div class="f">AB = 0 हो सकता है जब A &ne; 0, B &ne; 0</div>
+        <div class="f">AB &ne; BA (सामान्यतः)</div>
+        <div class="f">(A + B)&sup2; &ne; A&sup2; + 2AB + B&sup2;</div>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>सावधानी</strong>
+        <ul>
+          <li>आव्यूह का गुणन क्रम-सापेक्ष है &mdash; क्रम न बदलें।</li>
+          <li>|A + B| &ne; |A| + |B|।</li>
+          <li>सममित और विषम सममित में ऋण चिह्न देखें।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch4">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">4</div><div>
+      <h2>सारणिक</h2>
+      <p>इकाई II &middot; 10 अंक</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">गुण</span><span class="tag">सहखंडज</span><span class="tag tag--ochre">प्रतिलोम</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>मुख्य सूत्र</h3>
+        <div class="f">2&times;2: <b>|A| = ad &minus; bc</b></div>
+        <div class="f">त्रिभुज का क्षेत्रफल = <b>&frac12;|x&#8321;(y&#8322;&minus;y&#8323;) + x&#8322;(y&#8323;&minus;y&#8321;) + x&#8323;(y&#8321;&minus;y&#8322;)|</b></div>
+        <div class="f"><b>A &middot; adj A = |A| I</b> &nbsp;|&nbsp; <b>A&#8315;&#185; = adj A / |A|</b></div>
+        <div class="f"><b>|adj A| = |A|^(n&minus;1)</b> &nbsp;|&nbsp; <b>|A&#8242;| = |A|</b></div>
+      </div>
+
+      <div class="card card--sage">
+        <h3>गुण</h3>
+        <div class="f"><b>|AB| = |A||B|</b> &nbsp;|&nbsp; <b>|kA| = k&#8319;|A|</b></div>
+        <div class="f">किसी पंक्ति/स्तम्भ के गुणज जोड़ने पर मान नहीं बदलता</div>
+        <div class="f">दो पंक्तियाँ बदलने पर चिह्न बदलता है</div>
+        <div class="f">सर्वसम आव्यूह का मान = 1; शून्य आव्यूह = 0</div>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>समीकरण निकाय</h3>
+        <div class="f">AX = B &rArr; <b>X = A&#8315;&#185;B</b> (|A| &ne; 0)</div>
+        <div class="f">|A| &ne; 0 &rarr; अद्वितीय हल</div>
+        <div class="f">|A| = 0 व (adj A)B &ne; 0 &rarr; कोई हल नहीं</div>
+        <div class="f">|A| = 0 व (adj A)B = 0 &rarr; अनन्त हल</div>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>सावधानी</strong>
+        <ul>
+          <li>सहखंडज, सहखंड आव्यूह का परिवर्त है &mdash; यह लिखें।</li>
+          <li>क्षेत्रफल में &frac12; और निरपेक्ष चिह्न दोनों जरूरी हैं।</li>
+          <li>तीनों स्थितियाँ (अद्वितीय, असंगत, अनन्त) स्पष्ट लिखें।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch5">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">5</div><div>
+      <h2>सांतत्य एवं अवकलनीयता</h2>
+      <p>इकाई III &middot; कलन 35 अंक</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">LHL = RHL</span><span class="tag">मानक अवकलज</span><span class="tag tag--ochre">श्रृंखला नियम</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>मानक अवकलज</h3>
+        <div class="f">d/dx (sin&#8315;&#185;x) = <b>1/&radic;(1&minus;x&sup2;)</b> &nbsp;|&nbsp; (cos&#8315;&#185;x) = <b>&minus;1/&radic;(1&minus;x&sup2;)</b></div>
+        <div class="f">(tan&#8315;&#185;x) = <b>1/(1+x&sup2;)</b> &nbsp;|&nbsp; (cot&#8315;&#185;x) = <b>&minus;1/(1+x&sup2;)</b></div>
+        <div class="f">(sec&#8315;&#185;x) = <b>1/(|x|&radic;(x&sup2;&minus;1))</b> &nbsp;|&nbsp; (cosec&#8315;&#185;x) = <b>&minus;1/(|x|&radic;(x&sup2;&minus;1))</b></div>
+        <div class="f">(a&#7493;) = a&#7493; log a &nbsp;|&nbsp; (log x) = 1/x &nbsp;|&nbsp; (x&#8319;) = nx^(n&minus;1)</div>
+      </div>
+
+      <div class="card card--sage">
+        <h3>सांतत्य व अवकलनीयता</h3>
+        <div class="f"><b>सांतत्य: LHL = RHL = f(a)</b></div>
+        <div class="f">अवकलनीय &rArr; सांतत्य (उलटा सत्य नहीं)</div>
+        <div class="f">श्रृंखला: <b>dy/dx = (dy/du)(du/dx)</b></div>
+        <div class="f">प्राचलिक: <b>dy/dx = (dy/dt) &divide; (dx/dt)</b></div>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>तीन विधियाँ</h3>
+        <div class="f">लघुगणकीय: दोनों पक्षों का log लेकर अवकलन</div>
+        <div class="f">अस्पष्ट: दोनों पक्षों को x के सापेक्ष अवकलित करें</div>
+        <div class="f">प्राचलिक: t के सापेक्ष दोनों का अवकलज, फिर भाग</div>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>सावधानी</strong>
+        <ul>
+          <li>sec&#8315;&#185; व cosec&#8315;&#185; में |x| अनिवार्य है।</li>
+          <li>सांतत्य के तीनों मान (LHL, RHL, f(a)) जाँचें।</li>
+          <li>द्वितीय कोटि के अवकलज में d&sup2;y/dx&sup2; लिखें।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch6">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">6</div><div>
+      <h2>अवकलन के अनुप्रयोग</h2>
+      <p>इकाई III &middot; कलन</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">वर्धमान-ह्रासमान</span><span class="tag">उच्चिष्ठ-निम्निष्ठ</span><span class="tag tag--ochre">स्पर्शी-अभिलंब</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>मुख्य सूत्र</h3>
+        <div class="f">वर्धमान: <b>f&#8242;(x) &gt; 0</b> &nbsp;|&nbsp; ह्रासमान: <b>f&#8242;(x) &lt; 0</b></div>
+        <div class="f">क्रांतिक बिंदु: <b>f&#8242;(x) = 0</b></div>
+        <div class="f">द्वितीय अवकलज: <b>f&#8243;(x) &lt; 0 &rarr; उच्चिष्ठ</b>, <b>&gt; 0 &rarr; निम्निष्ठ</b></div>
+        <div class="f">निरपेक्ष उच्चिष्ठ/निम्निष्ठ: क्रांतिक बिंदु + अंत बिंदु की तुलना</div>
+      </div>
+
+      <div class="card card--sage">
+        <h3>स्पर्शी व अभिलंब</h3>
+        <div class="f">स्पर्शी का ढाल = <b>dy/dx</b></div>
+        <div class="f">स्पर्शी: <b>y &minus; y&#8321; = (dy/dx)(x &minus; x&#8321;)</b></div>
+        <div class="f">अभिलंब का ढाल = <b>&minus;1/(dy/dx)</b></div>
+        <div class="f">सन्निकटन: <b>&Delta;y &asymp; f&#8242;(x)&Delta;x</b></div>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>आंकिक समस्याओं के सूत्र</h3>
+        <div class="f">क्षेत्रफल A = &pi;r&sup2; &rArr; dA/dt = 2&pi;r (dr/dt)</div>
+        <div class="f">आयतन V = (4/3)&pi;r&sup3; &rArr; dV/dt = 4&pi;r&sup2;(dr/dt)</div>
+        <div class="f">बेलन V = &pi;r&sup2;h</div>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>सावधानी</strong>
+        <ul>
+          <li>केवल f&#8242;(x) = 0 देखना पर्याप्त नहीं &mdash; चिह्न-परिवर्तन दिखाएँ।</li>
+          <li>अभिलंब का ढाल ऋणात्मक व्युत्क्रम है।</li>
+          <li>आंकिक में इकाई व समय-दर लिखें।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch7">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">7</div><div>
+      <h2>समाकलन</h2>
+      <p>इकाई III &middot; कलन का सबसे बड़ा भाग</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">मानक रूप</span><span class="tag">खंडशः</span><span class="tag tag--ochre">आंशिक भिन्न</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>मानक समाकल</h3>
+        <div class="f"><b>&int;x&#8319;dx = x^(n+1)/(n+1) + C</b> &nbsp;|&nbsp; <b>&int;1/x dx = log|x| + C</b></div>
+        <div class="f"><b>&int;e&#7493;dx = e&#7493; + C</b> &nbsp;|&nbsp; <b>&int;a&#7493;dx = a&#7493;/log a + C</b></div>
+        <div class="f"><b>&int;1/(x&sup2;+a&sup2;)dx = (1/a)tan&#8315;&#185;(x/a) + C</b></div>
+        <div class="f"><b>&int;1/&radic;(a&sup2;&minus;x&sup2;)dx = sin&#8315;&#185;(x/a) + C</b></div>
+        <div class="f"><b>&int;1/(x&sup2;&minus;a&sup2;)dx = (1/2a)log|(x&minus;a)/(x+a)| + C</b></div>
+        <div class="f"><b>&int;1/&radic;(x&sup2;+a&sup2;)dx = log|x + &radic;(x&sup2;+a&sup2;)| + C</b></div>
+      </div>
+
+      <div class="card card--sage">
+        <h3>त्रिकोणमितीय व विशेष</h3>
+        <div class="f">&int;tan x dx = log|sec x| + C &nbsp;|&nbsp; &int;cot x dx = log|sin x| + C</div>
+        <div class="f">&int;sec x dx = log|sec x + tan x| + C</div>
+        <div class="f">&int;sec&sup2;x dx = tan x + C &nbsp;|&nbsp; &int;cosec&sup2;x dx = &minus;cot x + C</div>
+        <div class="f"><b>&int;e&#7493;(f + f&#8242;)dx = e&#7493;f + C</b></div>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>विधियाँ</h3>
+        <div class="f">खंडशः: <b>&int;uv dx = u&int;v dx &minus; &int;(u&#8242; &int;v dx)dx</b></div>
+        <div class="f">ILATE क्रम: प्रतिलोम, लघुगणक, बीजगणित, त्रिकोणमिति, चरघातांकी</div>
+        <div class="f">आंशिक भिन्न: हर के गुणनखंड देखकर तोड़ें</div>
+        <div class="f">प्रतिस्थापन: t = f(x) रखकर dx बदलें</div>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>सावधानी</strong>
+        <ul>
+          <li>अनिश्चित समाकल में + C अनिवार्य है।</li>
+          <li>खंडशः में u का चयन ILATE से करें।</li>
+          <li>प्रतिस्थापन के बाद dx भी बदलना न भूलें।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch8">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">8</div><div>
+      <h2>निश्चित समाकल एवं क्षेत्रफल</h2>
+      <p>इकाई III &middot; कलन</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">गुण</span><span class="tag">विषम-सम</span><span class="tag tag--ochre">क्षेत्रफल</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>निश्चित समाकल के गुण</h3>
+        <div class="f"><b>&int;a&rarr;b f dx = &minus;&int;b&rarr;a f dx</b> &nbsp;|&nbsp; <b>&int;a&rarr;a f dx = 0</b></div>
+        <div class="f"><b>&int;a&rarr;b = &int;a&rarr;c + &int;c&rarr;b</b></div>
+        <div class="f"><b>&int;0&rarr;a f(x)dx = &int;0&rarr;a f(a&minus;x)dx</b></div>
+        <div class="f"><b>&int;&minus;a&rarr;a f dx = 2&int;0&rarr;a f dx</b> (सम फलन) &nbsp;|&nbsp; <b>= 0</b> (विषम)</div>
+      </div>
+
+      <div class="card card--sage">
+        <h3>क्षेत्रफल</h3>
+        <div class="f">वक्र के नीचे: <b>A = &int;a&rarr;b y dx</b></div>
+        <div class="f">दो वक्रों के बीच: <b>A = &int;a&rarr;b (y_upper &minus; y_lower) dx</b></div>
+        <div class="f">वृत्त x&sup2;+y&sup2; = a&sup2; का क्षेत्रफल = &pi;a&sup2;</div>
+        <div class="f">दीर्घवृत्त x&sup2;/a&sup2; + y&sup2;/b&sup2; = 1 &rarr; &pi;ab</div>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>क्रम</h3>
+        <ul>
+          <li>पहले गुण से सीमा बदलें, फिर समाकलन करें।</li>
+          <li>क्षेत्रफल में ऊपरी वक्र पहले लिखें।</li>
+          <li>सम-विषम की जाँच सीमा से करें।</li>
+        </ul>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>सावधानी</strong>
+        <ul>
+          <li>&int;0&rarr;a f(a&minus;x) का गुण सबसे उपयोगी है &mdash; पहचानें।</li>
+          <li>क्षेत्रफल ऋणात्मक नहीं होता; निरपेक्ष मान लें।</li>
+          <li>समाकलन के बाद सीमाएँ भरना न भूलें।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch9">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">9</div><div>
+      <h2>अवकल समीकरण</h2>
+      <p>इकाई III &middot; कलन</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">कोटि-घात</span><span class="tag">चर-पृथक्करण</span><span class="tag tag--ochre">रैखिक</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>मुख्य सूत्र</h3>
+        <div class="f"><b>कोटि</b> = उच्चतम अवकलज &nbsp;|&nbsp; <b>घात</b> = उसकी घात (बहुपदीय रूप में)</div>
+        <div class="f">चर-पृथक्करण: <b>f(y)dy = g(x)dx</b> &rarr; दोनों पक्षों का समाकलन</div>
+        <div class="f">समघातीय: <b>y = vx</b> रखें, फिर dy/dx = v + x(dv/dx)</div>
+        <div class="f">रैखिक: <b>dy/dx + Py = Q</b> &rarr; <b>IF = e^&int;P dx</b></div>
+        <div class="f">हल: <b>y &middot; IF = &int;Q &middot; IF dx + C</b></div>
+      </div>
+
+      <div class="card card--sage">
+        <h3>पहचान</h3>
+        <div class="f">dy/dx = f(x)g(y) &rarr; चर-पृथक्करण</div>
+        <div class="f">dy/dx = f(y/x) &rarr; समघातीय</div>
+        <div class="f">dy/dx + Py = Q (P, Q केवल x के) &rarr; रैखिक</div>
+        <div class="f">dx/dy + Px = Q &rarr; x को आश्रित चर मानें</div>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>उदाहरण</h3>
+        <div class="f">dy/dx = y/x &rarr; dy/y = dx/x &rarr; log y = log x + C</div>
+        <div class="f">dy/dx + y = e&#7493; &rarr; IF = e&#7493; &rarr; y e&#7493; = &int;e&sup2;&#7493;dx</div>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>सावधानी</strong>
+        <ul>
+          <li>कोटि और घात अलग &mdash; पहले समीकरण को बहुपदीय रूप में लिखें।</li>
+          <li>IF का मान केवल P पर निर्भर है।</li>
+          <li>हल में एक ही स्वेच्छ अचर रखें।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch10">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">10</div><div>
+      <h2>सदिश बीजगणित</h2>
+      <p>इकाई IV &middot; 14 अंक (अध्याय 10&ndash;11)</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">अदिश गुणन</span><span class="tag">सदिश गुणन</span><span class="tag tag--ochre">क्षेत्रफल</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>मुख्य सूत्र</h3>
+        <div class="f"><b>|a| = &radic;(x&sup2; + y&sup2; + z&sup2;)</b> &nbsp;|&nbsp; इकाई सदिश <b>&acirc; = a/|a|</b></div>
+        <div class="f"><b>a&middot;b = |a||b|cos&theta; = x&#8321;x&#8322; + y&#8321;y&#8322; + z&#8321;z&#8322;</b></div>
+        <div class="f">a पर b का प्रक्षेप = <b>(a&middot;b)/|b|</b></div>
+        <div class="f"><b>|a&times;b| = |a||b|sin&theta;</b></div>
+        <div class="f">a&middot;b = 0 &rArr; लम्बवत &nbsp;|&nbsp; a&times;b = 0 &rArr; समांतर</div>
+      </div>
+
+      <div class="card card--sage">
+        <h3>क्षेत्रफल व दिशा</h3>
+        <div class="f">त्रिभुज = <b>&frac12;|a&times;b|</b> &nbsp;|&nbsp; समांतर चतुर्भुज = <b>|a&times;b|</b></div>
+        <div class="f">दिक्-कोसाइन: <b>l&sup2; + m&sup2; + n&sup2; = 1</b></div>
+        <div class="f">l = x/|a|, m = y/|a|, n = z/|a|</div>
+        <div class="f">a&times;b = सारणिक रूप (i, j, k पंक्ति में)</div>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>गुण</h3>
+        <div class="f">a&middot;b = b&middot;a &nbsp;|&nbsp; a&times;b = &minus;(b&times;a)</div>
+        <div class="f">a&middot;a = |a|&sup2;</div>
+        <div class="f">तीन बिंदु संरेख &hArr; AB&times;AC = 0</div>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>सावधानी</strong>
+        <ul>
+          <li>अदिश गुणनफल अदिश है, सदिश गुणनफल सदिश।</li>
+          <li>क्षेत्रफल में &frac12; त्रिभुज के लिए ही।</li>
+          <li>प्रक्षेप में |b| से भाग दें, |a| से नहीं।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch11">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">11</div><div>
+      <h2>त्रिविम ज्यामिति</h2>
+      <p>इकाई IV &middot; 14 अंक</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">रेखा</span><span class="tag">कोण</span><span class="tag tag--ochre">न्यूनतम दूरी</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>रेखा के सूत्र</h3>
+        <div class="f">सदिश रूप: <b>r = a + &lambda;b</b></div>
+        <div class="f">कार्तीय: <b>(x&minus;x&#8321;)/l = (y&minus;y&#8321;)/m = (z&minus;z&#8321;)/n</b></div>
+        <div class="f">दो बिंदुओं से: <b>(x&minus;x&#8321;)/(x&#8322;&minus;x&#8321;) = ...</b></div>
+        <div class="f">दो रेखाओं के बीच कोण: <b>cos&theta; = |b&#8321;&middot;b&#8322;|/(|b&#8321;||b&#8322;|)</b></div>
+      </div>
+
+      <div class="card card--sage">
+        <h3>न्यूनतम दूरी</h3>
+        <div class="f">तिर्यक रेखाएँ: <b>d = |(a&#8322;&minus;a&#8321;)&middot;(b&#8321;&times;b&#8322;)| / |b&#8321;&times;b&#8322;|</b></div>
+        <div class="f">समांतर रेखाएँ: <b>d = |(a&#8322;&minus;a&#8321;)&times;b| / |b|</b></div>
+        <div class="f">लम्बवत होने पर: b&#8321;&middot;b&#8322; = 0</div>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>पाठ्यक्रम की सीमा</h3>
+        <ul>
+          <li>2026-27 में तल (plane) का समीकरण नहीं है &mdash; केवल रेखा।</li>
+          <li>दिक्-अनुपात और दिक्-कोसाइन दोनों जानें।</li>
+        </ul>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>सावधानी</strong>
+        <ul>
+          <li>कोण में निरपेक्ष मान लें &mdash; कोण न्यून कोण होता है।</li>
+          <li>तिर्यक और समांतर रेखाओं के सूत्र अलग हैं।</li>
+          <li>दिक्-अनुपात को इकाई सदिश में बदलना न भूलें।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch12">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">12</div><div>
+      <h2>रैखिक प्रोग्रामन</h2>
+      <p>इकाई V &middot; 5 अंक</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">उद्देश्य फलन</span><span class="tag">व्यवरोध</span><span class="tag tag--ochre">कोनीय बिंदु</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>मुख्य सूत्र</h3>
+        <div class="f"><b>Z = ax + by</b> (उद्देश्य फलन &mdash; अधिकतम या न्यूनतम)</div>
+        <div class="f">व्यवरोध: <b>a&#8321;x + b&#8321;y &le; c&#8321;</b>, x &ge; 0, y &ge; 0</div>
+        <div class="f"><b>कोनीय बिंदु विधि:</b> सुसंगत क्षेत्र के कोनों पर Z का मान निकालें</div>
+        <div class="f">इष्टतम मान सदैव कोनीय बिंदु पर मिलता है</div>
+      </div>
+
+      <div class="card card--sage">
+        <h3>चार चरण</h3>
+        <div class="f">1. असमिकाओं को समीकरण बनाकर रेखाएँ खींचें</div>
+        <div class="f">2. सुसंगत क्षेत्र छायांकित करें</div>
+        <div class="f">3. कोनीय बिंदुओं के निर्देशांक निकालें</div>
+        <div class="f">4. Z का मान रखकर इष्टतम चुनें</div>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>क्षेत्र के प्रकार</h3>
+        <div class="f">परिबद्ध क्षेत्र &rarr; अधिकतम व न्यूनतम दोनों संभव</div>
+        <div class="f">अपरिबद्ध क्षेत्र &rarr; जाँच आवश्यक</div>
+        <div class="f">मूल बिंदु (0,0) से जाँच करें कि कौन-सा पक्ष सुसंगत है</div>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>सावधानी</strong>
+        <ul>
+          <li>अक्षों की असमिकाएँ (x &ge; 0, y &ge; 0) न भूलें।</li>
+          <li>कोनीय बिंदु की जाँच के बाद ही उत्तर लिखें।</li>
+          <li>इकाई व संदर्भ (लाभ, लागत) उत्तर में लिखें।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch13">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">13</div><div>
+      <h2>प्रायिकता</h2>
+      <p>इकाई VI &middot; 8 अंक</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">सप्रतिबंध</span><span class="tag">गुणन प्रमेय</span><span class="tag tag--ochre">बेज़ प्रमेय</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>मुख्य सूत्र</h3>
+        <div class="f"><b>P(A|B) = P(A&cap;B)/P(B)</b>, P(B) &gt; 0</div>
+        <div class="f"><b>P(A&cap;B) = P(B)P(A|B) = P(A)P(B|A)</b></div>
+        <div class="f">स्वतंत्र: <b>P(A&cap;B) = P(A)P(B)</b></div>
+        <div class="f"><b>P(A&cup;B) = P(A) + P(B) &minus; P(A&cap;B)</b></div>
+        <div class="f"><b>P(A&#8242;|B) = 1 &minus; P(A|B)</b></div>
+      </div>
+
+      <div class="card card--sage">
+        <h3>पूर्ण प्रायिकता व बेज़</h3>
+        <div class="f"><b>P(A) = &Sigma; P(E&#7522;) P(A|E&#7522;)</b></div>
+        <div class="f"><b>P(E&#7522;|A) = P(E&#7522;)P(A|E&#7522;) / &Sigma;P(E&#7522;)P(A|E&#7522;)</b></div>
+        <div class="f">E&#8321;, E&#8322;, ... परस्पर अपवर्जी व पूर्ण होने चाहिए</div>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>उत्तर का ढाँचा</h3>
+        <div class="f">बेज़ में: घटनाएँ परिभाषित करें &rarr; वृक्ष चित्र &rarr; सूत्र &rarr; मान</div>
+        <ul>
+          <li>अंश-हर अलग-अलग लिखें &mdash; आंशिक अंक मिलते हैं।</li>
+        </ul>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>सावधानी</strong>
+        <ul>
+          <li>सप्रतिबंध और स्वतंत्र में भ्रम न करें।</li>
+          <li>बेज़ प्रमेय में हर पद का योग लिखें।</li>
+          <li>प्रायिकता 0 से 1 के बीच ही रहती है &mdash; जाँचें।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch14">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">14</div><div>
+      <h2>एक नज़र में &mdash; सभी सूत्र</h2>
+      <p>अंतिम पाँच मिनट</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">सूत्र</span><span class="tag">अंक</span><span class="tag tag--ochre">जाँच</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>अंकों का ढाँचा</h3>
+        <div class="f">संबंध व फलन = 8 &nbsp;|&nbsp; बीजगणित (आव्यूह + सारणिक) = 10</div>
+        <div class="f">कलन (5&ndash;9) = 35 &nbsp;|&nbsp; सदिश + त्रिविम = 14</div>
+        <div class="f">रैखिक प्रोग्रामन = 5 &nbsp;|&nbsp; प्रायिकता = 8</div>
+        <div class="f"><b>कुल 80 अंक, 3 घंटे</b></div>
+      </div>
+
+      <div class="card card--sage">
+        <h3>सबसे उपयोगी पाँच</h3>
+        <div class="f">A&#8315;&#185; = adj A / |A|</div>
+        <div class="f">&int;0&rarr;a f(x)dx = &int;0&rarr;a f(a&minus;x)dx</div>
+        <div class="f">dy/dx + Py = Q &rarr; IF = e^&int;P dx</div>
+        <div class="f">|a&times;b| = |a||b|sin&theta;</div>
+        <div class="f">P(A|B) = P(A&cap;B)/P(B)</div>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>सावधानी</strong>
+        <ul>
+          <li>हर उत्तर में सूत्र लिखें &mdash; अंक सूत्र पर हैं।</li>
+          <li>अनिश्चित समाकल में + C, सारणिक में |A| &ne; 0 &mdash; जाँचें।</li>
+          <li>LPP और प्रायिकता से शुरुआत करें &mdash; पक्के अंक।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>सीबीएसई कक्षा 12 गणित (041), सत्र 2026-27 के लिए सूत्र-पत्रक: संबंध व फलन, प्रतिलोम त्रिकोणमिति, आव्यूह, सारणिक, सांतत्य व अवकलनीयता, अवकलन के अनुप्रयोग, समाकलन, निश्चित समाकल व क्षेत्रफल, अवकल समीकरण, सदिश बीजगणित, त्रिविम ज्यामिति, रैखिक प्रोग्रामन तथा प्रायिकता &mdash; सभी मुख्य सूत्रों के साथ।</p>
+  </div>
+</footer>
+
+</main>
+</body>
+</html>
