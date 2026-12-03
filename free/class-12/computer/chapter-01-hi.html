@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>कक्षा 12 कंप्यूटर विज्ञान - सभी अध्यायों का एक पृष्ठ पुनरावृत्ति चार्ट</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:ital@0;1&family=Mukta:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+:root{
+  --bg:#f5f7f4;
+  --bg2:#e9ede7;
+  --surface:#ffffff;
+  --surface2:#eef2ec;
+  --ink:#16211c;
+  --dim:#5c6b62;
+  --line:rgba(22,33,28,.14);
+  --clay:#17614f;
+  --clay-dim:#e2efea;
+  --sage:#a4610c;
+  --sage-dim:#f8eedc;
+  --ochre:#2b4c7e;
+  --ochre-dim:#e6ecf6;
+  --code-bg:#1b2722;
+  --code-fg:#dbe7de;
+  --serif:'Tiro Devanagari Hindi', Georgia, serif;
+  --sans:'Mukta', 'Nirmala UI', sans-serif;
+  --mono:'JetBrains Mono', ui-monospace, monospace;
+}
+body{
+  margin:0;
+  background:
+    radial-gradient(1000px 480px at 8% -6%, #fbfdf8 0%, rgba(251,253,248,0) 70%),
+    radial-gradient(900px 460px at 94% 2%, #eaeFE6 0%, rgba(234,239,230,0) 64%),
+    var(--bg);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+
+.hero{padding:64px 0 36px;border-bottom:1px solid var(--line)}
+.eyebrow{font-family:var(--mono);font-size:.71rem;letter-spacing:.18em;text-transform:uppercase;color:var(--clay);margin:0 0 16px}
+h1{font-family:var(--serif);font-weight:600;font-size:clamp(2rem,5vw,3.4rem);line-height:1.1;margin:0 0 18px;letter-spacing:-.02em}
+h1 em{font-style:normal;color:var(--sage)}
+.lead{font-size:1.05rem;color:var(--dim);max-width:64ch;margin:0 0 26px}
+.meta{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-family:var(--mono);font-size:.71rem;letter-spacing:.03em;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--dim)}
+.chip b{color:var(--ink);font-weight:600}
+
+nav.toc{position:sticky;top:0;z-index:30;background:rgba(245,247,244,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav.toc .wrap{display:flex;gap:4px;overflow-x:auto;padding:10px 24px;scrollbar-width:thin}
+nav.toc a{flex:0 0 auto;font-size:.82rem;text-decoration:none;color:var(--dim);padding:6px 10px;border-radius:8px;white-space:nowrap;border:1px solid transparent}
+nav.toc a:hover{background:var(--surface);color:var(--ink);border-color:var(--line)}
+nav.toc a b{font-family:var(--mono);font-size:.68rem;color:var(--clay);margin-right:6px;font-weight:500}
+
+.chapter{padding:56px 0 12px;scroll-margin-top:62px;border-bottom:1px solid var(--line)}
+.chapter:last-of-type{border-bottom:0}
+.chead{display:flex;gap:18px;align-items:flex-start;margin-bottom:10px}
+.cnum{font-family:var(--mono);font-size:.85rem;font-weight:500;line-height:1.5;color:var(--clay);background:var(--clay-dim);border:1px solid rgba(23,97,79,.22);border-radius:6px;padding:3px 8px;flex:0 0 auto;margin-top:6px}
+.chead h2{font-family:var(--serif);font-weight:600;font-size:clamp(1.35rem,2.6vw,1.95rem);margin:0 0 8px;line-height:1.24}
+.chead p{margin:0;color:var(--dim);font-size:.93rem}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0 26px}
+.tag{font-family:var(--mono);font-size:.67rem;letter-spacing:.07em;text-transform:uppercase;padding:4px 10px;border-radius:5px;background:var(--sage-dim);color:var(--sage);border:1px solid rgba(164,97,12,.2)}
+.tag--clay{background:var(--clay-dim);color:var(--clay);border-color:rgba(23,97,79,.2)}
+.tag--ochre{background:var(--ochre-dim);color:var(--ochre);border-color:rgba(43,76,126,.18)}
+
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.grid > .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px 20px;min-width:0;box-shadow:0 1px 0 rgba(22,33,28,.04)}
+.card--wide{grid-column:1/-1}
+.card h3{font-family:var(--mono);font-size:.71rem;letter-spacing:.13em;text-transform:uppercase;color:var(--dim);margin:0 0 14px;display:flex;align-items:center;gap:8px;font-weight:500}
+.card h3::before{content:"";width:6px;height:6px;border-radius:1px;background:var(--clay);flex:0 0 auto}
+.card--sage h3::before{background:var(--sage)}
+.card--ochre h3::before{background:var(--ochre)}
+ul{margin:0;padding-left:1.1em}
+li{margin:0 0 7px}
+li:last-child{margin-bottom:0}
+li::marker{color:var(--clay)}
+.card b{font-weight:600}
+
+.t{width:100%;border-collapse:collapse;font-size:.89rem;margin:0}
+.t th{font-family:var(--mono);font-size:.65rem;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);text-align:left;padding:0 9px 7px;border-bottom:1px solid var(--line);font-weight:500;vertical-align:bottom}
+.t td{padding:8px 9px;border-bottom:1px dashed var(--line);vertical-align:top;overflow-wrap:break-word}
+.t tr:last-child td{border-bottom:0}
+.t th:first-child,.t td:first-child{padding-left:0}
+.t th:last-child,.t td:last-child{padding-right:0}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+
+.f{font-family:var(--mono);font-size:.8rem;line-height:1.6;background:var(--surface2);border-left:3px solid var(--sage);padding:9px 12px;border-radius:0 7px 7px 0;margin:0 0 10px;overflow-wrap:anywhere}
+.f:last-child{margin-bottom:0}
+
+pre.code{
+  font-family:var(--mono);
+  font-size:.79rem;
+  line-height:1.65;
+  background:var(--code-bg);
+  color:var(--code-fg);
+  border-radius:10px;
+  padding:14px 16px;
+  margin:0 0 12px;
+  overflow-x:auto;
+  white-space:pre;
+  border:1px solid rgba(255,255,255,.06);
+}
+pre.code:last-child{margin-bottom:0}
+code{font-family:var(--mono);font-size:.87em;background:var(--surface2);padding:1px 5px;border-radius:4px;border:1px solid rgba(22,33,28,.07)}
+
+.trap{background:var(--sage-dim);border:1px solid rgba(164,97,12,.22);border-radius:12px;padding:16px 20px 18px}
+.trap strong{font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--sage);display:block;margin-bottom:10px;font-weight:500}
+.trap li::marker{color:var(--sage)}
+
+footer{padding:46px 0 76px;color:var(--dim);font-size:.86rem}
+footer p{margin:0;max-width:82ch}
+
+@media (max-width:820px){
+  .grid,.grid > .grid{grid-template-columns:1fr}
+  .chead{gap:12px}
+  .hero{padding:44px 0 28px}
+  pre.code{font-size:.74rem}
+}
+@media print{
+  body{background:#fff}
+  nav.toc{display:none}
+  .chapter{break-before:page;padding-top:0;border-bottom:0}
+  .card,.trap{break-inside:avoid;box-shadow:none}
+  pre.code{background:#f2f4f1;color:#16211c;border:1px solid #cfd8d1}
+  .hero{padding-top:0}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">सीबीएसई &middot; कक्षा 12 &middot; कंप्यूटर विज्ञान (083) &middot; 2026-27</p>
+    <h1>एक पृष्ठ पुनरावृत्ति चार्ट<br><em>हर अध्याय, हर सिंटैक्स</em></h1>
+    <p class="lead">फलन, अपवाद, तीन तरह की फ़ाइलें, स्टैक, नेटवर्क, SQL और पायथन कनेक्टिविटी &mdash; एक ही स्क्रॉल होने वाले पृष्ठ पर। इस विषय में अंक ठीक सिंटैक्स पर मिलते हैं: विधि का नाम, फ़ाइल का मोड और छूटा हुआ एक कोट ही अंक तय करता है।</p>
+    <div class="meta">
+      <span class="chip">इकाई 1 &middot; <b>40 अंक</b> &middot; पायथन</span>
+      <span class="chip">इकाई 2 &middot; <b>10 अंक</b> &middot; नेटवर्क</span>
+      <span class="chip">इकाई 3 &middot; <b>20 अंक</b> &middot; डेटाबेस</span>
+      <span class="chip">सिद्धांत <b>70</b> + प्रायोगिक <b>30</b></span>
+    </div>
+  </div>
+</header>
+
+<nav class="toc"><div class="wrap"><a href="#ch1"><b>1</b>फलन</a>
+<a href="#ch2"><b>2</b>अपवाद हैंडलिंग</a>
+<a href="#ch3"><b>3</b>पाठ फ़ाइल</a>
+<a href="#ch4"><b>4</b>बाइनरी फ़ाइल</a>
+<a href="#ch5"><b>5</b>CSV फ़ाइल</a>
+<a href="#ch6"><b>6</b>स्टैक</a>
+<a href="#ch7"><b>7</b>नेटवर्क: मूल</a>
+<a href="#ch8"><b>8</b>नेटवर्क: प्रकार व वेब</a>
+<a href="#ch9"><b>9</b>डेटाबेस व कुंजियाँ</a>
+<a href="#ch10"><b>10</b>SQL: DDL व DML</a>
+<a href="#ch11"><b>11</b>SQL: समूह व जॉइन</a>
+<a href="#ch12"><b>12</b>पायथन + SQL</a>
+<a href="#ch13"><b>13</b>प्रश्नपत्र व प्रायोगिक</a></div></nav>
+<main>
+
+<section class="chapter" id="ch1">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">01</div><div>
+      <h2>पायथन में फलन</h2>
+      <p>इकाई 1 &middot; प्रश्नपत्र के हर प्रोग्राम का आधार</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">उपयोगकर्ता-परिभाषित फलन</span><span class="tag">आर्ग्युमेंट व स्कोप</span><span class="tag tag--ochre">वापसी मान</span></div>
+    <div class="grid">
+
+      <div class="card">
+        <h3>तीन तरह के फलन</h3>
+        <table class="t">
+          <tr><th>प्रकार</th><th>उदाहरण</th></tr>
+          <tr><td>अंतर्निहित</td><td><code>len()</code>, <code>input()</code>, <code>print()</code>, <code>max()</code></td></tr>
+          <tr><td>मॉड्यूल से</td><td><code>math.sqrt()</code>, <code>random.randint()</code>, <code>pickle.dump()</code></td></tr>
+          <tr><td>उपयोगकर्ता-परिभाषित</td><td>प्रोग्रामर द्वारा <code>def</code> से लिखा गया</td></tr>
+        </table>
+        <p class="f">फलन कोड का नामित खंड है जो केवल बुलाने पर चलता है &mdash; दोहराव हटाता है और परीक्षण आसान करता है।</p>
+      </div>
+
+      <div class="card card--sage">
+        <h3>सिंटैक्स</h3>
+        <pre class="code">def area(r, pi=3.14):
+    a = pi * r * r
+    return a
+
+print(area(5))          # 78.5
+print(area(5, 3.1416))  # डिफ़ॉल्ट बदला</pre>
+        <ul>
+          <li><code>def नाम(पैरामीटर):</code> और उसके बाद इंडेंटेड बॉडी।</li>
+          <li><code>return</code> मान वापस भेजता है; न लिखें तो फलन <code>None</code> देता है।</li>
+          <li>फलन एक से अधिक मान लौटा सकता है &mdash; पायथन उन्हें टपल में पैक करता है।</li>
+        </ul>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>आर्ग्युमेंट और पैरामीटर</h3>
+        <table class="t">
+          <tr><th>शब्द</th><th>अर्थ</th></tr>
+          <tr><td>स्थितिगत</td><td>क्रम से मिलते हैं: <code>f(10, 20)</code></td></tr>
+          <tr><td>डिफ़ॉल्ट</td><td>मान न देने पर लागू: <code>def f(a, b=5)</code></td></tr>
+          <tr><td>कीवर्ड</td><td>नाम से दिए जाते हैं: <code>f(b=2, a=1)</code></td></tr>
+        </table>
+        <p class="f">डिफ़ॉल्ट पैरामीटर सदैव <b>बाद</b> में लिखें, वरना SyntaxError आता है।</p>
+      </div>
+
+      <div class="card">
+        <h3>चर का स्कोप</h3>
+        <ul>
+          <li><b>स्थानीय:</b> फलन के भीतर बनता है और उसके साथ समाप्त होता है।</li>
+          <li><b>वैश्विक:</b> बाहर बनता है, हर जगह दिखता है &mdash; पर फलन के भीतर केवल पढ़ा जा सकता है।</li>
+          <li>वैश्विक चर बदलना हो तो पहले <code>global x</code> लिखें।</li>
+          <li>पायथन संदर्भ भेजता है: फलन में बदली सूची बदली रहती है, पूर्णांक नहीं।</li>
+        </ul>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>परीक्षा में सावधानी</strong>
+        <ul>
+          <li>प्रश्न में <b>return</b> माँगा हो और आप <code>print</code> लिख दें &mdash; निर्देश ध्यान से पढ़ें।</li>
+          <li>पायथन में इंडेंटेशन सिंटैक्स है; चार स्पेस छूटना त्रुटि है, केवल शैली नहीं।</li>
+          <li>चर का नाम कीवर्ड या अंतर्निहित नाम जैसे <code>list</code>, <code>sum</code> न रखें।</li>
+          <li>आउटपुट वाले प्रश्नों में लिखने से पहले पंक्ति-दर-पंक्ति क्रम ट्रेस करें।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch2">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">02</div><div>
+      <h2>अपवाद हैंडलिंग</h2>
+      <p>इकाई 1 &middot; try, except, else, finally, raise</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">try-except-finally</span><span class="tag">अंतर्निहित अपवाद</span><span class="tag tag--ochre">आउटपुट प्रश्न</span></div>
+    <div class="grid">
+
+      <div class="card">
+        <h3>अपवाद संभालना क्यों</h3>
+        <ul>
+          <li><b>त्रुटि</b> प्रोग्राम रोक देती है; <b>अपवाद</b> रनटाइम त्रुटि है जिसे पकड़ा जा सकता है।</li>
+          <li>हैंडलिंग से प्रोग्राम चलता रहता है और ट्रेसबैक के बजाय साफ संदेश मिलता है।</li>
+          <li>सिंटैक्स त्रुटि हैंडल नहीं होती &mdash; वह चलने से पहले ही पकड़ी जाती है।</li>
+        </ul>
+      </div>
+
+      <div class="card card--sage">
+        <h3>पूरा ब्लॉक</h3>
+        <pre class="code">try:
+    n = int(input("Number: "))
+    r = 100 / n
+except ZeroDivisionError:
+    print("Cannot divide by zero")
+except ValueError:
+    print("Not a number")
+else:
+    print("Result", r)
+finally:
+    print("Done")</pre>
+        <p class="f">क्रम: <b>try</b> &rarr; <b>except</b> (केवल त्रुटि पर) &rarr; <b>else</b> (केवल त्रुटि न हो तो) &rarr; <b>finally</b> (सदैव)।</p>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>नाम से याद रखने योग्य अपवाद</h3>
+        <table class="t">
+          <tr><th>अपवाद</th><th>कब आता है</th></tr>
+          <tr><td>ZeroDivisionError</td><td>शून्य से भाग</td></tr>
+          <tr><td>ValueError</td><td>सही प्रकार, गलत मान &mdash; <code>int("abc")</code></td></tr>
+          <tr><td>TypeError</td><td>गलत प्रकार &mdash; <code>"a" + 1</code></td></tr>
+          <tr><td>NameError</td><td>चर बनने से पहले प्रयोग</td></tr>
+          <tr><td>IndexError</td><td>सूची का सूचकांक सीमा से बाहर</td></tr>
+          <tr><td>KeyError</td><td>डिक्शनरी में कुंजी नहीं</td></tr>
+          <tr><td>FileNotFoundError</td><td>न होने वाली फ़ाइल खोलना</td></tr>
+          <tr><td>EOFError</td><td><code>input()</code> को फ़ाइल का अंत मिलना</td></tr>
+        </table>
+      </div>
+
+      <div class="card">
+        <h3>raise और अपने संदेश</h3>
+        <pre class="code">age = int(input("Age: "))
+if age &lt; 0:
+    raise ValueError("Age cannot be negative")</pre>
+        <ul>
+          <li><code>raise</code> जानबूझकर अपवाद बनाता है।</li>
+          <li><code>except Exception as e:</code> फिर <code>print(e)</code> से संदेश दिखता है।</li>
+          <li>खाली <code>except:</code> सब पकड़ लेता है &mdash; मान्य है, पर उत्तर में अपवाद का नाम लिखें।</li>
+        </ul>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>परीक्षा में सावधानी</strong>
+        <ul>
+          <li><code>else</code> तभी चलता है जब <b>कोई</b> अपवाद न आए; <code>finally</code> सदैव, <code>return</code> के बाद भी।</li>
+          <li>आउटपुट प्रश्नों में याद रखें कि except ब्लॉक के बाद प्रोग्राम चलता रहता है।</li>
+          <li><code>ValueError</code> गलत मान के लिए, <code>TypeError</code> गलत प्रकार के लिए &mdash; दोनों न बदलें।</li>
+          <li>एक <code>try</code> के कई <code>except</code> हो सकते हैं; केवल मेल खाने वाला चलता है।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch3">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">03</div><div>
+      <h2>पाठ फ़ाइल (टेक्स्ट फ़ाइल)</h2>
+      <p>इकाई 1 &middot; मोड, पढ़ना-लिखना, seek व tell</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">r, w, a, r+, w+, a+</span><span class="tag">read / write परिवार</span><span class="tag tag--ochre">seek व tell</span></div>
+    <div class="grid">
+
+      <div class="card">
+        <h3>मोड &mdash; यह तालिका रट लें</h3>
+        <table class="t">
+          <tr><th>मोड</th><th>व्यवहार</th></tr>
+          <tr><td><code>r</code></td><td>केवल पढ़ना; फ़ाइल न हो तो त्रुटि</td></tr>
+          <tr><td><code>w</code></td><td>लिखना; फ़ाइल बनती है, पुरानी सामग्री <b>मिट</b> जाती है</td></tr>
+          <tr><td><code>a</code></td><td>अंत में जोड़ना; फ़ाइल न हो तो बनती है</td></tr>
+          <tr><td><code>r+</code></td><td>पढ़ना-लिखना; फ़ाइल होनी चाहिए; लेखन शुरू से</td></tr>
+          <tr><td><code>w+</code></td><td>पढ़ना-लिखना; पुरानी सामग्री मिटती है</td></tr>
+          <tr><td><code>a+</code></td><td>पढ़ना-जोड़ना; लेखन सदैव अंत में</td></tr>
+        </table>
+      </div>
+
+      <div class="card card--sage">
+        <h3>लिखना और पढ़ना</h3>
+        <pre class="code">f = open("data.txt", "w")
+f.write("Line one\n")
+f.writelines(["A\n", "B\n"])
+f.close()
+
+with open("data.txt", "r") as f:
+    print(f.read())      # पूरी फ़ाइल
+    f.seek(0)
+    print(f.readline())  # एक पंक्ति
+    f.seek(0)
+    print(f.readlines()) # पंक्तियों की सूची</pre>
+        <p class="f"><code>with</code> फ़ाइल स्वयं बंद कर देता है &mdash; सबसे सुरक्षित तरीका, और प्रायः एक अंक का।</p>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>seek() और tell()</h3>
+        <ul>
+          <li><code>tell()</code> वर्तमान बाइट स्थिति देता है।</li>
+          <li><code>seek(n)</code> n बाइट पर ले जाता है; <code>seek(0)</code> शुरू में।</li>
+          <li>स्थिति <b>बाइट</b> में होती है, अक्षरों में नहीं &mdash; नई पंक्ति भी गिनी जाती है।</li>
+          <li>पूरी फ़ाइल पढ़ने के बाद सूचक अंत में होता है &mdash; दोबारा पढ़ने से पहले seek करें।</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>प्रश्नों के सामान्य ढाँचे</h3>
+        <ul>
+          <li>पंक्तियाँ, शब्द या अक्षर गिनना &mdash; <code>readlines()</code> से लूप।</li>
+          <li>शब्द खोजकर पंक्ति छापना &mdash; <code>if word in line</code>।</li>
+          <li>स्वर या बड़े अक्षर नई फ़ाइल में लिखना &mdash; दो फ़ाइलें खोलें।</li>
+          <li>प्रति पंक्ति एक रिकॉर्ड, कॉमा से अलग &mdash; पढ़कर विभाजित करें।</li>
+        </ul>
+        <p class="f">तुलना या छापने से पहले पंक्ति पर <code>strip()</code> अवश्य लगाएँ।</p>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>परीक्षा में सावधानी</strong>
+        <ul>
+          <li>मोड <code>w</code> पुरानी फ़ाइल नष्ट कर देता है &mdash; उत्तर में यह चुपचाप हुई बड़ी भूल है।</li>
+          <li><code>write()</code> <b>स्ट्रिंग</b> लेता है; संख्या बिना <code>str()</code> लिखने पर TypeError।</li>
+          <li><code>readlines()</code> की सूची में <code>\n</code> जुड़ा रहता है।</li>
+          <li><code>close()</code> या <code>with</code> भूलने पर वास्तविक प्रोग्राम में डेटा खो जाता है।</li>
+          <li>सापेक्ष पथ <code>"data.txt"</code>, निरपेक्ष पथ <code>"C:/school/data.txt"</code>।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch4">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">04</div><div>
+      <h2>बाइनरी फ़ाइल और pickle मॉड्यूल</h2>
+      <p>इकाई 1 &middot; rb, wb, ab और dump / load</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">pickle.dump / load</span><span class="tag">सूची या डिक्शनरी रिकॉर्ड</span><span class="tag tag--ochre">खोज व अद्यतन</span></div>
+    <div class="grid">
+
+      <div class="card">
+        <h3>बाइनरी फ़ाइल क्यों</h3>
+        <ul>
+          <li>पायथन ऑब्जेक्ट (सूची, डिक्शनरी) जैसे हैं वैसे ही संग्रहित होते हैं &mdash; टेक्स्ट में बदलने की ज़रूरत नहीं।</li>
+          <li>तेज़ और कम जगह लेने वाली; छात्र-रिकॉर्ड जैसे डेटा के लिए उपयुक्त।</li>
+          <li>मोड में <b>b</b> जोड़ें: <code>rb</code>, <code>wb</code>, <code>ab</code>, <code>rb+</code>, <code>wb+</code>, <code>ab+</code>।</li>
+          <li>बाइनरी फ़ाइल टेक्स्ट एडिटर में नहीं पढ़ी जा सकती &mdash; केवल pickle से।</li>
+        </ul>
+      </div>
+
+      <div class="card card--sage">
+        <h3>लिखना और पढ़ना</h3>
+        <pre class="code">import pickle
+
+f = open("stu.dat", "wb")
+pickle.dump([1, "Aman", 92], f)
+pickle.dump([2, "Bina", 88], f)
+f.close()
+
+f = open("stu.dat", "rb")
+while True:
+    try:
+        rec = pickle.load(f)
+        print(rec)
+    except EOFError:
+        break
+f.close()</pre>
+        <p class="f"><code>dump()</code> एक ऑब्जेक्ट लिखता है; <code>load()</code> एक बार में एक पढ़ता है और अंत में <b>EOFError</b> देता है।</p>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>खोज, जोड़ना और अद्यतन</h3>
+        <table class="t">
+          <tr><th>कार्य</th><th>तरीका</th></tr>
+          <tr><td>रिकॉर्ड जोड़ना</td><td><code>ab</code> में खोलकर <code>dump()</code></td></tr>
+          <tr><td>खोजना</td><td><code>rb</code> में खोलें, लूप में load करें, फ़ील्ड मिलाएँ</td></tr>
+          <tr><td>अद्यतन करना</td><td>सभी रिकॉर्ड सूची में पढ़ें, एक बदलें, पूरी फ़ाइल <code>wb</code> में फिर लिखें</td></tr>
+          <tr><td>हटाना</td><td>अद्यतन जैसा ही, हटाने वाला रिकॉर्ड छोड़कर</td></tr>
+        </table>
+        <p class="f">बाइनरी फ़ाइल में जगह-जगह संपादन कठिन है &mdash; मानक उत्तर "पढ़ो, बदलो, फिर लिखो" है।</p>
+      </div>
+
+      <div class="card">
+        <h3>रिकॉर्ड का सामान्य स्वरूप</h3>
+        <pre class="code"># सूची के रूप में रिकॉर्ड
+[101, "Riya", 91.5]
+
+# डिक्शनरी के रूप में रिकॉर्ड
+{"roll": 101, "name": "Riya", "marks": 91.5}</pre>
+        <ul>
+          <li>फ़ील्ड की स्थिति एक जैसी रखें: rec[0] रोल, rec[1] नाम।</li>
+          <li>अद्यतन में <b>सभी</b> रिकॉर्ड वापस लिखें, केवल बदला हुआ नहीं।</li>
+        </ul>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>परीक्षा में सावधानी</strong>
+        <ul>
+          <li>मोड मिलाना &mdash; <code>ab</code> की जगह <code>wb</code> लिखने पर फ़ाइल मिट जाती है।</li>
+          <li><code>load()</code> के साथ <code>EOFError</code> का लूप ज़रूरी है, वरना अंत में प्रोग्राम रुक जाता है।</li>
+          <li>बाइनरी फ़ाइल टेक्स्ट मोड में न खोलें; pickle डेटा पठनीय टेक्स्ट नहीं है।</li>
+          <li><code>dump()</code> या <code>load()</code> से पहले <code>import pickle</code> लिखें।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch5">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">05</div><div>
+      <h2>CSV फ़ाइल</h2>
+      <p>इकाई 1 &middot; csv मॉड्यूल, reader और writer</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">csv.reader / writer</span><span class="tag">writerow व writerows</span><span class="tag tag--ochre">newline=''</span></div>
+    <div class="grid">
+
+      <div class="card">
+        <h3>CSV लिखना</h3>
+        <pre class="code">import csv
+
+f = open("data.csv", "w", newline="")
+w = csv.writer(f)
+w.writerow(["Roll", "Name", "Marks"])
+w.writerows([[1, "Aman", 92], [2, "Bina", 88]])
+f.close()</pre>
+        <p class="f"><code>newline=""</code> हर पंक्ति के बाद खाली पंक्ति रोकता है &mdash; पसंदीदा एक-अंकीय प्रश्न।</p>
+      </div>
+
+      <div class="card card--sage">
+        <h3>CSV पढ़ना</h3>
+        <pre class="code">import csv
+
+f = open("data.csv", "r")
+r = csv.reader(f)
+for row in r:
+    print(row)   # हर पंक्ति स्ट्रिंग की सूची
+f.close()</pre>
+        <ul>
+          <li>हर फ़ील्ड <b>स्ट्रिंग</b> के रूप में आता है; गणना से पहले <code>int()</code> या <code>float()</code> करें।</li>
+          <li>पहली पंक्ति प्रायः शीर्षक होती है &mdash; <code>next(r)</code> से छोड़ें।</li>
+        </ul>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>CSV बनाम टेक्स्ट बनाम बाइनरी</h3>
+        <table class="t">
+          <tr><th>प्रकार</th><th>उपयोग</th></tr>
+          <tr><td>पाठ</td><td>साधारण पठनीय अक्षर, प्रति पंक्ति एक रिकॉर्ड</td></tr>
+          <tr><td>बाइनरी</td><td>pickle से पायथन ऑब्जेक्ट; छोटा, पर पठनीय नहीं</td></tr>
+          <tr><td>CSV</td><td>सारणीबद्ध डेटा, फ़ील्ड के बीच कॉमा; Excel में खुलता है</td></tr>
+        </table>
+      </div>
+
+      <div class="card">
+        <h3>सामान्य कार्य</h3>
+        <ul>
+          <li>80 से अधिक अंक वाली पंक्तियाँ छापना।</li>
+          <li>संख्याओं में बदलकर टॉपर निकालना।</li>
+          <li>चुने हुए स्तंभ नई CSV फ़ाइल में लिखना।</li>
+          <li>शीर्षक छोड़कर रिकॉर्ड गिनना।</li>
+        </ul>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>परीक्षा में सावधानी</strong>
+        <ul>
+          <li><code>import csv</code> भूलना &mdash; पहली कॉल पर ही प्रोग्राम रुक जाता है।</li>
+          <li><code>writerow()</code> एक पंक्ति, <code>writerows()</code> पंक्तियों की सूची लिखता है।</li>
+          <li>बिना रूपांतरण CSV फ़ील्ड पर गणित करने से TypeError आता है।</li>
+          <li>लिखने के मोड में <code>newline=""</code> लगाएँ, वरना पंक्तियाँ दोहरी हो जाती हैं।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch6">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">06</div><div>
+      <h2>स्टैक &mdash; डेटा संरचना</h2>
+      <p>इकाई 1 &middot; LIFO, सूची से push और pop</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">LIFO</span><span class="tag">push, pop, peek</span><span class="tag tag--ochre">अतिप्रवाह व अधःप्रवाह</span></div>
+    <div class="grid">
+
+      <div class="card">
+        <h3>विचार</h3>
+        <ul>
+          <li><b>LIFO</b> &mdash; अंत में आया, पहले जाएगा; थालियों के ढेर जैसा।</li>
+          <li>जोड़ना <b>push</b>, हटाना <b>pop</b>; दोनों एक ही सिरे, शीर्ष पर।</li>
+          <li>अन्य क्रियाएँ: <code>peek()</code> शीर्ष देखना, <code>isempty()</code> खाली होना जाँचना।</li>
+          <li>पायथन में सूची ही काम कर देती है: <code>append()</code> push, <code>pop()</code> अंतिम हटाता है।</li>
+        </ul>
+      </div>
+
+      <div class="card card--sage">
+        <h3>पूरा कार्यान्वयन</h3>
+        <pre class="code">stack = []
+
+def push(x):
+    stack.append(x)
+
+def pop():
+    if stack == []:
+        return "Underflow"
+    return stack.pop()
+
+def peek():
+    if stack == []:
+        return "Empty"
+    return stack[-1]
+
+push(10); push(20); push(30)
+print(pop())    # 30
+print(peek())   # 20</pre>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>शर्तें और उपयोग</h3>
+        <table class="t">
+          <tr><th>शब्द</th><th>अर्थ</th></tr>
+          <tr><td>अतिप्रवाह (overflow)</td><td>भरे स्टैक में push (निश्चित आकार की सूची)</td></tr>
+          <tr><td>अधःप्रवाह (underflow)</td><td>खाली स्टैक से pop</td></tr>
+        </table>
+        <ul>
+          <li>उपयोग: फलन कॉल, undo, व्यंजक मूल्यांकन, ब्राउज़र इतिहास।</li>
+          <li>prefix, infix और postfix संकेतन भी इसी परिवार के प्रश्न हैं।</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>आउटपुट प्रश्न</h3>
+        <p class="f">तालिका बनाकर ट्रेस करें: क्रिया, स्टैक की सामग्री, आउटपुट।</p>
+        <ul>
+          <li>5 push, 8 push, pop, 2 push &rarr; स्टैक [5, 2]।</li>
+          <li>जितना push किया उससे अधिक pop करने पर सही फलन अधःप्रवाह देता है, त्रुटि नहीं।</li>
+          <li>प्रश्न का क्रम ध्यान से पढ़ें &mdash; एक पंक्ति बदलने से पूरा उत्तर बदल जाता है।</li>
+        </ul>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>परीक्षा में सावधानी</strong>
+        <ul>
+          <li>बिना सूचकांक वाला <code>pop()</code> <b>अंतिम</b> तत्व हटाता है &mdash; वही स्टैक का शीर्ष है।</li>
+          <li><code>stack[-1]</code> peek है; <code>stack[0]</code> तल है, शीर्ष नहीं।</li>
+          <li>pop से पहले अधःप्रवाह की जाँच लिखें; परीक्षक शर्त पर अंक देता है।</li>
+          <li>pop के लिए <code>remove()</code> न लिखें &mdash; वह मान से हटाता है, शीर्ष से नहीं।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch7">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">07</div><div>
+      <h2>कंप्यूटर नेटवर्क &mdash; मूल बातें और माध्यम</h2>
+      <p>इकाई 2 &middot; 10 अंक &middot; विकास, माध्यम, युक्तियाँ</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">ARPANET से इंटरनेट</span><span class="tag">तार व बेतार माध्यम</span><span class="tag tag--ochre">नेटवर्क युक्तियाँ</span></div>
+    <div class="grid">
+
+      <div class="card">
+        <h3>विकास और घटक</h3>
+        <ul>
+          <li><b>ARPANET</b> (1969) &rarr; <b>NSFNET</b> &rarr; <b>इंटरनेट</b>।</li>
+          <li>नेटवर्क = दो या अधिक युक्तियाँ जो डेटा व संसाधन साझा करने के लिए जुड़ी हों।</li>
+          <li>डेटा संचार के घटक: <b>प्रेषक, प्राप्तकर्ता, संदेश, माध्यम, प्रोटोकॉल</b>।</li>
+          <li>बैंडविड्थ क्षमता है (Hz या bps); डेटा अंतरण दर बिट प्रति सेकंड।</li>
+          <li>स्विचिंग: <b>परिपथ</b> (समर्पित मार्ग) और <b>पैकेट</b> (डेटा पैकेट में बँटता है)।</li>
+        </ul>
+      </div>
+
+      <div class="card card--sage">
+        <h3>संचरण माध्यम</h3>
+        <table class="t">
+          <tr><th>माध्यम</th><th>लिखने योग्य बात</th></tr>
+          <tr><td>ट्विस्टेड पेयर (UTP/STP)</td><td>सबसे सस्ता, RJ-45 कनेक्टर, क्रॉसटॉक की समस्या</td></tr>
+          <tr><td>को-एक्सियल केबल</td><td>बेहतर परिरक्षण, केबल टीवी में प्रयुक्त</td></tr>
+          <tr><td>ऑप्टिकल फाइबर</td><td>प्रकाश की किरणें, बहुत तेज़, विद्युत चुम्बकीय व्यवधान से अप्रभावित</td></tr>
+          <tr><td>रेडियो तरंगें</td><td>लंबी दूरी, दीवारों से पार, Wi-Fi व FM में</td></tr>
+          <tr><td>माइक्रोवेव</td><td>दृष्टि-रेखा आवश्यक, उपग्रह व दूरसंचार लिंक</td></tr>
+          <tr><td>अवरक्त</td><td>बहुत कम दूरी, दीवार पार नहीं, रिमोट कंट्रोल</td></tr>
+        </table>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>नेटवर्क युक्तियाँ</h3>
+        <table class="t">
+          <tr><th>युक्ति</th><th>कार्य</th></tr>
+          <tr><td>मॉडेम</td><td>डिजिटल व एनालॉग के बीच रूपांतरण</td></tr>
+          <tr><td>ईथरनेट कार्ड (NIC)</td><td>कंप्यूटर को नेटवर्क से जोड़ता; MAC पता होता है</td></tr>
+          <tr><td>RJ-45</td><td>ट्विस्टेड पेयर केबल का कनेक्टर</td></tr>
+          <tr><td>रिपीटर</td><td>कमजोर संकेत को पुनः बनाता है</td></tr>
+          <tr><td>हब</td><td>सभी पोर्ट पर प्रसारित करता; कोई बुद्धि नहीं</td></tr>
+          <tr><td>स्विच</td><td>डेटा केवल इच्छित युक्ति को भेजता</td></tr>
+          <tr><td>राउटर</td><td>भिन्न नेटवर्क जोड़ता, मार्ग चुनता</td></tr>
+          <tr><td>गेटवे</td><td>भिन्न प्रोटोकॉल वाले दो नेटवर्क जोड़ता</td></tr>
+        </table>
+      </div>
+
+      <div class="card">
+        <h3>आईपी पता</h3>
+        <ul>
+          <li>नेटवर्क पर युक्ति का अद्वितीय पता।</li>
+          <li><b>IPv4</b> 32-बिट, चार संख्याओं (0&ndash;255) में; <b>IPv6</b> 128-बिट।</li>
+          <li>स्थिर पता निश्चित; गतिशील पता DHCP हर बार देता है।</li>
+          <li>MAC पता भौतिक व स्थायी; आईपी पता बदल सकता है।</li>
+        </ul>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>परीक्षा में सावधानी</strong>
+        <ul>
+          <li>हब प्रसारित करता, स्विच केवल लक्ष्य को भेजता &mdash; सबसे बार-बार पूछा अंतर।</li>
+          <li>राउटर नेटवर्कों के बीच, स्विच एक नेटवर्क के भीतर।</li>
+          <li>ऑप्टिकल फाइबर EMI से अप्रभावित, ट्विस्टेड पेयर नहीं।</li>
+          <li>ARPANET 1969 में, 1980 के दशक में नहीं।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch8">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">08</div><div>
+      <h2>नेटवर्क &mdash; प्रकार, टोपोलॉजी, प्रोटोकॉल, वेब</h2>
+      <p>इकाई 2 &middot; PAN से WAN, बस/स्टार/ट्री, प्रोटोकॉल व वेब शब्द</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">PAN, LAN, MAN, WAN</span><span class="tag">टोपोलॉजी</span><span class="tag tag--ochre">पूरे नाम</span></div>
+    <div class="grid">
+
+      <div class="card">
+        <h3>नेटवर्क के प्रकार</h3>
+        <table class="t">
+          <tr><th>प्रकार</th><th>विस्तार</th></tr>
+          <tr><td>PAN</td><td>व्यक्तिगत, लगभग 10 मीटर &mdash; ब्लूटूथ, फ़ोन से लैपटॉप</td></tr>
+          <tr><td>LAN</td><td>एक भवन या परिसर</td></tr>
+          <tr><td>MAN</td><td>एक शहर</td></tr>
+          <tr><td>WAN</td><td>देश व महाद्वीप &mdash; इंटरनेट</td></tr>
+        </table>
+      </div>
+
+      <div class="card card--sage">
+        <h3>टोपोलॉजी</h3>
+        <table class="t">
+          <tr><th>टोपोलॉजी</th><th>लाभ / हानि</th></tr>
+          <tr><td>बस</td><td>सस्ती, एक रीढ़ केबल; केबल खराब हो तो नेटवर्क ठप</td></tr>
+          <tr><td>स्टार</td><td>नोड जोड़ना-हटाना आसान; केंद्रीय स्विच विफल हो तो सब बंद</td></tr>
+          <tr><td>ट्री</td><td>विस्तार योग्य, पदानुक्रमित; अधिक केबल, कॉन्फ़िगर कठिन</td></tr>
+        </table>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>प्रोटोकॉल &mdash; पूरे नाम पर अंक</h3>
+        <table class="t">
+          <tr><th>प्रोटोकॉल</th><th>उपयोग</th></tr>
+          <tr><td>HTTP / HTTPS</td><td>वेब पेज; HTTPS एन्क्रिप्टेड</td></tr>
+          <tr><td>FTP</td><td>फ़ाइल अंतरण</td></tr>
+          <tr><td>SMTP / POP3</td><td>मेल भेजना / मेल प्राप्त करना</td></tr>
+          <tr><td>TCP/IP</td><td>इंटरनेट का मूल प्रोटोकॉल समूह</td></tr>
+          <tr><td>PPP</td><td>सीरियल लाइन पर बिंदु-से-बिंदु संबंध</td></tr>
+          <tr><td>TELNET</td><td>दूरस्थ लॉगिन</td></tr>
+          <tr><td>VoIP</td><td>इंटरनेट पर आवाज़</td></tr>
+        </table>
+      </div>
+
+      <div class="card">
+        <h3>वेब सेवाएँ</h3>
+        <ul>
+          <li><b>WWW</b> &mdash; जुड़े वेब पेजों का संग्रह।</li>
+          <li><b>HTML</b> पेज बनाता है; <b>XML</b> डेटा संरचित करता है।</li>
+          <li><b>URL</b> &mdash; संसाधन का पता; <b>डोमेन नाम</b> उसका पठनीय भाग।</li>
+          <li><b>वेबसाइट</b> पेजों का समूह; <b>वेब सर्वर</b> उसे परोसता है; <b>ब्राउज़र</b> दिखाता है।</li>
+          <li><b>वेब होस्टिंग</b> &mdash; साइट रखने के लिए सर्वर पर जगह।</li>
+        </ul>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>परीक्षा में सावधानी</strong>
+        <ul>
+          <li>SMTP भेजता है, POP3 प्राप्त करता है &mdash; दोनों न बदलें।</li>
+          <li>HTTPS = HTTP + एन्क्रिप्शन; उत्तर में "सुरक्षित" लिखें।</li>
+          <li>टोपोलॉजी के उत्तर में एक लाभ <b>और</b> एक हानि दें।</li>
+          <li>LAN भवन, MAN शहर, WAN देश &mdash; पैमाने का शब्द परीक्षक देखता है।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch9">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">09</div><div>
+      <h2>डेटाबेस संकल्पना और संबंधात्मक मॉडल</h2>
+      <p>इकाई 3 &middot; 20 अंक &middot; संबंध, कुंजियाँ, डिग्री, कार्डिनैलिटी</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">प्राथमिक व विदेशी कुंजी</span><span class="tag">डिग्री व कार्डिनैलिटी</span><span class="tag tag--ochre">DBMS के लाभ</span></div>
+    <div class="grid">
+
+      <div class="card">
+        <h3>डेटाबेस क्यों</h3>
+        <ul>
+          <li>कम पुनरावृत्ति, असंगति नहीं, साझा डेटा, सुरक्षा व बैकअप।</li>
+          <li><b>DBMS</b> वह सॉफ़्टवेयर है जो डेटा संग्रहीत, प्रबंधित व क्वेरी करता है &mdash; MySQL एक है।</li>
+          <li><b>संबंध</b> तालिका है: पंक्तियाँ <b>टपल</b>, स्तंभ <b>एट्रिब्यूट</b>।</li>
+          <li><b>डोमेन</b> किसी एट्रिब्यूट के स्वीकार्य मानों का समुच्चय।</li>
+          <li><b>डिग्री</b> = स्तंभों की संख्या; <b>कार्डिनैलिटी</b> = पंक्तियों की संख्या।</li>
+        </ul>
+      </div>
+
+      <div class="card card--sage">
+        <h3>कुंजियाँ &mdash; अंकों वाली तालिका</h3>
+        <table class="t">
+          <tr><th>कुंजी</th><th>अर्थ</th></tr>
+          <tr><td>उम्मीदवार कुंजी</td><td>कोई भी एट्रिब्यूट जो पंक्ति को अद्वितीय पहचाने</td></tr>
+          <tr><td>प्राथमिक कुंजी</td><td>चुनी गई उम्मीदवार कुंजी; न शून्य, न दोहराव</td></tr>
+          <tr><td>वैकल्पिक कुंजी</td><td>प्राथमिक न चुनी गई उम्मीदवार कुंजियाँ</td></tr>
+          <tr><td>विदेशी कुंजी</td><td>दूसरी तालिका की प्राथमिक कुंजी को संदर्भित एट्रिब्यूट</td></tr>
+        </table>
+        <p class="f">विदेशी कुंजी दोहराई जा सकती है और शून्य हो सकती है; प्राथमिक कुंजी दोनों नहीं।</p>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>उदाहरण ध्यान से पढ़ें</h3>
+        <pre class="code">STUDENT(Roll, Name, Class, City)
+MARKS(Roll, Subject, Score)
+
+STUDENT में Roll  = प्राथमिक कुंजी
+MARKS में Roll    = विदेशी कुंजी</pre>
+        <ul>
+          <li>STUDENT की डिग्री = 4, कार्डिनैलिटी = छात्रों की संख्या।</li>
+          <li>MARKS में प्राथमिक कुंजी युग्म (Roll, Subject) है।</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>डेटा प्रकार व प्रतिबंध</h3>
+        <table class="t">
+          <tr><th>मद</th><th>अर्थ</th></tr>
+          <tr><td><code>char(n)</code></td><td>निश्चित लंबाई का टेक्स्ट</td></tr>
+          <tr><td><code>varchar(n)</code></td><td>परिवर्तनीय लंबाई का टेक्स्ट</td></tr>
+          <tr><td><code>int</code>, <code>float</code>, <code>date</code></td><td>संख्याएँ व तिथि YYYY-MM-DD में</td></tr>
+          <tr><td><code>NOT NULL</code></td><td>मान छूट नहीं सकता</td></tr>
+          <tr><td><code>UNIQUE</code></td><td>दो पंक्तियों में वही मान नहीं</td></tr>
+          <tr><td><code>PRIMARY KEY</code></td><td>NOT NULL + UNIQUE</td></tr>
+        </table>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>परीक्षा में सावधानी</strong>
+        <ul>
+          <li>डिग्री स्तंभ, कार्डिनैलिटी पंक्तियाँ &mdash; उलटे उत्तर बहुत आते हैं।</li>
+          <li>प्राथमिक कुंजी शून्य नहीं हो सकती; विदेशी हो सकती है।</li>
+          <li>हर उम्मीदवार कुंजी प्राथमिक बन सकती है, पर चुनी एक ही जाती है।</li>
+          <li><code>char</code> स्पेस भरता है, <code>varchar</code> नहीं।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch10">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">10</div><div>
+      <h2>SQL &mdash; DDL और DML</h2>
+      <p>इकाई 3 &middot; तालिका बनाना और उसमें प्रश्न पूछना</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">CREATE, ALTER, DROP</span><span class="tag">INSERT, UPDATE, DELETE</span><span class="tag tag--ochre">WHERE, LIKE, BETWEEN</span></div>
+    <div class="grid">
+
+      <div class="card">
+        <h3>DDL &mdash; संरचना परिभाषित करें</h3>
+        <pre class="code">CREATE DATABASE school;
+USE school;
+
+CREATE TABLE student (
+  roll  INT PRIMARY KEY,
+  name  VARCHAR(30) NOT NULL,
+  marks FLOAT,
+  city  VARCHAR(20)
+);
+
+DESCRIBE student;
+ALTER TABLE student ADD (phone CHAR(10));
+ALTER TABLE student DROP phone;
+DROP TABLE student;</pre>
+      </div>
+
+      <div class="card card--sage">
+        <h3>DML &mdash; डेटा बदलें</h3>
+        <pre class="code">INSERT INTO student
+VALUES (1, 'Aman', 92.5, 'Delhi');
+
+INSERT INTO student (roll, name)
+VALUES (2, 'Bina');
+
+UPDATE student
+SET marks = 95
+WHERE roll = 1;
+
+DELETE FROM student
+WHERE marks IS NULL;</pre>
+        <p class="f"><code>WHERE</code> के बिना UPDATE हर पंक्ति बदल देता है और DELETE पूरी तालिका खाली कर देता है।</p>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>SELECT &mdash; उपवाक्य</h3>
+        <pre class="code">SELECT name, marks
+FROM student
+WHERE marks &gt; 80
+  AND city IN ('Delhi', 'Agra')
+ORDER BY marks DESC;
+
+SELECT DISTINCT city FROM student;
+
+SELECT name FROM student
+WHERE name LIKE 'A%';      -- A से शुरू
+
+SELECT * FROM student
+WHERE marks BETWEEN 60 AND 90;</pre>
+      </div>
+
+      <div class="card">
+        <h3>छोटी बातें, पूरे अंक</h3>
+        <ul>
+          <li><code>AS</code> उपनाम देता है: <code>SELECT marks AS score</code>।</li>
+          <li><code>%</code> कितने भी अक्षर, <code>_</code> ठीक एक अक्षर।</li>
+          <li><code>IS NULL</code> और <code>IS NOT NULL</code> &mdash; <code>= NULL</code> कभी नहीं।</li>
+          <li><code>ORDER BY</code> क्रम लगाता है; <code>DESC</code> उलट देता है।</li>
+          <li>टेक्स्ट मान एकल उद्धरण में; संख्याएँ बिना उद्धरण।</li>
+        </ul>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>परीक्षा में सावधानी</strong>
+        <ul>
+          <li>SQL कीवर्ड में केस संवेदी नहीं, पर तालिका व स्तंभ के नाम वही होने चाहिए।</li>
+          <li><code>= NULL</code> सदैव असत्य है &mdash; <code>IS NULL</code> लिखें।</li>
+          <li><code>DELETE</code> पंक्तियाँ हटाता है, <code>DROP</code> पूरी तालिका।</li>
+          <li>हर कथन के अंत में अर्धविराम।</li>
+          <li>क्वेरी ठीक वैसी लिखें जैसी पूछी गई हो &mdash; अतिरिक्त स्तंभ अंक काटते हैं।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch11">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">11</div><div>
+      <h2>SQL &mdash; समुच्चय फलन, समूहन और जॉइन</h2>
+      <p>इकाई 3 &middot; सबसे अधिक अंक वाले SQL प्रश्न</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">COUNT, SUM, AVG</span><span class="tag">GROUP BY व HAVING</span><span class="tag tag--ochre">इक्वि-जॉइन</span></div>
+    <div class="grid">
+
+      <div class="card">
+        <h3>समुच्चय (aggregate) फलन</h3>
+        <table class="t">
+          <tr><th>फलन</th><th>देता है</th></tr>
+          <tr><td><code>COUNT(*)</code></td><td>पंक्तियों की संख्या</td></tr>
+          <tr><td><code>SUM(col)</code></td><td>संख्यात्मक स्तंभ का योग</td></tr>
+          <tr><td><code>AVG(col)</code></td><td>औसत</td></tr>
+          <tr><td><code>MAX(col)</code> / <code>MIN(col)</code></td><td>उच्चतम / न्यूनतम मान</td></tr>
+        </table>
+        <p class="f">ये NULL को छोड़ देते हैं &mdash; <code>COUNT(*)</code> पंक्तियाँ गिनता है, <code>COUNT(col)</code> केवल गैर-शून्य।</p>
+      </div>
+
+      <div class="card card--sage">
+        <h3>GROUP BY और HAVING</h3>
+        <pre class="code">SELECT city, COUNT(*), AVG(marks)
+FROM student
+GROUP BY city
+HAVING AVG(marks) &gt; 70
+ORDER BY city;</pre>
+        <ul>
+          <li><code>WHERE</code> समूहन से पहले <b>पंक्तियाँ</b> छानता है।</li>
+          <li><code>HAVING</code> समूहन के बाद <b>समूह</b> छानता है।</li>
+          <li>SELECT का हर स्तंभ GROUP BY में हो या समुच्चय फलन में।</li>
+        </ul>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>जॉइन</h3>
+        <pre class="code">-- कार्तीय गुणन
+SELECT * FROM student, marks;
+
+-- इक्वि-जॉइन
+SELECT s.name, m.subject, m.score
+FROM student s, marks m
+WHERE s.roll = m.roll;
+
+-- प्राकृतिक जॉइन
+SELECT * FROM student NATURAL JOIN marks;</pre>
+        <p class="f">कार्तीय गुणन पंक्तियाँ गुणा कर देता है (m &times; n); जॉइन शर्त उसे मिलती पंक्तियों तक सीमित करती है।</p>
+      </div>
+
+      <div class="card">
+        <h3>प्रश्नों के ढाँचे</h3>
+        <ul>
+          <li>उच्चतम अंक दिखाना &mdash; <code>SELECT MAX(marks) FROM student;</code></li>
+          <li>प्रति शहर छात्र गिनना &mdash; GROUP BY city।</li>
+          <li>औसत से ऊपर वाले छात्रों के नाम &mdash; उपक्वेरी या जॉइन।</li>
+          <li>दो तालिकाओं से नाम व विषय दिखाना &mdash; roll पर इक्वि-जॉइन।</li>
+        </ul>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>परीक्षा में सावधानी</strong>
+        <ul>
+          <li>समुच्चय फलन के साथ <code>WHERE</code> लिखना &mdash; वहाँ <code>HAVING</code> चाहिए।</li>
+          <li>जॉइन शर्त भूलने पर कार्तीय गुणन मिलता है, त्रुटि नहीं।</li>
+          <li>उपनाम FROM में घोषित करें, तभी WHERE में प्रयोग करें।</li>
+          <li>GROUP BY क्वेरी में बिना समूह वाला स्तंभ SELECT में त्रुटि देता है।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch12">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">12</div><div>
+      <h2>पायथन का SQL से इंटरफ़ेस</h2>
+      <p>इकाई 3 &middot; connect, cursor, execute, fetch, commit</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">mysql.connector</span><span class="tag">fetchone / fetchall</span><span class="tag tag--ochre">%s प्लेसहोल्डर</span></div>
+    <div class="grid">
+
+      <div class="card">
+        <h3>पाँच चरणों का ढाँचा</h3>
+        <pre class="code">import mysql.connector
+
+con = mysql.connector.connect(
+        host="localhost",
+        user="root",
+        password="1234",
+        database="school")
+
+cur = con.cursor()
+cur.execute("SELECT * FROM student")
+data = cur.fetchall()
+for row in data:
+    print(row)
+
+con.commit()
+con.close()</pre>
+      </div>
+
+      <div class="card card--sage">
+        <h3>विधियाँ और उनका काम</h3>
+        <table class="t">
+          <tr><th>विधि</th><th>कार्य</th></tr>
+          <tr><td><code>connect()</code></td><td>डेटाबेस से संबंध खोलता है</td></tr>
+          <tr><td><code>cursor()</code></td><td>क्वेरी भेजने के लिए कर्सर बनाता है</td></tr>
+          <tr><td><code>execute()</code></td><td>एक SQL क्वेरी चलाता है</td></tr>
+          <tr><td><code>fetchone()</code></td><td>एक पंक्ति टपल में</td></tr>
+          <tr><td><code>fetchall()</code></td><td>सभी पंक्तियाँ टपल के टपल में</td></tr>
+          <tr><td><code>rowcount</code></td><td>प्रभावित पंक्तियों की संख्या</td></tr>
+          <tr><td><code>commit()</code></td><td>INSERT, UPDATE, DELETE के बदलाव सुरक्षित करता है</td></tr>
+        </table>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>पैरामीटरयुक्त क्वेरी</h3>
+        <pre class="code">r = int(input("Roll: "))
+q = "SELECT * FROM student WHERE roll = %s"
+cur.execute(q, (r,))
+print(cur.fetchone())
+
+q = "INSERT INTO student VALUES (%s, %s, %s, %s)"
+cur.execute(q, (5, "Esha", 88, "Pune"))
+con.commit()</pre>
+        <p class="f">दूसरा आर्ग्युमेंट सदैव टपल है &mdash; एक ही मान हो तो भी कॉमा रखें।</p>
+      </div>
+
+      <div class="card">
+        <h3>याद रखने योग्य नियम</h3>
+        <ul>
+          <li>किसी भी बदलाव के बाद <code>commit()</code> अनिवार्य; वरना बदलाव खो जाता है।</li>
+          <li>अंत में कर्सर व कनेक्शन दोनों <code>close()</code> करें।</li>
+          <li>SELECT के बाद <code>execute()</code> कुछ नहीं देता &mdash; fetch करना पड़ता है।</li>
+          <li>मानों के लिए हमेशा <code>%s</code> लिखें, संख्याओं व तिथियों के लिए भी।</li>
+        </ul>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>परीक्षा में सावधानी</strong>
+        <ul>
+          <li>INSERT या UPDATE के बाद <code>commit()</code> भूलना सबसे बड़ी अंक-हानि है।</li>
+          <li><code>execute()</code> में टपल की जगह स्ट्रिंग भेजने से क्वेरी टूट जाती है।</li>
+          <li><code>INSERT INTO t VALUES (...)</code> में स्तंभों का क्रम तालिका से मिलना चाहिए।</li>
+          <li>खाली परिणाम पर <code>fetchall()</code> खाली टपल देता है, त्रुटि नहीं।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch13">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">13</div><div>
+      <h2>प्रश्नपत्र और प्रायोगिक कार्य</h2>
+      <p>70 अंक कैसे आते हैं और 30 अंक कैसे बनते हैं</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">सिद्धांत 70 &middot; 3 घंटे</span><span class="tag">प्रायोगिक 30</span><span class="tag tag--ochre">रिपोर्ट फ़ाइल</span></div>
+    <div class="grid">
+
+      <div class="card">
+        <h3>अंक और भार</h3>
+        <table class="t">
+          <tr><th>इकाई</th><th>अंक</th></tr>
+          <tr><td>1 &mdash; कम्प्यूटेशनल थिंकिंग व प्रोग्रामिंग 2</td><td>40</td></tr>
+          <tr><td>2 &mdash; कंप्यूटर नेटवर्क</td><td>10</td></tr>
+          <tr><td>3 &mdash; डेटाबेस प्रबंधन</td><td>20</td></tr>
+        </table>
+        <p class="f">ग्रेड इकाई 1 ही तय करती है &mdash; पायथन, फ़ाइलें और स्टैक वहीं से आते हैं।</p>
+      </div>
+
+      <div class="card card--sage">
+        <h3>प्रायोगिक &mdash; 30 अंक</h3>
+        <table class="t">
+          <tr><th>घटक</th><th>अंक</th></tr>
+          <tr><td>लैब टेस्ट &mdash; पायथन प्रोग्राम</td><td>8</td></tr>
+          <tr><td>लैब टेस्ट &mdash; SQL क्वेरी</td><td>4</td></tr>
+          <tr><td>रिपोर्ट फ़ाइल (15 पायथन प्रोग्राम, 5 SQL सेट, 4 कनेक्टिविटी प्रोग्राम)</td><td>7</td></tr>
+          <tr><td>प्रोजेक्ट</td><td>8</td></tr>
+          <tr><td>वाइवा</td><td>3</td></tr>
+        </table>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>उत्तर पुस्तिका में कोड कैसे लिखें</h3>
+        <ul>
+          <li>पहले import, फिर फलन, फिर कॉल।</li>
+          <li>इंडेंटेशन दिखाई दे; चार स्पेस लगातार रखें।</li>
+          <li>अगली पंक्ति से पहले हर कोष्ठक व उद्धरण बंद करें।</li>
+          <li>आउटपुट प्रश्नों में ठीक आउटपुट लिखें, व्याख्या नहीं।</li>
+          <li>प्रायोगिक में टिप्पणी (comment) अंक दिलाती है।</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>अंतिम सप्ताह की योजना</h3>
+        <ul>
+          <li>दिन 1&ndash;2: फलन, अपवाद, आउटपुट प्रश्न।</li>
+          <li>दिन 3&ndash;4: पाठ, बाइनरी व CSV फ़ाइल &mdash; एक-एक प्रोग्राम।</li>
+          <li>दिन 5: स्टैक और उसके ट्रेस।</li>
+          <li>दिन 6: नेटवर्क, युक्तियाँ, प्रोटोकॉल, पूरे नाम।</li>
+          <li>दिन 7: SQL क्वेरी और पायथन कनेक्टिविटी।</li>
+        </ul>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>परीक्षा में सावधानी</strong>
+        <ul>
+          <li>प्रोग्राम अधूरा न छोड़ें; सरल पर चलने वाला प्रोग्राम बेहतर अंक देता है।</li>
+          <li>लिखने से पहले प्रश्न में मोड और विधि पढ़ें।</li>
+          <li>SQL में तालिका व स्तंभ के नाम ठीक वैसे लिखें जैसे प्रश्नपत्र में हैं।</li>
+          <li>रिपोर्ट फ़ाइल पूरी व हस्ताक्षरित ले जाएँ &mdash; 7 आसान अंक।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>सीबीएसई कक्षा 12 कंप्यूटर विज्ञान पाठ्यक्रम (कोड 083), सत्र 2026-27 के अनुसार तैयार: इकाई 1 कम्प्यूटेशनल थिंकिंग व प्रोग्रामिंग 2 (40 अंक), इकाई 2 कंप्यूटर नेटवर्क (10), इकाई 3 डेटाबेस प्रबंधन (20) &mdash; सिद्धांत 70 अंक तथा प्रायोगिक 30 अंक। हर प्रोग्राम एक बार हाथ से लिखकर अभ्यास करें; अंक सिंटैक्स पर मिलते हैं।</p>
+  </div>
+</footer>
+
+</main>
+</body>
+</html>

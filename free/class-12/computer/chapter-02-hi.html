@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>कक्षा 12 कंप्यूटर विज्ञान - सूत्र एवं समीकरण पत्रक</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:ital@0;1&family=Mukta:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+:root{
+  --bg:#f6f7f5;
+  --bg2:#e8ebe6;
+  --surface:#ffffff;
+  --surface2:#eff2ee;
+  --ink:#12161a;
+  --dim:#57605c;
+  --line:rgba(18,22,26,.13);
+  --clay:#14603f;
+  --clay-dim:#e0efe7;
+  --sage:#a35a0c;
+  --sage-dim:#f9ecdd;
+  --ochre:#2b3a67;
+  --ochre-dim:#e7eaf3;
+  --code-bg:#131a17;
+  --code-fg:#dbe8e0;
+  --serif:'Tiro Devanagari Hindi', Georgia, serif;
+  --sans:'Mukta', 'Nirmala UI', sans-serif;
+  --mono:'JetBrains Mono', ui-monospace, monospace;
+}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+
+.hero{padding:58px 0 30px;border-bottom:1px solid var(--line)}
+.eyebrow{font-family:var(--mono);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--sage);margin:0 0 12px}
+h1{font-family:var(--serif);font-weight:700;font-size:clamp(1.7rem,4.4vw,2.7rem);line-height:1.2;margin:0 0 14px;letter-spacing:-.02em}
+h1 em{font-style:normal;color:var(--clay)}
+.lead{font-size:1rem;color:var(--dim);max-width:66ch;margin:0 0 22px}
+.meta{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-family:var(--mono);font-size:.7rem;letter-spacing:.02em;padding:6px 12px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--dim)}
+.chip b{color:var(--ink);font-weight:600}
+
+nav.toc{position:sticky;top:0;z-index:30;background:rgba(246,247,245,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.toc .wrap{display:flex;gap:4px;overflow-x:auto;padding:9px 24px;scrollbar-width:thin}
+nav.toc a{flex:0 0 auto;font-family:var(--mono);font-size:.74rem;text-decoration:none;color:var(--dim);padding:6px 9px;border-radius:6px;white-space:nowrap;border:1px solid transparent}
+nav.toc a:hover{background:var(--surface);color:var(--ink);border-color:var(--line)}
+nav.toc a b{color:var(--clay);margin-right:6px;font-weight:500}
+
+.chapter{padding:48px 0 10px;scroll-margin-top:58px;border-bottom:1px solid var(--line)}
+.chapter:last-of-type{border-bottom:0}
+.chead{display:flex;gap:16px;align-items:flex-start;margin-bottom:10px}
+.cnum{font-family:var(--mono);font-size:.72rem;font-weight:500;line-height:1.7;color:#fff;background:var(--clay);border-radius:4px;padding:2px 7px;flex:0 0 auto;margin-top:8px}
+.chead h2{font-family:var(--serif);font-weight:700;font-size:clamp(1.15rem,2.3vw,1.6rem);margin:0 0 6px;line-height:1.3}
+.chead p{margin:0;color:var(--dim);font-size:.9rem}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 22px}
+.tag{font-family:var(--mono);font-size:.64rem;letter-spacing:.06em;text-transform:uppercase;padding:4px 9px;border-radius:4px;background:var(--ochre-dim);color:var(--ochre);border:1px solid rgba(43,58,103,.2)}
+.tag--clay{background:var(--clay-dim);color:var(--clay);border-color:rgba(20,96,63,.2)}
+.tag--ochre{background:var(--sage-dim);color:var(--sage);border-color:rgba(163,90,12,.2)}
+
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px 18px;min-width:0}
+.card--wide{grid-column:1/-1}
+.card h3{font-family:var(--mono);font-size:.67rem;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin:0 0 12px;display:flex;align-items:center;gap:8px;font-weight:500}
+.card h3::before{content:"";width:6px;height:6px;border-radius:1px;background:var(--clay);flex:0 0 auto}
+.card--sage h3::before{background:var(--sage)}
+.card--ochre h3::before{background:var(--ochre)}
+ul{margin:0;padding-left:1.05em}
+li{margin:0 0 6px}
+li:last-child{margin-bottom:0}
+li::marker{color:var(--sage)}
+.card b{font-weight:600}
+
+.t{width:100%;border-collapse:collapse;font-size:.86rem;margin:0}
+.t th{font-family:var(--mono);font-size:.62rem;letter-spacing:.07em;text-transform:uppercase;color:var(--dim);text-align:left;padding:0 8px 6px;border-bottom:1px solid var(--line);font-weight:500;vertical-align:bottom}
+.t td{padding:7px 8px;border-bottom:1px dashed var(--line);vertical-align:top;overflow-wrap:break-word}
+.t tr:last-child td{border-bottom:0}
+.t th:first-child,.t td:first-child{padding-left:0}
+.t th:last-child,.t td:last-child{padding-right:0}
+
+.f{font-family:var(--mono);font-size:.81rem;line-height:1.74;background:#f2f5f1;border:1px solid var(--line);border-left:3px solid var(--clay);padding:8px 11px;border-radius:0 6px 6px 0;margin:0 0 8px;overflow-wrap:anywhere}
+.f:last-child{margin-bottom:0}
+.f b{color:var(--clay);font-weight:600}
+
+pre.code{font-family:var(--mono);font-size:.78rem;line-height:1.62;background:var(--code-bg);color:var(--code-fg);border:1px solid rgba(0,0,0,.2);border-radius:8px;padding:11px 13px;margin:0 0 8px;overflow-x:auto;white-space:pre;tab-size:4}
+pre.code:last-child{margin-bottom:0}
+
+.trap{background:var(--sage-dim);border:1px solid rgba(163,90,12,.2);border-radius:10px;padding:14px 18px 16px}
+.trap strong{font-family:var(--mono);font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;color:var(--sage);display:block;margin-bottom:9px;font-weight:500}
+.trap li::marker{color:var(--sage)}
+
+footer{padding:40px 0 70px;color:var(--dim);font-size:.84rem}
+footer p{margin:0;max-width:84ch}
+
+@media (max-width:820px){
+  .grid{grid-template-columns:1fr}
+  .cnum{font-size:.64rem;padding:2px 5px}
+  .chead{gap:11px}
+  .hero{padding:38px 0 24px}
+}
+@media print{
+  body{background:#fff}
+  nav.toc{display:none}
+  .chapter{break-before:page;padding-top:0;border-bottom:0}
+  .card,.trap,pre.code{break-inside:avoid}
+  .hero{padding-top:0}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">सीबीएसई &middot; कक्षा 12 &middot; कंप्यूटर विज्ञान (083) &middot; सूत्र-पत्रक</p>
+    <h1>सूत्र एवं समीकरण<br><em>फ़ाइल से SQL तक</em></h1>
+    <p class="lead">कंप्यूटर विज्ञान में सूत्र का अर्थ ढाँचा है &mdash; मोड, विधि, संचालक और क्वेरी का ठीक क्रम। यहाँ हर ढाँचा उदाहरण के साथ।</p>
+    <div class="meta">
+      <span class="chip">Unit 1 &middot; प्रोग्रामिंग <b>40</b></span>
+      <span class="chip">Unit 2 &middot; नेटवर्क <b>10</b></span>
+      <span class="chip">Unit 3 &middot; डेटाबेस <b>20</b></span>
+    </div>
+  </div>
+</header>
+
+<nav class="toc"><div class="wrap"><a href="#ch1"><b>1</b>फ़ाइल मोड</a>
+<a href="#ch2"><b>2</b>फ़ाइल विधियाँ</a>
+<a href="#ch3"><b>3</b>पाठ फ़ाइल के सूत्र</a>
+<a href="#ch4"><b>4</b>बाइनरी फ़ाइल</a>
+<a href="#ch5"><b>5</b>CSV फ़ाइल</a>
+<a href="#ch6"><b>6</b>स्टैक</a>
+<a href="#ch7"><b>7</b>संख्या पद्धति</a>
+<a href="#ch8"><b>8</b>नेटवर्क के सूत्र</a>
+<a href="#ch9"><b>9</b>SQL का ढाँचा</a>
+<a href="#ch10"><b>10</b>SQL समुच्चय</a>
+<a href="#ch11"><b>11</b>जॉइन का गणित</a>
+<a href="#ch12"><b>12</b>Python-SQL</a>
+<a href="#ch13"><b>13</b>जाँच के सूत्र</a>
+<a href="#ch14"><b>14</b>एक नज़र में</a></div></nav>
+<main>
+
+<section class="chapter" id="ch1">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">1</div><div>
+      <h2>फ़ाइल मोड के सूत्र</h2>
+      <p>छह मोड, तीन प्रश्न</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">r / w / a</span><span class="tag">+ का अर्थ</span><span class="tag tag--ochre">b</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>मोड की तालिका</h3>
+        <table class="t">
+          <tr><th>मोड</th><th>पढ़ना</th><th>लिखना</th><th>पुरानी सामग्री</th></tr>
+          <tr><td>r</td><td>हाँ</td><td>नहीं</td><td>बनी रहती है</td></tr>
+          <tr><td>r+</td><td>हाँ</td><td>हाँ</td><td>बनी रहती है</td></tr>
+          <tr><td>w</td><td>नहीं</td><td>हाँ</td><td>मिट जाती है</td></tr>
+          <tr><td>w+</td><td>हाँ</td><td>हाँ</td><td>मिट जाती है</td></tr>
+          <tr><td>a</td><td>नहीं</td><td>हाँ (अंत में)</td><td>बनी रहती है</td></tr>
+          <tr><td>a+</td><td>हाँ</td><td>हाँ (अंत में)</td><td>बनी रहती है</td></tr>
+        </table>
+      </div>
+
+      <div class="card card--sage">
+        <h3>तीन प्रश्नों का सूत्र</h3>
+        <div class="f">1. पढ़ना है? &rarr; r, r+, w+, a+</div>
+        <div class="f">2. लिखना है? &rarr; w, w+, a, a+, r+</div>
+        <div class="f">3. पुरानी सामग्री चाहिए? &rarr; r, r+, a, a+</div>
+        <div class="f">बाइनरी के लिए मोड के अंत में <b>b</b> जोड़ें: rb, wb, ab</div>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>उदाहरण</h3>
+        <pre class="code">f = open("data.txt", "w")
+f.write("नमस्ते")
+f.close()
+
+f = open("data.txt", "a")
+f.write("\nदूसरी पंक्ति")
+f.close()</pre>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>सावधानी</strong>
+        <ul>
+          <li>"w" पुरानी फ़ाइल मिटा देता है &mdash; सबसे बड़ी गलती।</li>
+          <li>"r" में फ़ाइल न मिले तो FileNotFoundError आता है।</li>
+          <li>लिखने के बाद close() या with का प्रयोग अनिवार्य।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch2">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">2</div><div>
+      <h2>फ़ाइल विधियाँ व स्थिति</h2>
+      <p>seek / tell का गणित</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">read</span><span class="tag">seek-tell</span><span class="tag tag--ochre">with</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>विधियों के सूत्र</h3>
+        <div class="f"><b>f.read()</b> = पूरी फ़ाइल &nbsp;|&nbsp; <b>f.read(n)</b> = n अक्षर</div>
+        <div class="f"><b>f.readline()</b> = एक पंक्ति &nbsp;|&nbsp; <b>f.readlines()</b> = सूची</div>
+        <div class="f"><b>f.write(s)</b> = एक स्ट्रिंग &nbsp;|&nbsp; <b>f.writelines(L)</b> = सूची</div>
+        <div class="f"><b>f.tell()</b> = वर्तमान स्थिति (बाइट में)</div>
+        <div class="f"><b>f.seek(offset, whence)</b>: 0 = शुरू, 1 = वर्तमान, 2 = अंत</div>
+      </div>
+
+      <div class="card card--sage">
+        <h3>उदाहरण</h3>
+        <pre class="code">f = open("d.txt", "r")
+print(f.read(5))     # पहले 5 अक्षर
+print(f.tell())      # 5
+f.seek(0)            # शुरू पर
+print(f.readline())</pre>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>सुरक्षित ढाँचा</h3>
+        <pre class="code">with open("d.txt", "r") as f:
+    for line in f:
+        print(line.strip())</pre>
+        <p class="f">with स्वयं close कर देता है &mdash; अंक बढ़ते हैं।</p>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>सावधानी</strong>
+        <ul>
+          <li>read() के बाद स्थिति अंत में होती है &mdash; दोबारा पढ़ने के लिए seek(0)।</li>
+          <li>बाइनरी फ़ाइल में seek(offset, 1) चलता है, पाठ में प्रायः नहीं।</li>
+          <li>readlines() पंक्ति के अंत में \n छोड़ता है &mdash; strip() लगाएँ।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch3">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">3</div><div>
+      <h2>पाठ फ़ाइल के सूत्र</h2>
+      <p>गिनना, खोजना, जोड़ना</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">पंक्ति गिनना</span><span class="tag">शब्द गिनना</span><span class="tag tag--ochre">खोज</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>तीन मानक ढाँचे</h3>
+        <pre class="code"># पंक्तियाँ गिनना
+n = 0
+for line in f:
+    n += 1
+
+# शब्द गिनना
+words = len(f.read().split())
+
+# अक्षर गिनना
+chars = len(f.read())</pre>
+      </div>
+
+      <div class="card card--sage">
+        <h3>खोज का ढाँचा</h3>
+        <pre class="code">for line in f:
+    if "दिल्ली" in line:
+        print(line)</pre>
+        <div class="f"><b>सूत्र:</b> पंक्ति पढ़ो &rarr; शर्त जाँचो &rarr; आवश्यकता पर लिखो</div>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>नई फ़ाइल में छाँटना</h3>
+        <pre class="code">src = open("a.txt")
+dst = open("b.txt", "w")
+for line in src:
+    if "Pass" in line:
+        dst.write(line)
+src.close(); dst.close()</pre>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>सावधानी</strong>
+        <ul>
+          <li>read() एक बार में फ़ाइल खत्म कर देता है &mdash; दोबारा पढ़ने से खाली मिलेगा।</li>
+          <li>गिनती के लिए हर बार फ़ाइल दोबारा खोलें या seek(0)।</li>
+          <li>लिखते समय \n जोड़ना न भूलें।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch4">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">4</div><div>
+      <h2>बाइनरी फ़ाइल (pickle)</h2>
+      <p>dump / load का सूत्र</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">dump</span><span class="tag">load</span><span class="tag tag--ochre">EOFError</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>दो मुख्य सूत्र</h3>
+        <div class="f"><b>pickle.dump(ऑब्जेक्ट, फ़ाइल)</b> = लिखना</div>
+        <div class="f"><b>pickle.load(फ़ाइल)</b> = पढ़ना (एक-एक ऑब्जेक्ट)</div>
+        <div class="f">मोड: <b>wb</b> लिखने के लिए, <b>rb</b> पढ़ने के लिए</div>
+      </div>
+
+      <div class="card card--sage">
+        <h3>लिखने का ढाँचा</h3>
+        <pre class="code">import pickle
+f = open("st.dat", "wb")
+pickle.dump({"roll": 1, "name": "आर्या"}, f)
+pickle.dump({"roll": 2, "name": "बिलाल"}, f)
+f.close()</pre>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>पढ़ने का ढाँचा</h3>
+        <pre class="code">f = open("st.dat", "rb")
+try:
+    while True:
+        rec = pickle.load(f)
+        print(rec)
+except EOFError:
+    f.close()</pre>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>सावधानी</strong>
+        <ul>
+          <li>load() अंत पर EOFError देता है &mdash; try-except अनिवार्य।</li>
+          <li>dump() में मोड "w" नहीं, "wb" चाहिए।</li>
+          <li>हर dump() एक अलग रिकॉर्ड बनाता है &mdash; उसी क्रम में load करें।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch5">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">5</div><div>
+      <h2>CSV फ़ाइल के सूत्र</h2>
+      <p>reader / writer का ढाँचा</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">newline</span><span class="tag">writerow</span><span class="tag tag--ochre">पंक्ति = सूची</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>लिखने का ढाँचा</h3>
+        <pre class="code">import csv
+f = open("emp.csv", "w", newline="")
+w = csv.writer(f)
+w.writerow(["id", "name", "sal"])
+w.writerow([1, "आर्या", 50000])
+f.close()</pre>
+      </div>
+
+      <div class="card card--sage">
+        <h3>पढ़ने का ढाँचा</h3>
+        <pre class="code">f = open("emp.csv", "r", newline="")
+r = csv.reader(f)
+for row in r:
+    print(row[0], row[2])
+f.close()</pre>
+        <div class="f"><b>सूत्र:</b> प्रत्येक पंक्ति = सूची; पहली पंक्ति प्रायः शीर्षक</div>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>तीन ज़रूरी बातें</h3>
+        <div class="f">newline="" लिखना अनिवार्य है</div>
+        <div class="f">writerow() एक पंक्ति, writerows() कई पंक्तियाँ</div>
+        <div class="f">संख्याएँ भी स्ट्रिंग बनकर लिखी जाती हैं</div>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>सावधानी</strong>
+        <ul>
+          <li>newline="" न लिखने पर खाली पंक्तियाँ बन जाती हैं।</li>
+          <li>पढ़ते समय मान स्ट्रिंग होते हैं &mdash; int() से बदलें।</li>
+          <li>शीर्षक पंक्ति को गिनती में न जोड़ें।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch6">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">6</div><div>
+      <h2>स्टैक के सूत्र</h2>
+      <p>LIFO के चार संचालक</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">push</span><span class="tag">pop</span><span class="tag tag--ochre">underflow</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>चार संचालक</h3>
+        <div class="f"><b>push(x)</b> &rarr; stack.append(x) &nbsp;(केवल अंत में)</div>
+        <div class="f"><b>pop()</b> &rarr; stack.pop() &nbsp;(अंत से हटाता है)</div>
+        <div class="f"><b>peek()</b> &rarr; stack[-1] &nbsp;(हटाता नहीं)</div>
+        <div class="f"><b>isEmpty()</b> &rarr; len(stack) == 0 &nbsp;|&nbsp; size = len(stack)</div>
+        <div class="f">स्टैक = LIFO (अंत में डालो, अंत से निकालो)</div>
+      </div>
+
+      <div class="card card--sage">
+        <h3>सुरक्षित pop</h3>
+        <pre class="code">def pop_item(st):
+    if len(st) == 0:
+        return "Underflow"
+    return st.pop()</pre>
+        <div class="f">खाली स्टैक पर pop() &rarr; IndexError</div>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>उदाहरण</h3>
+        <div class="f">push 10, 20, 30 &rarr; स्टैक [10, 20, 30]</div>
+        <div class="f">pop() &rarr; 30 (शीर्ष), शेष [10, 20]</div>
+        <div class="f">peek() &rarr; 20, आकार 2</div>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>सावधानी</strong>
+        <ul>
+          <li>स्टैक में बीच से हटाना गलत है &mdash; केवल शीर्ष से।</li>
+          <li>push के बाद TOP बढ़ता है, pop के बाद घटता है।</li>
+          <li>प्रश्न में "underflow" शब्द लिखना अंक देता है।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch7">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">7</div><div>
+      <h2>संख्या पद्धति के सूत्र</h2>
+      <p>बाइनरी का गणित</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">2 से भाग</span><span class="tag">स्थान भार</span><span class="tag tag--ochre">बाइट</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>दो सूत्र</h3>
+        <div class="f"><b>दशमलव &rarr; बाइनरी:</b> संख्या को 2 से बार-बार भाग दें, शेष नीचे से ऊपर पढ़ें</div>
+        <div class="f"><b>बाइनरी &rarr; दशमलव:</b> &Sigma; (अंक &times; 2^स्थान), स्थान 0 से शुरू</div>
+        <div class="f">1 बाइट = 8 बिट &nbsp;|&nbsp; 1 किलोबाइट = 1024 बाइट</div>
+        <div class="f">n बिट से बनने वाले मान = 2&#8319;</div>
+      </div>
+
+      <div class="card card--sage">
+        <h3>उदाहरण</h3>
+        <div class="f">13 &rarr; 1101 (13 = 8 + 4 + 1)</div>
+        <div class="f">1011 &rarr; 8 + 0 + 2 + 1 = <b>11</b></div>
+        <div class="f">4 बिट &rarr; 2&#8308; = <b>16</b> मान (0&ndash;15)</div>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>याद रखें</h3>
+        <div class="f">8, 4, 2, 1 &mdash; चार बिट के स्थान भार</div>
+        <div class="f">16, 32, 64, 128 &mdash; अगले चार</div>
+        <div class="f">ASCII = 7 बिट, 128 अक्षर</div>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>सावधानी</strong>
+        <ul>
+          <li>भाग देते समय शेष नीचे से ऊपर पढ़ें, ऊपर से नीचे नहीं।</li>
+          <li>स्थान भार 0 से शुरू होता है, 1 से नहीं।</li>
+          <li>1 KB = 1024 B, 1000 नहीं।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch8">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">8</div><div>
+      <h2>नेटवर्क के सूत्र</h2>
+      <p>बैंडविड्थ, IP और समय</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">bps</span><span class="tag">IPv4-IPv6</span><span class="tag tag--ochre">समय</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>मुख्य सूत्र</h3>
+        <div class="f"><b>स्थानांतरण समय = डेटा का आकार &divide; स्थानांतरण दर</b></div>
+        <div class="f"><b>IPv4 = 32 बिट = 4 ऑक्टेट</b> &nbsp;|&nbsp; <b>IPv6 = 128 बिट</b></div>
+        <div class="f">उपलब्ध होस्ट = <b>2^(होस्ट बिट) &minus; 2</b></div>
+        <div class="f">1 बाइट = 8 बिट &nbsp;|&nbsp; 1 kbps = 1000 bps</div>
+      </div>
+
+      <div class="card card--sage">
+        <h3>उदाहरण</h3>
+        <div class="f">10 MB डेटा, 8 Mbps दर &rarr; 80 Mbit &divide; 8 = <b>10 सेकंड</b></div>
+        <div class="f">/24 नेटवर्क &rarr; 2&#8312; &minus; 2 = <b>254 होस्ट</b></div>
+        <div class="f">IPv4 में 2&sup3;&sup2; पते &asymp; 4.3 अरब</div>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>बैंडविड्थ बनाम दर</h3>
+        <div class="f">बैंडविड्थ = आवृत्ति-सीमा (Hz)</div>
+        <div class="f">डेटा स्थानांतरण दर = बिट प्रति सेकंड (bps)</div>
+        <div class="f">ये दो अलग माप हैं &mdash; प्रश्न में भेद लिखें</div>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>सावधानी</strong>
+        <ul>
+          <li>बाइट को बिट में बदलना न भूलें (8 से गुणा)।</li>
+          <li>2^(होस्ट बिट) में से 2 घटाना न भूलें।</li>
+          <li>बैंडविड्थ और स्थानांतरण दर एक ही नहीं।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch9">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">9</div><div>
+      <h2>SQL का ढाँचा</h2>
+      <p>DDL व DML के सूत्र</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">CREATE</span><span class="tag">SELECT</span><span class="tag tag--ochre">WHERE</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>DDL के सूत्र</h3>
+        <div class="f"><b>CREATE TABLE नाम (स्तम्भ डेटा-प्रकार बाधा, ...);</b></div>
+        <div class="f"><b>ALTER TABLE नाम ADD स्तम्भ प्रकार;</b></div>
+        <div class="f"><b>DROP TABLE नाम;</b></div>
+        <div class="f">बाधाएँ: PRIMARY KEY, NOT NULL, UNIQUE, DEFAULT, FOREIGN KEY</div>
+      </div>
+
+      <div class="card card--sage">
+        <h3>DML के सूत्र</h3>
+        <div class="f"><b>INSERT INTO t (c1, c2) VALUES (v1, v2);</b></div>
+        <div class="f"><b>SELECT स्तम्भ FROM t WHERE शर्त ORDER BY स्तम्भ;</b></div>
+        <div class="f"><b>UPDATE t SET c = v WHERE शर्त;</b></div>
+        <div class="f"><b>DELETE FROM t WHERE शर्त;</b></div>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>उदाहरण</h3>
+        <pre class="code">CREATE TABLE emp (
+  eid INT PRIMARY KEY,
+  name VARCHAR(30) NOT NULL,
+  sal FLOAT
+);
+SELECT name, sal FROM emp
+WHERE sal &gt; 30000
+ORDER BY sal DESC;</pre>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>सावधानी</strong>
+        <ul>
+          <li>हर कमांड के अंत में अर्धविराम (;)।</li>
+          <li>WHERE के बिना UPDATE/DELETE पूरी तालिका बदल देता है।</li>
+          <li>VARCHAR में लंबाई लिखना अनिवार्य है।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch10">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">10</div><div>
+      <h2>SQL समुच्चय फलन</h2>
+      <p>GROUP BY का क्रम</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">COUNT-SUM</span><span class="tag">GROUP BY</span><span class="tag tag--ochre">HAVING</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>पाँच फलन</h3>
+        <div class="f"><b>COUNT(*)</b> = पंक्तियाँ &nbsp;|&nbsp; <b>COUNT(col)</b> = NULL छोड़कर</div>
+        <div class="f"><b>SUM(col)</b>, <b>AVG(col)</b>, <b>MIN(col)</b>, <b>MAX(col)</b></div>
+        <div class="f"><b>SELECT dept, AVG(sal) FROM emp GROUP BY dept;</b></div>
+        <div class="f"><b>... GROUP BY dept HAVING AVG(sal) &gt; 40000;</b></div>
+      </div>
+
+      <div class="card card--sage">
+        <h3>निष्पादन का क्रम</h3>
+        <div class="f"><b>FROM &rarr; WHERE &rarr; GROUP BY &rarr; HAVING &rarr; SELECT &rarr; ORDER BY</b></div>
+        <div class="f">WHERE पंक्तियों पर, HAVING समूहों पर लागू होता है</div>
+        <div class="f">इसीलिए समुच्चय फलन WHERE में नहीं आते</div>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>शर्त के सूत्र</h3>
+        <div class="f"><b>LIKE</b>: % = कोई भी अक्षर, _ = एक अक्षर</div>
+        <div class="f"><b>BETWEEN a AND b</b> &nbsp;|&nbsp; <b>IN (v1, v2)</b></div>
+        <div class="f"><b>IS NULL</b> / <b>IS NOT NULL</b> (कोई = NULL नहीं)</div>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>सावधानी</strong>
+        <ul>
+          <li>समुच्चय फलन WHERE में नहीं, HAVING में आते हैं।</li>
+          <li>"= NULL" गलत है &mdash; IS NULL लिखें।</li>
+          <li>GROUP BY में वही स्तम्भ चुनें जो SELECT में है।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch11">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">11</div><div>
+      <h2>जॉइन का गणित</h2>
+      <p>पंक्तियों की संख्या</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">कार्तीय गुणन</span><span class="tag">equi-join</span><span class="tag tag--ochre">natural</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>तीन सूत्र</h3>
+        <div class="f"><b>कार्तीय गुणन की पंक्तियाँ = m &times; n</b></div>
+        <div class="f"><b>SELECT * FROM a, b WHERE a.id = b.id;</b> (equi-join)</div>
+        <div class="f"><b>SELECT * FROM a NATURAL JOIN b;</b> (दोहरा स्तम्भ हटता है)</div>
+        <div class="f">स्तम्भ संख्या = दोनों तालिकाओं के स्तम्भों का योग</div>
+      </div>
+
+      <div class="card card--sage">
+        <h3>उदाहरण</h3>
+        <div class="f">तालिका A में 5 पंक्ति, B में 4 &rarr; कार्तीय गुणन <b>20</b></div>
+        <div class="f">equi-join में केवल मेल खाने वाली पंक्तियाँ</div>
+        <div class="f">natural join में मिलान वाला स्तम्भ एक बार आता है</div>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>तीन प्रकार</h3>
+        <div class="f">कार्तीय गुणन = बिना शर्त</div>
+        <div class="f">equi-join = बराबरी की शर्त</div>
+        <div class="f">natural join = समान नाम वाला स्तम्भ स्वयं मिलता है</div>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>सावधानी</strong>
+        <ul>
+          <li>WHERE की शर्त भूलने पर m &times; n पंक्तियाँ आ जाती हैं।</li>
+          <li>equi-join में दोहरा स्तम्भ दिखता है, natural में नहीं।</li>
+          <li>जॉइन के बाद ORDER BY जोड़ना न भूलें, यदि पूछा हो।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch12">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">12</div><div>
+      <h2>Python-SQL कनेक्टिविटी</h2>
+      <p>पाँच पंक्तियों का ढाँचा</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">connect</span><span class="tag">cursor</span><span class="tag tag--ochre">commit</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>मानक ढाँचा</h3>
+        <pre class="code">import mysql.connector
+con = mysql.connector.connect(
+    host="localhost", user="root",
+    password="****", database="school")
+cur = con.cursor()
+cur.execute("SELECT * FROM emp")
+rows = cur.fetchall()
+for r in rows:
+    print(r)
+con.close()</pre>
+      </div>
+
+      <div class="card card--sage">
+        <h3>चार नियम</h3>
+        <div class="f"><b>fetchone()</b> = एक पंक्ति &nbsp;|&nbsp; <b>fetchall()</b> = सभी</div>
+        <div class="f"><b>rowcount</b> = प्रभावित पंक्तियाँ</div>
+        <div class="f">INSERT/UPDATE/DELETE के बाद <b>con.commit()</b> अनिवार्य</div>
+        <div class="f">अंत में <b>con.close()</b></div>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>पैरामीटर के साथ</h3>
+        <pre class="code">q = "SELECT * FROM emp WHERE sal &gt; %s"
+cur.execute(q, (30000,))
+print(cur.fetchall())</pre>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>सावधानी</strong>
+        <ul>
+          <li>commit() न करने पर डेटा स्थायी नहीं होता &mdash; सबसे बड़ी गलती।</li>
+          <li>SELECT में commit() की जरूरत नहीं।</li>
+          <li>पैरामीटर के लिए %s लिखें, सीधे जोड़ें नहीं।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch13">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">13</div><div>
+      <h2>जाँच के सूत्र</h2>
+      <p>उत्तर देने से पहले तीन जाँच</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">मोड</span><span class="tag">इकाई</span><span class="tag tag--ochre">क्रम</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>तीन जाँच</h3>
+        <div class="f">1. फ़ाइल मोड सही है? (r/w/a, +, b)</div>
+        <div class="f">2. इकाई सही है? (बाइट, बिट, सेकंड, पंक्ति)</div>
+        <div class="f">3. क्रम सही है? (FROM &rarr; WHERE &rarr; GROUP BY &rarr; HAVING &rarr; SELECT)</div>
+      </div>
+
+      <div class="card card--sage">
+        <h3>सामान्य गलतियाँ</h3>
+        <table class="t">
+          <tr><th>गलती</th><th>सही</th></tr>
+          <tr><td>w मोड से पढ़ना</td><td>r या w+</td></tr>
+          <tr><td>pickle में wb न लिखना</td><td>wb / rb</td></tr>
+          <tr><td>CSV में newline न लिखना</td><td>newline=""</td></tr>
+          <tr><td>commit() छोड़ना</td><td>con.commit()</td></tr>
+          <tr><td>= NULL</td><td>IS NULL</td></tr>
+        </table>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>अंक पाने के सूत्र</h3>
+        <ul>
+          <li>पहले पूरा कोड लिखें, फिर व्याख्या।</li>
+          <li>इनपुट-आउटपुट का एक उदाहरण दें।</li>
+          <li>त्रुटि-प्रबंधन (try-except) दिखाएँ &mdash; अतिरिक्त अंक।</li>
+        </ul>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>सावधानी</strong>
+        <ul>
+          <li>कोड में indent गलत हो तो पूरा प्रश्न गलत माना जाता है।</li>
+          <li>SQL में तालिका/स्तम्भ के नाम प्रश्न के अनुसार ही लिखें।</li>
+          <li>इकाई लिखना न भूलें &mdash; आधा अंक यहीं जाता है।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch14">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">14</div><div>
+      <h2>एक नज़र में &mdash; सभी सूत्र</h2>
+      <p>अंतिम पाँच मिनट</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">ढाँचे</span><span class="tag">अंक</span><span class="tag tag--ochre">जाँच</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>सबसे उपयोगी दस</h3>
+        <div class="f">open(फ़ाइल, मोड) &rarr; कार्य &rarr; close()</div>
+        <div class="f">pickle.dump(obj, f) / pickle.load(f) + EOFError</div>
+        <div class="f">csv.writer(f).writerow(सूची) / csv.reader(f)</div>
+        <div class="f">stack.append(x) / stack.pop() / stack[-1]</div>
+        <div class="f">स्थानांतरण समय = आकार &divide; दर</div>
+        <div class="f">उपलब्ध होस्ट = 2^(होस्ट बिट) &minus; 2</div>
+        <div class="f">SELECT ... FROM ... WHERE ... GROUP BY ... HAVING ... ORDER BY</div>
+        <div class="f">कार्तीय गुणन = m &times; n</div>
+        <div class="f">con.cursor() &rarr; execute() &rarr; fetchall() &rarr; commit() &rarr; close()</div>
+        <div class="f">दशमलव &rarr; बाइनरी: 2 से भाग, शेष नीचे से ऊपर</div>
+      </div>
+
+      <div class="card card--sage">
+        <h3>अंकों का ढाँचा</h3>
+        <div class="f">Unit 1 &middot; प्रोग्रामिंग = <b>40</b></div>
+        <div class="f">Unit 2 &middot; नेटवर्क = <b>10</b></div>
+        <div class="f">Unit 3 &middot; डेटाबेस = <b>20</b></div>
+        <div class="f">कुल = <b>70</b> + प्रायोगिक <b>30</b></div>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>सावधानी</strong>
+        <ul>
+          <li>हर उत्तर में ढाँचा + एक उदाहरण दें।</li>
+          <li>इकाई (बाइट/बिट/सेकंड) और indent दोनों जाँचें।</li>
+          <li>SQL में अर्धविराम और सही स्तम्भ-नाम अनिवार्य।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>सीबीएसई कक्षा 12 कंप्यूटर विज्ञान (083), सत्र 2026-27 के लिए सूत्र-पत्रक: फ़ाइल मोड व विधियाँ, पाठ-बाइनरी-CSV फ़ाइल के ढाँचे, स्टैक के संचालक, संख्या पद्धति, नेटवर्क के सूत्र, SQL के DDL-DML, समुच्चय फलन व जॉइन, तथा Python-SQL कनेक्टिविटी &mdash; हर ढाँचा उदाहरण के साथ।</p>
+  </div>
+</footer>
+
+</main>
+</body>
+</html>

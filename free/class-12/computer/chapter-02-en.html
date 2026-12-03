@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Class 12 Computer Science - Formula and Equation Sheet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chivo+Mono:wght@400;500;700&family=Archivo:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+:root{
+  --bg:#f6f7f5;
+  --bg2:#e8ebe6;
+  --surface:#ffffff;
+  --surface2:#eff2ee;
+  --ink:#12161a;
+  --dim:#57605c;
+  --line:rgba(18,22,26,.13);
+  --clay:#14603f;
+  --clay-dim:#e0efe7;
+  --sage:#a35a0c;
+  --sage-dim:#f9ecdd;
+  --ochre:#2b3a67;
+  --ochre-dim:#e7eaf3;
+  --code-bg:#131a17;
+  --code-fg:#dbe8e0;
+  --serif:'Chivo Mono', Georgia, serif;
+  --sans:'Archivo', 'Segoe UI', sans-serif;
+  --mono:'JetBrains Mono', ui-monospace, monospace;
+}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+
+.hero{padding:58px 0 30px;border-bottom:1px solid var(--line)}
+.eyebrow{font-family:var(--mono);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--sage);margin:0 0 12px}
+h1{font-family:var(--serif);font-weight:700;font-size:clamp(1.7rem,4.4vw,2.7rem);line-height:1.2;margin:0 0 14px;letter-spacing:-.02em}
+h1 em{font-style:normal;color:var(--clay)}
+.lead{font-size:1rem;color:var(--dim);max-width:66ch;margin:0 0 22px}
+.meta{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-family:var(--mono);font-size:.7rem;letter-spacing:.02em;padding:6px 12px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--dim)}
+.chip b{color:var(--ink);font-weight:600}
+
+nav.toc{position:sticky;top:0;z-index:30;background:rgba(246,247,245,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.toc .wrap{display:flex;gap:4px;overflow-x:auto;padding:9px 24px;scrollbar-width:thin}
+nav.toc a{flex:0 0 auto;font-family:var(--mono);font-size:.74rem;text-decoration:none;color:var(--dim);padding:6px 9px;border-radius:6px;white-space:nowrap;border:1px solid transparent}
+nav.toc a:hover{background:var(--surface);color:var(--ink);border-color:var(--line)}
+nav.toc a b{color:var(--clay);margin-right:6px;font-weight:500}
+
+.chapter{padding:48px 0 10px;scroll-margin-top:58px;border-bottom:1px solid var(--line)}
+.chapter:last-of-type{border-bottom:0}
+.chead{display:flex;gap:16px;align-items:flex-start;margin-bottom:10px}
+.cnum{font-family:var(--mono);font-size:.72rem;font-weight:500;line-height:1.7;color:#fff;background:var(--clay);border-radius:4px;padding:2px 7px;flex:0 0 auto;margin-top:8px}
+.chead h2{font-family:var(--serif);font-weight:700;font-size:clamp(1.15rem,2.3vw,1.6rem);margin:0 0 6px;line-height:1.3}
+.chead p{margin:0;color:var(--dim);font-size:.9rem}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 22px}
+.tag{font-family:var(--mono);font-size:.64rem;letter-spacing:.06em;text-transform:uppercase;padding:4px 9px;border-radius:4px;background:var(--ochre-dim);color:var(--ochre);border:1px solid rgba(43,58,103,.2)}
+.tag--clay{background:var(--clay-dim);color:var(--clay);border-color:rgba(20,96,63,.2)}
+.tag--ochre{background:var(--sage-dim);color:var(--sage);border-color:rgba(163,90,12,.2)}
+
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px 18px;min-width:0}
+.card--wide{grid-column:1/-1}
+.card h3{font-family:var(--mono);font-size:.67rem;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin:0 0 12px;display:flex;align-items:center;gap:8px;font-weight:500}
+.card h3::before{content:"";width:6px;height:6px;border-radius:1px;background:var(--clay);flex:0 0 auto}
+.card--sage h3::before{background:var(--sage)}
+.card--ochre h3::before{background:var(--ochre)}
+ul{margin:0;padding-left:1.05em}
+li{margin:0 0 6px}
+li:last-child{margin-bottom:0}
+li::marker{color:var(--sage)}
+.card b{font-weight:600}
+
+.t{width:100%;border-collapse:collapse;font-size:.86rem;margin:0}
+.t th{font-family:var(--mono);font-size:.62rem;letter-spacing:.07em;text-transform:uppercase;color:var(--dim);text-align:left;padding:0 8px 6px;border-bottom:1px solid var(--line);font-weight:500;vertical-align:bottom}
+.t td{padding:7px 8px;border-bottom:1px dashed var(--line);vertical-align:top;overflow-wrap:break-word}
+.t tr:last-child td{border-bottom:0}
+.t th:first-child,.t td:first-child{padding-left:0}
+.t th:last-child,.t td:last-child{padding-right:0}
+
+.f{font-family:var(--mono);font-size:.81rem;line-height:1.74;background:#f2f5f1;border:1px solid var(--line);border-left:3px solid var(--clay);padding:8px 11px;border-radius:0 6px 6px 0;margin:0 0 8px;overflow-wrap:anywhere}
+.f:last-child{margin-bottom:0}
+.f b{color:var(--clay);font-weight:600}
+
+pre.code{font-family:var(--mono);font-size:.78rem;line-height:1.62;background:var(--code-bg);color:var(--code-fg);border:1px solid rgba(0,0,0,.2);border-radius:8px;padding:11px 13px;margin:0 0 8px;overflow-x:auto;white-space:pre;tab-size:4}
+pre.code:last-child{margin-bottom:0}
+
+.trap{background:var(--sage-dim);border:1px solid rgba(163,90,12,.2);border-radius:10px;padding:14px 18px 16px}
+.trap strong{font-family:var(--mono);font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;color:var(--sage);display:block;margin-bottom:9px;font-weight:500}
+.trap li::marker{color:var(--sage)}
+
+footer{padding:40px 0 70px;color:var(--dim);font-size:.84rem}
+footer p{margin:0;max-width:84ch}
+
+@media (max-width:820px){
+  .grid{grid-template-columns:1fr}
+  .cnum{font-size:.64rem;padding:2px 5px}
+  .chead{gap:11px}
+  .hero{padding:38px 0 24px}
+}
+@media print{
+  body{background:#fff}
+  nav.toc{display:none}
+  .chapter{break-before:page;padding-top:0;border-bottom:0}
+  .card,.trap,pre.code{break-inside:avoid}
+  .hero{padding-top:0}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">CBSE &middot; Class XII &middot; Computer Science (083) &middot; Formula Sheet</p>
+    <h1>Formulas and Equations<br><em>From files to SQL</em></h1>
+    <p class="lead">In Computer Science a formula is a pattern &mdash; the mode, the method, the operator, the exact order of a query. Every pattern here, with an example.</p>
+    <div class="meta">
+      <span class="chip">Unit 1 &middot; Programming <b>40</b></span>
+      <span class="chip">Unit 2 &middot; Networks <b>10</b></span>
+      <span class="chip">Unit 3 &middot; Database <b>20</b></span>
+    </div>
+  </div>
+</header>
+
+<nav class="toc"><div class="wrap"><a href="#ch1"><b>1</b>File Modes</a>
+<a href="#ch2"><b>2</b>File Methods</a>
+<a href="#ch3"><b>3</b>Text Files</a>
+<a href="#ch4"><b>4</b>Binary Files</a>
+<a href="#ch5"><b>5</b>CSV Files</a>
+<a href="#ch6"><b>6</b>Stack</a>
+<a href="#ch7"><b>7</b>Number Systems</a>
+<a href="#ch8"><b>8</b>Network Formulas</a>
+<a href="#ch9"><b>9</b>SQL Patterns</a>
+<a href="#ch10"><b>10</b>SQL Aggregates</a>
+<a href="#ch11"><b>11</b>Join Maths</a>
+<a href="#ch12"><b>12</b>Python-SQL</a>
+<a href="#ch13"><b>13</b>Checks</a>
+<a href="#ch14"><b>14</b>At a Glance</a></div></nav>
+<main>
+
+<section class="chapter" id="ch1">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">1</div><div>
+      <h2>File Modes</h2>
+      <p>Six modes, three questions</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">r / w / a</span><span class="tag">what + means</span><span class="tag tag--ochre">b</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>The mode table</h3>
+        <table class="t">
+          <tr><th>Mode</th><th>Read</th><th>Write</th><th>Old content</th></tr>
+          <tr><td>r</td><td>Yes</td><td>No</td><td>Kept</td></tr>
+          <tr><td>r+</td><td>Yes</td><td>Yes</td><td>Kept</td></tr>
+          <tr><td>w</td><td>No</td><td>Yes</td><td>Erased</td></tr>
+          <tr><td>w+</td><td>Yes</td><td>Yes</td><td>Erased</td></tr>
+          <tr><td>a</td><td>No</td><td>Yes (at end)</td><td>Kept</td></tr>
+          <tr><td>a+</td><td>Yes</td><td>Yes (at end)</td><td>Kept</td></tr>
+        </table>
+      </div>
+
+      <div class="card card--sage">
+        <h3>Three questions</h3>
+        <div class="f">1. Reading? &rarr; r, r+, w+, a+</div>
+        <div class="f">2. Writing? &rarr; w, w+, a, a+, r+</div>
+        <div class="f">3. Keep old content? &rarr; r, r+, a, a+</div>
+        <div class="f">For binary, add <b>b</b>: rb, wb, ab</div>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>Example</h3>
+        <pre class="code">f = open("data.txt", "w")
+f.write("hello")
+f.close()
+
+f = open("data.txt", "a")
+f.write("\nsecond line")
+f.close()</pre>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>Exam traps</strong>
+        <ul>
+          <li>"w" erases the old file &mdash; the biggest mistake.</li>
+          <li>"r" on a missing file raises FileNotFoundError.</li>
+          <li>Always close(), or use with.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch2">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">2</div><div>
+      <h2>File Methods and Position</h2>
+      <p>The arithmetic of seek and tell</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">read</span><span class="tag">seek-tell</span><span class="tag tag--ochre">with</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>Method patterns</h3>
+        <div class="f"><b>f.read()</b> = whole file &nbsp;|&nbsp; <b>f.read(n)</b> = n characters</div>
+        <div class="f"><b>f.readline()</b> = one line &nbsp;|&nbsp; <b>f.readlines()</b> = a list</div>
+        <div class="f"><b>f.write(s)</b> = one string &nbsp;|&nbsp; <b>f.writelines(L)</b> = a list</div>
+        <div class="f"><b>f.tell()</b> = current position (in bytes)</div>
+        <div class="f"><b>f.seek(offset, whence)</b>: 0 = start, 1 = current, 2 = end</div>
+      </div>
+
+      <div class="card card--sage">
+        <h3>Example</h3>
+        <pre class="code">f = open("d.txt", "r")
+print(f.read(5))     # first 5 chars
+print(f.tell())      # 5
+f.seek(0)            # back to start
+print(f.readline())</pre>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>The safe frame</h3>
+        <pre class="code">with open("d.txt", "r") as f:
+    for line in f:
+        print(line.strip())</pre>
+        <p class="f">with closes the file by itself &mdash; it earns marks.</p>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>Exam traps</strong>
+        <ul>
+          <li>After read(), the pointer is at the end &mdash; seek(0) to read again.</li>
+          <li>seek(offset, 1) works in binary files, rarely in text.</li>
+          <li>readlines() keeps the \n &mdash; use strip().</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch3">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">3</div><div>
+      <h2>Text File Patterns</h2>
+      <p>Counting, searching, copying</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">Count lines</span><span class="tag">Count words</span><span class="tag tag--ochre">Search</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>Three standard patterns</h3>
+        <pre class="code"># count lines
+n = 0
+for line in f:
+    n += 1
+
+# count words
+words = len(f.read().split())
+
+# count characters
+chars = len(f.read())</pre>
+      </div>
+
+      <div class="card card--sage">
+        <h3>Search pattern</h3>
+        <pre class="code">for line in f:
+    if "Delhi" in line:
+        print(line)</pre>
+        <div class="f"><b>Pattern:</b> read a line &rarr; test the condition &rarr; print if true</div>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>Copy with a filter</h3>
+        <pre class="code">src = open("a.txt")
+dst = open("b.txt", "w")
+for line in src:
+    if "Pass" in line:
+        dst.write(line)
+src.close(); dst.close()</pre>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>Exam traps</strong>
+        <ul>
+          <li>read() empties the file object &mdash; a second read gives nothing.</li>
+          <li>Reopen or seek(0) before counting again.</li>
+          <li>Do not forget \n when writing.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch4">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">4</div><div>
+      <h2>Binary Files (pickle)</h2>
+      <p>The dump and load pattern</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">dump</span><span class="tag">load</span><span class="tag tag--ochre">EOFError</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>Two core patterns</h3>
+        <div class="f"><b>pickle.dump(object, file)</b> = write</div>
+        <div class="f"><b>pickle.load(file)</b> = read one object</div>
+        <div class="f">Modes: <b>wb</b> to write, <b>rb</b> to read</div>
+      </div>
+
+      <div class="card card--sage">
+        <h3>Writing</h3>
+        <pre class="code">import pickle
+f = open("st.dat", "wb")
+pickle.dump({"roll": 1, "name": "Arya"}, f)
+pickle.dump({"roll": 2, "name": "Bilal"}, f)
+f.close()</pre>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>Reading</h3>
+        <pre class="code">f = open("st.dat", "rb")
+try:
+    while True:
+        rec = pickle.load(f)
+        print(rec)
+except EOFError:
+    f.close()</pre>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>Exam traps</strong>
+        <ul>
+          <li>load() raises EOFError at the end &mdash; try-except is compulsory.</li>
+          <li>dump() needs "wb", not "w".</li>
+          <li>Each dump() makes one record; load in the same order.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch5">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">5</div><div>
+      <h2>CSV File Patterns</h2>
+      <p>reader and writer</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">newline</span><span class="tag">writerow</span><span class="tag tag--ochre">row = list</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>Writing</h3>
+        <pre class="code">import csv
+f = open("emp.csv", "w", newline="")
+w = csv.writer(f)
+w.writerow(["id", "name", "sal"])
+w.writerow([1, "Arya", 50000])
+f.close()</pre>
+      </div>
+
+      <div class="card card--sage">
+        <h3>Reading</h3>
+        <pre class="code">f = open("emp.csv", "r", newline="")
+r = csv.reader(f)
+for row in r:
+    print(row[0], row[2])
+f.close()</pre>
+        <div class="f"><b>Pattern:</b> every row is a list; the first row is usually the header</div>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>Three essentials</h3>
+        <div class="f">newline="" is compulsory</div>
+        <div class="f">writerow() writes one row, writerows() many</div>
+        <div class="f">Numbers are stored as strings</div>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>Exam traps</strong>
+        <ul>
+          <li>Without newline="" you get blank lines.</li>
+          <li>Values read back are strings &mdash; convert with int().</li>
+          <li>Do not count the header row as data.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch6">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">6</div><div>
+      <h2>Stack Patterns</h2>
+      <p>Four operations, LIFO</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">push</span><span class="tag">pop</span><span class="tag tag--ochre">underflow</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>Four operations</h3>
+        <div class="f"><b>push(x)</b> &rarr; stack.append(x) &nbsp;(at the end only)</div>
+        <div class="f"><b>pop()</b> &rarr; stack.pop() &nbsp;(removes from the end)</div>
+        <div class="f"><b>peek()</b> &rarr; stack[-1] &nbsp;(does not remove)</div>
+        <div class="f"><b>isEmpty()</b> &rarr; len(stack) == 0 &nbsp;|&nbsp; size = len(stack)</div>
+        <div class="f">Stack = LIFO (last in, first out)</div>
+      </div>
+
+      <div class="card card--sage">
+        <h3>Safe pop</h3>
+        <pre class="code">def pop_item(st):
+    if len(st) == 0:
+        return "Underflow"
+    return st.pop()</pre>
+        <div class="f">pop() on an empty stack raises IndexError</div>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>Trace</h3>
+        <div class="f">push 10, 20, 30 &rarr; [10, 20, 30]</div>
+        <div class="f">pop() &rarr; 30, stack now [10, 20]</div>
+        <div class="f">peek() &rarr; 20, size 2</div>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>Exam traps</strong>
+        <ul>
+          <li>Never delete from the middle of a stack.</li>
+          <li>push raises TOP, pop lowers it.</li>
+          <li>Writing the word "underflow" earns a mark.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch7">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">7</div><div>
+      <h2>Number Systems</h2>
+      <p>The arithmetic of binary</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">Divide by 2</span><span class="tag">Place value</span><span class="tag tag--ochre">Bytes</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>Two formulas</h3>
+        <div class="f"><b>Decimal &rarr; binary:</b> divide repeatedly by 2, read remainders bottom-up</div>
+        <div class="f"><b>Binary &rarr; decimal:</b> &Sigma; (digit &times; 2^position), positions from 0</div>
+        <div class="f">1 byte = 8 bits &nbsp;|&nbsp; 1 KB = 1024 bytes</div>
+        <div class="f">Values from n bits = 2&#8319;</div>
+      </div>
+
+      <div class="card card--sage">
+        <h3>Examples</h3>
+        <div class="f">13 &rarr; 1101 (13 = 8 + 4 + 1)</div>
+        <div class="f">1011 &rarr; 8 + 0 + 2 + 1 = <b>11</b></div>
+        <div class="f">4 bits &rarr; 2&#8308; = <b>16</b> values (0&ndash;15)</div>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>Worth memorising</h3>
+        <div class="f">8, 4, 2, 1 &mdash; place values of four bits</div>
+        <div class="f">16, 32, 64, 128 &mdash; the next four</div>
+        <div class="f">ASCII = 7 bits, 128 characters</div>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>Exam traps</strong>
+        <ul>
+          <li>Read remainders bottom-up, not top-down.</li>
+          <li>Positions start at 0.</li>
+          <li>1 KB = 1024 B, not 1000.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch8">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">8</div><div>
+      <h2>Network Formulas</h2>
+      <p>Bandwidth, IP and time</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">bps</span><span class="tag">IPv4-IPv6</span><span class="tag tag--ochre">Time</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>Core formulas</h3>
+        <div class="f"><b>Transfer time = data size &divide; transfer rate</b></div>
+        <div class="f"><b>IPv4 = 32 bits = 4 octets</b> &nbsp;|&nbsp; <b>IPv6 = 128 bits</b></div>
+        <div class="f">Usable hosts = <b>2^(host bits) &minus; 2</b></div>
+        <div class="f">1 byte = 8 bits &nbsp;|&nbsp; 1 kbps = 1000 bps</div>
+      </div>
+
+      <div class="card card--sage">
+        <h3>Worked example</h3>
+        <div class="f">10 MB at 8 Mbps &rarr; 80 Mbit &divide; 8 = <b>10 seconds</b></div>
+        <div class="f">/24 network &rarr; 2&#8312; &minus; 2 = <b>254 hosts</b></div>
+        <div class="f">IPv4 has 2&sup3;&sup2; addresses &asymp; 4.3 billion</div>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>Bandwidth vs rate</h3>
+        <div class="f">Bandwidth = frequency range (Hz)</div>
+        <div class="f">Data transfer rate = bits per second (bps)</div>
+        <div class="f">Two different measures &mdash; state the difference</div>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>Exam traps</strong>
+        <ul>
+          <li>Convert bytes to bits (multiply by 8).</li>
+          <li>Do not forget the &minus;2 in usable hosts.</li>
+          <li>Bandwidth is not the same as transfer rate.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch9">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">9</div><div>
+      <h2>SQL Patterns</h2>
+      <p>DDL and DML formulas</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">CREATE</span><span class="tag">SELECT</span><span class="tag tag--ochre">WHERE</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>DDL patterns</h3>
+        <div class="f"><b>CREATE TABLE name (col type constraint, ...);</b></div>
+        <div class="f"><b>ALTER TABLE name ADD col type;</b></div>
+        <div class="f"><b>DROP TABLE name;</b></div>
+        <div class="f">Constraints: PRIMARY KEY, NOT NULL, UNIQUE, DEFAULT, FOREIGN KEY</div>
+      </div>
+
+      <div class="card card--sage">
+        <h3>DML patterns</h3>
+        <div class="f"><b>INSERT INTO t (c1, c2) VALUES (v1, v2);</b></div>
+        <div class="f"><b>SELECT cols FROM t WHERE condition ORDER BY col;</b></div>
+        <div class="f"><b>UPDATE t SET c = v WHERE condition;</b></div>
+        <div class="f"><b>DELETE FROM t WHERE condition;</b></div>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>Example</h3>
+        <pre class="code">CREATE TABLE emp (
+  eid INT PRIMARY KEY,
+  name VARCHAR(30) NOT NULL,
+  sal FLOAT
+);
+SELECT name, sal FROM emp
+WHERE sal &gt; 30000
+ORDER BY sal DESC;</pre>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>Exam traps</strong>
+        <ul>
+          <li>Every statement ends with a semicolon.</li>
+          <li>UPDATE or DELETE without WHERE changes the whole table.</li>
+          <li>VARCHAR needs a length.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch10">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">10</div><div>
+      <h2>SQL Aggregate Functions</h2>
+      <p>The GROUP BY order</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">COUNT-SUM</span><span class="tag">GROUP BY</span><span class="tag tag--ochre">HAVING</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>Five functions</h3>
+        <div class="f"><b>COUNT(*)</b> = rows &nbsp;|&nbsp; <b>COUNT(col)</b> = skips NULLs</div>
+        <div class="f"><b>SUM(col)</b>, <b>AVG(col)</b>, <b>MIN(col)</b>, <b>MAX(col)</b></div>
+        <div class="f"><b>SELECT dept, AVG(sal) FROM emp GROUP BY dept;</b></div>
+        <div class="f"><b>... GROUP BY dept HAVING AVG(sal) &gt; 40000;</b></div>
+      </div>
+
+      <div class="card card--sage">
+        <h3>Order of execution</h3>
+        <div class="f"><b>FROM &rarr; WHERE &rarr; GROUP BY &rarr; HAVING &rarr; SELECT &rarr; ORDER BY</b></div>
+        <div class="f">WHERE filters rows, HAVING filters groups</div>
+        <div class="f">That is why aggregates never sit in WHERE</div>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>Condition patterns</h3>
+        <div class="f"><b>LIKE</b>: % = any characters, _ = one character</div>
+        <div class="f"><b>BETWEEN a AND b</b> &nbsp;|&nbsp; <b>IN (v1, v2)</b></div>
+        <div class="f"><b>IS NULL</b> / <b>IS NOT NULL</b> (never = NULL)</div>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>Exam traps</strong>
+        <ul>
+          <li>Aggregates go in HAVING, not WHERE.</li>
+          <li>"= NULL" is wrong &mdash; use IS NULL.</li>
+          <li>Columns in GROUP BY must match those selected.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch11">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">11</div><div>
+      <h2>Join Maths</h2>
+      <p>Counting the rows</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">Cartesian</span><span class="tag">Equi-join</span><span class="tag tag--ochre">Natural</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>Three formulas</h3>
+        <div class="f"><b>Cartesian product rows = m &times; n</b></div>
+        <div class="f"><b>SELECT * FROM a, b WHERE a.id = b.id;</b> (equi-join)</div>
+        <div class="f"><b>SELECT * FROM a NATURAL JOIN b;</b> (duplicate column dropped)</div>
+        <div class="f">Column count = sum of both tables' columns</div>
+      </div>
+
+      <div class="card card--sage">
+        <h3>Worked example</h3>
+        <div class="f">Table A has 5 rows, B has 4 &rarr; Cartesian <b>20</b></div>
+        <div class="f">Equi-join keeps only matching rows</div>
+        <div class="f">Natural join shows the common column once</div>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>Three types</h3>
+        <div class="f">Cartesian = no condition</div>
+        <div class="f">Equi-join = equality condition</div>
+        <div class="f">Natural join = matches the same-named column</div>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>Exam traps</strong>
+        <ul>
+          <li>Forgetting WHERE gives m &times; n rows.</li>
+          <li>Equi-join repeats the column; natural join does not.</li>
+          <li>Add ORDER BY if the question asks for it.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch12">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">12</div><div>
+      <h2>Python-SQL Connectivity</h2>
+      <p>The five-line pattern</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">connect</span><span class="tag">cursor</span><span class="tag tag--ochre">commit</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>The standard frame</h3>
+        <pre class="code">import mysql.connector
+con = mysql.connector.connect(
+    host="localhost", user="root",
+    password="****", database="school")
+cur = con.cursor()
+cur.execute("SELECT * FROM emp")
+rows = cur.fetchall()
+for r in rows:
+    print(r)
+con.close()</pre>
+      </div>
+
+      <div class="card card--sage">
+        <h3>Four rules</h3>
+        <div class="f"><b>fetchone()</b> = one row &nbsp;|&nbsp; <b>fetchall()</b> = all rows</div>
+        <div class="f"><b>rowcount</b> = rows affected</div>
+        <div class="f">After INSERT/UPDATE/DELETE, <b>con.commit()</b> is compulsory</div>
+        <div class="f">Finally <b>con.close()</b></div>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>With parameters</h3>
+        <pre class="code">q = "SELECT * FROM emp WHERE sal &gt; %s"
+cur.execute(q, (30000,))
+print(cur.fetchall())</pre>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>Exam traps</strong>
+        <ul>
+          <li>Without commit() the change is not saved &mdash; the biggest error.</li>
+          <li>SELECT needs no commit().</li>
+          <li>Use %s placeholders, never string concatenation.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch13">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">13</div><div>
+      <h2>Checks Before You Answer</h2>
+      <p>Three quick tests</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">Mode</span><span class="tag">Unit</span><span class="tag tag--ochre">Order</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>Three checks</h3>
+        <div class="f">1. Is the mode right? (r/w/a, +, b)</div>
+        <div class="f">2. Is the unit right? (bytes, bits, seconds, rows)</div>
+        <div class="f">3. Is the order right? (FROM &rarr; WHERE &rarr; GROUP BY &rarr; HAVING &rarr; SELECT)</div>
+      </div>
+
+      <div class="card card--sage">
+        <h3>Common errors</h3>
+        <table class="t">
+          <tr><th>Wrong</th><th>Right</th></tr>
+          <tr><td>Reading in w mode</td><td>r or w+</td></tr>
+          <tr><td>No wb in pickle</td><td>wb / rb</td></tr>
+          <tr><td>No newline in CSV</td><td>newline=""</td></tr>
+          <tr><td>Skipping commit()</td><td>con.commit()</td></tr>
+          <tr><td>= NULL</td><td>IS NULL</td></tr>
+        </table>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>How marks come</h3>
+        <ul>
+          <li>Write the full code first, then explain.</li>
+          <li>Show one input-output example.</li>
+          <li>Add error handling (try-except) &mdash; extra marks.</li>
+        </ul>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>Exam traps</strong>
+        <ul>
+          <li>Wrong indentation makes the whole answer wrong.</li>
+          <li>Use the table and column names given in the question.</li>
+          <li>Always write the unit &mdash; half a mark lives there.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch14">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">14</div><div>
+      <h2>At a Glance</h2>
+      <p>The last five minutes</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">Patterns</span><span class="tag">Marks</span><span class="tag tag--ochre">Check</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>Ten most useful</h3>
+        <div class="f">open(file, mode) &rarr; work &rarr; close()</div>
+        <div class="f">pickle.dump(obj, f) / pickle.load(f) + EOFError</div>
+        <div class="f">csv.writer(f).writerow(list) / csv.reader(f)</div>
+        <div class="f">stack.append(x) / stack.pop() / stack[-1]</div>
+        <div class="f">Transfer time = size &divide; rate</div>
+        <div class="f">Usable hosts = 2^(host bits) &minus; 2</div>
+        <div class="f">SELECT ... FROM ... WHERE ... GROUP BY ... HAVING ... ORDER BY</div>
+        <div class="f">Cartesian rows = m &times; n</div>
+        <div class="f">con.cursor() &rarr; execute() &rarr; fetchall() &rarr; commit() &rarr; close()</div>
+        <div class="f">Decimal &rarr; binary: divide by 2, read remainders bottom-up</div>
+      </div>
+
+      <div class="card card--sage">
+        <h3>Marks map</h3>
+        <div class="f">Unit 1 &middot; programming = <b>40</b></div>
+        <div class="f">Unit 2 &middot; networks = <b>10</b></div>
+        <div class="f">Unit 3 &middot; database = <b>20</b></div>
+        <div class="f">Total = <b>70</b> + practical <b>30</b></div>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>Exam traps</strong>
+        <ul>
+          <li>Give the pattern and one example.</li>
+          <li>Check units (bytes/bits/seconds) and indentation.</li>
+          <li>In SQL, semicolons and exact column names matter.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>Formula sheet for the CBSE Class XII Computer Science syllabus (083), session 2026-27: file modes and methods, text, binary and CSV patterns, stack operations, number systems, network formulas, SQL DDL and DML, aggregate functions and joins, and Python-SQL connectivity &mdash; every pattern with an example.</p>
+  </div>
+</footer>
+
+</main>
+</body>
+</html>
