@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>कक्षा 12 चित्रकला (पेंटिंग) - सभी इकाइयों का एक पृष्ठ पुनरावृत्ति चार्ट</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:ital@0;1&family=Mukta:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+:root{
+  --bg:#f8f5ef;
+  --bg2:#eee8dc;
+  --surface:#fffdf8;
+  --surface2:#f4eee2;
+  --ink:#2a231d;
+  --dim:#6d6156;
+  --line:rgba(42,35,29,.15);
+  --clay:#3a3568;
+  --clay-dim:#e8e6f2;
+  --sage:#a2611f;
+  --sage-dim:#f8eddd;
+  --ochre:#8d2f3f;
+  --ochre-dim:#f9e8ea;
+  --serif:'Tiro Devanagari Hindi', Georgia, serif;
+  --sans:'Mukta', 'Nirmala UI', sans-serif;
+  --mono:'IBM Plex Mono', ui-monospace, monospace;
+}
+body{
+  margin:0;
+  background:
+    radial-gradient(1000px 480px at 8% -6%, #fffcf3 0%, rgba(255,252,243,0) 70%),
+    radial-gradient(900px 460px at 94% 2%, #f2ecdf 0%, rgba(242,236,223,0) 64%),
+    var(--bg);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+
+.hero{padding:64px 0 36px;border-bottom:1px solid var(--line)}
+.eyebrow{font-family:var(--mono);font-size:.71rem;letter-spacing:.18em;text-transform:uppercase;color:var(--sage);margin:0 0 16px}
+h1{font-family:var(--serif);font-weight:600;font-size:clamp(2.1rem,5.2vw,3.6rem);line-height:1.06;margin:0 0 18px;letter-spacing:-.01em}
+h1 em{font-style:italic;color:var(--sage)}
+.lead{font-size:1.06rem;color:var(--dim);max-width:64ch;margin:0 0 26px}
+.meta{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-family:var(--mono);font-size:.71rem;letter-spacing:.03em;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--dim)}
+.chip b{color:var(--ink);font-weight:600}
+
+nav.toc{position:sticky;top:0;z-index:30;background:rgba(248,245,239,.93);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav.toc .wrap{display:flex;gap:4px;overflow-x:auto;padding:10px 24px;scrollbar-width:thin}
+nav.toc a{flex:0 0 auto;font-size:.83rem;text-decoration:none;color:var(--dim);padding:6px 11px;border-radius:8px;white-space:nowrap;border:1px solid transparent}
+nav.toc a:hover{background:var(--surface);color:var(--ink);border-color:var(--line)}
+nav.toc a b{font-family:var(--mono);font-size:.7rem;color:var(--sage);margin-right:7px;font-weight:500}
+
+.chapter{padding:56px 0 12px;scroll-margin-top:62px;border-bottom:1px solid var(--line)}
+.chapter:last-of-type{border-bottom:0}
+.chead{display:flex;gap:20px;align-items:flex-start;margin-bottom:10px}
+.cnum{font-family:var(--serif);font-size:2.6rem;font-weight:600;line-height:.9;color:var(--sage);opacity:.5;flex:0 0 auto;min-width:58px}
+.chead h2{font-family:var(--serif);font-weight:600;font-size:clamp(1.4rem,2.7vw,2rem);margin:0 0 8px;line-height:1.24}
+.chead p{margin:0;color:var(--dim);font-size:.93rem}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0 26px}
+.tag{font-family:var(--mono);font-size:.67rem;letter-spacing:.07em;text-transform:uppercase;padding:4px 10px;border-radius:5px;background:var(--sage-dim);color:var(--sage);border:1px solid rgba(162,97,31,.2)}
+.tag--clay{background:var(--clay-dim);color:var(--clay);border-color:rgba(58,53,104,.2)}
+.tag--ochre{background:var(--ochre-dim);color:var(--ochre);border-color:rgba(141,47,63,.18)}
+
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.grid > .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px 20px;min-width:0;box-shadow:0 1px 0 rgba(42,35,29,.03)}
+.card--wide{grid-column:1/-1}
+.card h3{font-family:var(--mono);font-size:.71rem;letter-spacing:.13em;text-transform:uppercase;color:var(--dim);margin:0 0 14px;display:flex;align-items:center;gap:8px;font-weight:500}
+.card h3::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--sage);flex:0 0 auto}
+.card--sage h3::before{background:var(--clay)}
+.card--ochre h3::before{background:var(--ochre)}
+ul{margin:0;padding-left:1.1em}
+li{margin:0 0 7px}
+li:last-child{margin-bottom:0}
+li::marker{color:var(--sage)}
+.card b{font-weight:600}
+
+.t{width:100%;border-collapse:collapse;font-size:.89rem;margin:0}
+.t th{font-family:var(--mono);font-size:.65rem;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);text-align:left;padding:0 9px 7px;border-bottom:1px solid var(--line);font-weight:500;vertical-align:bottom}
+.t td{padding:8px 9px;border-bottom:1px dashed var(--line);vertical-align:top;overflow-wrap:break-word}
+.t tr:last-child td{border-bottom:0}
+.t th:first-child,.t td:first-child{padding-left:0}
+.t th:last-child,.t td:last-child{padding-right:0}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+
+.f{font-family:var(--mono);font-size:.82rem;line-height:1.6;background:var(--surface2);border-left:3px solid var(--sage);padding:9px 12px;border-radius:0 7px 7px 0;margin:0 0 10px;overflow-wrap:anywhere}
+.f:last-child{margin-bottom:0}
+
+.trap{background:var(--ochre-dim);border:1px solid rgba(141,47,63,.2);border-radius:12px;padding:16px 20px 18px}
+.trap strong{font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ochre);display:block;margin-bottom:10px;font-weight:500}
+.trap li::marker{color:var(--ochre)}
+
+footer{padding:46px 0 76px;color:var(--dim);font-size:.86rem}
+footer p{margin:0;max-width:82ch}
+
+@media (max-width:820px){
+  .grid,.grid > .grid{grid-template-columns:1fr}
+  .cnum{font-size:1.8rem;min-width:40px}
+  .chead{gap:12px}
+  .hero{padding:44px 0 28px}
+}
+@media print{
+  body{background:#fff}
+  nav.toc{display:none}
+  .chapter{break-before:page;padding-top:0;border-bottom:0}
+  .card,.trap{break-inside:avoid;box-shadow:none}
+  .hero{padding-top:0}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">सीबीएसई &middot; कक्षा 12 &middot; ललित कला &mdash; चित्रकला (049) &middot; 2026-27</p>
+    <h1>एक पृष्ठ पुनरावृत्ति चार्ट<br><em>हर शैली, हर चित्र</em></h1>
+    <p class="lead">चार लघुचित्र शैलियाँ, राष्ट्रीय ध्वज, बंगाल शैली और आधुनिक कलाकार &mdash; पाठ्यक्रम के हर निर्धारित चित्र का शीर्षक, कलाकार व उपशैली, साथ में वे विशेषताएँ जो वास्तव में अंक दिलाती हैं। यही सिद्धांत प्रश्नपत्र चित्रकला, ग्राफिक्स, मूर्तिकला और अनुप्रयुक्त कला के लिए समान है।</p>
+    <div class="meta">
+      <span class="chip">सिद्धांत &middot; <b>30 अंक</b> &middot; 2 घंटे</span>
+      <span class="chip">प्रायोगिक &middot; <b>70 अंक</b> &middot; 6 घंटे</span>
+      <span class="chip">इकाई 1 &middot; <b>15</b> &middot; चार लघुचित्र शैलियाँ</span>
+      <span class="chip">इकाई 2 &middot; <b>15</b> &middot; ध्वज, बंगाल, आधुनिक</span>
+    </div>
+  </div>
+</header>
+
+<nav class="toc"><div class="wrap"><a href="#ch1"><b>1</b>राजस्थानी शैली</a>
+<a href="#ch2"><b>2</b>पहाड़ी शैली</a>
+<a href="#ch3"><b>3</b>मुगल शैली</a>
+<a href="#ch4"><b>4</b>दक्कन शैली</a>
+<a href="#ch5"><b>5</b>राष्ट्रीय ध्वज</a>
+<a href="#ch6"><b>6</b>बंगाल शैली</a>
+<a href="#ch7"><b>7</b>आधुनिक चित्र</a>
+<a href="#ch8"><b>8</b>ग्राफिक प्रिंट</a>
+<a href="#ch9"><b>9</b>मूर्तियाँ</a>
+<a href="#ch10"><b>10</b>प्रश्नपत्र व प्रायोगिक</a></div></nav>
+<main>
+
+<section class="chapter" id="ch1">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">01</div><div>
+      <h2>राजस्थानी लघुचित्र शैली</h2>
+      <p>इकाई 1 &middot; 16वीं से 19वीं सदी &middot; राजस्थान व मध्य भारत के राजपूत दरबार</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">इकाई 1 &middot; अध्याय 2&ndash;4 के साथ 15 अंक</span><span class="tag">मेवाड़, मारवाड़, हाड़ौती, ढूँढाड़</span><span class="tag tag--ochre">पाँच निर्धारित चित्र</span></div>
+    <div class="grid">
+
+      <div class="card">
+        <h3>उद्गम और विकास</h3>
+        <ul>
+          <li><b>पश्चिमी भारतीय (अपभ्रंश)</b> पांडुलिपि परंपरा से विकसित &mdash; जैन ताड़पत्र व कागज़ चित्र, सपाट रंग और सुदृढ़ रेखा।</li>
+          <li>16वीं सदी के बाद <b>मुगल कारखानों</b> में प्रशिक्षित कलाकार राजपूत दरबारों में आए; मुगल नफ़ासत और राजपूत ऊष्मा का संगम।</li>
+          <li>राजपूत शासकों का संरक्षण; महलों, हवेलियों व पांडुलिपि के हाशियों के लिए चित्रण।</li>
+          <li>विषय: कृष्ण-राधा, <b>रागमाला</b>, बारहमासा, रसिकप्रिया, शिकार, दरबार दृश्य, उत्सव, नायिका भेद।</li>
+        </ul>
+      </div>
+
+      <div class="card card--sage">
+        <h3>मुख्य विशेषताएँ &mdash; जो लिखनी हैं</h3>
+        <ul>
+          <li><b>तेम्पेरा</b> तकनीक, <b>वसली</b> कागज़ पर; खनिज व वनस्पति रंग, सोने-चाँदी का प्रयोग।</li>
+          <li><b>सपाट परिप्रेक्ष्य</b> &mdash; कोई छाया या लुप्त बिंदु नहीं; दूरी ऊपर की ओर आकृतियाँ रखकर दिखाई जाती है।</li>
+          <li>सुदृढ़, आत्मविश्वासी रेखा; चटक लाल, पीला व नीला; अलंकृत अभिकल्प।</li>
+          <li>आकृतियाँ प्रायः पार्श्व में; बड़े नेत्र व तीखी नासिका वाले आदर्शित मुख।</li>
+          <li>ऊपर या हाशिये पर पद्य लिखा जाता है; चित्र उसी पद्य का दृश्य होता है।</li>
+        </ul>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>उपशैलियाँ</h3>
+        <table class="t">
+          <tr><th>वर्ग</th><th>केंद्र</th></tr>
+          <tr><td>मेवाड़</td><td>उदयपुर, चावंड, नाथद्वारा</td></tr>
+          <tr><td>मारवाड़</td><td>जोधपुर, बीकानेर, किशनगढ़, नागौर, जैसलमेर</td></tr>
+          <tr><td>हाड़ौती</td><td>बूँदी, कोटा</td></tr>
+          <tr><td>ढूँढाड़</td><td>जयपुर, आमेर, अलवर</td></tr>
+        </table>
+        <p class="f">किशनगढ़ अपनी भावपूर्ण नारी-सौंदर्य कल्पना के लिए, बूँदी हरी-भरी प्रकृति व जल के लिए, कोटा शिकार दृश्यों के लिए प्रसिद्ध है।</p>
+      </div>
+
+      <div class="card">
+        <h3>हर चित्र की पहचान</h3>
+        <table class="t">
+          <tr><th>चित्र व कलाकार</th><th>बिंदु</th></tr>
+          <tr><td>मारू-रागिनी &mdash; साहिबदीन, मेवाड़</td><td>रागमाला पृष्ठ; मेवाड़ की सुदृढ़ रेखा व प्रबल रंग</td></tr>
+          <tr><td>चौगान खिलाड़ी &mdash; दाना, जोधपुर</td><td>स्त्रियाँ पोलो खेलती हुई; मारवाड़ की जीवंत गति</td></tr>
+          <tr><td>झूले पर कृष्ण &mdash; नूरुद्दीन, बीकानेर</td><td>बीकानेर की मुगल-प्रभावित परिष्कृत शैली</td></tr>
+          <tr><td>राधा (बणी-ठणी) &mdash; निहाल चंद, किशनगढ़</td><td>राजपूत सौंदर्य का आदर्श; किशनगढ़ की भावपूर्ण रेखा</td></tr>
+          <tr><td>भरत का चित्रकूट में राम से मिलना &mdash; गुमान, जयपुर</td><td>रामायण विषय, जयपुर की अलंकृत शैली</td></tr>
+        </table>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>परीक्षा में सावधानी</strong>
+        <ul>
+          <li>हर शीर्षक के साथ <b>कलाकार और उपशैली</b> लिखें &mdash; आधे अंक वहीं हैं।</li>
+          <li>राजस्थानी = सपाट परिप्रेक्ष्य व चटक रंग; इसे यथार्थवादी या त्रिआयामी न कहें।</li>
+          <li>बणी-ठणी किशनगढ़ की है, मेवाड़ की नहीं &mdash; सबसे आम भूल।</li>
+          <li>6 अंक के उत्तर में: उद्गम, विशेषताएँ, फिर एक चित्र का विश्लेषण (विषय, संयोजन, रंग, भाव)।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch2">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">02</div><div>
+      <h2>पहाड़ी लघुचित्र शैली</h2>
+      <p>इकाई 1 &middot; 17वीं से 19वीं सदी &middot; हिमालय की तराइयाँ</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">बसोहली &rarr; गुलेर &rarr; कांगड़ा</span><span class="tag">कृष्ण-भक्ति विषय</span><span class="tag tag--ochre">बसोहली बनाम कांगड़ा</span></div>
+    <div class="grid">
+
+      <div class="card">
+        <h3>उद्गम और विकास</h3>
+        <ul>
+          <li>छोटे पहाड़ी राज्यों में फली-फूली &mdash; बसोहली, गुलेर, कांगड़ा, चंबा, नूरपुर, मंडी, बिलासपुर, जम्मू।</li>
+          <li>दो स्पष्ट चरण: प्रारंभिक <b>सुदृढ़ बसोहली</b> शैली, फिर मुगल कलाकारों के पहाड़ों में आने पर कोमल, यथार्थवादी <b>गुलेर&ndash;कांगड़ा</b> शैली।</li>
+          <li>विषय: कृष्ण-राधा, भागवत पुराण, गीत गोविंद, बिहारी सतसई, बारहमासा, नायिका भेद, शिव-पार्वती।</li>
+          <li>काव्य और चित्र साथ चलते हैं &mdash; पद्य सीमा पर लिखा जाता है।</li>
+        </ul>
+      </div>
+
+      <div class="card card--sage">
+        <h3>बसोहली बनाम कांगड़ा &mdash; परीक्षक की तालिका</h3>
+        <table class="t">
+          <tr><th>बिंदु</th><th>बसोहली</th><th>कांगड़ा</th></tr>
+          <tr><td>रंग</td><td>चटक लाल-पीला; <b>भृंगपंख हरा</b></td><td>कोमल, शीतल, प्राकृतिक हरा-नीला</td></tr>
+          <tr><td>रेखा</td><td>सुदृढ़ व मोटी</td><td>महीन, सुकुमार</td></tr>
+          <tr><td>नेत्र</td><td>बड़े, मत्स्याकार, प्रबल</td><td>लंबे, आधे बंद, सौम्य</td></tr>
+          <tr><td>भाव</td><td>तीव्र, नाटकीय</td><td>गीतात्मक, कोमल, प्रणयपूर्ण</td></tr>
+          <tr><td>प्रकृति</td><td>सपाट, अलंकृत</td><td>यथार्थवादी पहाड़, नदियाँ, वृक्ष</td></tr>
+        </table>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>निर्धारित चित्र</h3>
+        <table class="t">
+          <tr><th>चित्र व कलाकार</th><th>उपशैली व बिंदु</th></tr>
+          <tr><td>गोपियों के साथ कृष्ण &mdash; मानकू</td><td>बसोहली; चटक रंग, आकृतियों की तीव्र लय</td></tr>
+          <tr><td>नंद, यशोदा व कृष्ण बंधुजनों के साथ वृंदावन जाते हुए &mdash; नैनसुख</td><td>कांगड़ा; कोमल वर्णपट, यथार्थवादी विवरण, स्नेहमय भाव</td></tr>
+          <tr><td>शिव का तांडव (नंदिकेश्वर)</td><td>चंबा; शिव का नृत्य, प्रतीकात्मक ऊर्जा</td></tr>
+          <tr><td>राजा अनिरुद्ध सिंह हाड़ा</td><td>पहाड़ी पद्धति का व्यक्तिचित्र, औपचारिक मुद्रा</td></tr>
+        </table>
+      </div>
+
+      <div class="card">
+        <h3>पहाड़ी चित्र का वर्णन कैसे करें</h3>
+        <ul>
+          <li>पहले उपशैली, फिर चरण &mdash; प्रारंभिक सुदृढ़ या परवर्ती गीतात्मक।</li>
+          <li>काव्य-स्रोत बताएँ: भागवत पुराण, गीत गोविंद, बिहारी सतसई।</li>
+          <li>रंग, रेखा, मुख, प्रकृति और भाव &mdash; इसी क्रम में वर्णन करें।</li>
+          <li>अंत में कलाकार द्वारा उत्पन्न अनुभूति &mdash; भक्ति, विरह, स्नेह।</li>
+        </ul>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>परीक्षा में सावधानी</strong>
+        <ul>
+          <li>नैनसुख <b>कांगड़ा</b> चरण के हैं, बसोहली के नहीं &mdash; बार-बार होने वाली भूल।</li>
+          <li>भृंगपंख हरा बसोहली की पहचान है; इसे कांगड़ा से न जोड़ें।</li>
+          <li>पहाड़ी और राजस्थानी दोनों तेम्पेरा तकनीक में हैं, पर भाव भिन्न &mdash; अंतर बताएँ।</li>
+          <li>पहाड़ी शैलियों को मुगल दरबारी चित्र न समझें; संरक्षक पहाड़ी रजवाड़े थे।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch3">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">03</div><div>
+      <h2>मुगल लघुचित्र शैली</h2>
+      <p>इकाई 1 &middot; 16वीं से 18वीं सदी &middot; शाही कारखाना</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">अकबर, जहाँगीर, शाहजहाँ</span><span class="tag">यथार्थवाद व व्यक्तिचित्रण</span><span class="tag tag--ochre">चार निर्धारित चित्र</span></div>
+    <div class="grid">
+
+      <div class="card">
+        <h3>उद्गम और विकास</h3>
+        <ul>
+          <li><b>हुमायूँ</b> ने फारसी उस्ताद <b>मीर सैयद अली</b> व <b>अब्दुस समद</b> को भारत लाकर इसकी नींव रखी।</li>
+          <li><b>अकबर:</b> विशाल कारखाना; रज्मनामा, अकबरनामा, हमज़ानामा जैसी पांडुलिपियाँ; एक पृष्ठ पर अनेक हाथ।</li>
+          <li><b>जहाँगीर:</b> यथार्थवाद, पक्षी-पशु अध्ययन, सूक्ष्म व्यक्तिचित्रण; दरबार में उस्ताद मंसूर।</li>
+          <li><b>शाहजहाँ:</b> औपचारिक, स्वर्ण-समृद्ध, रत्नजड़ित नफ़ासत; <b>औरंगज़ेब:</b> संरक्षण की वापसी और ह्रास।</li>
+        </ul>
+      </div>
+
+      <div class="card card--sage">
+        <h3>मुख्य विशेषताएँ</h3>
+        <ul>
+          <li>कागज़ पर तेम्पेरा; अत्यंत सूक्ष्म तूलिका-कार्य, कभी एक बाल की तूलिका।</li>
+          <li><b>यथार्थवाद</b> &mdash; मुख, वस्त्र, वनस्पति व पशुओं का बारीक अवलोकन।</li>
+          <li>व्यक्तिचित्र में सादृश्य महत्वपूर्ण; दरबार दृश्य, शिकार, घेराबंदी।</li>
+          <li>फारसी व भारतीय तत्वों का संगम; <b>अलंकृत हाशिये</b> सोने व पुष्प-अभिकल्प से।</li>
+          <li>अंतरिक्ष का निर्माण अतिव्यापन व पक्षीय दृष्टि से, यूरोपीय परिप्रेक्ष्य से नहीं।</li>
+        </ul>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>निर्धारित चित्र</h3>
+        <table class="t">
+          <tr><th>चित्र व कलाकार</th><th>लिखने योग्य बात</th></tr>
+          <tr><td>गोवर्धन पर्वत उठाते कृष्ण &mdash; मिस्किन</td><td>अकबर का कारखाना; भीड़भाड़ वाला संयोजन, गति, केंद्र में कृष्ण</td></tr>
+          <tr><td>पक्षी-आसन पर बाज &mdash; उस्ताद मंसूर</td><td>जहाँगीर का प्रकृति-अध्ययन; सटीक पंख, सादा पृष्ठभूमि</td></tr>
+          <tr><td>कबीर और रैदास &mdash; उस्ताद फकीरुल्लाह खान</td><td>संतों का संवाद; शाहजहाँ की औपचारिक शैली</td></tr>
+          <tr><td>दारा शिकोह की बारात &mdash; हाजी मदनी</td><td>दरबारी समारोह; भीड़ में व्यक्तिगत सादृश्य</td></tr>
+          <tr><td>अब्दुर रहीम खान-ए-खाना का चित्र थामे जहाँगीर</td><td>रूपकात्मक व्यक्तिचित्रण</td></tr>
+        </table>
+      </div>
+
+      <div class="card">
+        <h3>मुगल बनाम राजपूत &mdash; एक-पंक्ति अंतर</h3>
+        <table class="t">
+          <tr><th>मुगल</th><th>राजपूत (राजस्थानी)</th></tr>
+          <tr><td>दरबार व इतिहास, व्यक्तिचित्रण</td><td>कृष्ण, रागमाला, काव्य</td></tr>
+          <tr><td>यथार्थवाद, सूक्ष्म विवरण</td><td>सपाट रंग, सुदृढ़ रेखा</td></tr>
+          <tr><td>मंद, परिष्कृत वर्णपट</td><td>चटक, अलंकृत वर्णपट</td></tr>
+          <tr><td>संरक्षक सम्राट</td><td>संरक्षक राजपूत शासक</td></tr>
+        </table>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>परीक्षा में सावधानी</strong>
+        <ul>
+          <li>मिस्किन <b>अकबर</b> के, मंसूर <b>जहाँगीर</b> के &mdash; गलत जोड़ी बहुत बनती है।</li>
+          <li>मुगल चित्र "सपाट व अलंकृत" नहीं होता &mdash; वह राजपूत है; मुगल यथार्थवादी है।</li>
+          <li>जहाँ लागू हो, पांडुलिपि का नाम लिखें: रज्मनामा, अकबरनामा, हमज़ानामा।</li>
+          <li>"तुलना" वाले प्रश्न में कम से कम तीन आधार दें, केवल विशेषणों की लंबी सूची नहीं।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch4">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">04</div><div>
+      <h2>दक्कन लघुचित्र शैली</h2>
+      <p>इकाई 1 &middot; 16वीं से 19वीं सदी &middot; अहमदनगर, बीजापुर, गोलकुंडा, हैदराबाद</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">फारसी, तुर्की, यूरोपीय प्रभाव</span><span class="tag">स्वर्ण-समृद्ध वर्णपट</span><span class="tag tag--ochre">दो निर्धारित चित्र</span></div>
+    <div class="grid">
+
+      <div class="card">
+        <h3>उद्गम और विकास</h3>
+        <ul>
+          <li>दक्कन की सल्तनतों में विकसित &mdash; <b>अहमदनगर, बीजापुर, गोलकुंडा</b>, बाद में हैदराबाद।</li>
+          <li>व्यापार व दूतावासों के माध्यम से फारसी, तुर्की और कुछ यूरोपीय प्रभाव समाहित।</li>
+          <li>शैली में मुगल दरबार से स्वतंत्र, यद्यपि दोनों के कलाकार आते-जाते रहे।</li>
+          <li>विषय: दरबारी जीवन, चौगान (पोलो), संत, रागमाला, व्यक्तिचित्र, उद्यान दृश्य।</li>
+        </ul>
+      </div>
+
+      <div class="card card--sage">
+        <h3>मुख्य विशेषताएँ</h3>
+        <ul>
+          <li>समृद्ध, दीप्तिमान रंगों के साथ प्रचुर <b>स्वर्ण</b>; रत्नजड़ित नफ़ासत।</li>
+          <li>लंबी, सुडौल आकृतियाँ; ऊँचा क्षितिज; अलंकृत पृष्ठभूमि।</li>
+          <li>सुदृढ़, कभी-कभी विचित्र रंग-संयोजन &mdash; स्पष्ट दक्कनी पहचान।</li>
+          <li>वस्त्र, कमरबंद व पगड़ी का सूक्ष्म चित्रण।</li>
+          <li>भाव कथात्मक से अधिक दरबारी व शृंगारिक है।</li>
+        </ul>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>निर्धारित चित्र</h3>
+        <table class="t">
+          <tr><th>चित्र</th><th>उपशैली व बिंदु</th></tr>
+          <tr><td>हज़रत निज़ामुद्दीन औलिया और अमीर खुसरो &mdash; अज्ञात</td><td>हैदराबाद; संत और कवि, आध्यात्मिक भक्ति</td></tr>
+          <tr><td>चौगान खेलती चाँद बीबी &mdash; अज्ञात</td><td>गोलकुंडा; रानी क्रीड़ा में, स्वर्ण व समृद्ध रंग</td></tr>
+        </table>
+        <p class="f">अहमदनगर की चाँद बीबी किले की रक्षा के लिए स्मरणीय हैं &mdash; चित्र उन्हें राजसी खिलाड़ी के रूप में दिखाता है।</p>
+      </div>
+
+      <div class="card">
+        <h3>अतिरिक्त अंक कैसे पाएँ</h3>
+        <ul>
+          <li>स्पष्ट लिखें कि दक्कन शैली मुगल चित्रकला की शाखा <b>नहीं</b> है।</li>
+          <li>स्वर्ण, लंबी आकृतियाँ व ऊँचा क्षितिज &mdash; पहचान के रूप में लिखें।</li>
+          <li>हर चित्र के साथ उपशैली (गोलकुंडा या हैदराबाद) बताएँ।</li>
+          <li>विषय को संरक्षक दरबार से जोड़ें &mdash; पोलो, संत, दरबारी रीति।</li>
+        </ul>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>परीक्षा में सावधानी</strong>
+        <ul>
+          <li>चाँद बीबी को मुगल राजकुमारी न कहें &mdash; वे दक्कन की हैं।</li>
+          <li>दक्कन के चित्र प्रायः अज्ञात कलाकारों के हैं; नाम गढ़ने के बजाय "कलाकार अज्ञात" लिखें।</li>
+          <li>स्वर्ण दक्कन और परवर्ती मुगल दोनों में है &mdash; अंतर लंबी आकृति व ऊँचे क्षितिज से बताएँ।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch5">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">05</div><div>
+      <h2>भारतीय राष्ट्रीय ध्वज</h2>
+      <p>इकाई 2 &middot; प्रतीकात्मक महत्व, विकास क्रम, कलाकारों का योगदान</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">अभिकल्प का विकास</span><span class="tag">रंग व चक्र</span><span class="tag tag--ochre">लघु उत्तर</span></div>
+    <div class="grid">
+
+      <div class="card">
+        <h3>ध्वज का विकास क्रम</h3>
+        <table class="t">
+          <tr><th>वर्ष</th><th>पड़ाव</th></tr>
+          <tr><td>1906</td><td>कलकत्ता में पहला ध्वज &mdash; हरा, पीला, लाल, पर "वंदे मातरम्"</td></tr>
+          <tr><td>1907</td><td>मैडम भीकाजी कामा ने स्टटगार्ट में एक संस्करण फहराया</td></tr>
+          <tr><td>1917</td><td>एनी बेसेंट व बाल गंगाधर तिलक का होम रूल ध्वज</td></tr>
+          <tr><td>1921</td><td>गांधीजी का स्वराज ध्वज &mdash; लाल-हरा, चरखे के साथ</td></tr>
+          <tr><td>1931</td><td>कांग्रेस ने चरखे सहित तिरंगा स्वीकारा</td></tr>
+          <tr><td>1947</td><td>चरखे के स्थान पर <b>अशोक चक्र</b> सहित तिरंगा</td></tr>
+        </table>
+      </div>
+
+      <div class="card card--sage">
+        <h3>अभिकल्प और अर्थ</h3>
+        <ul>
+          <li>अनुपात <b>3 : 2</b> (लंबाई : ऊँचाई); तीन समान चौड़ाई की क्षैतिज पट्टियाँ।</li>
+          <li><b>केसरिया</b> &mdash; साहस व बलिदान; <b>श्वेत</b> &mdash; सत्य व शांति; <b>हरा</b> &mdash; विश्वास, उर्वरता व वृद्धि।</li>
+          <li><b>अशोक चक्र</b> गहरे नीले रंग में, <b>24 तीलियाँ</b>, सारनाथ के सिंह शीर्ष से &mdash; धर्म व प्रगति का चक्र।</li>
+          <li>संविधान सभा ने <b>22 जुलाई 1947</b> को इसे अपनाया।</li>
+          <li>भारतीय ध्वज संहिता 2002 के अनुसार नागरिक इसे गरिमा के साथ हर दिन फहरा सकते हैं।</li>
+        </ul>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>कलाकारों का योगदान</h3>
+        <ul>
+          <li>कलाकारों ने स्वतंत्रता आंदोलन को <b>दृश्य भाषा</b> दी &mdash; ध्वज, पोस्टर, कैलेंडर, पत्रिका के आवरण।</li>
+          <li>बंगाल शैली के भारतीय रूपों के पुनरुत्थान ने स्वदेशी भावना को बल दिया।</li>
+          <li>1931 के कराची अधिवेशन की सजावट और नंदलाल बोस के पोस्टर मानक उदाहरण हैं।</li>
+          <li>ध्वज स्वयं एक अभिकल्प है: रंग, अनुपात, प्रतीक &mdash; वही सिद्धांत जो संयोजन में लगते हैं।</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>उत्तर के ढाँचे</h3>
+        <ul>
+          <li>"रंगों का प्रतीकात्मक महत्व समझाइए" &rarr; तीन रंग, प्रत्येक का अर्थ, और चक्र।</li>
+          <li>"विकास क्रम बताइए" &rarr; ऊपर की तालिका क्रम से, वर्ष व एक पंक्ति के साथ।</li>
+          <li>"कलाकारों का योगदान" &rarr; दो कलाकार और प्रत्येक का एक कार्य या गतिविधि।</li>
+        </ul>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>परीक्षा में सावधानी</strong>
+        <ul>
+          <li>अनुपात 3:2 है, 2:3 नहीं &mdash; एक-अंकीय जाल।</li>
+          <li>चरखा 1947 में अशोक चक्र से बदला &mdash; दोनों चरणों को न मिलाएँ।</li>
+          <li>24 तीलियाँ, गहरा नीला, सारनाथ से &mdash; तीन तथ्य, तीन अंक।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch6">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">06</div><div>
+      <h2>बंगाल शैली</h2>
+      <p>इकाई 2 &middot; 20वीं सदी का आरंभ &middot; पुनरुत्थान, राष्ट्रवाद और वाश तकनीक</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">अबनिंद्रनाथ टैगोर</span><span class="tag">वाश (धुलाई) तकनीक</span><span class="tag tag--ochre">चार निर्धारित चित्र</span></div>
+    <div class="grid">
+
+      <div class="card">
+        <h3>उद्गम और विकास</h3>
+        <ul>
+          <li>कलकत्ता में <b>स्वदेशी आंदोलन</b> के समय आरंभ; पाश्चात्य अकादमिक यथार्थवाद के विरुद्ध भारतीय शैली की खोज।</li>
+          <li><b>अबनिंद्रनाथ टैगोर</b> इसके प्रणेता; कलकत्ता कला विद्यालय के प्रधान <b>ई. बी. हैवेल</b> ने पुनरुत्थान को समर्थन दिया।</li>
+          <li><b>जापानी वाश तकनीक</b> (योकोयामा ताइकान) तथा मुगल, राजपूत व अजंता कला का प्रभाव।</li>
+          <li>बाद में <b>शांतिनिकेतन</b> में नंदलाल बोस ने इसे आगे बढ़ाया, जहाँ से आधुनिक भारतीय कला खुली।</li>
+        </ul>
+      </div>
+
+      <div class="card card--sage">
+        <h3>मुख्य विशेषताएँ</h3>
+        <ul>
+          <li><b>वाश तकनीक</b> &mdash; पारदर्शी रंग की परतें, कोमल किनारे, धुँधला वातावरण।</li>
+          <li>मंद, सौम्य वर्णपट; सुकुमार रेखा; छोटा आकार।</li>
+          <li>विषय मिथक, काव्य व इतिहास से &mdash; बैठक या सैलून के दृश्य नहीं।</li>
+          <li>यथार्थवादी नहीं, प्रतीकात्मक व भावप्रधान; भारत के अतीत के प्रति रोमानी स्मृति।</li>
+          <li>भावना में राष्ट्रवादी: भारतीय विषय, भारतीय तकनीक, भारतीय कलाकार।</li>
+        </ul>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>निर्धारित चित्र</h3>
+        <table class="t">
+          <tr><th>चित्र</th><th>कलाकार व बिंदु</th></tr>
+          <tr><td>यात्रा का अंत (जर्नीज़ एंड)</td><td>अबनिंद्रनाथ टैगोर; वाश, विषादपूर्ण भाव, प्रतीकात्मक</td></tr>
+          <tr><td>शिव और सती</td><td>नंदलाल बोस; कोमल भक्तिपूर्ण संयोजन, अलंकृत रेखा</td></tr>
+          <tr><td>राधिका</td><td>एम. ए. आर. चुगताई; मुगल लघुचित्र की परंपरा, सुकुमार रेखा</td></tr>
+          <tr><td>मेघदूत</td><td>रामगोपाल विजयवर्गीय; कालिदास के काव्य से, वाश व विरह</td></tr>
+        </table>
+      </div>
+
+      <div class="card">
+        <h3>बंगाल शैली बनाम रवि वर्मा</h3>
+        <table class="t">
+          <tr><th>बंगाल शैली</th><th>रवि वर्मा</th></tr>
+          <tr><td>वाश, कोमल, भारतीय शैली</td><td>तैल, अकादमिक यथार्थवाद</td></tr>
+          <tr><td>मिथक व प्रतीक</td><td>मिथक का नाटकीय चित्रण</td></tr>
+          <tr><td>पाश्चात्य यथार्थवाद का निषेध</td><td>पाश्चात्य यथार्थवाद का प्रयोग</td></tr>
+        </table>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>परीक्षा में सावधानी</strong>
+        <ul>
+          <li>चुगताई और विजयवर्गीय बंगाल के बाहर काम करते थे, फिर भी बंगाल शैली के आंदोलन से जुड़े &mdash; "बंगाल शैली पुनरुत्थान" लिखें।</li>
+          <li>वाश तकनीक ही पहचान है; इसे तैल चित्र न कहें।</li>
+          <li>नंदलाल बोस बंगाल शैली को शांतिनिकेतन से जोड़ते हैं &mdash; लंबे उत्तर में उल्लेख करें।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch7">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">07</div><div>
+      <h2>आधुनिक भारतीय कला की प्रवृत्तियाँ &mdash; चित्र</h2>
+      <p>इकाई 2 &middot; चार चित्रकार, चार अलग दिशाएँ</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">रवि वर्मा से हुसैन तक</span><span class="tag">शैली व माध्यम</span><span class="tag tag--ochre">चार निर्धारित चित्र</span></div>
+    <div class="grid">
+
+      <div class="card">
+        <h3>चार चित्रकार</h3>
+        <table class="t">
+          <tr><th>चित्र</th><th>कलाकार व पहचान</th></tr>
+          <tr><td>समुद्र के गर्व का विनाश करते राम</td><td>राजा रवि वर्मा &mdash; तैल, अकादमिक यथार्थवाद, पौराणिक नाटक</td></tr>
+          <tr><td>माँ और बच्चा</td><td>जामिनी रॉय &mdash; लोक शैली, सुदृढ़ रेखा, सपाट रंग, तेम्पेरा</td></tr>
+          <tr><td>हल्दी पीसने वाली स्त्रियाँ</td><td>अमृता शेरगिल &mdash; तैल, ग्रामीण जीवन, उत्तर-प्रभाववादी रंग</td></tr>
+          <tr><td>मदर टेरेसा</td><td>एम. एफ. हुसैन &mdash; आधुनिकतावादी, अभिव्यंजक तूलिका, प्रतिष्ठित आकृति</td></tr>
+        </table>
+      </div>
+
+      <div class="card card--sage">
+        <h3>प्रत्येक किसका प्रतिनिधित्व करता है</h3>
+        <ul>
+          <li><b>रवि वर्मा:</b> तैल व यूरोपीय अकादमिक तकनीक को भारतीय मिथक तक लाए; छापों से जन-प्रियता।</li>
+          <li><b>जामिनी रॉय:</b> बंगाल की लोक व पट परंपरा की ओर मुड़े; सरलीकृत रूप, मिट्टी-जैसा वर्णपट, प्रबल रेखा।</li>
+          <li><b>अमृता शेरगिल:</b> पेरिस में प्रशिक्षण, फिर भारतीय ग्राम जीवन; सहानुभूति व सरलीकृत आयतन।</li>
+          <li><b>हुसैन:</b> रेखा की स्वतंत्रता, प्रबल घूँसे, पुनरावर्ती प्रतीक; भारतीय आधुनिकता को विश्व तक पहुँचाया।</li>
+        </ul>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>चित्र के उत्तर का ढाँचा</h3>
+        <ul>
+          <li>1. शीर्षक, कलाकार, माध्यम व काल।</li>
+          <li>2. विषय &mdash; कौन और क्या दिखाया गया है।</li>
+          <li>3. संयोजन &mdash; स्थान, गति, संतुलन।</li>
+          <li>4. रंग व तकनीक।</li>
+          <li>5. अर्थ या भाव, और कलाकार का योगदान।</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>त्वरित तुलनाएँ</h3>
+        <ul>
+          <li>रवि वर्मा = यथार्थवाद; जामिनी रॉय = लोक अमूर्तन; शेरगिल = उत्तर-प्रभाववाद; हुसैन = अभिव्यंजनावादी आधुनिकता।</li>
+          <li>दो तैल में (रवि वर्मा, शेरगिल); रॉय तेम्पेरा में; हुसैन तैल व ऐक्रिलिक में।</li>
+          <li>रॉय और शेरगिल दोनों साधारण भारतीय जीवन देखते हैं, पर रूप-व्यवहार विपरीत है।</li>
+        </ul>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>परीक्षा में सावधानी</strong>
+        <ul>
+          <li>जामिनी रॉय को "बंगाल शैली का वाश चित्रकार" न कहें &mdash; उन्होंने लोक शैली अपनाई।</li>
+          <li>शेरगिल के ग्राम दृश्य भावुक कैलेंडर कला नहीं; उन्होंने श्रम की गरिमा चित्रित की।</li>
+          <li>माध्यम लिखें: तैल, तेम्पेरा, जलरंग &mdash; यह उत्तर का भाग है।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch8">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">08</div><div>
+      <h2>आधुनिक प्रवृत्तियाँ &mdash; ग्राफिक प्रिंट</h2>
+      <p>इकाई 2 &middot; आधुनिक भारत में मुद्रण कला</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">एचिंग, लिथोग्राफ, सीरिग्राफ</span><span class="tag">सामाजिक विषय</span><span class="tag tag--ochre">चार निर्धारित प्रिंट</span></div>
+    <div class="grid">
+
+      <div class="card">
+        <h3>चार प्रिंट</h3>
+        <table class="t">
+          <tr><th>प्रिंट</th><th>कलाकार व बिंदु</th></tr>
+          <tr><td>बच्चे (चिल्ड्रन)</td><td>सोमनाथ होर &mdash; सामाजिक यथार्थ, भूख व विस्थापन की मानवीय कीमत</td></tr>
+          <tr><td>देवी</td><td>ज्योति भट्ट &mdash; लोक व जनजातीय अभिकल्प, ग्राफिक लय</td></tr>
+          <tr><td>दीवारों का (ऑफ वॉल्स)</td><td>अनुपम सूद &mdash; एचिंग; शहरी अवरोध, आकृति और दीवार</td></tr>
+          <tr><td>पुरुष, स्त्री और वृक्ष</td><td>के. लक्ष्मा गौड़ &mdash; एचिंग; ग्राम जीवन व कामना, जैविक रूप</td></tr>
+        </table>
+      </div>
+
+      <div class="card card--sage">
+        <h3>"ग्राफिक प्रिंट" का अर्थ</h3>
+        <ul>
+          <li>प्रिंट तैयार प्लेट या ब्लॉक से निकाला जाता है; कलाकार मैट्रिक्स पर काम करता है, अंतिम पृष्ठ पर नहीं।</li>
+          <li><b>एचिंग:</b> अम्ल से धातु प्लेट पर रेखा; <b>लिथोग्राफ:</b> पत्थर या प्लेट पर चित्रण; <b>सीरिग्राफ:</b> स्क्रीन प्रिंट; <b>वुडकट:</b> काठ पर उत्कीर्णन।</li>
+          <li>प्रिंट सीमित संख्या (एडिशन) में होते हैं; प्रत्येक छाप मौलिक होती है।</li>
+          <li>चित्र से सस्ते होने के कारण मुद्रण लोकतांत्रिक व सामाजिक रूप से सक्रिय माध्यम बना।</li>
+        </ul>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>प्रिंट का वर्णन कैसे करें</h3>
+        <ul>
+          <li>पहले प्रक्रिया, फिर विषय बताएँ।</li>
+          <li>रेखा, बनावट व स्वर-विरोध की भाषा में बात करें &mdash; यही मुद्रण की भाषा है।</li>
+          <li>विषय को सामाजिक चिंता से जोड़ें; भारत में प्रिंट शायद ही केवल रूपात्मक हों।</li>
+          <li>प्रश्न में एडिशन या प्लेट का उल्लेख हो तो उसे शामिल करें।</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>विषय-चित्र</h3>
+        <ul>
+          <li>होर &mdash; अकाल, विस्थापन, संकट में देह।</li>
+          <li>भट्ट &mdash; लोक स्मृति व अभिकल्प।</li>
+          <li>सूद &mdash; स्त्री, दीवार, शहरी अकेलापन।</li>
+          <li>गौड़ &mdash; गाँव, प्रकृति, कामुक प्रतीक।</li>
+        </ul>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>परीक्षा में सावधानी</strong>
+        <ul>
+          <li>प्रिंट किसी चित्र की प्रतिकृति नहीं; वह मैट्रिक्स से बनी मौलिक कृति है।</li>
+          <li>एचिंग को चित्रकला तकनीक न कहें।</li>
+          <li>उत्तर की पहली पंक्ति में कलाकार का पूरा नाम व माध्यम लिखें।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch9">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">09</div><div>
+      <h2>आधुनिक प्रवृत्तियाँ &mdash; मूर्तियाँ</h2>
+      <p>इकाई 2 &middot; चार मूर्तियाँ, रूप के चार दृष्टिकोण</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">कांस्य व सीमेंट</span><span class="tag">सार्वजनिक व निजी विषय</span><span class="tag tag--ochre">चार निर्धारित कृतियाँ</span></div>
+    <div class="grid">
+
+      <div class="card">
+        <h3>चार मूर्तियाँ</h3>
+        <table class="t">
+          <tr><th>कृति</th><th>कलाकार व बिंदु</th></tr>
+          <tr><td>श्रम की विजय</td><td>देवी प्रसाद राय चौधरी &mdash; कांस्य में श्रमिकों का समूह; श्रम की गरिमा, सार्वजनिक स्मारक</td></tr>
+          <tr><td>संथाल परिवार</td><td>रामकिंकर बैज &mdash; सीमेंट-कंक्रीट, शांतिनिकेतन के खुले आँगन में; कुत्ते सहित परिवार, गति व द्रव्यमान</td></tr>
+          <tr><td>अनसुनी पुकार (क्राइज़ अन-हर्ड)</td><td>अमरनाथ सहगल &mdash; कांस्य; वेदना व विरोध, पीड़ा से मुड़ी मानव आकृति</td></tr>
+          <tr><td>गणेश</td><td>पी. वी. जानकीराम &mdash; कांस्य; आधुनिकतावादी, सरलीकृत व वेल्डेड रूप</td></tr>
+        </table>
+      </div>
+
+      <div class="card card--sage">
+        <h3>मूर्ति का मूल्यांकन कैसे होता है</h3>
+        <ul>
+          <li><b>सामग्री व विधि:</b> कांस्य ढलाई, सीमेंट, वेल्डिंग, सीधी तराश।</li>
+          <li><b>रूप व द्रव्यमान:</b> भार, आयतन और ऋणात्मक अवकाश का प्रयोग।</li>
+          <li><b>सतह:</b> गढ़ी हुई, बनावटयुक्त या चमकदार।</li>
+          <li><b>स्थापन:</b> बाहरी स्मारक या निजी वस्तु।</li>
+          <li><b>अभिव्यक्ति:</b> श्रम, परिवार, शोक, या आधुनिक रूप में पुनर्विचारित देवता।</li>
+        </ul>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>दो नाम सही जगह रखें</h3>
+        <ul>
+          <li><b>रामकिंकर बैज</b> ने शांतिनिकेतन में भारतीय मूर्तिकला को आधुनिकता दी &mdash; सीमेंट में बड़े बाहरी कार्य।</li>
+          <li><b>देवी प्रसाद राय चौधरी</b> ने अकादमिक प्रशिक्षण को भारतीय विषयों से जोड़ा; "श्रम की विजय" मरीना बीच, चेन्नई में स्थित है।</li>
+          <li>सहगल की कृति पीड़ा के विरुद्ध विरोध है; जानकीराम परंपरा को अमूर्तन से पुनर्व्याख्यायित करते हैं।</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>उत्तर के ढाँचे</h3>
+        <ul>
+          <li>शीर्षक, कलाकार, सामग्री व स्थान से आरंभ करें।</li>
+          <li>जो दिखता है वह लिखें: आकृतियाँ, मुद्रा, समूहन, गति।</li>
+          <li>द्रव्यमान व अवकाश का व्यवहार समझाएँ।</li>
+          <li>विचार पर समाप्त करें &mdash; श्रम, परिवार, शोक, आस्था।</li>
+        </ul>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>परीक्षा में सावधानी</strong>
+        <ul>
+          <li>"श्रम की विजय" देवी प्रसाद राय चौधरी की है, रामकिंकर बैज की नहीं &mdash; सबसे आम अदला-बदली।</li>
+          <li>संथाल परिवार सीमेंट में है, कांस्य में नहीं।</li>
+          <li>मूर्ति को चित्रकला की शब्दावली में न लिखें &mdash; द्रव्यमान, आयतन व अवकाश की बात करें।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch10">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">10</div><div>
+      <h2>प्रश्नपत्र और प्रायोगिक कार्य</h2>
+      <p>30 अंक कैसे आते हैं, और 70 प्रायोगिक अंक कैसे बनते हैं</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">सिद्धांत 30 &middot; 2 घंटे</span><span class="tag">प्रायोगिक 70 &middot; 6 घंटे</span><span class="tag tag--ochre">पोर्टफोलियो 20</span></div>
+    <div class="grid">
+
+      <div class="card">
+        <h3>सिद्धांत प्रश्नपत्र की संरचना</h3>
+        <table class="t">
+          <tr><th>खंड</th><th>प्रारूप</th></tr>
+          <tr><td>क</td><td>अति लघु / वस्तुनिष्ठ &mdash; कृति, कलाकार, शैली की पहचान</td></tr>
+          <tr><td>ख</td><td>पाँच लघु उत्तर, प्रत्येक 2 अंक, लगभग 100 शब्द</td></tr>
+          <tr><td>ग</td><td>दीर्घ उत्तर &mdash; किन्हीं दो का वर्णन व मूल्यांकन</td></tr>
+        </table>
+        <p class="f">इकाई 1: राजस्थानी, पहाड़ी, मुगल, दक्कन (15)। इकाई 2: राष्ट्रीय ध्वज, बंगाल शैली, आधुनिक प्रवृत्तियाँ (15)।</p>
+      </div>
+
+      <div class="card card--sage">
+        <h3>प्रायोगिक &mdash; 70 अंक, 6 घंटे</h3>
+        <table class="t">
+          <tr><th>इकाई</th><th>अंक</th></tr>
+          <tr><td>प्रकृति व वस्तु अध्ययन (अवलोकन, प्रकाश-छाया)</td><td>25</td></tr>
+          <tr><td>चित्र संयोजन (कल्पना आधारित)</td><td>25</td></tr>
+          <tr><td>पोर्टफोलियो मूल्यांकन</td><td>20</td></tr>
+        </table>
+        <p class="f">पोर्टफोलियो: सर्वश्रेष्ठ पूर्ण कृतियाँ, विभिन्न माध्यमों में छह अध्ययन, दो संयोजन, और भारतीय लोक कला से प्रेरित एक कृति।</p>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>मूल्यांकन उत्तर कैसे लिखें</h3>
+        <ul>
+          <li>पंक्ति 1: शीर्षक, कलाकार, शैली, काल, माध्यम।</li>
+          <li>पंक्ति 2&ndash;3: विषय व संयोजन।</li>
+          <li>पंक्ति 4&ndash;5: रंग, रेखा, तकनीक।</li>
+          <li>पंक्ति 6: भाव, प्रतीक, और कृति का महत्व।</li>
+          <li>कला की शब्दावली लगाएँ &mdash; संयोजन, वर्णपट, रेखा, द्रव्यमान, भाव &mdash; अस्पष्ट प्रशंसा नहीं।</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>अंतिम सप्ताह की सूची</h3>
+        <ul>
+          <li>हर निर्धारित कृति इस क्रम में याद करें: शीर्षक &rarr; कलाकार &rarr; शैली &rarr; तीन विशेषताएँ।</li>
+          <li>चारों शैलियों की सूचियाँ अलग रखें; रोज़ एक बार स्मृति से लिखें।</li>
+          <li>समय लेकर एक संयोजन व एक वस्तु अध्ययन का अभ्यास करें।</li>
+          <li>पोर्टफोलियो पूरा और विद्यालय द्वारा प्रमाणित ले जाएँ।</li>
+        </ul>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>परीक्षा में सावधानी</strong>
+        <ul>
+          <li>प्रश्न केवल पाठ्यक्रम में दी गई निर्धारित कृतियों से आते हैं &mdash; वही शीर्षक ठीक से याद करें।</li>
+          <li>अंक अवलोकन व शब्दावली से मिलते हैं, लंबी भूमिका से नहीं।</li>
+          <li>प्रायोगिक में कृति पूरी करें; अधूरा अध्ययन साधारण पूर्ण कृति से अधिक अंक काटता है।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>सीबीएसई कक्षा 12 ललित कला पाठ्यक्रम, सत्र 2026-27 के अनुसार तैयार: चित्रकला (049), सिद्धांत 30 अंक (2 घंटे) तथा प्रायोगिक 70 अंक। सिद्धांत की इकाइयाँ चित्रकला (049), ग्राफिक्स (050), मूर्तिकला (051) व अनुप्रयुक्त कला (052) सभी के लिए समान हैं। शीर्षक, कलाकार व उपशैलियाँ सीबीएसई की सूची के अनुसार हैं; प्रश्न उन्हीं कृतियों से बनते हैं।</p>
+  </div>
+</footer>
+
+</main>
+</body>
+</html>

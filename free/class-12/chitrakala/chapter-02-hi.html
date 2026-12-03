@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>कक्षा 12 चित्रकला - सूत्र एवं समीकरण पत्रक</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:ital@0;1&family=Mukta:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+:root{
+  --bg:#fbf6ee;
+  --bg2:#f0e6d6;
+  --surface:#fffdf6;
+  --surface2:#f6efdf;
+  --ink:#241c14;
+  --dim:#665a49;
+  --line:rgba(36,28,20,.15);
+  --clay:#8a5a2b;
+  --clay-dim:#f6ecdc;
+  --sage:#3f3a6b;
+  --sage-dim:#e9e8f2;
+  --ochre:#8a2f3f;
+  --ochre-dim:#f7e6e9;
+  --serif:'Tiro Devanagari Hindi', Georgia, serif;
+  --sans:'Mukta', 'Nirmala UI', sans-serif;
+  --mono:'JetBrains Mono', ui-monospace, monospace;
+}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.66;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+
+.hero{padding:58px 0 30px;border-bottom:1px solid var(--line)}
+.eyebrow{font-family:var(--mono);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ochre);margin:0 0 12px}
+h1{font-family:var(--serif);font-weight:600;font-size:clamp(1.85rem,4.6vw,2.95rem);line-height:1.16;margin:0 0 14px;letter-spacing:-.005em}
+h1 em{font-style:italic;color:var(--clay)}
+.lead{font-size:1rem;color:var(--dim);max-width:66ch;margin:0 0 22px}
+.meta{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-family:var(--mono);font-size:.7rem;letter-spacing:.02em;padding:6px 12px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--dim)}
+.chip b{color:var(--ink);font-weight:600}
+
+nav.toc{position:sticky;top:0;z-index:30;background:rgba(251,246,238,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.toc .wrap{display:flex;gap:4px;overflow-x:auto;padding:9px 24px;scrollbar-width:thin}
+nav.toc a{flex:0 0 auto;font-family:var(--mono);font-size:.74rem;text-decoration:none;color:var(--dim);padding:6px 9px;border-radius:6px;white-space:nowrap;border:1px solid transparent}
+nav.toc a:hover{background:var(--surface);color:var(--ink);border-color:var(--line)}
+nav.toc a b{color:var(--clay);margin-right:6px;font-weight:500}
+
+.chapter{padding:48px 0 10px;scroll-margin-top:58px;border-bottom:1px solid var(--line)}
+.chapter:last-of-type{border-bottom:0}
+.chead{display:flex;gap:16px;align-items:flex-start;margin-bottom:10px}
+.cnum{font-family:var(--mono);font-size:.72rem;font-weight:500;line-height:1.7;color:#fff;background:var(--clay);border-radius:4px;padding:2px 7px;flex:0 0 auto;margin-top:8px}
+.chead h2{font-family:var(--serif);font-weight:600;font-size:clamp(1.2rem,2.4vw,1.66rem);margin:0 0 6px;line-height:1.3}
+.chead p{margin:0;color:var(--dim);font-size:.9rem}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 22px}
+.tag{font-family:var(--mono);font-size:.64rem;letter-spacing:.06em;text-transform:uppercase;padding:4px 9px;border-radius:4px;background:var(--ochre-dim);color:var(--ochre);border:1px solid rgba(138,47,63,.22)}
+.tag--clay{background:var(--clay-dim);color:var(--clay);border-color:rgba(138,90,43,.22)}
+.tag--ochre{background:var(--sage-dim);color:var(--sage);border-color:rgba(63,58,107,.22)}
+
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px 18px;min-width:0}
+.card--wide{grid-column:1/-1}
+.card h3{font-family:var(--mono);font-size:.67rem;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin:0 0 12px;display:flex;align-items:center;gap:8px;font-weight:500}
+.card h3::before{content:"";width:6px;height:6px;border-radius:1px;background:var(--clay);flex:0 0 auto}
+.card--sage h3::before{background:var(--sage)}
+.card--ochre h3::before{background:var(--ochre)}
+ul{margin:0;padding-left:1.05em}
+li{margin:0 0 6px}
+li:last-child{margin-bottom:0}
+li::marker{color:var(--ochre)}
+.card b{font-weight:600}
+
+.t{width:100%;border-collapse:collapse;font-size:.86rem;margin:0}
+.t th{font-family:var(--mono);font-size:.62rem;letter-spacing:.07em;text-transform:uppercase;color:var(--dim);text-align:left;padding:0 8px 6px;border-bottom:1px solid var(--line);font-weight:500;vertical-align:bottom}
+.t td{padding:7px 8px;border-bottom:1px dashed var(--line);vertical-align:top;overflow-wrap:break-word}
+.t tr:last-child td{border-bottom:0}
+.t th:first-child,.t td:first-child{padding-left:0}
+.t th:last-child,.t td:last-child{padding-right:0}
+
+.f{font-family:var(--mono);font-size:.81rem;line-height:1.75;background:#f8f1e3;border:1px solid var(--line);border-left:3px solid var(--clay);padding:8px 11px;border-radius:0 6px 6px 0;margin:0 0 8px;overflow-wrap:anywhere}
+.f:last-child{margin-bottom:0}
+.f b{color:var(--clay);font-weight:600}
+
+.trap{background:var(--sage-dim);border:1px solid rgba(63,58,107,.22);border-radius:10px;padding:14px 18px 16px}
+.trap strong{font-family:var(--mono);font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;color:var(--sage);display:block;margin-bottom:9px;font-weight:500}
+.trap li::marker{color:var(--sage)}
+
+footer{padding:40px 0 70px;color:var(--dim);font-size:.84rem}
+footer p{margin:0;max-width:84ch}
+
+@media (max-width:820px){
+  .grid{grid-template-columns:1fr}
+  .cnum{font-size:.64rem;padding:2px 5px}
+  .chead{gap:11px}
+  .hero{padding:38px 0 24px}
+}
+@media print{
+  body{background:#fff}
+  nav.toc{display:none}
+  .chapter{break-before:page;padding-top:0;border-bottom:0}
+  .card,.trap{break-inside:avoid}
+  .hero{padding-top:0}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">सीबीएसई &middot; कक्षा 12 &middot; चित्रकला (049) &middot; सूत्र-पत्रक</p>
+    <h1>सूत्र एवं समीकरण<br><em>उत्तर का ढाँचा, रंग, अनुपात</em></h1>
+    <p class="lead">चित्रकला में सूत्र का अर्थ है &mdash; उत्तर लिखने का क्रम, शैली पहचानने की सूची, रंग-चक्र के नियम और चित्रांकन के अनुपात।</p>
+    <div class="meta">
+      <span class="chip">सिद्धांत &middot; <b>30</b></span>
+      <span class="chip">प्रायोगिक &middot; <b>70</b></span>
+      <span class="chip">इकाई 1 + 2 = 15 + 15</span>
+    </div>
+  </div>
+</header>
+
+<nav class="toc"><div class="wrap"><a href="#ch1"><b>1</b>उत्तर का सूत्र</a>
+<a href="#ch2"><b>2</b>अंकों का सूत्र</a>
+<a href="#ch3"><b>3</b>राजस्थानी शैली</a>
+<a href="#ch4"><b>4</b>पहाड़ी शैली</a>
+<a href="#ch5"><b>5</b>मुगल शैली</a>
+<a href="#ch6"><b>6</b>दक्कन शैली</a>
+<a href="#ch7"><b>7</b>बंगाल शैली</a>
+<a href="#ch8"><b>8</b>आधुनिक चित्र</a>
+<a href="#ch9"><b>9</b>ग्राफिक्स व मूर्ति</a>
+<a href="#ch10"><b>10</b>रंग के सूत्र</a>
+<a href="#ch11"><b>11</b>अनुपात व दृष्टि</a>
+<a href="#ch12"><b>12</b>माध्यम व तकनीक</a>
+<a href="#ch13"><b>13</b>प्रायोगिक के सूत्र</a>
+<a href="#ch14"><b>14</b>एक नज़र में</a></div></nav>
+<main>
+
+<section class="chapter" id="ch1">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">1</div><div>
+      <h2>उत्तर का सूत्र</h2>
+      <p>छह पंक्तियों का ढाँचा &mdash; हर चित्र के लिए</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">6 भाग</span><span class="tag">क्रम</span><span class="tag tag--ochre">अंक</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>छह भाग का सूत्र</h3>
+        <div class="f"><b>1. चित्र का नाम</b> &rarr; <b>2. चित्रकार</b> &rarr; <b>3. शैली व काल</b></div>
+        <div class="f"><b>4. माध्यम</b> (तेम्पेरा, तैल, वॉश) &rarr; <b>5. विषय</b> (कथा/दृश्य)</div>
+        <div class="f"><b>6. विशेषताएँ</b> (रंग, रेखा, संयोजन, भाव) + प्रभाव</div>
+        <div class="f">कुल 6&ndash;8 पंक्तियाँ &mdash; लंबा नहीं, ठोस लिखें</div>
+      </div>
+
+      <div class="card card--sage">
+        <h3>हर भाग का अंक</h3>
+        <table class="t">
+          <tr><th>भाग</th><th>अंक</th></tr>
+          <tr><td>नाम + चित्रकार</td><td>1</td></tr>
+          <tr><td>शैली व काल</td><td>1</td></tr>
+          <tr><td>विषय</td><td>1&ndash;2</td></tr>
+          <tr><td>विशेषताएँ</td><td>2&ndash;3</td></tr>
+          <tr><td>प्रभाव/महत्व</td><td>1</td></tr>
+        </table>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>उदाहरण की पंक्ति</h3>
+        <p class="f">"बनी-ठनी &mdash; निहाल चंद, किशनगढ़ शैली, 18वीं सदी, तेम्पेरा; राधा का आदर्श सौंदर्य; नीले-हरे रंग, लंबे नेत्र, नौका-आकार की दृष्टि।"</p>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>सावधानी</strong>
+        <ul>
+          <li>चित्रकार का नाम गलत लिखना सबसे बड़ी गलती है।</li>
+          <li>शैली और काल दोनों लिखें &mdash; एक से अंक पूरे नहीं।</li>
+          <li>कथा कहने में आधा उत्तर न गँवाएँ; विशेषताओं पर लौटें।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch2">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">2</div><div>
+      <h2>अंकों का सूत्र</h2>
+      <p>30 + 70 का बँटवारा</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">सिद्धांत 30</span><span class="tag">प्रायोगिक 70</span><span class="tag tag--ochre">समय</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>सिद्धांत (2 घंटे)</h3>
+        <div class="f"><b>इकाई 1 = 15 अंक</b> (राजस्थानी, पहाड़ी, मुगल, दक्कन)</div>
+        <div class="f"><b>इकाई 2 = 15 अंक</b> (राष्ट्रध्वज, बंगाल शैली, आधुनिक प्रवृत्तियाँ)</div>
+        <div class="f">खंड अ = वस्तुनिष्ठ &nbsp;|&nbsp; खंड ब = लघु (2 अंक) &nbsp;|&nbsp; खंड स = दीर्घ (कोई दो)</div>
+      </div>
+
+      <div class="card card--sage">
+        <h3>प्रायोगिक (70)</h3>
+        <div class="f"><b>प्रकृति व वस्तु अध्ययन = 25</b></div>
+        <div class="f"><b>चित्र-संयोजन = 25</b></div>
+        <div class="f"><b>पोर्टफोलियो = 20</b></div>
+        <p class="f">कुल समय 6 घंटे (3 + 3)</p>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>समय का सूत्र</h3>
+        <div class="f">120 मिनट &divide; 30 अंक = <b>4 मिनट प्रति अंक</b></div>
+        <div class="f">लघु उत्तर (2 अंक) &rarr; 8 मिनट; दीर्घ (5 अंक) &rarr; 20 मिनट</div>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>सावधानी</strong>
+        <ul>
+          <li>प्रायोगिक 70 अंक का है &mdash; सिद्धांत से दोगुना।</li>
+          <li>पोर्टफोलियो 20 अंक &mdash; पूरा और साफ रखें।</li>
+          <li>खंड स में "कोई दो" लिखा हो तो तीन न लिखें।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch3">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">3</div><div>
+      <h2>राजस्थानी शैली का सूत्र</h2>
+      <p>पहचान की छह शर्तें</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">मेवाड़</span><span class="tag">किशनगढ़</span><span class="tag tag--ochre">तेम्पेरा</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>पहचान का सूत्र</h3>
+        <div class="f"><b>शैली = उपशैली + तेम्पेरा + चटक रंग + सपाट पृष्ठभूमि</b></div>
+        <div class="f">विषय: कृष्ण-राधा, रागमाला, बारहमासा, शिकार, दरबार</div>
+        <div class="f">विशेषता: प्रोफ़ाइल चेहरे, बड़ी आँखें, सुनहरी रेखाएँ, कोई छाया नहीं</div>
+        <div class="f">उपशैलियाँ: मेवाड़, मारवाड़ (जोधपुर, बीकानेर, किशनगढ़), हाड़ौती, ढूँढाड़</div>
+      </div>
+
+      <div class="card card--sage">
+        <h3>पाँच चित्र = सूत्र</h3>
+        <table class="t">
+          <tr><th>चित्र</th><th>चित्रकार</th></tr>
+          <tr><td>मारू-रागिनी</td><td>साहिबदीन (मेवाड़)</td></tr>
+          <tr><td>चौगान खिलाड़ी</td><td>दाना (जोधपुर)</td></tr>
+          <tr><td>कृष्ण झूले पर</td><td>नूरुद्दीन (बीकानेर)</td></tr>
+          <tr><td>बनी-ठनी</td><td>निहाल चंद (किशनगढ़)</td></tr>
+          <tr><td>भरत-राम मिलन</td><td>गुमान (जयपुर)</td></tr>
+        </table>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>विशेषताओं का क्रम</h3>
+        <ul>
+          <li>पहले रंग, फिर रेखा, फिर संयोजन।</li>
+          <li>आकाश प्रायः सपाट रंग का होता है।</li>
+          <li>स्त्री-सौंदर्य का आदर्श ही किशनगढ़ की पहचान है।</li>
+        </ul>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>सावधानी</strong>
+        <ul>
+          <li>बनी-ठनी किशनगढ़ की है, मेवाड़ की नहीं।</li>
+          <li>राजस्थानी में यूरोपीय छाया नहीं मिलती।</li>
+          <li>उपशैली का नाम भूलने पर अंक कटते हैं।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch4">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">4</div><div>
+      <h2>पहाड़ी शैली का सूत्र</h2>
+      <p>बसोहली बनाम कांगड़ा</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">बसोहली</span><span class="tag">कांगड़ा</span><span class="tag tag--ochre">तुलना</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>तुलना का सूत्र</h3>
+        <table class="t">
+          <tr><th>पहलू</th><th>बसोहली</th><th>कांगड़ा</th></tr>
+          <tr><td>रंग</td><td>गहरे, चटक (लाल-पीला)</td><td>कोमल, हल्के</td></tr>
+          <tr><td>आँखें</td><td>बड़ी, मोती जैसी</td><td>लंबी, सधी हुई</td></tr>
+          <tr><td>रेखा</td><td>मोटी, सजावटी</td><td>पतली, प्रवाहमयी</td></tr>
+          <tr><td>प्रभाव</td><td>लोक-शक्ति</td><td>मुगल-नज़ाकत</td></tr>
+        </table>
+      </div>
+
+      <div class="card card--sage">
+        <h3>चित्र = चित्रकार</h3>
+        <div class="f"><b>कृष्ण गोपियों के साथ</b> &mdash; मानकू (बसोहली)</div>
+        <div class="f"><b>नंद-यशोदा व बालकृष्ण</b> &mdash; नैनसुख (कांग्रा)</div>
+        <div class="f">अन्य: शिव का तांडव (चंबा), राजा अनिरुद्ध सिंह (कांगड़ा क्षेत्र)</div>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>पहचान के तीन संकेत</h3>
+        <ul>
+          <li>हरा रंग भृंग के पंखों से बनता था (बसोहली)।</li>
+          <li>कांगड़ा में प्रकृति पृष्ठभूमि में दिखती है।</li>
+          <li>विषय प्रायः भागवत, गीत गोविंद, बिहारी सतसई।</li>
+        </ul>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>सावधानी</strong>
+        <ul>
+          <li>मानकू बसोहली के, नैनसुख कांगड़ा के &mdash; उलटा न करें।</li>
+          <li>दोनों पहाड़ी हैं, पर रंग-रेखा में विपरीत।</li>
+          <li>तुलना में दोनों पक्षों के दो-दो बिंदु दें।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch5">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">5</div><div>
+      <h2>मुगल शैली का सूत्र</h2>
+      <p>तीन बादशाह, तीन मिज़ाज</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">अकबर</span><span class="tag">जहाँगीर</span><span class="tag tag--ochre">शाहजहाँ</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>काल का सूत्र</h3>
+        <div class="f"><b>अकबर</b> = कथा-प्रधान, रज़्मनामा, अकबरनामा; सामूहिक चित्रण</div>
+        <div class="f"><b>जहाँगीर</b> = प्रकृति-अध्ययन, पक्षी-पशु, यथार्थवाद</div>
+        <div class="f"><b>शाहजहाँ</b> = औपचारिकता, सुनहरा वैभव, व्यक्ति-चित्र</div>
+        <div class="f">विशेषता: बारीक रेखा, हल्की छाया, वास्तविक चेहरे, सजे हाशिये</div>
+      </div>
+
+      <div class="card card--sage">
+        <h3>चित्र = चित्रकार</h3>
+        <table class="t">
+          <tr><th>चित्र</th><th>चित्रकार</th></tr>
+          <tr><td>कृष्ण गोवर्धन उठाते</td><td>मिस्किन</td></tr>
+          <tr><td>चिड़ीमार बाज़</td><td>उस्ताद मंसूर</td></tr>
+          <tr><td>कबीर व रैदास</td><td>फकीरुल्लाह खान</td></tr>
+          <tr><td>दारा शिकोह की बारात</td><td>हाजी मदनी</td></tr>
+        </table>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>पहचान के संकेत</h3>
+        <ul>
+          <li>चेहरे व्यक्ति-विशेष के होते हैं, आदर्श नहीं।</li>
+          <li>आकाश में रंग की परत (स्पष्ट क्षितिज)।</li>
+          <li>हाशिये में सुनहरी सजावट।</li>
+        </ul>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>सावधानी</strong>
+        <ul>
+          <li>मंसूर जहाँगीर के दरबारी थे, अकबर के नहीं।</li>
+          <li>मिस्किन का चित्र रज़्मनामा से है।</li>
+          <li>मुगल शैली राजस्थानी से अधिक यथार्थवादी है &mdash; यह भेद लिखें।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch6">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">6</div><div>
+      <h2>दक्कन शैली का सूत्र</h2>
+      <p>गोलकुंडा, बीजापुर, हैदराबाद</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">फारसी असर</span><span class="tag">सुनहरा रंग</span><span class="tag tag--ochre">दो चित्र</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>पहचान का सूत्र</h3>
+        <div class="f"><b>दक्कन = फारसी + तुर्की + स्थानीय शैली</b></div>
+        <div class="f">विशेषता: ऊँचे पतले आकार, सुनहरा-गहरा रंग, अलंकृत पृष्ठभूमि</div>
+        <div class="f">विषय: दरबार, शिकार, संत, रागमाला, चौगान</div>
+      </div>
+
+      <div class="card card--sage">
+        <h3>दो चित्र</h3>
+        <div class="f"><b>हज़रत निज़ामुद्दीन औलिया व अमीर खुसरो</b> &mdash; हैदराबाद</div>
+        <div class="f"><b>चांदबीबी चौगान खेलती</b> &mdash; गोलकुंडा</div>
+        <div class="f">दोनों में सुनहरे रंग और सजावट प्रमुख</div>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>भेद का संकेत</h3>
+        <ul>
+          <li>मुगल में यथार्थ, दक्कन में अलंकरण।</li>
+          <li>दक्कन के आकार लंबे और पतले होते हैं।</li>
+          <li>राजस्थानी में लोक-कथा, दक्कन में दरबार-संत।</li>
+        </ul>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>सावधानी</strong>
+        <ul>
+          <li>चांदबीबी अहमदनगर की शासिका थीं, पर चित्र गोलकुंडा शैली का है।</li>
+          <li>दक्कन को मुगल का हिस्सा न लिखें।</li>
+          <li>दोनों चित्रों में से एक भी छोड़ें तो अंक जाते हैं।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch7">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">7</div><div>
+      <h2>बंगाल शैली का सूत्र</h2>
+      <p>वॉश तकनीक और राष्ट्रवाद</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">अवनींद्रनाथ</span><span class="tag">वॉश</span><span class="tag tag--ochre">राष्ट्रवाद</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>पहचान का सूत्र</h3>
+        <div class="f"><b>बंगाल शैली = वॉश तकनीक + म्यूट रंग + राष्ट्रीय विषय</b></div>
+        <div class="f">प्रेरणा: अजंता, मुगल-राजपूत, जापानी वॉश (योकोयामा ताइकान)</div>
+        <div class="f">विरोध: राजा रवि वर्मा की यूरोपीय यथार्थवादी शैली</div>
+        <div class="f">केंद्र: कलकत्ता, बाद में शांतिनिकेतन</div>
+      </div>
+
+      <div class="card card--sage">
+        <h3>चित्र = चित्रकार</h3>
+        <div class="f"><b>यात्रा का अंत</b> &mdash; अवनींद्रनाथ टैगोर</div>
+        <div class="f"><b>शिव व सती</b> &mdash; नंदलाल बोस</div>
+        <div class="f"><b>राधिका</b> &mdash; एम.ए.आर. चुगताई</div>
+        <div class="f"><b>मेघदूत</b> &mdash; रामगोपाल विजयवर्गीय</div>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>विशेषताओं का क्रम</h3>
+        <ul>
+          <li>पहले तकनीक (वॉश), फिर रंग (म्यूट), फिर भाव (करुण/शांत)।</li>
+          <li>कोई तेज़ रेखा नहीं &mdash; कोमलता प्रमुख।</li>
+          <li>विषय अकसर पौराणिक या राष्ट्रीय।</li>
+        </ul>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>सावधानी</strong>
+        <ul>
+          <li>बंगाल शैली वॉश की है, तैल की नहीं।</li>
+          <li>अवनींद्रनाथ और रवीन्द्रनाथ अलग व्यक्ति हैं।</li>
+          <li>चुगताई का नाम लिखने में वर्तनी सँभालें।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch8">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">8</div><div>
+      <h2>आधुनिक चित्रों का सूत्र</h2>
+      <p>चार चित्रकार, चार शैली</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">रवि वर्मा</span><span class="tag">जामिनी रॉय</span><span class="tag tag--ochre">शेरगिल-हुसैन</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>चित्र = चित्रकार = शैली</h3>
+        <table class="t">
+          <tr><th>चित्र</th><th>चित्रकार</th><th>शैली</th></tr>
+          <tr><td>राम समुद्र पर विजय</td><td>राजा रवि वर्मा</td><td>तैल, यथार्थवाद</td></tr>
+          <tr><td>माँ और बच्चा</td><td>जामिनी रॉय</td><td>लोक-शैली, सपाट रंग</td></tr>
+          <tr><td>हल्दी पीसती स्त्रियाँ</td><td>अमृता शेरगिल</td><td>उत्तर-प्रभाववाद</td></tr>
+          <tr><td>मदर टेरेसा</td><td>एम.एफ. हुसैन</td><td>आधुनिक, तेज़ ब्रश</td></tr>
+        </table>
+      </div>
+
+      <div class="card card--sage">
+        <h3>पहचान के संकेत</h3>
+        <div class="f">रवि वर्मा: तैल रंग, मिथक, तीन-आयामी प्रभाव</div>
+        <div class="f">जामिनी रॉय: मोटी रेखा, सपाट रंग, बंगाली लोक-कला</div>
+        <div class="f">शेरगिल: ग्रामीण जीवन, पृथ्वी-रंग, यूरोपीय प्रशिक्षण</div>
+        <div class="f">हुसैन: घोड़ा-प्रतीक, निडर रेखा, आधुनिक भारत</div>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>क्रम का सूत्र</h3>
+        <ul>
+          <li>रवि वर्मा = 19वीं सदी का अंत, यथार्थवाद।</li>
+          <li>बंगाल शैली = उसका प्रतिक्रिया-स्वरूप।</li>
+          <li>जामिनी रॉय = लोक की ओर वापसी।</li>
+          <li>हुसैन = स्वतंत्र भारत का आधुनिक स्वर।</li>
+        </ul>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>सावधानी</strong>
+        <ul>
+          <li>रवि वर्मा की शैली बंगाल शैली नहीं है &mdash; वह उसका विरोधी ध्रुव है।</li>
+          <li>जामिनी रॉय का माध्यम तेम्पेरा था, तैल नहीं।</li>
+          <li>हुसैन का "मदर टेरेसा" शृंखला से है &mdash; एक चित्र नहीं।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch9">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">9</div><div>
+      <h2>ग्राफिक्स व मूर्ति का सूत्र</h2>
+      <p>छाप और तीन-आयाम</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">प्रिंट</span><span class="tag">कांस्य</span><span class="tag tag--ochre">माध्यम</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>ग्राफिक प्रिंट</h3>
+        <table class="t">
+          <tr><th>कृति</th><th>कलाकार</th></tr>
+          <tr><td>बच्चे</td><td>सोमनाथ होर</td></tr>
+          <tr><td>देवी</td><td>ज्योति भट्ट</td></tr>
+          <tr><td>दीवारों का</td><td>अनुपम सूद</td></tr>
+          <tr><td>पुरुष, स्त्री और वृक्ष</td><td>के. लक्ष्मा गौड़</td></tr>
+        </table>
+      </div>
+
+      <div class="card card--sage">
+        <h3>मूर्तियाँ</h3>
+        <table class="t">
+          <tr><th>कृति</th><th>मूर्तिकार</th></tr>
+          <tr><td>श्रम की विजय</td><td>देवी प्रसाद राय चौधरी</td></tr>
+          <tr><td>संथाल परिवार</td><td>रामकिंकर बैज</td></tr>
+          <tr><td>अनसुनी पुकार</td><td>अमरनाथ सहगल</td></tr>
+          <tr><td>गणेश</td><td>पी.वी. जानकीराम</td></tr>
+        </table>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>माध्यम का सूत्र</h3>
+        <div class="f">ग्राफिक = छपाई (एचिंग, लिथो, सिरिग्राफ)</div>
+        <div class="f">मूर्ति = कांस्य/सीमेंट/पत्थर &mdash; जोड़ने या तराशने की विधि</div>
+        <div class="f">तीन-आयाम = ऊँचाई + चौड़ाई + गहराई</div>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>सावधानी</strong>
+        <ul>
+          <li>श्रम की विजय राय चौधरी की, रामकिंकर की नहीं।</li>
+          <li>संथाल परिवार सीमेंट में है, कांस्य में नहीं।</li>
+          <li>ग्राफिक और पेंटिंग को एक न लिखें।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch10">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">10</div><div>
+      <h2>रंग के सूत्र</h2>
+      <p>चक्र, जोड़ी, मिश्रण</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">प्राथमिक</span><span class="tag">पूरक</span><span class="tag tag--ochre">शीत-उष्ण</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>मिश्रण के सूत्र</h3>
+        <div class="f"><b>प्राथमिक = लाल, पीला, नीला</b> (तीन)</div>
+        <div class="f"><b>लाल + पीला = नारंगी</b> &nbsp;|&nbsp; <b>पीला + नीला = हरा</b> &nbsp;|&nbsp; <b>नीला + लाल = बैंगनी</b></div>
+        <div class="f"><b>पूरक जोड़ी</b> = लाल-हरा, पीला-बैंगनी, नीला-नारंगी</div>
+        <div class="f">टिंट = सफेद मिलाकर &nbsp;|&nbsp; शेड = काला मिलाकर &nbsp;|&nbsp; टोन = ग्रे मिलाकर</div>
+      </div>
+
+      <div class="card card--sage">
+        <h3>उष्ण व शीत</h3>
+        <div class="f"><b>उष्ण</b> = लाल, नारंगी, पीला (आगे आते हैं)</div>
+        <div class="f"><b>शीत</b> = नीला, हरा, बैंगनी (पीछे जाते हैं)</div>
+        <div class="f">संयोजन में संतुलन = उष्ण + शीत का जोड़ा</div>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>तीन नियम</h3>
+        <ul>
+          <li>एक चित्र में एक प्रधान रंग रखें।</li>
+          <li>पूरक जोड़ी से विरोध पैदा करें।</li>
+          <li>रंग की तीव्रता घटाकर दूरी दिखाएँ।</li>
+        </ul>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>सावधानी</strong>
+        <ul>
+          <li>प्राथमिक तीन हैं, पाँच नहीं।</li>
+          <li>पूरक जोड़ी में रंग अलग होते हैं, एक जैसे नहीं।</li>
+          <li>सभी रंगों को मिलाने से गहरा भूरा बनता है, सफेद नहीं।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch11">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">11</div><div>
+      <h2>अनुपात व दृष्टि के सूत्र</h2>
+      <p>मानव आकृति, परिप्रेक्ष्य, स्वर्णानुपात</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">7.5 सिर</span><span class="tag">क्षितिज रेखा</span><span class="tag tag--ochre">1.618</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>मुख्य अनुपात</h3>
+        <div class="f"><b>मानव आकृति = 7.5 सिर</b> (वयस्क); बच्चा = 4&ndash;5 सिर</div>
+        <div class="f"><b>स्वर्णानुपात = 1 : 1.618</b> (संयोजन में सुंदर विभाजन)</div>
+        <div class="f"><b>तिहाई का नियम</b> = चित्र को 3 &times; 3 में बाँटें, मुख्य वस्तु कटान पर</div>
+        <div class="f">चेहरे का अनुपात = आँख की रेखा सिर के मध्य में</div>
+      </div>
+
+      <div class="card card--sage">
+        <h3>परिप्रेक्ष्य का सूत्र</h3>
+        <div class="f"><b>एक-बिंदु</b> = एक लुप्त बिंदु (सड़क, गलियारा)</div>
+        <div class="f"><b>दो-बिंदु</b> = दो लुप्त बिंदु (भवन का कोना)</div>
+        <div class="f"><b>क्षितिज रेखा = दृष्टि की ऊँचाई</b></div>
+        <div class="f">दूर की वस्तु छोटी, रंग हल्का, रेखा धुँधली</div>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>कागज़ के माप</h3>
+        <div class="f">A4 = 210 &times; 297 मिमी &nbsp;|&nbsp; A3 = 297 &times; 420 मिमी</div>
+        <div class="f">A2 = 420 &times; 594 मिमी &nbsp;|&nbsp; A1 = 594 &times; 841 मिमी</div>
+        <div class="f">हर अगला आकार = पिछले का दुगुना क्षेत्रफल</div>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>सावधानी</strong>
+        <ul>
+          <li>सिर 7.5 का है, 8 का नहीं (वयस्क)।</li>
+          <li>लुप्त बिंदु क्षितिज रेखा पर ही होता है।</li>
+          <li>परिप्रेक्ष्य में समांतर रेखाएँ मिलती हैं, कटती नहीं।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch12">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">12</div><div>
+      <h2>माध्यम व तकनीक</h2>
+      <p>कौन-सी शैली, कौन-सा माध्यम</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">तेम्पेरा</span><span class="tag">वॉश</span><span class="tag tag--ochre">तैल</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>माध्यम = पहचान</h3>
+        <table class="t">
+          <tr><th>माध्यम</th><th>शैली</th></tr>
+          <tr><td>तेम्पेरा (गोंद + रंग)</td><td>राजस्थानी, पहाड़ी, मुगल</td></tr>
+          <tr><td>वॉश (पतला जल-रंग)</td><td>बंगाल शैली</td></tr>
+          <tr><td>तैल (canvas पर)</td><td>रवि वर्मा, शेरगिल, हुसैन</td></tr>
+          <tr><td>तेम्पेरा (सपाट)</td><td>जामिनी रॉय</td></tr>
+        </table>
+      </div>
+
+      <div class="card card--sage">
+        <h3>तकनीक के तीन बिंदु</h3>
+        <div class="f">तेम्पेरा = अपारदर्शी, चटक, सपाट</div>
+        <div class="f">वॉश = पारदर्शी, धुँधला, कोमल</div>
+        <div class="f">तैल = मोटा, चमकीला, छाया-प्रधान</div>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>आधार</h3>
+        <div class="f">लघुचित्र = वसली कागज़ (कई परतें)</div>
+        <div class="f">आधुनिक = canvas या कागज़</div>
+        <div class="f">भित्ति-चित्र = अजंता की तरह सूखा प्लास्टर</div>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>सावधानी</strong>
+        <ul>
+          <li>वॉश को तेम्पेरा न लिखें &mdash; अंक जाते हैं।</li>
+          <li>माध्यम और शैली की जोड़ी याद रखें।</li>
+          <li>"तैल" और "जल-रंग" अलग हैं।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch13">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">13</div><div>
+      <h2>प्रायोगिक के सूत्र</h2>
+      <p>70 अंक &mdash; यहीं निर्णय होता है</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">25 + 25 + 20</span><span class="tag">क्रम</span><span class="tag tag--ochre">समय</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>तीन भाग</h3>
+        <div class="f"><b>प्रकृति व वस्तु अध्ययन = 25</b> (3 घंटे)</div>
+        <div class="f"><b>चित्र-संयोजन = 25</b> (3 घंटे)</div>
+        <div class="f"><b>पोर्टफोलियो = 20</b> (10&ndash;12 कृति)</div>
+        <div class="f">कुल = <b>70</b></div>
+      </div>
+
+      <div class="card card--sage">
+        <h3>अंक का बँटवारा</h3>
+        <div class="f">संयोजन = 10 &nbsp;|&nbsp; रेखा-गुण = 5 &nbsp;|&nbsp; रंग-गुण = 5</div>
+        <div class="f">वस्तु की समानता = 5 &nbsp;|&nbsp; प्रस्तुति = 5</div>
+        <div class="f">पोर्टफोलियो = विविधता + निरंतरता + सफाई</div>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>बनाने का क्रम</h3>
+        <div class="f">1. हल्का रेखांकन &rarr; 2. बड़े आकार &rarr; 3. रंग की परतें &rarr; 4. विवरण &rarr; 5. प्रकाश-छाया</div>
+        <ul>
+          <li>पहले पूरा चित्र देखें, फिर बनाएँ।</li>
+          <li>एक बार में गहरा रंग न लगाएँ।</li>
+        </ul>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>सावधानी</strong>
+        <ul>
+          <li>पोर्टफोलियो में तारीख़ और शीर्षक लिखें।</li>
+          <li>चित्र अधूरा छोड़ने से अंक कटते हैं &mdash; पूरा करें।</li>
+          <li>सफाई और हाशिया भी अंक देते हैं।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch14">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">14</div><div>
+      <h2>एक नज़र में &mdash; सभी सूत्र</h2>
+      <p>अंतिम पाँच मिनट</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">आँकड़े</span><span class="tag">जोड़ियाँ</span><span class="tag tag--ochre">जाँच</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>बीस सूत्र</h3>
+        <div class="f">उत्तर = नाम + चित्रकार + शैली + माध्यम + विषय + विशेषता</div>
+        <div class="f">अंक = 30 सिद्धांत + 70 प्रायोगिक (25 + 25 + 20)</div>
+        <div class="f">रंग = 3 प्राथमिक, 3 द्वितीयक, 3 पूरक जोड़ी</div>
+        <div class="f">आकृति = 7.5 सिर &nbsp;|&nbsp; स्वर्णानुपात = 1 : 1.618</div>
+        <div class="f">परिप्रेक्ष्य = 1 या 2 लुप्त बिंदु, क्षितिज रेखा पर</div>
+        <div class="f">तेम्पेरा &rarr; राजस्थानी/पहाड़ी/मुगल; वॉश &rarr; बंगाल; तैल &rarr; आधुनिक</div>
+      </div>
+
+      <div class="card card--sage">
+        <h3>जोड़ियाँ जो पूछी जाती हैं</h3>
+        <table class="t">
+          <tr><th>कृति</th><th>कलाकार</th></tr>
+          <tr><td>बनी-ठनी</td><td>निहाल चंद</td></tr>
+          <tr><td>गोवर्धन</td><td>मिस्किन</td></tr>
+          <tr><td>यात्रा का अंत</td><td>अवनींद्रनाथ</td></tr>
+          <tr><td>श्रम की विजय</td><td>राय चौधरी</td></tr>
+          <tr><td>संथाल परिवार</td><td>रामकिंकर बैज</td></tr>
+        </table>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>सावधानी</strong>
+        <ul>
+          <li>हर उत्तर में नाम + शैली + दो विशेषताएँ अनिवार्य।</li>
+          <li>कलाकार के नाम की वर्तनी जाँचें।</li>
+          <li>प्रायोगिक में पूरा चित्र और साफ हाशिया।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>सीबीएसई कक्षा 12 चित्रकला (049), सत्र 2026-27 के लिए सूत्र-पत्रक: उत्तर लिखने का छह-भाग ढाँचा, अंकों का बँटवारा, चार लघुचित्र शैलियों की पहचान, बंगाल शैली व आधुनिक चित्र, ग्राफिक्स-मूर्ति, रंग-चक्र के नियम, अनुपात-परिप्रेक्ष्य, माध्यम तथा प्रायोगिक भाग के सूत्र।</p>
+  </div>
+</footer>
+
+</main>
+</body>
+</html>
