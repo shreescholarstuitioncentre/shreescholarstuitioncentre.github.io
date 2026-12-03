@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Class 12 Geography - Map Sheet with Locations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600&family=Bitter:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>:root{
+  --bg:#f6f8f4; --navbg:rgba(246,248,244,.96);
+  --surface:#ffffff; --surface2:#eef2ec; --f-bg:#f1f5ef;
+  --ink:#16211a; --dim:#576356;
+  --line:rgba(22,33,26,.13);
+  --clay:#1f5f4a; --clay-dim:#e0efe9; --clay-brd:rgba(31,95,74,.2);
+  --sage:#a3541c; --sage-dim:#fae9df; --sage-brd:rgba(163,84,28,.2);
+  --ochre:#2b4c7e; --ochre-dim:#e6ecf6; --ochre-brd:rgba(43,76,126,.2);
+ --serif:'Bitter', Georgia, serif; --sans:'Public Sans', 'Segoe UI', sans-serif; --mono:'JetBrains Mono', ui-monospace, monospace;}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.64;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+
+.hero{padding:58px 0 30px;border-bottom:1px solid var(--line)}
+.eyebrow{font-family:var(--mono);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--sage);margin:0 0 12px}
+h1{font-family:var(--serif);font-weight:600;font-size:clamp(1.8rem,4.6vw,2.9rem);line-height:1.18;margin:0 0 14px;letter-spacing:-.005em}
+h1 em{font-style:italic;color:var(--clay)}
+.lead{font-size:1rem;color:var(--dim);max-width:66ch;margin:0 0 22px}
+.meta{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-family:var(--mono);font-size:.7rem;letter-spacing:.02em;padding:6px 12px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--dim)}
+.chip b{color:var(--ink);font-weight:600}
+
+nav.toc{position:sticky;top:0;z-index:30;background:var(--navbg);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.toc .wrap{display:flex;gap:4px;overflow-x:auto;padding:9px 24px;scrollbar-width:thin}
+nav.toc a{flex:0 0 auto;font-family:var(--mono);font-size:.75rem;text-decoration:none;color:var(--dim);padding:6px 9px;border-radius:6px;white-space:nowrap;border:1px solid transparent}
+nav.toc a:hover{background:var(--surface);color:var(--ink);border-color:var(--line)}
+nav.toc a b{color:var(--clay);margin-right:6px;font-weight:500}
+
+.chapter{padding:48px 0 10px;scroll-margin-top:58px;border-bottom:1px solid var(--line)}
+.chapter:last-of-type{border-bottom:0}
+.chead{display:flex;gap:16px;align-items:flex-start;margin-bottom:10px}
+.cnum{font-family:var(--mono);font-size:.72rem;font-weight:500;line-height:1.7;color:#fff;background:var(--clay);border-radius:4px;padding:2px 7px;flex:0 0 auto;margin-top:8px}
+.chead h2{font-family:var(--serif);font-weight:600;font-size:clamp(1.2rem,2.4vw,1.66rem);margin:0 0 6px;line-height:1.32}
+.chead p{margin:0;color:var(--dim);font-size:.9rem}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 22px}
+.tag{font-family:var(--mono);font-size:.65rem;letter-spacing:.06em;text-transform:uppercase;padding:4px 9px;border-radius:4px;background:var(--ochre-dim);color:var(--ochre);border:1px solid var(--ochre-brd)}
+.tag--clay{background:var(--clay-dim);color:var(--clay);border-color:var(--clay-brd)}
+.tag--ochre{background:var(--sage-dim);color:var(--sage);border-color:var(--sage-brd)}
+
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px 18px;min-width:0}
+.card--wide{grid-column:1/-1}
+.card h3{font-family:var(--mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin:0 0 12px;display:flex;align-items:center;gap:8px;font-weight:500}
+.card h3::before{content:"";width:6px;height:6px;border-radius:1px;background:var(--clay);flex:0 0 auto}
+.card--sage h3::before{background:var(--sage)}
+.card--ochre h3::before{background:var(--ochre)}
+ul{margin:0;padding-left:1.05em}
+li{margin:0 0 6px}
+li:last-child{margin-bottom:0}
+li::marker{color:var(--sage)}
+.card b{font-weight:600}
+
+.t{width:100%;border-collapse:collapse;font-size:.87rem;margin:0}
+.t th{font-family:var(--mono);font-size:.63rem;letter-spacing:.07em;text-transform:uppercase;color:var(--dim);text-align:left;padding:0 8px 6px;border-bottom:1px solid var(--line);font-weight:500;vertical-align:bottom}
+.t td{padding:7px 8px;border-bottom:1px dashed var(--line);vertical-align:top;overflow-wrap:break-word}
+.t tr:last-child td{border-bottom:0}
+.t th:first-child,.t td:first-child{padding-left:0}
+.t th:last-child,.t td:last-child{padding-right:0}
+
+.f{font-family:var(--mono);font-size:.82rem;line-height:1.74;background:var(--f-bg);border:1px solid var(--line);border-left:3px solid var(--clay);padding:8px 11px;border-radius:0 6px 6px 0;margin:0 0 8px;overflow-wrap:anywhere}
+.f:last-child{margin-bottom:0}
+.f b{color:var(--clay);font-weight:600}
+
+.trap{background:var(--sage-dim);border:1px solid var(--sage-brd);border-radius:10px;padding:14px 18px 16px}
+.trap strong{font-family:var(--mono);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--sage);display:block;margin-bottom:9px;font-weight:500}
+.trap li::marker{color:var(--sage)}
+
+footer{padding:40px 0 70px;color:var(--dim);font-size:.84rem}
+footer p{margin:0;max-width:84ch}
+
+@media (max-width:820px){
+  .grid{grid-template-columns:1fr}
+  .cnum{font-size:.64rem;padding:2px 5px}
+  .chead{gap:11px}
+  .hero{padding:38px 0 24px}
+}
+@media print{
+  body{background:#fff}
+  nav.toc{display:none}
+  .chapter{break-before:page;padding-top:0;border-bottom:0}
+  .card,.trap{break-inside:avoid}
+  .hero{padding-top:0}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">CBSE &middot; Class XII &middot; Geography (029) &middot; Map Sheet</p>
+    <h1>Maps and Locations<br><em>India and the World</em></h1>
+    <p class="lead">Every site's location in one line &mdash; state, river, region and direction. The paper gives you an outline map, so this sheet also carries the marking method and a practice cycle.</p>
+    <div class="meta">
+      <span class="chip">India map &middot; <b>5</b></span>
+      <span class="chip">World map &middot; <b>5</b></span>
+      <span class="chip">10 marks together</span>
+    </div>
+  </div>
+</header>
+
+<nav class="toc"><div class="wrap"><a href="#ch1"><b>1</b>Rules of the Map</a>
+<a href="#ch2"><b>2</b>India: States</a>
+<a href="#ch3"><b>3</b>India: Rivers</a>
+<a href="#ch4"><b>4</b>India: Population</a>
+<a href="#ch5"><b>5</b>India: Agriculture</a>
+<a href="#ch6"><b>6</b>India: Minerals</a>
+<a href="#ch7"><b>7</b>India: Industries</a>
+<a href="#ch8"><b>8</b>India: Ports</a>
+<a href="#ch9"><b>9</b>India: Projects</a>
+<a href="#ch10"><b>10</b>World: Population</a>
+<a href="#ch11"><b>11</b>World: Farming-Industry</a>
+<a href="#ch12"><b>12</b>World: Trade Routes</a>
+<a href="#ch13"><b>13</b>Practice Table</a></div></nav>
+<main>
+
+<section class="chapter" id="ch1">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">1</div><div>
+      <h2>Rules of the Map</h2>
+      <p>How the 5 + 5 marks are earned</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">Symbols</span><span class="tag">Labels</span><span class="tag tag--ochre">Checks</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>Marks split</h3>
+        <div class="f">Map of India = <b>5 marks</b> (5 sites &times; 1)</div>
+        <div class="f">Map of the world = <b>5 marks</b> (5 sites &times; 1)</div>
+        <div class="f">One site = correct dot (half) + correct name (half)</div>
+      </div>
+
+      <div class="card card--sage">
+        <h3>Order of marking</h3>
+        <div class="f">1. Locate the state or country boundary &nbsp;2. Then the river &nbsp;3. Then the dot</div>
+        <div class="f">4. Write the name just beside the dot &nbsp;5. Keep the spelling consistent</div>
+        <div class="f">Symbols: city = dot, river = line, peak = triangle, port = small anchor</div>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>Three mistakes that cost marks</h3>
+        <ul>
+          <li>Right dot, missing name &mdash; half the mark gone.</li>
+          <li>The name is so far away that the dot is unclear.</li>
+          <li>The dot sits on the wrong side of a state boundary.</li>
+        </ul>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>Exam traps</strong>
+        <ul>
+          <li>Mark lightly in pencil first, then write the name in pen.</li>
+          <li>Never repeat a site &mdash; save space.</li>
+          <li>Keep one spelling throughout (Kandla, not Kandala).</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch2">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">2</div><div>
+      <h2>India: States, Capitals, Region</h2>
+      <p>The base for every political map</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">28 states</span><span class="tag">8 UTs</span><span class="tag tag--ochre">Direction</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>North and central India</h3>
+        <table class="t">
+          <tr><th>State</th><th>Capital</th><th>Position</th></tr>
+          <tr><td>Jammu and Kashmir</td><td>Srinagar / Jammu</td><td>Northernmost, Himalaya</td></tr>
+          <tr><td>Himachal Pradesh</td><td>Shimla</td><td>North, Himalaya</td></tr>
+          <tr><td>Punjab</td><td>Chandigarh</td><td>North-west</td></tr>
+          <tr><td>Haryana</td><td>Chandigarh</td><td>North</td></tr>
+          <tr><td>Uttarakhand</td><td>Dehradun</td><td>North, Himalaya</td></tr>
+          <tr><td>Uttar Pradesh</td><td>Lucknow</td><td>Northern plain</td></tr>
+          <tr><td>Rajasthan</td><td>Jaipur</td><td>West, desert</td></tr>
+          <tr><td>Madhya Pradesh</td><td>Bhopal</td><td>Central plateau</td></tr>
+          <tr><td>Chhattisgarh</td><td>Raipur</td><td>Central-east</td></tr>
+          <tr><td>Gujarat</td><td>Gandhinagar</td><td>West, coastal</td></tr>
+        </table>
+      </div>
+
+      <div class="card card--sage">
+        <h3>East, south and north-east</h3>
+        <table class="t">
+          <tr><th>State</th><th>Capital</th><th>Position</th></tr>
+          <tr><td>Bihar</td><td>Patna</td><td>East</td></tr>
+          <tr><td>Jharkhand</td><td>Ranchi</td><td>East, plateau</td></tr>
+          <tr><td>West Bengal</td><td>Kolkata</td><td>East, delta</td></tr>
+          <tr><td>Odisha</td><td>Bhubaneswar</td><td>East coast</td></tr>
+          <tr><td>Maharashtra</td><td>Mumbai</td><td>West, Deccan</td></tr>
+          <tr><td>Telangana</td><td>Hyderabad</td><td>Deccan</td></tr>
+          <tr><td>Andhra Pradesh</td><td>Amaravati</td><td>South-east coast</td></tr>
+          <tr><td>Karnataka</td><td>Bengaluru</td><td>South-west</td></tr>
+          <tr><td>Kerala</td><td>Thiruvananthapuram</td><td>South-west coast</td></tr>
+          <tr><td>Tamil Nadu</td><td>Chennai</td><td>Southernmost</td></tr>
+        </table>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>The eight north-eastern states</h3>
+        <div class="f">Assam (Dispur) &middot; Arunachal (Itanagar) &middot; Nagaland (Kohima)</div>
+        <div class="f">Manipur (Imphal) &middot; Mizoram (Aizawl) &middot; Tripura (Agartala)</div>
+        <div class="f">Meghalaya (Shillong) &middot; Sikkim (Gangtok)</div>
+        <p class="f">Together they are called the "Seven Sisters", eight with Sikkim.</p>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>Exam traps</strong>
+        <ul>
+          <li>Chandigarh is a shared capital and a separate UT.</li>
+          <li>Telangana was formed in 2014 &mdash; older maps miss it.</li>
+          <li>Jammu and Kashmir is now a UT &mdash; follow the current map.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch3">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">3</div><div>
+      <h2>India: Rivers</h2>
+      <p>Source, mouth and the states they cross</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">Himalayan</span><span class="tag">Peninsular</span><span class="tag tag--ochre">Mouth</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>Himalayan rivers</h3>
+        <table class="t">
+          <tr><th>River</th><th>Source</th><th>Mouth</th></tr>
+          <tr><td>Indus</td><td>Tibet, near Mansarovar</td><td>Arabian Sea</td></tr>
+          <tr><td>Ganga</td><td>Gangotri, Uttarakhand</td><td>Bay of Bengal</td></tr>
+          <tr><td>Yamuna</td><td>Yamunotri</td><td>Into the Ganga at Prayagraj</td></tr>
+          <tr><td>Brahmaputra</td><td>Tibet, Chemayungdung</td><td>Bay of Bengal</td></tr>
+          <tr><td>Sutlej</td><td>Tibet, Rakas lake</td><td>Into the Indus in Pakistan</td></tr>
+          <tr><td>Ghaghara</td><td>Tibet / Nepal</td><td>Into the Ganga</td></tr>
+        </table>
+      </div>
+
+      <div class="card card--sage">
+        <h3>Peninsular rivers</h3>
+        <table class="t">
+          <tr><th>River</th><th>Source</th><th>Mouth</th></tr>
+          <tr><td>Narmada</td><td>Amarkantak</td><td>Gulf of Khambhat</td></tr>
+          <tr><td>Tapi</td><td>Betul, MP</td><td>Gulf of Khambhat</td></tr>
+          <tr><td>Godavari</td><td>Nashik, Maharashtra</td><td>Bay of Bengal</td></tr>
+          <tr><td>Krishna</td><td>Mahabaleshwar</td><td>Bay of Bengal</td></tr>
+          <tr><td>Cauvery</td><td>Brahmagiri, Karnataka</td><td>Bay of Bengal</td></tr>
+          <tr><td>Mahanadi</td><td>Chhattisgarh</td><td>Bay of Bengal</td></tr>
+        </table>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>The memory rule</h3>
+        <div class="f">West-flowing = Narmada, Tapi, Mahi, Sabarmati (Arabian Sea)</div>
+        <div class="f">East-flowing = Ganga, Brahmaputra, Godavari, Krishna, Cauvery, Mahanadi</div>
+        <div class="f">Delta = eastern rivers &nbsp;|&nbsp; estuary = western rivers</div>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>Exam traps</strong>
+        <ul>
+          <li>Narmada and Tapi both enter the Gulf of Khambhat &mdash; no delta.</li>
+          <li>The Indus flows through India into Pakistan; its mouth is the Arabian Sea.</li>
+          <li>Draw one continuous line from source to mouth.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch4">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">4</div><div>
+      <h2>India: Population</h2>
+      <p>Density, growth and urbanisation</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">Density</span><span class="tag">Urbanisation</span><span class="tag tag--ochre">States</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>High and low (2011)</h3>
+        <table class="t">
+          <tr><th>Aspect</th><th>High</th><th>Low</th></tr>
+          <tr><td>Population</td><td>Uttar Pradesh, Maharashtra</td><td>Sikkim, Mizoram</td></tr>
+          <tr><td>Density</td><td>Bihar, West Bengal</td><td>Arunachal, Mizoram</td></tr>
+          <tr><td>Urbanisation</td><td>Goa, Tamil Nadu, Kerala</td><td>Himachal, Bihar</td></tr>
+          <tr><td>Literacy</td><td>Kerala, Mizoram</td><td>Bihar, Rajasthan</td></tr>
+          <tr><td>Sex ratio</td><td>Kerala, Tamil Nadu</td><td>Haryana, Punjab</td></tr>
+        </table>
+      </div>
+
+      <div class="card card--sage">
+        <h3>Figures (2011)</h3>
+        <div class="f">Population = 121 crore &nbsp;|&nbsp; density = 382 per sq km</div>
+        <div class="f">Sex ratio = 943 &nbsp;|&nbsp; literacy = 74.04%</div>
+        <div class="f">Urban population = 31.16%</div>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>How to show it on a map</h3>
+        <ul>
+          <li>Shade high-density states darker (choropleth).</li>
+          <li>Show cities by circles of graded size (proportional circles).</li>
+          <li>Always add a key in a corner.</li>
+        </ul>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>Exam traps</strong>
+        <ul>
+          <li>Use the 2011 census, not older figures.</li>
+          <li>Bihar leads in density, Uttar Pradesh in total population.</li>
+          <li>Kerala tops both literacy and sex ratio.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch5">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">5</div><div>
+      <h2>India: Agriculture</h2>
+      <p>Crop and its leading state</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">8 crops</span><span class="tag">Regions</span><span class="tag tag--ochre">Shading</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>Crop and leading state</h3>
+        <table class="t">
+          <tr><th>Crop</th><th>Leading state</th><th>Region</th></tr>
+          <tr><td>Rice</td><td>West Bengal, Uttar Pradesh</td><td>Eastern and coastal plains</td></tr>
+          <tr><td>Wheat</td><td>Uttar Pradesh, Punjab</td><td>North-western plain</td></tr>
+          <tr><td>Sugarcane</td><td>Uttar Pradesh, Maharashtra</td><td>Ganga plain, Deccan</td></tr>
+          <tr><td>Cotton</td><td>Gujarat, Maharashtra</td><td>Black soil region</td></tr>
+          <tr><td>Jute</td><td>West Bengal</td><td>Ganga delta</td></tr>
+          <tr><td>Tea</td><td>Assam, West Bengal</td><td>Brahmaputra valley, Darjeeling</td></tr>
+          <tr><td>Coffee</td><td>Karnataka, Kerala</td><td>Western Ghats</td></tr>
+          <tr><td>Rubber</td><td>Kerala</td><td>Western Ghats, coastal</td></tr>
+        </table>
+      </div>
+
+      <div class="card card--sage">
+        <h3>Season formulas</h3>
+        <div class="f"><b>Kharif</b> = June&ndash;October, rain-fed (rice, cotton, jute)</div>
+        <div class="f"><b>Rabi</b> = October&ndash;March, irrigated (wheat, gram, mustard)</div>
+        <div class="f"><b>Zaid</b> = March&ndash;June (watermelon, cucumber, moong)</div>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>On the map</h3>
+        <ul>
+          <li>Shade crop regions; do not use dots for areas.</li>
+          <li>One pattern per crop throughout.</li>
+          <li>Overlapping crops need two patterns, not one merged colour.</li>
+        </ul>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>Exam traps</strong>
+        <ul>
+          <li>West Bengal leads rice; Uttar Pradesh leads wheat.</li>
+          <li>Jute is concentrated in West Bengal, not the whole east.</li>
+          <li>Coffee belongs to Karnataka, tea to Assam &mdash; do not swap.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch6">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">6</div><div>
+      <h2>India: Minerals</h2>
+      <p>Mineral, state and belt</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">Iron ore</span><span class="tag">Coal</span><span class="tag tag--ochre">Belts</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>Mineral and state</h3>
+        <table class="t">
+          <tr><th>Mineral</th><th>Main states</th></tr>
+          <tr><td>Iron ore</td><td>Odisha, Jharkhand, Chhattisgarh, Karnataka</td></tr>
+          <tr><td>Coal</td><td>Jharkhand, Odisha, Chhattisgarh, West Bengal</td></tr>
+          <tr><td>Bauxite</td><td>Odisha, Gujarat, Jharkhand</td></tr>
+          <tr><td>Mica</td><td>Jharkhand, Andhra Pradesh, Rajasthan</td></tr>
+          <tr><td>Manganese</td><td>Odisha, Madhya Pradesh, Maharashtra</td></tr>
+          <tr><td>Petroleum</td><td>Gujarat, Rajasthan, Assam, Mumbai High</td></tr>
+        </table>
+      </div>
+
+      <div class="card card--sage">
+        <h3>The mineral belts</h3>
+        <div class="f"><b>North-eastern plateau</b> = Chota Nagpur (the richest)</div>
+        <div class="f"><b>Central belt</b> = Chhattisgarh and Madhya Pradesh</div>
+        <div class="f"><b>South-western</b> = Karnataka and Goa</div>
+        <div class="f"><b>North-western</b> = Rajasthan (mica, copper)</div>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>On the map</h3>
+        <ul>
+          <li>Use a distinct symbol for each mineral.</li>
+          <li>Coal and iron often sit together &mdash; keep two symbols.</li>
+          <li>Circling the Chota Nagpur plateau earns a mark.</li>
+        </ul>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>Exam traps</strong>
+        <ul>
+          <li>Odisha leads iron ore; Jharkhand leads coal.</li>
+          <li>Bauxite is non-ferrous &mdash; do not list it under iron.</li>
+          <li>Mumbai High is offshore &mdash; mark it in the sea.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch7">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">7</div><div>
+      <h2>India: Industries</h2>
+      <p>Industry and its centres</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">Iron-steel</span><span class="tag">Textiles</span><span class="tag tag--ochre">Centres</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>Industry and centres</h3>
+        <table class="t">
+          <tr><th>Industry</th><th>Main centres</th></tr>
+          <tr><td>Iron and steel</td><td>Jamshedpur, Bhilai, Rourkela, Durgapur, Bokaro</td></tr>
+          <tr><td>Cotton textiles</td><td>Mumbai, Ahmedabad, Coimbatore, Kanpur</td></tr>
+          <tr><td>Jute</td><td>Kolkata, Hooghly</td></tr>
+          <tr><td>Sugar</td><td>Centres in UP and Maharashtra</td></tr>
+          <tr><td>Cement</td><td>Gujarat, Rajasthan, Madhya Pradesh</td></tr>
+          <tr><td>Information technology</td><td>Bengaluru, Hyderabad, Pune, Gurugram</td></tr>
+        </table>
+      </div>
+
+      <div class="card card--sage">
+        <h3>Location factors</h3>
+        <div class="f"><b>Raw material + power + water + transport + market + labour + capital</b></div>
+        <div class="f">Iron and steel = near iron ore, coal and water</div>
+        <div class="f">Cotton textiles = humid climate + market + port</div>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>On the map</h3>
+        <ul>
+          <li>Show industries by dots, industrial regions by shading.</li>
+          <li>Label the Chota Nagpur-Hooghly belt as an industrial region.</li>
+          <li>Four or five centres are enough.</li>
+        </ul>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>Exam traps</strong>
+        <ul>
+          <li>Jamshedpur is in Jharkhand, Bhilai in Chhattisgarh &mdash; write the state.</li>
+          <li>Kolkata is the jute centre, Mumbai the cotton centre.</li>
+          <li>IT centres belong to services, not to the industrial belt.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch8">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">8</div><div>
+      <h2>India: Ports and Transport</h2>
+      <p>West coast and east coast</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">West coast</span><span class="tag">East coast</span><span class="tag tag--ochre">State</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>Ports by coast</h3>
+        <table class="t">
+          <tr><th>Port</th><th>State</th><th>Coast</th></tr>
+          <tr><td>Kandla (Deendayal)</td><td>Gujarat</td><td>West</td></tr>
+          <tr><td>Mumbai / JNPT</td><td>Maharashtra</td><td>West</td></tr>
+          <tr><td>Marmagao</td><td>Goa</td><td>West</td></tr>
+          <tr><td>New Mangalore</td><td>Karnataka</td><td>West</td></tr>
+          <tr><td>Kochi</td><td>Kerala</td><td>West</td></tr>
+          <tr><td>Chennai</td><td>Tamil Nadu</td><td>East</td></tr>
+          <tr><td>Visakhapatnam</td><td>Andhra Pradesh</td><td>East</td></tr>
+          <tr><td>Paradip</td><td>Odisha</td><td>East</td></tr>
+          <tr><td>Haldia / Kolkata</td><td>West Bengal</td><td>East</td></tr>
+        </table>
+      </div>
+
+      <div class="card card--sage">
+        <h3>National waterways</h3>
+        <div class="f"><b>NW-1</b> = Ganga (Haldia to Prayagraj)</div>
+        <div class="f"><b>NW-2</b> = Brahmaputra (Sadiya to Dhubri)</div>
+        <div class="f"><b>NW-3</b> = West Coast Canal (Kottapuram to Kollam)</div>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>On the map</h3>
+        <ul>
+          <li>Put the port symbol on the coastline, not in the sea.</li>
+          <li>JNPT and Mumbai are separate &mdash; label both.</li>
+          <li>Show waterways with a thick blue line.</li>
+        </ul>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>Exam traps</strong>
+        <ul>
+          <li>Kandla is in Gujarat, Kochi in Kerala &mdash; a common slip.</li>
+          <li>Kolkata is a river port on the Hooghly; Haldia is the deep-water port.</li>
+          <li>Do not list more than five ports on one coast.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch9">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">9</div><div>
+      <h2>India: Multipurpose Projects</h2>
+      <p>Dam, river and state</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">Dam</span><span class="tag">River</span><span class="tag tag--ochre">State</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>Six major projects</h3>
+        <table class="t">
+          <tr><th>Project</th><th>River</th><th>State</th></tr>
+          <tr><td>Bhakra-Nangal</td><td>Sutlej</td><td>Punjab-Himachal</td></tr>
+          <tr><td>Hirakud</td><td>Mahanadi</td><td>Odisha</td></tr>
+          <tr><td>Sardar Sarovar</td><td>Narmada</td><td>Gujarat</td></tr>
+          <tr><td>Nagarjuna Sagar</td><td>Krishna</td><td>Telangana-Andhra</td></tr>
+          <tr><td>Tehri</td><td>Bhagirathi (Ganga)</td><td>Uttarakhand</td></tr>
+          <tr><td>Damodar Valley</td><td>Damodar</td><td>Jharkhand-West Bengal</td></tr>
+        </table>
+      </div>
+
+      <div class="card card--sage">
+        <h3>On the map</h3>
+        <ul>
+          <li>Show the dam as a short cross-line on the river.</li>
+          <li>Write both the river and the project name.</li>
+          <li>Add its benefit (irrigation, power) in one word.</li>
+        </ul>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>Exam traps</strong>
+        <ul>
+          <li>Hirakud is on the Mahanadi, not the Godavari.</li>
+          <li>Sardar Sarovar is on the Narmada, in Gujarat.</li>
+          <li>Tehri is on the Bhagirathi &mdash; Ganga is accepted, Bhagirathi is exact.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch10">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">10</div><div>
+      <h2>World: Population</h2>
+      <p>Country, continent and feature</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">Largest</span><span class="tag">Density</span><span class="tag tag--ochre">Continent</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>Most populous countries</h3>
+        <table class="t">
+          <tr><th>Country</th><th>Continent</th><th>Feature</th></tr>
+          <tr><td>India</td><td>Asia</td><td>Now first in the world</td></tr>
+          <tr><td>China</td><td>Asia</td><td>Second</td></tr>
+          <tr><td>United States</td><td>North America</td><td>Third</td></tr>
+          <tr><td>Indonesia</td><td>Asia</td><td>Fourth</td></tr>
+          <tr><td>Pakistan</td><td>Asia</td><td>Fifth</td></tr>
+          <tr><td>Nigeria</td><td>Africa</td><td>First in Africa</td></tr>
+        </table>
+      </div>
+
+      <div class="card card--sage">
+        <h3>Density zones</h3>
+        <div class="f">Very high: monsoon Asia (Ganga-Brahmaputra plain)</div>
+        <div class="f">Very low: Sahara, interior Australia, Amazon basin</div>
+        <div class="f">90% of people live in the northern hemisphere</div>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>On the map</h3>
+        <ul>
+          <li>Shade the country and write the name inside.</li>
+          <li>For density, use graded shades with a key.</li>
+          <li>Draw continent boundaries in a light line.</li>
+        </ul>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>Exam traps</strong>
+        <ul>
+          <li>India is now first in population &mdash; older books say China.</li>
+          <li>Nigeria is in Africa, Indonesia in Asia.</li>
+          <li>Place each country by continent on the world map.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch11">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">11</div><div>
+      <h2>World: Farming and Industry</h2>
+      <p>Region and continent</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">Farming regions</span><span class="tag">Industrial regions</span><span class="tag tag--ochre">Continent</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>Agricultural regions</h3>
+        <table class="t">
+          <tr><th>Region</th><th>Area</th></tr>
+          <tr><td>Shifting cultivation</td><td>Amazon basin, Congo basin</td></tr>
+          <tr><td>Intensive subsistence</td><td>Monsoon Asia</td></tr>
+          <tr><td>Commercial grain farming</td><td>Prairies (US, Canada), Ukraine</td></tr>
+          <tr><td>Plantation agriculture</td><td>Malaysia, Brazil, Sri Lanka</td></tr>
+          <tr><td>Mediterranean farming</td><td>Southern Europe, California</td></tr>
+          <tr><td>Dairy farming</td><td>North-western Europe</td></tr>
+        </table>
+      </div>
+
+      <div class="card card--sage">
+        <h3>Industrial regions</h3>
+        <div class="f"><b>East Asia</b> = China, Japan, South Korea</div>
+        <div class="f"><b>Western Europe</b> = Britain, Germany, France</div>
+        <div class="f"><b>North America</b> = the eastern United States</div>
+        <div class="f"><b>South-east Asia</b> = Singapore, Malaysia, Thailand</div>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>On the map</h3>
+        <ul>
+          <li>Show a region by a shaded area, not a dot.</li>
+          <li>Name one example country inside each region.</li>
+          <li>In the key, name the type of region.</li>
+        </ul>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>Exam traps</strong>
+        <ul>
+          <li>Plantation means tea, coffee and rubber &mdash; not grain.</li>
+          <li>The Prairies are commercial grain, not dairy.</li>
+          <li>Mark industrial regions as regions, not single countries.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch12">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">12</div><div>
+      <h2>World: Trade Routes</h2>
+      <p>Canals and straits</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">Canals</span><span class="tag">Straits</span><span class="tag tag--ochre">Oceans</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>Six main routes</h3>
+        <table class="t">
+          <tr><th>Route</th><th>Connects</th></tr>
+          <tr><td>Suez Canal</td><td>Mediterranean &harr; Red Sea</td></tr>
+          <tr><td>Panama Canal</td><td>Atlantic &harr; Pacific</td></tr>
+          <tr><td>Strait of Malacca</td><td>Indian Ocean &harr; Pacific</td></tr>
+          <tr><td>Strait of Hormuz</td><td>Persian Gulf &harr; Gulf of Oman</td></tr>
+          <tr><td>Bab-el-Mandeb</td><td>Red Sea &harr; Gulf of Aden</td></tr>
+          <tr><td>Strait of Gibraltar</td><td>Atlantic &harr; Mediterranean</td></tr>
+        </table>
+      </div>
+
+      <div class="card card--sage">
+        <h3>Why they matter</h3>
+        <div class="f">Suez = the shortest sea route between Europe and Asia</div>
+        <div class="f">Panama = links the Atlantic and the Pacific</div>
+        <div class="f">Hormuz = the most sensitive oil route</div>
+        <div class="f">Malacca = the gateway for India-East Asia trade</div>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>On the map</h3>
+        <ul>
+          <li>A canal is a thick straight line; a strait is a narrow gap.</li>
+          <li>Write the name exactly where the route is.</li>
+          <li>Label the oceans at both ends.</li>
+        </ul>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>Exam traps</strong>
+        <ul>
+          <li>Do not reverse Suez and Panama.</li>
+          <li>Hormuz opens on the Persian Gulf, not the Red Sea.</li>
+          <li>Canals and straits are both routes but different types &mdash; name them.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch13">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">13</div><div>
+      <h2>Practice Table</h2>
+      <p>Ten minutes a day for ten marks</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">21 days</span><span class="tag">Self-check</span><span class="tag tag--ochre">Strategy</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>The 21-day cycle</h3>
+        <div class="f"><b>Days 1&ndash;7</b> = India: states and rivers (one map a day)</div>
+        <div class="f"><b>Days 8&ndash;14</b> = India: crops, minerals, industries</div>
+        <div class="f"><b>Days 15&ndash;18</b> = India: ports and projects</div>
+        <div class="f"><b>Days 19&ndash;21</b> = World: population, farming, routes</div>
+      </div>
+
+      <div class="card card--sage">
+        <h3>Three self-check questions</h3>
+        <div class="f">1. Is the dot in the right place? &nbsp;2. Is the name beside it?</div>
+        <div class="f">3. Is it on the correct side of the boundary?</div>
+        <ul>
+          <li>Run these three after every map; errors surface there.</li>
+        </ul>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>Order in the exam</h3>
+        <ul>
+          <li>First 30 seconds: pencil in every dot.</li>
+          <li>Then write the names one by one.</li>
+          <li>Finish with the key.</li>
+        </ul>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>Exam traps</strong>
+        <ul>
+          <li>Never leave the map blank &mdash; write what you know.</li>
+          <li>Do not give two names for one site (Mumbai/Bombay).</li>
+          <li>No abbreviations (write Kolkata, not Kol.).</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>Map sheet for the CBSE Class XII Geography syllabus (029), session 2026-27: India's states and capitals, rivers, population, crops, minerals, industries, ports and multipurpose projects, and the world's population, farming and industrial regions and trade routes &mdash; each site with its location (state, river, region, direction). Marking rules and a 21-day practice cycle included.</p>
+  </div>
+</footer>
+
+</main>
+</body>
+</html>
