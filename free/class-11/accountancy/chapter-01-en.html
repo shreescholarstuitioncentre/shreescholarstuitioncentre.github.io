@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Class 11 Accountancy — One-Page Revision</title>
+<script>document.documentElement.className += " js";</script>
+<style>
+:root{
+  --ink:#12172b; --ink2:#3d4463; --muted:#6b7290;
+  --navy:#0d1330; --saffron:#ff8a3d; --gold:#ffc857;
+  --teal:#0fb3a4; --paper:#fbf7f0; --card:#ffffff;
+  --line:#e7dfd2; --shadow:0 1px 2px rgba(16,22,48,.06), 0 12px 32px rgba(16,22,48,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:78px;-webkit-text-size-adjust:100%}
+body{
+  margin:0;padding:0;min-height:100%;background:var(--paper);color:var(--ink);
+  font-family:'Noto Sans Devanagari','Noto Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  line-height:1.62;-webkit-font-smoothing:antialiased;overflow-x:hidden;overflow-y:auto;
+}
+
+/* ---------- scroll progress ---------- */
+#prog{position:fixed;top:0;left:0;height:3px;width:0;z-index:99;
+  background:linear-gradient(90deg,var(--saffron),var(--gold),var(--teal));
+  box-shadow:0 0 12px rgba(255,138,61,.6);transition:width .08s linear}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;background:
+  radial-gradient(1200px 600px at 80% -10%, #2a3570 0%, transparent 60%),
+  radial-gradient(900px 500px at 10% 110%, #14324a 0%, transparent 55%),
+  linear-gradient(160deg,#0b1026 0%,#141c3f 55%,#0e1730 100%);
+  color:#fff;padding:56px 24px 64px}
+.blob{position:absolute;border-radius:50%;filter:blur(46px);opacity:.55;animation:float 14s ease-in-out infinite}
+.b1{width:340px;height:340px;background:#ff8a3d;top:-120px;right:-60px}
+.b2{width:280px;height:280px;background:#0fb3a4;bottom:-140px;left:-70px;animation-delay:-4s}
+.b3{width:200px;height:200px;background:#7b5cff;top:40%;left:55%;animation-delay:-8s;opacity:.35}
+@keyframes float{0%,100%{transform:translate3d(0,0,0) scale(1)}
+  50%{transform:translate3d(18px,-26px,0) scale(1.08)}}
+.wrap{max-width:1180px;margin:0 auto;position:relative;z-index:2}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;letter-spacing:.14em;
+  text-transform:uppercase;color:#ffd9a8;border:1px solid rgba(255,200,87,.35);
+  padding:6px 14px;border-radius:99px;background:rgba(255,200,87,.07)}
+.kicker i{width:6px;height:6px;border-radius:50%;background:var(--gold);
+  animation:pulse 2.4s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,200,87,.45)}
+  50%{box-shadow:0 0 0 7px rgba(255,200,87,0)}}
+h1{font-size:clamp(30px,5.2vw,54px);line-height:1.12;margin:18px 0 10px;font-weight:800;
+  letter-spacing:-.015em}
+h1 .grad{background:linear-gradient(92deg,#ffc857,#ff8a3d 45%,#ff6f9c);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  background-size:220% auto;animation:shimmer 7s linear infinite}
+@keyframes shimmer{to{background-position:220% center}}
+.sub{color:#c9cfe8;font-size:clamp(14px,1.6vw,17px);max-width:640px}
+
+/* ---------- stats ---------- */
+.stats{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.stat{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);
+  border-radius:14px;padding:12px 18px;min-width:118px;transition:.3s}
+.stat:hover{transform:translateY(-4px);border-color:rgba(255,200,87,.5);background:rgba(255,255,255,.1)}
+.stat b{display:block;font-size:26px;color:#fff;line-height:1.1;font-variant-numeric:tabular-nums}
+.stat span{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:#aab3d4}
+
+/* ---------- sticky nav ---------- */
+.navbar{position:sticky;top:0;z-index:50;background:rgba(251,247,240,.94);
+  border-bottom:1px solid var(--line);display:flex;align-items:center;gap:2px;padding:0 6px}
+.navinner{flex:1 1 auto;min-width:0;width:100%;display:flex;gap:8px;
+  overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;
+  padding:9px 6px 7px;scroll-behavior:smooth;
+  scrollbar-width:thin;scrollbar-color:#d9c9ae transparent;cursor:grab}
+.navinner.dragging{cursor:grabbing;scroll-behavior:auto}
+.navinner.dragging .chip{pointer-events:none}
+.navinner:focus-visible{outline:2px solid var(--saffron);outline-offset:-2px;border-radius:12px}
+.navinner::-webkit-scrollbar{height:6px}
+.navinner::-webkit-scrollbar-track{background:transparent}
+.navinner::-webkit-scrollbar-thumb{background:#d9c9ae;border-radius:99px}
+.navinner::-webkit-scrollbar-thumb:hover{background:var(--saffron)}
+.navarrow{flex:0 0 auto;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);
+  background:#fff;color:var(--ink2);font-size:16px;line-height:1;cursor:pointer;
+  display:grid;place-items:center;transition:.25s;opacity:0;pointer-events:none;padding:0}
+.navarrow.on{opacity:1;pointer-events:auto}
+.navarrow:hover{background:var(--navy);color:#fff;border-color:var(--navy);transform:scale(1.08)}
+@media (max-width:640px){.navarrow{display:none}}
+.chip{flex:0 0 auto;scroll-snap-align:start;display:inline-flex;align-items:center;gap:8px;text-decoration:none;
+  color:var(--ink2);background:#fff;border:1px solid var(--line);border-radius:99px;
+  padding:6px 13px 6px 7px;font-size:13px;transition:.25s;white-space:nowrap}
+.chip .cn{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;
+  background:#eef0f8;color:#48507a;font-size:11px;font-weight:700;transition:.25s}
+.chip:hover{border-color:var(--saffron);color:var(--ink);transform:translateY(-2px)}
+.chip:hover .cn{background:var(--saffron);color:#fff}
+.chip.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.chip.active .cn{background:var(--gold);color:#2a1d00}
+
+/* ---------- grid ---------- */
+.grid{max-width:1180px;margin:34px auto 80px;padding:0 20px;
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(min(430px,100%),1fr));gap:22px;
+  align-items:start}
+@media (max-width:560px){.grid{grid-template-columns:1fr;padding:0 14px}}
+
+/* ---------- card : visible by default, animated only when JS is on ---------- */
+.card{position:relative;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:18px;
+  padding:22px 24px 20px;box-shadow:var(--shadow);overflow:hidden;
+  opacity:1;transform:none;
+  transition:box-shadow .35s,transform .35s,border-color .35s}
+.js .card{opacity:0;transform:translateY(26px) scale(.985);
+  transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1),
+             box-shadow .35s,border-color .35s}
+.js .card.in{opacity:1;transform:none}
+.card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;
+  background:linear-gradient(180deg,var(--saffron),var(--gold));transform:scaleY(.2);
+  transform-origin:top;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.card:hover{transform:translateY(-6px);box-shadow:0 22px 50px rgba(16,22,48,.14);border-color:#e0d3bd}
+.card:hover::before{transform:scaleY(1)}
+
+.chead{display:flex;gap:14px;align-items:flex-start;margin-bottom:12px}
+.num{position:relative;flex:0 0 auto;width:44px;height:44px;border-radius:13px;
+  display:grid;place-items:center;font-weight:800;font-size:15px;color:#fff;
+  background:linear-gradient(145deg,#1b2450,#0d1330);
+  box-shadow:0 8px 18px rgba(13,19,48,.28);transition:transform .4s}
+.card:hover .num{transform:rotate(-6deg) scale(1.06)}
+.num::after{content:"";position:absolute;inset:-4px;border-radius:16px;
+  border:1px solid rgba(255,138,61,.5);opacity:0;transition:.4s}
+.card:hover .num::after{opacity:1;inset:-7px}
+.ctitle h2{margin:0;font-size:17.5px;line-height:1.3;letter-spacing:-.01em}
+.tag{font-size:12px;color:var(--muted);margin-top:3px}
+
+.pts{margin:6px 0 0;padding-left:0;list-style:none}
+.pts li{position:relative;padding-left:20px;margin:7px 0;font-size:13.6px;color:#2b3150}
+.pts li::before{content:"";position:absolute;left:2px;top:.62em;width:7px;height:7px;
+  border-radius:2px;background:linear-gradient(135deg,var(--teal),#37d6c7);
+  transform:rotate(45deg);transition:.3s}
+.pts li:hover::before{transform:rotate(135deg) scale(1.2)}
+.pts b{color:#0f1738;font-weight:700;background:linear-gradient(transparent 62%, #ffe6b8 62%);padding:0 1px}
+
+/* ---------- formulas ---------- */
+.fx{margin-top:14px;border:1px dashed #d9c9ae;border-radius:13px;padding:11px 13px;
+  background:linear-gradient(180deg,#fffdf7,#fdf6e8)}
+.fxlab{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:#a5793a;
+  margin-bottom:6px;font-weight:700}
+.fx .row{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;min-width:0;font-size:13.2px;padding:3px 0;
+  opacity:1;transform:none}
+.js .fx .row{opacity:0;transform:translateX(-8px)}
+.js .card.in .fx .row{animation:slidein .55s cubic-bezier(.2,.7,.2,1) forwards;
+  animation-delay:var(--d,0ms)}
+@keyframes slidein{to{opacity:1;transform:none}}
+.fx .k{color:#7a5a1f;font-weight:700;white-space:normal;overflow-wrap:anywhere;min-width:0}
+.fx .dots{flex:1;border-bottom:1px dotted #cbb894;transform:translateY(-3px)}
+.fx .v{color:#12172b;font-weight:600;text-align:right;overflow-wrap:anywhere;min-width:0}
+
+/* ---------- trap ---------- */
+.trap{display:flex;gap:10px;margin-top:13px;padding:10px 12px;border-radius:12px;
+  background:linear-gradient(90deg,#fff5f0,#fffaf5);border:1px solid #ffd9c2;
+  font-size:13.2px;color:#5c2c14}
+.trap .ic{flex:0 0 auto;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;
+  background:#ffe0cd;color:#c2410c;font-size:12px;animation:wobble 3.4s ease-in-out infinite}
+@keyframes wobble{0%,88%,100%{transform:rotate(0)}92%{transform:rotate(-12deg)}96%{transform:rotate(10deg)}}
+.trap b{color:#9a3412}
+
+/* ---------- hook ---------- */
+.hook{margin-top:12px;padding:10px 12px 10px 30px;position:relative;font-size:13.2px;
+  color:#0c4a44;background:linear-gradient(90deg,#effcf9,#f7fffd);
+  border-left:3px solid var(--teal);border-radius:0 12px 12px 0}
+.hook .q{position:absolute;left:9px;top:2px;font-size:26px;color:#9fe3da;line-height:1}
+
+/* ---------- formulas card ---------- */
+.card.wide{grid-column:1/-1}
+.ftab{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:8px;margin-top:6px}
+.fcell{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;align-items:baseline;min-width:0;
+  background:linear-gradient(90deg,#fffdf7,#fdf7ea);border:1px solid #efe2c9;
+  border-radius:11px;padding:9px 13px;font-size:13.2px;transition:.3s}
+.fcell:hover{transform:translateX(4px);border-color:var(--saffron)}
+.fk{color:#7a5a1f;font-weight:700;white-space:normal;overflow-wrap:anywhere;min-width:0}
+.fv{color:#12172b;font-weight:600;text-align:right;overflow-wrap:anywhere;min-width:0}
+
+/* ---------- footer ---------- */
+footer{background:var(--navy);color:#aab3d4;text-align:center;padding:34px 20px;font-size:12.5px}
+footer b{color:#fff}
+#top{position:fixed;right:18px;bottom:18px;width:44px;height:44px;border-radius:50%;
+  border:none;cursor:pointer;background:var(--navy);color:#fff;font-size:18px;
+  box-shadow:0 10px 24px rgba(13,19,48,.35);opacity:0;pointer-events:none;
+  transition:.35s;transform:translateY(10px);z-index:60}
+#top.on{opacity:1;pointer-events:auto;transform:none}
+#top:hover{background:var(--saffron)}
+
+@media print{
+  #prog,.navbar,#top,.blob{display:none!important}
+  body{background:#fff}
+  .js .card{opacity:1!important;transform:none!important}
+  .js .fx .row{opacity:1!important;transform:none!important}
+  .card{break-inside:avoid;box-shadow:none}
+  .grid{grid-template-columns:1fr 1fr}
+}
+@media (prefers-reduced-motion: reduce){
+  *{animation:none!important;transition:none!important}
+  .js .card,.js .fx .row{opacity:1!important;transform:none!important}
+}
+
+/* ---------- horizontal-overflow safety ---------- */
+html,body{max-width:100%}
+img,svg,table,pre{max-width:100%}
+.wrap,.grid,.card,.ctitle,.pts li,.fx,.ftab,.fcell{min-width:0}
+.pts li,.tag,.trap,.hook{overflow-wrap:anywhere}
+@media (max-width:640px){
+  .grid{padding:0 12px;gap:16px}
+  .card{padding:18px 16px 16px}
+  .fx .dots{display:none}
+  .fx .row{justify-content:space-between}
+  .fx .v,.fv{text-align:left;flex:1 1 100%}
+  .stats{gap:8px}
+  .stat{min-width:calc(50% - 4px);padding:10px 14px}
+}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+
+<header class="hero">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <div class="wrap">
+    <div class="kicker"><i></i>CBSE · UP Board · ICSE</div>
+    <h1>Class 11 Accountancy <span class="grad">One-Page Revision</span></h1>
+    <p class="sub">One-page revision — the whole syllabus on one screen</p>
+    <div class="stats">
+      <div class="stat"><b data-count="10">0</b><span>Chapters</span></div>
+      <div class="stat"><b data-count="25">0</b><span>Formulas</span></div>
+      <div class="stat"><b data-count="10">0</b><span>Traps</span></div>
+      <div class="stat"><b data-count="10">0</b><span>Minutes</span></div>
+    </div>
+  </div>
+</header>
+
+<nav class="navbar" aria-label="Chapters"><button class="navarrow left" aria-label="Scroll left" type="button">&#8249;</button><div class="navinner"><a class="chip" href="#ch01"><span class="cn">01</span><span class="ct">Introduction to Accounting</span></a><a class="chip" href="#ch02"><span class="cn">02</span><span class="ct">Theory Base of Accounting</span></a><a class="chip" href="#ch03"><span class="cn">03</span><span class="ct">Recording of Transactions – I</span></a><a class="chip" href="#ch04"><span class="cn">04</span><span class="ct">Recording of Transactions – II</span></a><a class="chip" href="#ch05"><span class="cn">05</span><span class="ct">Bank Reconciliation Statement</span></a><a class="chip" href="#ch06"><span class="cn">06</span><span class="ct">Trial Balance &amp; Rectification</span></a><a class="chip" href="#ch07"><span class="cn">07</span><span class="ct">Depreciation, Provisions &amp; Reserves</span></a><a class="chip" href="#ch08"><span class="cn">08</span><span class="ct">Bills of Exchange</span></a><a class="chip" href="#ch09"><span class="cn">09</span><span class="ct">Financial Statements – I</span></a><a class="chip" href="#ch10"><span class="cn">10</span><span class="ct">Financial Statements – II</span></a></div><button class="navarrow right" aria-label="Scroll right" type="button">&#8250;</button></nav>
+
+<main class="grid">
+    <article class="card" id="ch01" data-n="01">
+      <div class="chead">
+        <div class="num"><span>01</span></div>
+        <div class="ctitle"><h2>Introduction to Accounting</h2><div class="tag">Meaning · Objectives · Users · Basic terms</div></div>
+      </div>
+      <ul class="pts"><li>Accounting is the process of <b>identifying, measuring, recording, classifying, summarising, analysing, interpreting and communicating</b> financial information.</li><li>Objectives: keep systematic records, ascertain profit or loss, show financial position, provide information to users, assist management.</li><li>Internal users: owners, management, employees. External users: investors, creditors, lenders, government, public.</li><li>Qualitative characteristics: reliability, relevance, understandability, comparability.</li><li>Basic terms: capital, drawings, assets, liabilities, revenue, expense, expenditure, income, goods, stock, debtor, creditor, voucher.</li></ul>
+      <div class="fx"><div class="fxlab">Formulas</div><div class="row" style="--d:0ms"><span class="k">Capital</span><span class="dots"></span><span class="v">Assets − Liabilities</span></div><div class="row" style="--d:60ms"><span class="k">Profit</span><span class="dots"></span><span class="v">Closing capital + Drawings − Fresh capital − Opening capital</span></div></div><div class="trap"><span class="ic">⚠</span><div><span class="ic">⚠</span><div><span class="ic">⚠</span><div><b>Trade discount</b> is never recorded in the books; <b>cash discount</b> is recorded.</div></div></div></div><div class="hook"><span class="q">“</span><span class="q">“</span>Eight steps, one chain: identify → measure → record → classify → summarise → analyse → interpret → communicate.</div>
+    </article>
+    <article class="card" id="ch02" data-n="02">
+      <div class="chead">
+        <div class="num"><span>02</span></div>
+        <div class="ctitle"><h2>Theory Base of Accounting</h2><div class="tag">GAAP · Assumptions · Concepts · AS &amp; Ind-AS · GST</div></div>
+      </div>
+      <ul class="pts"><li><b>GAAP</b> = generally accepted accounting principles — the rules and conventions that make statements comparable.</li><li>Three fundamental assumptions: <b>going concern, consistency, accrual</b>.</li><li>Thirteen concepts: entity, money measurement, going concern, accounting period, cost, dual aspect, revenue recognition, matching, full disclosure, consistency, conservatism, materiality, objectivity.</li><li>Double entry records both aspects; single entry is incomplete. Cash basis records on receipt/payment, accrual on earning/incurring.</li><li>Accounting Standards are issued by <b>ICAI</b>; Ind-AS are converged with IFRS. GST is a destination-based tax on supply.</li></ul>
+      <div class="fx"><div class="fxlab">Formulas</div><div class="row" style="--d:0ms"><span class="k">Intra-state GST</span><span class="dots"></span><span class="v">CGST + SGST</span></div><div class="row" style="--d:60ms"><span class="k">Inter-state GST</span><span class="dots"></span><span class="v">IGST</span></div><div class="row" style="--d:120ms"><span class="k">Net GST</span><span class="dots"></span><span class="v">Output tax − Input tax credit</span></div></div><div class="trap"><span class="ic">⚠</span><div><span class="ic">⚠</span><div><span class="ic">⚠</span><div>Conservatism does <b>not</b> permit creating hidden reserves — it only requires providing for losses, not anticipating profits.</div></div></div></div><div class="hook"><span class="q">“</span><span class="q">“</span>Three assumptions, thirteen concepts, one habit: record the economic event, not the cash movement.</div>
+    </article>
+    <article class="card" id="ch03" data-n="03">
+      <div class="chead">
+        <div class="num"><span>03</span></div>
+        <div class="ctitle"><h2>Recording of Transactions – I</h2><div class="tag">Source documents · Rules of Dr/Cr · Journal · Ledger</div></div>
+      </div>
+      <ul class="pts"><li>Source documents (invoice, cash memo, receipt, pay-in-slip) prove a transaction; a <b>voucher</b> is the written evidence used to record it.</li><li>Personal accounts: <b>debit the receiver</b>. Real accounts: <b>debit what comes in</b>. Nominal accounts: <b>debit expenses and losses</b>.</li><li>Journal = book of original entry. Format: date, particulars, L.F., debit, credit, narration in brackets.</li><li>Compound entry has more than one debit or credit. Opening entry brings in last year's assets and liabilities.</li><li>Posting transfers journal entries to the ledger; nominal accounts are closed, real and personal accounts are balanced.</li></ul>
+      <div class="fx"><div class="fxlab">Formulas</div><div class="row" style="--d:0ms"><span class="k">Goods taken by owner</span><span class="dots"></span><span class="v">Drawings A/c Dr. · To Purchases A/c</span></div><div class="row" style="--d:60ms"><span class="k">Cash discount allowed</span><span class="dots"></span><span class="v">Cash + Discount Allowed Dr. · To Debtor</span></div></div><div class="trap"><span class="ic">⚠</span><div><span class="ic">⚠</span><div><span class="ic">⚠</span><div>A credit sale is <b>Debtor Dr. · To Sales</b> — not Cash. And a return inward is <b>Sales Return Dr.</b>, never Sales.</div></div></div></div><div class="hook"><span class="q">“</span><span class="q">“</span>Ask one question before every entry: which two accounts change, and in which direction?</div>
+    </article>
+    <article class="card" id="ch04" data-n="04">
+      <div class="chead">
+        <div class="num"><span>04</span></div>
+        <div class="ctitle"><h2>Recording of Transactions – II</h2><div class="tag">Cash book · Contra entries · Subsidiary books · Petty cash</div></div>
+      </div>
+      <ul class="pts"><li>Cash book is both a journal and a ledger — a <b>journalised ledger</b>.</li><li>Simple cash book has one amount column; double column adds bank; triple column adds discount.</li><li>Contra entries move cash between cash and bank and are marked <b>C</b> in the L.F. column.</li><li>Subsidiary books: purchases, sales, purchases return, sales return, journal proper. Only <b>credit</b> transactions of goods enter them.</li><li>Petty cash book works on the <b>imprest system</b>; the petty cashier is reimbursed for what he spends.</li></ul>
+      <div class="fx"><div class="fxlab">Formulas</div><div class="row" style="--d:0ms"><span class="k">Bank column credit</span><span class="dots"></span><span class="v">Overdraft</span></div><div class="row" style="--d:60ms"><span class="k">Reimbursement</span><span class="dots"></span><span class="v">Imprest − Cash in hand</span></div></div><div class="trap"><span class="ic">⚠</span><div><span class="ic">⚠</span><div><span class="ic">⚠</span><div>A cheque received but <b>not deposited</b> goes in the cash column. Once deposited, it becomes a contra entry.</div></div></div></div><div class="hook"><span class="q">“</span><span class="q">“</span>Totals of a subsidiary book go to the nominal account; individual entries go to the personal accounts.</div>
+    </article>
+    <article class="card" id="ch05" data-n="05">
+      <div class="chead">
+        <div class="num"><span>05</span></div>
+        <div class="ctitle"><h2>Bank Reconciliation Statement</h2><div class="tag">Causes of difference · Plus &amp; minus rules · Overdraft</div></div>
+      </div>
+      <ul class="pts"><li>BRS reconciles the cash book bank column with the pass book on a given date.</li><li><b>Add</b>: cheques issued but not presented, interest allowed, direct deposits by customers, dividends collected, wrong credits by bank.</li><li><b>Deduct</b>: cheques deposited but not credited, bank charges, interest on overdraft, payments made by bank on standing instructions, dishonoured cheques, wrong debits.</li><li>The statement is prepared by the business, not by the bank; it is a statement, not an account.</li><li>With an overdraft every rule reverses, and the closing balance sits in the opposite column.</li></ul>
+      <div class="fx"><div class="fxlab">Formulas</div><div class="row" style="--d:0ms"><span class="k">Pass book balance</span><span class="dots"></span><span class="v">Cash book + issued not presented + bank credits − deposits not credited − bank charges</span></div></div><div class="trap"><span class="ic">⚠</span><div><span class="ic">⚠</span><div><span class="ic">⚠</span><div>Starting from the <b>pass book</b> reverses every sign. Under an overdraft, the closing figure goes in the shorter column.</div></div></div></div><div class="hook"><span class="q">“</span><span class="q">“</span>Two columns must total the same before you write the closing balance — that is the built-in check.</div>
+    </article>
+    <article class="card" id="ch06" data-n="06">
+      <div class="chead">
+        <div class="num"><span>06</span></div>
+        <div class="ctitle"><h2>Trial Balance &amp; Rectification</h2><div class="tag">Objectives · Types of errors · Suspense account</div></div>
+      </div>
+      <ul class="pts"><li>A trial balance lists ledger balances on a date to test arithmetical accuracy; it is not proof of correctness.</li><li>Errors <b>not</b> disclosed: complete omission, error of principle, compensating errors, wrong account but right amount.</li><li>Errors <b>disclosed</b>: partial omission, wrong amount on one side, posting to the wrong side, wrong casting.</li><li>One-sided errors are corrected through the <b>suspense account</b>; two-sided errors need no suspense.</li><li>An error of principle (capital treated as revenue) does not disturb the trial balance but does distort profit.</li></ul>
+      <div class="fx"><div class="fxlab">Formulas</div><div class="row" style="--d:0ms"><span class="k">Suspense balance</span><span class="dots"></span><span class="v">Difference in trial balance totals</span></div><div class="row" style="--d:60ms"><span class="k">Corrected profit</span><span class="dots"></span><span class="v">Profit ± effect of each error</span></div></div><div class="trap"><span class="ic">⚠</span><div><span class="ic">⚠</span><div><span class="ic">⚠</span><div>A trial balance that agrees can still be completely wrong. Agreement proves arithmetic, not accuracy.</div></div></div></div><div class="hook"><span class="q">“</span><span class="q">“</span>Ask of every error: does it hit one side or both? One side → suspense. Both → no suspense.</div>
+    </article>
+    <article class="card" id="ch07" data-n="07">
+      <div class="chead">
+        <div class="num"><span>07</span></div>
+        <div class="ctitle"><h2>Depreciation, Provisions &amp; Reserves</h2><div class="tag">SLM · WDV · Asset sale · Provisions vs reserves</div></div>
+      </div>
+      <ul class="pts"><li>Depreciation is the fall in the value of a fixed asset due to wear and tear, obsolescence, passage of time or depletion.</li><li>SLM charges a fixed amount on original cost; WDV charges a fixed percentage on the reducing book value.</li><li>Method 1: credit the asset account. Method 2: keep the asset at cost and create a provision for depreciation account.</li><li>On sale, profit or loss = sale price − book value on the date of sale (after part-year depreciation).</li><li>Provision is a charge against profit for a known liability; reserve is an appropriation of profit. Capital reserve is not available for dividend.</li></ul>
+      <div class="fx"><div class="fxlab">Formulas</div><div class="row" style="--d:0ms"><span class="k">SLM</span><span class="dots"></span><span class="v">(Cost − Scrap) ÷ Life</span></div><div class="row" style="--d:60ms"><span class="k">WDV</span><span class="dots"></span><span class="v">Book value × Rate</span></div><div class="row" style="--d:120ms"><span class="k">Profit on sale</span><span class="dots"></span><span class="v">Sale price − Book value</span></div></div><div class="trap"><span class="ic">⚠</span><div><span class="ic">⚠</span><div><span class="ic">⚠</span><div>Depreciation is charged even in a loss year, and WDV never reaches zero. Land is not depreciated.</div></div></div></div><div class="hook"><span class="q">“</span><span class="q">“</span>SLM = same rupees every year. WDV = same percentage every year.</div>
+    </article>
+    <article class="card" id="ch08" data-n="08">
+      <div class="chead">
+        <div class="num"><span>08</span></div>
+        <div class="ctitle"><h2>Bills of Exchange</h2><div class="tag">Parties · Days of grace · Discounting · Dishonour · Renewal</div></div>
+      </div>
+      <ul class="pts"><li>A bill of exchange is a written unconditional order to pay; three parties — drawer, drawee and payee.</li><li>Acceptance makes the drawee liable. <b>Days of grace</b> are three, added to the tenor to get the due date.</li><li>The drawer may retain the bill, discount it with a bank, or endorse it to a creditor.</li><li>On dishonour the debtor is restored, noting charges are added, and the notary's fees are borne by the drawee.</li><li>Renewal charges interest; retirement before maturity earns a rebate.</li></ul>
+      <div class="fx"><div class="fxlab">Formulas</div><div class="row" style="--d:0ms"><span class="k">Due date</span><span class="dots"></span><span class="v">Date of bill + tenor + 3 days</span></div><div class="row" style="--d:60ms"><span class="k">Discount</span><span class="dots"></span><span class="v">Amount × Rate × Unexpired months ÷ 12</span></div><div class="row" style="--d:120ms"><span class="k">Renewal interest</span><span class="dots"></span><span class="v">Amount due × Rate × Period ÷ 12</span></div></div><div class="trap"><span class="ic">⚠</span><div><span class="ic">⚠</span><div><span class="ic">⚠</span><div>Noting charges are <b>borne by the drawee</b> and debited to his account, even though the holder pays them first.</div></div></div></div><div class="hook"><span class="q">“</span><span class="q">“</span>Drawer draws, drawee accepts, payee receives. Everything else is a variation on that triangle.</div>
+    </article>
+    <article class="card" id="ch09" data-n="09">
+      <div class="chead">
+        <div class="num"><span>09</span></div>
+        <div class="ctitle"><h2>Financial Statements – I</h2><div class="tag">Trading A/c · P&amp;L A/c · Balance Sheet · Marshalling</div></div>
+      </div>
+      <ul class="pts"><li>Trading Account matches net sales with cost of goods sold and gives <b>gross profit</b>.</li><li>Profit and Loss Account deducts indirect expenses and adds indirect incomes to give <b>net profit</b>.</li><li>Balance sheet is a statement of assets, liabilities and capital on a date — not an account.</li><li>Marshalling: order of liquidity (cash first) or order of permanence (land first); India usually uses permanence.</li><li>Direct expenses go to Trading, indirect to P&amp;L capital and revenue expenditure must never be mixed.</li></ul>
+      <div class="fx"><div class="fxlab">Formulas</div><div class="row" style="--d:0ms"><span class="k">COGS</span><span class="dots"></span><span class="v">Opening stock + Net purchases + Direct expenses − Closing stock</span></div><div class="row" style="--d:60ms"><span class="k">Gross profit</span><span class="dots"></span><span class="v">Net sales − COGS</span></div><div class="row" style="--d:120ms"><span class="k">Operating profit</span><span class="dots"></span><span class="v">Gross profit − Operating expenses</span></div><div class="row" style="--d:180ms"><span class="k">Closing capital</span><span class="dots"></span><span class="v">Opening + Profit + Fresh capital − Drawings</span></div></div><div class="trap"><span class="ic">⚠</span><div><span class="ic">⚠</span><div><span class="ic">⚠</span><div><b>Carriage inwards</b> is direct (Trading A/c); <b>carriage outwards</b> is selling (P&amp;L A/c). One word decides the mark.</div></div></div></div><div class="hook"><span class="q">“</span><span class="q">“</span>Sort every figure into three piles — Trading, P&amp;L, Balance Sheet — before you draw a single line.</div>
+    </article>
+    <article class="card" id="ch10" data-n="10">
+      <div class="chead">
+        <div class="num"><span>10</span></div>
+        <div class="ctitle"><h2>Financial Statements – II</h2><div class="tag">Adjustments · Provisions · Interest on capital · Fire loss</div></div>
+      </div>
+      <ul class="pts"><li>Every adjustment has <b>two effects</b> — one on profit, one on the balance sheet.</li><li>Closing stock: if only in adjustments, show in both statements; if already in the trial balance, show only in the balance sheet.</li><li>Outstanding adds to expense, prepaid deducts; accrued adds to income, income in advance deducts.</li><li>Debtors in order: write off bad debts → provision for doubtful debts → provision for discount on debtors.</li><li>Goods leaving without a sale (drawings, charity, samples, fire) all <b>credit Purchases</b>.</li></ul>
+      <div class="fx"><div class="fxlab">Formulas</div><div class="row" style="--d:0ms"><span class="k">Charge to P&amp;L</span><span class="dots"></span><span class="v">Closing provision + Bad debts − Opening provision</span></div><div class="row" style="--d:60ms"><span class="k">Manager's commission</span><span class="dots"></span><span class="v">Profit × Rate ÷ (100 + Rate) if after charging</span></div><div class="row" style="--d:120ms"><span class="k">Adjusted capital</span><span class="dots"></span><span class="v">Opening + Profit + Interest on capital − Drawings − Interest on drawings</span></div></div><div class="trap"><span class="ic">⚠</span><div><span class="ic">⚠</span><div><span class="ic">⚠</span><div>Forgetting the second effect is the commonest mistake. Tick every adjustment twice in the margin.</div></div></div></div><div class="hook"><span class="q">“</span><span class="q">“</span>Entry first, then effect on profit, then effect on the balance sheet. Three checks, every time.</div>
+    </article>
+    <article class="card wide" id="formulas">
+      <div class="chead">
+        <div class="num"><span>Σ</span></div>
+        <div class="ctitle"><h2>Every formula on one screen</h2><div class="tag">Fifteen formulas that cover the whole paper.</div></div>
+      </div>
+      <div class="ftab"><div class="fcell"><span class="fk">Capital</span><span class="fv">Assets − Liabilities</span></div><div class="fcell"><span class="fk">Profit (capital method)</span><span class="fv">Closing capital + Drawings − Fresh capital − Opening capital</span></div><div class="fcell"><span class="fk">Cost of goods sold</span><span class="fv">Opening stock + Net purchases + Direct expenses − Closing stock</span></div><div class="fcell"><span class="fk">Gross profit</span><span class="fv">Net sales − COGS</span></div><div class="fcell"><span class="fk">Operating profit</span><span class="fv">Gross profit − Operating expenses</span></div><div class="fcell"><span class="fk">Closing capital</span><span class="fv">Opening + Profit + Fresh capital − Drawings</span></div><div class="fcell"><span class="fk">Due date of a bill</span><span class="fv">Date + tenor + 3 days of grace</span></div><div class="fcell"><span class="fk">Discount on bill</span><span class="fv">Amount × Rate × Unexpired months ÷ 12</span></div><div class="fcell"><span class="fk">SLM depreciation</span><span class="fv">(Cost − Scrap) ÷ Life</span></div><div class="fcell"><span class="fk">WDV depreciation</span><span class="fv">Book value × Rate</span></div><div class="fcell"><span class="fk">Profit on sale of asset</span><span class="fv">Sale price − Book value on date of sale</span></div><div class="fcell"><span class="fk">Charge for doubtful debts</span><span class="fv">Closing provision + Bad debts − Opening provision</span></div><div class="fcell"><span class="fk">Manager's commission (after)</span><span class="fv">Profit × Rate ÷ (100 + Rate)</span></div><div class="fcell"><span class="fk">GST split</span><span class="fv">Intra-state: CGST + SGST · Inter-state: IGST</span></div><div class="fcell"><span class="fk">Pass book balance</span><span class="fv">CB + issued not presented + bank credits − deposits not credited − charges</span></div></div>
+    </article>
+</main>
+
+<footer>
+  <b>Class 11 Accountancy</b> ·
+  Based on the CBSE, UP Board and ICSE syllabus
+</footer>
+
+<button id="top" aria-label="Back to top">↑</button>
+
+<script>
+(function(){
+  var cards = [].slice.call(document.querySelectorAll('.card'));
+
+  /* 1. reveal — if anything goes wrong, everything is shown anyway */
+  function showAll(){ cards.forEach(function(c){ c.classList.add('in'); }); }
+  try {
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function(entries){
+        entries.forEach(function(e){
+          if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+        });
+      }, {threshold:0.08, rootMargin:'0px 0px -30px 0px'});
+      cards.forEach(function(c){ io.observe(c); });
+    } else { showAll(); }
+  } catch (err) { showAll(); }
+  setTimeout(showAll, 2500);          /* failsafe: nothing stays hidden */
+
+  /* 2. scroll progress + back to top */
+  var prog = document.getElementById('prog'), topBtn = document.getElementById('top');
+  function onScroll(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    prog.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
+    topBtn.classList.toggle('on', h.scrollTop > 600);
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  window.addEventListener('resize', onScroll);
+  onScroll();
+  topBtn.addEventListener('click', function(){ window.scrollTo({top:0, behavior:'smooth'}); });
+
+  /* 3. count-up */
+  var nums = [].slice.call(document.querySelectorAll('[data-count]'));
+  function run(el){
+    var target = parseInt(el.getAttribute('data-count'), 10) || 0, cur = 0;
+    var step = Math.max(1, Math.round(target / 28));
+    var t = setInterval(function(){
+      cur += step;
+      if (cur >= target) { cur = target; clearInterval(t); }
+      el.textContent = cur;
+    }, 34);
+  }
+  try {
+    if ('IntersectionObserver' in window) {
+      var cio = new IntersectionObserver(function(es){
+        es.forEach(function(e){ if (e.isIntersecting) { run(e.target); cio.unobserve(e.target); } });
+      }, {threshold:0.5});
+      nums.forEach(function(n){ cio.observe(n); });
+    } else { nums.forEach(function(n){ n.textContent = n.getAttribute('data-count'); }); }
+  } catch (e) { nums.forEach(function(n){ n.textContent = n.getAttribute('data-count'); }); }
+  setTimeout(function(){ nums.forEach(function(n){ if(n.textContent==='0'){ n.textContent = n.getAttribute('data-count'); } }); }, 2500);
+
+  /* 4. scroll-spy on chips */
+  var chips = [].slice.call(document.querySelectorAll('.chip'));
+  try {
+    var spy = new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if (e.isIntersecting) {
+          chips.forEach(function(c){
+            var on = c.getAttribute('href') === '#' + e.target.id;
+            c.classList.toggle('active', on);
+          });
+        }
+      });
+    }, {rootMargin:'-40% 0px -55% 0px'});
+    cards.forEach(function(c){ spy.observe(c); });
+  } catch (e) {}
+})();
+
+/* ---------- chapter strip: wheel / drag / arrows / keyboard ---------- */
+(function(){
+  var strip = document.querySelector('.navinner');
+  if(!strip) return;
+  var left  = document.querySelector('.navarrow.left');
+  var right = document.querySelector('.navarrow.right');
+
+  function maxScroll(){ return strip.scrollWidth - strip.clientWidth; }
+  function sync(){
+    var m = maxScroll();
+    if(left)  left.classList.toggle('on',  strip.scrollLeft > 4);
+    if(right) right.classList.toggle('on', strip.scrollLeft < m - 4);
+  }
+  strip.addEventListener('scroll', sync, {passive:true});
+  window.addEventListener('resize', sync);
+
+  /* arrows */
+  function step(dir){ strip.scrollBy({left: dir * Math.max(240, strip.clientWidth*0.7), behavior:'smooth'}); }
+  if(left)  left.addEventListener('click',  function(){ step(-1); });
+  if(right) right.addEventListener('click', function(){ step(1);  });
+
+  /* vertical wheel -> horizontal scroll (only while the strip can still move) */
+  strip.addEventListener('wheel', function(e){
+    if(Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+    var m = maxScroll(); if(m <= 0) return;
+    var atStart = strip.scrollLeft <= 0 && e.deltaY < 0;
+    var atEnd   = strip.scrollLeft >= m - 1 && e.deltaY > 0;
+    if(atStart || atEnd) return;              /* let the page scroll normally */
+    e.preventDefault();
+    strip.scrollLeft += e.deltaY;
+  }, {passive:false});
+
+  /* drag to scroll (mouse + pen) */
+  var down=false, startX=0, startLeft=0, moved=0;
+  strip.addEventListener('pointerdown', function(e){
+    if(e.pointerType === 'touch') return;      /* touch already scrolls natively */
+    down=true; moved=0; startX=e.clientX; startLeft=strip.scrollLeft;
+    strip.classList.add('dragging');
+    try{ strip.setPointerCapture(e.pointerId); }catch(_){}
+  });
+  strip.addEventListener('pointermove', function(e){
+    if(!down) return;
+    var dx = e.clientX - startX; moved = Math.abs(dx);
+    strip.scrollLeft = startLeft - dx;
+  });
+  function endDrag(e){
+    if(!down) return;
+    down=false; strip.classList.remove('dragging');
+    try{ strip.releasePointerCapture(e.pointerId); }catch(_){}
+    if(moved > 6){                              /* swallow the click after a drag */
+      var kill = function(ev){ ev.preventDefault(); ev.stopPropagation(); strip.removeEventListener('click', kill, true); };
+      strip.addEventListener('click', kill, true);
+    }
+  }
+  strip.addEventListener('pointerup', endDrag);
+  strip.addEventListener('pointercancel', endDrag);
+  strip.addEventListener('pointerleave', function(e){ if(down) endDrag(e); });
+
+  /* keyboard */
+  strip.setAttribute('tabindex','0');
+  strip.addEventListener('keydown', function(e){
+    if(e.key === 'ArrowRight'){ e.preventDefault(); step(1); }
+    if(e.key === 'ArrowLeft'){  e.preventDefault(); step(-1); }
+  });
+
+  /* keep the active chip in view when scroll-spy moves */
+  var mo = new MutationObserver(function(){
+    var a = strip.querySelector('.chip.active');
+    if(a) a.scrollIntoView({block:'nearest', inline:'nearest', behavior:'smooth'});
+  });
+  mo.observe(strip, {subtree:true, attributes:true, attributeFilter:['class']});
+
+  sync();
+})();
+</script>
+</body>
+</html>
