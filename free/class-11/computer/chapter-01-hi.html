@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="hi" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>कक्षा 11 कंप्यूटर विज्ञान — सभी 10 अध्याय, एक-एक पृष्ठ रिवीजन</title>
+<meta name="description" content="कक्षा 11 कंप्यूटर विज्ञान — सभी 10 अध्याय, एक-एक पृष्ठ रिवीजन">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&family=DM+Sans:wght@400;500;700&family=Tiro+Devanagari+Hindi:ital@0;1&family=Mukta:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --bg:#f7f3e9; --bg2:#efe7d6; --surface:#fffdf7; --surface2:#f6f0e3;
+  --ink:#14231d; --dim:#5c6b62; --line:rgba(20,35,29,.13); --line2:rgba(20,35,29,.07);
+  --leaf:#2f6b4f; --gold:#a8792c; --sky:#2f6f86; --terra:#b8542a; --berry:#9c3b52;
+  --accent:var(--leaf);
+  --r:22px;
+  --sh1:0 1px 2px rgba(20,35,29,.05),0 10px 26px -20px rgba(20,35,29,.45);
+  --sh2:0 2px 8px rgba(20,35,29,.06),0 30px 60px -36px rgba(20,35,29,.55);
+  --fh:"Fraunces",Georgia,"Times New Roman",serif;
+  --fb:"DM Sans",-apple-system,"Segoe UI",sans-serif;
+  --stick:118px;
+}
+html[lang="hi"]{--fh:"Tiro Devanagari Hindi",Georgia,serif;--fb:"Mukta","DM Sans",sans-serif}
+[data-theme="dark"]{
+  --bg:#0d1412; --bg2:#080d0c; --surface:#141d1a; --surface2:#1a2521;
+  --ink:#e8f0ea; --dim:#9baca3; --line:rgba(255,255,255,.11); --line2:rgba(255,255,255,.05);
+  --leaf:#74c79a; --gold:#dcae57; --sky:#6cb0cb; --terra:#e2804f; --berry:#d9758f;
+  --sh1:0 1px 2px rgba(0,0,0,.5),0 12px 28px -20px rgba(0,0,0,.9);
+  --sh2:0 2px 10px rgba(0,0,0,.5),0 32px 60px -34px rgba(0,0,0,1);
+}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);font-family:var(--fb);
+  line-height:1.68;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+  background-image:
+    radial-gradient(880px 460px at 8% -8%,rgba(47,107,79,.13),transparent 70%),
+    radial-gradient(720px 420px at 96% 2%,rgba(184,84,42,.11),transparent 72%),
+    linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%);
+  background-attachment:fixed;
+}
+html[lang="hi"] body{line-height:1.85}
+h1,h2,h3{font-family:var(--fh);font-weight:600;letter-spacing:-.012em;margin:0}
+p{margin:0}
+a{color:inherit;text-decoration:none}
+::selection{background:rgba(168,121,44,.28)}
+
+/* ambient background */
+.aura{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.aura i{position:absolute;border-radius:50%;filter:blur(46px);opacity:.5}
+.aura i:nth-child(1){width:44vw;height:44vw;left:-12vw;top:-10vw;background:radial-gradient(circle,rgba(47,107,79,.30),transparent 68%);animation:drift1 26s ease-in-out infinite}
+.aura i:nth-child(2){width:38vw;height:38vw;right:-10vw;top:14vh;background:radial-gradient(circle,rgba(184,84,42,.22),transparent 68%);animation:drift2 32s ease-in-out infinite}
+.aura i:nth-child(3){width:34vw;height:34vw;left:26vw;bottom:-16vw;background:radial-gradient(circle,rgba(47,111,134,.20),transparent 70%);animation:drift1 38s ease-in-out infinite reverse}
+@keyframes drift1{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(4vw,3vh,0) scale(1.12)}}
+@keyframes drift2{0%,100%{transform:translate3d(0,0,0) scale(1.06)}50%{transform:translate3d(-4vw,4vh,0) scale(.94)}}
+
+/* progress */
+.sprog{position:fixed;top:0;left:0;right:0;height:3px;z-index:80}
+.sprog i{display:block;height:100%;width:0;border-radius:0 3px 3px 0;
+  background:linear-gradient(90deg,var(--leaf),var(--gold),var(--terra));transition:width .1s linear}
+
+/* topbar */
+.topbar{position:sticky;top:0;z-index:70;display:flex;gap:14px;align-items:center;justify-content:space-between;
+  padding:9px clamp(12px,3vw,34px);border-bottom:1px solid var(--line2);
+  background:color-mix(in srgb,var(--bg) 84%,transparent);backdrop-filter:blur(16px) saturate(1.2)}
+.brand{display:flex;align-items:center;gap:11px;min-width:0}
+.brand-mark{width:40px;height:40px;flex:none;border-radius:13px;display:grid;place-items:center;
+  font-family:var(--fh);font-size:15px;font-weight:700;color:#fff;letter-spacing:.02em;
+  background:linear-gradient(145deg,var(--leaf),#1d4b36);box-shadow:0 8px 18px -10px rgba(47,107,79,.9);
+  animation:markIn .7s cubic-bezier(.2,.9,.25,1) both}
+@keyframes markIn{from{transform:rotate(-12deg) scale(.7);opacity:0}to{transform:none;opacity:1}}
+.brand>div{min-width:0}
+.brand strong{display:block;font-size:14.5px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand small{display:block;font-size:11.5px;color:var(--dim);letter-spacing:.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tools{display:flex;gap:8px;align-items:center;min-width:0;flex:none}
+.search{display:flex;align-items:center;gap:8px;padding:7px 10px;border:1px solid var(--line);border-radius:12px;
+  background:var(--surface);transition:border-color .25s,box-shadow .25s,width .25s}
+.search:focus-within{border-color:var(--leaf);box-shadow:0 0 0 3px rgba(47,107,79,.13)}
+.search input{border:0;outline:0;background:transparent;color:var(--ink);font:inherit;font-size:13.5px;width:clamp(120px,20vw,210px)}
+.search kbd{font:inherit;font-size:10.5px;color:var(--dim);border:1px solid var(--line);border-radius:5px;padding:0 5px}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 11px;border:1px solid var(--line);border-radius:12px;
+  background:var(--surface);color:var(--ink);font:inherit;font-size:13px;cursor:pointer;
+  transition:transform .2s,border-color .2s,background .2s}
+.btn:hover{transform:translateY(-1px);border-color:var(--leaf)}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+
+/* chapter rail */
+.railwrap{position:sticky;top:58px;z-index:60;display:flex;align-items:center;gap:4px;
+  padding:0 clamp(8px,2vw,22px);border-bottom:1px solid var(--line2);
+  background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(14px)}
+.railbtn{flex:none;width:30px;height:30px;display:grid;place-items:center;border:1px solid var(--line);
+  border-radius:50%;background:var(--surface);color:var(--ink);cursor:pointer;font-size:15px;line-height:1;
+  transition:opacity .2s,transform .2s,background .2s}
+.railbtn:hover:not(:disabled){background:var(--surface2);transform:scale(1.08)}
+.railbtn:disabled{opacity:.28;cursor:default}
+.chips{flex:1 1 auto;min-width:0;display:flex;flex-wrap:nowrap;align-items:center;gap:9px;
+  overflow-x:auto;overflow-y:hidden;scroll-behavior:smooth;scroll-snap-type:x proximity;
+  -webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;touch-action:pan-x;
+  padding:9px 4px 10px;cursor:grab;scrollbar-width:thin;scrollbar-color:var(--line) transparent;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 16px,#000 calc(100% - 16px),transparent 100%);
+  mask-image:linear-gradient(90deg,transparent 0,#000 16px,#000 calc(100% - 16px),transparent 100%)}
+.chips.drag{cursor:grabbing;scroll-behavior:auto;scroll-snap-type:none}
+.chips::-webkit-scrollbar{height:5px}
+.chips::-webkit-scrollbar-thumb{background:var(--line);border-radius:99px}
+.chips::-webkit-scrollbar-track{background:transparent}
+.chip{flex:0 0 auto;scroll-snap-align:center;display:inline-flex;align-items:center;gap:7px;
+  padding:6px 13px 6px 7px;border:1px solid var(--line);border-radius:99px;background:var(--surface);
+  font-size:12.8px;color:var(--dim);white-space:nowrap;transition:color .25s,border-color .25s,background .25s,transform .25s,box-shadow .25s}
+.chip b{display:grid;place-items:center;min-width:22px;height:22px;padding:0 5px;border-radius:99px;
+  font-family:var(--fh);font-size:11px;font-weight:600;color:var(--c,#2f6b4f);
+  background:color-mix(in srgb,var(--c,#2f6b4f) 14%,transparent);transition:inherit}
+.chip:hover{color:var(--ink);border-color:var(--c,var(--leaf));transform:translateY(-2px);box-shadow:var(--sh1)}
+.chip.on{color:#fff;background:var(--c,var(--leaf));border-color:transparent;box-shadow:0 8px 18px -12px var(--c,#2f6b4f)}
+.chip.on b{color:#fff;background:rgba(255,255,255,.22)}
+.railprog{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:transparent;pointer-events:none}
+.railprog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--leaf),var(--gold));
+  border-radius:0 2px 2px 0;transition:width .12s linear,transform .12s linear}
+
+/* layout */
+main{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:0 clamp(13px,3vw,30px) 40px}
+.hero{padding:clamp(34px,6vw,72px) 0 clamp(18px,3vw,30px);position:relative;display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,.78fr);gap:clamp(14px,3vw,34px);align-items:center}
+.hero-txt{min-width:0}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--leaf);font-weight:700}
+.kicker::before{content:"";width:26px;height:2px;background:var(--leaf);border-radius:2px;
+  animation:growX .9s .1s cubic-bezier(.2,.9,.25,1) both}
+@keyframes growX{from{width:0}to{width:26px}}
+.hero h1{font-size:clamp(30px,5.2vw,58px);line-height:1.06;margin:14px 0 0;letter-spacing:-.02em}
+.hero h1 em{font-style:italic;color:var(--leaf);position:relative}
+.hero h1 em::after{content:"";position:absolute;left:0;right:0;bottom:.06em;height:.09em;background:var(--gold);
+  border-radius:99px;transform:scaleX(0);transform-origin:left;animation:swipe 1s .55s cubic-bezier(.2,.9,.25,1) forwards}
+@keyframes swipe{to{transform:scaleX(1)}}
+.lede{margin-top:16px;font-size:15.5px;color:var(--dim);max-width:58ch}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.stat{padding:10px 15px;border:1px solid var(--line);border-radius:15px;background:var(--surface);
+  box-shadow:var(--sh1);min-width:88px;transition:transform .3s,box-shadow .3s}
+.stat:hover{transform:translateY(-3px);box-shadow:var(--sh2)}
+.stat b{display:block;font-family:var(--fh);font-size:23px;line-height:1;color:var(--leaf)}
+.stat span{font-size:11.5px;color:var(--dim);letter-spacing:.02em}
+.legend{display:flex;flex-wrap:wrap;gap:7px 14px;margin-top:18px;font-size:12px;color:var(--dim)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:9px;height:9px;border-radius:3px;transform:rotate(45deg)}
+.hero-art{justify-self:end;width:100%;max-width:420px;aspect-ratio:1/1;position:relative}
+.hero-art svg{width:100%;height:100%;overflow:visible}
+.hero-art .draw{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:var(--len,600);stroke-dashoffset:var(--len,600);
+  animation:draw 2.4s cubic-bezier(.4,0,.2,1) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.hero-art .pulse{animation:breathe 6s ease-in-out infinite}
+@keyframes breathe{0%,100%{opacity:.35;transform:scale(1)}50%{opacity:.7;transform:scale(1.05)}}
+
+/* contents */
+.tocsec{margin:clamp(10px,2vw,20px) 0 clamp(24px,4vw,44px)}
+.sec-h{display:flex;align-items:baseline;gap:12px;font-family:var(--fh);font-size:clamp(17px,2.4vw,21px);
+  margin-bottom:4px}
+.sec-h small{font-family:var(--fb);font-size:12px;color:var(--dim);font-weight:400;letter-spacing:.01em}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(196px,1fr));gap:9px;margin-top:12px}
+.tile{position:relative;display:flex;align-items:center;gap:10px;padding:11px 13px;border:1px solid var(--line);
+  border-radius:14px;background:var(--surface);overflow:hidden;
+  transition:transform .28s cubic-bezier(.2,.9,.25,1),box-shadow .28s,border-color .28s}
+.tile::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--c);transform:scaleY(.25);
+  transform-origin:top;transition:transform .35s}
+.tile:hover{transform:translateY(-3px);box-shadow:var(--sh2);border-color:color-mix(in srgb,var(--c) 45%,var(--line))}
+.tile:hover::before{transform:scaleY(1)}
+.tile b{font-family:var(--fh);font-size:12.5px;font-weight:600;color:var(--c);flex:none;min-width:22px}
+.tile span{font-size:13px;line-height:1.35;min-width:0}
+
+/* chapters */
+.chapter{position:relative;margin:0 0 clamp(22px,3.4vw,38px);padding:clamp(16px,2.3vw,28px);
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh1);
+  scroll-margin-top:calc(var(--stick) + 16px);overflow:hidden;transition:box-shadow .4s,border-color .4s}
+.chapter::before{content:"";position:absolute;inset:0 auto 0 0;width:4px;
+  background:linear-gradient(180deg,var(--c),color-mix(in srgb,var(--c) 12%,transparent));transform:scaleY(0);
+  transform-origin:top;transition:transform .8s .1s cubic-bezier(.2,.9,.25,1)}
+.chapter.in::before{transform:scaleY(1)}
+.chapter:hover{box-shadow:var(--sh2)}
+.ch-head{display:flex;gap:14px;align-items:flex-start;margin-bottom:16px;position:relative}
+.ch-num{font-family:var(--fh);font-size:clamp(26px,3.6vw,38px);line-height:.9;font-weight:700;flex:none;
+  color:color-mix(in srgb,var(--c) 26%,transparent);-webkit-text-stroke:1px color-mix(in srgb,var(--c) 55%,transparent);
+  transition:color .4s}
+.chapter:hover .ch-num{color:color-mix(in srgb,var(--c) 45%,transparent)}
+.ch-title{min-width:0}
+.ch-unit{display:inline-flex;align-items:center;gap:7px;font-size:11px;letter-spacing:.09em;text-transform:uppercase;
+  color:var(--dim);font-weight:600;margin-bottom:5px}
+html[lang="hi"] .ch-unit{letter-spacing:0;text-transform:none;font-size:12px}
+.ch-unit i{width:7px;height:7px;border-radius:2px;background:var(--c);transform:rotate(45deg)}
+.ch-title h2{font-size:clamp(19px,2.7vw,27px);line-height:1.2;letter-spacing:-.015em}
+.ch-tag{font-size:13px;color:var(--dim);margin-top:4px;font-style:italic}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-bottom:13px}
+.cols>*{min-width:0}
+.card{min-width:0;background:var(--surface2);border:1px solid var(--line2);border-radius:15px;padding:13px 15px;
+  transition:transform .3s,border-color .3s,box-shadow .3s}
+.card:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--c) 30%,var(--line2));box-shadow:var(--sh1)}
+.card h3{display:flex;align-items:center;gap:8px;font-size:12px;font-family:var(--fb);font-weight:700;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--c);margin-bottom:9px}
+html[lang="hi"] .card h3{letter-spacing:0;text-transform:none;font-size:13.5px}
+.card h3::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--c);flex:none;
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 18%,transparent)}
+.card h3 .cap{margin-left:auto;font-size:10.5px;letter-spacing:0;text-transform:none;color:var(--dim);font-weight:400}
+html[lang="hi"] .card h3 .cap{font-size:11.5px}
+.points ul{list-style:none;margin:0;padding:0}
+.points li{position:relative;padding-left:17px;margin:0 0 7px;font-size:13.6px;line-height:1.6}
+html[lang="hi"] .points li{font-size:14.2px;line-height:1.8}
+.points li:last-child{margin-bottom:0}
+.points li::before{content:"";position:absolute;left:2px;top:.62em;width:6px;height:6px;border-radius:2px;
+  background:var(--c);opacity:.7;transform:rotate(45deg)}
+.terms dl{margin:0;display:grid;gap:7px}
+.terms dt{font-weight:700;font-size:13.2px;color:var(--ink)}
+.terms dt::before{content:"›";color:var(--c);margin-right:5px;font-weight:700}
+.terms dd{margin:1px 0 0;font-size:13px;color:var(--dim);line-height:1.55}
+html[lang="hi"] .terms dt{font-size:14px}
+html[lang="hi"] .terms dd{font-size:13.8px;line-height:1.8}
+.qs ol{margin:0;padding-left:18px}
+.qs li{font-size:13.4px;line-height:1.6;margin-bottom:6px}
+html[lang="hi"] .qs li{font-size:14px;line-height:1.8}
+.qs li::marker{color:var(--c);font-weight:700}
+.mnem{position:relative;overflow:hidden}
+.mnem::after{content:"";position:absolute;top:0;left:-40%;width:35%;height:100%;
+  background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--c) 16%,transparent),transparent);
+  transform:skewX(-18deg);animation:sheen 7s 1.2s ease-in-out infinite}
+@keyframes sheen{0%,72%{left:-45%}100%{left:130%}}
+.mnem .mn{font-family:var(--fh);font-size:clamp(15px,2vw,18px);font-style:italic;color:var(--c);line-height:1.4;
+  padding-left:12px;border-left:2px solid color-mix(in srgb,var(--c) 45%,transparent)}
+.mnem .mn-note{font-size:12.6px;color:var(--dim);margin-top:7px;line-height:1.55}
+html[lang="hi"] .mnem .mn-note{font-size:13.4px}
+.tbl{margin-bottom:13px}
+.tw{overflow-x:auto;border-radius:12px;border:1px solid var(--line2);-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:420px}
+html[lang="hi"] table{font-size:13.6px}
+thead th{position:sticky;top:0;text-align:left;padding:8px 11px;background:color-mix(in srgb,var(--c) 12%,var(--surface));
+  color:var(--ink);font-weight:700;font-size:11.6px;letter-spacing:.05em;text-transform:uppercase;border-bottom:1px solid var(--line)}
+html[lang="hi"] thead th{letter-spacing:0;text-transform:none;font-size:12.6px}
+tbody td{padding:7px 11px;border-bottom:1px solid var(--line2);vertical-align:top}
+tbody tr{transition:background .2s}
+tbody tr:hover{background:color-mix(in srgb,var(--c) 7%,transparent)}
+tbody tr:last-child td{border-bottom:0}
+tbody td:first-child{font-weight:600;color:var(--ink);white-space:nowrap}
+
+/* reveal */
+.js .chapter{opacity:0;transform:translateY(26px)}
+.js .chapter.in{opacity:1;transform:none;transition:opacity .75s cubic-bezier(.2,.9,.25,1),transform .75s cubic-bezier(.2,.9,.25,1)}
+.js .chapter .card,.js .chapter .tbl{opacity:0;transform:translateY(14px)}
+.js .chapter.in .card,.js .chapter.in .tbl{opacity:1;transform:none;
+  transition:opacity .6s cubic-bezier(.2,.9,.25,1),transform .6s cubic-bezier(.2,.9,.25,1),border-color .3s,box-shadow .3s;
+  transition-delay:calc(var(--d,0) * 70ms + 120ms)}
+.js .chapter.in .card:hover{transform:translateY(-2px)}
+.js .tile{opacity:0;transform:translateY(12px)}
+.js .tile.in{opacity:1;transform:none;transition:opacity .5s,transform .5s;transition-delay:calc(var(--d,0)*35ms)}
+
+/* footer + dock */
+footer{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between;
+  padding:22px clamp(14px,3vw,34px) 96px;border-top:1px solid var(--line2);color:var(--dim);font-size:12px}
+.dock{position:fixed;left:50%;bottom:16px;transform:translate(-50%,120%);z-index:75;display:flex;align-items:center;gap:4px;
+  padding:5px;border-radius:99px;border:1px solid var(--line);background:color-mix(in srgb,var(--surface) 92%,transparent);
+  backdrop-filter:blur(12px);box-shadow:var(--sh2);transition:transform .45s cubic-bezier(.2,.9,.25,1),opacity .3s;opacity:0}
+.dock.show{transform:translate(-50%,0);opacity:1}
+.dock button{width:34px;height:34px;border-radius:50%;border:0;background:transparent;color:var(--ink);cursor:pointer;
+  display:grid;place-items:center;transition:background .2s,transform .2s}
+.dock button:hover:not(:disabled){background:var(--surface2);transform:scale(1.1)}
+.dock button:disabled{opacity:.25;cursor:default}
+.dock svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.dock .cnt{font-family:var(--fh);font-size:12.5px;color:var(--dim);padding:0 8px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.dock .cnt b{color:var(--ink);font-size:14px}
+.totop{position:fixed;right:16px;bottom:16px;z-index:74;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);
+  background:var(--surface);color:var(--ink);cursor:pointer;display:grid;place-items:center;box-shadow:var(--sh1);
+  opacity:0;transform:translateY(14px) scale(.9);pointer-events:none;transition:.35s}
+.totop.show{opacity:1;transform:none;pointer-events:auto}
+.totop:hover{transform:translateY(-3px)}
+.totop svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.empty{display:none;padding:34px 16px;text-align:center;color:var(--dim);font-size:14px;
+  border:1px dashed var(--line);border-radius:var(--r);margin-bottom:26px}
+.empty.show{display:block}
+
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr}
+  .hero-art{display:none}
+  .cols{grid-template-columns:1fr}
+  .brand small{display:none}
+  .railwrap{top:56px}
+  :root{--stick:110px}
+}
+@media (max-width:620px){
+  .btn.printhide{display:none}
+  .brand-mark{width:34px;height:34px;border-radius:11px;font-size:13px}
+  .search{padding:6px 8px}
+}
+@media (max-width:560px){
+  .search kbd,.btn .lbl{display:none}
+  .search input{width:118px}
+  .stat{min-width:76px;padding:8px 12px}
+  .tiles{grid-template-columns:1fr 1fr}
+  .tile span{font-size:12px}
+  .chapter{padding:14px 13px 14px 17px}
+  .dock{bottom:12px}
+  .totop{bottom:74px}
+  footer{padding-bottom:110px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;
+    transition-duration:.001ms !important;scroll-behavior:auto !important}
+  .js .chapter,.js .chapter .card,.js .chapter .tbl,.js .tile{opacity:1 !important;transform:none !important}
+}
+@media print{
+  .aura,.sprog,.topbar,.railwrap,.dock,.totop,.hero-art,.tocsec,.empty{display:none !important}
+  body{background:#fff;color:#111}
+  .js .chapter,.js .chapter .card,.js .chapter .tbl{opacity:1 !important;transform:none !important}
+  .chapter{break-inside:avoid;box-shadow:none;border-color:#ccc;margin-bottom:14px}
+  .card{break-inside:avoid}
+}
+
+.card code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em;
+  background:var(--surface);border:1px solid var(--line2);border-radius:4px;padding:0 4px;white-space:nowrap}
+.hero-art .line{transform-box:fill-box;transform-origin:left;animation:growLine .9s cubic-bezier(.2,.9,.25,1) both}
+@keyframes growLine{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.hero-art .cursor{animation:blink 1.1s steps(1) infinite}
+@keyframes blink{0%,50%{opacity:1}51%,100%{opacity:0}}
+.hero-art .spin-slow{transform-box:fill-box;transform-origin:center;animation:spin 38s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div class="aura" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="sprog"><i id="bar"></i></div>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark">सीएस</span>
+    <div><strong>कक्षा 11 कंप्यूटर विज्ञान</strong><small>CBSE &middot; 10 अध्याय &middot; हर अध्याय एक पृष्ठ</small></div>
+  </div>
+  <div class="tools">
+    <label class="search">
+      <input id="q" type="search" placeholder="अध्याय या शब्द खोजें" aria-label="अध्याय या शब्द खोजें">
+      <kbd>/</kbd>
+    </label>
+    <button class="btn" id="theme" title="थीम बदलें" aria-label="थीम बदलें">
+      <svg viewBox="0 0 24 24"><path d="M12 3v2M12 19v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M3 12h2M19 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/><circle cx="12" cy="12" r="4"/></svg>
+    </button>
+    <button class="btn printhide" onclick="window.print()">
+      <svg viewBox="0 0 24 24"><path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v7H6z"/></svg>
+      <span class="lbl">प्रिंट</span>
+    </button>
+  </div>
+</header>
+
+<div class="railwrap">
+  <button class="railbtn" id="rprev" aria-label="पिछला अध्याय" title="पिछला अध्याय">&#8249;</button>
+  <nav class="chips" id="rail" aria-label="अध्याय"><a class="chip" href="#ch1" style="--c:#1f6f5c"><b>01</b>कंप्यूटर सिस्टम एवं संगठन</a><a class="chip" href="#ch2" style="--c:#a8792c"><b>02</b>संख्या पद्धतियाँ एवं एनकोडिंग</a><a class="chip" href="#ch3" style="--c:#2f6f86"><b>03</b>पायथन मूल बातें एवं कम्प्यूटेशनल सोच</a><a class="chip" href="#ch4" style="--c:#2f6f86"><b>04</b>शर्तीय कथन</a><a class="chip" href="#ch5" style="--c:#2f6f86"><b>05</b>लूप एवं पुनरावृत्ति</a><a class="chip" href="#ch6" style="--c:#1f6f5c"><b>06</b>स्ट्रिंग</a><a class="chip" href="#ch7" style="--c:#1f6f5c"><b>07</b>सूची, टपल और डिक्शनरी</a><a class="chip" href="#ch8" style="--c:#2f6f86"><b>08</b>फंक्शन</a><a class="chip" href="#ch9" style="--c:#a8792c"><b>09</b>मॉड्यूल एवं लाइब्रेरी</a><a class="chip" href="#ch10" style="--c:#9c3b52"><b>10</b>समाज, कानून एवं नैतिकता</a></nav>
+  <button class="railbtn" id="rnext" aria-label="अगला अध्याय" title="अगला अध्याय">&#8250;</button>
+  <div class="railprog"><i></i></div>
+</div>
+
+<main>
+  <section class="hero">
+    <div class="hero-txt">
+      <p class="kicker">CBSE &middot; कक्षा 11 &middot; कंप्यूटर विज्ञान (083)</p>
+      <h1>सभी 10 अध्याय।<br><em>हर अध्याय एक पृष्ठ।</em></h1>
+      <p class="lede">कक्षा 11 कंप्यूटर विज्ञान का पूरा पाठ्यक्रम एक ही पृष्ठ पर: हार्डवेयर, संख्या पद्धतियाँ, वेरिएबल से फंक्शन तक पायथन, मॉड्यूल और साइबर नैतिकता। हर अध्याय में मुख्य बिंदु, महत्वपूर्ण शब्दावली, झटपट तालिका, महत्वपूर्ण प्रश्न और याद रखने की ट्रिक। ऊपर की पट्टी सरकाएँ या कोई शब्द खोजें।</p>
+      <div class="stats"><div class="stat"><b>10</b><span>अध्याय</span></div><div class="stat"><b>3</b><span>इकाइयाँ</span></div><div class="stat"><b>50</b><span>मुख्य शब्द</span></div><div class="stat"><b>40</b><span>प्रश्न</span></div></div>
+      <div class="legend"><span><i style="background:#1f6f5c"></i>हार्डवेयर, सॉफ्टवेयर एवं संख्या पद्धति</span><span><i style="background:#2f6f86"></i>पायथन की मूल बातें</span><span><i style="background:#a8792c"></i>पायथन डेटा संरचनाएँ एवं मॉड्यूल</span><span><i style="background:#9c3b52"></i>समाज, कानून एवं नैतिकता</span></div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+  <svg viewBox="0 0 320 320" role="presentation">
+    <circle class="pulse" cx="160" cy="160" r="138" fill="none" stroke="var(--leaf)" stroke-width="1" stroke-dasharray="3 9" opacity=".35"/>
+    <g class="spin-slow" fill="none" stroke="var(--gold)" stroke-width="1" stroke-dasharray="2 12" opacity=".7">
+      <circle cx="160" cy="160" r="120"/>
+    </g>
+    <rect x="72" y="104" width="176" height="130" rx="12" fill="none" stroke="var(--leaf)" stroke-width="2.6"/>
+    <rect x="84" y="116" width="152" height="106" rx="7" fill="var(--leaf)" opacity=".07"/>
+<rect class="line" style="animation-delay:0.35s" x="96" y="130" width="62" height="7" rx="3.5" fill="var(--leaf)" opacity=".8"/><rect class="line" style="animation-delay:0.49s" x="96" y="150" width="104" height="7" rx="3.5" fill="var(--gold)" opacity=".8"/><rect class="line" style="animation-delay:0.63s" x="110" y="170" width="78" height="7" rx="3.5" fill="var(--sky)" opacity=".8"/><rect class="line" style="animation-delay:0.77s" x="96" y="190" width="46" height="7" rx="3.5" fill="var(--terra)" opacity=".8"/><rect class="line" style="animation-delay:0.91s" x="110" y="210" width="90" height="7" rx="3.5" fill="var(--berry)" opacity=".8"/>
+    <rect class="cursor" x="204" y="190" width="7" height="7" rx="2" fill="var(--terra)"/>
+    <g stroke="var(--leaf)" stroke-width="2.6" stroke-linecap="round">
+      <line x1="160" y1="234" x2="160" y2="256"/>
+      <line x1="126" y1="262" x2="194" y2="262"/>
+    </g>
+<circle cx="52" cy="96" r="2.4" fill="var(--sky)" opacity=".55"/><circle cx="268" cy="118" r="2.2" fill="var(--terra)" opacity=".55"/><circle cx="44" cy="214" r="2.0" fill="var(--gold)" opacity=".55"/><circle cx="276" cy="236" r="2.4" fill="var(--leaf)" opacity=".55"/><circle cx="72" cy="268" r="2.0" fill="var(--berry)" opacity=".55"/><circle cx="250" cy="62" r="2.0" fill="var(--sky)" opacity=".55"/>
+  </svg>
+</div>
+
+  </section>
+
+  <section class="tocsec">
+    <p class="sec-h">विषय सूची <small>किसी कार्ड पर टैप करें और सीधे उस अध्याय पर पहुँचें</small></p>
+    <div class="tiles"><a class="tile" href="#ch1" style="--c:#1f6f5c;--d:0"><b>01</b><span>कंप्यूटर सिस्टम एवं संगठन</span></a><a class="tile" href="#ch2" style="--c:#a8792c;--d:1"><b>02</b><span>संख्या पद्धतियाँ एवं एनकोडिंग</span></a><a class="tile" href="#ch3" style="--c:#2f6f86;--d:2"><b>03</b><span>पायथन मूल बातें एवं कम्प्यूटेशनल सोच</span></a><a class="tile" href="#ch4" style="--c:#2f6f86;--d:3"><b>04</b><span>शर्तीय कथन</span></a><a class="tile" href="#ch5" style="--c:#2f6f86;--d:4"><b>05</b><span>लूप एवं पुनरावृत्ति</span></a><a class="tile" href="#ch6" style="--c:#1f6f5c;--d:5"><b>06</b><span>स्ट्रिंग</span></a><a class="tile" href="#ch7" style="--c:#1f6f5c;--d:6"><b>07</b><span>सूची, टपल और डिक्शनरी</span></a><a class="tile" href="#ch8" style="--c:#2f6f86;--d:7"><b>08</b><span>फंक्शन</span></a><a class="tile" href="#ch9" style="--c:#a8792c;--d:8"><b>09</b><span>मॉड्यूल एवं लाइब्रेरी</span></a><a class="tile" href="#ch10" style="--c:#9c3b52;--d:9"><b>10</b><span>समाज, कानून एवं नैतिकता</span></a></div>
+  </section>
+
+  <article class="chapter" id="ch1" style="--c:#1f6f5c">
+  <header class="ch-head">
+    <span class="ch-num">01</span>
+    <div class="ch-title">
+      <p class="ch-unit"><i></i>इकाई 1 · हार्डवेयर एवं सॉफ्टवेयर</p>
+      <h2>कंप्यूटर सिस्टम एवं संगठन</h2>
+      <p class="ch-tag">कंप्यूटर के भीतर क्या है और उसे कौन संभालता है</p>
+    </div>
+  </header>
+  <div class="cols">
+    <div class="card points" style="--d:1"><h3>मुख्य बिंदु</h3><ul><li>कंप्यूटर इनपुट, प्रोसेस, आउटपुट और स्टोरेज चक्र पर काम करता है; सीपीयू में अंकगणित-तर्क इकाई, नियंत्रण इकाई और रजिस्टर होते हैं।</li><li>हार्डवेयर भौतिक भाग है; सॉफ्टवेयर प्रोग्रामों का समुच्चय। सिस्टम सॉफ्टवेयर मशीन चलाता है, एप्लीकेशन सॉफ्टवेयर उपयोगकर्ता का काम करता है।</li><li>प्राथमिक मेमोरी RAM (अस्थिर, अस्थायी) और ROM (स्थिर, स्थायी) है। द्वितीयक मेमोरी हार्ड डिस्क, एसएसडी, पेन ड्राइव और ऑप्टिकल डिस्क है।</li><li>मेमोरी इकाइयाँ: 1 बाइट = 8 बिट, 1 KB = 1024 बाइट, 1 MB = 1024 KB, 1 GB = 1024 MB और 1 TB = 1024 GB।</li><li>वॉन न्यूमैन संरचना में डेटा और निर्देश एक ही मेमोरी में रहते हैं और सिस्टम बस से आते-जाते हैं।</li><li>ऑपरेटिंग सिस्टम प्रोसेस, मेमोरी, फाइल और डिवाइस संभालता है और उपयोगकर्ता को इंटरफेस देता है।</li><li>इनपुट डिवाइस: कीबोर्ड, माउस, स्कैनर, माइक। आउटपुट डिवाइस: मॉनिटर, प्रिंटर, स्पीकर, प्रोजेक्टर।</li></ul></div>
+    <div class="card terms" style="--d:2"><h3>महत्वपूर्ण शब्दावली</h3><dl><dt>सीपीयू</dt><dd>निर्देश चलाने वाला प्रोसेसर: एएलयू, नियंत्रण इकाई व रजिस्टर।</dd><dt>अस्थिर मेमोरी</dt><dd>बिजली जाने पर जिसकी सामग्री मिट जाए, जैसे RAM।</dd><dt>फर्मवेयर</dt><dd>हार्डवेयर पर स्थायी रूप से रखा सॉफ्टवेयर, जैसे बायोस।</dd><dt>ऑपरेटिंग सिस्टम</dt><dd>हार्डवेयर संभालने व प्रोग्राम चलाने वाला सिस्टम सॉफ्टवेयर।</dd><dt>द्वितीयक मेमोरी</dt><dd>हार्ड डिस्क या पेन ड्राइव जैसी स्थायी संग्रहण।</dd></dl></div>
+  </div>
+  <div class="card tbl" style="--d:3;margin-bottom:14px">
+    <h3>झटपट तालिका<span class="cap">RAM और ROM</span></h3>
+    <div class="tw"><table><thead><tr><th>आधार</th><th>RAM</th><th>ROM</th></tr></thead><tbody><tr><td>प्रकृति</td><td>अस्थिर</td><td>स्थिर</td></tr><tr><td>उपयोग</td><td>चलते समय कार्यशील मेमोरी</td><td>स्टार्ट-अप निर्देश</td></tr><tr><td>कौन लिखता</td><td>उपयोगकर्ता व प्रोग्राम</td><td>निर्माता</td></tr></tbody></table></div>
+  </div>
+  <div class="cols">
+    <div class="card qs" style="--d:4"><h3>महत्वपूर्ण प्रश्न</h3><ol><li>कंप्यूटर का ब्लॉक डायग्राम बनाकर समझाइए।</li><li>प्राथमिक और द्वितीयक मेमोरी में अंतर बताइए।</li><li>ऑपरेटिंग सिस्टम के मुख्य कार्य क्या हैं?</li><li>2 GB को बिट में बदलिए।</li></ol></div>
+    <div class="card mnem" style="--d:5"><h3>याद रखने की ट्रिक</h3><p class="mn">आईपीओएस — इनपुट, प्रोसेस, आउटपुट, स्टोरेज</p><p class="mn-note">फोन से सुपरकंप्यूटर तक हर मशीन यही चार चरण दोहराती है।</p></div>
+  </div>
+</article><article class="chapter" id="ch2" style="--c:#a8792c">
+  <header class="ch-head">
+    <span class="ch-num">02</span>
+    <div class="ch-title">
+      <p class="ch-unit"><i></i>इकाई 1 · डेटा निरूपण</p>
+      <h2>संख्या पद्धतियाँ एवं एनकोडिंग</h2>
+      <p class="ch-tag">बाइनरी, ऑक्टल, हेक्स और अक्षर संख्या कैसे बनते हैं</p>
+    </div>
+  </header>
+  <div class="cols">
+    <div class="card points" style="--d:1"><h3>मुख्य बिंदु</h3><ul><li>हर संख्या पद्धति का आधार होता है: दशमलव 10, बाइनरी 2, ऑक्टल 8 और हेक्साडेसिमल 16, जिसमें 0-9 और A-F अंक हैं।</li><li>दशमलव से बाइनरी: बार-बार 2 से भाग दें और शेषफल नीचे से ऊपर पढ़ें।</li><li>बाइनरी से दशमलव: प्रत्येक बिट को उसके स्थानीय मान 2^n से गुणा कर जोड़ें।</li><li>ऑक्टल व हेक्साडेसिमल शॉर्टकट हैं: एक ऑक्टल अंक = 3 बिट, एक हेक्स अंक = 4 बिट।</li><li>ऋणात्मक संख्याओं में 1's complement (बिट उलटें) और 2's complement (उलटकर 1 जोड़ें) प्रयोग होता है; कंप्यूटर 2's complement लेता है।</li><li>कैरेक्टर एनकोडिंग: ASCII 7 बिट (128 अक्षर), ISCII भारतीय लिपियों के लिए और यूनिकोड दुनिया की लगभग हर लिपि के लिए।</li><li>बाइनरी जोड़ के नियम: 0+0=0, 0+1=1, 1+0=1, 1+1=10 (0 लिखें, 1 कैरी)।</li></ul></div>
+    <div class="card terms" style="--d:2"><h3>महत्वपूर्ण शब्दावली</h3><dl><dt>आधार</dt><dd>संख्या पद्धति में प्रयुक्त अंकों की संख्या।</dd><dt>बिट</dt><dd>एक बाइनरी अंक, 0 या 1।</dd><dt>ASCII</dt><dd>128 अंग्रेजी अक्षरों व चिह्नों का 7-बिट कोड।</dd><dt>यूनिकोड</dt><dd>अधिकांश लिपियों को समेटने वाली सार्वभौमिक एनकोडिंग।</dd><dt>2's complement</dt><dd>ऋणात्मक बाइनरी संख्या दिखाने की विधि।</dd></dl></div>
+  </div>
+  <div class="card tbl" style="--d:3;margin-bottom:14px">
+    <h3>झटपट तालिका<span class="cap">चार संख्या पद्धतियाँ</span></h3>
+    <div class="tw"><table><thead><tr><th>पद्धति</th><th>आधार</th><th>अंक</th><th>उदाहरण</th></tr></thead><tbody><tr><td>बाइनरी</td><td>2</td><td>0-1</td><td>1011</td></tr><tr><td>ऑक्टल</td><td>8</td><td>0-7</td><td>13</td></tr><tr><td>दशमलव</td><td>10</td><td>0-9</td><td>11</td></tr><tr><td>हेक्साडेसिमल</td><td>16</td><td>0-9, A-F</td><td>B</td></tr></tbody></table></div>
+  </div>
+  <div class="cols">
+    <div class="card qs" style="--d:4"><h3>महत्वपूर्ण प्रश्न</h3><ol><li>(45)10 को बाइनरी, ऑक्टल व हेक्साडेसिमल में बदलिए।</li><li>10110 का 2's complement निकालिए।</li><li>ASCII और यूनिकोड में क्या अंतर है?</li><li>बाइनरी में 1101 और 1011 जोड़िए।</li></ol></div>
+    <div class="card mnem" style="--d:5"><h3>याद रखने की ट्रिक</h3><p class="mn">3 बिट ऑक्टल, 4 बिट हेक्स</p><p class="mn-note">बाइनरी अंक दाईं ओर से समूहों में बाँटें: ऑक्टल के लिए तीन-तीन, हेक्स के लिए चार-चार।</p></div>
+  </div>
+</article><article class="chapter" id="ch3" style="--c:#2f6f86">
+  <header class="ch-head">
+    <span class="ch-num">03</span>
+    <div class="ch-title">
+      <p class="ch-unit"><i></i>इकाई 2 · पायथन प्रोग्रामिंग</p>
+      <h2>पायथन मूल बातें एवं कम्प्यूटेशनल सोच</h2>
+      <p class="ch-tag">वेरिएबल, डेटा टाइप और कोडिंग की पहली सीढ़ी</p>
+    </div>
+  </header>
+  <div class="cols">
+    <div class="card points" style="--d:1"><h3>मुख्य बिंदु</h3><ul><li>कम्प्यूटेशनल सोच के चार चरण: विघटन, पैटर्न पहचान, अमूर्तन और एल्गोरिद्म डिज़ाइन।</li><li>एल्गोरिद्म चरणबद्ध हल है; फ्लोचार्ट उसे चिह्नों से दिखाता है और स्यूडोकोड सरल भाषा में लिखता है।</li><li>पायथन इंटरैक्टिव मोड (एक-एक पंक्ति) और स्क्रिप्ट मोड (.py फाइल पूरी चलाना) में काम करता है।</li><li>वेरिएबल किसी मान से जुड़ा नाम है; पायथन डायनामिक टाइपिंग वाला है, टाइप रन टाइम पर तय होता है।</li><li>मूल डेटा टाइप: int, float, complex, str, bool और NoneType।</li><li>ऑपरेटर: अंकगणितीय, तुलनात्मक, तार्किक, असाइनमेंट, सदस्यता (in) और पहचान (is), जिसमें * और / पहले, + और - बाद में।</li><li>input() सदैव स्ट्रिंग देता है, इसलिए int() या float() से बदलें; print() मानों को कॉमा या f-string से जोड़ता है।</li></ul></div>
+    <div class="card terms" style="--d:2"><h3>महत्वपूर्ण शब्दावली</h3><dl><dt>वेरिएबल</dt><dd>मेमोरी में रखे मान को दर्शाने वाला नाम।</dd><dt>डेटा टाइप</dt><dd>वेरिएबल में रखे मान का प्रकार, जैसे int या str।</dd><dt>एल्गोरिद्म</dt><dd>समस्या हल करने की सीमित चरणबद्ध विधि।</dd><dt>टाइप कास्टिंग</dt><dd>int(), float() या str() से एक टाइप को दूसरे में बदलना।</dd><dt>इंटरप्रेटर</dt><dd>पंक्ति-दर-पंक्ति कोड चलाने वाला प्रोग्राम, जैसे पायथन।</dd></dl></div>
+  </div>
+  <div class="card tbl" style="--d:3;margin-bottom:14px">
+    <h3>झटपट तालिका<span class="cap">सामान्य डेटा टाइप</span></h3>
+    <div class="tw"><table><thead><tr><th>टाइप</th><th>क्या रखता</th><th>उदाहरण</th></tr></thead><tbody><tr><td>int</td><td>पूर्ण संख्याएँ</td><td>25</td></tr><tr><td>float</td><td>दशमलव संख्याएँ</td><td>3.14</td></tr><tr><td>str</td><td>पाठ</td><td>"Delhi"</td></tr><tr><td>bool</td><td>सत्य या असत्य</td><td>True</td></tr></tbody></table></div>
+  </div>
+  <div class="cols">
+    <div class="card qs" style="--d:4"><h3>महत्वपूर्ण प्रश्न</h3><ol><li>कम्प्यूटेशनल सोच क्या है? इसके चार चरण समझाइए।</li><li>दो संख्याएँ लेकर उनका योग छापने वाला प्रोग्राम लिखिए।</li><li>इंटरैक्टिव और स्क्रिप्ट मोड में अंतर बताइए।</li><li>input() को गणना से पहले क्यों बदलना पड़ता है?</li></ol></div>
+    <div class="card mnem" style="--d:5"><h3>याद रखने की ट्रिक</h3><p class="mn">डी पी ए ए — विघटन, पैटर्न, अमूर्तन, एल्गोरिद्म</p><p class="mn-note">समस्या तोड़ो, पैटर्न पहचानो, विवरण छोड़ो, फिर चरण लिखो।</p></div>
+  </div>
+</article><article class="chapter" id="ch4" style="--c:#2f6f86">
+  <header class="ch-head">
+    <span class="ch-num">04</span>
+    <div class="ch-title">
+      <p class="ch-unit"><i></i>इकाई 2 · पायथन प्रोग्रामिंग</p>
+      <h2>शर्तीय कथन</h2>
+      <p class="ch-tag">if, elif, else और प्रोग्राम रास्ता कैसे चुनता है</p>
+    </div>
+  </header>
+  <div class="cols">
+    <div class="card points" style="--d:1"><h3>मुख्य बिंदु</h3><ul><li>शर्तीय कथन प्रोग्राम को निर्णय लेने देता है: if, if-else, if-elif-else और nested if।</li><li>पायथन ब्लॉक दिखाने के लिए इंडेंटेशन (सामान्यतः चार स्पेस) प्रयोग करता है; ब्रेसिज़ नहीं होते।</li><li>शर्तें तुलनात्मक ऑपरेटरों (==, !=, &lt;, &gt;, &lt;=, &gt;=) से बनती हैं और and, or, not से जुड़ती हैं।</li><li>if-elif-else शर्तें क्रम से जाँचता है और केवल पहला सत्य ब्लॉक चलाता है; else ब्लॉक वैकल्पिक है।</li><li>nested if दूसरे if के भीतर if है, जो आयु व आय जैसी निर्भर शर्तों के लिए प्रयोग होता है।</li><li>शर्तीय व्यंजक एक पंक्ति में छोटा if-else लिखता है: value = a if a &gt; b else b।</li><li>त्रुटियाँ: सिंटैक्स त्रुटि प्रोग्राम रोक देती है, रनटाइम त्रुटि चलते समय होती है, तार्किक त्रुटि चुपचाप गलत परिणाम देती है।</li></ul></div>
+    <div class="card terms" style="--d:2"><h3>महत्वपूर्ण शब्दावली</h3><dl><dt>शर्तीय कथन</dt><dd>जो ब्लॉक केवल शर्त सत्य होने पर चलाता है।</dd><dt>इंडेंटेशन</dt><dd>पंक्ति के आरंभ के स्पेस, जो पायथन में ब्लॉक तय करते हैं।</dd><dt>elif</dt><dd>else-if का छोटा रूप, पिछली शर्त असत्य होने पर अगली जाँचता है।</dd><dt>सिंटैक्स त्रुटि</dt><dd>व्याकरण की गलती, जो प्रोग्राम चलने नहीं देती।</dd><dt>nested if</dt><dd>दूसरे if के भीतर रखा if कथन।</dd></dl></div>
+  </div>
+  <div class="card tbl" style="--d:3;margin-bottom:14px">
+    <h3>झटपट तालिका<span class="cap">त्रुटियों के प्रकार</span></h3>
+    <div class="tw"><table><thead><tr><th>त्रुटि</th><th>कब दिखती</th><th>उदाहरण</th></tr></thead><tbody><tr><td>सिंटैक्स</td><td>चलने से पहले</td><td>कोलन छूट जाना</td></tr><tr><td>रनटाइम</td><td>चलते समय</td><td>शून्य से भाग</td></tr><tr><td>तार्किक</td><td>गलत परिणाम, कोई संदेश नहीं</td><td>+ की जगह - लगाना</td></tr></tbody></table></div>
+  </div>
+  <div class="cols">
+    <div class="card qs" style="--d:4"><h3>महत्वपूर्ण प्रश्न</h3><ol><li>संख्या सम या विषम जाँचने वाला प्रोग्राम लिखिए।</li><li>ग्रेड के उदाहरण से if-elif-else समझाइए।</li><li>पायथन में इंडेंटेशन क्यों आवश्यक है?</li><li>सिंटैक्स, रनटाइम और तार्किक त्रुटियों में अंतर बताइए।</li></ol></div>
+    <div class="card mnem" style="--d:5"><h3>याद रखने की ट्रिक</h3><p class="mn">if सत्य, जाँच बंद</p><p class="mn-note">if-elif श्रृंखला में केवल पहला सत्य ब्लॉक चलता है, बाकी छूट जाते हैं।</p></div>
+  </div>
+</article><article class="chapter" id="ch5" style="--c:#2f6f86">
+  <header class="ch-head">
+    <span class="ch-num">05</span>
+    <div class="ch-title">
+      <p class="ch-unit"><i></i>इकाई 2 · पायथन प्रोग्रामिंग</p>
+      <h2>लूप एवं पुनरावृत्ति</h2>
+      <p class="ch-tag">for, while, range और लूप से बाहर निकलना</p>
+    </div>
+  </header>
+  <div class="cols">
+    <div class="card points" style="--d:1"><h3>मुख्य बिंदु</h3><ul><li>लूप कथनों का ब्लॉक दोहराता है; पायथन में for (गणना आधारित) और while (शर्त आधारित) लूप हैं।</li><li>range(start, stop, step) start से stop से पहले तक संख्याएँ देता है; range(5) से 0 से 4 मिलते हैं।</li><li>while लूप पहले शर्त जाँचता है और सत्य रहने तक दोहराता है; लूप वेरिएबल अंदर बदलना आवश्यक है।</li><li>break लूप से तुरंत बाहर निकलता है; continue चालू चक्कर का शेष छोड़कर अगले पर जाता है।</li><li>पायथन लूप के साथ else ब्लॉक देता है, जो तभी चलता है जब लूप break के बिना समाप्त हो।</li><li>नेस्टेड लूप तालिका व पैटर्न के लिए प्रयोग होते हैं; बाहरी मान के लिए भीतरी लूप पूरा चलता है।</li><li>काउंटर चक्कर गिनता है और एक्युमुलेटर मान जोड़ता है; अपडेट न होने पर अनंत लूप बन जाता है।</li></ul></div>
+    <div class="card terms" style="--d:2"><h3>महत्वपूर्ण शब्दावली</h3><dl><dt>पुनरावृत्ति</dt><dd>लूप का एक पूरा चक्कर।</dd><dt>range()</dt><dd>संख्याओं का क्रम बनाने वाला अंतर्निहित फंक्शन।</dd><dt>break</dt><dd>लूप से तुरंत बाहर निकलने वाला कथन।</dd><dt>continue</dt><dd>अगली पुनरावृत्ति पर जाने वाला कथन।</dd><dt>अनंत लूप</dt><dd>जिसकी शर्त कभी असत्य न हो।</dd></dl></div>
+  </div>
+  <div class="card tbl" style="--d:3;margin-bottom:14px">
+    <h3>झटपट तालिका<span class="cap">for और while</span></h3>
+    <div class="tw"><table><thead><tr><th>आधार</th><th>for लूप</th><th>while लूप</th></tr></thead><tbody><tr><td>कब</td><td>चक्करों की संख्या ज्ञात</td><td>चक्कर शर्त पर निर्भर</td></tr><tr><td>नियंत्रण</td><td>range() या कोई अनुक्रम</td><td>हर बार जाँची जाने वाली शर्त</td></tr><tr><td>अपडेट</td><td>स्वतः</td><td>अंदर लिखना पड़ता है</td></tr></tbody></table></div>
+  </div>
+  <div class="cols">
+    <div class="card qs" style="--d:4"><h3>महत्वपूर्ण प्रश्न</h3><ol><li>for लूप से 7 का पहाड़ा छापिए।</li><li>break और continue में अंतर समझाइए।</li><li>पहली n प्राकृत संख्याओं का योग निकालने वाला प्रोग्राम लिखिए।</li><li>अनंत लूप क्या है? इसे कैसे रोका जा सकता है?</li></ol></div>
+    <div class="card mnem" style="--d:5"><h3>याद रखने की ट्रिक</h3><p class="mn">गिनती के लिए for, इंतज़ार के लिए while</p><p class="mn-note">जब दोहराव की संख्या पता हो तो for; जब केवल शर्त पता हो तो while।</p></div>
+  </div>
+</article><article class="chapter" id="ch6" style="--c:#1f6f5c">
+  <header class="ch-head">
+    <span class="ch-num">06</span>
+    <div class="ch-title">
+      <p class="ch-unit"><i></i>इकाई 2 · पायथन प्रोग्रामिंग</p>
+      <h2>स्ट्रिंग</h2>
+      <p class="ch-tag">इंडेक्सिंग, स्लाइसिंग और काम करने वाले मेथड</p>
+    </div>
+  </header>
+  <div class="cols">
+    <div class="card points" style="--d:1"><h3>मुख्य बिंदु</h3><ul><li>स्ट्रिंग एकल, दोहरे या तिहरे उद्धरण में अक्षरों का अनुक्रम है; यह अपरिवर्तनीय है, इसे जगह पर बदला नहीं जा सकता।</li><li>इंडेक्सिंग बाएँ से 0 और दाएँ से -1 से शुरू होती है: s[0] पहला अक्षर, s[-1] अंतिम।</li><li>स्लाइसिंग s[start:stop:step] start से stop-1 तक अक्षर लेती है; ऋणात्मक step स्ट्रिंग उलट देता है।</li><li>ऑपरेटर: + दो स्ट्रिंग जोड़ता, * दोहराता और in जाँचता है कि उपस्ट्रिंग मौजूद है या नहीं।</li><li>सामान्य मेथड: len(), upper(), lower(), strip(), replace(), split(), join(), find(), count(), startswith() और endswith()।</li><li>split() स्ट्रिंग को सूची में तोड़ता है और join() उलटा काम करता है; strip() दोनों सिरों के स्पेस हटाता है।</li><li>एस्केप सीक्वेंस: नई पंक्ति के लिए backslash-n, टैब के लिए backslash-t, बैकस्लैश के लिए दोहरा बैकस्लैश।</li></ul></div>
+    <div class="card terms" style="--d:2"><h3>महत्वपूर्ण शब्दावली</h3><dl><dt>अपरिवर्तनीय</dt><dd>जिसका मान बनने के बाद बदला नहीं जा सकता।</dd><dt>इंडेक्स</dt><dd>स्ट्रिंग में अक्षर की स्थिति संख्या।</dd><dt>स्लाइस</dt><dd>[start:stop:step] से चुना गया स्ट्रिंग का भाग।</dd><dt>संयोजन</dt><dd>+ ऑपरेटर से दो स्ट्रिंग जोड़ना।</dd><dt>परिभ्रमण</dt><dd>लूप से स्ट्रिंग के हर अक्षर पर जाना।</dd></dl></div>
+  </div>
+  <div class="card tbl" style="--d:3;margin-bottom:14px">
+    <h3>झटपट तालिका<span class="cap">s = "PYTHON" के लिए स्लाइसिंग उदाहरण</span></h3>
+    <div class="tw"><table><thead><tr><th>व्यंजक</th><th>परिणाम</th></tr></thead><tbody><tr><td>s[0:3]</td><td>PYT</td></tr><tr><td>s[-3:]</td><td>HON</td></tr><tr><td>s[::-1]</td><td>NOHTYP</td></tr><tr><td>s[1:5:2]</td><td>YO</td></tr></tbody></table></div>
+  </div>
+  <div class="cols">
+    <div class="card qs" style="--d:4"><h3>महत्वपूर्ण प्रश्न</h3><ol><li>स्ट्रिंग में स्वर गिनने वाला प्रोग्राम लिखिए।</li><li>स्लाइसिंग क्या है? दो उदाहरण दीजिए।</li><li>स्ट्रिंग को अपरिवर्तनीय क्यों कहा जाता है?</li><li>split() और join() में अंतर बताइए।</li></ol></div>
+    <div class="card mnem" style="--d:5"><h3>याद रखने की ट्रिक</h3><p class="mn">स्टार्ट, स्टॉप, स्टेप — स्लाइस की तीन संख्याएँ</p><p class="mn-note">स्टॉप सदैव शामिल नहीं होता, और ऋणात्मक स्टेप पीछे की ओर चलता है।</p></div>
+  </div>
+</article><article class="chapter" id="ch7" style="--c:#1f6f5c">
+  <header class="ch-head">
+    <span class="ch-num">07</span>
+    <div class="ch-title">
+      <p class="ch-unit"><i></i>इकाई 2 · पायथन प्रोग्रामिंग</p>
+      <h2>सूची, टपल और डिक्शनरी</h2>
+      <p class="ch-tag">अनेक मान साथ रखने के तीन तरीके</p>
+    </div>
+  </header>
+  <div class="cols">
+    <div class="card points" style="--d:1"><h3>मुख्य बिंदु</h3><ul><li>सूची क्रमबद्ध, परिवर्तनीय संग्रह है, जो चौकोर कोष्ठक में लिखा जाता है; मद जोड़ी, हटाई या बदली जा सकती है।</li><li>सूची मेथड: append(), insert(), extend(), remove(), pop(), index(), count(), sort(), reverse() और clear()।</li><li>टपल क्रमबद्ध पर अपरिवर्तनीय संग्रह है, गोल कोष्ठक में; एक मद के टपल में अंत में कॉमा आवश्यक है।</li><li>डिक्शनरी घुंघराले कोष्ठक में कुंजी-मान युग्म रखती है; कुंजियाँ अद्वितीय व अपरिवर्तनीय होनी चाहिए।</li><li>डिक्शनरी मेथड: keys(), values(), items(), get(), update(), pop() और clear()।</li><li>सूची व टपल में भी स्ट्रिंग की तरह इंडेक्सिंग, स्लाइसिंग, संयोजन और सदस्यता चलती है।</li><li>बदलने वाले डेटा के लिए सूची, स्थिर डेटा के लिए टपल, और कुंजी से खोजने के लिए डिक्शनरी चुनें।</li></ul></div>
+    <div class="card terms" style="--d:2"><h3>महत्वपूर्ण शब्दावली</h3><dl><dt>परिवर्तनीय</dt><dd>बनने के बाद बदला जा सके, जैसे सूची।</dd><dt>टपल</dt><dd>कोष्ठक में क्रमबद्ध, अपरिवर्तनीय संग्रह।</dd><dt>कुंजी</dt><dd>डिक्शनरी में मान तक पहुँचने का अद्वितीय लेबल।</dd><dt>नेस्टेड सूची</dt><dd>जिसमें दूसरी सूची मद के रूप में हो।</dd><dt>मेथड</dt><dd>ऑब्जेक्ट से जुड़ा फंक्शन, जिसे डॉट से बुलाया जाता है।</dd></dl></div>
+  </div>
+  <div class="card tbl" style="--d:3;margin-bottom:14px">
+    <h3>झटपट तालिका<span class="cap">सूची, टपल और डिक्शनरी</span></h3>
+    <div class="tw"><table><thead><tr><th>आधार</th><th>सूची</th><th>टपल</th><th>डिक्शनरी</th></tr></thead><tbody><tr><td>कोष्ठक</td><td>[ ]</td><td>( )</td><td>{ }</td></tr><tr><td>बदल सकते</td><td>हाँ</td><td>नहीं</td><td>हाँ, मान बदलते हैं</td></tr><tr><td>पहुँच</td><td>इंडेक्स</td><td>इंडेक्स</td><td>कुंजी</td></tr></tbody></table></div>
+  </div>
+  <div class="cols">
+    <div class="card qs" style="--d:4"><h3>महत्वपूर्ण प्रश्न</h3><ol><li>सूची और टपल में अंतर बताइए।</li><li>सूची में सबसे बड़ी संख्या निकालने वाला प्रोग्राम लिखिए।</li><li>डिक्शनरी में मद कैसे जोड़ें और हटाएँ?</li><li>किन्हीं चार सूची मेथड को उदाहरण सहित समझाइए।</li></ol></div>
+    <div class="card mnem" style="--d:5"><h3>याद रखने की ट्रिक</h3><p class="mn">चौकोर बदलता, गोल कठोर, घुंघराला कुंजी रखता</p><p class="mn-note">चौकोर कोष्ठक परिवर्तनीय सूची, गोल कोष्ठक अपरिवर्तनीय टपल, घुंघराले कोष्ठक कुंजी-मान डिक्शनरी बनाते हैं।</p></div>
+  </div>
+</article><article class="chapter" id="ch8" style="--c:#2f6f86">
+  <header class="ch-head">
+    <span class="ch-num">08</span>
+    <div class="ch-title">
+      <p class="ch-unit"><i></i>इकाई 2 · पायथन प्रोग्रामिंग</p>
+      <h2>फंक्शन</h2>
+      <p class="ch-tag">दोबारा प्रयोग होने वाले ब्लॉक, आर्ग्युमेंट और स्कोप</p>
+    </div>
+  </header>
+  <div class="cols">
+    <div class="card points" style="--d:1"><h3>मुख्य बिंदु</h3><ul><li>फंक्शन कोड का नामित ब्लॉक है जो बुलाने पर चलता है; इसे def से परिभाषित करते हैं और यह मान लौटा सकता है।</li><li>प्रकार: अंतर्निहित (len, print), मॉड्यूल फंक्शन (math.sqrt) और उपयोगकर्ता-परिभाषित फंक्शन।</li><li>पैरामीटर परिभाषा में दिए नाम हैं; आर्ग्युमेंट बुलाते समय दिए गए मान।</li><li>आर्ग्युमेंट स्थितिगत (क्रम से), कीवर्ड (नाम से) या डिफ़ॉल्ट (कुछ न दिया जाए तो) हो सकते हैं।</li><li>return के बिना फंक्शन None देता है; return एक या टपल के रूप में कई मान लौटा सकता है।</li><li>स्कोप: फंक्शन के भीतर बने नाम स्थानीय हैं; वैश्विक नाम कहीं भी पढ़े जा सकते हैं और global से बदले जा सकते हैं।</li><li>रिकर्शन फंक्शन का स्वयं को छोटे इनपुट से बुलाना है, जिसे रोकने के लिए आधार शर्त होती है।</li></ul></div>
+    <div class="card terms" style="--d:2"><h3>महत्वपूर्ण शब्दावली</h3><dl><dt>फंक्शन</dt><dd>नामित, दोबारा प्रयोग योग्य कोड ब्लॉक।</dd><dt>पैरामीटर</dt><dd>फंक्शन परिभाषा में दिया वेरिएबल।</dd><dt>रिटर्न मान</dt><dd>फंक्शन द्वारा बुलाने वाले को लौटाया परिणाम।</dd><dt>स्थानीय वेरिएबल</dt><dd>केवल अपने फंक्शन में मौजूद नाम।</dd><dt>रिकर्शन</dt><dd>छोटी समस्या हल करने के लिए फंक्शन का स्वयं को बुलाना।</dd></dl></div>
+  </div>
+  <div class="card tbl" style="--d:3;margin-bottom:14px">
+    <h3>झटपट तालिका<span class="cap">स्थानीय और वैश्विक स्कोप</span></h3>
+    <div class="tw"><table><thead><tr><th>आधार</th><th>स्थानीय</th><th>वैश्विक</th></tr></thead><tbody><tr><td>बनता</td><td>फंक्शन के भीतर</td><td>सभी फंक्शन के बाहर</td></tr><tr><td>दिखता</td><td>केवल उसी फंक्शन में</td><td>प्रोग्राम में सर्वत्र</td></tr><tr><td>अवधि</td><td>फंक्शन समाप्त होने तक</td><td>प्रोग्राम समाप्त होने तक</td></tr></tbody></table></div>
+  </div>
+  <div class="cols">
+    <div class="card qs" style="--d:4"><h3>महत्वपूर्ण प्रश्न</h3><ol><li>संख्या का फैक्टोरियल निकालने वाला फंक्शन लिखिए।</li><li>स्थितिगत और कीवर्ड आर्ग्युमेंट में अंतर बताइए।</li><li>स्थानीय और वैश्विक वेरिएबल में क्या अंतर है?</li><li>रिकर्शन को उदाहरण सहित समझाइए।</li></ol></div>
+    <div class="card mnem" style="--d:5"><h3>याद रखने की ट्रिक</h3><p class="mn">एक बार परिभाषित, कई बार बुलाओ</p><p class="mn-note">फंक्शन मॉड्यूलरता, पुनःप्रयोग और आसान डिबगिंग देते हैं — तर्क एक बार लिखो, कहीं भी प्रयोग करो।</p></div>
+  </div>
+</article><article class="chapter" id="ch9" style="--c:#a8792c">
+  <header class="ch-head">
+    <span class="ch-num">09</span>
+    <div class="ch-title">
+      <p class="ch-unit"><i></i>इकाई 2 · पायथन प्रोग्रामिंग</p>
+      <h2>मॉड्यूल एवं लाइब्रेरी</h2>
+      <p class="ch-tag">math, random, statistics — तैयार ताकत</p>
+    </div>
+  </header>
+  <div class="cols">
+    <div class="card points" style="--d:1"><h3>मुख्य बिंदु</h3><ul><li>मॉड्यूल पायथन कोड की फाइल है जिसे इम्पोर्ट किया जा सकता है; लाइब्रेरी मॉड्यूलों का संग्रह है।</li><li>इम्पोर्ट के तरीके: import math, from math import sqrt, import math as m, या from math import *।</li><li>math मॉड्यूल: sqrt(), ceil(), floor(), pow(), fabs(), factorial() तथा pi व e स्थिरांक।</li><li>random मॉड्यूल: random() 0 से 1 के बीच फ्लोट देता, randint(a, b) पूर्णांक, choice() अनुक्रम से चुनता और shuffle() सूची मिलाता है।</li><li>statistics मॉड्यूल: mean(), median() और mode() संख्याओं की सूची का सार देते हैं।</li><li>अपने फंक्शन .py फाइल में सहेजकर और नाम से इम्पोर्ट करके अपना मॉड्यूल बनाया जा सकता है।</li><li>मानक लाइब्रेरी पायथन के साथ आती है; तीसरे पक्ष के पैकेज pip से इंस्टॉल होते हैं।</li></ul></div>
+    <div class="card terms" style="--d:2"><h3>महत्वपूर्ण शब्दावली</h3><dl><dt>मॉड्यूल</dt><dd>पायथन परिभाषाएँ व कथन रखने वाली फाइल।</dd><dt>import</dt><dd>मॉड्यूल को प्रोग्राम में लाने वाला कीवर्ड।</dd><dt>random.randint()</dt><dd>दो सीमाओं के बीच (दोनों सहित) यादृच्छिक पूर्णांक।</dd><dt>math.sqrt()</dt><dd>संख्या का वर्गमूल लौटाता है।</dd><dt>pip</dt><dd>तीसरे पक्ष के पायथन पैकेज इंस्टॉल करने वाला टूल।</dd></dl></div>
+  </div>
+  <div class="card tbl" style="--d:3;margin-bottom:14px">
+    <h3>झटपट तालिका<span class="cap">तीन मॉड्यूल के उपयोगी फंक्शन</span></h3>
+    <div class="tw"><table><thead><tr><th>मॉड्यूल</th><th>फंक्शन</th><th>क्या देता</th></tr></thead><tbody><tr><td>math</td><td>sqrt(16)</td><td>4.0</td></tr><tr><td>math</td><td>ceil(4.2)</td><td>5</td></tr><tr><td>random</td><td>randint(1, 6)</td><td>1 से 6 तक संख्या</td></tr><tr><td>statistics</td><td>mean([2,4,6])</td><td>4</td></tr></tbody></table></div>
+  </div>
+  <div class="cols">
+    <div class="card qs" style="--d:4"><h3>महत्वपूर्ण प्रश्न</h3><ol><li>math मॉड्यूल के कोई तीन फंक्शन समझाइए।</li><li>random से पासा फेंकने का अनुकरण करने वाला प्रोग्राम लिखिए।</li><li>import math और from math import sqrt में अंतर बताइए।</li><li>उपयोगकर्ता-परिभाषित मॉड्यूल कैसे बनाया और प्रयोग किया जाता है?</li></ol></div>
+    <div class="card mnem" style="--d:5"><h3>याद रखने की ट्रिक</h3><p class="mn">एम आर एस — math, random, statistics</p><p class="mn-note">कक्षा 11 के प्रैक्टिकल व परीक्षा में सबसे अधिक आने वाले तीन मॉड्यूल।</p></div>
+  </div>
+</article><article class="chapter" id="ch10" style="--c:#9c3b52">
+  <header class="ch-head">
+    <span class="ch-num">10</span>
+    <div class="ch-title">
+      <p class="ch-unit"><i></i>इकाई 3 · साइबर सुरक्षा एवं कानून</p>
+      <h2>समाज, कानून एवं नैतिकता</h2>
+      <p class="ch-tag">डिजिटल फुटप्रिंट, साइबर अपराध और बौद्धिक संपदा</p>
+    </div>
+  </header>
+  <div class="cols">
+    <div class="card points" style="--d:1"><h3>मुख्य बिंदु</h3><ul><li>डिजिटल फुटप्रिंट ऑनलाइन छोड़ा गया डेटा है; यह सक्रिय (आपकी पोस्ट) या निष्क्रिय (आपके बारे में जुटाया डेटा) हो सकता है।</li><li>साइबर सुरक्षा: मजबूत व अलग पासवर्ड, दो-स्तरीय प्रमाणीकरण, सार्वजनिक साइटों पर निजी जानकारी नहीं, और लिंक जाँचकर क्लिक करना।</li><li>साइबर अपराध में पहचान चोरी, फिशिंग, साइबरस्टॉकिंग, साइबरबुलिंग, वित्तीय धोखाधड़ी, स्पैम और सॉफ्टवेयर पायरेसी आते हैं।</li><li>मैलवेयर के प्रकार: वायरस (मेजबान चाहिए), वर्म (स्वयं फैलता), ट्रोजन (उपयोगी दिखता), रैनसमवेयर (पैसे के लिए डेटा बंद) और स्पाईवेयर।</li><li>सूचना प्रौद्योगिकी अधिनियम, 2000 (2008 में संशोधित) भारत का मुख्य साइबर कानून है; यह इलेक्ट्रॉनिक अभिलेख, डिजिटल हस्ताक्षर व साइबर अपराधों से जुड़ा है।</li><li>बौद्धिक संपदा: कॉपीराइट (सृजनात्मक कार्य), पेटेंट (आविष्कार), ट्रेडमार्क (ब्रांड) और ट्रेड सीक्रेट; बिना श्रेय किसी का काम लेना साहित्यिक चोरी है।</li><li>ऑनलाइन नैतिकता: नेटिकेट, गोपनीयता का सम्मान, घृणा भाषण से बचाव और दुरुपयोग की रिपोर्ट; ओपन सोर्स सॉफ्टवेयर उसके लाइसेंस के अनुसार स्वतंत्र रूप से प्रयोग हो सकता है।</li></ul></div>
+    <div class="card terms" style="--d:2"><h3>महत्वपूर्ण शब्दावली</h3><dl><dt>डिजिटल फुटप्रिंट</dt><dd>इंटरनेट पर छोड़ी गई आपकी गतिविधि का रिकॉर्ड।</dd><dt>फिशिंग</dt><dd>पासवर्ड या पैसा लेने के लिए भेजे जाने वाले नकली संदेश।</dd><dt>मैलवेयर</dt><dd>कंप्यूटर को हानि पहुँचाने या चोरी करने वाला सॉफ्टवेयर।</dd><dt>साहित्यिक चोरी</dt><dd>किसी और का काम बिना श्रेय प्रयोग करना।</dd><dt>दो-स्तरीय प्रमाणीकरण</dt><dd>पासवर्ड के साथ दूसरा प्रमाण माँगने वाला लॉगिन।</dd></dl></div>
+  </div>
+  <div class="card tbl" style="--d:3;margin-bottom:14px">
+    <h3>झटपट तालिका<span class="cap">मैलवेयर के सामान्य प्रकार</span></h3>
+    <div class="tw"><table><thead><tr><th>प्रकार</th><th>कैसे काम करता</th></tr></thead><tbody><tr><td>वायरस</td><td>फाइल से जुड़कर उसके चलने पर फैलता</td></tr><tr><td>वर्म</td><td>नेटवर्क में स्वयं फैलता</td></tr><tr><td>ट्रोजन</td><td>उपयोगी दिखता पर पीछे का दरवाजा खोलता</td></tr><tr><td>रैनसमवेयर</td><td>फाइलें एन्क्रिप्ट कर पैसे माँगता</td></tr></tbody></table></div>
+  </div>
+  <div class="cols">
+    <div class="card qs" style="--d:4"><h3>महत्वपूर्ण प्रश्न</h3><ol><li>डिजिटल फुटप्रिंट क्या है? इसे कैसे नियंत्रित किया जा सकता है?</li><li>फिशिंग को उदाहरण सहित समझाइए।</li><li>कॉपीराइट, पेटेंट और ट्रेडमार्क में अंतर बताइए।</li><li>कोई चार साइबर सुरक्षा उपाय बताइए।</li></ol></div>
+    <div class="card mnem" style="--d:5"><h3>याद रखने की ट्रिक</h3><p class="mn">मजबूत पासवर्ड, दूसरा प्रमाण, लिंक जाँचो</p><p class="mn-note">तीन आदतें जो अधिकांश हमलों को शुरू होने से पहले रोक देती हैं।</p></div>
+  </div>
+</article>
+  <div class="empty" id="empty">इस खोज से कोई अध्याय नहीं मिला। छोटा शब्द आज़माएँ।</div>
+</main>
+
+<footer>
+  <span>कक्षा 11 कंप्यूटर विज्ञान &middot; रिवीजन शीट &middot; CBSE पाठ्यक्रम पर आधारित</span>
+  <span>ऑफलाइन रिवीजन के लिए प्रिंट करें या PDF में सेव करें</span>
+</footer>
+
+<div class="dock" id="dock">
+  <button id="dprev" aria-label="पिछला अध्याय" title="पिछला अध्याय"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+  <span class="cnt" id="cnt"><b>01</b> / 10</span>
+  <button id="dnext" aria-label="अगला अध्याय" title="अगला अध्याय"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+</div>
+<button class="totop" id="top" aria-label="ऊपर जाएँ" title="ऊपर जाएँ">
+  <svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  root.classList.add('js');
+  try{var t=localStorage.getItem('bio11-theme'); if(t){root.setAttribute('data-theme',t);} }catch(e){}
+  var themeBtn=document.getElementById('theme');
+  themeBtn.addEventListener('click',function(){
+    var next=root.getAttribute('data-theme')==='dark'?'light':'dark';
+    root.setAttribute('data-theme',next);
+    try{localStorage.setItem('bio11-theme',next);}catch(e){}
+  });
+
+  /* ---- horizontal chapter rail (the fix) ---- */
+  var rail=document.getElementById('rail'),
+      prev=document.getElementById('rprev'),
+      next=document.getElementById('rnext'),
+      prog=document.querySelector('.railprog i');
+  function railMax(){return rail.scrollWidth-rail.clientWidth;}
+  function railSync(){
+    var max=railMax();
+    prev.disabled = rail.scrollLeft<=2;
+    next.disabled = rail.scrollLeft>=max-2;
+    if(prog){ prog.style.width = (max>4 ? (rail.scrollLeft/max*100) : 100)+'%'; }
+  }
+  function step(dir){
+    var max=railMax(); if(max<=0) return;
+    rail.scrollBy({left:dir*Math.max(220,rail.clientWidth*0.72),behavior:'smooth'});
+  }
+  prev.addEventListener('click',function(){step(-1);});
+  next.addEventListener('click',function(){step(1);});
+  rail.addEventListener('scroll',railSync,{passive:true});
+  window.addEventListener('resize',railSync);
+
+  /* wheel -> horizontal, only while the rail can still move that way */
+  rail.addEventListener('wheel',function(e){
+    if(e.ctrlKey) return;
+    var d=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;
+    if(!d) return;
+    var max=railMax(); if(max<=2) return;
+    var can = d>0 ? rail.scrollLeft<max-1 : rail.scrollLeft>1;
+    if(can){ e.preventDefault(); rail.scrollLeft+=d; railSync(); }
+  },{passive:false});
+
+  /* drag to scroll with a mouse */
+  var down=false,startX=0,startL=0,moved=false;
+  rail.addEventListener('pointerdown',function(e){
+    if(e.pointerType==='touch') return;
+    down=true;moved=false;startX=e.clientX;startL=rail.scrollLeft;
+    rail.classList.add('drag');
+  });
+  rail.addEventListener('pointermove',function(e){
+    if(!down) return;
+    var dx=e.clientX-startX;
+    if(Math.abs(dx)>4) moved=true;
+    rail.scrollLeft=startL-dx;
+  });
+  function endDrag(){ if(!down) return; down=false; rail.classList.remove('drag'); }
+  rail.addEventListener('pointerup',endDrag);
+  rail.addEventListener('pointerleave',endDrag);
+  rail.addEventListener('pointercancel',endDrag);
+  rail.addEventListener('click',function(e){ if(moved){ e.preventDefault(); moved=false; } },true);
+
+  /* keyboard on the rail */
+  rail.setAttribute('tabindex','0');
+  rail.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'){e.preventDefault();step(1);}
+    if(e.key==='ArrowLeft'){e.preventDefault();step(-1);}
+  });
+
+  /* keep active chip visible */
+  function centerChip(chip){
+    if(!chip) return;
+    var target=chip.offsetLeft-(rail.clientWidth-chip.offsetWidth)/2;
+    rail.scrollTo({left:Math.max(0,Math.min(target,railMax())),behavior:'smooth'});
+  }
+
+  var chapters=[].slice.call(document.querySelectorAll('.chapter'));
+  var chips=[].slice.call(document.querySelectorAll('.chip'));
+  var tiles=[].slice.call(document.querySelectorAll('.tile'));
+
+  /* reveal */
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target);} });
+    },{rootMargin:'0px 0px -6% 0px',threshold:0.05});
+    chapters.forEach(function(c){io.observe(c);});
+    var tio=new IntersectionObserver(function(es){
+      es.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); tio.unobserve(en.target);} });
+    },{threshold:0.1});
+    tiles.forEach(function(t){tio.observe(t);});
+  } else {
+    chapters.forEach(function(c){c.classList.add('in');});
+    tiles.forEach(function(t){t.classList.add('in');});
+  }
+
+  /* scroll spy + dock counter */
+  var current=0, dock=document.getElementById('dock'), cnt=document.getElementById('cnt'),
+      dprev=document.getElementById('dprev'), dnext=document.getElementById('dnext');
+  function setActive(i){
+    if(i<0||i>=chapters.length) return;
+    current=i;
+    chips.forEach(function(c){c.classList.toggle('on', c.getAttribute('href')==='#'+chapters[i].id);});
+    var on=chips[i]; if(on) centerChip(on);
+    cnt.innerHTML='<b>'+String(i+1).padStart(2,'0')+'</b> / '+String(chapters.length).padStart(2,'0');
+    dprev.disabled=(i===0); dnext.disabled=(i===chapters.length-1);
+  }
+  function gotoChapter(i){
+    if(i<0||i>=chapters.length) return;
+    chapters[i].scrollIntoView({behavior:'smooth',block:'start'});
+  }
+  dprev.addEventListener('click',function(){gotoChapter(current-1);});
+  dnext.addEventListener('click',function(){gotoChapter(current+1);});
+
+  var ticking=false;
+  function onScroll(){
+    var y=window.scrollY||document.documentElement.scrollTop;
+    var h=document.body.scrollHeight-window.innerHeight;
+    document.getElementById('bar').style.width=(h>0?(y/h*100):0)+'%';
+    var top=document.getElementById('top');
+    if(y>620){top.classList.add('show');}else{top.classList.remove('show');}
+    var hero=document.querySelector('.hero');
+    if(hero && y>hero.offsetHeight*0.55){dock.classList.add('show');}else{dock.classList.remove('show');}
+    /* nearest chapter to the reading line */
+    var line=y+140, best=0;
+    for(var i=0;i<chapters.length;i++){
+      if(chapters[i].offsetTop<=line) best=i;
+    }
+    if(best!==current) setActive(best);
+    ticking=false;
+  }
+  window.addEventListener('scroll',function(){ if(!ticking){ticking=true;requestAnimationFrame(onScroll);} },{passive:true});
+  document.getElementById('top').addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+
+  /* counters */
+  var stats=document.querySelectorAll('.stat b');
+  function countUp(el){
+    var target=parseInt(el.textContent,10); if(isNaN(target)) return;
+    var t0=null, dur=1100;
+    function frame(ts){
+      if(!t0) t0=ts;
+      var p=Math.min(1,(ts-t0)/dur), e=1-Math.pow(1-p,3);
+      el.textContent=Math.round(target*e);
+      if(p<1) requestAnimationFrame(frame);
+    }
+    el.textContent='0'; requestAnimationFrame(frame);
+  }
+  var heroSeen=false;
+  if('IntersectionObserver' in window){
+    var hio=new IntersectionObserver(function(es){
+      es.forEach(function(en){ if(en.isIntersecting && !heroSeen){ heroSeen=true; stats.forEach(countUp); hio.disconnect(); } });
+    },{threshold:0.4});
+    hio.observe(document.querySelector('.hero'));
+  }
+
+  /* search */
+  var q=document.getElementById('q'), empty=document.getElementById('empty');
+  function norm(s){return (s||'').toLowerCase();}
+  function filter(){
+    var v=norm(q.value.trim()), shown=0;
+    chapters.forEach(function(c){
+      var hit=!v||norm(c.textContent).indexOf(v)>-1;
+      c.style.display=hit?'':'none';
+      if(hit){shown++;c.classList.add('in');}
+    });
+    chips.forEach(function(c){ c.style.display=(!v||norm(c.textContent).indexOf(v)>-1)?'':'none'; });
+    tiles.forEach(function(t){ t.style.display=(!v||norm(t.textContent).indexOf(v)>-1)?'':'none'; });
+    empty.classList.toggle('show', shown===0);
+    railSync();
+  }
+  q.addEventListener('input',filter);
+  document.addEventListener('keydown',function(e){
+    if(e.key==='/'&&document.activeElement!==q){e.preventDefault();q.focus();}
+    if(e.key==='Escape'&&document.activeElement===q){q.value='';filter();q.blur();}
+  });
+
+  setActive(0);
+  railSync();
+  onScroll();
+})();
+</script>
+</body>
+</html>

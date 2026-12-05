@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>कक्षा 11 कंप्यूटर विज्ञान - सूत्र एवं समीकरण पत्रक</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:ital@0;1&family=Mukta:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+:root{
+  --bg:#f6f7f8;
+  --bg2:#e6e9ec;
+  --surface:#ffffff;
+  --surface2:#eef1f3;
+  --ink:#14181c;
+  --dim:#4f5a63;
+  --line:rgba(20,24,28,.13);
+  --clay:#1f4d5c;
+  --clay-dim:#e2edf0;
+  --sage:#7a3b8f;
+  --sage-dim:#f0e6f4;
+  --ochre:#a86a12;
+  --ochre-dim:#f9eedb;
+  --serif:'Tiro Devanagari Hindi', Georgia, serif;
+  --sans:'Mukta', 'Nirmala UI', sans-serif;
+  --mono:'JetBrains Mono', ui-monospace, monospace;
+}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.64;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+
+.hero{padding:58px 0 30px;border-bottom:1px solid var(--line)}
+.eyebrow{font-family:var(--mono);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ochre);margin:0 0 12px}
+h1{font-family:var(--serif);font-weight:600;font-size:clamp(1.8rem,4.5vw,2.85rem);line-height:1.18;margin:0 0 14px;letter-spacing:-.015em}
+h1 em{font-style:italic;color:var(--clay)}
+.lead{font-size:1rem;color:var(--dim);max-width:66ch;margin:0 0 22px}
+.meta{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-family:var(--mono);font-size:.7rem;letter-spacing:.02em;padding:6px 12px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--dim)}
+.chip b{color:var(--ink);font-weight:600}
+
+nav.toc{position:sticky;top:0;z-index:30;background:rgba(246,247,248,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.toc .wrap{display:flex;gap:4px;overflow-x:auto;padding:9px 24px;scrollbar-width:thin}
+nav.toc a{flex:0 0 auto;font-family:var(--mono);font-size:.74rem;text-decoration:none;color:var(--dim);padding:6px 9px;border-radius:6px;white-space:nowrap;border:1px solid transparent}
+nav.toc a:hover{background:var(--surface);color:var(--ink);border-color:var(--line)}
+nav.toc a b{color:var(--clay);margin-right:6px;font-weight:500}
+
+.chapter{padding:48px 0 10px;scroll-margin-top:58px;border-bottom:1px solid var(--line)}
+.chapter:last-of-type{border-bottom:0}
+.chead{display:flex;gap:16px;align-items:flex-start;margin-bottom:10px}
+.cnum{font-family:var(--mono);font-size:.72rem;font-weight:500;line-height:1.7;color:#fff;background:var(--clay);border-radius:4px;padding:2px 7px;flex:0 0 auto;margin-top:8px}
+.chead h2{font-family:var(--serif);font-weight:600;font-size:clamp(1.18rem,2.4vw,1.62rem);margin:0 0 6px;line-height:1.3}
+.chead p{margin:0;color:var(--dim);font-size:.9rem}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 22px}
+.tag{font-family:var(--mono);font-size:.64rem;letter-spacing:.06em;text-transform:uppercase;padding:4px 9px;border-radius:4px;background:var(--ochre-dim);color:var(--ochre);border:1px solid rgba(168,106,18,.22)}
+.tag--clay{background:var(--clay-dim);color:var(--clay);border-color:rgba(31,77,92,.22)}
+.tag--ochre{background:var(--sage-dim);color:var(--sage);border-color:rgba(122,59,143,.22)}
+
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px 18px;min-width:0}
+.card--wide{grid-column:1/-1}
+.card h3{font-family:var(--mono);font-size:.67rem;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin:0 0 12px;display:flex;align-items:center;gap:8px;font-weight:500}
+.card h3::before{content:"";width:6px;height:6px;border-radius:1px;background:var(--clay);flex:0 0 auto}
+.card--sage h3::before{background:var(--sage)}
+.card--ochre h3::before{background:var(--ochre)}
+ul{margin:0;padding-left:1.05em}
+li{margin:0 0 6px}
+li:last-child{margin-bottom:0}
+li::marker{color:var(--sage)}
+.card b{font-weight:600}
+
+.t{width:100%;border-collapse:collapse;font-size:.86rem;margin:0}
+.t th{font-family:var(--mono);font-size:.62rem;letter-spacing:.07em;text-transform:uppercase;color:var(--dim);text-align:left;padding:0 8px 6px;border-bottom:1px solid var(--line);font-weight:500;vertical-align:bottom}
+.t td{padding:7px 8px;border-bottom:1px dashed var(--line);vertical-align:top;overflow-wrap:break-word}
+.t tr:last-child td{border-bottom:0}
+.t th:first-child,.t td:first-child{padding-left:0}
+.t th:last-child,.t td:last-child{padding-right:0}
+
+.f{font-family:var(--mono);font-size:.81rem;line-height:1.76;background:#eef2f4;border:1px solid var(--line);border-left:3px solid var(--clay);padding:8px 11px;border-radius:0 6px 6px 0;margin:0 0 8px;overflow-wrap:anywhere}
+.f:last-child{margin-bottom:0}
+.f b{color:var(--clay);font-weight:600}
+.f sup{font-size:.72em}
+.f sub{font-size:.72em}
+
+.trap{background:var(--sage-dim);border:1px solid rgba(122,59,143,.22);border-radius:10px;padding:14px 18px 16px}
+.trap strong{font-family:var(--mono);font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;color:var(--sage);display:block;margin-bottom:9px;font-weight:500}
+.trap li::marker{color:var(--sage)}
+
+footer{padding:40px 0 70px;color:var(--dim);font-size:.84rem}
+footer p{margin:0;max-width:84ch}
+
+@media (max-width:820px){
+  .grid{grid-template-columns:1fr}
+  .cnum{font-size:.64rem;padding:2px 5px}
+  .chead{gap:11px}
+  .hero{padding:38px 0 24px}
+}
+@media print{
+  body{background:#fff}
+  nav.toc{display:none}
+  .chapter{break-before:page;padding-top:0;border-bottom:0}
+  .card,.trap{break-inside:avoid}
+  .hero{padding-top:0}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">सीबीएसई &middot; कक्षा 11 &middot; कंप्यूटर विज्ञान (083) &middot; सूत्र-पत्रक</p>
+    <h1>सूत्र एवं समीकरण<br><em>संख्या पद्धति से SQL तक</em></h1>
+    <p class="lead">हर सूत्र एक पंक्ति में &mdash; द्विआधारी रूपांतरण, ऑपरेटर क्रम, स्लाइसिंग, लूप का गणित, जटिलता और SQL क्वेरी का ढाँचा।</p>
+    <div class="meta">
+      <span class="chip">सिद्धांत &middot; <b>70</b></span>
+      <span class="chip">प्रायोगिक &middot; <b>30</b></span>
+      <span class="chip">4 इकाइयाँ</span>
+    </div>
+  </div>
+</header>
+
+<nav class="toc"><div class="wrap"><a href="#ch1"><b>1</b>मेमोरी के आँकड़े</a>
+<a href="#ch2"><b>2</b>संख्या पद्धति</a>
+<a href="#ch3"><b>3</b>एन्कोडिंग</a>
+<a href="#ch4"><b>4</b>द्विआधारी अंकगणित</a>
+<a href="#ch5"><b>5</b>Python डेटा टाइप</a>
+<a href="#ch6"><b>6</b>ऑपरेटर प्राथमिकता</a>
+<a href="#ch7"><b>7</b>स्ट्रिंग स्लाइसिंग</a>
+<a href="#ch8"><b>8</b>सूची के सूत्र</a>
+<a href="#ch9"><b>9</b>टपल व डिक्शनरी</a>
+<a href="#ch10"><b>10</b>फ्लो ऑफ कंट्रोल</a>
+<a href="#ch11"><b>11</b>फंक्शन</a>
+<a href="#ch12"><b>12</b>खोज व क्रम</a>
+<a href="#ch13"><b>13</b>नेटवर्क व SQL</a>
+<a href="#ch14"><b>14</b>एक नज़र में</a></div></nav>
+<main>
+
+<section class="chapter" id="ch1">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">1</div><div>
+      <h2>मेमोरी के आँकड़े</h2>
+      <p>इकाई 1 &middot; कंप्यूटर सिस्टम</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">1 बाइट = 8 बिट</span><span class="tag">1024</span><span class="tag tag--ochre">Hz</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>इकाइयों का सूत्र</h3>
+        <div class="f"><b>1 बाइट = 8 बिट</b> &nbsp;|&nbsp; <b>1 निबल = 4 बिट</b></div>
+        <div class="f"><b>1 KB = 1024 B</b> &rarr; MB &rarr; GB &rarr; TB &rarr; PB (हर बार &times;1024)</div>
+        <div class="f"><b>n बिट से = 2<sup>n</sup> अलग मान</b></div>
+        <div class="f">1 GHz = 10⁹ चक्र प्रति सेकंड</div>
+      </div>
+
+      <div class="card card--sage">
+        <h3>उदाहरण</h3>
+        <div class="f">2 GB = 2 &times; 1024 MB = <b>2048 MB</b></div>
+        <div class="f">8 बिट &rarr; 2⁸ = <b>256 मान</b></div>
+        <div class="f">4 बिट &rarr; 2⁴ = 16 मान (0&ndash;15)</div>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>प्रकार</h3>
+        <ul>
+          <li>प्राथमिक: RAM, ROM</li>
+          <li>द्वितीयक: HDD, SSD, पेन ड्राइव</li>
+          <li>कैश सबसे तेज़, सबसे महँगी</li>
+        </ul>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>सावधानी</strong>
+        <ul>
+          <li>1024 से गुणा, 1000 से नहीं (बाइनरी इकाई)।</li>
+          <li>RAM अस्थिर (volatile), ROM स्थिर।</li>
+          <li>बिट और बाइट में भ्रम न करें।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch2">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">2</div><div>
+      <h2>संख्या पद्धति के सूत्र</h2>
+      <p>दशमलव से द्विआधारी तक</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">÷2 विधि</span><span class="tag">स्थानीय मान</span><span class="tag tag--ochre">8-4-2-1</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>चार रूपांतरण</h3>
+        <div class="f"><b>दशमलव &rarr; द्विआधारी: 2 से बार-बार भाग, शेष नीचे से ऊपर</b></div>
+        <div class="f"><b>द्विआधारी &rarr; दशमलव: &Sigma; अंक &times; 2<sup>स्थान</sup></b></div>
+        <div class="f"><b>द्विआधारी &rarr; अष्टक: 3 बिट का समूह</b></div>
+        <div class="f"><b>द्विआधारी &rarr; षोडश: 4 बिट का समूह</b></div>
+      </div>
+
+      <div class="card card--sage">
+        <h3>उदाहरण</h3>
+        <div class="f">13 &rarr; 1101 (13 = 8+4+1)</div>
+        <div class="f">1011 &rarr; 8+0+2+1 = <b>11</b></div>
+        <div class="f">1101 1010 &rarr; 3-3-4 समूह &rarr; अष्टक 332, षोडश DA</div>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>स्थानीय मान</h3>
+        <div class="f">2<sup>0</sup>=1, 2<sup>1</sup>=2, 2<sup>2</sup>=4, 2<sup>3</sup>=8</div>
+        <div class="f">2<sup>4</sup>=16, 2<sup>5</sup>=32, 2<sup>6</sup>=64, 2<sup>7</sup>=128</div>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>सावधानी</strong>
+        <ul>
+          <li>शेष को नीचे से ऊपर पढ़ें, ऊपर से नीचे नहीं।</li>
+          <li>अष्टक में 3 बिट, षोडश में 4 बिट।</li>
+          <li>षोडश में 10&ndash;15 = A&ndash;F।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch3">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">3</div><div>
+      <h2>एन्कोडिंग के आँकड़े</h2>
+      <p>ASCII, ISCII, Unicode</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">ASCII 128</span><span class="tag">Unicode</span><span class="tag tag--ochre">UTF-8</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>मुख्य सूत्र</h3>
+        <div class="f"><b>ASCII = 7 बिट, 128 कोड</b> (0&ndash;127)</div>
+        <div class="f"><b>विस्तारित ASCII = 8 बिट, 256 कोड</b></div>
+        <div class="f"><b>ISCII = 8 बिट, भारतीय भाषाओं के लिए</b></div>
+        <div class="f"><b>Unicode = 16+ बिट</b>, दुनिया की सभी लिपियाँ</div>
+        <div class="f">UTF-8 = 1 से 4 बाइट, परिवर्तनीय लंबाई</div>
+      </div>
+
+      <div class="card card--sage">
+        <h3>याद रखने योग्य कोड</h3>
+        <table class="t">
+          <tr><th>अक्षर</th><th>ASCII</th></tr>
+          <tr><td>'A'</td><td>65</td></tr>
+          <tr><td>'a'</td><td>97</td></tr>
+          <tr><td>'0'</td><td>48</td></tr>
+          <tr><td>स्पेस</td><td>32</td></tr>
+        </table>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>उदाहरण</h3>
+        <div class="f">'A' + 32 = 'a' (65 &rarr; 97)</div>
+        <div class="f">'0' + 9 = '9' (48 &rarr; 57)</div>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>सावधानी</strong>
+        <ul>
+          <li>ASCII 7 बिट का है, 8 का नहीं।</li>
+          <li>'A' और 'a' के कोड अलग हैं।</li>
+          <li>Unicode में हर लिपि के लिए ब्लॉक है।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch4">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">4</div><div>
+      <h2>द्विआधारी अंकगणित</h2>
+      <p>1's और 2's complement</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">2's complement</span><span class="tag">चिह्न बिट</span><span class="tag tag--ochre">परिसीमा</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>तीन सूत्र</h3>
+        <div class="f"><b>1's complement = सभी बिट उलटें</b> (0&rarr;1, 1&rarr;0)</div>
+        <div class="f"><b>2's complement = 1's complement + 1</b></div>
+        <div class="f"><b>n बिट में परिसीमा = &minus;2<sup>n&minus;1</sup> से 2<sup>n&minus;1</sup> &minus; 1</b></div>
+        <div class="f">8 बिट में &rarr; &minus;128 से +127</div>
+      </div>
+
+      <div class="card card--sage">
+        <h3>उदाहरण</h3>
+        <div class="f">+5 = 00000101 &rarr; &minus;5 = 11111010 + 1 = <b>11111011</b></div>
+        <div class="f">8 बिट में 2⁸ = 256 मान</div>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>नियम</h3>
+        <ul>
+          <li>सबसे बाईं बिट = चिह्न (0 धन, 1 ऋण)</li>
+          <li>घटाना = ऋणात्मक का 2's complement जोड़ना</li>
+          <li>अतिप्रवाह (overflow) जाँचें</li>
+        </ul>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>सावधानी</strong>
+        <ul>
+          <li>2's complement में 1 जोड़ना न भूलें।</li>
+          <li>बिट संख्या समान रखें।</li>
+          <li>परिसीमा 2<sup>n</sup> नहीं, 2<sup>n&minus;1</sup> से बनती है।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch5">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">5</div><div>
+      <h2>Python डेटा टाइप</h2>
+      <p>प्रकार और रूपांतरण</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">int</span><span class="tag">float</span><span class="tag tag--ochre">str</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>पाँच प्रकार</h3>
+        <div class="f"><b>int</b> &mdash; पूर्णांक (कोई सीमा नहीं)</div>
+        <div class="f"><b>float</b> &mdash; दशमलव (डबल परिशुद्धता)</div>
+        <div class="f"><b>str</b> &mdash; अक्षर श्रेणी (अपरिवर्तनीय)</div>
+        <div class="f"><b>bool</b> &mdash; True / False</div>
+        <div class="f"><b>None</b> &mdash; रिक्त मान</div>
+      </div>
+
+      <div class="card card--sage">
+        <h3>रूपांतरण</h3>
+        <div class="f">int("25") &rarr; 25 &nbsp;|&nbsp; int(3.9) &rarr; <b>3</b> (कटता है)</div>
+        <div class="f">float("2.5") &rarr; 2.5 &nbsp;|&nbsp; str(25) &rarr; "25"</div>
+        <div class="f">round(3.567, 2) &rarr; <b>3.57</b></div>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>उदाहरण</h3>
+        <div class="f">type(10/2) &rarr; <b>float</b> (भाग सदैव float)</div>
+        <div class="f">10//3 &rarr; 3 &nbsp;|&nbsp; 10%3 &rarr; 1</div>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>सावधानी</strong>
+        <ul>
+          <li>int() दशमलव काटता है, round नहीं करता।</li>
+          <li>/ सदैव float देता है, // पूर्णांक।</li>
+          <li>str अपरिवर्तनीय &mdash; सीधे बदल नहीं सकते।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch6">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">6</div><div>
+      <h2>ऑपरेटर प्राथमिकता</h2>
+      <p>क्रम ही उत्तर तय करता है</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">**</span><span class="tag">* / // %</span><span class="tag tag--ochre">+ &minus;</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>क्रम का सूत्र</h3>
+        <div class="f"><b>1. ** (घात) &rarr; 2. *, /, //, % &rarr; 3. +, &minus;</b></div>
+        <div class="f"><b>4. तुलना (&lt;, &gt;, ==) &rarr; 5. not &rarr; 6. and &rarr; 7. or</b></div>
+        <div class="f">कोष्ठक सबसे पहले</div>
+        <div class="f">समान प्राथमिकता &rarr; बाएँ से दाएँ</div>
+      </div>
+
+      <div class="card card--sage">
+        <h3>उदाहरण</h3>
+        <div class="f">2 + 3 * 4 = <b>14</b></div>
+        <div class="f">(2 + 3) * 4 = <b>20</b></div>
+        <div class="f">2 ** 3 ** 2 = <b>512</b> (दाएँ से)</div>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>संक्षिप्त रूप</h3>
+        <div class="f">x += 5 &rarr; x = x + 5</div>
+        <div class="f">x //= 2 &rarr; x = x // 2</div>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>सावधानी</strong>
+        <ul>
+          <li>** दाएँ से बाएँ लागू होता है।</li>
+          <li>and, or से पहले आता है।</li>
+          <li>== तुलना, = असाइनमेंट।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch7">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">7</div><div>
+      <h2>स्ट्रिंग स्लाइसिंग</h2>
+      <p>s[start:stop:step]</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">0 से</span><span class="tag">&minus;1 अंत</span><span class="tag tag--ochre">stop शामिल नहीं</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>तीन सूत्र</h3>
+        <div class="f"><b>s[start : stop : step]</b> &mdash; stop शामिल नहीं</div>
+        <div class="f"><b>अंतिम अक्षर का ऋणात्मक सूचकांक = &minus;1</b></div>
+        <div class="f"><b>लंबाई = len(s)</b> &nbsp;|&nbsp; सूचकांक 0 से len&minus;1</div>
+        <div class="f">s[::-1] &rarr; उलटा स्ट्रिंग</div>
+      </div>
+
+      <div class="card card--sage">
+        <h3>उदाहरण</h3>
+        <div class="f">s = "PYTHON" &rarr; s[0:3] = <b>"PYT"</b></div>
+        <div class="f">s[&minus;3:] = <b>"HON"</b></div>
+        <div class="f">s[::2] = <b>"PTO"</b></div>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>फंक्शन</h3>
+        <div class="f">upper(), lower(), strip()</div>
+        <div class="f">split(), join(), replace()</div>
+        <div class="f">find(), count(), in</div>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>सावधानी</strong>
+        <ul>
+          <li>stop सूचकांक शामिल नहीं होता।</li>
+          <li>स्ट्रिंग अपरिवर्तनीय &mdash; s[0]="X" गलत है।</li>
+          <li>ऋणात्मक सूचकांक &minus;1 से शुरू होता है।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch8">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">8</div><div>
+      <h2>सूची के सूत्र</h2>
+      <p>सूचकांक, कटान, जोड़</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">append</span><span class="tag">slice</span><span class="tag tag--ochre">copy</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>मुख्य सूत्र</h3>
+        <div class="f"><b>L[i] = i-वाँ तत्व</b> (0 से len&minus;1)</div>
+        <div class="f"><b>L[a:b] = a से b&minus;1 तक कटान</b></div>
+        <div class="f"><b>len(L), sum(L), max(L), min(L)</b></div>
+        <div class="f">L1 + L2 &rarr; जोड़; L * 2 &rarr; दोहराव</div>
+      </div>
+
+      <div class="card card--sage">
+        <h3>उदाहरण</h3>
+        <div class="f">L = [10, 20, 30, 40] &rarr; L[1:3] = <b>[20, 30]</b></div>
+        <div class="f">L[&minus;1] = 40 &nbsp;|&nbsp; sum(L) = 100</div>
+        <div class="f">L.append(50) &rarr; अंत में जुड़ा</div>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>फंक्शन का काम</h3>
+        <ul>
+          <li>append / extend / insert &mdash; जोड़ना</li>
+          <li>remove / pop / clear &mdash; हटाना</li>
+          <li>sort / reverse / index / count</li>
+        </ul>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>सावधानी</strong>
+        <ul>
+          <li>सूची परिवर्तनीय (mutable) है।</li>
+          <li>L2 = L1 से कॉपी नहीं बनती &mdash; copy() लें।</li>
+          <li>pop() अंतिम तत्व हटाता है और लौटाता है।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch9">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">9</div><div>
+      <h2>टपल व डिक्शनरी</h2>
+      <p>अपरिवर्तनीय और कुंजी-मान</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">( ) टपल</span><span class="tag">{ } डिक्शनरी</span><span class="tag tag--ochre">key:value</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>मुख्य सूत्र</h3>
+        <div class="f"><b>टपल = ( ) &mdash; अपरिवर्तनीय</b></div>
+        <div class="f"><b>डिक्शनरी = { key : value }</b></div>
+        <div class="f"><b>D[key] &rarr; मान; key in D &rarr; जाँच</b></div>
+        <div class="f">D.keys(), D.values(), D.items()</div>
+      </div>
+
+      <div class="card card--sage">
+        <h3>उदाहरण</h3>
+        <div class="f">t = (1, 2, 3) &rarr; t[0] = 1, बदल नहीं सकते</div>
+        <div class="f">D = {"a": 1} &rarr; D["a"] = <b>1</b></div>
+        <div class="f">len(D) = कुंजियों की संख्या</div>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>तुलना</h3>
+        <table class="t">
+          <tr><th>पहलू</th><th>टपल</th><th>डिक्शनरी</th></tr>
+          <tr><td>कोष्ठक</td><td>( )</td><td>{ }</td></tr>
+          <tr><td>क्रम</td><td>सूचकांक</td><td>कुंजी</td></tr>
+          <tr><td>परिवर्तन</td><td>नहीं</td><td>हाँ</td></tr>
+        </table>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>सावधानी</strong>
+        <ul>
+          <li>टपल में बदलाव नहीं हो सकता।</li>
+          <li>डिक्शनरी में कुंजी अद्वितीय होती है।</li>
+          <li>गलत कुंजी पर KeyError आता है।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch10">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">10</div><div>
+      <h2>फ्लो ऑफ कंट्रोल</h2>
+      <p>range() का गणित</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">if-elif</span><span class="tag">for</span><span class="tag tag--ochre">while</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>मुख्य सूत्र</h3>
+        <div class="f"><b>range(start, stop, step)</b> &mdash; stop शामिल नहीं</div>
+        <div class="f"><b>चक्रों की संख्या = (stop &minus; start) &divide; step</b> (पूर्णांक ऊपर)</div>
+        <div class="f"><b>while</b> = शर्त सत्य रहने तक</div>
+        <div class="f">break = बाहर; continue = अगला चक्र</div>
+      </div>
+
+      <div class="card card--sage">
+        <h3>उदाहरण</h3>
+        <div class="f">range(1, 6) &rarr; 1,2,3,4,5 &mdash; <b>5 चक्र</b></div>
+        <div class="f">range(0, 10, 2) &rarr; 0,2,4,6,8 &mdash; <b>5 चक्र</b></div>
+        <div class="f">range(5, 0, &minus;1) &rarr; 5,4,3,2,1</div>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>संरचना</h3>
+        <ul>
+          <li>if / elif / else &mdash; एक ही श्रृंखला</li>
+          <li>for &mdash; जब चक्र संख्या ज्ञात</li>
+          <li>while &mdash; जब शर्त पर निर्भर</li>
+        </ul>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>सावधानी</strong>
+        <ul>
+          <li>range का stop शामिल नहीं होता।</li>
+          <li>while में शर्त अपडेट करें, वरना अनंत लूप।</li>
+          <li>इंडेंटेशन अनिवार्य है।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch11">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">11</div><div>
+      <h2>फंक्शन के नियम</h2>
+      <p>स्कोप और रिटर्न</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">def</span><span class="tag">return</span><span class="tag tag--ochre">local-global</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>तीन सूत्र</h3>
+        <div class="f"><b>def नाम(पैरामीटर): &rarr; ब्लॉक</b></div>
+        <div class="f"><b>return मान</b> &mdash; न हो तो None लौटता है</div>
+        <div class="f"><b>local स्कोप</b> = फंक्शन के अंदर; <b>global</b> = बाहर</div>
+        <div class="f">डिफ़ॉल्ट पैरामीटर सबसे अंत में</div>
+      </div>
+
+      <div class="card card--sage">
+        <h3>उदाहरण</h3>
+        <div class="f">def add(a, b): return a + b</div>
+        <div class="f">add(2, 3) &rarr; <b>5</b></div>
+        <div class="f">बिना return &rarr; परिणाम None</div>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>प्रकार</h3>
+        <ul>
+          <li>अंतर्निहित: len(), print()</li>
+          <li>उपयोगकर्ता-निर्मित: def से</li>
+          <li>मॉड्यूल: import math</li>
+        </ul>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>सावधानी</strong>
+        <ul>
+          <li>return के बाद का कोड नहीं चलता।</li>
+          <li>local चर बाहर उपलब्ध नहीं।</li>
+          <li>print और return एक नहीं।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch12">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">12</div><div>
+      <h2>खोज व क्रम के सूत्र</h2>
+      <p>जटिलता की गिनती</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">O(n)</span><span class="tag">O(log n)</span><span class="tag tag--ochre">O(n&sup2;)</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>मुख्य सूत्र</h3>
+        <div class="f"><b>रेखीय खोज = O(n)</b> &mdash; एक-एक जाँच</div>
+        <div class="f"><b>द्विआधारी खोज = O(log₂ n)</b> &mdash; केवल क्रमबद्ध सूची</div>
+        <div class="f"><b>बबल/सिलेक्शन सॉर्ट = O(n&sup2;)</b></div>
+        <div class="f"><b>द्विआधारी खोज में चरण = log₂ n</b></div>
+      </div>
+
+      <div class="card card--sage">
+        <h3>उदाहरण</h3>
+        <div class="f">1024 तत्वों में द्विआधारी &rarr; log₂1024 = <b>10 चरण</b></div>
+        <div class="f">रेखीय में अधिकतम <b>1024 चरण</b></div>
+        <div class="f">100 तत्वों का बबल सॉर्ट &asymp; 10,000 तुलना</div>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>शर्त</h3>
+        <ul>
+          <li>द्विआधारी खोज = क्रमबद्ध डेटा</li>
+          <li>mid = (low + high) // 2</li>
+          <li>रेखीय खोज किसी भी क्रम में</li>
+        </ul>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>सावधानी</strong>
+        <ul>
+          <li>log का आधार 2 है।</li>
+          <li>द्विआधारी खोज बिना क्रम के गलत परिणाम देती है।</li>
+          <li>O(n&sup2;) में n दुगुना &rarr; समय चौगुना।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch13">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">13</div><div>
+      <h2>नेटवर्क व SQL</h2>
+      <p>इकाई 2 व 3</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">IP</span><span class="tag">टोपोलॉजी</span><span class="tag tag--ochre">SELECT</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>नेटवर्क के आँकड़े</h3>
+        <div class="f"><b>LAN &lt; MAN &lt; WAN</b> (भौगोलिक विस्तार)</div>
+        <div class="f"><b>IPv4 = 32 बिट</b>, IPv6 = <b>128 बिट</b></div>
+        <div class="f">टोपोलॉजी: स्टार, बस, रिंग, मेश, ट्री</div>
+        <div class="f">प्रोटोकॉल: TCP/IP, HTTP, FTP, SMTP</div>
+      </div>
+
+      <div class="card card--sage">
+        <h3>SQL का ढाँचा</h3>
+        <div class="f"><b>SELECT कॉलम FROM टेबल WHERE शर्त;</b></div>
+        <div class="f">ORDER BY कॉलम; GROUP BY कॉलम;</div>
+        <div class="f">DISTINCT = दोहराव हटाओ</div>
+        <div class="f">WHERE में AND, OR, BETWEEN, LIKE, IN</div>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>कुंजियाँ</h3>
+        <ul>
+          <li>प्राथमिक कुंजी &mdash; अद्वितीय, NULL नहीं</li>
+          <li>विदेशी कुंजी &mdash; दूसरी टेबल से जोड़</li>
+          <li>DDL बनाता, DML बदलता</li>
+        </ul>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>सावधानी</strong>
+        <ul>
+          <li>SELECT * = सभी कॉलम।</li>
+          <li>WHERE समूह से पहले, HAVING बाद में।</li>
+          <li>IPv4 32 बिट, 128 नहीं।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch14">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">14</div><div>
+      <h2>एक नज़र में &mdash; सभी सूत्र</h2>
+      <p>अंतिम पाँच मिनट</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">सूत्र</span><span class="tag">आँकड़े</span><span class="tag tag--ochre">जाँच</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>दस अनिवार्य सूत्र</h3>
+        <div class="f">1 बाइट = 8 बिट &nbsp;|&nbsp; 1 KB = 1024 B</div>
+        <div class="f">n बिट &rarr; 2<sup>n</sup> मान &nbsp;|&nbsp; 8 बिट &rarr; &minus;128 से +127</div>
+        <div class="f">द्विआधारी &rarr; अष्टक 3 बिट, षोडश 4 बिट</div>
+        <div class="f">2's complement = 1's + 1</div>
+        <div class="f">s[start:stop:step] &mdash; stop शामिल नहीं</div>
+        <div class="f">range(start, stop, step)</div>
+        <div class="f">द्विआधारी खोज = O(log₂n)</div>
+        <div class="f">SELECT ... FROM ... WHERE ...</div>
+      </div>
+
+      <div class="card card--sage">
+        <h3>अंकों का ढाँचा</h3>
+        <table class="t">
+          <tr><th>इकाई</th><th>अंक</th></tr>
+          <tr><td>प्रोग्रामिंग</td><td>~40</td></tr>
+          <tr><td>नेटवर्क</td><td>~15</td></tr>
+          <tr><td>डेटाबेस</td><td>~15</td></tr>
+          <tr><td>प्रायोगिक</td><td>30</td></tr>
+        </table>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>सावधानी</strong>
+        <ul>
+          <li>कोड में इंडेंटेशन और कोलन (: ) अनिवार्य।</li>
+          <li>आउटपुट प्रश्न में हर पंक्ति अलग लिखें।</li>
+          <li>SQL में अर्धविराम (;) लगाएँ।</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>सीबीएसई कक्षा 11 कंप्यूटर विज्ञान (083), सत्र 2026-27 के लिए सूत्र-पत्रक: मेमोरी इकाइयाँ, संख्या पद्धति, एन्कोडिंग, द्विआधारी अंकगणित, Python डेटा टाइप, ऑपरेटर प्राथमिकता, स्ट्रिंग स्लाइसिंग, सूची-टपल-डिक्शनरी, फ्लो ऑफ कंट्रोल, फंक्शन, खोज-क्रम की जटिलता, नेटवर्क तथा SQL।</p>
+  </div>
+</footer>
+
+</main>
+</body>
+</html>

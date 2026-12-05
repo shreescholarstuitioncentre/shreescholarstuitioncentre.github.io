@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Class 11 Computer Science - Formula and Equation Sheet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Karla:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+:root{
+  --bg:#f6f7f8;
+  --bg2:#e6e9ec;
+  --surface:#ffffff;
+  --surface2:#eef1f3;
+  --ink:#14181c;
+  --dim:#4f5a63;
+  --line:rgba(20,24,28,.13);
+  --clay:#1f4d5c;
+  --clay-dim:#e2edf0;
+  --sage:#7a3b8f;
+  --sage-dim:#f0e6f4;
+  --ochre:#a86a12;
+  --ochre-dim:#f9eedb;
+  --serif:'Space Grotesk', Georgia, serif;
+  --sans:'Karla', 'Segoe UI', sans-serif;
+  --mono:'JetBrains Mono', ui-monospace, monospace;
+}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.64;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+
+.hero{padding:58px 0 30px;border-bottom:1px solid var(--line)}
+.eyebrow{font-family:var(--mono);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ochre);margin:0 0 12px}
+h1{font-family:var(--serif);font-weight:600;font-size:clamp(1.8rem,4.5vw,2.85rem);line-height:1.18;margin:0 0 14px;letter-spacing:-.015em}
+h1 em{font-style:italic;color:var(--clay)}
+.lead{font-size:1rem;color:var(--dim);max-width:66ch;margin:0 0 22px}
+.meta{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-family:var(--mono);font-size:.7rem;letter-spacing:.02em;padding:6px 12px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--dim)}
+.chip b{color:var(--ink);font-weight:600}
+
+nav.toc{position:sticky;top:0;z-index:30;background:rgba(246,247,248,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.toc .wrap{display:flex;gap:4px;overflow-x:auto;padding:9px 24px;scrollbar-width:thin}
+nav.toc a{flex:0 0 auto;font-family:var(--mono);font-size:.74rem;text-decoration:none;color:var(--dim);padding:6px 9px;border-radius:6px;white-space:nowrap;border:1px solid transparent}
+nav.toc a:hover{background:var(--surface);color:var(--ink);border-color:var(--line)}
+nav.toc a b{color:var(--clay);margin-right:6px;font-weight:500}
+
+.chapter{padding:48px 0 10px;scroll-margin-top:58px;border-bottom:1px solid var(--line)}
+.chapter:last-of-type{border-bottom:0}
+.chead{display:flex;gap:16px;align-items:flex-start;margin-bottom:10px}
+.cnum{font-family:var(--mono);font-size:.72rem;font-weight:500;line-height:1.7;color:#fff;background:var(--clay);border-radius:4px;padding:2px 7px;flex:0 0 auto;margin-top:8px}
+.chead h2{font-family:var(--serif);font-weight:600;font-size:clamp(1.18rem,2.4vw,1.62rem);margin:0 0 6px;line-height:1.3}
+.chead p{margin:0;color:var(--dim);font-size:.9rem}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 22px}
+.tag{font-family:var(--mono);font-size:.64rem;letter-spacing:.06em;text-transform:uppercase;padding:4px 9px;border-radius:4px;background:var(--ochre-dim);color:var(--ochre);border:1px solid rgba(168,106,18,.22)}
+.tag--clay{background:var(--clay-dim);color:var(--clay);border-color:rgba(31,77,92,.22)}
+.tag--ochre{background:var(--sage-dim);color:var(--sage);border-color:rgba(122,59,143,.22)}
+
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px 18px;min-width:0}
+.card--wide{grid-column:1/-1}
+.card h3{font-family:var(--mono);font-size:.67rem;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin:0 0 12px;display:flex;align-items:center;gap:8px;font-weight:500}
+.card h3::before{content:"";width:6px;height:6px;border-radius:1px;background:var(--clay);flex:0 0 auto}
+.card--sage h3::before{background:var(--sage)}
+.card--ochre h3::before{background:var(--ochre)}
+ul{margin:0;padding-left:1.05em}
+li{margin:0 0 6px}
+li:last-child{margin-bottom:0}
+li::marker{color:var(--sage)}
+.card b{font-weight:600}
+
+.t{width:100%;border-collapse:collapse;font-size:.86rem;margin:0}
+.t th{font-family:var(--mono);font-size:.62rem;letter-spacing:.07em;text-transform:uppercase;color:var(--dim);text-align:left;padding:0 8px 6px;border-bottom:1px solid var(--line);font-weight:500;vertical-align:bottom}
+.t td{padding:7px 8px;border-bottom:1px dashed var(--line);vertical-align:top;overflow-wrap:break-word}
+.t tr:last-child td{border-bottom:0}
+.t th:first-child,.t td:first-child{padding-left:0}
+.t th:last-child,.t td:last-child{padding-right:0}
+
+.f{font-family:var(--mono);font-size:.81rem;line-height:1.76;background:#eef2f4;border:1px solid var(--line);border-left:3px solid var(--clay);padding:8px 11px;border-radius:0 6px 6px 0;margin:0 0 8px;overflow-wrap:anywhere}
+.f:last-child{margin-bottom:0}
+.f b{color:var(--clay);font-weight:600}
+.f sup{font-size:.72em}
+.f sub{font-size:.72em}
+
+.trap{background:var(--sage-dim);border:1px solid rgba(122,59,143,.22);border-radius:10px;padding:14px 18px 16px}
+.trap strong{font-family:var(--mono);font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;color:var(--sage);display:block;margin-bottom:9px;font-weight:500}
+.trap li::marker{color:var(--sage)}
+
+footer{padding:40px 0 70px;color:var(--dim);font-size:.84rem}
+footer p{margin:0;max-width:84ch}
+
+@media (max-width:820px){
+  .grid{grid-template-columns:1fr}
+  .cnum{font-size:.64rem;padding:2px 5px}
+  .chead{gap:11px}
+  .hero{padding:38px 0 24px}
+}
+@media print{
+  body{background:#fff}
+  nav.toc{display:none}
+  .chapter{break-before:page;padding-top:0;border-bottom:0}
+  .card,.trap{break-inside:avoid}
+  .hero{padding-top:0}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">CBSE &middot; Class XI &middot; Computer Science (083) &middot; Formula Sheet</p>
+    <h1>Formulas and Equations<br><em>Number systems to SQL</em></h1>
+    <p class="lead">Every formula in one line &mdash; binary conversion, operator order, slicing, the arithmetic of loops, complexity and the shape of a SQL query.</p>
+    <div class="meta">
+      <span class="chip">Theory &middot; <b>70</b></span>
+      <span class="chip">Practical &middot; <b>30</b></span>
+      <span class="chip">4 units</span>
+    </div>
+  </div>
+</header>
+
+<nav class="toc"><div class="wrap"><a href="#ch1"><b>1</b>Memory Figures</a>
+<a href="#ch2"><b>2</b>Number Systems</a>
+<a href="#ch3"><b>3</b>Encoding</a>
+<a href="#ch4"><b>4</b>Binary Arithmetic</a>
+<a href="#ch5"><b>5</b>Python Data Types</a>
+<a href="#ch6"><b>6</b>Operator Precedence</a>
+<a href="#ch7"><b>7</b>String Slicing</a>
+<a href="#ch8"><b>8</b>Lists</a>
+<a href="#ch9"><b>9</b>Tuples & Dictionaries</a>
+<a href="#ch10"><b>10</b>Flow of Control</a>
+<a href="#ch11"><b>11</b>Functions</a>
+<a href="#ch12"><b>12</b>Search & Sort</a>
+<a href="#ch13"><b>13</b>Networks & SQL</a>
+<a href="#ch14"><b>14</b>At a Glance</a></div></nav>
+<main>
+
+<section class="chapter" id="ch1">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">1</div><div>
+      <h2>Memory Figures</h2>
+      <p>Unit 1 &middot; computer systems</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">1 byte = 8 bits</span><span class="tag">1024</span><span class="tag tag--ochre">Hz</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>The unit formula</h3>
+        <div class="f"><b>1 byte = 8 bits</b> &nbsp;|&nbsp; <b>1 nibble = 4 bits</b></div>
+        <div class="f"><b>1 KB = 1024 B</b> &rarr; MB &rarr; GB &rarr; TB &rarr; PB (each step &times;1024)</div>
+        <div class="f"><b>n bits give 2<sup>n</sup> distinct values</b></div>
+        <div class="f">1 GHz = 10⁹ cycles per second</div>
+      </div>
+
+      <div class="card card--sage">
+        <h3>Worked example</h3>
+        <div class="f">2 GB = 2 &times; 1024 MB = <b>2048 MB</b></div>
+        <div class="f">8 bits &rarr; 2⁸ = <b>256 values</b></div>
+        <div class="f">4 bits &rarr; 2⁴ = 16 values (0 to 15)</div>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>The types</h3>
+        <ul>
+          <li>Primary: RAM, ROM</li>
+          <li>Secondary: HDD, SSD, pen drive</li>
+          <li>Cache is fastest and costliest</li>
+        </ul>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>Exam traps</strong>
+        <ul>
+          <li>Multiply by 1024, not 1000.</li>
+          <li>RAM is volatile, ROM is not.</li>
+          <li>Do not confuse a bit with a byte.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch2">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">2</div><div>
+      <h2>Number Systems</h2>
+      <p>Decimal to binary and back</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">÷2 method</span><span class="tag">Place value</span><span class="tag tag--ochre">8-4-2-1</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>Four conversions</h3>
+        <div class="f"><b>Decimal to binary: divide by 2 repeatedly, read remainders bottom up</b></div>
+        <div class="f"><b>Binary to decimal: &Sigma; digit &times; 2<sup>position</sup></b></div>
+        <div class="f"><b>Binary to octal: groups of 3 bits</b></div>
+        <div class="f"><b>Binary to hex: groups of 4 bits</b></div>
+      </div>
+
+      <div class="card card--sage">
+        <h3>Worked example</h3>
+        <div class="f">13 &rarr; 1101 (13 = 8+4+1)</div>
+        <div class="f">1011 &rarr; 8+0+2+1 = <b>11</b></div>
+        <div class="f">1101 1010 &rarr; groups of 3-3-4 &rarr; octal 332, hex DA</div>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>Place values</h3>
+        <div class="f">2<sup>0</sup>=1, 2<sup>1</sup>=2, 2<sup>2</sup>=4, 2<sup>3</sup>=8</div>
+        <div class="f">2<sup>4</sup>=16, 2<sup>5</sup>=32, 2<sup>6</sup>=64, 2<sup>7</sup>=128</div>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>Exam traps</strong>
+        <ul>
+          <li>Read remainders bottom up.</li>
+          <li>Octal uses 3 bits, hex uses 4.</li>
+          <li>In hex, 10-15 are written A-F.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch3">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">3</div><div>
+      <h2>Encoding</h2>
+      <p>ASCII, ISCII, Unicode</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">ASCII 128</span><span class="tag">Unicode</span><span class="tag tag--ochre">UTF-8</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>Core formulas</h3>
+        <div class="f"><b>ASCII = 7 bits, 128 codes</b> (0 to 127)</div>
+        <div class="f"><b>Extended ASCII = 8 bits, 256 codes</b></div>
+        <div class="f"><b>ISCII = 8 bits, for Indian scripts</b></div>
+        <div class="f"><b>Unicode = 16+ bits</b>, every script in the world</div>
+        <div class="f">UTF-8 = 1 to 4 bytes, variable length</div>
+      </div>
+
+      <div class="card card--sage">
+        <h3>Codes to remember</h3>
+        <table class="t">
+          <tr><th>Character</th><th>ASCII</th></tr>
+          <tr><td>'A'</td><td>65</td></tr>
+          <tr><td>'a'</td><td>97</td></tr>
+          <tr><td>'0'</td><td>48</td></tr>
+          <tr><td>space</td><td>32</td></tr>
+        </table>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>Worked example</h3>
+        <div class="f">'A' + 32 = 'a' (65 to 97)</div>
+        <div class="f">'0' + 9 = '9' (48 to 57)</div>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>Exam traps</strong>
+        <ul>
+          <li>ASCII is 7-bit, not 8-bit.</li>
+          <li>'A' and 'a' have different codes.</li>
+          <li>Unicode has a block for each script.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch4">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">4</div><div>
+      <h2>Binary Arithmetic</h2>
+      <p>1's and 2's complement</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">2's complement</span><span class="tag">Sign bit</span><span class="tag tag--ochre">Range</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>Three formulas</h3>
+        <div class="f"><b>1's complement = flip every bit</b> (0&rarr;1, 1&rarr;0)</div>
+        <div class="f"><b>2's complement = 1's complement + 1</b></div>
+        <div class="f"><b>Range in n bits = &minus;2<sup>n&minus;1</sup> to 2<sup>n&minus;1</sup> &minus; 1</b></div>
+        <div class="f">In 8 bits &rarr; &minus;128 to +127</div>
+      </div>
+
+      <div class="card card--sage">
+        <h3>Worked example</h3>
+        <div class="f">+5 = 00000101 &rarr; &minus;5 = 11111010 + 1 = <b>11111011</b></div>
+        <div class="f">8 bits hold 2⁸ = 256 values</div>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>The rules</h3>
+        <ul>
+          <li>The leftmost bit is the sign (0 plus, 1 minus)</li>
+          <li>Subtraction = add the 2's complement</li>
+          <li>Always check for overflow</li>
+        </ul>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>Exam traps</strong>
+        <ul>
+          <li>Do not forget the +1 in 2's complement.</li>
+          <li>Keep the bit length the same.</li>
+          <li>The range comes from 2<sup>n&minus;1</sup>, not 2<sup>n</sup>.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch5">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">5</div><div>
+      <h2>Python Data Types</h2>
+      <p>Types and casting</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">int</span><span class="tag">float</span><span class="tag tag--ochre">str</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>The five types</h3>
+        <div class="f"><b>int</b> &mdash; whole numbers (no fixed limit)</div>
+        <div class="f"><b>float</b> &mdash; decimals (double precision)</div>
+        <div class="f"><b>str</b> &mdash; text (immutable)</div>
+        <div class="f"><b>bool</b> &mdash; True or False</div>
+        <div class="f"><b>None</b> &mdash; the empty value</div>
+      </div>
+
+      <div class="card card--sage">
+        <h3>Casting</h3>
+        <div class="f">int("25") &rarr; 25 &nbsp;|&nbsp; int(3.9) &rarr; <b>3</b> (truncates)</div>
+        <div class="f">float("2.5") &rarr; 2.5 &nbsp;|&nbsp; str(25) &rarr; "25"</div>
+        <div class="f">round(3.567, 2) &rarr; <b>3.57</b></div>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>Worked example</h3>
+        <div class="f">type(10/2) &rarr; <b>float</b> (division always floats)</div>
+        <div class="f">10//3 &rarr; 3 &nbsp;|&nbsp; 10%3 &rarr; 1</div>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>Exam traps</strong>
+        <ul>
+          <li>int() truncates; round() rounds.</li>
+          <li>/ always gives a float, // gives an integer.</li>
+          <li>Strings are immutable &mdash; edit by making a new one.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch6">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">6</div><div>
+      <h2>Operator Precedence</h2>
+      <p>The order decides the answer</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">**</span><span class="tag">* / // %</span><span class="tag tag--ochre">+ &minus;</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>The order formula</h3>
+        <div class="f"><b>1. ** (power) &rarr; 2. *, /, //, % &rarr; 3. +, &minus;</b></div>
+        <div class="f"><b>4. comparisons (&lt;, &gt;, ==) &rarr; 5. not &rarr; 6. and &rarr; 7. or</b></div>
+        <div class="f">Brackets come first of all</div>
+        <div class="f">Equal precedence &rarr; left to right</div>
+      </div>
+
+      <div class="card card--sage">
+        <h3>Worked example</h3>
+        <div class="f">2 + 3 * 4 = <b>14</b></div>
+        <div class="f">(2 + 3) * 4 = <b>20</b></div>
+        <div class="f">2 ** 3 ** 2 = <b>512</b> (right to left)</div>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>Shorthand</h3>
+        <div class="f">x += 5 &rarr; x = x + 5</div>
+        <div class="f">x //= 2 &rarr; x = x // 2</div>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>Exam traps</strong>
+        <ul>
+          <li>** binds right to left.</li>
+          <li>and binds tighter than or.</li>
+          <li>== compares; = assigns.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch7">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">7</div><div>
+      <h2>String Slicing</h2>
+      <p>s[start:stop:step]</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">starts at 0</span><span class="tag">&minus;1 last</span><span class="tag tag--ochre">stop excluded</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>Three formulas</h3>
+        <div class="f"><b>s[start : stop : step]</b> &mdash; stop is excluded</div>
+        <div class="f"><b>The last character has index &minus;1</b></div>
+        <div class="f"><b>Length = len(s)</b> &nbsp;|&nbsp; indices 0 to len&minus;1</div>
+        <div class="f">s[::-1] &rarr; the reversed string</div>
+      </div>
+
+      <div class="card card--sage">
+        <h3>Worked example</h3>
+        <div class="f">s = "PYTHON" &rarr; s[0:3] = <b>"PYT"</b></div>
+        <div class="f">s[&minus;3:] = <b>"HON"</b></div>
+        <div class="f">s[::2] = <b>"PTO"</b></div>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>The functions</h3>
+        <div class="f">upper(), lower(), strip()</div>
+        <div class="f">split(), join(), replace()</div>
+        <div class="f">find(), count(), in</div>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>Exam traps</strong>
+        <ul>
+          <li>The stop index is never included.</li>
+          <li>Strings are immutable &mdash; s[0]="X" fails.</li>
+          <li>Negative indices start at &minus;1.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch8">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">8</div><div>
+      <h2>Lists</h2>
+      <p>Index, slice, append</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">append</span><span class="tag">slice</span><span class="tag tag--ochre">copy</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>Core formulas</h3>
+        <div class="f"><b>L[i] = the i-th element</b> (0 to len&minus;1)</div>
+        <div class="f"><b>L[a:b] = the slice from a to b&minus;1</b></div>
+        <div class="f"><b>len(L), sum(L), max(L), min(L)</b></div>
+        <div class="f">L1 + L2 &rarr; join; L * 2 &rarr; repeat</div>
+      </div>
+
+      <div class="card card--sage">
+        <h3>Worked example</h3>
+        <div class="f">L = [10, 20, 30, 40] &rarr; L[1:3] = <b>[20, 30]</b></div>
+        <div class="f">L[&minus;1] = 40 &nbsp;|&nbsp; sum(L) = 100</div>
+        <div class="f">L.append(50) adds at the end</div>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>What each does</h3>
+        <ul>
+          <li>append / extend / insert &mdash; add</li>
+          <li>remove / pop / clear &mdash; delete</li>
+          <li>sort / reverse / index / count</li>
+        </ul>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>Exam traps</strong>
+        <ul>
+          <li>Lists are mutable.</li>
+          <li>L2 = L1 does not copy; use copy().</li>
+          <li>pop() removes and returns the last item.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch9">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">9</div><div>
+      <h2>Tuples and Dictionaries</h2>
+      <p>Immutable and key-value</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">( ) tuple</span><span class="tag">{ } dict</span><span class="tag tag--ochre">key:value</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>Core formulas</h3>
+        <div class="f"><b>Tuple = ( ) &mdash; immutable</b></div>
+        <div class="f"><b>Dictionary = { key : value }</b></div>
+        <div class="f"><b>D[key] &rarr; the value; key in D &rarr; a test</b></div>
+        <div class="f">D.keys(), D.values(), D.items()</div>
+      </div>
+
+      <div class="card card--sage">
+        <h3>Worked example</h3>
+        <div class="f">t = (1, 2, 3) &rarr; t[0] = 1, cannot change</div>
+        <div class="f">D = {"a": 1} &rarr; D["a"] = <b>1</b></div>
+        <div class="f">len(D) = number of keys</div>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>Comparison</h3>
+        <table class="t">
+          <tr><th>Aspect</th><th>Tuple</th><th>Dictionary</th></tr>
+          <tr><td>Brackets</td><td>( )</td><td>{ }</td></tr>
+          <tr><td>Access</td><td>Index</td><td>Key</td></tr>
+          <tr><td>Change</td><td>No</td><td>Yes</td></tr>
+        </table>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>Exam traps</strong>
+        <ul>
+          <li>A tuple cannot be edited.</li>
+          <li>Dictionary keys are unique.</li>
+          <li>A missing key raises KeyError.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch10">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">10</div><div>
+      <h2>Flow of Control</h2>
+      <p>The arithmetic of range()</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">if-elif</span><span class="tag">for</span><span class="tag tag--ochre">while</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>Core formulas</h3>
+        <div class="f"><b>range(start, stop, step)</b> &mdash; stop excluded</div>
+        <div class="f"><b>Number of iterations = (stop &minus; start) &divide; step</b> (rounded up)</div>
+        <div class="f"><b>while</b> = while the condition is true</div>
+        <div class="f">break exits; continue skips to the next round</div>
+      </div>
+
+      <div class="card card--sage">
+        <h3>Worked example</h3>
+        <div class="f">range(1, 6) &rarr; 1,2,3,4,5 &mdash; <b>5 rounds</b></div>
+        <div class="f">range(0, 10, 2) &rarr; 0,2,4,6,8 &mdash; <b>5 rounds</b></div>
+        <div class="f">range(5, 0, &minus;1) &rarr; 5,4,3,2,1</div>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>The structure</h3>
+        <ul>
+          <li>if / elif / else &mdash; one chain</li>
+          <li>for &mdash; when the count is known</li>
+          <li>while &mdash; when it depends on a condition</li>
+        </ul>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>Exam traps</strong>
+        <ul>
+          <li>range stops one short of the stop value.</li>
+          <li>Update the while condition or loop forever.</li>
+          <li>Indentation is compulsory.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch11">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">11</div><div>
+      <h2>Functions</h2>
+      <p>Scope and return</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">def</span><span class="tag">return</span><span class="tag tag--ochre">local-global</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>Three formulas</h3>
+        <div class="f"><b>def name(parameters): &rarr; block</b></div>
+        <div class="f"><b>return value</b> &mdash; without it, None comes back</div>
+        <div class="f"><b>Local scope</b> inside the function; <b>global</b> outside</div>
+        <div class="f">Default parameters go last</div>
+      </div>
+
+      <div class="card card--sage">
+        <h3>Worked example</h3>
+        <div class="f">def add(a, b): return a + b</div>
+        <div class="f">add(2, 3) &rarr; <b>5</b></div>
+        <div class="f">No return &rarr; the result is None</div>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>The kinds</h3>
+        <ul>
+          <li>Built-in: len(), print()</li>
+          <li>User-defined: made with def</li>
+          <li>Module: import math</li>
+        </ul>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>Exam traps</strong>
+        <ul>
+          <li>Code after return never runs.</li>
+          <li>A local variable is invisible outside.</li>
+          <li>print and return are not the same.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch12">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">12</div><div>
+      <h2>Search and Sort</h2>
+      <p>Counting complexity</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">O(n)</span><span class="tag">O(log n)</span><span class="tag tag--ochre">O(n&sup2;)</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>Core formulas</h3>
+        <div class="f"><b>Linear search = O(n)</b> &mdash; check one by one</div>
+        <div class="f"><b>Binary search = O(log₂ n)</b> &mdash; sorted lists only</div>
+        <div class="f"><b>Bubble or selection sort = O(n&sup2;)</b></div>
+        <div class="f"><b>Steps in binary search = log₂ n</b></div>
+      </div>
+
+      <div class="card card--sage">
+        <h3>Worked example</h3>
+        <div class="f">1024 items, binary &rarr; log₂1024 = <b>10 steps</b></div>
+        <div class="f">Linear would take up to <b>1024 steps</b></div>
+        <div class="f">Bubble sort of 100 items &asymp; 10,000 comparisons</div>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>The conditions</h3>
+        <ul>
+          <li>Binary search needs sorted data</li>
+          <li>mid = (low + high) // 2</li>
+          <li>Linear search works on any order</li>
+        </ul>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>Exam traps</strong>
+        <ul>
+          <li>The log is base 2.</li>
+          <li>Binary search on unsorted data gives wrong answers.</li>
+          <li>Doubling n in O(n&sup2;) quadruples the time.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch13">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">13</div><div>
+      <h2>Networks and SQL</h2>
+      <p>Units 2 and 3</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">IP</span><span class="tag">Topology</span><span class="tag tag--ochre">SELECT</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>Network figures</h3>
+        <div class="f"><b>LAN &lt; MAN &lt; WAN</b> (by geographic spread)</div>
+        <div class="f"><b>IPv4 = 32 bits</b>, IPv6 = <b>128 bits</b></div>
+        <div class="f">Topologies: star, bus, ring, mesh, tree</div>
+        <div class="f">Protocols: TCP/IP, HTTP, FTP, SMTP</div>
+      </div>
+
+      <div class="card card--sage">
+        <h3>The SQL frame</h3>
+        <div class="f"><b>SELECT columns FROM table WHERE condition;</b></div>
+        <div class="f">ORDER BY column; GROUP BY column;</div>
+        <div class="f">DISTINCT removes duplicates</div>
+        <div class="f">WHERE takes AND, OR, BETWEEN, LIKE, IN</div>
+      </div>
+
+      <div class="card card--ochre">
+        <h3>The keys</h3>
+        <ul>
+          <li>Primary key &mdash; unique, never NULL</li>
+          <li>Foreign key &mdash; links another table</li>
+          <li>DDL creates, DML changes</li>
+        </ul>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>Exam traps</strong>
+        <ul>
+          <li>SELECT * means every column.</li>
+          <li>WHERE filters rows before grouping; HAVING after.</li>
+          <li>IPv4 is 32 bits, not 128.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch14">
+  <div class="wrap">
+    <div class="chead"><div class="cnum">14</div><div>
+      <h2>At a Glance</h2>
+      <p>The last five minutes</p>
+    </div></div>
+    <div class="tags"><span class="tag tag--clay">Formulas</span><span class="tag">Figures</span><span class="tag tag--ochre">Check</span></div>
+    <div class="grid">
+
+      <div class="card card--wide">
+        <h3>Ten must-know formulas</h3>
+        <div class="f">1 byte = 8 bits &nbsp;|&nbsp; 1 KB = 1024 B</div>
+        <div class="f">n bits &rarr; 2<sup>n</sup> values &nbsp;|&nbsp; 8 bits &rarr; &minus;128 to +127</div>
+        <div class="f">Binary to octal 3 bits, to hex 4 bits</div>
+        <div class="f">2's complement = 1's complement + 1</div>
+        <div class="f">s[start:stop:step] &mdash; stop excluded</div>
+        <div class="f">range(start, stop, step)</div>
+        <div class="f">Binary search = O(log₂n)</div>
+        <div class="f">SELECT ... FROM ... WHERE ...</div>
+      </div>
+
+      <div class="card card--sage">
+        <h3>Marks map</h3>
+        <table class="t">
+          <tr><th>Unit</th><th>Marks</th></tr>
+          <tr><td>Programming</td><td>~40</td></tr>
+          <tr><td>Networks</td><td>~15</td></tr>
+          <tr><td>Databases</td><td>~15</td></tr>
+          <tr><td>Practical</td><td>30</td></tr>
+        </table>
+      </div>
+
+      <div class="card card--wide trap">
+        <strong>Exam traps</strong>
+        <ul>
+          <li>Indentation and the colon are compulsory in code.</li>
+          <li>For output questions, write each line separately.</li>
+          <li>End every SQL statement with a semicolon.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>Formula sheet for the CBSE Class XI Computer Science syllabus (083), session 2026-27: memory units, number systems, encoding, binary arithmetic, Python data types, operator precedence, string slicing, lists, tuples and dictionaries, flow of control, functions, the complexity of search and sort, networks and SQL.</p>
+  </div>
+</footer>
+
+</main>
+</body>
+</html>
