@@ -6940,7 +6940,7 @@ const SSTC_FREE_CHAPTERS_BY_CLASS = {
             ]
         },
         {
-            subject: "Civics",
+            subject: "Civics - Political Science",
             chapters: [
                 { title: "SSTC Civics One Page Revision", en: "free/class-11/civics/chapter-01-en.html", hi: "free/class-11/civics/chapter-01-hi.html" },
                 { title: "SSTC Civics Key Concepts & Important Articles", en: "free/class-11/civics/chapter-02-en.html", hi: "free/class-11/civics/chapter-02-hi.html" }
@@ -6964,14 +6964,16 @@ const SSTC_FREE_CHAPTERS_BY_CLASS = {
             subject: "Geography",
             chapters: [
                 { title: "SSTC Geography One Page Revision", en: "free/class-11/geography/chapter-01-en.html", hi: "free/class-11/geography/chapter-01-hi.html" },
-                { title: "SSTC Geography Maps & Important Facts", en: "free/class-11/geography/chapter-02-en.html", hi: "free/class-11/geography/chapter-02-hi.html" }
+                { title: "SSTC Geography Important Facts", en: "free/class-11/geography/chapter-02-en.html", hi: "free/class-11/geography/chapter-02-hi.html" },
+               { title: "SSTC Geography Maps", en: "free/class-11/geography/chapter-03-en.html", hi: "free/class-11/geography/chapter-03-hi.html" }
             ]
         },
         {
             subject: "History",
             chapters: [
                 { title: "SSTC History One Page Revision", en: "free/class-11/history/chapter-01-en.html", hi: "free/class-11/history/chapter-01-hi.html" },
-                { title: "SSTC History Timeline & Important Dates", en: "free/class-11/history/chapter-02-en.html", hi: "free/class-11/history/chapter-02-hi.html" }
+                { title: "SSTC History Timeline & Important Dates", en: "free/class-11/history/chapter-02-en.html", hi: "free/class-11/history/chapter-02-hi.html" },
+               { title: "SSTC History Maps", en: "free/class-11/history/chapter-03-en.html", hi: "free/class-11/history/chapter-03-hi.html" }
             ]
         },
         {
@@ -7098,7 +7100,7 @@ const SSTC_FREE_CHAPTERS_BY_CLASS = {
             ]
         },
         {
-            subject: "Civics",
+            subject: "Civics - Political Science",
             chapters: [
                 { title: "SSTC Civics One Page Revision", en: "free/class-12/civics/chapter-01-en.html", hi: "free/class-12/civics/chapter-01-hi.html" },
                 { title: "SSTC Civics Key Concepts & Important Articles", en: "free/class-12/civics/chapter-02-en.html", hi: "free/class-12/civics/chapter-02-hi.html" }
@@ -7122,14 +7124,16 @@ const SSTC_FREE_CHAPTERS_BY_CLASS = {
             subject: "Geography",
             chapters: [
                 { title: "SSTC Geography One Page Revision", en: "free/class-12/geography/chapter-01-en.html", hi: "free/class-12/geography/chapter-01-hi.html" },
-                { title: "SSTC Geography Maps & Important Facts", en: "free/class-12/geography/chapter-02-en.html", hi: "free/class-12/geography/chapter-02-hi.html" }
+                { title: "SSTC Geography Important Facts", en: "free/class-12/geography/chapter-02-en.html", hi: "free/class-12/geography/chapter-02-hi.html" },
+                { title: "SSTC Geography Maps", en: "free/class-12/geography/chapter-03-en.html", hi: "free/class-12/geography/chapter-03-hi.html" }
             ]
         },
         {
             subject: "History",
             chapters: [
                 { title: "SSTC History One Page Revision", en: "free/class-12/history/chapter-01-en.html", hi: "free/class-12/history/chapter-01-hi.html" },
-                { title: "SSTC History Timeline & Important Dates", en: "free/class-12/history/chapter-02-en.html", hi: "free/class-12/history/chapter-02-hi.html" }
+                { title: "SSTC History Timeline & Important Dates", en: "free/class-12/history/chapter-02-en.html", hi: "free/class-12/history/chapter-02-hi.html" },
+                { title: "SSTC History Maps", en: "free/class-12/history/chapter-03-en.html", hi: "free/class-12/history/chapter-03-hi.html" }
             ]
         },
         {
