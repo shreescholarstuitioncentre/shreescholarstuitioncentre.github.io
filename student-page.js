@@ -1368,34 +1368,34 @@ const SSTC_EBOOKS = {
             ]
         },
 
-        "Hindi": {
-            "description": "Class 11 Hindi E-Book Library",
-            "image": "subject-images/class-11/hindi.png",
-            "chapters": [
-                { "number": 1, "title": "आरोह (गद्य) 1: नमक का दारोगा", "pdf": "ebooks/class-11/hindi/chapter-01.pdf" },
-                { "number": 2, "title": "आरोह (गद्य) 2: मियाँ नसीरुद्दीन", "pdf": "ebooks/class-11/hindi/chapter-02.pdf" },
-                { "number": 3, "title": "आरोह (गद्य) 3: अपू के साथ ढाई साल", "pdf": "ebooks/class-11/hindi/chapter-03.pdf" },
-                { "number": 4, "title": "आरोह (गद्य) 4: विदाई-संभाषण", "pdf": "ebooks/class-11/hindi/chapter-04.pdf" },
-                { "number": 5, "title": "आरोह (गद्य) 5: गलता लोहा", "pdf": "ebooks/class-11/hindi/chapter-05.pdf" },
-                { "number": 6, "title": "आरोह (गद्य) 6: स्पीति में बारिश", "pdf": "ebooks/class-11/hindi/chapter-06.pdf" },
-                { "number": 7, "title": "आरोह (गद्य) 7: रजनी", "pdf": "ebooks/class-11/hindi/chapter-07.pdf" },
-                { "number": 8, "title": "आरोह (गद्य) 8: जामुन का पेड़", "pdf": "ebooks/class-11/hindi/chapter-08.pdf" },
-                { "number": 9, "title": "आरोह (गद्य) 9: भारत माता", "pdf": "ebooks/class-11/hindi/chapter-09.pdf" },
-                { "number": 10, "title": "आरोह (काव्य) 1: कबीर – हम तौ एक एक करि जाना", "pdf": "ebooks/class-11/hindi/chapter-10.pdf" },
-                { "number": 11, "title": "आरोह (काव्य) 2: मीरा – मेरे तो गिरिधर गोपाल", "pdf": "ebooks/class-11/hindi/chapter-11.pdf" },
-                { "number": 12, "title": "आरोह (काव्य) 3: पथिक", "pdf": "ebooks/class-11/hindi/chapter-12.pdf" },
-                { "number": 13, "title": "आरोह (काव्य) 4: वे आँखें", "pdf": "ebooks/class-11/hindi/chapter-13.pdf" },
-                { "number": 14, "title": "आरोह (काव्य) 5: घर की याद", "pdf": "ebooks/class-11/hindi/chapter-14.pdf" },
-                { "number": 15, "title": "आरोह (काव्य) 6: चंपा काले-काले अच्छर नहीं चीन्हती", "pdf": "ebooks/class-11/hindi/chapter-15.pdf" },
-                { "number": 16, "title": "आरोह (काव्य) 7: गजल", "pdf": "ebooks/class-11/hindi/chapter-16.pdf" },
-                { "number": 17, "title": "आरोह (काव्य) 8: हे भूख! मत मचल", "pdf": "ebooks/class-11/hindi/chapter-17.pdf" },
-                { "number": 18, "title": "आरोह (काव्य) 9: सबसे खतरनाक", "pdf": "ebooks/class-11/hindi/chapter-18.pdf" },
-                { "number": 19, "title": "आरोह (काव्य) 10: आओ मिलकर बचाएँ", "pdf": "ebooks/class-11/hindi/chapter-19.pdf" },
-                { "number": 20, "title": "वितान 1: भारतीय गायिकाओं में बेजोड़ लता मंगेशकर", "pdf": "ebooks/class-11/hindi/chapter-20.pdf" },
-                { "number": 21, "title": "वितान 2: राजस्थान की रजत बूँदें", "pdf": "ebooks/class-11/hindi/chapter-21.pdf" },
-                { "number": 22, "title": "वितान 3: आलो-आँधारि", "pdf": "ebooks/class-11/hindi/chapter-22.pdf" }
-            ]
-        },
+        // "Hindi": {
+        //     "description": "Class 11 Hindi E-Book Library",
+        //     "image": "subject-images/class-11/hindi.png",
+        //     "chapters": [
+        //         { "number": 1, "title": "आरोह (गद्य) 1: नमक का दारोगा", "pdf": "ebooks/class-11/hindi/chapter-01.pdf" },
+        //         { "number": 2, "title": "आरोह (गद्य) 2: मियाँ नसीरुद्दीन", "pdf": "ebooks/class-11/hindi/chapter-02.pdf" },
+        //         { "number": 3, "title": "आरोह (गद्य) 3: अपू के साथ ढाई साल", "pdf": "ebooks/class-11/hindi/chapter-03.pdf" },
+        //         { "number": 4, "title": "आरोह (गद्य) 4: विदाई-संभाषण", "pdf": "ebooks/class-11/hindi/chapter-04.pdf" },
+        //         { "number": 5, "title": "आरोह (गद्य) 5: गलता लोहा", "pdf": "ebooks/class-11/hindi/chapter-05.pdf" },
+        //         { "number": 6, "title": "आरोह (गद्य) 6: स्पीति में बारिश", "pdf": "ebooks/class-11/hindi/chapter-06.pdf" },
+        //         { "number": 7, "title": "आरोह (गद्य) 7: रजनी", "pdf": "ebooks/class-11/hindi/chapter-07.pdf" },
+        //         { "number": 8, "title": "आरोह (गद्य) 8: जामुन का पेड़", "pdf": "ebooks/class-11/hindi/chapter-08.pdf" },
+        //         { "number": 9, "title": "आरोह (गद्य) 9: भारत माता", "pdf": "ebooks/class-11/hindi/chapter-09.pdf" },
+        //         { "number": 10, "title": "आरोह (काव्य) 1: कबीर – हम तौ एक एक करि जाना", "pdf": "ebooks/class-11/hindi/chapter-10.pdf" },
+        //         { "number": 11, "title": "आरोह (काव्य) 2: मीरा – मेरे तो गिरिधर गोपाल", "pdf": "ebooks/class-11/hindi/chapter-11.pdf" },
+        //         { "number": 12, "title": "आरोह (काव्य) 3: पथिक", "pdf": "ebooks/class-11/hindi/chapter-12.pdf" },
+        //         { "number": 13, "title": "आरोह (काव्य) 4: वे आँखें", "pdf": "ebooks/class-11/hindi/chapter-13.pdf" },
+        //         { "number": 14, "title": "आरोह (काव्य) 5: घर की याद", "pdf": "ebooks/class-11/hindi/chapter-14.pdf" },
+        //         { "number": 15, "title": "आरोह (काव्य) 6: चंपा काले-काले अच्छर नहीं चीन्हती", "pdf": "ebooks/class-11/hindi/chapter-15.pdf" },
+        //         { "number": 16, "title": "आरोह (काव्य) 7: गजल", "pdf": "ebooks/class-11/hindi/chapter-16.pdf" },
+        //         { "number": 17, "title": "आरोह (काव्य) 8: हे भूख! मत मचल", "pdf": "ebooks/class-11/hindi/chapter-17.pdf" },
+        //         { "number": 18, "title": "आरोह (काव्य) 9: सबसे खतरनाक", "pdf": "ebooks/class-11/hindi/chapter-18.pdf" },
+        //         { "number": 19, "title": "आरोह (काव्य) 10: आओ मिलकर बचाएँ", "pdf": "ebooks/class-11/hindi/chapter-19.pdf" },
+        //         { "number": 20, "title": "वितान 1: भारतीय गायिकाओं में बेजोड़ लता मंगेशकर", "pdf": "ebooks/class-11/hindi/chapter-20.pdf" },
+        //         { "number": 21, "title": "वितान 2: राजस्थान की रजत बूँदें", "pdf": "ebooks/class-11/hindi/chapter-21.pdf" },
+        //         { "number": 22, "title": "वितान 3: आलो-आँधारि", "pdf": "ebooks/class-11/hindi/chapter-22.pdf" }
+        //     ]
+        // },
 
         "Accountancy": {
             "description": "Class 11 Accountancy E-Book Library",
@@ -1449,7 +1449,273 @@ const SSTC_EBOOKS = {
                 { "number": 11, "title": "Microeconomics 3: Producer Behaviour and Supply / सूक्ष्म अर्थशास्त्र 3: उत्पादक व्यवहार तथा पूर्ति", "pdf": "ebooks/class-11/economics/chapter-11.pdf" },
                 { "number": 12, "title": "Microeconomics 4: Forms of Market and Price Determination / सूक्ष्म अर्थशास्त्र 4: बाज़ार के रूप और कीमत निर्धारण", "pdf": "ebooks/class-11/economics/chapter-12.pdf" }
             ]
-        }
+        },
+           "Chitrakala": {
+        "description": "Class 11 Chitrakala E-Book Library",
+        "image": "subject-images/class-11/chitrakala.png",
+        "chapters": [
+            { "number": 1, "title": "Chapter 1: Prehistoric Rock Paintings / अध्याय 1: प्रागैतिहासिक शैलचित्र", "pdf": "ebooks/class-11/chitrakala/chapter-01.pdf" },
+            { "number": 2, "title": "Chapter 2: Arts of the Indus Valley / अध्याय 2: सिंधु घाटी की कलाएँ", "pdf": "ebooks/class-11/chitrakala/chapter-02.pdf" },
+            { "number": 3, "title": "Chapter 3: Arts of the Mauryan Period / अध्याय 3: मौर्यकालीन कलाएँ", "pdf": "ebooks/class-11/chitrakala/chapter-03.pdf" },
+            { "number": 4, "title": "Chapter 4: Post-Mauryan Trends in Indian Art and Architecture / अध्याय 4: मौर्योत्तरकालीन भारतीय कला और वास्तुकला की प्रवृत्तियाँ", "pdf": "ebooks/class-11/chitrakala/chapter-04.pdf" },
+            { "number": 5, "title": "Chapter 5: Later Mural Traditions / अध्याय 5: परवर्ती भित्तिचित्र परंपराएँ", "pdf": "ebooks/class-11/chitrakala/chapter-05.pdf" },
+            { "number": 6, "title": "Chapter 6: Temple Architecture and Sculpture / अध्याय 6: मंदिर वास्तुकला और मूर्तिकला", "pdf": "ebooks/class-11/chitrakala/chapter-06.pdf" },
+            { "number": 7, "title": "Chapter 7: Indian Bronze Sculpture / अध्याय 7: भारतीय कांस्य मूर्तिकला", "pdf": "ebooks/class-11/chitrakala/chapter-07.pdf" },
+            { "number": 8, "title": "Chapter 8: Some Aspects of Indo-Islamic Architecture / अध्याय 8: भारतीय-इस्लामी वास्तुकला के कुछ पहलू", "pdf": "ebooks/class-11/chitrakala/chapter-08.pdf" }
+        ]
+    },
+
+    "Civics - Political Science": {
+        "description": "Class 11 Civics - Political Science E-Book Library",
+        "image": "subject-images/class-11/civics.png",
+        "chapters": [
+            { "unit": "Part A: Indian Constitution at Work / भाग क: भारत का संविधान: सिद्धांत और व्यवहार", "number": 1, "title": "Chapter 1: Constitution: Why and How? / अध्याय 1: संविधान: क्यों और कैसे?", "pdf": "ebooks/class-11/civics/chapter-01.pdf" },
+            { "unit": "Part A: Indian Constitution at Work / भाग क: भारत का संविधान: सिद्धांत और व्यवहार", "number": 2, "title": "Chapter 2: Rights in the Indian Constitution / अध्याय 2: भारतीय संविधान में अधिकार", "pdf": "ebooks/class-11/civics/chapter-02.pdf" },
+            { "unit": "Part A: Indian Constitution at Work / भाग क: भारत का संविधान: सिद्धांत और व्यवहार", "number": 3, "title": "Chapter 3: Election and Representation / अध्याय 3: चुनाव और प्रतिनिधित्व", "pdf": "ebooks/class-11/civics/chapter-03.pdf" },
+            { "unit": "Part A: Indian Constitution at Work / भाग क: भारत का संविधान: सिद्धांत और व्यवहार", "number": 4, "title": "Chapter 4: Executive / अध्याय 4: कार्यपालिका", "pdf": "ebooks/class-11/civics/chapter-04.pdf" },
+            { "unit": "Part A: Indian Constitution at Work / भाग क: भारत का संविधान: सिद्धांत और व्यवहार", "number": 5, "title": "Chapter 5: Legislature / अध्याय 5: विधायिका", "pdf": "ebooks/class-11/civics/chapter-05.pdf" },
+            { "unit": "Part A: Indian Constitution at Work / भाग क: भारत का संविधान: सिद्धांत और व्यवहार", "number": 6, "title": "Chapter 6: Judiciary / अध्याय 6: न्यायपालिका", "pdf": "ebooks/class-11/civics/chapter-06.pdf" },
+            { "unit": "Part A: Indian Constitution at Work / भाग क: भारत का संविधान: सिद्धांत और व्यवहार", "number": 7, "title": "Chapter 7: Federalism / अध्याय 7: संघवाद", "pdf": "ebooks/class-11/civics/chapter-07.pdf" },
+            { "unit": "Part A: Indian Constitution at Work / भाग क: भारत का संविधान: सिद्धांत और व्यवहार", "number": 8, "title": "Chapter 8: Local Governments / अध्याय 8: स्थानीय शासन", "pdf": "ebooks/class-11/civics/chapter-08.pdf" },
+            { "unit": "Part A: Indian Constitution at Work / भाग क: भारत का संविधान: सिद्धांत और व्यवहार", "number": 9, "title": "Chapter 9: Constitution as a Living Document / अध्याय 9: संविधान: एक जीवंत दस्तावेज़", "pdf": "ebooks/class-11/civics/chapter-09.pdf" },
+            { "unit": "Part A: Indian Constitution at Work / भाग क: भारत का संविधान: सिद्धांत और व्यवहार", "number": 10, "title": "Chapter 10: The Philosophy of the Constitution / अध्याय 10: संविधान का राजनीतिक दर्शन", "pdf": "ebooks/class-11/civics/chapter-10.pdf" },
+
+            { "unit": "Part B: Political Theory / भाग ख: राजनीति सिद्धांत", "number": 11, "title": "Chapter 11: Political Theory: An Introduction / अध्याय 11: राजनीतिक सिद्धांत: एक परिचय", "pdf": "ebooks/class-11/civics/chapter-11.pdf" },
+            { "unit": "Part B: Political Theory / भाग ख: राजनीति सिद्धांत", "number": 12, "title": "Chapter 12: Freedom / अध्याय 12: स्वतंत्रता", "pdf": "ebooks/class-11/civics/chapter-12.pdf" },
+            { "unit": "Part B: Political Theory / भाग ख: राजनीति सिद्धांत", "number": 13, "title": "Chapter 13: Equality / अध्याय 13: समानता", "pdf": "ebooks/class-11/civics/chapter-13.pdf" },
+            { "unit": "Part B: Political Theory / भाग ख: राजनीति सिद्धांत", "number": 14, "title": "Chapter 14: Social Justice / अध्याय 14: सामाजिक न्याय", "pdf": "ebooks/class-11/civics/chapter-14.pdf" },
+            { "unit": "Part B: Political Theory / भाग ख: राजनीति सिद्धांत", "number": 15, "title": "Chapter 15: Rights / अध्याय 15: अधिकार", "pdf": "ebooks/class-11/civics/chapter-15.pdf" },
+            { "unit": "Part B: Political Theory / भाग ख: राजनीति सिद्धांत", "number": 16, "title": "Chapter 16: Citizenship / अध्याय 16: नागरिकता", "pdf": "ebooks/class-11/civics/chapter-16.pdf" },
+            { "unit": "Part B: Political Theory / भाग ख: राजनीति सिद्धांत", "number": 17, "title": "Chapter 17: Nationalism / अध्याय 17: राष्ट्रवाद", "pdf": "ebooks/class-11/civics/chapter-17.pdf" },
+            { "unit": "Part B: Political Theory / भाग ख: राजनीति सिद्धांत", "number": 18, "title": "Chapter 18: Secularism / अध्याय 18: धर्मनिरपेक्षता", "pdf": "ebooks/class-11/civics/chapter-18.pdf" }
+        ]
+    },
+
+    "Computer": {
+        "description": "Class 11 Computer E-Book Library",
+        "image": "subject-images/class-11/computer.png",
+        "chapters": [
+            { "number": 1, "title": "Chapter 1: Computer System / अध्याय 1: कंप्यूटर सिस्टम", "pdf": "ebooks/class-11/computer/chapter-01.pdf" },
+            { "number": 2, "title": "Chapter 2: Encoding Schemes and Number System / अध्याय 2: एन्कोडिंग स्कीम्स और संख्या प्रणाली", "pdf": "ebooks/class-11/computer/chapter-02.pdf" },
+            { "number": 3, "title": "Chapter 3: Emerging Trends / अध्याय 3: उभरती हुई प्रवृत्तियाँ", "pdf": "ebooks/class-11/computer/chapter-03.pdf" },
+            { "number": 4, "title": "Chapter 4: Introduction to Problem Solving / अध्याय 4: समस्या समाधान का परिचय", "pdf": "ebooks/class-11/computer/chapter-04.pdf" },
+            { "number": 5, "title": "Chapter 5: Getting Started with Python / अध्याय 5: पायथन की शुरुआत", "pdf": "ebooks/class-11/computer/chapter-05.pdf" },
+            { "number": 6, "title": "Chapter 6: Flow of Control / अध्याय 6: नियंत्रण का प्रवाह", "pdf": "ebooks/class-11/computer/chapter-06.pdf" },
+            { "number": 7, "title": "Chapter 7: Functions / अध्याय 7: फंक्शन्स", "pdf": "ebooks/class-11/computer/chapter-07.pdf" },
+            { "number": 8, "title": "Chapter 8: Strings / अध्याय 8: स्ट्रिंग्स", "pdf": "ebooks/class-11/computer/chapter-08.pdf" },
+            { "number": 9, "title": "Chapter 9: Lists / अध्याय 9: लिस्ट्स", "pdf": "ebooks/class-11/computer/chapter-09.pdf" },
+            { "number": 10, "title": "Chapter 10: Tuples and Dictionaries / अध्याय 10: टपल्स और डिक्शनरीज़", "pdf": "ebooks/class-11/computer/chapter-10.pdf" },
+            { "number": 11, "title": "Chapter 11: Societal Impact / अध्याय 11: सामाजिक प्रभाव", "pdf": "ebooks/class-11/computer/chapter-11.pdf" }
+        ]
+    },
+
+    "Geography": {
+        "description": "Class 11 Geography E-Book Library",
+        "image": "subject-images/class-11/geography.png",
+        "chapters": [
+            { "unit": "Part 1: Fundamentals of Physical Geography / भाग 1: भौतिक भूगोल के मूल सिद्धांत", "number": 1, "title": "Chapter 1: Geography as a Discipline / अध्याय 1: भूगोल एक विषय के रूप में", "pdf": "ebooks/class-11/geography/chapter-01.pdf" },
+            { "unit": "Part 1: Fundamentals of Physical Geography / भाग 1: भौतिक भूगोल के मूल सिद्धांत", "number": 2, "title": "Chapter 2: The Origin and Evolution of the Earth / अध्याय 2: पृथ्वी की उत्पत्ति एवं विकास", "pdf": "ebooks/class-11/geography/chapter-02.pdf" },
+            { "unit": "Part 1: Fundamentals of Physical Geography / भाग 1: भौतिक भूगोल के मूल सिद्धांत", "number": 3, "title": "Chapter 3: Interior of the Earth / अध्याय 3: पृथ्वी की आंतरिक संरचना", "pdf": "ebooks/class-11/geography/chapter-03.pdf" },
+            { "unit": "Part 1: Fundamentals of Physical Geography / भाग 1: भौतिक भूगोल के मूल सिद्धांत", "number": 4, "title": "Chapter 4: Distribution of Oceans and Continents / अध्याय 4: महासागरों और महाद्वीपों का वितरण", "pdf": "ebooks/class-11/geography/chapter-04.pdf" },
+            { "unit": "Part 1: Fundamentals of Physical Geography / भाग 1: भौतिक भूगोल के मूल सिद्धांत", "number": 5, "title": "Chapter 5: Geomorphic Processes / अध्याय 5: भू-आकृतिक प्रक्रियाएँ", "pdf": "ebooks/class-11/geography/chapter-05.pdf" },
+            { "unit": "Part 1: Fundamentals of Physical Geography / भाग 1: भौतिक भूगोल के मूल सिद्धांत", "number": 6, "title": "Chapter 6: Landforms and their Evolution / अध्याय 6: भू-आकृतियाँ तथा उनका विकास", "pdf": "ebooks/class-11/geography/chapter-06.pdf" },
+            { "unit": "Part 1: Fundamentals of Physical Geography / भाग 1: भौतिक भूगोल के मूल सिद्धांत", "number": 7, "title": "Chapter 7: Composition and Structure of Atmosphere / अध्याय 7: वायुमंडल का संघटन तथा संरचना", "pdf": "ebooks/class-11/geography/chapter-07.pdf" },
+            { "unit": "Part 1: Fundamentals of Physical Geography / भाग 1: भौतिक भूगोल के मूल सिद्धांत", "number": 8, "title": "Chapter 8: Solar Radiation, Heat Balance and Temperature / अध्याय 8: सौर विकिरण, ऊष्मा संतुलन एवं तापमान", "pdf": "ebooks/class-11/geography/chapter-08.pdf" },
+            { "unit": "Part 1: Fundamentals of Physical Geography / भाग 1: भौतिक भूगोल के मूल सिद्धांत", "number": 9, "title": "Chapter 9: Atmospheric Circulation and Weather Systems / अध्याय 9: वायुमंडलीय परिसंचरण तथा मौसम प्रणालियाँ", "pdf": "ebooks/class-11/geography/chapter-09.pdf" },
+            { "unit": "Part 1: Fundamentals of Physical Geography / भाग 1: भौतिक भूगोल के मूल सिद्धांत", "number": 10, "title": "Chapter 10: Water in the Atmosphere / अध्याय 10: वायुमंडल में जल", "pdf": "ebooks/class-11/geography/chapter-10.pdf" },
+            { "unit": "Part 1: Fundamentals of Physical Geography / भाग 1: भौतिक भूगोल के मूल सिद्धांत", "number": 11, "title": "Chapter 11: World Climate and Climate Change / अध्याय 11: विश्व की जलवायु एवं जलवायु परिवर्तन", "pdf": "ebooks/class-11/geography/chapter-11.pdf" },
+            { "unit": "Part 1: Fundamentals of Physical Geography / भाग 1: भौतिक भूगोल के मूल सिद्धांत", "number": 12, "title": "Chapter 12: Water (Oceans) / अध्याय 12: महासागरीय जल", "pdf": "ebooks/class-11/geography/chapter-12.pdf" },
+            { "unit": "Part 1: Fundamentals of Physical Geography / भाग 1: भौतिक भूगोल के मूल सिद्धांत", "number": 13, "title": "Chapter 13: Movements of Ocean Water / अध्याय 13: महासागरीय जल संचलन", "pdf": "ebooks/class-11/geography/chapter-13.pdf" },
+            { "unit": "Part 1: Fundamentals of Physical Geography / भाग 1: भौतिक भूगोल के मूल सिद्धांत", "number": 14, "title": "Chapter 14: Biodiversity and Conservation / अध्याय 14: जैव-विविधता एवं संरक्षण", "pdf": "ebooks/class-11/geography/chapter-14.pdf" },
+
+            { "unit": "Part 2: India: Physical Environment / भाग 2: भारत: भौतिक पर्यावरण", "number": 15, "title": "Chapter 15: India – Location / अध्याय 15: भारत – स्थिति", "pdf": "ebooks/class-11/geography/chapter-15.pdf" },
+            { "unit": "Part 2: India: Physical Environment / भाग 2: भारत: भौतिक पर्यावरण", "number": 16, "title": "Chapter 16: Structure and Physiography / अध्याय 16: संरचना तथा भू-आकृति विज्ञान", "pdf": "ebooks/class-11/geography/chapter-16.pdf" },
+            { "unit": "Part 2: India: Physical Environment / भाग 2: भारत: भौतिक पर्यावरण", "number": 17, "title": "Chapter 17: Drainage System / अध्याय 17: अपवाह तंत्र", "pdf": "ebooks/class-11/geography/chapter-17.pdf" },
+            { "unit": "Part 2: India: Physical Environment / भाग 2: भारत: भौतिक पर्यावरण", "number": 18, "title": "Chapter 18: Climate / अध्याय 18: जलवायु", "pdf": "ebooks/class-11/geography/chapter-18.pdf" },
+            { "unit": "Part 2: India: Physical Environment / भाग 2: भारत: भौतिक पर्यावरण", "number": 19, "title": "Chapter 19: Natural Vegetation / अध्याय 19: प्राकृतिक वनस्पति", "pdf": "ebooks/class-11/geography/chapter-19.pdf" },
+            { "unit": "Part 2: India: Physical Environment / भाग 2: भारत: भौतिक पर्यावरण", "number": 20, "title": "Chapter 20: Natural Hazards and Disasters / अध्याय 20: प्राकृतिक संकट तथा आपदाएँ", "pdf": "ebooks/class-11/geography/chapter-20.pdf" }
+        ]
+    },
+
+    "History": {
+        "description": "Class 11 History E-Book Library",
+        "image": "subject-images/class-11/history.png",
+        "chapters": [
+            { "number": 1, "title": "Chapter 1: Writing and City Life / अध्याय 1: लेखन कला और शहरी जीवन", "pdf": "ebooks/class-11/history/chapter-01.pdf" },
+            { "number": 2, "title": "Chapter 2: An Empire Across Three Continents / अध्याय 2: तीन महाद्वीपों में फैला हुआ साम्राज्य", "pdf": "ebooks/class-11/history/chapter-02.pdf" },
+            { "number": 3, "title": "Chapter 3: Nomadic Empires / अध्याय 3: यायावर साम्राज्य", "pdf": "ebooks/class-11/history/chapter-03.pdf" },
+            { "number": 4, "title": "Chapter 4: The Three Orders / अध्याय 4: तीन वर्ग", "pdf": "ebooks/class-11/history/chapter-04.pdf" },
+            { "number": 5, "title": "Chapter 5: Changing Cultural Traditions / अध्याय 5: बदलती हुई सांस्कृतिक परंपराएँ", "pdf": "ebooks/class-11/history/chapter-05.pdf" },
+            { "number": 6, "title": "Chapter 6: Displacing Indigenous Peoples / अध्याय 6: मूल निवासियों का विस्थापन", "pdf": "ebooks/class-11/history/chapter-06.pdf" },
+            { "number": 7, "title": "Chapter 7: Paths to Modernisation / अध्याय 7: आधुनिकीकरण के रास्ते", "pdf": "ebooks/class-11/history/chapter-07.pdf" }
+        ]
+    },
+
+    "Home Science": {
+        "description": "Class 11 Home Science E-Book Library",
+        "image": "subject-images/class-11/homescience.png",
+        "chapters": [
+            { "number": 1, "title": "Chapter 1: Introduction / अध्याय 1: परिचय", "pdf": "ebooks/class-11/home-science/chapter-01.pdf" },
+            { "number": 2, "title": "Chapter 2: Understanding the Self / अध्याय 2: स्वयं को समझना", "pdf": "ebooks/class-11/home-science/chapter-02.pdf" },
+            { "number": 3, "title": "Chapter 3: Food, Nutrition, Health and Fitness / अध्याय 3: भोजन, पोषण, स्वास्थ्य और स्वस्थता", "pdf": "ebooks/class-11/home-science/chapter-03.pdf" },
+            { "number": 4, "title": "Chapter 4: Management of Resources / अध्याय 4: संसाधनों का प्रबंधन", "pdf": "ebooks/class-11/home-science/chapter-04.pdf" },
+            { "number": 5, "title": "Chapter 5: Fabrics Around Us / अध्याय 5: हमारे आस-पास के वस्त्र", "pdf": "ebooks/class-11/home-science/chapter-05.pdf" },
+            { "number": 6, "title": "Chapter 6: Media and Communication Technology / अध्याय 6: संचार माध्यम और संचार प्रौद्योगिकी", "pdf": "ebooks/class-11/home-science/chapter-06.pdf" },
+            { "number": 7, "title": "Chapter 7: Concerns and Needs in Diverse Contexts / अध्याय 7: विविध संदर्भों में सरोकार और आवश्यकताएँ", "pdf": "ebooks/class-11/home-science/chapter-07.pdf" },
+            { "number": 8, "title": "Chapter 8: Nutrition, Health and Well-being / अध्याय 8: पोषण, स्वास्थ्य एवं स्वास्थ्यवर्धन", "pdf": "ebooks/class-11/home-science/chapter-08.pdf" },
+            { "number": 9, "title": "Chapter 9: Our Apparel / अध्याय 9: हमारे परिधान", "pdf": "ebooks/class-11/home-science/chapter-09.pdf" },
+            { "number": 10, "title": "Chapter 10: Financial Management and Planning / अध्याय 10: वित्तीय प्रबंधन एवं योजना", "pdf": "ebooks/class-11/home-science/chapter-10.pdf" },
+            { "number": 11, "title": "Chapter 11: Care and Maintenance of Fabrics / अध्याय 11: वस्त्रों की देखभाल तथा रखरखाव", "pdf": "ebooks/class-11/home-science/chapter-11.pdf" }
+        ]
+    },
+
+    "General Hindi": {
+        "description": "Class 11 General Hindi E-Book Library",
+        "image": "subject-images/class-11/generalhindi.png",
+        "chapters": [
+            { "unit": "Aroh Part-1: Prose Section / आरोह भाग-1: गद्य खंड", "number": 1, "title": "Chapter 1: Namak ka Daroga / अध्याय 1: नमक का दारोगा", "pdf": "ebooks/class-11/general-hindi/chapter-01.pdf" },
+            { "unit": "Aroh Part-1: Prose Section / आरोह भाग-1: गद्य खंड", "number": 2, "title": "Chapter 2: Miyan Nasiruddin / अध्याय 2: मियाँ नसीरुद्दीन", "pdf": "ebooks/class-11/general-hindi/chapter-02.pdf" },
+            { "unit": "Aroh Part-1: Prose Section / आरोह भाग-1: गद्य खंड", "number": 3, "title": "Chapter 3: Apu ke Saath Dhai Saal / अध्याय 3: अपू के साथ ढाई साल", "pdf": "ebooks/class-11/general-hindi/chapter-03.pdf" },
+            { "unit": "Aroh Part-1: Prose Section / आरोह भाग-1: गद्य खंड", "number": 4, "title": "Chapter 4: Vidai Sambhashan / अध्याय 4: विदाई संभाषण", "pdf": "ebooks/class-11/general-hindi/chapter-04.pdf" },
+            { "unit": "Aroh Part-1: Prose Section / आरोह भाग-1: गद्य खंड", "number": 5, "title": "Chapter 5: Galta Loha / अध्याय 5: गलता लोहा", "pdf": "ebooks/class-11/general-hindi/chapter-05.pdf" },
+            { "unit": "Aroh Part-1: Prose Section / आरोह भाग-1: गद्य खंड", "number": 6, "title": "Chapter 6: Rajni / अध्याय 6: रजनी", "pdf": "ebooks/class-11/general-hindi/chapter-06.pdf" },
+            { "unit": "Aroh Part-1: Prose Section / आरोह भाग-1: गद्य खंड", "number": 7, "title": "Chapter 7: Jamun ka Ped / अध्याय 7: जामुन का पेड़", "pdf": "ebooks/class-11/general-hindi/chapter-07.pdf" },
+            { "unit": "Aroh Part-1: Prose Section / आरोह भाग-1: गद्य खंड", "number": 8, "title": "Chapter 8: Bharat Mata / अध्याय 8: भारत माता", "pdf": "ebooks/class-11/general-hindi/chapter-08.pdf" },
+
+            { "unit": "Aroh Part-1: Poetry Section / आरोह भाग-1: काव्य खंड", "number": 9, "title": "Chapter 9: Kabir ke Pad / अध्याय 9: कबीर के पद", "pdf": "ebooks/class-11/general-hindi/chapter-09.pdf" },
+            { "unit": "Aroh Part-1: Poetry Section / आरोह भाग-1: काव्य खंड", "number": 10, "title": "Chapter 10: Meera ke Pad / अध्याय 10: मीरा के पद", "pdf": "ebooks/class-11/general-hindi/chapter-10.pdf" },
+            { "unit": "Aroh Part-1: Poetry Section / आरोह भाग-1: काव्य खंड", "number": 11, "title": "Chapter 11: Ghar ki Yaad / अध्याय 11: घर की याद", "pdf": "ebooks/class-11/general-hindi/chapter-11.pdf" },
+            { "unit": "Aroh Part-1: Poetry Section / आरोह भाग-1: काव्य खंड", "number": 12, "title": "Chapter 12: Champa Kale-Kale Akshar Nahin Chinhati / अध्याय 12: चंपा काले-काले अच्छर नहीं चीन्हती", "pdf": "ebooks/class-11/general-hindi/chapter-12.pdf" },
+            { "unit": "Aroh Part-1: Poetry Section / आरोह भाग-1: काव्य खंड", "number": 13, "title": "Chapter 13: Gazal – Dushyant Kumar / अध्याय 13: ग़ज़ल – दुष्यंत कुमार", "pdf": "ebooks/class-11/general-hindi/chapter-13.pdf" },
+            { "unit": "Aroh Part-1: Poetry Section / आरोह भाग-1: काव्य खंड", "number": 14, "title": "Chapter 14: Hey Bhookh! Mat Machal / Hey Mere Juhi ke Phool Jaise Ishwar / अध्याय 14: हे भूख! मत मचल / हे मेरे जूही के फूल जैसे ईश्वर", "pdf": "ebooks/class-11/general-hindi/chapter-14.pdf" },
+            { "unit": "Aroh Part-1: Poetry Section / आरोह भाग-1: काव्य खंड", "number": 15, "title": "Chapter 15: Sabse Khatarnak / अध्याय 15: सबसे खतरनाक", "pdf": "ebooks/class-11/general-hindi/chapter-15.pdf" },
+            { "unit": "Aroh Part-1: Poetry Section / आरोह भाग-1: काव्य खंड", "number": 16, "title": "Chapter 16: Aao, Milkar Bachayen / अध्याय 16: आओ, मिलकर बचाएँ", "pdf": "ebooks/class-11/general-hindi/chapter-16.pdf" },
+
+            { "unit": "Vitan Part-1 / वितान भाग-1", "number": 17, "title": "Chapter 17: Bhartiya Gayikaon Mein Bejod: Lata Mangeshkar / अध्याय 17: भारतीय गायिकाओं में बेजोड़: लता मंगेशकर", "pdf": "ebooks/class-11/general-hindi/chapter-17.pdf" },
+            { "unit": "Vitan Part-1 / वितान भाग-1", "number": 18, "title": "Chapter 18: Rajasthan ki Rajat Boondein / अध्याय 18: राजस्थान की रजत बूँदें", "pdf": "ebooks/class-11/general-hindi/chapter-18.pdf" },
+            { "unit": "Vitan Part-1 / वितान भाग-1", "number": 19, "title": "Chapter 19: Aalo Aandhari / अध्याय 19: आलो आँधारि", "pdf": "ebooks/class-11/general-hindi/chapter-19.pdf" },
+            { "unit": "Vitan Part-1 / वितान भाग-1", "number": 20, "title": "Chapter 20: Bhartiya Kalayen / अध्याय 20: भारतीय कलाएँ", "pdf": "ebooks/class-11/general-hindi/chapter-20.pdf" }
+        ]
+    },
+
+    "Sahityik Hindi": {
+        "description": "Class 11 Sahityik Hindi E-Book Library",
+        "image": "subject-images/class-11/sahityikhindi.png",
+        "chapters": [
+            { "unit": "Antara Part-1: Prose Section / अंतरा भाग-1: गद्य खंड", "number": 1, "title": "Chapter 1: Idgah / अध्याय 1: ईदगाह", "pdf": "ebooks/class-11/sahityik-hindi/chapter-01.pdf" },
+            { "unit": "Antara Part-1: Prose Section / अंतरा भाग-1: गद्य खंड", "number": 2, "title": "Chapter 2: Dopahar ka Bhojan / अध्याय 2: दोपहर का भोजन", "pdf": "ebooks/class-11/sahityik-hindi/chapter-02.pdf" },
+            { "unit": "Antara Part-1: Prose Section / अंतरा भाग-1: गद्य खंड", "number": 3, "title": "Chapter 3: Torch Bechnewale / अध्याय 3: टॉर्च बेचनेवाले", "pdf": "ebooks/class-11/sahityik-hindi/chapter-03.pdf" },
+            { "unit": "Antara Part-1: Prose Section / अंतरा भाग-1: गद्य खंड", "number": 4, "title": "Chapter 4: Goonge / अध्याय 4: गूँगे", "pdf": "ebooks/class-11/sahityik-hindi/chapter-04.pdf" },
+            { "unit": "Antara Part-1: Prose Section / अंतरा भाग-1: गद्य खंड", "number": 5, "title": "Chapter 5: Jyotiba Phule / अध्याय 5: ज्योतिबा फुले", "pdf": "ebooks/class-11/sahityik-hindi/chapter-05.pdf" },
+            { "unit": "Antara Part-1: Prose Section / अंतरा भाग-1: गद्य खंड", "number": 6, "title": "Chapter 6: Khanabadosh / अध्याय 6: खानाबदोश", "pdf": "ebooks/class-11/sahityik-hindi/chapter-06.pdf" },
+            { "unit": "Antara Part-1: Prose Section / अंतरा भाग-1: गद्य खंड", "number": 7, "title": "Chapter 7: Uski Maa / अध्याय 7: उसकी माँ", "pdf": "ebooks/class-11/sahityik-hindi/chapter-07.pdf" },
+            { "unit": "Antara Part-1: Prose Section / अंतरा भाग-1: गद्य खंड", "number": 8, "title": "Chapter 8: Bharatvarsh ki Unnati Kaise Ho Sakti Hai? / अध्याय 8: भारतवर्ष की उन्नति कैसे हो सकती है?", "pdf": "ebooks/class-11/sahityik-hindi/chapter-08.pdf" },
+
+            { "unit": "Antara Part-1: Poetry Section / अंतरा भाग-1: काव्य खंड", "number": 9, "title": "Chapter 9: Kabirdas / अध्याय 9: कबीरदास", "pdf": "ebooks/class-11/sahityik-hindi/chapter-09.pdf" },
+            { "unit": "Antara Part-1: Poetry Section / अंतरा भाग-1: काव्य खंड", "number": 10, "title": "Chapter 10: Surdas / अध्याय 10: सूरदास", "pdf": "ebooks/class-11/sahityik-hindi/chapter-10.pdf" },
+            { "unit": "Antara Part-1: Poetry Section / अंतरा भाग-1: काव्य खंड", "number": 11, "title": "Chapter 11: Dev / अध्याय 11: देव", "pdf": "ebooks/class-11/sahityik-hindi/chapter-11.pdf" },
+            { "unit": "Antara Part-1: Poetry Section / अंतरा भाग-1: काव्य खंड", "number": 12, "title": "Chapter 12: Padmakar / अध्याय 12: पद्माकर", "pdf": "ebooks/class-11/sahityik-hindi/chapter-12.pdf" },
+            { "unit": "Antara Part-1: Poetry Section / अंतरा भाग-1: काव्य खंड", "number": 13, "title": "Chapter 13: Sumitranandan Pant / अध्याय 13: सुमित्रानंदन पंत", "pdf": "ebooks/class-11/sahityik-hindi/chapter-13.pdf" },
+            { "unit": "Antara Part-1: Poetry Section / अंतरा भाग-1: काव्य खंड", "number": 14, "title": "Chapter 14: Mahadevi Verma / अध्याय 14: महादेवी वर्मा", "pdf": "ebooks/class-11/sahityik-hindi/chapter-14.pdf" },
+            { "unit": "Antara Part-1: Poetry Section / अंतरा भाग-1: काव्य खंड", "number": 15, "title": "Chapter 15: Narendra Sharma / अध्याय 15: नरेंद्र शर्मा", "pdf": "ebooks/class-11/sahityik-hindi/chapter-15.pdf" },
+            { "unit": "Antara Part-1: Poetry Section / अंतरा भाग-1: काव्य खंड", "number": 16, "title": "Chapter 16: Nagarjun / अध्याय 16: नागार्जुन", "pdf": "ebooks/class-11/sahityik-hindi/chapter-16.pdf" },
+            { "unit": "Antara Part-1: Poetry Section / अंतरा भाग-1: काव्य खंड", "number": 17, "title": "Chapter 17: Shrikant Verma / अध्याय 17: श्रीकांत वर्मा", "pdf": "ebooks/class-11/sahityik-hindi/chapter-17.pdf" },
+            { "unit": "Antara Part-1: Poetry Section / अंतरा भाग-1: काव्य खंड", "number": 18, "title": "Chapter 18: Dhumil / अध्याय 18: धूमिल", "pdf": "ebooks/class-11/sahityik-hindi/chapter-18.pdf" },
+
+            { "unit": "Antral Part-1 / अंतराल भाग-1", "number": 19, "title": "Chapter 19: Ande ke Chhilke / अध्याय 19: अंडे के छिलके", "pdf": "ebooks/class-11/sahityik-hindi/chapter-19.pdf" },
+            { "unit": "Antral Part-1 / अंतराल भाग-1", "number": 20, "title": "Chapter 20: Hussain ki Kahani Apni Zubani / अध्याय 20: हुसैन की कहानी अपनी ज़बानी", "pdf": "ebooks/class-11/sahityik-hindi/chapter-20.pdf" },
+            { "unit": "Antral Part-1 / अंतराल भाग-1", "number": 21, "title": "Chapter 21: Awara Masiha / अध्याय 21: आवारा मसीहा", "pdf": "ebooks/class-11/sahityik-hindi/chapter-21.pdf" }
+        ]
+    },
+
+    "Psychology": {
+        "description": "Class 11 Psychology E-Book Library",
+        "image": "subject-images/class-11/psychology.png",
+        "chapters": [
+            { "number": 1, "title": "Chapter 1: What is Psychology? / अध्याय 1: मनोविज्ञान क्या है?", "pdf": "ebooks/class-11/psychology/chapter-01.pdf" },
+            { "number": 2, "title": "Chapter 2: Methods of Enquiry in Psychology / अध्याय 2: मनोविज्ञान में जाँच की विधियाँ", "pdf": "ebooks/class-11/psychology/chapter-02.pdf" },
+            { "number": 3, "title": "Chapter 3: Human Development / अध्याय 3: मानव विकास", "pdf": "ebooks/class-11/psychology/chapter-03.pdf" },
+            { "number": 4, "title": "Chapter 4: Sensory, Attentional and Perceptual Processes / अध्याय 4: संवेदी, अवधानिक एवं प्रात्यक्षिक प्रक्रियाएँ", "pdf": "ebooks/class-11/psychology/chapter-04.pdf" },
+            { "number": 5, "title": "Chapter 5: Learning / अध्याय 5: अधिगम", "pdf": "ebooks/class-11/psychology/chapter-05.pdf" },
+            { "number": 6, "title": "Chapter 6: Human Memory / अध्याय 6: मानव स्मृति", "pdf": "ebooks/class-11/psychology/chapter-06.pdf" },
+            { "number": 7, "title": "Chapter 7: Thinking / अध्याय 7: चिंतन", "pdf": "ebooks/class-11/psychology/chapter-07.pdf" },
+            { "number": 8, "title": "Chapter 8: Motivation and Emotion / अध्याय 8: अभिप्रेरणा एवं संवेग", "pdf": "ebooks/class-11/psychology/chapter-08.pdf" }
+        ]
+    },
+
+    "Sanskrit": {
+        "description": "Class 11 Sanskrit E-Book Library",
+        "image": "subject-images/class-11/sanskrit.png",
+        "chapters": [
+            { "number": 1, "title": "अध्याय 1: कुशलप्रशासनम्", "pdf": "ebooks/class-11/sanskrit/chapter-01.pdf" },
+            { "number": 2, "title": "अध्याय 2: सौवर्णो नकुलः", "pdf": "ebooks/class-11/sanskrit/chapter-02.pdf" },
+            { "number": 3, "title": "अध्याय 3: सूक्तिसुधा", "pdf": "ebooks/class-11/sanskrit/chapter-03.pdf" },
+            { "number": 4, "title": "अध्याय 4: ऋतुचर्या", "pdf": "ebooks/class-11/sanskrit/chapter-04.pdf" },
+            { "number": 5, "title": "अध्याय 5: वीरः सर्वदमनः", "pdf": "ebooks/class-11/sanskrit/chapter-05.pdf" },
+            { "number": 6, "title": "अध्याय 6: शुकशावकोदन्तः", "pdf": "ebooks/class-11/sanskrit/chapter-06.pdf" },
+            { "number": 7, "title": "अध्याय 7: भव्यः सत्याग्रहाश्रमः", "pdf": "ebooks/class-11/sanskrit/chapter-07.pdf" },
+            { "number": 8, "title": "अध्याय 8: संगीतानुरागी सुब्बण्णः", "pdf": "ebooks/class-11/sanskrit/chapter-08.pdf" },
+            { "number": 9, "title": "अध्याय 9: वस्त्रविक्रयः", "pdf": "ebooks/class-11/sanskrit/chapter-09.pdf" },
+            { "number": 10, "title": "अध्याय 10: यद्भूतहितं तत्सत्यम्", "pdf": "ebooks/class-11/sanskrit/chapter-10.pdf" },
+            { "number": 11, "title": "अध्याय 11: स मे प्रियः", "pdf": "ebooks/class-11/sanskrit/chapter-11.pdf" },
+            { "number": 12, "title": "अध्याय 12: अथ शिक्षां प्रवक्ष्यामि", "pdf": "ebooks/class-11/sanskrit/chapter-12.pdf" }
+        ]
+    },
+
+    "Sociology": {
+        "description": "Class 11 Sociology E-Book Library",
+        "image": "subject-images/class-11/sociology.png",
+        "chapters": [
+            { "unit": "Part A: Introducing Sociology / भाग क: समाजशास्त्र का परिचय", "number": 1, "title": "Chapter 1: Sociology and Society / अध्याय 1: समाजशास्त्र एवं समाज", "pdf": "ebooks/class-11/sociology/chapter-01.pdf" },
+            { "unit": "Part A: Introducing Sociology / भाग क: समाजशास्त्र का परिचय", "number": 2, "title": "Chapter 2: Terms, Concepts and their Use in Sociology / अध्याय 2: समाजशास्त्र में प्रयुक्त शब्दावली, संकल्पनाएँ एवं उनका उपयोग", "pdf": "ebooks/class-11/sociology/chapter-02.pdf" },
+            { "unit": "Part A: Introducing Sociology / भाग क: समाजशास्त्र का परिचय", "number": 3, "title": "Chapter 3: Understanding Social Institutions / अध्याय 3: सामाजिक संस्थाओं को समझना", "pdf": "ebooks/class-11/sociology/chapter-03.pdf" },
+            { "unit": "Part A: Introducing Sociology / भाग क: समाजशास्त्र का परिचय", "number": 4, "title": "Chapter 4: Culture and Socialisation / अध्याय 4: संस्कृति तथा समाजीकरण", "pdf": "ebooks/class-11/sociology/chapter-04.pdf" },
+            { "unit": "Part A: Introducing Sociology / भाग क: समाजशास्त्र का परिचय", "number": 5, "title": "Chapter 5: Doing Sociology: Research Methods / अध्याय 5: समाजशास्त्र: अनुसंधान पद्धतियाँ", "pdf": "ebooks/class-11/sociology/chapter-05.pdf" },
+
+            { "unit": "Part B: Understanding Society / भाग ख: समाज का बोध", "number": 6, "title": "Chapter 6: Social Structure, Stratification and Social Processes in Society / अध्याय 6: समाज में सामाजिक संरचना, स्तरीकरण और सामाजिक प्रक्रियाएँ", "pdf": "ebooks/class-11/sociology/chapter-06.pdf" },
+            { "unit": "Part B: Understanding Society / भाग ख: समाज का बोध", "number": 7, "title": "Chapter 7: Social Change and Social Order in Rural and Urban Society / अध्याय 7: ग्रामीण तथा नगरीय समाज में सामाजिक परिवर्तन तथा सामाजिक व्यवस्था", "pdf": "ebooks/class-11/sociology/chapter-07.pdf" },
+            { "unit": "Part B: Understanding Society / भाग ख: समाज का बोध", "number": 8, "title": "Chapter 8: Environment and Society / अध्याय 8: पर्यावरण और समाज", "pdf": "ebooks/class-11/sociology/chapter-08.pdf" },
+            { "unit": "Part B: Understanding Society / भाग ख: समाज का बोध", "number": 9, "title": "Chapter 9: Introducing Western Sociologists / अध्याय 9: पाश्चात्य समाजशास्त्री: एक परिचय", "pdf": "ebooks/class-11/sociology/chapter-09.pdf" },
+            { "unit": "Part B: Understanding Society / भाग ख: समाज का बोध", "number": 10, "title": "Chapter 10: Indian Sociologists / अध्याय 10: भारतीय समाजशास्त्री", "pdf": "ebooks/class-11/sociology/chapter-10.pdf" }
+        ]
+    },
+
+    "Pedagogy": {
+        "description": "Class 11 Pedagogy E-Book Library",
+        "image": "subject-images/class-11/pedagogy.png",
+        "chapters": [
+            { "unit": "Khand Ka: Principles of Education / खण्ड क: शिक्षाशास्त्र के सिद्धांत", "number": 1, "title": "Chapter 1: Meaning, Definition, Importance and Forms of Education / अध्याय 1: शिक्षा का अर्थ, परिभाषा, महत्व एवं स्वरूप – औपचारिक व अनौपचारिक", "pdf": "ebooks/class-11/pedagogy/chapter-01.pdf" },
+            { "unit": "Khand Ka: Principles of Education / खण्ड क: शिक्षाशास्त्र के सिद्धांत", "number": 2, "title": "Chapter 2: Aims of Education / अध्याय 2: शिक्षा के उद्देश्य – व्यक्तिगत, सामाजिक व व्यावसायिक", "pdf": "ebooks/class-11/pedagogy/chapter-02.pdf" },
+            { "unit": "Khand Ka: Principles of Education / खण्ड क: शिक्षाशास्त्र के सिद्धांत", "number": 3, "title": "Chapter 3: Agencies of Education – Home, Family, School, Community, Local Bodies and State / अध्याय 3: शिक्षा के अभिकरण – गृह, परिवार, विद्यालय, समुदाय, स्थानीय संस्थाएँ एवं राज्य", "pdf": "ebooks/class-11/pedagogy/chapter-03.pdf" },
+            { "unit": "Khand Ka: Principles of Education / खण्ड क: शिक्षाशास्त्र के सिद्धांत", "number": 4, "title": "Chapter 4: Educational Systems – Montessori, Kindergarten, Dalton, Project and Basic Education / अध्याय 4: शिक्षा प्रणालियाँ – मांटेसरी, किंडरगार्टन, डाल्टन, प्रोजेक्ट एवं बेसिक शिक्षा", "pdf": "ebooks/class-11/pedagogy/chapter-04.pdf" },
+
+            { "unit": "Khand Kha: Educational Psychology / खण्ड ख: शिक्षा मनोविज्ञान", "number": 5, "title": "Chapter 5: Educational Psychology – Meaning, Scope, Utility and Importance / अध्याय 5: शिक्षा मनोविज्ञान – अर्थ, क्षेत्र, उपयोगिता एवं महत्व", "pdf": "ebooks/class-11/pedagogy/chapter-05.pdf" },
+            { "unit": "Khand Kha: Educational Psychology / खण्ड ख: शिक्षा मनोविज्ञान", "number": 6, "title": "Chapter 6: Child Growth and Development – Infancy, Childhood and Adolescence / अध्याय 6: बालक की वृद्धि तथा विकास – शैशवावस्था, बाल्यावस्था एवं किशोरावस्था", "pdf": "ebooks/class-11/pedagogy/chapter-06.pdf" },
+            { "unit": "Khand Kha: Educational Psychology / खण्ड ख: शिक्षा मनोविज्ञान", "number": 7, "title": "Chapter 7: Physical, Mental, Emotional, Language and Social Development / अध्याय 7: शारीरिक, मानसिक, संवेगात्मक, भाषा एवं सामाजिक विकास", "pdf": "ebooks/class-11/pedagogy/chapter-07.pdf" },
+            { "unit": "Khand Kha: Educational Psychology / खण्ड ख: शिक्षा मनोविज्ञान", "number": 8, "title": "Chapter 8: Individual Differences – Meaning, Types, Causes and Measurement / अध्याय 8: व्यक्तिगत भिन्नताएँ – अर्थ, प्रकार, कारण एवं मापन", "pdf": "ebooks/class-11/pedagogy/chapter-08.pdf" }
+        ]
+    },
+
+    "Music": {
+        "description": "Class 11 Hindustani Music (Vocal) E-Book Library",
+        "image": "subject-images/class-11/music.png",
+        "chapters": [
+            { "unit": "Unit 1: Basic Concepts and Musical Terms / इकाई 1: मूल अवधारणाएँ एवं पारिभाषिक शब्द", "number": 1, "title": "Chapter 1: Nada, Shruti, Swar, Saptak, Thaat, Jati, Laya, Tala / अध्याय 1: नाद, श्रुति, स्वर, सप्तक, थाट, जाति, लय, ताल", "pdf": "ebooks/class-11/music/chapter-01.pdf" },
+            { "unit": "Unit 1: Basic Concepts and Musical Terms / इकाई 1: मूल अवधारणाएँ एवं पारिभाषिक शब्द", "number": 2, "title": "Chapter 2: Margi-Desi Sangeet, Raga / अध्याय 2: मार्गी-देशी संगीत, राग", "pdf": "ebooks/class-11/music/chapter-02.pdf" },
+
+            { "unit": "Unit 2: History of Musical Forms / इकाई 2: संगीत विधाओं का इतिहास", "number": 3, "title": "Chapter 3: Brief History of Dhrupad, Khayal and Tarana / अध्याय 3: ध्रुपद, खयाल और तराना का संक्षिप्त इतिहास", "pdf": "ebooks/class-11/music/chapter-03.pdf" },
+
+            { "unit": "Unit 3: Treatises and Biographies / इकाई 3: ग्रंथ एवं जीवनियाँ", "number": 4, "title": "Chapter 4: Musical Elements in Natya Shastra / अध्याय 4: नाट्यशास्त्र में सांगीतिक तत्व", "pdf": "ebooks/class-11/music/chapter-04.pdf" },
+            { "unit": "Unit 3: Treatises and Biographies / इकाई 3: ग्रंथ एवं जीवनियाँ", "number": 5, "title": "Chapter 5: Life Sketch and Contribution of Tansen, V.N. Bhatkhande and V.D. Paluskar / अध्याय 5: तानसेन, पं. विष्णुनारायण भातखंडे और पं. विष्णु दिगंबर पलुस्कर का जीवन परिचय व योगदान", "pdf": "ebooks/class-11/music/chapter-05.pdf" },
+
+            { "unit": "Unit 4: Talas and Notation / इकाई 4: ताल एवं स्वरलिपि", "number": 6, "title": "Chapter 6: Teentala, Ektala and Chautala / अध्याय 6: तीनताल, एकताल और चौताल", "pdf": "ebooks/class-11/music/chapter-06.pdf" },
+            { "unit": "Unit 4: Talas and Notation / इकाई 4: ताल एवं स्वरलिपि", "number": 7, "title": "Chapter 7: Knowledge of Structure of Tanpura / अध्याय 7: तानपूरे की संरचना का ज्ञान", "pdf": "ebooks/class-11/music/chapter-07.pdf" },
+
+            { "unit": "Unit 5: Prescribed Ragas / इकाई 5: निर्धारित राग", "number": 8, "title": "Chapter 8: Raga Bihag / अध्याय 8: राग बिहाग", "pdf": "ebooks/class-11/music/chapter-08.pdf" },
+            { "unit": "Unit 5: Prescribed Ragas / इकाई 5: निर्धारित राग", "number": 9, "title": "Chapter 9: Raga Bhimpalasi / अध्याय 9: राग भीमपलासी", "pdf": "ebooks/class-11/music/chapter-09.pdf" },
+            { "unit": "Unit 5: Prescribed Ragas / इकाई 5: निर्धारित राग", "number": 10, "title": "Chapter 10: Raga Bhairavi / अध्याय 10: राग भैरवी", "pdf": "ebooks/class-11/music/chapter-10.pdf" }
+        ]
+    }
 
     },
 
@@ -1606,44 +1872,44 @@ const SSTC_EBOOKS = {
            ]
       },
 
-    "Hindi": {
-        "description": "Class 12 Hindi E-Book Library",
-        "image": "subject-images/class-12/hindi.png",
-        "chapters": [
-            { "number": 1, "title": "आरोह (काव्य) 1: आत्मपरिचय", "pdf": "ebooks/class-12/hindi/chapter-01.pdf" },
-            { "number": 2, "title": "आरोह (काव्य) 2: एक गीत", "pdf": "ebooks/class-12/hindi/chapter-02.pdf" },
-            { "number": 3, "title": "आरोह (काव्य) 3: पतंग", "pdf": "ebooks/class-12/hindi/chapter-03.pdf" },
-            { "number": 4, "title": "आरोह (काव्य) 4: कविता के बहाने", "pdf": "ebooks/class-12/hindi/chapter-04.pdf" },
-            { "number": 5, "title": "आरोह (काव्य) 5: बात सीधी थी पर", "pdf": "ebooks/class-12/hindi/chapter-05.pdf" },
-            { "number": 6, "title": "आरोह (काव्य) 6: कैमरे में बंद अपाहिज", "pdf": "ebooks/class-12/hindi/chapter-06.pdf" },
-            { "number": 7, "title": "आरोह (काव्य) 7: सहर्ष स्वीकारा है", "pdf": "ebooks/class-12/hindi/chapter-07.pdf" },
-            { "number": 8, "title": "आरोह (काव्य) 8: उषा", "pdf": "ebooks/class-12/hindi/chapter-08.pdf" },
-            { "number": 9, "title": "आरोह (काव्य) 9: बादल राग", "pdf": "ebooks/class-12/hindi/chapter-09.pdf" },
-            { "number": 10, "title": "आरोह (काव्य) 10: कवितावली (उत्तर कांड से)", "pdf": "ebooks/class-12/hindi/chapter-10.pdf" },
-            { "number": 11, "title": "आरोह (काव्य) 11: लक्ष्मण-मूर्छा और राम का विलाप", "pdf": "ebooks/class-12/hindi/chapter-11.pdf" },
-            { "number": 12, "title": "आरोह (काव्य) 12: रुबाइयाँ", "pdf": "ebooks/class-12/hindi/chapter-12.pdf" },
-            { "number": 13, "title": "आरोह (काव्य) 13: छोटा मेरा खेत", "pdf": "ebooks/class-12/hindi/chapter-13.pdf" },
-            { "number": 14, "title": "आरोह (काव्य) 14: बगुलों के पंख", "pdf": "ebooks/class-12/hindi/chapter-14.pdf" },
-            { "number": 15, "title": "आरोह (गद्य) 1: भक्तिन", "pdf": "ebooks/class-12/hindi/chapter-15.pdf" },
-            { "number": 16, "title": "आरोह (गद्य) 2: बाजार दर्शन", "pdf": "ebooks/class-12/hindi/chapter-16.pdf" },
-            { "number": 17, "title": "आरोह (गद्य) 3: काले मेघा पानी दे", "pdf": "ebooks/class-12/hindi/chapter-17.pdf" },
-            { "number": 18, "title": "आरोह (गद्य) 4: पहलवान की ढोलक", "pdf": "ebooks/class-12/hindi/chapter-18.pdf" },
-            { "number": 19, "title": "आरोह (गद्य) 5: चार्ली चैप्लिन यानी हम सब", "pdf": "ebooks/class-12/hindi/chapter-19.pdf" },
-            { "number": 20, "title": "आरोह (गद्य) 6: नमक", "pdf": "ebooks/class-12/hindi/chapter-20.pdf" },
-            { "number": 21, "title": "आरोह (गद्य) 7: शिरीष के फूल", "pdf": "ebooks/class-12/hindi/chapter-21.pdf" },
-            { "number": 22, "title": "आरोह (गद्य) 8: श्रम-विभाजन और जाति-प्रथा", "pdf": "ebooks/class-12/hindi/chapter-22.pdf" },
-            { "number": 23, "title": "आरोह (गद्य) 9: मेरी कल्पना का आदर्श समाज", "pdf": "ebooks/class-12/hindi/chapter-23.pdf" },
-            { "number": 24, "title": "वितान 1: सिल्वर वैडिंग", "pdf": "ebooks/class-12/hindi/chapter-24.pdf" },
-            { "number": 25, "title": "वितान 2: जूझ", "pdf": "ebooks/class-12/hindi/chapter-25.pdf" },
-            { "number": 26, "title": "वितान 3: अतीत में दबे पाँव", "pdf": "ebooks/class-12/hindi/chapter-26.pdf" },
-            { "number": 27, "title": "वितान 4: डायरी के पन्ने", "pdf": "ebooks/class-12/hindi/chapter-27.pdf" },
-            { "number": 28, "title": "अभिव्यक्ति और माध्यम 1: विभिन्न माध्यमों के लिए लेखन", "pdf": "ebooks/class-12/hindi/chapter-28.pdf" },
-            { "number": 29, "title": "अभिव्यक्ति और माध्यम 2: पत्रकारीय लेखन के विभिन्न रूप और लेखन प्रक्रिया", "pdf": "ebooks/class-12/hindi/chapter-29.pdf" },
-            { "number": 30, "title": "अभिव्यक्ति और माध्यम 3: विशेष लेखन – स्वरूप और प्रकार", "pdf": "ebooks/class-12/hindi/chapter-30.pdf" },
-            { "number": 31, "title": "अभिव्यक्ति और माध्यम 4: कैसे बनता है रेडियो नाटक", "pdf": "ebooks/class-12/hindi/chapter-31.pdf" },
-            { "number": 32, "title": "अभिव्यक्ति और माध्यम 5: नए और अप्रत्याशित विषयों पर लेखन", "pdf": "ebooks/class-12/hindi/chapter-32.pdf" }
-        ]
-    },
+    // "Hindi": {
+    //     "description": "Class 12 Hindi E-Book Library",
+    //     "image": "subject-images/class-12/hindi.png",
+    //     "chapters": [
+    //         { "number": 1, "title": "आरोह (काव्य) 1: आत्मपरिचय", "pdf": "ebooks/class-12/hindi/chapter-01.pdf" },
+    //         { "number": 2, "title": "आरोह (काव्य) 2: एक गीत", "pdf": "ebooks/class-12/hindi/chapter-02.pdf" },
+    //         { "number": 3, "title": "आरोह (काव्य) 3: पतंग", "pdf": "ebooks/class-12/hindi/chapter-03.pdf" },
+    //         { "number": 4, "title": "आरोह (काव्य) 4: कविता के बहाने", "pdf": "ebooks/class-12/hindi/chapter-04.pdf" },
+    //         { "number": 5, "title": "आरोह (काव्य) 5: बात सीधी थी पर", "pdf": "ebooks/class-12/hindi/chapter-05.pdf" },
+    //         { "number": 6, "title": "आरोह (काव्य) 6: कैमरे में बंद अपाहिज", "pdf": "ebooks/class-12/hindi/chapter-06.pdf" },
+    //         { "number": 7, "title": "आरोह (काव्य) 7: सहर्ष स्वीकारा है", "pdf": "ebooks/class-12/hindi/chapter-07.pdf" },
+    //         { "number": 8, "title": "आरोह (काव्य) 8: उषा", "pdf": "ebooks/class-12/hindi/chapter-08.pdf" },
+    //         { "number": 9, "title": "आरोह (काव्य) 9: बादल राग", "pdf": "ebooks/class-12/hindi/chapter-09.pdf" },
+    //         { "number": 10, "title": "आरोह (काव्य) 10: कवितावली (उत्तर कांड से)", "pdf": "ebooks/class-12/hindi/chapter-10.pdf" },
+    //         { "number": 11, "title": "आरोह (काव्य) 11: लक्ष्मण-मूर्छा और राम का विलाप", "pdf": "ebooks/class-12/hindi/chapter-11.pdf" },
+    //         { "number": 12, "title": "आरोह (काव्य) 12: रुबाइयाँ", "pdf": "ebooks/class-12/hindi/chapter-12.pdf" },
+    //         { "number": 13, "title": "आरोह (काव्य) 13: छोटा मेरा खेत", "pdf": "ebooks/class-12/hindi/chapter-13.pdf" },
+    //         { "number": 14, "title": "आरोह (काव्य) 14: बगुलों के पंख", "pdf": "ebooks/class-12/hindi/chapter-14.pdf" },
+    //         { "number": 15, "title": "आरोह (गद्य) 1: भक्तिन", "pdf": "ebooks/class-12/hindi/chapter-15.pdf" },
+    //         { "number": 16, "title": "आरोह (गद्य) 2: बाजार दर्शन", "pdf": "ebooks/class-12/hindi/chapter-16.pdf" },
+    //         { "number": 17, "title": "आरोह (गद्य) 3: काले मेघा पानी दे", "pdf": "ebooks/class-12/hindi/chapter-17.pdf" },
+    //         { "number": 18, "title": "आरोह (गद्य) 4: पहलवान की ढोलक", "pdf": "ebooks/class-12/hindi/chapter-18.pdf" },
+    //         { "number": 19, "title": "आरोह (गद्य) 5: चार्ली चैप्लिन यानी हम सब", "pdf": "ebooks/class-12/hindi/chapter-19.pdf" },
+    //         { "number": 20, "title": "आरोह (गद्य) 6: नमक", "pdf": "ebooks/class-12/hindi/chapter-20.pdf" },
+    //         { "number": 21, "title": "आरोह (गद्य) 7: शिरीष के फूल", "pdf": "ebooks/class-12/hindi/chapter-21.pdf" },
+    //         { "number": 22, "title": "आरोह (गद्य) 8: श्रम-विभाजन और जाति-प्रथा", "pdf": "ebooks/class-12/hindi/chapter-22.pdf" },
+    //         { "number": 23, "title": "आरोह (गद्य) 9: मेरी कल्पना का आदर्श समाज", "pdf": "ebooks/class-12/hindi/chapter-23.pdf" },
+    //         { "number": 24, "title": "वितान 1: सिल्वर वैडिंग", "pdf": "ebooks/class-12/hindi/chapter-24.pdf" },
+    //         { "number": 25, "title": "वितान 2: जूझ", "pdf": "ebooks/class-12/hindi/chapter-25.pdf" },
+    //         { "number": 26, "title": "वितान 3: अतीत में दबे पाँव", "pdf": "ebooks/class-12/hindi/chapter-26.pdf" },
+    //         { "number": 27, "title": "वितान 4: डायरी के पन्ने", "pdf": "ebooks/class-12/hindi/chapter-27.pdf" },
+    //         { "number": 28, "title": "अभिव्यक्ति और माध्यम 1: विभिन्न माध्यमों के लिए लेखन", "pdf": "ebooks/class-12/hindi/chapter-28.pdf" },
+    //         { "number": 29, "title": "अभिव्यक्ति और माध्यम 2: पत्रकारीय लेखन के विभिन्न रूप और लेखन प्रक्रिया", "pdf": "ebooks/class-12/hindi/chapter-29.pdf" },
+    //         { "number": 30, "title": "अभिव्यक्ति और माध्यम 3: विशेष लेखन – स्वरूप और प्रकार", "pdf": "ebooks/class-12/hindi/chapter-30.pdf" },
+    //         { "number": 31, "title": "अभिव्यक्ति और माध्यम 4: कैसे बनता है रेडियो नाटक", "pdf": "ebooks/class-12/hindi/chapter-31.pdf" },
+    //         { "number": 32, "title": "अभिव्यक्ति और माध्यम 5: नए और अप्रत्याशित विषयों पर लेखन", "pdf": "ebooks/class-12/hindi/chapter-32.pdf" }
+    //     ]
+    // },
 
     "Accountancy": {
         "description": "Class 12 Accountancy E-Book Library",
@@ -1700,6 +1966,312 @@ const SSTC_EBOOKS = {
             { "number": 11, "title": "Chapter 11: Employment: Growth, Informalisation and Other Issues / अध्याय 11: रोज़गार: संवृद्धि, अनौपचारीकरण एवं अन्य मुद्दे", "pdf": "ebooks/class-12/economics/chapter-11.pdf" },
             { "number": 12, "title": "Chapter 12: Environment and Sustainable Development / अध्याय 12: पर्यावरण तथा सतत विकास", "pdf": "ebooks/class-12/economics/chapter-12.pdf" },
             { "number": 13, "title": "Chapter 13: Comparative Development Experiences of India and its Neighbours / अध्याय 13: भारत और उसके पड़ोसी देशों के तुलनात्मक विकास अनुभव", "pdf": "ebooks/class-12/economics/chapter-13.pdf" }
+        ]
+    },
+           "Chitrakala": {
+        "description": "Class 12 Chitrakala E-Book Library",
+        "image": "subject-images/class-12/chitrakala.png",
+        "chapters": [
+            { "unit": "Unit 1: Miniature Schools / इकाई 1: लघु चित्रकला शैलियाँ", "number": 1, "title": "Chapter 1: The Rajasthani School of Miniature Painting / अध्याय 1: राजस्थानी लघु चित्रकला शैली", "pdf": "ebooks/class-12/chitrakala/chapter-01.pdf" },
+            { "unit": "Unit 1: Miniature Schools / इकाई 1: लघु चित्रकला शैलियाँ", "number": 2, "title": "Chapter 2: The Pahari School of Miniature Painting / अध्याय 2: पहाड़ी लघु चित्रकला शैली", "pdf": "ebooks/class-12/chitrakala/chapter-02.pdf" },
+            { "unit": "Unit 1: Miniature Schools / इकाई 1: लघु चित्रकला शैलियाँ", "number": 3, "title": "Chapter 3: The Mughal School of Miniature Painting / अध्याय 3: मुगल लघु चित्रकला शैली", "pdf": "ebooks/class-12/chitrakala/chapter-03.pdf" },
+            { "unit": "Unit 1: Miniature Schools / इकाई 1: लघु चित्रकला शैलियाँ", "number": 4, "title": "Chapter 4: The Deccan School of Miniature Painting / अध्याय 4: दक्कनी लघु चित्रकला शैली", "pdf": "ebooks/class-12/chitrakala/chapter-04.pdf" },
+
+            { "unit": "Unit 2: National Flag, Bengal School & Modern Art / इकाई 2: राष्ट्रीय ध्वज, बंगाल शैली और आधुनिक कला", "number": 5, "title": "Chapter 5: The Indian National Flag / अध्याय 5: भारतीय राष्ट्रीय ध्वज", "pdf": "ebooks/class-12/chitrakala/chapter-05.pdf" },
+            { "unit": "Unit 2: National Flag, Bengal School & Modern Art / इकाई 2: राष्ट्रीय ध्वज, बंगाल शैली और आधुनिक कला", "number": 6, "title": "Chapter 6: The Bengal School of Painting / अध्याय 6: बंगाल चित्रकला शैली", "pdf": "ebooks/class-12/chitrakala/chapter-06.pdf" },
+            { "unit": "Unit 2: National Flag, Bengal School & Modern Art / इकाई 2: राष्ट्रीय ध्वज, बंगाल शैली और आधुनिक कला", "number": 7, "title": "Chapter 7: Modern Trends in Indian Art – Paintings / अध्याय 7: भारतीय कला में आधुनिक प्रवृत्तियाँ – चित्रकला", "pdf": "ebooks/class-12/chitrakala/chapter-07.pdf" },
+            { "unit": "Unit 2: National Flag, Bengal School & Modern Art / इकाई 2: राष्ट्रीय ध्वज, बंगाल शैली और आधुनिक कला", "number": 8, "title": "Chapter 8: Modern Trends – Graphic Prints / अध्याय 8: आधुनिक प्रवृत्तियाँ – ग्राफिक प्रिंट्स", "pdf": "ebooks/class-12/chitrakala/chapter-08.pdf" },
+            { "unit": "Unit 2: National Flag, Bengal School & Modern Art / इकाई 2: राष्ट्रीय ध्वज, बंगाल शैली और आधुनिक कला", "number": 9, "title": "Chapter 9: Modern Trends – Sculptures / अध्याय 9: आधुनिक प्रवृत्तियाँ – मूर्तिकला", "pdf": "ebooks/class-12/chitrakala/chapter-09.pdf" }
+        ]
+    },
+
+    "Civics - Political Science": {
+        "description": "Class 12 Civics - Political Science E-Book Library",
+        "image": "subject-images/class-12/civics.png",
+        "chapters": [
+            { "unit": "Part A: Contemporary World Politics / भाग क: समकालीन विश्व राजनीति", "number": 1, "title": "Chapter 1: The End of Bipolarity / अध्याय 1: दो ध्रुवीयता का अंत", "pdf": "ebooks/class-12/civics/chapter-01.pdf" },
+            { "unit": "Part A: Contemporary World Politics / भाग क: समकालीन विश्व राजनीति", "number": 2, "title": "Chapter 2: Contemporary Centres of Power / अध्याय 2: सत्ता के समकालीन केंद्र", "pdf": "ebooks/class-12/civics/chapter-02.pdf" },
+            { "unit": "Part A: Contemporary World Politics / भाग क: समकालीन विश्व राजनीति", "number": 3, "title": "Chapter 3: Contemporary South Asia / अध्याय 3: समकालीन दक्षिण एशिया", "pdf": "ebooks/class-12/civics/chapter-03.pdf" },
+            { "unit": "Part A: Contemporary World Politics / भाग क: समकालीन विश्व राजनीति", "number": 4, "title": "Chapter 4: International Organizations / अध्याय 4: अंतर्राष्ट्रीय संगठन", "pdf": "ebooks/class-12/civics/chapter-04.pdf" },
+            { "unit": "Part A: Contemporary World Politics / भाग क: समकालीन विश्व राजनीति", "number": 5, "title": "Chapter 5: Security in the Contemporary World / अध्याय 5: समकालीन विश्व में सुरक्षा", "pdf": "ebooks/class-12/civics/chapter-05.pdf" },
+            { "unit": "Part A: Contemporary World Politics / भाग क: समकालीन विश्व राजनीति", "number": 6, "title": "Chapter 6: Environment and Natural Resources / अध्याय 6: पर्यावरण और प्राकृतिक संसाधन", "pdf": "ebooks/class-12/civics/chapter-06.pdf" },
+            { "unit": "Part A: Contemporary World Politics / भाग क: समकालीन विश्व राजनीति", "number": 7, "title": "Chapter 7: Globalisation / अध्याय 7: वैश्वीकरण", "pdf": "ebooks/class-12/civics/chapter-07.pdf" },
+
+            { "unit": "Part B: Politics in India Since Independence / भाग ख: स्वतंत्र भारत में राजनीति", "number": 8, "title": "Chapter 8: Challenges of Nation-Building / अध्याय 8: राष्ट्र निर्माण की चुनौतियाँ", "pdf": "ebooks/class-12/civics/chapter-08.pdf" },
+            { "unit": "Part B: Politics in India Since Independence / भाग ख: स्वतंत्र भारत में राजनीति", "number": 9, "title": "Chapter 9: Era of One-Party Dominance / अध्याय 9: एक दल के प्रभुत्व का दौर", "pdf": "ebooks/class-12/civics/chapter-09.pdf" },
+            { "unit": "Part B: Politics in India Since Independence / भाग ख: स्वतंत्र भारत में राजनीति", "number": 10, "title": "Chapter 10: Politics of Planned Development / अध्याय 10: नियोजित विकास की राजनीति", "pdf": "ebooks/class-12/civics/chapter-10.pdf" },
+            { "unit": "Part B: Politics in India Since Independence / भाग ख: स्वतंत्र भारत में राजनीति", "number": 11, "title": "Chapter 11: India's External Relations / अध्याय 11: भारत के विदेश संबंध", "pdf": "ebooks/class-12/civics/chapter-11.pdf" },
+            { "unit": "Part B: Politics in India Since Independence / भाग ख: स्वतंत्र भारत में राजनीति", "number": 12, "title": "Chapter 12: Challenges to and Restoration of the Congress System / अध्याय 12: कांग्रेस प्रणाली: चुनौतियाँ और पुनर्स्थापना", "pdf": "ebooks/class-12/civics/chapter-12.pdf" },
+            { "unit": "Part B: Politics in India Since Independence / भाग ख: स्वतंत्र भारत में राजनीति", "number": 13, "title": "Chapter 13: The Crisis of Democratic Order / अध्याय 13: लोकतांत्रिक व्यवस्था का संकट", "pdf": "ebooks/class-12/civics/chapter-13.pdf" },
+            { "unit": "Part B: Politics in India Since Independence / भाग ख: स्वतंत्र भारत में राजनीति", "number": 14, "title": "Chapter 14: Regional Aspirations / अध्याय 14: क्षेत्रीय आकांक्षाएँ", "pdf": "ebooks/class-12/civics/chapter-14.pdf" },
+            { "unit": "Part B: Politics in India Since Independence / भाग ख: स्वतंत्र भारत में राजनीति", "number": 15, "title": "Chapter 15: Recent Developments in Indian Politics / अध्याय 15: भारतीय राजनीति: नए बदलाव", "pdf": "ebooks/class-12/civics/chapter-15.pdf" }
+        ]
+    },
+
+    "Computer": {
+        "description": "Class 12 Computer E-Book Library",
+        "image": "subject-images/class-12/computer.png",
+        "chapters": [
+            { "unit": "Unit 1: Computational Thinking and Programming – 2 / इकाई 1: कम्प्यूटेशनल थिंकिंग और प्रोग्रामिंग – 2", "number": 1, "title": "Chapter 1: Functions in Python / अध्याय 1: पायथन में फंक्शन्स", "pdf": "ebooks/class-12/computer/chapter-01.pdf" },
+            { "unit": "Unit 1: Computational Thinking and Programming – 2 / इकाई 1: कम्प्यूटेशनल थिंकिंग और प्रोग्रामिंग – 2", "number": 2, "title": "Chapter 2: Exception Handling / अध्याय 2: एक्सेप्शन हैंडलिंग", "pdf": "ebooks/class-12/computer/chapter-02.pdf" },
+            { "unit": "Unit 1: Computational Thinking and Programming – 2 / इकाई 1: कम्प्यूटेशनल थिंकिंग और प्रोग्रामिंग – 2", "number": 3, "title": "Chapter 3: Text Files / अध्याय 3: टेक्स्ट फाइल्स", "pdf": "ebooks/class-12/computer/chapter-03.pdf" },
+            { "unit": "Unit 1: Computational Thinking and Programming – 2 / इकाई 1: कम्प्यूटेशनल थिंकिंग और प्रोग्रामिंग – 2", "number": 4, "title": "Chapter 4: Binary Files and the pickle Module / अध्याय 4: बाइनरी फाइल्स और पिकल मॉड्यूल", "pdf": "ebooks/class-12/computer/chapter-04.pdf" },
+            { "unit": "Unit 1: Computational Thinking and Programming – 2 / इकाई 1: कम्प्यूटेशनल थिंकिंग और प्रोग्रामिंग – 2", "number": 5, "title": "Chapter 5: CSV Files / अध्याय 5: सीएसवी फाइल्स", "pdf": "ebooks/class-12/computer/chapter-05.pdf" },
+            { "unit": "Unit 1: Computational Thinking and Programming – 2 / इकाई 1: कम्प्यूटेशनल थिंकिंग और प्रोग्रामिंग – 2", "number": 6, "title": "Chapter 6: Stack – Data Structure / अध्याय 6: स्टैक – डेटा स्ट्रक्चर", "pdf": "ebooks/class-12/computer/chapter-06.pdf" },
+
+            { "unit": "Unit 2: Computer Networks / इकाई 2: कंप्यूटर नेटवर्क्स", "number": 7, "title": "Chapter 7: Computer Networks – Basics and Media / अध्याय 7: कंप्यूटर नेटवर्क्स – बेसिक्स और मीडिया", "pdf": "ebooks/class-12/computer/chapter-07.pdf" },
+            { "unit": "Unit 2: Computer Networks / इकाई 2: कंप्यूटर नेटवर्क्स", "number": 8, "title": "Chapter 8: Networks – Types, Topologies, Protocols, Web / अध्याय 8: नेटवर्क्स – प्रकार, टोपोलॉजी, प्रोटोकॉल और वेब", "pdf": "ebooks/class-12/computer/chapter-08.pdf" },
+
+            { "unit": "Unit 3: Database Management / इकाई 3: डेटाबेस मैनेजमेंट", "number": 9, "title": "Chapter 9: Database Concepts and the Relational Model / अध्याय 9: डेटाबेस अवधारणाएं और रिलेशनल मॉडल", "pdf": "ebooks/class-12/computer/chapter-09.pdf" },
+            { "unit": "Unit 3: Database Management / इकाई 3: डेटाबेस मैनेजमेंट", "number": 10, "title": "Chapter 10: SQL – DDL and DML / अध्याय 10: एसक्यूएल – डीडीएल और डीएमएल", "pdf": "ebooks/class-12/computer/chapter-10.pdf" },
+            { "unit": "Unit 3: Database Management / इकाई 3: डेटाबेस मैनेजमेंट", "number": 11, "title": "Chapter 11: SQL – Aggregate Functions, Grouping and Joins / अध्याय 11: एसक्यूएल – एग्रीगेट फंक्शन्स, ग्रुपिंग और जॉइन्स", "pdf": "ebooks/class-12/computer/chapter-11.pdf" },
+            { "unit": "Unit 3: Database Management / इकाई 3: डेटाबेस मैनेजमेंट", "number": 12, "title": "Chapter 12: Interface of Python with SQL / अध्याय 12: पायथन और एसक्यूएल का इंटरफ़ेस", "pdf": "ebooks/class-12/computer/chapter-12.pdf" }
+        ]
+    },
+
+    "Geography": {
+        "description": "Class 12 Geography E-Book Library",
+        "image": "subject-images/class-12/geography.png",
+        "chapters": [
+            { "unit": "Part 1: Fundamentals of Human Geography / भाग 1: मानव भूगोल के मूल सिद्धांत", "number": 1, "title": "Chapter 1: Human Geography: Nature and Scope / अध्याय 1: मानव भूगोल: प्रकृति एवं विषय क्षेत्र", "pdf": "ebooks/class-12/geography/chapter-01.pdf" },
+            { "unit": "Part 1: Fundamentals of Human Geography / भाग 1: मानव भूगोल के मूल सिद्धांत", "number": 2, "title": "Chapter 2: The World Population: Distribution, Density and Growth / अध्याय 2: विश्व जनसंख्या: वितरण, घनत्व और वृद्धि", "pdf": "ebooks/class-12/geography/chapter-02.pdf" },
+            { "unit": "Part 1: Fundamentals of Human Geography / भाग 1: मानव भूगोल के मूल सिद्धांत", "number": 3, "title": "Chapter 3: Human Development / अध्याय 3: मानव विकास", "pdf": "ebooks/class-12/geography/chapter-03.pdf" },
+            { "unit": "Part 1: Fundamentals of Human Geography / भाग 1: मानव भूगोल के मूल सिद्धांत", "number": 4, "title": "Chapter 4: Primary Activities / अध्याय 4: प्राथमिक क्रियाएँ", "pdf": "ebooks/class-12/geography/chapter-04.pdf" },
+            { "unit": "Part 1: Fundamentals of Human Geography / भाग 1: मानव भूगोल के मूल सिद्धांत", "number": 5, "title": "Chapter 5: Secondary Activities / अध्याय 5: द्वितीयक क्रियाएँ", "pdf": "ebooks/class-12/geography/chapter-05.pdf" },
+            { "unit": "Part 1: Fundamentals of Human Geography / भाग 1: मानव भूगोल के मूल सिद्धांत", "number": 6, "title": "Chapter 6: Tertiary and Quaternary Activities / अध्याय 6: तृतीयक और चतुर्थ क्रियाकलाप", "pdf": "ebooks/class-12/geography/chapter-06.pdf" },
+            { "unit": "Part 1: Fundamentals of Human Geography / भाग 1: मानव भूगोल के मूल सिद्धांत", "number": 7, "title": "Chapter 7: Transport, Communication and Trade / अध्याय 7: परिवहन, संचार और व्यापार", "pdf": "ebooks/class-12/geography/chapter-07.pdf" },
+            { "unit": "Part 1: Fundamentals of Human Geography / भाग 1: मानव भूगोल के मूल सिद्धांत", "number": 8, "title": "Chapter 8: International Trade / अध्याय 8: अंतर्राष्ट्रीय व्यापार", "pdf": "ebooks/class-12/geography/chapter-08.pdf" },
+
+            { "unit": "Part 2: India: People and Economy / भाग 2: भारत: लोग और अर्थव्यवस्था", "number": 9, "title": "Chapter 9: India: Population Distribution, Density, Growth and Composition / अध्याय 9: भारत: जनसंख्या वितरण, घनत्व, वृद्धि और संघटन", "pdf": "ebooks/class-12/geography/chapter-09.pdf" },
+            { "unit": "Part 2: India: People and Economy / भाग 2: भारत: लोग और अर्थव्यवस्था", "number": 10, "title": "Chapter 10: India: Human Settlements / अध्याय 10: भारत: मानव बस्तियाँ", "pdf": "ebooks/class-12/geography/chapter-10.pdf" },
+            { "unit": "Part 2: India: People and Economy / भाग 2: भारत: लोग और अर्थव्यवस्था", "number": 11, "title": "Chapter 11: India: Land Resources and Agriculture / अध्याय 11: भारत: भू-संसाधन तथा कृषि", "pdf": "ebooks/class-12/geography/chapter-11.pdf" },
+            { "unit": "Part 2: India: People and Economy / भाग 2: भारत: लोग और अर्थव्यवस्था", "number": 12, "title": "Chapter 12: India: Water Resources / अध्याय 12: भारत: जल संसाधन", "pdf": "ebooks/class-12/geography/chapter-12.pdf" },
+            { "unit": "Part 2: India: People and Economy / भाग 2: भारत: लोग और अर्थव्यवस्था", "number": 13, "title": "Chapter 13: India: Mineral and Energy Resources / अध्याय 13: भारत: खनिज तथा ऊर्जा संसाधन", "pdf": "ebooks/class-12/geography/chapter-13.pdf" },
+            { "unit": "Part 2: India: People and Economy / भाग 2: भारत: लोग और अर्थव्यवस्था", "number": 14, "title": "Chapter 14: India: Planning and Sustainable Development / अध्याय 14: भारत: नियोजन और सतत पोषणीय विकास", "pdf": "ebooks/class-12/geography/chapter-14.pdf" },
+            { "unit": "Part 2: India: People and Economy / भाग 2: भारत: लोग और अर्थव्यवस्था", "number": 15, "title": "Chapter 15: India: Transport and Communication / अध्याय 15: भारत: परिवहन तथा संचार", "pdf": "ebooks/class-12/geography/chapter-15.pdf" },
+            { "unit": "Part 2: India: People and Economy / भाग 2: भारत: लोग और अर्थव्यवस्था", "number": 16, "title": "Chapter 16: India: International Trade / अध्याय 16: भारत: अंतर्राष्ट्रीय व्यापार", "pdf": "ebooks/class-12/geography/chapter-16.pdf" },
+            { "unit": "Part 2: India: People and Economy / भाग 2: भारत: लोग और अर्थव्यवस्था", "number": 17, "title": "Chapter 17: Geographical Perspective on Selected Issues and Problems / अध्याय 17: भौगोलिक परिप्रेक्ष्य में चयनित कुछ मुद्दे एवं समस्याएँ", "pdf": "ebooks/class-12/geography/chapter-17.pdf" }
+        ]
+    },
+
+    "History": {
+        "description": "Class 12 History E-Book Library",
+        "image": "subject-images/class-12/history.png",
+        "chapters": [
+            { "unit": "Part I: Themes in Indian History – Part I / भाग 1: भारतीय इतिहास के कुछ विषय – भाग 1", "number": 1, "title": "Chapter 1: Bricks, Beads and Bones: The Harappan Civilisation / अध्याय 1: ईंटें, मनके तथा अस्थियाँ: हड़प्पा सभ्यता", "pdf": "ebooks/class-12/history/chapter-01.pdf" },
+            { "unit": "Part I: Themes in Indian History – Part I / भाग 1: भारतीय इतिहास के कुछ विषय – भाग 1", "number": 2, "title": "Chapter 2: Kings, Farmers and Towns: Early States and Economies / अध्याय 2: राजा, किसान और नगर: आरंभिक राज्य और अर्थव्यवस्थाएँ", "pdf": "ebooks/class-12/history/chapter-02.pdf" },
+            { "unit": "Part I: Themes in Indian History – Part I / भाग 1: भारतीय इतिहास के कुछ विषय – भाग 1", "number": 3, "title": "Chapter 3: Kinship, Caste and Class: Early Societies / अध्याय 3: बंधुत्व, जाति तथा वर्ग: आरंभिक समाज", "pdf": "ebooks/class-12/history/chapter-03.pdf" },
+            { "unit": "Part I: Themes in Indian History – Part I / भाग 1: भारतीय इतिहास के कुछ विषय – भाग 1", "number": 4, "title": "Chapter 4: Thinkers, Beliefs and Buildings: Cultural Developments / अध्याय 4: विचारक, विश्वास और इमारतें: सांस्कृतिक विकास", "pdf": "ebooks/class-12/history/chapter-04.pdf" },
+
+            { "unit": "Part II: Themes in Indian History – Part II / भाग 2: भारतीय इतिहास के कुछ विषय – भाग 2", "number": 5, "title": "Chapter 5: Through the Eyes of Travellers: Perceptions of Society / अध्याय 5: यात्रियों के नज़रिए: समाज के बारे में उनकी समझ", "pdf": "ebooks/class-12/history/chapter-05.pdf" },
+            { "unit": "Part II: Themes in Indian History – Part II / भाग 2: भारतीय इतिहास के कुछ विषय – भाग 2", "number": 6, "title": "Chapter 6: Bhakti-Sufi Traditions: Changes in Religious Beliefs and Devotional Texts / अध्याय 6: भक्ति-सूफ़ी परंपराएँ: धार्मिक विश्वासों में बदलाव और श्रद्धा ग्रंथ", "pdf": "ebooks/class-12/history/chapter-06.pdf" },
+            { "unit": "Part II: Themes in Indian History – Part II / भाग 2: भारतीय इतिहास के कुछ विषय – भाग 2", "number": 7, "title": "Chapter 7: An Imperial Capital: Vijayanagara / अध्याय 7: एक साम्राज्य की राजधानी: विजयनगर", "pdf": "ebooks/class-12/history/chapter-07.pdf" },
+            { "unit": "Part II: Themes in Indian History – Part II / भाग 2: भारतीय इतिहास के कुछ विषय – भाग 2", "number": 8, "title": "Chapter 8: Peasants, Zamindars and the State: Agrarian Society and the Mughal Empire / अध्याय 8: किसान, ज़मींदार और राज्य: कृषि समाज और मुगल साम्राज्य", "pdf": "ebooks/class-12/history/chapter-08.pdf" },
+
+            { "unit": "Part III: Themes in Indian History – Part III / भाग 3: भारतीय इतिहास के कुछ विषय – भाग 3", "number": 9, "title": "Chapter 9: Colonialism and the Countryside: Exploring Official Archives / अध्याय 9: उपनिवेशवाद और देहात: सरकारी अभिलेखों का अध्ययन", "pdf": "ebooks/class-12/history/chapter-09.pdf" },
+            { "unit": "Part III: Themes in Indian History – Part III / भाग 3: भारतीय इतिहास के कुछ विषय – भाग 3", "number": 10, "title": "Chapter 10: Rebels and the Raj: The Revolt of 1857 and Its Representations / अध्याय 10: विद्रोही और राज: 1857 का आंदोलन और उसके व्याख्यान", "pdf": "ebooks/class-12/history/chapter-10.pdf" },
+            { "unit": "Part III: Themes in Indian History – Part III / भाग 3: भारतीय इतिहास के कुछ विषय – भाग 3", "number": 11, "title": "Chapter 11: Mahatma Gandhi and the Nationalist Movement: Civil Disobedience and Beyond / अध्याय 11: महात्मा गांधी और राष्ट्रीय आंदोलन: सविनय अवज्ञा और उससे आगे", "pdf": "ebooks/class-12/history/chapter-11.pdf" },
+            { "unit": "Part III: Themes in Indian History – Part III / भाग 3: भारतीय इतिहास के कुछ विषय – भाग 3", "number": 12, "title": "Chapter 12: Framing the Constitution: The Beginning of a New Era / अध्याय 12: संविधान का निर्माण: एक नए युग की शुरुआत", "pdf": "ebooks/class-12/history/chapter-12.pdf" }
+        ]
+    },
+
+    "Home Science": {
+        "description": "Class 12 Home Science E-Book Library",
+        "image": "subject-images/class-12/homescience.png",
+        "chapters": [
+            { "unit": "Unit I: Work, Livelihood and Career / इकाई 1: कार्य, आजीविका तथा जीविका", "number": 1, "title": "Chapter 1: Work, Livelihood and Career / अध्याय 1: कार्य, आजीविका तथा जीविका", "pdf": "ebooks/class-12/home-science/chapter-01.pdf" },
+
+            { "unit": "Unit II: Nutrition, Food Science and Technology / इकाई 2: पोषण, खाद्य विज्ञान और प्रौद्योगिकी", "number": 2, "title": "Chapter 2: Clinical Nutrition and Dietetics / अध्याय 2: नैदानिक पोषण और आहारिकी", "pdf": "ebooks/class-12/home-science/chapter-02.pdf" },
+            { "unit": "Unit II: Nutrition, Food Science and Technology / इकाई 2: पोषण, खाद्य विज्ञान और प्रौद्योगिकी", "number": 3, "title": "Chapter 3: Public Nutrition and Health / अध्याय 3: जन पोषण और स्वास्थ्य", "pdf": "ebooks/class-12/home-science/chapter-03.pdf" },
+            { "unit": "Unit II: Nutrition, Food Science and Technology / इकाई 2: पोषण, खाद्य विज्ञान और प्रौद्योगिकी", "number": 4, "title": "Chapter 4: Food Processing and Technology / अध्याय 4: खाद्य प्रसंस्करण और प्रौद्योगिकी", "pdf": "ebooks/class-12/home-science/chapter-04.pdf" },
+            { "unit": "Unit II: Nutrition, Food Science and Technology / इकाई 2: पोषण, खाद्य विज्ञान और प्रौद्योगिकी", "number": 5, "title": "Chapter 5: Food Quality and Food Safety / अध्याय 5: खाद्य गुणवत्ता और खाद्य सुरक्षा", "pdf": "ebooks/class-12/home-science/chapter-05.pdf" },
+
+            { "unit": "Unit III: Human Development and Family Studies / इकाई 3: मानव विकास और परिवार अध्ययन", "number": 6, "title": "Chapter 6: Early Childhood Care and Education / अध्याय 6: प्रारंभिक बाल्यावस्था देखभाल और शिक्षा", "pdf": "ebooks/class-12/home-science/chapter-06.pdf" },
+            { "unit": "Unit III: Human Development and Family Studies / इकाई 3: मानव विकास और परिवार अध्ययन", "number": 7, "title": "Chapter 7: Support Services and Institutions for Children, Youth and Elderly / अध्याय 7: बच्चों, युवाओं और वृद्धजनों के लिए सहायक सेवाएँ और संस्थान", "pdf": "ebooks/class-12/home-science/chapter-07.pdf" },
+
+            { "unit": "Unit IV: Fabric and Apparel / इकाई 4: वस्त्र और परिधान", "number": 8, "title": "Chapter 8: Design for Fabric and Apparel / अध्याय 8: वस्त्र और परिधान के लिए डिज़ाइन", "pdf": "ebooks/class-12/home-science/chapter-08.pdf" },
+            { "unit": "Unit IV: Fabric and Apparel / इकाई 4: वस्त्र और परिधान", "number": 9, "title": "Chapter 9: Fashion Design and Merchandising / अध्याय 9: फैशन डिज़ाइन और व्यापार", "pdf": "ebooks/class-12/home-science/chapter-09.pdf" },
+            { "unit": "Unit IV: Fabric and Apparel / इकाई 4: वस्त्र और परिधान", "number": 10, "title": "Chapter 10: Care and Maintenance of Fabrics in Institutions / अध्याय 10: संस्थानों में वस्त्रों की देखभाल और रखरखाव", "pdf": "ebooks/class-12/home-science/chapter-10.pdf" },
+
+            { "unit": "Unit V: Resource Management / इकाई 5: संसाधन प्रबंधन", "number": 11, "title": "Chapter 11: Hospitality Management / अध्याय 11: आतिथ्य प्रबंधन", "pdf": "ebooks/class-12/home-science/chapter-11.pdf" },
+            { "unit": "Unit V: Resource Management / इकाई 5: संसाधन प्रबंधन", "number": 12, "title": "Chapter 12: Consumer Education and Protection / अध्याय 12: उपभोक्ता शिक्षा और संरक्षण", "pdf": "ebooks/class-12/home-science/chapter-12.pdf" },
+
+            { "unit": "Unit VI: Communication and Extension / इकाई 6: संचार और विस्तार", "number": 13, "title": "Chapter 13: Development Communication and Journalism / अध्याय 13: विकास संचार और पत्रकारिता", "pdf": "ebooks/class-12/home-science/chapter-13.pdf" }
+        ]
+    },
+           "General Hindi": {
+        "description": "Class 12 General Hindi E-Book Library",
+        "image": "subject-images/class-12/generalhindi.png",
+        "chapters": [
+            { "unit": "Aroh Part-2: Poetry Section / आरोह भाग-2: काव्य खंड", "number": 1, "title": "Chapter 1: Self-Introduction / A Song / अध्याय 1: आत्मपरिचय · एक गीत", "pdf": "ebooks/class-12/general-hindi/chapter-01.pdf" },
+            { "unit": "Aroh Part-2: Poetry Section / आरोह भाग-2: काव्य खंड", "number": 2, "title": "Chapter 2: Kite / अध्याय 2: पतंग", "pdf": "ebooks/class-12/general-hindi/chapter-02.pdf" },
+            { "unit": "Aroh Part-2: Poetry Section / आरोह भाग-2: काव्य खंड", "number": 3, "title": "Chapter 3: On the Pretext of Poetry / The Matter Was Straightforward But / अध्याय 3: कविता के बहाने · बात सीधी थी पर", "pdf": "ebooks/class-12/general-hindi/chapter-03.pdf" },
+            { "unit": "Aroh Part-2: Poetry Section / आरोह भाग-2: काव्य खंड", "number": 4, "title": "Chapter 4: Disabled Person Locked in Camera / अध्याय 4: कैमरे में बंद अपाहिज", "pdf": "ebooks/class-12/general-hindi/chapter-04.pdf" },
+            { "unit": "Aroh Part-2: Poetry Section / आरोह भाग-2: काव्य खंड", "number": 5, "title": "Chapter 5: Dawn / अध्याय 5: उषा", "pdf": "ebooks/class-12/general-hindi/chapter-05.pdf" },
+            { "unit": "Aroh Part-2: Poetry Section / आरोह भाग-2: काव्य खंड", "number": 6, "title": "Chapter 6: Melody of Clouds / अध्याय 6: बादल राग", "pdf": "ebooks/class-12/general-hindi/chapter-06.pdf" },
+            { "unit": "Aroh Part-2: Poetry Section / आरोह भाग-2: काव्य खंड", "number": 7, "title": "Chapter 7: Kavitavali – Lakshman's Fainting and Ram's Lament / अध्याय 7: कवितावली – लक्ष्मण-मूर्च्छा और राम का विलाप", "pdf": "ebooks/class-12/general-hindi/chapter-07.pdf" },
+            { "unit": "Aroh Part-2: Poetry Section / आरोह भाग-2: काव्य खंड", "number": 8, "title": "Chapter 8: Rubaiyan / अध्याय 8: रुबाइयाँ", "pdf": "ebooks/class-12/general-hindi/chapter-08.pdf" },
+            { "unit": "Aroh Part-2: Poetry Section / आरोह भाग-2: काव्य खंड", "number": 9, "title": "Chapter 9: My Small Field / Wings of Cranes / अध्याय 9: छोटा मेरा खेत, बगुलों के पंख", "pdf": "ebooks/class-12/general-hindi/chapter-09.pdf" },
+
+            { "unit": "Aroh Part-2: Prose Section / आरोह भाग-2: गद्य खंड", "number": 10, "title": "Chapter 10: Bhaktin / अध्याय 10: भक्तिन", "pdf": "ebooks/class-12/general-hindi/chapter-10.pdf" },
+            { "unit": "Aroh Part-2: Prose Section / आरोह भाग-2: गद्य खंड", "number": 11, "title": "Chapter 11: Market Philosophy / अध्याय 11: बाज़ार दर्शन", "pdf": "ebooks/class-12/general-hindi/chapter-11.pdf" },
+            { "unit": "Aroh Part-2: Prose Section / आरोह भाग-2: गद्य खंड", "number": 12, "title": "Chapter 12: Black Clouds, Give Water / अध्याय 12: काले मेघा पानी दे", "pdf": "ebooks/class-12/general-hindi/chapter-12.pdf" },
+            { "unit": "Aroh Part-2: Prose Section / आरोह भाग-2: गद्य खंड", "number": 13, "title": "Chapter 13: Wrestler's Dholak / अध्याय 13: पहलवान की ढोलक", "pdf": "ebooks/class-12/general-hindi/chapter-13.pdf" },
+            { "unit": "Aroh Part-2: Prose Section / आरोह भाग-2: गद्य खंड", "number": 14, "title": "Chapter 14: Flowers of Shirish / अध्याय 14: शिरीष के फूल", "pdf": "ebooks/class-12/general-hindi/chapter-14.pdf" },
+            { "unit": "Aroh Part-2: Prose Section / आरोह भाग-2: गद्य खंड", "number": 15, "title": "Chapter 15: Division of Labour and Caste System / My Ideal Society / अध्याय 15: श्रम विभाजन और जाति-प्रथा · मेरी कल्पना का आदर्श समाज", "pdf": "ebooks/class-12/general-hindi/chapter-15.pdf" },
+
+            { "unit": "Vitan Part-2 / वितान भाग-2", "number": 16, "title": "Chapter 16: Silver Wedding / अध्याय 16: सिल्वर वैडिंग", "pdf": "ebooks/class-12/general-hindi/chapter-16.pdf" },
+            { "unit": "Vitan Part-2 / वितान भाग-2", "number": 17, "title": "Chapter 17: Struggle / अध्याय 17: जूझ", "pdf": "ebooks/class-12/general-hindi/chapter-17.pdf" },
+            { "unit": "Vitan Part-2 / वितान भाग-2", "number": 18, "title": "Chapter 18: Footprints in the Past / अध्याय 18: अतीत में दबे पाँव", "pdf": "ebooks/class-12/general-hindi/chapter-18.pdf" },
+
+            { "unit": "Abhivyakti aur Madhyam / अभिव्यक्ति और माध्यम", "number": 19, "title": "Chapter 19: Mass Media and Their Types / अध्याय 19: जनसंचार माध्यम और उनके प्रकार", "pdf": "ebooks/class-12/general-hindi/chapter-19.pdf" },
+            { "unit": "Abhivyakti aur Madhyam / अभिव्यक्ति और माध्यम", "number": 20, "title": "Chapter 20: News Writing – Structure, Headline, Intro / अध्याय 20: समाचार लेखन – संरचना, शीर्षक, इन्ट्रो", "pdf": "ebooks/class-12/general-hindi/chapter-20.pdf" },
+            { "unit": "Abhivyakti aur Madhyam / अभिव्यक्ति और माध्यम", "number": 21, "title": "Chapter 21: Feature and Special Report / अध्याय 21: फ़ीचर व विशेष रिपोर्ट", "pdf": "ebooks/class-12/general-hindi/chapter-21.pdf" },
+            { "unit": "Abhivyakti aur Madhyam / अभिव्यक्ति और माध्यम", "number": 22, "title": "Chapter 22: Interview – Preparation and Questions / अध्याय 22: साक्षात्कार – तैयारी व प्रश्न", "pdf": "ebooks/class-12/general-hindi/chapter-22.pdf" },
+            { "unit": "Abhivyakti aur Madhyam / अभिव्यक्ति और माध्यम", "number": 23, "title": "Chapter 23: Radio Drama / अध्याय 23: रेडियो नाटक", "pdf": "ebooks/class-12/general-hindi/chapter-23.pdf" },
+            { "unit": "Abhivyakti aur Madhyam / अभिव्यक्ति और माध्यम", "number": 24, "title": "Chapter 24: Dramatic Adaptation of a Story / अध्याय 24: कहानी का नाट्य रूपांतरण", "pdf": "ebooks/class-12/general-hindi/chapter-24.pdf" }
+        ]
+    },
+
+    "Sahityik Hindi": {
+        "description": "Class 12 Sahityik Hindi E-Book Library",
+        "image": "subject-images/class-12/sahityikhindi.png",
+        "chapters": [
+            { "unit": "Antara Part-2: Poetry Section / अंतरा भाग-2: काव्य खंड", "number": 1, "title": "Chapter 1: Devsena's Song / Cornelia's Song / अध्याय 1: देवसेना का गीत · कार्नेलिया का गीत", "pdf": "ebooks/class-12/sahityik-hindi/chapter-01.pdf" },
+            { "unit": "Antara Part-2: Poetry Section / अंतरा भाग-2: काव्य खंड", "number": 2, "title": "Chapter 2: Saroj Smriti / अध्याय 2: सरोज स्मृति", "pdf": "ebooks/class-12/sahityik-hindi/chapter-02.pdf" },
+            { "unit": "Antara Part-2: Poetry Section / अंतरा भाग-2: काव्य खंड", "number": 3, "title": "Chapter 3: This Lamp is Alone / I Saw a Drop / अध्याय 3: यह दीप अकेला · मैंने देखा, एक बूँद", "pdf": "ebooks/class-12/sahityik-hindi/chapter-03.pdf" },
+            { "unit": "Antara Part-2: Poetry Section / अंतरा भाग-2: काव्य खंड", "number": 4, "title": "Chapter 4: Banaras / Direction / अध्याय 4: बनारस · दिशा", "pdf": "ebooks/class-12/sahityik-hindi/chapter-04.pdf" },
+            { "unit": "Antara Part-2: Poetry Section / अंतरा भाग-2: काव्य खंड", "number": 5, "title": "Chapter 5: Spring Has Arrived / Break / अध्याय 5: वसंत आया, तोड़ो", "pdf": "ebooks/class-12/sahityik-hindi/chapter-05.pdf" },
+            { "unit": "Antara Part-2: Poetry Section / अंतरा भाग-2: काव्य खंड", "number": 6, "title": "Chapter 6: Bharat-Ram's Love and Verses / अध्याय 6: भरत-राम का प्रेम, पद", "pdf": "ebooks/class-12/sahityik-hindi/chapter-06.pdf" },
+            { "unit": "Antara Part-2: Poetry Section / अंतरा भाग-2: काव्य खंड", "number": 7, "title": "Chapter 7: Barahmasa / अध्याय 7: बारहमासा", "pdf": "ebooks/class-12/sahityik-hindi/chapter-07.pdf" },
+            { "unit": "Antara Part-2: Poetry Section / अंतरा भाग-2: काव्य खंड", "number": 8, "title": "Chapter 8: Verses of Vidyapati / अध्याय 8: विद्यापति के पद", "pdf": "ebooks/class-12/sahityik-hindi/chapter-08.pdf" },
+            { "unit": "Antara Part-2: Poetry Section / अंतरा भाग-2: काव्य खंड", "number": 9, "title": "Chapter 9: Verses of Ghananand / अध्याय 9: घनानंद के कवित्त", "pdf": "ebooks/class-12/sahityik-hindi/chapter-09.pdf" },
+
+            { "unit": "Antara Part-2: Prose Section / अंतरा भाग-2: गद्य खंड", "number": 10, "title": "Chapter 10: Shadow-Memory of Premghan / अध्याय 10: प्रेमघन की छाया-स्मृति", "pdf": "ebooks/class-12/sahityik-hindi/chapter-10.pdf" },
+            { "unit": "Antara Part-2: Prose Section / अंतरा भाग-2: गद्य खंड", "number": 11, "title": "Chapter 11: Beads of Rosary / अध्याय 11: सुमिरिनी के मनके", "pdf": "ebooks/class-12/sahityik-hindi/chapter-11.pdf" },
+            { "unit": "Antara Part-2: Prose Section / अंतरा भाग-2: गद्य खंड", "number": 12, "title": "Chapter 12: Messenger / अध्याय 12: संवदिया", "pdf": "ebooks/class-12/sahityik-hindi/chapter-12.pdf" },
+            { "unit": "Antara Part-2: Prose Section / अंतरा भाग-2: गद्य खंड", "number": 13, "title": "Chapter 13: Gandhi, Nehru and Yasser Arafat / अध्याय 13: गांधी, नेहरू और यास्सेर अराफात", "pdf": "ebooks/class-12/sahityik-hindi/chapter-13.pdf" },
+            { "unit": "Antara Part-2: Prose Section / अंतरा भाग-2: गद्य खंड", "number": 14, "title": "Chapter 14: Lion, Identity, Four Hands, Shared / अध्याय 14: शेर, पहचान, चार हाथ, साझा", "pdf": "ebooks/class-12/sahityik-hindi/chapter-14.pdf" },
+            { "unit": "Antara Part-2: Prose Section / अंतरा भाग-2: गद्य खंड", "number": 15, "title": "Chapter 15: Where There is No Return / अध्याय 15: जहाँ कोई वापसी नहीं", "pdf": "ebooks/class-12/sahityik-hindi/chapter-15.pdf" },
+            { "unit": "Antara Part-2: Prose Section / अंतरा भाग-2: गद्य खंड", "number": 16, "title": "Chapter 16: Second Devdas / अध्याय 16: दूसरा देवदास", "pdf": "ebooks/class-12/sahityik-hindi/chapter-16.pdf" },
+            { "unit": "Antara Part-2: Prose Section / अंतरा भाग-2: गद्य खंड", "number": 17, "title": "Chapter 17: Kutaj / अध्याय 17: कुटज", "pdf": "ebooks/class-12/sahityik-hindi/chapter-17.pdf" },
+
+            { "unit": "Antral Part-2 / अंतराल भाग-2", "number": 18, "title": "Chapter 18: Surdas's Hut / अध्याय 18: सूरदास की झोपड़ी", "pdf": "ebooks/class-12/sahityik-hindi/chapter-18.pdf" },
+            { "unit": "Antral Part-2 / अंतराल भाग-2", "number": 19, "title": "Chapter 19: Soil of Biskohar / अध्याय 19: बिस्कोहर की माटी", "pdf": "ebooks/class-12/sahityik-hindi/chapter-19.pdf" },
+            { "unit": "Antral Part-2 / अंतराल भाग-2", "number": 20, "title": "Chapter 20: Our Malwa / अध्याय 20: अपना मालवा", "pdf": "ebooks/class-12/sahityik-hindi/chapter-20.pdf" },
+
+            { "unit": "Abhivyakti aur Madhyam / अभिव्यक्ति और माध्यम", "number": 21, "title": "Chapter 21: Writing for Different Media / अध्याय 21: विभिन्न माध्यमों के लिए लेखन", "pdf": "ebooks/class-12/sahityik-hindi/chapter-21.pdf" },
+            { "unit": "Abhivyakti aur Madhyam / अभिव्यक्ति और माध्यम", "number": 22, "title": "Chapter 22: Forms and Process of Journalistic Writing / अध्याय 22: पत्रकारीय लेखन के रूप और प्रक्रिया", "pdf": "ebooks/class-12/sahityik-hindi/chapter-22.pdf" },
+            { "unit": "Abhivyakti aur Madhyam / अभिव्यक्ति और माध्यम", "number": 23, "title": "Chapter 23: Special Writing – Nature and Types / अध्याय 23: विशेष लेखन – स्वरूप और प्रकार", "pdf": "ebooks/class-12/sahityik-hindi/chapter-23.pdf" },
+            { "unit": "Abhivyakti aur Madhyam / अभिव्यक्ति और माध्यम", "number": 24, "title": "Chapter 24: How a Poem is Made / अध्याय 24: कैसे बनती है कविता", "pdf": "ebooks/class-12/sahityik-hindi/chapter-24.pdf" },
+            { "unit": "Abhivyakti aur Madhyam / अभिव्यक्ति और माध्यम", "number": 25, "title": "Chapter 25: Grammar of Writing a Play / अध्याय 25: नाटक लिखने का व्याकरण", "pdf": "ebooks/class-12/sahityik-hindi/chapter-25.pdf" },
+            { "unit": "Abhivyakti aur Madhyam / अभिव्यक्ति और माध्यम", "number": 26, "title": "Chapter 26: How to Write a Story / अध्याय 26: कैसे लिखें कहानी", "pdf": "ebooks/class-12/sahityik-hindi/chapter-26.pdf" }
+        ]
+    },
+
+    "Psychology": {
+        "description": "Class 12 Psychology E-Book Library",
+        "image": "subject-images/class-12/psychology.png",
+        "chapters": [
+            { "number": 1, "title": "Chapter 1: Variations in Psychological Attributes / अध्याय 1: मनोवैज्ञानिक गुणों में विभिन्नताएँ", "pdf": "ebooks/class-12/psychology/chapter-01.pdf" },
+            { "number": 2, "title": "Chapter 2: Self and Personality / अध्याय 2: आत्म एवं व्यक्तित्व", "pdf": "ebooks/class-12/psychology/chapter-02.pdf" },
+            { "number": 3, "title": "Chapter 3: Meeting Life Challenges / अध्याय 3: जीवन की चुनौतियों का सामना", "pdf": "ebooks/class-12/psychology/chapter-03.pdf" },
+            { "number": 4, "title": "Chapter 4: Psychological Disorders / अध्याय 4: मनोवैज्ञानिक विकार", "pdf": "ebooks/class-12/psychology/chapter-04.pdf" },
+            { "number": 5, "title": "Chapter 5: Therapeutic Approaches / अध्याय 5: चिकित्सा उपागम", "pdf": "ebooks/class-12/psychology/chapter-05.pdf" },
+            { "number": 6, "title": "Chapter 6: Attitude and Social Cognition / अध्याय 6: अभिवृत्ति एवं सामाजिक संज्ञान", "pdf": "ebooks/class-12/psychology/chapter-06.pdf" },
+            { "number": 7, "title": "Chapter 7: Social Influence and Group Processes / अध्याय 7: सामाजिक प्रभाव एवं समूह प्रक्रम", "pdf": "ebooks/class-12/psychology/chapter-07.pdf" }
+        ]
+    },
+
+    "Sanskrit": {
+        "description": "Class 12 Sanskrit E-Book Library",
+        "image": "subject-images/class-12/sanskrit.png",
+        "chapters": [
+            { "unit": "Prescribed Prose Lessons / गद्यांशः – निर्धारित गद्य पाठ", "number": 1, "title": "अध्याय 1: अनुशासनम्", "pdf": "ebooks/class-12/sanskrit/chapter-01.pdf" },
+            { "unit": "Prescribed Prose Lessons / गद्यांशः – निर्धारित गद्य पाठ", "number": 2, "title": "अध्याय 2: मातृभूमिः गरीयसी", "pdf": "ebooks/class-12/sanskrit/chapter-02.pdf" },
+            { "unit": "Prescribed Prose Lessons / गद्यांशः – निर्धारित गद्य पाठ", "number": 3, "title": "अध्याय 3: प्रजानुरञ्जको नृपः", "pdf": "ebooks/class-12/sanskrit/chapter-03.pdf" },
+            { "unit": "Prescribed Prose Lessons / गद्यांशः – निर्धारित गद्य पाठ", "number": 4, "title": "अध्याय 4: दौवारिकस्य निष्ठा", "pdf": "ebooks/class-12/sanskrit/chapter-04.pdf" },
+            { "unit": "Prescribed Prose Lessons / गद्यांशः – निर्धारित गद्य पाठ", "number": 5, "title": "अध्याय 5: सूक्तिसौरभम्", "pdf": "ebooks/class-12/sanskrit/chapter-05.pdf" },
+            { "unit": "Prescribed Prose Lessons / गद्यांशः – निर्धारित गद्य पाठ", "number": 6, "title": "अध्याय 6: नैकेनापि समं गता वसुमती", "pdf": "ebooks/class-12/sanskrit/chapter-06.pdf" },
+            { "unit": "Prescribed Prose Lessons / गद्यांशः – निर्धारित गद्य पाठ", "number": 7, "title": "अध्याय 7: मदालसा", "pdf": "ebooks/class-12/sanskrit/chapter-07.pdf" },
+            { "unit": "Prescribed Prose Lessons / गद्यांशः – निर्धारित गद्य पाठ", "number": 8, "title": "अध्याय 8: कार्याकार्यव्यवस्थितिः", "pdf": "ebooks/class-12/sanskrit/chapter-08.pdf" },
+
+            { "unit": "Other Literary Sections / अन्य साहित्य खंड", "number": 9, "title": "अध्याय 9: पद्यांशः (Prescribed Poetry)", "pdf": "ebooks/class-12/sanskrit/chapter-09.pdf" },
+            { "unit": "Other Literary Sections / अन्य साहित्य खंड", "number": 10, "title": "अध्याय 10: नाट्यांशः (Prescribed Drama)", "pdf": "ebooks/class-12/sanskrit/chapter-10.pdf" },
+            { "unit": "Other Literary Sections / अन्य साहित्य खंड", "number": 11, "title": "अध्याय 11: साहित्येतिहासः (Sanskrit Literary History)", "pdf": "ebooks/class-12/sanskrit/chapter-11.pdf" }
+        ]
+    },
+
+    "Sociology": {
+        "description": "Class 12 Sociology E-Book Library",
+        "image": "subject-images/class-12/sociology.png",
+        "chapters": [
+            { "unit": "Part A: Indian Society / भाग क: भारतीय समाज", "number": 1, "title": "Chapter 1: Introducing Indian Society / अध्याय 1: भारतीय समाज: एक परिचय", "pdf": "ebooks/class-12/sociology/chapter-01.pdf" },
+            { "unit": "Part A: Indian Society / भाग क: भारतीय समाज", "number": 2, "title": "Chapter 2: The Demographic Structure of Indian Society / अध्याय 2: भारतीय समाज की जनसांख्यिकीय संरचना", "pdf": "ebooks/class-12/sociology/chapter-02.pdf" },
+            { "unit": "Part A: Indian Society / भाग क: भारतीय समाज", "number": 3, "title": "Chapter 3: Social Institutions: Continuity and Change / अध्याय 3: सामाजिक संस्थाएँ: निरंतरता एवं परिवर्तन", "pdf": "ebooks/class-12/sociology/chapter-03.pdf" },
+            { "unit": "Part A: Indian Society / भाग क: भारतीय समाज", "number": 4, "title": "Chapter 4: Patterns of Social Inequality and Exclusion / अध्याय 4: सामाजिक विषमता एवं बहिष्कार के स्वरूप", "pdf": "ebooks/class-12/sociology/chapter-04.pdf" },
+            { "unit": "Part A: Indian Society / भाग क: भारतीय समाज", "number": 5, "title": "Chapter 5: The Challenges of Cultural Diversity / अध्याय 5: सांस्कृतिक विविधता की चुनौतियाँ", "pdf": "ebooks/class-12/sociology/chapter-05.pdf" },
+
+            { "unit": "Part B: Social Change and Development in India / भाग ख: भारत में सामाजिक परिवर्तन और विकास", "number": 6, "title": "Chapter 6: Structural Change / अध्याय 6: संरचनात्मक परिवर्तन", "pdf": "ebooks/class-12/sociology/chapter-06.pdf" },
+            { "unit": "Part B: Social Change and Development in India / भाग ख: भारत में सामाजिक परिवर्तन और विकास", "number": 7, "title": "Chapter 7: Cultural Change / अध्याय 7: सांस्कृतिक परिवर्तन", "pdf": "ebooks/class-12/sociology/chapter-07.pdf" },
+            { "unit": "Part B: Social Change and Development in India / भाग ख: भारत में सामाजिक परिवर्तन और विकास", "number": 8, "title": "Chapter 8: Change and Development in Rural Society / अध्याय 8: ग्रामीण समाज में विकास एवं परिवर्तन", "pdf": "ebooks/class-12/sociology/chapter-08.pdf" },
+            { "unit": "Part B: Social Change and Development in India / भाग ख: भारत में सामाजिक परिवर्तन और विकास", "number": 9, "title": "Chapter 9: Change and Development in Industrial Society / अध्याय 9: औद्योगिक समाज में परिवर्तन और विकास", "pdf": "ebooks/class-12/sociology/chapter-09.pdf" },
+            { "unit": "Part B: Social Change and Development in India / भाग ख: भारत में सामाजिक परिवर्तन और विकास", "number": 10, "title": "Chapter 10: Social Movements / अध्याय 10: सामाजिक आन्दोलन", "pdf": "ebooks/class-12/sociology/chapter-10.pdf" }
+        ]
+    },
+
+    "Pedagogy": {
+        "description": "Class 12 Pedagogy E-Book Library",
+        "image": "subject-images/class-12/pedagogy.png",
+        "chapters": [
+            { "unit": "Khand Ka: Growth of Modern Educational Thought / खण्ड क: आधुनिक शैक्षिक विचारधारा का विकास", "number": 1, "title": "Chapter 1: Ancient Indian Education / अध्याय 1: प्राचीनकालीन भारतीय शिक्षा", "pdf": "ebooks/class-12/pedagogy/chapter-01.pdf" },
+            { "unit": "Khand Ka: Growth of Modern Educational Thought / खण्ड क: आधुनिक शैक्षिक विचारधारा का विकास", "number": 2, "title": "Chapter 2: Buddhist Education / अध्याय 2: बौद्धकालीन भारतीय शिक्षा", "pdf": "ebooks/class-12/pedagogy/chapter-02.pdf" },
+            { "unit": "Khand Ka: Growth of Modern Educational Thought / खण्ड क: आधुनिक शैक्षिक विचारधारा का विकास", "number": 3, "title": "Chapter 3: Medieval Indian Education / अध्याय 3: मध्यकालीन भारतीय शिक्षा", "pdf": "ebooks/class-12/pedagogy/chapter-03.pdf" },
+            { "unit": "Khand Ka: Growth of Modern Educational Thought / खण्ड क: आधुनिक शैक्षिक विचारधारा का विकास", "number": 4, "title": "Chapter 4: British Period Education / अध्याय 4: ब्रिटिशकालीन भारतीय शिक्षा", "pdf": "ebooks/class-12/pedagogy/chapter-04.pdf" },
+            { "unit": "Khand Ka: Growth of Modern Educational Thought / खण्ड क: आधुनिक शैक्षिक विचारधारा का विकास", "number": 5, "title": "Chapter 5: Education in Independent India / अध्याय 5: स्वतंत्र भारत में शिक्षा", "pdf": "ebooks/class-12/pedagogy/chapter-05.pdf" },
+            { "unit": "Khand Ka: Growth of Modern Educational Thought / खण्ड क: आधुनिक शैक्षिक विचारधारा का विकास", "number": 6, "title": "Chapter 6: Pt. Madan Mohan Malaviya / अध्याय 6: पं. मदन मोहन मालवीय", "pdf": "ebooks/class-12/pedagogy/chapter-06.pdf" },
+            { "unit": "Khand Ka: Growth of Modern Educational Thought / खण्ड क: आधुनिक शैक्षिक विचारधारा का विकास", "number": 7, "title": "Chapter 7: Mrs. Annie Besant / अध्याय 7: श्रीमती एनी बेसेण्ट", "pdf": "ebooks/class-12/pedagogy/chapter-07.pdf" },
+            { "unit": "Khand Ka: Growth of Modern Educational Thought / खण्ड क: आधुनिक शैक्षिक विचारधारा का विकास", "number": 8, "title": "Chapter 8: Mahatma Gandhi / अध्याय 8: महात्मा गांधी", "pdf": "ebooks/class-12/pedagogy/chapter-08.pdf" },
+            { "unit": "Khand Ka: Growth of Modern Educational Thought / खण्ड क: आधुनिक शैक्षिक विचारधारा का विकास", "number": 9, "title": "Chapter 9: Rabindranath Tagore / अध्याय 9: रवीन्द्रनाथ टैगोर", "pdf": "ebooks/class-12/pedagogy/chapter-09.pdf" },
+            { "unit": "Khand Ka: Growth of Modern Educational Thought / खण्ड क: आधुनिक शैक्षिक विचारधारा का विकास", "number": 10, "title": "Chapter 10: Environmental Education / अध्याय 10: पर्यावरण शिक्षा", "pdf": "ebooks/class-12/pedagogy/chapter-10.pdf" },
+            { "unit": "Khand Ka: Growth of Modern Educational Thought / खण्ड क: आधुनिक शैक्षिक विचारधारा का विकास", "number": 11, "title": "Chapter 11: Pollution / अध्याय 11: प्रदूषण", "pdf": "ebooks/class-12/pedagogy/chapter-11.pdf" },
+            { "unit": "Khand Ka: Growth of Modern Educational Thought / खण्ड क: आधुनिक शैक्षिक विचारधारा का विकास", "number": 12, "title": "Chapter 12: Disaster Management / अध्याय 12: आपदा प्रबंधन", "pdf": "ebooks/class-12/pedagogy/chapter-12.pdf" },
+            { "unit": "Khand Ka: Growth of Modern Educational Thought / खण्ड क: आधुनिक शैक्षिक विचारधारा का विकास", "number": 13, "title": "Chapter 13: Spread of Education / अध्याय 13: शिक्षा का प्रसार", "pdf": "ebooks/class-12/pedagogy/chapter-13.pdf" },
+            { "unit": "Khand Ka: Growth of Modern Educational Thought / खण्ड क: आधुनिक शैक्षिक विचारधारा का विकास", "number": 14, "title": "Chapter 14: Standard of Education / अध्याय 14: शिक्षा का स्तर", "pdf": "ebooks/class-12/pedagogy/chapter-14.pdf" },
+            { "unit": "Khand Ka: Growth of Modern Educational Thought / खण्ड क: आधुनिक शैक्षिक विचारधारा का विकास", "number": 15, "title": "Chapter 15: Women's Education / अध्याय 15: स्त्री शिक्षा", "pdf": "ebooks/class-12/pedagogy/chapter-15.pdf" },
+            { "unit": "Khand Ka: Growth of Modern Educational Thought / खण्ड क: आधुनिक शैक्षिक विचारधारा का विकास", "number": 16, "title": "Chapter 16: Adult Education / अध्याय 16: प्रौढ़ शिक्षा", "pdf": "ebooks/class-12/pedagogy/chapter-16.pdf" },
+            { "unit": "Khand Ka: Growth of Modern Educational Thought / खण्ड क: आधुनिक शैक्षिक विचारधारा का विकास", "number": 17, "title": "Chapter 17: Population Education / अध्याय 17: जनसंख्या शिक्षा", "pdf": "ebooks/class-12/pedagogy/chapter-17.pdf" },
+
+            { "unit": "Khand Kha: Educational Psychology / खण्ड ख: शिक्षा मनोविज्ञान", "number": 18, "title": "Chapter 18: Learning – Meaning, Process, Laws and Methods / अध्याय 18: सीखना – अर्थ, प्रक्रिया, नियम एवं विधियाँ", "pdf": "ebooks/class-12/pedagogy/chapter-18.pdf" },
+            { "unit": "Khand Kha: Educational Psychology / खण्ड ख: शिक्षा मनोविज्ञान", "number": 19, "title": "Chapter 19: Motivation / अध्याय 19: प्रेरणा", "pdf": "ebooks/class-12/pedagogy/chapter-19.pdf" },
+            { "unit": "Khand Kha: Educational Psychology / खण्ड ख: शिक्षा मनोविज्ञान", "number": 20, "title": "Chapter 20: Interest and Attention / अध्याय 20: रुचि तथा अवधान", "pdf": "ebooks/class-12/pedagogy/chapter-20.pdf" },
+            { "unit": "Khand Kha: Educational Psychology / खण्ड ख: शिक्षा मनोविज्ञान", "number": 21, "title": "Chapter 21: Reward and Punishment / अध्याय 21: पुरस्कार तथा दण्ड", "pdf": "ebooks/class-12/pedagogy/chapter-21.pdf" },
+            { "unit": "Khand Kha: Educational Psychology / खण्ड ख: शिक्षा मनोविज्ञान", "number": 22, "title": "Chapter 22: Mental Health and Mental Hygiene / अध्याय 22: मानसिक स्वास्थ्य एवं मानसिक स्वास्थ्य विज्ञान", "pdf": "ebooks/class-12/pedagogy/chapter-22.pdf" },
+            { "unit": "Khand Kha: Educational Psychology / खण्ड ख: शिक्षा मनोविज्ञान", "number": 23, "title": "Chapter 23: Intelligence / अध्याय 23: बुद्धि", "pdf": "ebooks/class-12/pedagogy/chapter-23.pdf" },
+            { "unit": "Khand Kha: Educational Psychology / खण्ड ख: शिक्षा मनोविज्ञान", "number": 24, "title": "Chapter 24: Achievement Test / अध्याय 24: उपलब्धि परीक्षण", "pdf": "ebooks/class-12/pedagogy/chapter-24.pdf" },
+            { "unit": "Khand Kha: Educational Psychology / खण्ड ख: शिक्षा मनोविज्ञान", "number": 25, "title": "Chapter 25: Personality / अध्याय 25: व्यक्तित्व", "pdf": "ebooks/class-12/pedagogy/chapter-25.pdf" },
+            { "unit": "Khand Kha: Educational Psychology / खण्ड ख: शिक्षा मनोविज्ञान", "number": 26, "title": "Chapter 26: Guidance – Educational and Vocational / अध्याय 26: निर्देशन – शैक्षिक तथा व्यावसायिक", "pdf": "ebooks/class-12/pedagogy/chapter-26.pdf" }
+        ]
+    },
+
+    "Music": {
+        "description": "Class 12 Hindustani Music (Vocal) E-Book Library",
+        "image": "subject-images/class-12/music.png",
+        "chapters": [
+            { "unit": "Unit 1: Definitions and Musical Terms / इकाई 1: परिभाषाएँ एवं पारिभाषिक शब्द", "number": 1, "title": "Chapter 1: Alankar, Kan, Meend, Khatka, Murki, Gamak / अध्याय 1: अलंकार, कण, मींड, खटका, मुर्की, गमक", "pdf": "ebooks/class-12/music/chapter-01.pdf" },
+            { "unit": "Unit 1: Definitions and Musical Terms / इकाई 1: परिभाषाएँ एवं पारिभाषिक शब्द", "number": 2, "title": "Chapter 2: Gram, Murchhana, Alap, Tana / अध्याय 2: ग्राम, मूर्च्छना, आलाप, तान", "pdf": "ebooks/class-12/music/chapter-02.pdf" },
+
+            { "unit": "Unit 2: Time Theory / इकाई 2: समय-सिद्धांत", "number": 3, "title": "Chapter 3: Time Theory of Ragas / अध्याय 3: रागों का समय-सिद्धांत", "pdf": "ebooks/class-12/music/chapter-03.pdf" },
+
+            { "unit": "Unit 3: Treatises and Artists / इकाई 3: ग्रंथ एवं कलाकार", "number": 4, "title": "Chapter 4: Sangeet Ratnakar and Sangeet Parijat / अध्याय 4: संगीत रत्नाकर एवं संगीत पारिजात", "pdf": "ebooks/class-12/music/chapter-04.pdf" },
+            { "unit": "Unit 3: Treatises and Artists / इकाई 3: ग्रंथ एवं कलाकार", "number": 5, "title": "Chapter 5: Biography and Contribution of Three Artists – Faiyaz Khan, Bade Ghulam Ali Khan, Krishna Rao Shankar Pandit / अध्याय 5: तीन कलाकारों की जीवनी व योगदान – फैयाज़ खाँ, बड़े गुलाम अली खाँ, कृष्णराव शंकर पंडित", "pdf": "ebooks/class-12/music/chapter-05.pdf" },
+
+            { "unit": "Unit 4: Talas and Tanpura / इकाई 4: ताल एवं तानपूरा", "number": 6, "title": "Chapter 6: Jhaptala, Rupak and Dhamar / अध्याय 6: झपताल, रूपक एवं धमार", "pdf": "ebooks/class-12/music/chapter-06.pdf" },
+            { "unit": "Unit 4: Talas and Tanpura / इकाई 4: ताल एवं तानपूरा", "number": 7, "title": "Chapter 7: Tuning of Tanpura / अध्याय 7: तानपूरे का मिलान", "pdf": "ebooks/class-12/music/chapter-07.pdf" },
+
+            { "unit": "Unit 5: Prescribed Ragas / इकाई 5: निर्धारित राग", "number": 8, "title": "Chapter 8: Raga Bhairav / अध्याय 8: राग भैरव", "pdf": "ebooks/class-12/music/chapter-08.pdf" },
+            { "unit": "Unit 5: Prescribed Ragas / इकाई 5: निर्धारित राग", "number": 9, "title": "Chapter 9: Raga Bageshri / अध्याय 9: राग बागेश्री", "pdf": "ebooks/class-12/music/chapter-09.pdf" },
+            { "unit": "Unit 5: Prescribed Ragas / इकाई 5: निर्धारित राग", "number": 10, "title": "Chapter 10: Raga Malkauns / अध्याय 10: राग मालकौंस", "pdf": "ebooks/class-12/music/chapter-10.pdf" }
         ]
     }
 
@@ -4418,6 +4990,83 @@ function selectSubject(subjectName) {
    RENDER CHAPTER LIST
    ========================================================= */
 
+/* Unit ka naam + chapter ka title alag karta hai.
+   1) chapter.unit ho to wahi use hota hai
+   2) na ho to title "UNIT 1: xyz - Chapter 1: ..." format me ho (Class 12 Maths)
+      to usse automatically alag kar leta hai */
+
+function getSstcChapterParts(chapter) {
+
+    let unit = String(chapter.unit || "").trim();
+    let title = String(chapter.title || "");
+
+    if (!unit) {
+
+        const match = title.match(/^(UNIT\s*\d+\s*:\s*.+?)\s+-\s+(Chapter\s.+)$/i);
+
+        if (match) {
+            unit = match[1].trim();
+            title = match[2].trim();
+        }
+    }
+
+    return { unit: unit, title: title };
+}
+
+/* Unit heading ka style - JS se hi lag jata hai, CSS file badalne ki zarurat nahi */
+
+function injectSstcUnitStyles() {
+
+    if (document.getElementById("sstcUnitStyles")) {
+        return;
+    }
+
+    const style = document.createElement("style");
+    style.id = "sstcUnitStyles";
+
+    style.textContent = `
+        .chapter-unit-heading {
+            grid-column: 1 / -1;
+            width: 100%;
+            box-sizing: border-box;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 14px 0 4px;
+            padding: 10px 14px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #ede9fe, #fce7f3);
+            border-left: 5px solid #7c3aed;
+            color: #4c1d95;
+            font-size: 14px;
+            font-weight: 800;
+            line-height: 1.4;
+            text-align: left;
+        }
+        .chapter-unit-heading:first-child,
+        .chapter-rent-banner + .chapter-unit-heading {
+            margin-top: 4px;
+        }
+        .chapter-unit-heading .unit-count {
+            margin-left: auto;
+            flex: 0 0 auto;
+            padding: 2px 9px;
+            border-radius: 999px;
+            background: #ffffff;
+            color: #7c3aed;
+            font-size: 11px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+        @media (max-width:600px) {
+            .chapter-unit-heading { font-size: 13px; padding: 9px 11px; }
+        }
+    `;
+
+    document.head.appendChild(style);
+}
+
+
 function renderChapters(subjectName, subject) {
 
     const grid = document.getElementById("chapterGrid");
@@ -4425,6 +5074,8 @@ function renderChapters(subjectName, subject) {
     if (!grid) {
         return;
     }
+
+    injectSstcUnitStyles();
 
     grid.innerHTML = "";
 
@@ -4449,7 +5100,52 @@ function renderChapters(subjectName, subject) {
         return;
     }
 
+    /* Har unit me kitne chapters hain (heading par count dikhane ke liye) */
+
+    const unitCounts = {};
+
+    subject.chapters.forEach(function (chapter) {
+
+        const parts = getSstcChapterParts(chapter);
+
+        if (parts.unit) {
+            unitCounts[parts.unit] = (unitCounts[parts.unit] || 0) + 1;
+        }
+    });
+
+    let lastUnit = "";
+
     subject.chapters.forEach(function (chapter, index) {
+
+        const parts = getSstcChapterParts(chapter);
+
+        /* Unit badla to nayi heading lagao */
+
+        if (parts.unit && parts.unit !== lastUnit) {
+
+            lastUnit = parts.unit;
+
+            const unitHeading = document.createElement("div");
+            unitHeading.className = "chapter-unit-heading";
+            unitHeading.setAttribute("role", "heading");
+            unitHeading.setAttribute("aria-level", "3");
+
+            const unitIcon = document.createElement("span");
+            unitIcon.textContent = "📂";
+
+            const unitName = document.createElement("span");
+            unitName.textContent = parts.unit;
+
+            const unitCount = document.createElement("span");
+            unitCount.className = "unit-count";
+            unitCount.textContent = unitCounts[parts.unit] + (unitCounts[parts.unit] === 1 ? " Chapter" : " Chapters");
+
+            unitHeading.appendChild(unitIcon);
+            unitHeading.appendChild(unitName);
+            unitHeading.appendChild(unitCount);
+
+            grid.appendChild(unitHeading);
+        }
 
         const item = document.createElement("button");
         item.type = "button";
@@ -4472,7 +5168,7 @@ function renderChapters(subjectName, subject) {
         info.className = "chapter-info";
 
         const title = document.createElement("h3");
-        title.textContent = chapter.title;
+        title.textContent = parts.title;
 
         const subtitle = document.createElement("p");
         subtitle.textContent = "Chapter " + chapter.number + " • E-Book";
@@ -4508,7 +5204,6 @@ function renderChapters(subjectName, subject) {
         grid.appendChild(item);
     });
 }
-
 
 /* =========================================================
    SSTC PDF.JS COMPLETE VIEWER
