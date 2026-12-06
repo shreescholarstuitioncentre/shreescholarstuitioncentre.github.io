@@ -8394,3 +8394,297 @@ document.addEventListener("DOMContentLoaded", function () {
     setupSstcPdfPinch();
     // setupSstcFreePinch();
 });
+
+
+/* =========================================================
+   MISSING CONTENT REPORT
+   Student apni class ka subject chune -> chapter chune ->
+   bataye Notes / Question Bank / Revision me kya nahi hai
+   -> Telegram + Gmail par aapko message aata hai
+   ========================================================= */
+
+const SSTC_MISSING_COOLDOWN_MS = 30 * 1000;     // 30 sec me dobara send nahi
+let sstcMissingLastSent = 0;
+let sstcMissingBusy = false;
+
+function sstcShortTitle(title) {
+    return String(title || "").split(/\s[\/*]\s/)[0].trim();
+}
+
+function injectSstcMissingStyles() {
+
+    if (document.getElementById("sstcMissingStyles")) { return; }
+
+    const style = document.createElement("style");
+    style.id = "sstcMissingStyles";
+
+    style.textContent = `
+        #sstcMissingSection {
+            box-sizing:border-box; width:min(760px, calc(100% - 24px));
+            margin:28px auto; padding:20px 18px;
+            background:#ffffff; border:1.5px solid #e2e8f0;
+            border-radius:18px; box-shadow:0 8px 24px rgba(15,23,42,.08);
+            font-family:Arial,sans-serif; color:#1e293b;
+        }
+        #sstcMissingSection h2 { margin:0 0 4px; font-size:19px; }
+        #sstcMissingSection .ms-sub { margin:0 0 16px; font-size:13px; color:#64748b; line-height:1.5; }
+        #sstcMissingSection label.ms-label {
+            display:block; margin:12px 0 6px; font-size:13px; font-weight:700;
+        }
+        #sstcMissingSection select,
+        #sstcMissingSection textarea,
+        #sstcMissingSection input[type="text"] {
+            width:100%; box-sizing:border-box; padding:11px 12px;
+            border:1.5px solid #cbd5e1; border-radius:10px;
+            font-size:14px; font-family:inherit; background:#f8fafc; color:#0f172a;
+        }
+        #sstcMissingSection textarea { min-height:80px; resize:vertical; }
+        #sstcMissingSection .ms-checks { display:flex; flex-wrap:wrap; gap:10px; }
+        #sstcMissingSection .ms-check {
+            display:flex; align-items:center; gap:7px; padding:9px 13px;
+            border:1.5px solid #cbd5e1; border-radius:10px; cursor:pointer;
+            font-size:13.5px; font-weight:600; background:#f8fafc;
+        }
+        #sstcMissingSection .ms-check input { width:16px; height:16px; }
+        #sstcMissingSection .ms-check.on { border-color:#7c3aed; background:#f5f3ff; color:#5b21b6; }
+        #sstcMissingSend {
+            margin-top:16px; width:100%; padding:13px; border:0; border-radius:12px;
+            background:linear-gradient(135deg,#7c3aed,#ec4899); color:#fff;
+            font-size:15px; font-weight:800; cursor:pointer;
+        }
+        #sstcMissingSend:disabled { opacity:.55; cursor:not-allowed; }
+        #sstcMissingMsg { margin-top:10px; font-size:13px; font-weight:700; text-align:center; }
+        #sstcMissingMsg.ok { color:#15803d; }
+        #sstcMissingMsg.err { color:#b91c1c; }
+    `;
+
+    document.head.appendChild(style);
+}
+
+function renderSstcMissingSection() {
+
+    if (!studentData) { return; }
+
+    const library = getCurrentClassLibrary();
+
+    /* Purana section ho to hatao (dobara render ke liye) */
+    const old = document.getElementById("sstcMissingSection");
+    if (old) { old.remove(); }
+
+    if (!library || Object.keys(library).length === 0) { return; }
+
+    injectSstcMissingStyles();
+
+    const section = document.createElement("section");
+    section.id = "sstcMissingSection";
+
+    section.innerHTML =
+        '<h2>📝 Kya koi chapter missing hai?</h2>' +
+        '<p class="ms-sub">Apna subject chuno aur batao ki kis chapter ke Notes, Question Bank ya Revision me kuch nahi likha hai. Hum jaldi add kar denge.</p>' +
+
+        '<label class="ms-label" for="msSubject">1) Subject</label>' +
+        '<select id="msSubject"></select>' +
+
+        '<label class="ms-label" for="msChapter">2) Chapter</label>' +
+        '<select id="msChapter"></select>' +
+
+        '<div id="msOtherWrap" hidden>' +
+            '<label class="ms-label" for="msOther">Chapter ka naam likho</label>' +
+            '<input type="text" id="msOther" maxlength="120" placeholder="Chapter ka naam / number">' +
+        '</div>' +
+
+        '<label class="ms-label">3) Kis me nahi likha hai? (ek ya zyada chuno)</label>' +
+        '<div class="ms-checks">' +
+            '<label class="ms-check"><input type="checkbox" value="Notes"> 📒 Notes</label>' +
+            '<label class="ms-check"><input type="checkbox" value="Question Bank"> ❓ Question Bank</label>' +
+            '<label class="ms-check"><input type="checkbox" value="Revision"> ⚡ Revision</label>' +
+        '</div>' +
+
+        '<label class="ms-label" for="msNote">4) Aur kuch batana hai? (optional)</label>' +
+        '<textarea id="msNote" maxlength="400" placeholder="Jaise: Topic ya page number jo missing hai"></textarea>' +
+
+        '<button type="button" id="sstcMissingSend">📨 Send to SSTC</button>' +
+        '<div id="sstcMissingMsg" role="status"></div>';
+
+    /* Jagah: pehle #sstcMissingMount, warna footer ke upar, warna body ke end me */
+    const mount = document.getElementById("sstcMissingMount");
+    const footer = document.querySelector("footer");
+
+    if (mount) { mount.appendChild(section); }
+    else if (footer && footer.parentNode) { footer.parentNode.insertBefore(section, footer); }
+    else { document.body.appendChild(section); }
+
+    /* Subject dropdown */
+    const subjectSel = document.getElementById("msSubject");
+
+    const firstOpt = document.createElement("option");
+    firstOpt.value = "";
+    firstOpt.textContent = "-- Subject chuno --";
+    subjectSel.appendChild(firstOpt);
+
+    Object.keys(library).forEach(function (name) {
+        const opt = document.createElement("option");
+        opt.value = name;
+        opt.textContent = name;
+        subjectSel.appendChild(opt);
+    });
+
+    subjectSel.addEventListener("change", fillSstcMissingChapters);
+    document.getElementById("msChapter").addEventListener("change", toggleSstcMissingOther);
+
+    section.querySelectorAll(".ms-check input").forEach(function (box) {
+        box.addEventListener("change", function () {
+            box.parentNode.classList.toggle("on", box.checked);
+        });
+    });
+
+    document.getElementById("sstcMissingSend").addEventListener("click", sendSstcMissingReport);
+
+    fillSstcMissingChapters();
+}
+
+function fillSstcMissingChapters() {
+
+    const library = getCurrentClassLibrary();
+    const subjectName = document.getElementById("msSubject").value;
+    const chapterSel = document.getElementById("msChapter");
+
+    chapterSel.innerHTML = "";
+
+    if (!library || !subjectName || !library[subjectName]) {
+
+        const opt = document.createElement("option");
+        opt.value = "";
+        opt.textContent = "-- Pehle subject chuno --";
+        chapterSel.appendChild(opt);
+
+        toggleSstcMissingOther();
+        return;
+    }
+
+    const first = document.createElement("option");
+    first.value = "";
+    first.textContent = "-- Chapter chuno --";
+    chapterSel.appendChild(first);
+
+    (library[subjectName].chapters || []).forEach(function (chapter) {
+        const opt = document.createElement("option");
+        opt.value = chapter.number + " | " + sstcShortTitle(chapter.title);
+        opt.textContent = sstcShortTitle(chapter.title);
+        chapterSel.appendChild(opt);
+    });
+
+    const other = document.createElement("option");
+    other.value = "OTHER";
+    other.textContent = "➕ Other / list me nahi hai";
+    chapterSel.appendChild(other);
+
+    toggleSstcMissingOther();
+}
+
+function toggleSstcMissingOther() {
+
+    const wrap = document.getElementById("msOtherWrap");
+    const chapterSel = document.getElementById("msChapter");
+
+    if (wrap && chapterSel) {
+        wrap.hidden = chapterSel.value !== "OTHER";
+    }
+}
+
+function setSstcMissingMsg(text, type) {
+
+    const box = document.getElementById("sstcMissingMsg");
+
+    if (!box) { return; }
+
+    box.textContent = text || "";
+    box.className = type || "";
+}
+
+async function sendSstcMissingReport() {
+
+    if (!checkStudentSession() || sstcMissingBusy) { return; }
+
+    const subject = document.getElementById("msSubject").value;
+    let chapter = document.getElementById("msChapter").value;
+    const other = document.getElementById("msOther").value.trim();
+    const note = document.getElementById("msNote").value.trim();
+
+    const missingIn = Array.from(
+        document.querySelectorAll("#sstcMissingSection .ms-check input:checked")
+    ).map(function (box) { return box.value; });
+
+    if (!subject) { setSstcMissingMsg("Pehle subject chuno.", "err"); return; }
+    if (!chapter) { setSstcMissingMsg("Chapter chuno.", "err"); return; }
+
+    if (chapter === "OTHER") {
+        if (!other) { setSstcMissingMsg("Chapter ka naam likho.", "err"); return; }
+        chapter = other;
+    }
+
+    if (missingIn.length === 0) {
+        setSstcMissingMsg("Kam se kam ek option chuno (Notes / Question Bank / Revision).", "err");
+        return;
+    }
+
+    const wait = SSTC_MISSING_COOLDOWN_MS - (Date.now() - sstcMissingLastSent);
+
+    if (wait > 0) {
+        setSstcMissingMsg("Thoda ruko, " + Math.ceil(wait / 1000) + " second baad dobara bhejo.", "err");
+        return;
+    }
+
+    const button = document.getElementById("sstcMissingSend");
+
+    sstcMissingBusy = true;
+    button.disabled = true;
+    button.textContent = "Sending…";
+    setSstcMissingMsg("", "");
+
+    try {
+
+        const result = await callRentalApi("reportmissing", {
+            fullName: getStudentValue(["fullName", "name"], ""),
+            className: getStudentValue(["className", "Class", "class", "studentClass"], ""),
+            subject: subject,
+            chapter: chapter,
+            missingIn: missingIn.join(", "),
+            note: note
+        });
+
+        expectResultType(result, "missing_reported");
+
+        sstcMissingLastSent = Date.now();
+
+        setSstcMissingMsg("✅ Bhej diya! SSTC jaldi isko add karega. Dhanyawaad 🙏", "ok");
+
+        document.getElementById("msNote").value = "";
+        document.getElementById("msOther").value = "";
+        document.getElementById("msChapter").value = "";
+        toggleSstcMissingOther();
+
+        document.querySelectorAll("#sstcMissingSection .ms-check").forEach(function (label) {
+            label.classList.remove("on");
+            label.querySelector("input").checked = false;
+        });
+    }
+    catch (error) {
+
+        console.error("SSTC missing report error:", error);
+        setSstcMissingMsg("❌ " + error.message, "err");
+    }
+    finally {
+
+        sstcMissingBusy = false;
+        button.disabled = false;
+        button.textContent = "📨 Send to SSTC";
+    }
+}
+
+/* Student load hote hi section bana do */
+document.addEventListener("sstcStudentLoaded", renderSstcMissingSection);
+
+if (typeof studentData !== "undefined" && studentData) {
+    renderSstcMissingSection();
+}
