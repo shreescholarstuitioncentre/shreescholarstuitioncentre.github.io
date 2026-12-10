@@ -2050,7 +2050,8 @@ const SSTC_EBOOKS = {
             { "unit": "Part 2: India: People and Economy / भाग 2: भारत: लोग और अर्थव्यवस्था", "number": 14, "title": "Chapter 14: India: Planning and Sustainable Development / अध्याय 14: भारत: नियोजन और सतत पोषणीय विकास", "pdf": "ebooks/class-12/geography/chapter-14.pdf" },
             { "unit": "Part 2: India: People and Economy / भाग 2: भारत: लोग और अर्थव्यवस्था", "number": 15, "title": "Chapter 15: India: Transport and Communication / अध्याय 15: भारत: परिवहन तथा संचार", "pdf": "ebooks/class-12/geography/chapter-15.pdf" },
             { "unit": "Part 2: India: People and Economy / भाग 2: भारत: लोग और अर्थव्यवस्था", "number": 16, "title": "Chapter 16: India: International Trade / अध्याय 16: भारत: अंतर्राष्ट्रीय व्यापार", "pdf": "ebooks/class-12/geography/chapter-16.pdf" },
-            { "unit": "Part 2: India: People and Economy / भाग 2: भारत: लोग और अर्थव्यवस्था", "number": 17, "title": "Chapter 17: Geographical Perspective on Selected Issues and Problems / अध्याय 17: भौगोलिक परिप्रेक्ष्य में चयनित कुछ मुद्दे एवं समस्याएँ", "pdf": "ebooks/class-12/geography/chapter-17.pdf" }
+            { "unit": "Part 2: India: People and Economy / भाग 2: भारत: लोग और अर्थव्यवस्था", "number": 17, "title": "Chapter 17: Geographical Perspective on Selected Issues and Problems / अध्याय 17: भौगोलिक परिप्रेक्ष्य में चयनित कुछ मुद्दे एवं समस्याएँ", "pdf": "ebooks/class-12/geography/chapter-17.pdf" },
+           { "unit": "Part 3: Geography MapWork Questions on Maps / भाग 3: भूगोल: मानचित्रों पर आधारित प्रश्ना", "number": 18, "title": "Chapter 18: Geography MapWork Questions on Maps  / अध्याय 18: भूगोल: मानचित्रों पर आधारित प्रश्न", "pdf": "ebooks/class-12/geography/chapter-18.pdf" }
         ]
     },
 
