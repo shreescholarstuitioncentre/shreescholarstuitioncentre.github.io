@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="navy">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Indian National Flag — Notes as a Story</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Karla:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --ink:#2a2118; --ink-2:#574636; --ink-3:#8a7862;
+  --bg:#f8f2e7; --surface:#fffdf7; --surface-2:#f3ebdc;
+  --line:rgba(42,33,24,.13); --line-2:rgba(42,33,24,.07);
+  --accent:#b4532a; --accent-d:#8c3d1d; --accent-tint:rgba(180,83,42,.09);
+  --second:#5f7a4f; --second-tint:rgba(95,122,79,.11);
+  --gold:#b8862c;
+  --shadow:0 1px 2px rgba(42,33,24,.05),0 8px 24px -12px rgba(42,33,24,.18);
+  --f-display:'Tiro Devanagari Hindi','Noto Serif Devanagari',Georgia,serif;
+  --f-body:'Mukta','Noto Sans Devanagari',-apple-system,'Segoe UI',sans-serif;
+  --f-mono:'IBM Plex Mono',ui-monospace,'Courier New',monospace;
+  --maxw:1080px;
+}
+html[data-theme="navy"]{
+  --ink:#182338; --ink-2:#48566e; --ink-3:#7e8b9f;
+  --bg:#f6f3ea; --surface:#fffdf6; --surface-2:#efe9da;
+  --line:rgba(24,35,56,.14); --line-2:rgba(24,35,56,.07);
+  --accent:#1e3a5f; --accent-d:#132842; --accent-tint:rgba(30,58,95,.08);
+  --second:#8f3a34; --second-tint:rgba(143,58,52,.10);
+  --gold:#c39b3f;
+  --shadow:0 1px 2px rgba(24,35,56,.05),0 10px 28px -14px rgba(24,35,56,.22);
+  --f-display:'Instrument Serif',Georgia,serif;
+  --f-body:'Karla',-apple-system,'Segoe UI',sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --ink:#f0e7d8; --ink-2:#c4b5a0; --ink-3:#93826d;
+    --bg:#181410; --surface:#211c17; --surface-2:#2a241d;
+    --line:rgba(240,231,216,.14); --line-2:rgba(240,231,216,.07);
+    --accent:#e08756; --accent-d:#f0a67c; --accent-tint:rgba(224,135,86,.13);
+    --second:#9dba86; --second-tint:rgba(157,186,134,.13);
+    --gold:#d8ae5c; --shadow:0 1px 2px rgba(0,0,0,.4),0 12px 30px -14px rgba(0,0,0,.7);
+  }
+  html[data-theme="navy"]{
+    --ink:#e8eef7; --ink-2:#a9b8cd; --ink-3:#7a8a9f;
+    --bg:#0f1725; --surface:#16202f; --surface-2:#1d2939;
+    --line:rgba(232,238,247,.14); --line-2:rgba(232,238,247,.07);
+    --accent:#7fa8d8; --accent-d:#a8c6ec; --accent-tint:rgba(127,168,216,.13);
+    --second:#d99a92; --second-tint:rgba(217,154,146,.12);
+    --gold:#e2c073;
+  }
+}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:var(--f-body);font-size:17px;line-height:1.72;
+  font-weight:400;letter-spacing:.005em;
+  background-image:radial-gradient(circle at 12% 8%,var(--accent-tint),transparent 42%),
+                   radial-gradient(circle at 88% 22%,var(--second-tint),transparent 40%);
+  background-repeat:no-repeat;
+}
+img,svg{max-width:100%}
+::selection{background:var(--accent);color:#fff}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+.mono{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase}
+
+/* ---------- progress + nav ---------- */
+.prog{position:fixed;inset:0 0 auto;height:3px;background:transparent;z-index:90}
+.prog i{display:block;height:100%;width:0;background:var(--accent);transition:width .12s linear}
+.topbar{
+  position:fixed;top:0;left:0;right:0;z-index:80;padding:10px 0;
+  background:color-mix(in srgb,var(--bg) 86%,transparent);
+  backdrop-filter:blur(10px);border-bottom:1px solid transparent;
+  transition:border-color .3s,background .3s;
+}
+.topbar.on{border-bottom-color:var(--line)}
+.topbar .wrap{display:flex;align-items:center;gap:18px;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--f-display);font-size:.98rem;letter-spacing:.01em}
+.brand b{font-weight:400}
+.brand i{width:9px;height:9px;border-radius:50%;background:var(--accent);display:block;flex:none}
+.navlinks{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.navlinks::-webkit-scrollbar{display:none}
+.navlinks a{
+  color:var(--ink-2);text-decoration:none;font-family:var(--f-mono);font-size:.68rem;
+  letter-spacing:.12em;text-transform:uppercase;padding:7px 10px;border-radius:100px;
+  white-space:nowrap;border:1px solid transparent;transition:.22s
+}
+.navlinks a:hover{color:var(--accent);background:var(--accent-tint)}
+.navlinks a.active{color:var(--accent);border-color:var(--line);background:var(--surface)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;padding:132px 0 64px;overflow:hidden}
+.hero-arch{position:absolute;right:-40px;top:70px;width:min(46vw,430px);opacity:.5;pointer-events:none}
+.hero-arch path,.hero-arch circle,.hero-arch line{fill:none;stroke:var(--accent);stroke-width:1.4}
+.hero-arch .fill{fill:var(--accent-tint);stroke:none}
+.draw{stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 2.6s cubic-bezier(.4,0,.2,1) .3s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.kicker{display:inline-flex;align-items:center;gap:9px;color:var(--accent);margin-bottom:22px}
+.kicker span{width:26px;height:1px;background:var(--accent);display:block}
+h1.hero-t{
+  font-family:var(--f-display);font-weight:400;margin:0 0 18px;
+  font-size:clamp(2.3rem,6.4vw,4.3rem);line-height:1.08;letter-spacing:-.01em;max-width:17ch
+}
+.hero-sub{font-size:clamp(1.02rem,2.1vw,1.2rem);color:var(--ink-2);max-width:56ch;margin:0 0 30px}
+.hero-sub b{color:var(--ink);font-weight:600}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:40px}
+.pill{
+  border:1px solid var(--line);background:var(--surface);border-radius:100px;
+  padding:7px 14px;font-family:var(--f-mono);font-size:.68rem;letter-spacing:.11em;
+  text-transform:uppercase;color:var(--ink-2)
+}
+.pill b{color:var(--accent);font-weight:500}
+.type{
+  font-family:var(--f-display);font-size:clamp(1.05rem,2.4vw,1.35rem);color:var(--accent-d);
+  border-left:2px solid var(--accent);padding-left:18px;min-height:3.4em;max-width:60ch
+}
+.type .cur{display:inline-block;width:1px;height:1.05em;background:var(--accent);vertical-align:-.16em;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.scroll-cue{display:flex;align-items:center;gap:10px;margin-top:46px;color:var(--ink-3)}
+.scroll-cue i{width:1px;height:38px;background:linear-gradient(var(--ink-3),transparent);display:block}
+.scroll-cue b{font-weight:400}
+
+/* ---------- section shell ---------- */
+section{padding:72px 0;position:relative}
+.sec-head{display:flex;align-items:flex-start;gap:20px;margin-bottom:34px}
+.sec-num{
+  font-family:var(--f-mono);font-size:.72rem;letter-spacing:.14em;color:var(--accent);
+  border:1px solid var(--line);border-radius:100px;padding:6px 12px;flex:none;margin-top:6px
+}
+.sec-t{font-family:var(--f-display);font-weight:400;font-size:clamp(1.6rem,3.9vw,2.5rem);line-height:1.15;margin:0}
+.sec-t small{display:block;font-family:var(--f-body);font-size:.86rem;color:var(--ink-3);margin-top:8px;letter-spacing:.02em}
+.lead{font-size:1.1rem;color:var(--ink-2);max-width:68ch}
+.lead b{color:var(--ink);font-weight:600}
+.rule{height:1px;background:var(--line);margin:44px 0}
+
+/* ---------- story cards ---------- */
+.beats{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin:30px 0}
+.beat{
+  background:var(--surface);border:1px solid var(--line-2);border-radius:14px;
+  padding:18px 18px 16px;box-shadow:var(--shadow);position:relative;overflow:hidden
+}
+.beat::before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:var(--accent);opacity:.55}
+.beat h4{margin:0 0 7px;font-family:var(--f-mono);font-size:.66rem;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--accent);font-weight:400}
+.beat p{margin:0;font-size:.95rem;color:var(--ink-2);line-height:1.62}
+
+.centres{display:flex;flex-wrap:wrap;gap:9px;margin:26px 0 6px}
+.chip{
+  border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:9px 13px;
+  font-size:.9rem;color:var(--ink-2);transition:.2s
+}
+.chip b{display:block;color:var(--ink);font-weight:600;font-size:.95rem;margin-bottom:1px}
+.chip:hover{border-color:var(--accent);transform:translateY(-2px)}
+
+/* ---------- tables ---------- */
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface);margin:26px 0}
+table{width:100%;border-collapse:collapse;min-width:560px}
+thead th{
+  text-align:left;padding:13px 16px;font-family:var(--f-mono);font-size:.65rem;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--ink-3);font-weight:400;border-bottom:1px solid var(--line);
+  background:var(--surface-2);position:sticky;top:0
+}
+tbody td{padding:13px 16px;border-bottom:1px solid var(--line-2);font-size:.95rem;vertical-align:top;color:var(--ink-2)}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover td{background:var(--accent-tint)}
+td b{color:var(--ink);font-weight:600}
+td small{display:block;color:var(--ink-3);font-size:.82rem;margin-top:3px}
+
+/* ---------- features list ---------- */
+.feats{list-style:none;padding:0;margin:24px 0;display:grid;gap:11px}
+.feats li{
+  position:relative;padding-left:30px;color:var(--ink-2);font-size:.98rem;
+  break-inside:avoid
+}
+.feats li::before{
+  content:"";position:absolute;left:8px;top:.62em;width:7px;height:7px;
+  border:1px solid var(--accent);border-radius:2px;transform:rotate(45deg)
+}
+.feats li b{color:var(--ink);font-weight:600}
+
+/* ---------- callouts ---------- */
+.call{
+  border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:0 14px 14px 0;
+  background:linear-gradient(90deg,var(--accent-tint),transparent 70%);
+  padding:18px 20px;margin:26px 0
+}
+.call h4{margin:0 0 6px;font-family:var(--f-mono);font-size:.66rem;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--gold);font-weight:400}
+.call p{margin:0;font-size:.97rem;color:var(--ink-2)}
+.call p b{color:var(--ink)}
+.trick{display:flex;gap:14px;align-items:flex-start}
+.trick .big{font-family:var(--f-display);font-size:1.5rem;line-height:1.2;color:var(--accent);flex:none}
+
+/* ---------- timeline ---------- */
+.tl{position:relative;margin:38px 0 10px;padding-left:34px}
+.tl::before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:1px;background:var(--line)}
+.tl-item{position:relative;padding:0 0 26px}
+.tl-item::before{
+  content:"";position:absolute;left:-30px;top:8px;width:9px;height:9px;border-radius:50%;
+  background:var(--bg);border:2px solid var(--accent)
+}
+.tl-item time{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.12em;color:var(--accent);display:block;margin-bottom:3px}
+.tl-item p{margin:0;font-size:.97rem;color:var(--ink-2)}
+.tl-item p b{color:var(--ink)}
+
+/* ---------- flip cards ---------- */
+.deck{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(238px,1fr))}
+.fc{display:block;perspective:1400px;height:212px;cursor:pointer;border:0;background:none;padding:0;
+  text-align:left;font-family:inherit;-webkit-tap-highlight-color:transparent}
+.fc:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:16px}
+.fc-in{display:block;position:relative;width:100%;height:100%;transform-style:preserve-3d;
+  transition:transform .62s cubic-bezier(.4,.05,.2,1)}
+.fc[aria-pressed="true"] .fc-in{transform:rotateY(180deg)}
+.fc-f,.fc-b{
+  display:flex;flex-direction:column;justify-content:space-between;
+  position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  border-radius:14px;padding:18px 18px 16px;border:1px solid var(--line);overflow:hidden
+}
+.fc-f{background:var(--surface);box-shadow:var(--shadow)}
+.fc-b{background:var(--accent);color:#fff;transform:rotateY(180deg);border-color:transparent}
+.fc-f::after{content:"";position:absolute;right:0;top:0;width:34px;height:34px;
+  background:linear-gradient(225deg,var(--surface-2) 50%,transparent 50%);border-left:1px solid var(--line-2)}
+.fc-num{position:absolute;right:11px;bottom:10px;font-family:var(--f-mono);font-size:.62rem;
+  letter-spacing:.1em;color:var(--ink-3)}
+.fc-f .q{display:block;font-size:.97rem;color:var(--ink);line-height:1.5;padding-right:14px;font-weight:500}
+.fc-f .hint{display:block;font-family:var(--f-mono);font-size:.58rem;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--ink-3);padding-top:12px}
+.fc-b .a{display:block;font-size:.95rem;line-height:1.55}
+.fc-b .a b{font-weight:700}
+.fc-b .tag{display:block;font-family:var(--f-mono);font-size:.58rem;letter-spacing:.13em;
+  text-transform:uppercase;opacity:.78;padding-top:12px}
+@media (max-width:640px){.fc{height:232px}}
+
+/* ---------- quiz ---------- */
+.quiz{display:grid;gap:12px;margin-top:28px}
+.q{
+  border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:18px 20px;
+  box-shadow:var(--shadow)
+}
+.q > p{margin:0 0 12px;font-weight:600;font-size:1rem;color:var(--ink)}
+.opts{display:grid;gap:7px}
+.opt{
+  display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;
+  border:1px solid var(--line-2);background:transparent;border-radius:9px;padding:9px 12px;
+  font-family:inherit;font-size:.93rem;color:var(--ink-2);cursor:pointer;transition:.18s
+}
+.opt:hover:not(:disabled){border-color:var(--accent);background:var(--accent-tint);color:var(--ink)}
+.opt .k{font-family:var(--f-mono);font-size:.66rem;color:var(--ink-3);padding-top:2px;flex:none}
+.opt.good{border-color:#4c7a45;background:rgba(76,122,69,.12);color:var(--ink)}
+.opt.bad{border-color:#a8453c;background:rgba(168,69,60,.1);color:var(--ink)}
+.opt:disabled{cursor:default}
+.why{margin:12px 0 0;font-size:.9rem;color:var(--ink-2);border-top:1px dashed var(--line);padding-top:11px;display:none}
+.why.on{display:block;animation:fadeUp .35s ease both}
+.why b{color:var(--accent)}
+.score{
+  margin-top:18px;border:1px solid var(--line);border-radius:14px;background:var(--surface-2);
+  padding:16px 20px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap
+}
+.score b{font-family:var(--f-display);font-size:1.5rem;color:var(--accent)}
+.reset{
+  border:1px solid var(--line);background:var(--surface);border-radius:100px;padding:8px 16px;
+  font-family:var(--f-mono);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--ink-2);cursor:pointer
+}
+.reset:hover{border-color:var(--accent);color:var(--accent)}
+
+/* ---------- exam box ---------- */
+.exam{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.ex{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px}
+.ex h4{margin:0 0 8px;font-size:1rem;font-weight:600;color:var(--ink)}
+.ex p{margin:0;font-size:.92rem;color:var(--ink-2)}
+
+/* ---------- footer ---------- */
+footer{padding:56px 0 70px;border-top:1px solid var(--line);margin-top:20px}
+.foot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;color:var(--ink-3);font-size:.86rem}
+.foot b{color:var(--ink-2);font-weight:600}
+
+/* ---------- reveal ---------- */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.3,1),transform .7s cubic-bezier(.2,.7,.3,1)}
+.rv.in{opacity:1;transform:none}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important}
+  .rv{opacity:1;transform:none}
+  html{scroll-behavior:auto}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .hero{padding:112px 0 40px}
+  section{padding:52px 0}
+  .sec-head{gap:14px}
+  .fc{height:200px}
+  .hero-arch{opacity:.28;width:64vw;right:-70px}
+}
+
+.zig{position:relative;margin:36px 0 0;padding-left:34px}
+.zig::before{content:"";position:absolute;left:10px;top:12px;bottom:12px;width:1px;background:var(--line)}
+.chap{position:relative;padding:0 0 30px}
+.chap::before{content:"";position:absolute;left:-29px;top:14px;width:11px;height:11px;border-radius:50%;
+  background:var(--bg);border:2px solid var(--accent)}
+.chap .yr{font-family:var(--f-mono);font-size:.68rem;letter-spacing:.14em;color:var(--accent)}
+.chap h3{font-family:var(--f-display);font-size:clamp(1.15rem,2.6vw,1.4rem);margin:7px 0 9px;font-weight:400;line-height:1.25}
+.chap p{margin:0;color:var(--ink-2);font-size:.98rem;max-width:64ch}
+.chap .tag{display:inline-block;margin-top:11px;font-family:var(--f-mono);font-size:.61rem;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--ink-3);border:1px solid var(--line);border-radius:100px;padding:4px 11px}
+.pt{display:grid;grid-template-columns:86px 1fr;border:1px solid var(--line);border-radius:16px;overflow:hidden;
+  background:var(--surface);box-shadow:var(--shadow);margin:0 0 18px}
+.sw{display:flex;flex-direction:column}
+.sw i{flex:1;display:block;min-height:34px}
+.pt-body{padding:20px 22px;min-width:0}
+.pt-body h3{font-family:var(--f-display);font-size:1.22rem;margin:0 0 3px;font-weight:400;line-height:1.25}
+.pt-body .who{font-family:var(--f-mono);font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.kv{display:grid;grid-template-columns:104px 1fr;gap:5px 14px;margin:14px 0 0;font-size:.94rem}
+.kv dt{font-family:var(--f-mono);font-size:.6rem;letter-spacing:.11em;text-transform:uppercase;color:var(--ink-3);padding-top:5px}
+.kv dd{margin:0;color:var(--ink-2)}
+@media (max-width:600px){
+  .pt{grid-template-columns:44px 1fr}
+  .kv{grid-template-columns:1fr;gap:2px}
+  .kv dt{padding-top:8px}
+}
+</style>
+</head>
+<body>
+<div class="prog"><i></i></div>
+<div class="topbar">
+  <div class="wrap">
+    <div class="brand"><i></i><b>Fine Arts · Chapter 5</b></div>
+    <nav class="navlinks"><a href="#kahani">Story</a><a href="#flags">Six flags</a><a href="#table">Table</a><a href="#pehchan">Spot it</a><a href="#features">Symbols</a><a href="#timeline">Timeline</a><a href="#cards">Cards</a><a href="#quiz">Quiz</a><a href="#exam">Exam</a></nav>
+  </div>
+</div>
+
+<header class="hero">
+  <svg class="hero-arch" viewBox="0 0 420 520" aria-hidden="true">
+    <path class="fill" d="M210 40c92 0 168 62 168 150v290H42V190C42 102 118 40 210 40z"/>
+    <path class="draw" d="M210 40c92 0 168 62 168 150v290H42V190C42 102 118 40 210 40z"/>
+    <path class="draw" d="M210 78c72 0 130 50 130 120v282H80V198C80 128 138 78 210 78z"/>
+    <circle class="draw" cx="210" cy="150" r="34"/>
+    <circle class="draw" cx="210" cy="150" r="18"/>
+    <path class="draw" d="M210 300c0-38 26-58 26-88M210 300c0-38-26-58-26-88M210 300v90"/>
+  </svg>
+  <div class="wrap">
+    <div class="kicker mono"><span></span>Class 12 · Fine Arts · Unit 2</div>
+    <h1 class="hero-t">The Story of the Tiranga</h1>
+    <p class="hero-sub">From 7 August 1906 to 22 July 1947 — <b>six flags, one journey</b>. Each flag states the political demand of its moment, and the last one is the flag that flies today.</p>
+    <div class="hero-meta"><span class="pill">6 flags</span><span class="pill">24 spokes</span><span class="pill">Ratio 3:2</span><span class="pill">15 theory marks</span></div>
+    <div class="type" data-lines="[&quot;7 August 1906. A flag is hoisted at Parsee Bagan Square in Calcutta — green, yellow and red bands.&quot;, &quot;What follows is forty-one years and six flags — until 1947, when the Tiranga takes the form we know.&quot;]"></div>
+    <div class="scroll-cue"><i></i><b class="mono">Scroll — the story begins</b></div>
+  </div>
+</header>
+
+<section id="kahani">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="sec-num">00</span><h2 class="sec-t">First, the design of the Tiranga</h2></div>
+    <p class="lead rv">Learn this table by heart — both the 2-mark and the 6-mark answers are built from these facts. No story here, only the measurements the paper asks for.</p>
+    <div class="beats"><div class="beat rv"><h4>Shape</h4><p>Rectangular — length : breadth = &lt;b&gt;3 : 2&lt;/b&gt;</p></div><div class="beat rv"><h4>Bands</h4><p>Three horizontal bands of equal width</p></div><div class="beat rv"><h4>Colour</h4><p>Saffron on top, white in the middle, green below</p></div><div class="beat rv"><h4>Wheel</h4><p>Ashoka Chakra (Dharma Chakra), navy blue — exactly at the centre of the white band</p></div><div class="beat rv"><h4>Spokes</h4><p>24, equally spaced</p></div><div class="beat rv"><h4>Diameter</h4><p>Approximately the width of the white band</p></div><div class="beat rv"><h4>Source</h4><p>The abacus of the Sarnath Lion Capital (Ashoka's pillar)</p></div><div class="beat rv"><h4>Cloth</h4><p>Traditionally khadi — hand-spun and hand-woven</p></div></div>
+    <div class="rule"></div>
+    <div class="sec-head rv"><span class="sec-num">01</span><h2 class="sec-t">Six flags, one journey<small>Every flag marks a demand — Swadeshi, recognition abroad, self-rule, communal unity, complete independence, and finally the emblem of a republic.</small></h2></div>
+    <div class="zig"><div class="chap rv"><span class="yr">1904–06 · Sister Nivedita</span><h3>An early design</h3><p>By tradition, Sister Nivedita too made a flag design in the Swadeshi spirit — a forerunner of the flags that followed.</p><span class="tag">Sister Nivedita</span></div><div class="chap rv"><span class="yr">7 August 1906 · Calcutta</span><h3>The first national flag</h3><p>At Parsee Bagan Square (Green Park) Sachindra Prasad Bose hoisted a flag of three bands: green with eight half-open lotuses, yellow with 'Vande Mataram' in Devanagari, red with a sun and a crescent-star.</p><span class="tag">Sachindra Prasad Bose</span></div><div class="chap rv"><span class="yr">1907 · Germany</span><h3>The first flag abroad</h3><p>Madame Bhikaji Cama hoisted it at Stuttgart in Germany — a tricolour close to the 1906 design, with small changes. It is also called the Berlin Committee flag.</p><span class="tag">Madame Bhikaji Cama</span></div><div class="chap rv"><span class="yr">1917 · Home Rule</span><h3>Self-rule within the empire</h3><p>The flag of the Home Rule movement of Annie Besant and Tilak — five red and four green stripes, seven stars as the Saptarishi, a Union Jack in one corner and a crescent-star in the other.</p><span class="tag">Annie Besant · Tilak</span></div><div class="chap rv"><span class="yr">1921 · Bezwada</span><h3>Gandhiji's charkha</h3><p>At the Vijayawada Congress session Pingali Venkayya presented red and green bands for Hindu-Muslim unity; Gandhiji added a white band and the charkha, the sign of self-reliance.</p><span class="tag">Pingali Venkayya · Gandhiji</span></div><div class="chap rv"><span class="yr">1931 · Karachi</span><h3>The tricolour adopted</h3><p>At the Karachi session the saffron-white-green tricolour with the charkha in the centre was adopted — and it was declared to have no communal meaning.</p><span class="tag">Karachi session</span></div><div class="chap rv"><span class="yr">22 July 1947 · Constituent Assembly</span><h3>The charkha gives way to the chakra</h3><p>On Nehru's resolution the Constituent Assembly adopted the present flag — the charkha replaced by the Ashoka Chakra, symbol of dharma and continuous progress.</p><span class="tag">Constituent Assembly · Nehru</span></div></div>
+  </div>
+</section>
+
+<section id="paintings">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="sec-num">02</span><h2 class="sec-t">Six flags — one card each<small>Every card holds the four things an answer needs: the design, where and by whom, its significance, and its lesson.</small></h2></div>
+    <article class="pt rv">
+          <div class="sw" aria-hidden="true"><i style="background:#2f6b3a"></i><i style="background:#d8a33f"></i><i style="background:#b8322a"></i></div>
+          <div class="pt-body">
+            <span class="who">7 August 1906 · Parsee Bagan Square, Calcutta · Sachindra Prasad Bose</span>
+            <h3>1906 — the first national flag</h3>
+            <dl class="kv">
+              <dt>What you see</dt><dd>Three horizontal bands — green with eight half-open lotuses, yellow with 'Vande Mataram' in Devanagari, red with a sun and a crescent-star.</dd>
+              <dt>Composition</dt><dd>Hoisted by Sachindra Prasad Bose at Parsee Bagan Square (Green Park), Calcutta.</dd>
+              <dt>Aesthetic quality</dt><dd>A gift of the Swadeshi movement and regarded as India's first national flag — the lotuses, sun and crescent-star were all indigenous symbols.</dd>
+              <dt>Values</dt><dd>The courage to build an identity out of one's own tradition.</dd>
+            </dl>
+          </div>
+        </article><article class="pt rv">
+          <div class="sw" aria-hidden="true"><i style="background:#2f6b3a"></i><i style="background:#d8a33f"></i><i style="background:#b8322a"></i></div>
+          <div class="pt-body">
+            <span class="who">1907 · Stuttgart, Germany · Madame Bhikaji Cama</span>
+            <h3>1907 — the first flag abroad</h3>
+            <dl class="kv">
+              <dt>What you see</dt><dd>A tricolour close to the 1906 design, with small changes — green, yellow and red bands.</dd>
+              <dt>Composition</dt><dd>Hoisted by Madame Bhikaji Cama in Germany (Stuttgart) — the first Indian flag on foreign soil.</dd>
+              <dt>Aesthetic quality</dt><dd>Also called the Berlin Committee flag; it carried India's demand abroad.</dd>
+              <dt>Values</dt><dd>Standing up for one's country even in exile.</dd>
+            </dl>
+          </div>
+        </article><article class="pt rv">
+          <div class="sw" aria-hidden="true"><i style="background:#b8322a"></i><i style="background:#2f6b3a"></i><i style="background:#2b3f63"></i></div>
+          <div class="pt-body">
+            <span class="who">1917 · Home Rule Movement · Annie Besant and Tilak</span>
+            <h3>1917 — the Home Rule flag</h3>
+            <dl class="kv">
+              <dt>What you see</dt><dd>Five red and four green stripes; seven stars as the Saptarishi; a Union Jack in one corner and a crescent-star in the other.</dd>
+              <dt>Composition</dt><dd>Made at the time of the Home Rule Movement — Dr Annie Besant and Lokmanya Tilak.</dd>
+              <dt>Aesthetic quality</dt><dd>A symbol of self-rule within the colonial empire; the Union Jack also shows the political limit of that moment.</dd>
+              <dt>Values</dt><dd>The constitutional road to demanding rights — and its limits made visible.</dd>
+            </dl>
+          </div>
+        </article><article class="pt rv">
+          <div class="sw" aria-hidden="true"><i style="background:#b8322a"></i><i style="background:#2f6b3a"></i><i style="background:#f0ece0"></i></div>
+          <div class="pt-body">
+            <span class="who">1921 · Vijayawada Congress session · Pingali Venkayya</span>
+            <h3>1921 — Bezwada and the charkha</h3>
+            <dl class="kv">
+              <dt>What you see</dt><dd>Red and green bands for Hindu-Muslim unity; Gandhiji added a white band and the charkha.</dd>
+              <dt>Composition</dt><dd>Presented by Pingali Venkayya at the Bezwada (Vijayawada) session.</dd>
+              <dt>Aesthetic quality</dt><dd>Communal harmony and Swadeshi self-reliance together; the charkha became the sign of economic independence.</dd>
+              <dt>Values</dt><dd>Unity and self-reliance — the ideal of walking together.</dd>
+            </dl>
+          </div>
+        </article><article class="pt rv">
+          <div class="sw" aria-hidden="true"><i style="background:#c9721f"></i><i style="background:#f4f0e6"></i><i style="background:#2f6b3a"></i></div>
+          <div class="pt-body">
+            <span class="who">1931 · Karachi Congress session</span>
+            <h3>1931 — the tricolour adopted</h3>
+            <dl class="kv">
+              <dt>What you see</dt><dd>Saffron on top, white in the middle, green below, with the charkha at the centre.</dd>
+              <dt>Composition</dt><dd>Adopted by formal resolution at the Karachi session; a seven-member flag committee had been formed on 2 April 1931.</dd>
+              <dt>Aesthetic quality</dt><dd>The direct ancestor of the Tiranga; it was declared to have no communal meaning — the flag of the whole nation.</dd>
+              <dt>Values</dt><dd>A national flag belongs to everyone, not to one section.</dd>
+            </dl>
+          </div>
+        </article><article class="pt rv">
+          <div class="sw" aria-hidden="true"><i style="background:#c9721f"></i><i style="background:#f4f0e6"></i><i style="background:#2f6b3a"></i></div>
+          <div class="pt-body">
+            <span class="who">22 July 1947 · Constituent Assembly · resolution moved by Nehru</span>
+            <h3>1947 — the present flag</h3>
+            <dl class="kv">
+              <dt>What you see</dt><dd>The same tricolour, but the charkha replaced by the Ashoka Chakra — navy blue, 24 spokes, at the centre of the white band.</dd>
+              <dt>Composition</dt><dd>The Constituent Assembly adopted the present flag on that day; it was hoisted on 15 August 1947.</dd>
+              <dt>Aesthetic quality</dt><dd>The chakra comes from the abacus of the Sarnath Lion Capital — a symbol of dharma, motion and continuous progress; it made the flag the republic's, not a party's.</dd>
+              <dt>Values</dt><dd>There is life in movement — the flag stands for change and progress.</dd>
+            </dl>
+          </div>
+        </article>
+  </div>
+</section>
+
+<section id="upshaili">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="sec-num">03</span><h2 class="sec-t">Six flags — in one table</h2></div>
+    <p class="lead rv">Questions such as 'give the sequence' or 'describe each flag' come in the paper — this table is that answer.</p>
+    <div class="tbl-wrap rv"><table><thead><tr><th>Year</th><th>Where and by whom</th><th>Design</th><th>Significance</th></tr></thead><tbody><tr><td><b>1906</b></td><td>7 August, Parsee Bagan Square, Calcutta — Sachindra Prasad Bose</td><td>Green (8 half-open lotuses), yellow ('Vande Mataram'), red (sun and crescent-star)</td><td>A gift of the Swadeshi movement; the first national flag</td></tr><tr><td><b>1907</b></td><td>Madame Bhikaji Cama — Stuttgart, Germany</td><td>A tricolour close to 1906, with small changes</td><td>The first Indian flag hoisted abroad; the Berlin Committee flag</td></tr><tr><td><b>1917</b></td><td>Home Rule Movement — Annie Besant and Tilak</td><td>Five red and four green stripes, seven stars, a Union Jack and a crescent-star</td><td>Self-rule within the colonial empire</td></tr><tr><td><b>1921</b></td><td>Bezwada (Vijayawada) session — Pingali Venkayya</td><td>Red and green bands; Gandhiji added a white band and the charkha</td><td>Communal harmony and Swadeshi self-reliance</td></tr><tr><td><b>1931</b></td><td>Karachi Congress session</td><td>Saffron, white and green with the charkha at the centre</td><td>The ancestor of the Tiranga; declared to have no communal meaning</td></tr><tr><td><b>1947</b></td><td>22 July, Constituent Assembly — resolution moved by Nehru</td><td>The tricolour with the Ashoka Chakra in place of the charkha</td><td>The present national flag; a symbol of dharma and progress</td></tr></tbody></table></div>
+  </div>
+</section>
+
+<section id="pehchan">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="sec-num">04</span><h2 class="sec-t">Spot it at a glance — 'which flag is this?'</h2></div>
+    <p class="lead rv">Read the clue and the year follows. Memory string: 06-07-17-21-31-47.</p>
+    <div class="tbl-wrap rv"><table><thead><tr><th>If the flag shows…</th><th>Then it is</th></tr></thead><tbody><tr><td>Eight half-open lotuses, 'Vande Mataram' in the middle, a sun and crescent-star</td><td><b>1906 — the first national flag</b></td></tr><tr><td>Hoisted on foreign soil, a tricolour like 1906</td><td><b>1907 — Bhikaji Cama, Germany</b></td></tr><tr><td>Five red and four green stripes, seven stars, a Union Jack in one corner</td><td><b>1917 — the Home Rule flag</b></td></tr><tr><td>Red and green bands plus Gandhiji's white band and charkha</td><td><b>1921 — Bezwada</b></td></tr><tr><td>Saffron, white and green with a charkha at the centre</td><td><b>1931 — Karachi</b></td></tr><tr><td>Saffron, white and green with a 24-spoke chakra at the centre</td><td><b>1947 — the present flag</b></td></tr><tr><td>No communal symbol on the flag at all</td><td><b>After 1931 — the flag of all</b></td></tr></tbody></table></div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="sec-num">05</span><h2 class="sec-t">Colours, chakra and the Flag Code<small>The meaning of the colours is a straight 2-mark question; the Flag Code rules come in 1-2 marks.</small></h2></div>
+    <ul class="feats rv"><li><b>Saffron</b> — courage, sacrifice and renunciation.</li><li><b>White</b> — truth, peace and purity.</li><li><b>Green</b> — faith, fertility and prosperity.</li><li><b>Ashoka Chakra (navy blue)</b> — the colour of sky and ocean; a symbol of dharma and continuous motion.</li><li><b>24 spokes</b> — the 24 hours of the day, that is continuous progress; there is life in movement.</li><li><b>Ratio 3:2</b> with three equal bands — no band larger than another.</li><li><b>Flag Code (2002)</b> — in force from 26 January 2002; citizens may hoist the flag on any day; it must not touch the ground, hang below, or be used as drapery or dress.</li></ul>
+  </div>
+</section>
+
+<section id="timeline">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="sec-num">06</span><h2 class="sec-t">The timeline — ten dates</h2></div>
+    <p class="lead rv">The story of the flag is the story of the freedom struggle — each date states the demand of its moment.</p>
+    <div class="tl"><div class="tl-item rv"><time>1904–1906</time><p>A flag design attributed to <b>Sister Nivedita</b>.</p></div><div class="tl-item rv"><time>7 August 1906</time><p>The <b>first national flag</b> — Parsee Bagan Square, Calcutta.</p></div><div class="tl-item rv"><time>1907</time><p><b>Bhikaji Cama</b> — the first Indian flag abroad, in Germany.</p></div><div class="tl-item rv"><time>1917</time><p>The <b>Home Rule flag</b> — Annie Besant and Tilak.</p></div><div class="tl-item rv"><time>1921</time><p><b>Bezwada</b> — Pingali Venkayya's design and Gandhiji's suggestion.</p></div><div class="tl-item rv"><time>2 April 1931</time><p>A <b>seven-member flag committee</b> is formed at Karachi.</p></div><div class="tl-item rv"><time>1931</time><p>The <b>Karachi session</b> adopts the tricolour as the national flag.</p></div><div class="tl-item rv"><time>22 July 1947</time><p>The <b>Constituent Assembly</b> adopts the present flag; the charkha gives way to the chakra.</p></div><div class="tl-item rv"><time>15 August 1947</time><p>The flag is <b>hoisted</b> in independent India.</p></div><div class="tl-item rv"><time>26 January 2002</time><p>The <b>Flag Code</b> comes into force — citizens may hoist the flag any day.</p></div></div>
+  </div>
+</section>
+
+<section id="cards">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="sec-num">07</span><h2 class="sec-t">Flashcards — click to flip</h2></div>
+    <p class="lead rv">Twelve cards, twelve most-asked facts. Answer in your head first, then flip.</p>
+    <div class="deck">
+      <button class="fc rv" aria-pressed="false" type="button" aria-label="When was the flag adopted in its present form?">
+        <span class="fc-in">
+          <span class="fc-f">
+            <span class="q">When was the flag adopted in its present form?</span>
+            <span class="hint">Click to flip</span>
+            <span class="fc-num">01</span>
+          </span>
+          <span class="fc-b"><span class="a"><b>22 July 1947</b> — by the Constituent Assembly, on Nehru's resolution.</span><span class="tag">Answer</span></span>
+        </span>
+      </button>
+      <button class="fc rv" aria-pressed="false" type="button" aria-label="What is the ratio of the flag?">
+        <span class="fc-in">
+          <span class="fc-f">
+            <span class="q">What is the ratio of the flag?</span>
+            <span class="hint">Click to flip</span>
+            <span class="fc-num">02</span>
+          </span>
+          <span class="fc-b"><span class="a"><b>Length : breadth = 3 : 2.</b></span><span class="tag">Answer</span></span>
+        </span>
+      </button>
+      <button class="fc rv" aria-pressed="false" type="button" aria-label="What is the order of the three bands?">
+        <span class="fc-in">
+          <span class="fc-f">
+            <span class="q">What is the order of the three bands?</span>
+            <span class="hint">Click to flip</span>
+            <span class="fc-num">03</span>
+          </span>
+          <span class="fc-b"><span class="a"><b>Saffron</b> on top, <b>white</b> in the middle, <b>green</b> below — all of equal width.</span><span class="tag">Answer</span></span>
+        </span>
+      </button>
+      <button class="fc rv" aria-pressed="false" type="button" aria-label="How many spokes does the Ashoka Chakra have?">
+        <span class="fc-in">
+          <span class="fc-f">
+            <span class="q">How many spokes does the Ashoka Chakra have?</span>
+            <span class="hint">Click to flip</span>
+            <span class="fc-num">04</span>
+          </span>
+          <span class="fc-b"><span class="a"><b>24</b> — the 24 hours of the day and continuous progress.</span><span class="tag">Answer</span></span>
+        </span>
+      </button>
+      <button class="fc rv" aria-pressed="false" type="button" aria-label="What colour is the chakra?">
+        <span class="fc-in">
+          <span class="fc-f">
+            <span class="q">What colour is the chakra?</span>
+            <span class="hint">Click to flip</span>
+            <span class="fc-num">05</span>
+          </span>
+          <span class="fc-b"><span class="a"><b>Navy blue</b> — the colour of sky and ocean.</span><span class="tag">Answer</span></span>
+        </span>
+      </button>
+      <button class="fc rv" aria-pressed="false" type="button" aria-label="Where does the chakra come from?">
+        <span class="fc-in">
+          <span class="fc-f">
+            <span class="q">Where does the chakra come from?</span>
+            <span class="hint">Click to flip</span>
+            <span class="fc-num">06</span>
+          </span>
+          <span class="fc-b"><span class="a">The <b>abacus of the Sarnath Lion Capital</b> (Ashoka's pillar).</span><span class="tag">Answer</span></span>
+        </span>
+      </button>
+      <button class="fc rv" aria-pressed="false" type="button" aria-label="When and where was the first national flag hoisted?">
+        <span class="fc-in">
+          <span class="fc-f">
+            <span class="q">When and where was the first national flag hoisted?</span>
+            <span class="hint">Click to flip</span>
+            <span class="fc-num">07</span>
+          </span>
+          <span class="fc-b"><span class="a"><b>7 August 1906, Parsee Bagan Square, Calcutta.</b></span><span class="tag">Answer</span></span>
+        </span>
+      </button>
+      <button class="fc rv" aria-pressed="false" type="button" aria-label="What was on the 1906 flag?">
+        <span class="fc-in">
+          <span class="fc-f">
+            <span class="q">What was on the 1906 flag?</span>
+            <span class="hint">Click to flip</span>
+            <span class="fc-num">08</span>
+          </span>
+          <span class="fc-b"><span class="a"><b>Eight lotuses</b> on green, <b>'Vande Mataram'</b> on yellow, a <b>sun and crescent-star</b> on red.</span><span class="tag">Answer</span></span>
+        </span>
+      </button>
+      <button class="fc rv" aria-pressed="false" type="button" aria-label="Who hoisted the first Indian flag abroad?">
+        <span class="fc-in">
+          <span class="fc-f">
+            <span class="q">Who hoisted the first Indian flag abroad?</span>
+            <span class="hint">Click to flip</span>
+            <span class="fc-num">09</span>
+          </span>
+          <span class="fc-b"><span class="a"><b>Madame Bhikaji Cama</b> — 1907, Stuttgart, Germany.</span><span class="tag">Answer</span></span>
+        </span>
+      </button>
+      <button class="fc rv" aria-pressed="false" type="button" aria-label="Who added the charkha, and when?">
+        <span class="fc-in">
+          <span class="fc-f">
+            <span class="q">Who added the charkha, and when?</span>
+            <span class="hint">Click to flip</span>
+            <span class="fc-num">10</span>
+          </span>
+          <span class="fc-b"><span class="a"><b>Gandhiji</b>, at the 1921 Bezwada session — with a white band.</span><span class="tag">Answer</span></span>
+        </span>
+      </button>
+      <button class="fc rv" aria-pressed="false" type="button" aria-label="Why was the charkha replaced by the chakra?">
+        <span class="fc-in">
+          <span class="fc-f">
+            <span class="q">Why was the charkha replaced by the chakra?</span>
+            <span class="hint">Click to flip</span>
+            <span class="fc-num">11</span>
+          </span>
+          <span class="fc-b"><span class="a">So the flag would belong to the whole republic, not a party — the chakra stands for dharma and progress.</span><span class="tag">Answer</span></span>
+        </span>
+      </button>
+      <button class="fc rv" aria-pressed="false" type="button" aria-label="When did the Flag Code come into force?">
+        <span class="fc-in">
+          <span class="fc-f">
+            <span class="q">When did the Flag Code come into force?</span>
+            <span class="hint">Click to flip</span>
+            <span class="fc-num">12</span>
+          </span>
+          <span class="fc-b"><span class="a"><b>26 January 2002</b> — citizens may hoist the flag on any day.</span><span class="tag">Answer</span></span>
+        </span>
+      </button></div>
+  </div>
+</section>
+
+<section id="quiz">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="sec-num">08</span><h2 class="sec-t">Ten questions — test yourself</h2></div>
+    <p class="lead rv">Pick one option for each. The right answer turns green and the reason appears below.</p>
+    <div class="quiz">
+      <div class="q rv" data-a="C">
+        <p>1. When was the flag adopted in its present form?</p>
+        <div class="opts"><button class="opt" type="button" data-k="A"><span class="k">A</span><span>15 August 1947</span></button><button class="opt" type="button" data-k="B"><span class="k">B</span><span>26 January 1950</span></button><button class="opt" type="button" data-k="C"><span class="k">C</span><span>22 July 1947</span></button><button class="opt" type="button" data-k="D"><span class="k">D</span><span>26 January 2002</span></button></div>
+        <p class="why"><b>Why</b> The Constituent Assembly passed the resolution adopting the present flag on 22 July 1947.</p>
+      </div>
+      <div class="q rv" data-a="B">
+        <p>2. What is the ratio of length to breadth?</p>
+        <div class="opts"><button class="opt" type="button" data-k="A"><span class="k">A</span><span>2 : 3</span></button><button class="opt" type="button" data-k="B"><span class="k">B</span><span>3 : 2</span></button><button class="opt" type="button" data-k="C"><span class="k">C</span><span>4 : 3</span></button><button class="opt" type="button" data-k="D"><span class="k">D</span><span>1 : 2</span></button></div>
+        <p class="why"><b>Why</b> The length is 3 and the breadth 2 — that is 3:2.</p>
+      </div>
+      <div class="q rv" data-a="C">
+        <p>3. How many spokes does the Ashoka Chakra have?</p>
+        <div class="opts"><button class="opt" type="button" data-k="A"><span class="k">A</span><span>12</span></button><button class="opt" type="button" data-k="B"><span class="k">B</span><span>18</span></button><button class="opt" type="button" data-k="C"><span class="k">C</span><span>24</span></button><button class="opt" type="button" data-k="D"><span class="k">D</span><span>32</span></button></div>
+        <p class="why"><b>Why</b> 24 spokes stand for the 24 hours of the day and continuous progress.</p>
+      </div>
+      <div class="q rv" data-a="C">
+        <p>4. What is the colour of the chakra?</p>
+        <div class="opts"><button class="opt" type="button" data-k="A"><span class="k">A</span><span>Red</span></button><button class="opt" type="button" data-k="B"><span class="k">B</span><span>Green</span></button><button class="opt" type="button" data-k="C"><span class="k">C</span><span>Navy blue</span></button><button class="opt" type="button" data-k="D"><span class="k">D</span><span>Saffron</span></button></div>
+        <p class="why"><b>Why</b> Navy blue — the colour of the sky and the ocean.</p>
+      </div>
+      <div class="q rv" data-a="B">
+        <p>5. When was India's first national flag hoisted?</p>
+        <div class="opts"><button class="opt" type="button" data-k="A"><span class="k">A</span><span>1904</span></button><button class="opt" type="button" data-k="B"><span class="k">B</span><span>1906</span></button><button class="opt" type="button" data-k="C"><span class="k">C</span><span>1907</span></button><button class="opt" type="button" data-k="D"><span class="k">D</span><span>1917</span></button></div>
+        <p class="why"><b>Why</b> On 7 August 1906 at Parsee Bagan Square in Calcutta.</p>
+      </div>
+      <div class="q rv" data-a="B">
+        <p>6. What was written on the yellow band of the 1906 flag?</p>
+        <div class="opts"><button class="opt" type="button" data-k="A"><span class="k">A</span><span>Jai Hind</span></button><button class="opt" type="button" data-k="B"><span class="k">B</span><span>Vande Mataram</span></button><button class="opt" type="button" data-k="C"><span class="k">C</span><span>Satyameva Jayate</span></button><button class="opt" type="button" data-k="D"><span class="k">D</span><span>Bharat Mata ki Jai</span></button></div>
+        <p class="why"><b>Why</b> 'Vande Mataram' in Devanagari — with eight lotuses on green and a sun and crescent-star on red.</p>
+      </div>
+      <div class="q rv" data-a="B">
+        <p>7. Who hoisted the first Indian flag abroad?</p>
+        <div class="opts"><button class="opt" type="button" data-k="A"><span class="k">A</span><span>Annie Besant</span></button><button class="opt" type="button" data-k="B"><span class="k">B</span><span>Bhikaji Cama</span></button><button class="opt" type="button" data-k="C"><span class="k">C</span><span>Pingali Venkayya</span></button><button class="opt" type="button" data-k="D"><span class="k">D</span><span>Sarojini Naidu</span></button></div>
+        <p class="why"><b>Why</b> Madame Bhikaji Cama in 1907 at Stuttgart, Germany — also called the Berlin Committee flag.</p>
+      </div>
+      <div class="q rv" data-a="C">
+        <p>8. When was the charkha added to the flag?</p>
+        <div class="opts"><button class="opt" type="button" data-k="A"><span class="k">A</span><span>1906</span></button><button class="opt" type="button" data-k="B"><span class="k">B</span><span>1917</span></button><button class="opt" type="button" data-k="C"><span class="k">C</span><span>1921</span></button><button class="opt" type="button" data-k="D"><span class="k">D</span><span>1931</span></button></div>
+        <p class="why"><b>Why</b> At the 1921 Bezwada session Gandhiji added a white band and the charkha.</p>
+      </div>
+      <div class="q rv" data-a="B">
+        <p>9. Where was the tricolour adopted in 1931?</p>
+        <div class="opts"><button class="opt" type="button" data-k="A"><span class="k">A</span><span>Lahore</span></button><button class="opt" type="button" data-k="B"><span class="k">B</span><span>Karachi</span></button><button class="opt" type="button" data-k="C"><span class="k">C</span><span>Calcutta</span></button><button class="opt" type="button" data-k="D"><span class="k">D</span><span>Bezwada</span></button></div>
+        <p class="why"><b>Why</b> At the Karachi Congress session — and it was declared to have no communal meaning.</p>
+      </div>
+      <div class="q rv" data-a="C">
+        <p>10. From when is the Flag Code in force?</p>
+        <div class="opts"><button class="opt" type="button" data-k="A"><span class="k">A</span><span>15 August 1947</span></button><button class="opt" type="button" data-k="B"><span class="k">B</span><span>26 January 1950</span></button><button class="opt" type="button" data-k="C"><span class="k">C</span><span>26 January 2002</span></button><button class="opt" type="button" data-k="D"><span class="k">D</span><span>22 July 1947</span></button></div>
+        <p class="why"><b>Why</b> From 26 January 2002 — after which citizens may hoist the flag on any day.</p>
+      </div></div>
+    <div class="score">
+      <div><span class="mono" style="color:var(--ink-3)">Score</span> <b id="score-v">0 / 10</b></div>
+      <button class="reset" type="button">Reset</button>
+    </div>
+  </div>
+</section>
+
+<section id="exam">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="sec-num">09</span><h2 class="sec-t">From the examiner's side</h2></div>
+    <p class="lead rv">The flag is part of Unit 2; a factual question from it comes almost every year for 1-2 marks.</p>
+    <div class="exam"><div class="ex rv"><h4>1 mark</h4><p>Ratio, spokes, colour, source of the chakra — four straight facts.</p></div><div class="ex rv"><h4>2 marks</h4><p>The meaning of the colours, or 'why the chakra replaced the charkha' — in two lines.</p></div><div class="ex rv"><h4>4 marks</h4><p>The sequence of the six flags — year, place, design and significance in four columns.</p></div><div class="ex rv"><h4>6 marks</h4><p>The development of the flag from 1906 to 1947 — opening, four or five points, closing.</p></div><div class="ex rv"><h4>Values</h4><p>'What does the flag teach us' — unity, sacrifice, constitutional spirit, a flag for all.</p></div><div class="ex rv"><h4>Last night</h4><p>Remember the string &lt;b&gt;06-07-17-21-31-47&lt;/b&gt; and four facts: 3:2, 24, navy blue, Sarnath.</p></div></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <div><b>Chapter 5 · The Indian National Flag</b><br>Source: the chapter file you shared (chapter-05.pdf) — the design table, the six flags, the timeline and the symbols are taken from it. This page is for reading, not cramming.</div>
+    <div class="mono" style="text-align:right">Class 12 Fine Arts · CBSE 049 · UP Board · RBSE</div>
+  </div>
+</footer>
+<script>
+(function(){
+  var bar=document.querySelector('.prog i'), top=document.querySelector('.topbar');
+  function onScroll(){
+    var h=document.documentElement, sc=h.scrollTop||document.body.scrollTop;
+    var max=h.scrollHeight-h.clientHeight;
+    bar.style.width=(max>0?(sc/max*100):0)+'%';
+    top.classList.toggle('on', sc>20);
+  }
+  addEventListener('scroll',onScroll,{passive:true}); onScroll();
+
+  // reveal
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  },{rootMargin:'0px 0px -8% 0px',threshold:.08});
+  document.querySelectorAll('.rv').forEach(function(el,i){
+    el.style.transitionDelay=(Math.min(i%6,5)*60)+'ms'; io.observe(el);
+  });
+
+  // active nav
+  var links=[].slice.call(document.querySelectorAll('.navlinks a'));
+  var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'));}).filter(Boolean);
+  var navio=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting){
+        links.forEach(function(l){ l.classList.toggle('active', l.getAttribute('href')==='#'+e.target.id); });
+      }
+    });
+  },{rootMargin:'-45% 0px -50% 0px'});
+  secs.forEach(function(s){navio.observe(s);});
+
+  // typewriter
+  var tEl=document.querySelector('.type');
+  if(tEl){
+    var lines;try{lines=JSON.parse(tEl.getAttribute('data-lines'));}catch(e){lines=[tEl.textContent||'']}
+    var li=0, ci=0, out=document.createElement('span');
+    var cur=document.createElement('i'); cur.className='cur'; cur.setAttribute('aria-hidden','true');
+    tEl.textContent=''; tEl.appendChild(out); tEl.appendChild(cur);
+    var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(reduce){ out.textContent=lines.join(' '); cur.remove(); }
+    else{
+      (function tick(){
+        var line=lines[li];
+        if(ci<=line.length){ out.textContent=line.slice(0,ci); ci++; setTimeout(tick, 26); }
+        else if(li<lines.length-1){ setTimeout(function(){ li++; ci=0; out.textContent=''; tick(); }, 1500); }
+      })();
+    }
+  }
+
+  // flip cards
+  document.querySelectorAll('.fc').forEach(function(c){
+    c.addEventListener('click',function(){
+      var on=c.getAttribute('aria-pressed')==='true';
+      c.setAttribute('aria-pressed', on?'false':'true');
+    });
+  });
+
+  // quiz
+  var answered=0, right=0, total=document.querySelectorAll('.q').length;
+  var scoreEl=document.getElementById('score-v');
+  document.querySelectorAll('.q').forEach(function(q){
+    var correct=q.getAttribute('data-a');
+    q.querySelectorAll('.opt').forEach(function(b){
+      b.addEventListener('click',function(){
+        if(q.dataset.done) return;
+        q.dataset.done='1';
+        q.querySelectorAll('.opt').forEach(function(o){
+          o.disabled=true;
+          if(o.dataset.k===correct) o.classList.add('good');
+        });
+        if(b.dataset.k!==correct) b.classList.add('bad'); else right++;
+        answered++;
+        var w=q.querySelector('.why'); if(w) w.classList.add('on');
+        if(scoreEl) scoreEl.textContent=right+' / '+total;
+      });
+    });
+  });
+  var rs=document.querySelector('.reset');
+  if(rs) rs.addEventListener('click',function(){
+    answered=0; right=0; if(scoreEl) scoreEl.textContent='0 / '+total;
+    document.querySelectorAll('.q').forEach(function(q){
+      delete q.dataset.done;
+      q.querySelectorAll('.opt').forEach(function(o){ o.disabled=false; o.classList.remove('good','bad'); });
+      var w=q.querySelector('.why'); if(w) w.classList.remove('on');
+    });
+  });
+})();
+</script>
+</body>
+</html>

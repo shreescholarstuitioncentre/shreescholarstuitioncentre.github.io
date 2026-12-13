@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>दक्कनी लघु चित्रकला — कहानी की तरह नोट्स</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:ital@0;1&family=Mukta:wght@300;400;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --ink:#2a2118; --ink-2:#574636; --ink-3:#8a7862;
+  --bg:#f8f2e7; --surface:#fffdf7; --surface-2:#f3ebdc;
+  --line:rgba(42,33,24,.13); --line-2:rgba(42,33,24,.07);
+  --accent:#b4532a; --accent-d:#8c3d1d; --accent-tint:rgba(180,83,42,.09);
+  --second:#5f7a4f; --second-tint:rgba(95,122,79,.11);
+  --gold:#b8862c;
+  --shadow:0 1px 2px rgba(42,33,24,.05),0 8px 24px -12px rgba(42,33,24,.18);
+  --f-display:'Tiro Devanagari Hindi','Noto Serif Devanagari',Georgia,serif;
+  --f-body:'Mukta','Noto Sans Devanagari',-apple-system,'Segoe UI',sans-serif;
+  --f-mono:'IBM Plex Mono',ui-monospace,'Courier New',monospace;
+  --maxw:1080px;
+}
+html[data-theme="navy"]{
+  --ink:#182338; --ink-2:#48566e; --ink-3:#7e8b9f;
+  --bg:#f6f3ea; --surface:#fffdf6; --surface-2:#efe9da;
+  --line:rgba(24,35,56,.14); --line-2:rgba(24,35,56,.07);
+  --accent:#1e3a5f; --accent-d:#132842; --accent-tint:rgba(30,58,95,.08);
+  --second:#8f3a34; --second-tint:rgba(143,58,52,.10);
+  --gold:#c39b3f;
+  --shadow:0 1px 2px rgba(24,35,56,.05),0 10px 28px -14px rgba(24,35,56,.22);
+  --f-display:'Instrument Serif',Georgia,serif;
+  --f-body:'Karla',-apple-system,'Segoe UI',sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --ink:#f0e7d8; --ink-2:#c4b5a0; --ink-3:#93826d;
+    --bg:#181410; --surface:#211c17; --surface-2:#2a241d;
+    --line:rgba(240,231,216,.14); --line-2:rgba(240,231,216,.07);
+    --accent:#e08756; --accent-d:#f0a67c; --accent-tint:rgba(224,135,86,.13);
+    --second:#9dba86; --second-tint:rgba(157,186,134,.13);
+    --gold:#d8ae5c; --shadow:0 1px 2px rgba(0,0,0,.4),0 12px 30px -14px rgba(0,0,0,.7);
+  }
+  html[data-theme="navy"]{
+    --ink:#e8eef7; --ink-2:#a9b8cd; --ink-3:#7a8a9f;
+    --bg:#0f1725; --surface:#16202f; --surface-2:#1d2939;
+    --line:rgba(232,238,247,.14); --line-2:rgba(232,238,247,.07);
+    --accent:#7fa8d8; --accent-d:#a8c6ec; --accent-tint:rgba(127,168,216,.13);
+    --second:#d99a92; --second-tint:rgba(217,154,146,.12);
+    --gold:#e2c073;
+  }
+}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:var(--f-body);font-size:17px;line-height:1.72;
+  font-weight:400;letter-spacing:.005em;
+  background-image:radial-gradient(circle at 12% 8%,var(--accent-tint),transparent 42%),
+                   radial-gradient(circle at 88% 22%,var(--second-tint),transparent 40%);
+  background-repeat:no-repeat;
+}
+img,svg{max-width:100%}
+::selection{background:var(--accent);color:#fff}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+.mono{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase}
+
+/* ---------- progress + nav ---------- */
+.prog{position:fixed;inset:0 0 auto;height:3px;background:transparent;z-index:90}
+.prog i{display:block;height:100%;width:0;background:var(--accent);transition:width .12s linear}
+.topbar{
+  position:fixed;top:0;left:0;right:0;z-index:80;padding:10px 0;
+  background:color-mix(in srgb,var(--bg) 86%,transparent);
+  backdrop-filter:blur(10px);border-bottom:1px solid transparent;
+  transition:border-color .3s,background .3s;
+}
+.topbar.on{border-bottom-color:var(--line)}
+.topbar .wrap{display:flex;align-items:center;gap:18px;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--f-display);font-size:.98rem;letter-spacing:.01em}
+.brand b{font-weight:400}
+.brand i{width:9px;height:9px;border-radius:50%;background:var(--accent);display:block;flex:none}
+.navlinks{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.navlinks::-webkit-scrollbar{display:none}
+.navlinks a{
+  color:var(--ink-2);text-decoration:none;font-family:var(--f-mono);font-size:.68rem;
+  letter-spacing:.12em;text-transform:uppercase;padding:7px 10px;border-radius:100px;
+  white-space:nowrap;border:1px solid transparent;transition:.22s
+}
+.navlinks a:hover{color:var(--accent);background:var(--accent-tint)}
+.navlinks a.active{color:var(--accent);border-color:var(--line);background:var(--surface)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;padding:132px 0 64px;overflow:hidden}
+.hero-arch{position:absolute;right:-40px;top:70px;width:min(46vw,430px);opacity:.5;pointer-events:none}
+.hero-arch path,.hero-arch circle,.hero-arch line{fill:none;stroke:var(--accent);stroke-width:1.4}
+.hero-arch .fill{fill:var(--accent-tint);stroke:none}
+.draw{stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 2.6s cubic-bezier(.4,0,.2,1) .3s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.kicker{display:inline-flex;align-items:center;gap:9px;color:var(--accent);margin-bottom:22px}
+.kicker span{width:26px;height:1px;background:var(--accent);display:block}
+h1.hero-t{
+  font-family:var(--f-display);font-weight:400;margin:0 0 18px;
+  font-size:clamp(2.3rem,6.4vw,4.3rem);line-height:1.08;letter-spacing:-.01em;max-width:17ch
+}
+.hero-sub{font-size:clamp(1.02rem,2.1vw,1.2rem);color:var(--ink-2);max-width:56ch;margin:0 0 30px}
+.hero-sub b{color:var(--ink);font-weight:600}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:40px}
+.pill{
+  border:1px solid var(--line);background:var(--surface);border-radius:100px;
+  padding:7px 14px;font-family:var(--f-mono);font-size:.68rem;letter-spacing:.11em;
+  text-transform:uppercase;color:var(--ink-2)
+}
+.pill b{color:var(--accent);font-weight:500}
+.type{
+  font-family:var(--f-display);font-size:clamp(1.05rem,2.4vw,1.35rem);color:var(--accent-d);
+  border-left:2px solid var(--accent);padding-left:18px;min-height:3.4em;max-width:60ch
+}
+.type .cur{display:inline-block;width:1px;height:1.05em;background:var(--accent);vertical-align:-.16em;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.scroll-cue{display:flex;align-items:center;gap:10px;margin-top:46px;color:var(--ink-3)}
+.scroll-cue i{width:1px;height:38px;background:linear-gradient(var(--ink-3),transparent);display:block}
+.scroll-cue b{font-weight:400}
+
+/* ---------- section shell ---------- */
+section{padding:72px 0;position:relative}
+.sec-head{display:flex;align-items:flex-start;gap:20px;margin-bottom:34px}
+.sec-num{
+  font-family:var(--f-mono);font-size:.72rem;letter-spacing:.14em;color:var(--accent);
+  border:1px solid var(--line);border-radius:100px;padding:6px 12px;flex:none;margin-top:6px
+}
+.sec-t{font-family:var(--f-display);font-weight:400;font-size:clamp(1.6rem,3.9vw,2.5rem);line-height:1.15;margin:0}
+.sec-t small{display:block;font-family:var(--f-body);font-size:.86rem;color:var(--ink-3);margin-top:8px;letter-spacing:.02em}
+.lead{font-size:1.1rem;color:var(--ink-2);max-width:68ch}
+.lead b{color:var(--ink);font-weight:600}
+.rule{height:1px;background:var(--line);margin:44px 0}
+
+/* ---------- story cards ---------- */
+.beats{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin:30px 0}
+.beat{
+  background:var(--surface);border:1px solid var(--line-2);border-radius:14px;
+  padding:18px 18px 16px;box-shadow:var(--shadow);position:relative;overflow:hidden
+}
+.beat::before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:var(--accent);opacity:.55}
+.beat h4{margin:0 0 7px;font-family:var(--f-mono);font-size:.66rem;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--accent);font-weight:400}
+.beat p{margin:0;font-size:.95rem;color:var(--ink-2);line-height:1.62}
+
+.centres{display:flex;flex-wrap:wrap;gap:9px;margin:26px 0 6px}
+.chip{
+  border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:9px 13px;
+  font-size:.9rem;color:var(--ink-2);transition:.2s
+}
+.chip b{display:block;color:var(--ink);font-weight:600;font-size:.95rem;margin-bottom:1px}
+.chip:hover{border-color:var(--accent);transform:translateY(-2px)}
+
+/* ---------- tables ---------- */
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface);margin:26px 0}
+table{width:100%;border-collapse:collapse;min-width:560px}
+thead th{
+  text-align:left;padding:13px 16px;font-family:var(--f-mono);font-size:.65rem;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--ink-3);font-weight:400;border-bottom:1px solid var(--line);
+  background:var(--surface-2);position:sticky;top:0
+}
+tbody td{padding:13px 16px;border-bottom:1px solid var(--line-2);font-size:.95rem;vertical-align:top;color:var(--ink-2)}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover td{background:var(--accent-tint)}
+td b{color:var(--ink);font-weight:600}
+td small{display:block;color:var(--ink-3);font-size:.82rem;margin-top:3px}
+
+/* ---------- features list ---------- */
+.feats{list-style:none;padding:0;margin:24px 0;display:grid;gap:11px}
+.feats li{
+  position:relative;padding-left:30px;color:var(--ink-2);font-size:.98rem;
+  break-inside:avoid
+}
+.feats li::before{
+  content:"";position:absolute;left:8px;top:.62em;width:7px;height:7px;
+  border:1px solid var(--accent);border-radius:2px;transform:rotate(45deg)
+}
+.feats li b{color:var(--ink);font-weight:600}
+
+/* ---------- callouts ---------- */
+.call{
+  border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:0 14px 14px 0;
+  background:linear-gradient(90deg,var(--accent-tint),transparent 70%);
+  padding:18px 20px;margin:26px 0
+}
+.call h4{margin:0 0 6px;font-family:var(--f-mono);font-size:.66rem;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--gold);font-weight:400}
+.call p{margin:0;font-size:.97rem;color:var(--ink-2)}
+.call p b{color:var(--ink)}
+.trick{display:flex;gap:14px;align-items:flex-start}
+.trick .big{font-family:var(--f-display);font-size:1.5rem;line-height:1.2;color:var(--accent);flex:none}
+
+/* ---------- timeline ---------- */
+.tl{position:relative;margin:38px 0 10px;padding-left:34px}
+.tl::before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:1px;background:var(--line)}
+.tl-item{position:relative;padding:0 0 26px}
+.tl-item::before{
+  content:"";position:absolute;left:-30px;top:8px;width:9px;height:9px;border-radius:50%;
+  background:var(--bg);border:2px solid var(--accent)
+}
+.tl-item time{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.12em;color:var(--accent);display:block;margin-bottom:3px}
+.tl-item p{margin:0;font-size:.97rem;color:var(--ink-2)}
+.tl-item p b{color:var(--ink)}
+
+/* ---------- flip cards ---------- */
+.deck{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(238px,1fr))}
+.fc{display:block;perspective:1400px;height:212px;cursor:pointer;border:0;background:none;padding:0;
+  text-align:left;font-family:inherit;-webkit-tap-highlight-color:transparent}
+.fc:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:16px}
+.fc-in{display:block;position:relative;width:100%;height:100%;transform-style:preserve-3d;
+  transition:transform .62s cubic-bezier(.4,.05,.2,1)}
+.fc[aria-pressed="true"] .fc-in{transform:rotateY(180deg)}
+.fc-f,.fc-b{
+  display:flex;flex-direction:column;justify-content:space-between;
+  position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  border-radius:14px;padding:18px 18px 16px;border:1px solid var(--line);overflow:hidden
+}
+.fc-f{background:var(--surface);box-shadow:var(--shadow)}
+.fc-b{background:var(--accent);color:#fff;transform:rotateY(180deg);border-color:transparent}
+.fc-f::after{content:"";position:absolute;right:0;top:0;width:34px;height:34px;
+  background:linear-gradient(225deg,var(--surface-2) 50%,transparent 50%);border-left:1px solid var(--line-2)}
+.fc-num{position:absolute;right:11px;bottom:10px;font-family:var(--f-mono);font-size:.62rem;
+  letter-spacing:.1em;color:var(--ink-3)}
+.fc-f .q{display:block;font-size:.97rem;color:var(--ink);line-height:1.5;padding-right:14px;font-weight:500}
+.fc-f .hint{display:block;font-family:var(--f-mono);font-size:.58rem;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--ink-3);padding-top:12px}
+.fc-b .a{display:block;font-size:.95rem;line-height:1.55}
+.fc-b .a b{font-weight:700}
+.fc-b .tag{display:block;font-family:var(--f-mono);font-size:.58rem;letter-spacing:.13em;
+  text-transform:uppercase;opacity:.78;padding-top:12px}
+@media (max-width:640px){.fc{height:232px}}
+
+/* ---------- quiz ---------- */
+.quiz{display:grid;gap:12px;margin-top:28px}
+.q{
+  border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:18px 20px;
+  box-shadow:var(--shadow)
+}
+.q > p{margin:0 0 12px;font-weight:600;font-size:1rem;color:var(--ink)}
+.opts{display:grid;gap:7px}
+.opt{
+  display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;
+  border:1px solid var(--line-2);background:transparent;border-radius:9px;padding:9px 12px;
+  font-family:inherit;font-size:.93rem;color:var(--ink-2);cursor:pointer;transition:.18s
+}
+.opt:hover:not(:disabled){border-color:var(--accent);background:var(--accent-tint);color:var(--ink)}
+.opt .k{font-family:var(--f-mono);font-size:.66rem;color:var(--ink-3);padding-top:2px;flex:none}
+.opt.good{border-color:#4c7a45;background:rgba(76,122,69,.12);color:var(--ink)}
+.opt.bad{border-color:#a8453c;background:rgba(168,69,60,.1);color:var(--ink)}
+.opt:disabled{cursor:default}
+.why{margin:12px 0 0;font-size:.9rem;color:var(--ink-2);border-top:1px dashed var(--line);padding-top:11px;display:none}
+.why.on{display:block;animation:fadeUp .35s ease both}
+.why b{color:var(--accent)}
+.score{
+  margin-top:18px;border:1px solid var(--line);border-radius:14px;background:var(--surface-2);
+  padding:16px 20px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap
+}
+.score b{font-family:var(--f-display);font-size:1.5rem;color:var(--accent)}
+.reset{
+  border:1px solid var(--line);background:var(--surface);border-radius:100px;padding:8px 16px;
+  font-family:var(--f-mono);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--ink-2);cursor:pointer
+}
+.reset:hover{border-color:var(--accent);color:var(--accent)}
+
+/* ---------- exam box ---------- */
+.exam{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.ex{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px}
+.ex h4{margin:0 0 8px;font-size:1rem;font-weight:600;color:var(--ink)}
+.ex p{margin:0;font-size:.92rem;color:var(--ink-2)}
+
+/* ---------- footer ---------- */
+footer{padding:56px 0 70px;border-top:1px solid var(--line);margin-top:20px}
+.foot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;color:var(--ink-3);font-size:.86rem}
+.foot b{color:var(--ink-2);font-weight:600}
+
+/* ---------- reveal ---------- */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.3,1),transform .7s cubic-bezier(.2,.7,.3,1)}
+.rv.in{opacity:1;transform:none}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important}
+  .rv{opacity:1;transform:none}
+  html{scroll-behavior:auto}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .hero{padding:112px 0 40px}
+  section{padding:52px 0}
+  .sec-head{gap:14px}
+  .fc{height:200px}
+  .hero-arch{opacity:.28;width:64vw;right:-70px}
+}
+
+.zig{position:relative;margin:36px 0 0;padding-left:34px}
+.zig::before{content:"";position:absolute;left:10px;top:12px;bottom:12px;width:1px;background:var(--line)}
+.chap{position:relative;padding:0 0 30px}
+.chap::before{content:"";position:absolute;left:-29px;top:14px;width:11px;height:11px;border-radius:50%;
+  background:var(--bg);border:2px solid var(--accent)}
+.chap .yr{font-family:var(--f-mono);font-size:.68rem;letter-spacing:.14em;color:var(--accent)}
+.chap h3{font-family:var(--f-display);font-size:clamp(1.15rem,2.6vw,1.4rem);margin:7px 0 9px;font-weight:400;line-height:1.25}
+.chap p{margin:0;color:var(--ink-2);font-size:.98rem;max-width:64ch}
+.chap .tag{display:inline-block;margin-top:11px;font-family:var(--f-mono);font-size:.61rem;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--ink-3);border:1px solid var(--line);border-radius:100px;padding:4px 11px}
+.pt{display:grid;grid-template-columns:86px 1fr;border:1px solid var(--line);border-radius:16px;overflow:hidden;
+  background:var(--surface);box-shadow:var(--shadow);margin:0 0 18px}
+.sw{display:flex;flex-direction:column}
+.sw i{flex:1;display:block;min-height:34px}
+.pt-body{padding:20px 22px;min-width:0}
+.pt-body h3{font-family:var(--f-display);font-size:1.22rem;margin:0 0 3px;font-weight:400;line-height:1.25}
+.pt-body .who{font-family:var(--f-mono);font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.kv{display:grid;grid-template-columns:104px 1fr;gap:5px 14px;margin:14px 0 0;font-size:.94rem}
+.kv dt{font-family:var(--f-mono);font-size:.6rem;letter-spacing:.11em;text-transform:uppercase;color:var(--ink-3);padding-top:5px}
+.kv dd{margin:0;color:var(--ink-2)}
+@media (max-width:600px){
+  .pt{grid-template-columns:44px 1fr}
+  .kv{grid-template-columns:1fr;gap:2px}
+  .kv dt{padding-top:8px}
+}
+</style>
+</head>
+<body>
+<div class="prog"><i></i></div>
+<div class="topbar">
+  <div class="wrap">
+    <div class="brand"><i></i><b>चित्रकला · अध्याय 4</b></div>
+    <nav class="navlinks"><a href="#kahani">कहानी</a><a href="#paintings">दो चित्र</a><a href="#sultanat">सल्तनतें</a><a href="#pehchan">पहचान</a><a href="#features">विशेषताएँ</a><a href="#timeline">कालक्रम</a><a href="#cards">फ्लैशकार्ड</a><a href="#quiz">क्विज़</a><a href="#exam">परीक्षा</a></nav>
+  </div>
+</div>
+
+<header class="hero">
+  <svg class="hero-arch" viewBox="0 0 420 520" aria-hidden="true">
+    <path class="fill" d="M210 40c92 0 168 62 168 150v290H42V190C42 102 118 40 210 40z"/>
+    <path class="draw" d="M210 40c92 0 168 62 168 150v290H42V190C42 102 118 40 210 40z"/>
+    <path class="draw" d="M210 78c72 0 130 50 130 120v282H80V198C80 128 138 78 210 78z"/>
+    <circle class="draw" cx="210" cy="150" r="34"/>
+    <circle class="draw" cx="210" cy="150" r="18"/>
+    <path class="draw" d="M210 300c0-38 26-58 26-88M210 300c0-38-26-58-26-88M210 300v90"/>
+  </svg>
+  <div class="wrap">
+    <div class="kicker mono"><span></span>कक्षा 12 · चित्रकला · इकाई 1</div>
+    <h1 class="hero-t">दक्कनी लघु चित्रकला की कहानी</h1>
+    <p class="hero-sub">पाँच सल्तनतें, एक पठार, और सोने-बैंगनी रंगों की एक अलग ही दुनिया। यहाँ दोनों निर्धारित चित्रों के <b>चित्रकार अज्ञात</b> हैं — क्योंकि यहाँ पहचान नाम में नहीं, शैली और भाव में है।</p>
+    <div class="hero-meta"><span class="pill">5 सल्तनतें</span><span class="pill">2 चित्र</span><span class="pill">1512–1680 का दशक</span><span class="pill">थ्योरी 15 अंक</span></div>
+    <div class="type" data-lines="[&quot;1512। गोलकोंडा स्वतंत्र हुआ — और दक्कन का सबसे धनी दरबार बन गया।&quot;, &quot;यहाँ फ़ारसी नफ़ासत, तुर्की ठाठ और दक्कनी रंग मिले — और चित्रों में सोना, बैंगनी और फ़िरोज़ी छा गए।&quot;]"></div>
+    <div class="scroll-cue"><i></i><b class="mono">स्क्रॉल कीजिए — कहानी शुरू होती है</b></div>
+  </div>
+</header>
+
+<section id="kahani">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="sec-num">00</span><h2 class="sec-t">पहले यह समझिए: दक्कन एक दरबार नहीं था</h2></div>
+    <p class="lead rv">दक्कन कोई एक शैली नहीं — <b>पाँच स्वतंत्र सल्तनतों</b> का समूह था, हर एक का अपना रंग और मिज़ाज। इसीलिए यहाँ कोई एक ‘उपशैली’ नहीं, पाँच अलग दरबार मिलते हैं।</p>
+    <div class="beats"><div class="beat rv"><h4>भूगोल</h4><p>दक्कन का पठार — अहमदनगर, बीजापुर, गोलकोंडा, बीदर और बरार। हर राज्य व्यापार से धनी, हर दरबार कला का आश्रय।</p></div><div class="beat rv"><h4>तीन स्रोत</h4><p>फ़ारसी (सफ़वी) नफ़ासत + तुर्की प्रभाव + स्थानीय दक्कनी वेशभूषा और रंग।</p></div><div class="beat rv"><h4>सामग्री</h4><p>वही वसली, खनिज रंग, सोना-चाँदी और महीन ब्रुश — तकनीक एक, भाव अलग।</p></div><div class="beat rv"><h4>विषय</h4><p>रागमाला, नायिका, सूफ़ी संत और शिष्य, दरबारी चित्र, शिकार, संगीत और साहित्य।</p></div><div class="beat rv"><h4>सबसे बड़ी पहचान</h4><p>ऊँचा क्षितिज, सुनहरा-नीला आकाश, बैंगनी का उन्मुक्त प्रयोग — यहाँ तक कि नीले रंग के पशु भी।</p></div><div class="beat rv"><h4>विरासत</h4><p>1686-87 में मुगल विजय के बाद दरबारी दौर खत्म, पर प्रभाव हैदराबाद और तंजावुर तक 19वीं सदी तक चला।</p></div></div>
+    <div class="rule"></div>
+    <div class="sec-head rv"><span class="sec-num">01</span><h2 class="sec-t">पाँच सल्तनतें, सात मोड़<small>दक्कन की कहानी तीन शताब्दियों में चलती है — सल्तनतों का उदय, चित्रकला का स्वर्णयुग, और मुगल विजय के बाद प्रांतीय रूप।</small></h2></div>
+    <div class="zig"><div class="chap rv"><span class="yr">1512 · गोलकोंडा</span><h3>सबसे धनी राज्य</h3><p>गोलकोंडा स्वतंत्र हुआ और व्यापार, हीरे और वस्त्र से दक्कन का सबसे धनी केंद्र बना। यहीं सबसे ज़्यादा सोना चित्रों में उतरा।</p><span class="tag">कुतुब शाही</span></div><div class="chap rv"><span class="yr">1553–65 · अहमदनगर</span><h3>सबसे प्रारंभिक केंद्र</h3><p>हुसैन निज़ाम शाह प्रथम के समय ‘तारीफ़-ए-हुसैन शाही’ बनी। यहाँ की पहचान — चोली के साथ चोटी और फुंदने, दक्षिणी वेशभूषा और तीव्र रंग।</p><span class="tag">निज़ाम शाही · तारीफ़-ए-हुसैन शाही</span></div><div class="chap rv"><span class="yr">1558–80 · बीजापुर</span><h3>आश्रय का दरबार</h3><p>अली आदिल शाह प्रथम के समय बीजापुर चित्रकला का बड़ा केंद्र बना — लंबी-पतली स्त्रियाँ, साहसिक रंग और गहरा नीला आकाश।</p><span class="tag">आदिल शाही</span></div><div class="chap rv"><span class="yr">1570 · नुजूम-अल-उलूम</span><h3>876 चित्रों का विश्वकोश</h3><p>बीजापुर में ‘नुजूम-अल-उलूम’ बना — ज्योतिष, रत्न, पेड़-पौधे और जानवरों का विश्वकोश, जिसमें 876 लघु चित्र थे। यह दक्कन की सबसे बड़ी पांडुलिपि-परियोजना है।</p><span class="tag">बीजापुर</span></div><div class="chap rv"><span class="yr">1580–1627 · इब्राहिम आदिल शाह द्वितीय</span><h3>संगीत का बादशाह</h3><p>इब्राहिम ने ‘नौरस-नामा’ लिखा — भारतीय संगीत पर। उनके दरबार में रागमाला श्रृंखलाएँ बनीं; संगीत और चित्रकला एक साथ चले।</p><span class="tag">इब्राहिम आदिल शाह द्वितीय</span></div><div class="chap rv"><span class="yr">1590–1615 · गोलकोंडा</span><h3>बाग़ में कवि</h3><p>मुहम्मद कुली कुतुब शाह के दरबार में चित्र बने; मुहम्मद अली का ‘बाग़ में कवि’ इसी दौर की सुंदर कृति है — सजावटी प्रकृति और शांत कवि।</p><span class="tag">मुहम्मद अली · गोलकोंडा</span></div><div class="chap rv"><span class="yr">1686–87 · मुगल विजय</span><h3>दरबारी दौर खत्म</h3><p>मुगलों ने बीजापुर और गोलकोंडा पर विजय पाई — दरबारी चित्रण समाप्त हुआ, पर शैली प्रांतीय रूप में जीवित रही; हैदराबाद में निज़ामों तक चली।</p><span class="tag">हैदराबाद (प्रांतीय)</span></div></div>
+  </div>
+</section>
+
+<section id="paintings">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="sec-num">02</span><h2 class="sec-t">दो चित्र — दोनों अज्ञात चित्रकार के<small>दोनों चित्रों के चित्रकार अज्ञात हैं — और यही इस शैली की खास बात है: पहचान नाम में नहीं, शैली और भाव में है।</small></h2></div>
+    <article class="pt rv">
+          <div class="sw" aria-hidden="true"><i style="background:#2f6b4a"></i><i style="background:#c9721f"></i><i style="background:#2b3f63"></i></div>
+          <div class="pt-body">
+            <span class="who">अज्ञात चित्रकार · हैदराबाद · प्रांतीय दौर</span>
+            <h3>हज़रत अमीर खुसरो और निज़ामुद्दीन औलिया</h3>
+            <dl class="kv">
+              <dt>दिखता क्या है</dt><dd>छत पर बिछे नारंगी कालीन पर सूफ़ी संत निज़ामुद्दीन औलिया बैठे हैं, और सामने उनके शिष्य अमीर खुसरो सारंगी बजा रहे हैं — संगीत और भक्ति का संवाद।</dd>
+              <dt>संयोजन</dt><dd>दो आकृतियाँ आमने-सामने, बीच में वाद्य; पीछे खुला आकाश और नीचे बाग़; संत के सिर पर प्रभामंडल — दृष्टि सीधे उन पर जाती है।</dd>
+              <dt>सौंदर्य</dt><dd>सरल, लोकप्रिय और कथात्मक शैली — दरबारी परिष्कार कम, आत्मीयता अधिक; संत का हरा वस्त्र पवित्रता और नारंगी कालीन गर्म आत्मीयता का संकेत।</dd>
+              <dt>मूल्य</dt><dd>गुरु-शिष्य का सम्मान, संगीत की भक्ति और धार्मिक सद्भाव।</dd>
+            </dl>
+          </div>
+        </article><article class="pt rv">
+          <div class="sw" aria-hidden="true"><i style="background:#4d7a4a"></i><i style="background:#b8322a"></i><i style="background:#2b3f63"></i></div>
+          <div class="pt-body">
+            <span class="who">अज्ञात चित्रकार · गोलकोंडा</span>
+            <h3>चाँद बीबी चौगान खेलती हुई</h3>
+            <dl class="kv">
+              <dt>दिखता क्या है</dt><dd>चाँद बीबी और उनकी तीन सहेलियाँ घोड़ों पर चौगान (पोलो) खेल रही हैं; नीचे एक निर्देशक खेल संभाल रही है, और सामने सरोवर में अर्धवृत्त में बैठे सफेद पक्षी।</dd>
+              <dt>संयोजन</dt><dd>चार स्त्रियाँ चार अलग रंग के घोड़ों पर; सपाट हरा मैदान, ऊँचा क्षितिज, पीछे किला और वृक्षों की पंक्ति, ऊपर गहरा नीला आकाश।</dd>
+              <dt>सौंदर्य</dt><dd>फ़ारसी-दक्कनी सजावट — घोड़ों की सजावट और लगाम, घाघरा-चोली, शिरोभूषण, सजावटी सरोवर; हरा मैदान और नीला आकाश खेल के उत्साह को संतुलित करते हैं।</dd>
+              <dt>मूल्य</dt><dd>स्त्री-साहस और नेतृत्व, खेल-भावना और सामूहिक ऊर्जा।</dd>
+            </dl>
+          </div>
+        </article>
+  </div>
+</section>
+
+<section id="upshaili">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="sec-num">03</span><h2 class="sec-t">पाँच सल्तनतें — किसकी पहचान क्या</h2></div>
+    <p class="lead rv">दक्कन कोई एक दरबार नहीं, पाँच स्वतंत्र सल्तनतें थीं। यही तालिका छह अंक के उत्तर की रीढ़ है।</p>
+    <div class="tbl-wrap rv"><table><thead><tr><th>सल्तनत</th><th>राजवंश व संरक्षक</th><th>मुख्य विशेषता</th><th>प्रमुख कृतियाँ</th></tr></thead><tbody><tr><td><b>अहमदनगर</b></td><td>निज़ाम शाही · हुसैन निज़ाम शाह प्रथम (1553-65)</td><td>सबसे प्रारंभिक केंद्र · चोली के साथ चोटी-फुंदने · दक्षिणी वेशभूषा · तीव्र रंग</td><td>तारीफ़-ए-हुसैन शाही, रागमाला श्रृंखला</td></tr><tr><td><b>बीजापुर</b></td><td>आदिल शाही · अली आदिल शाह प्रथम (1558-80), इब्राहिम आदिल शाह द्वितीय (1580-1627)</td><td>लंबी-पतली स्त्रियाँ दक्षिणी वेशभूषा में · साहसिक रंग · सरल संयोजन · गहरा नीला आकाश · संगीत-साहित्य का आश्रय</td><td>नुजूम-अल-उलूम (1570), नौरस-नामा, समृद्धि का सिंहासन, योगिनी</td></tr><tr><td><b>गोलकोंडा</b></td><td>कुतुब शाही · मुहम्मद कुली कुतुब शाह, मुहम्मद कुतुब शाह (1611-26)</td><td>दक्कन का सबसे धनी · सोने के आभूषण · सुनहरा-नीला आकाश · बैंगनी का उन्मुक्त प्रयोग · नीले पशु तक</td><td>हाफ़िज़ की दीवान के लघु चित्र, बाग़ में कवि, चाँद बीबी चौगान</td></tr><tr><td><b>बीदर</b></td><td>बरीद शाही</td><td>छोटा पर महत्वपूर्ण · दरबारी और सजावटी चित्र</td><td>रागमाला और दरबारी चित्र</td></tr><tr><td><b>बरार</b></td><td>इमाद शाही</td><td>अल्पकालिक केंद्र · स्थानीय शैली</td><td>कुछ दरबारी चित्र</td></tr><tr><td><b>हैदराबाद (प्रांतीय)</b></td><td>कुतुब शाही के बाद, निज़ामों तक</td><td>सरल, लोकप्रिय और कथात्मक · दरबारी परिष्कार कम</td><td>हज़रत अमीर खुसरो और निज़ामुद्दीन औलिया</td></tr></tbody></table></div>
+  </div>
+</section>
+
+<section id="pehchan">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="sec-num">04</span><h2 class="sec-t">एक नज़र में पहचान — ‘यह किस दरबार का है?’</h2></div>
+    <p class="lead rv">क्लू पढ़िए, सल्तनत खुद सामने आ जाएगी। परीक्षा में यही सबसे तेज़ तरीका है।</p>
+    <div class="tbl-wrap rv"><table><thead><tr><th>अगर चित्र में दिखे…</th><th>तो केंद्र है</th></tr></thead><tbody><tr><td>चोली के साथ चोटी और फुंदने, दक्षिणी वेशभूषा, बहुत तीव्र रंग</td><td><b>अहमदनगर</b></td></tr><tr><td>लंबी-पतली स्त्रियाँ, साहसिक रंग, गहरा नीला आकाश, संगीत का भाव</td><td><b>बीजापुर</b></td></tr><tr><td>सोने के आभूषण, सुनहरा-नीला आकाश, बैंगनी, नीले रंग के पशु</td><td><b>गोलकोंडा</b></td></tr><tr><td>छोटा परिष्कृत दरबारी या सजावटी चित्र</td><td><b>बीदर</b></td></tr><tr><td>स्थानीय अंदाज़, थोड़े ही चित्र</td><td><b>बरार</b></td></tr><tr><td>छत पर संत और शिष्य, संगीत, सरल कथात्मक शैली</td><td><b>हैदराबाद (प्रांतीय)</b></td></tr><tr><td>चार स्त्रियाँ घोड़ों पर, नीचे निर्देशक, सामने सरोवर और पक्षी</td><td><b>गोलकोंडा</b></td></tr></tbody></table></div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="sec-num">05</span><h2 class="sec-t">शैली की सात पहचान<small>ये सात बिंदु 3 अंक और 6 अंक — दोनों उत्तरों का ढाँचा बन जाते हैं।</small></h2></div>
+    <ul class="feats rv"><li><b>रंग-प्रधान</b> — तीव्र रंग, सोना, बैंगनी और फ़िरोज़ी; रंग यहाँ विलास का हिस्सा है।</li><li><b>ऊँचा क्षितिज</b> — ज़मीन कम, आकाश भरपूर; अक्सर सुनहरा या गहरा नीला।</li><li><b>लंबी, पतली आकृतियाँ</b> — दक्षिण भारतीय वेशभूषा और भारी सोने के आभूषण।</li><li><b>घना, सजावटी संयोजन</b> — फूल-पौधे, जलाशय, हंस और जल-पक्षी, घोड़े और हाथी।</li><li><b>इस्लामी वास्तुकला</b> — गुंबद, मेहराब, मीनारें और सजावटी झरोखे।</li><li><b>सूफ़ी और संगीत के विषय</b> — संत-शिष्य, रागमाला, संगीत-सभा।</li><li><b>प्रकृति प्रतीकात्मक</b> — फल-फूल समृद्धि, पक्षी शांति, घोड़े राजसी शक्ति के प्रतीक।</li></ul>
+  </div>
+</section>
+
+<section id="timeline">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="sec-num">06</span><h2 class="sec-t">कालक्रम — दस तिथियाँ</h2></div>
+    <p class="lead rv">तिथियाँ कहानी की रीढ़ हैं। इस क्रम में याद कीजिए: कौन पहले, कौन बाद में।</p>
+    <div class="tl"><div class="tl-item rv"><time>1512</time><p><b>गोलकोंडा</b> स्वतंत्र; आगे दक्कन का सबसे धनी राज्य।</p></div><div class="tl-item rv"><time>1553–1565</time><p><b>अहमदनगर</b> — हुसैन निज़ाम शाह प्रथम; तारीफ़-ए-हुसैन शाही।</p></div><div class="tl-item rv"><time>1558–1580</time><p><b>बीजापुर</b> — अली आदिल शाह प्रथम का आश्रय।</p></div><div class="tl-item rv"><time>1570</time><p><b>नुजूम-अल-उलूम</b> — 876 लघु चित्रों वाला विश्वकोश।</p></div><div class="tl-item rv"><time>1580–1627</time><p><b>इब्राहिम आदिल शाह द्वितीय</b> — नौरस-नामा, रागमाला।</p></div><div class="tl-item rv"><time>लगभग 1590</time><p><b>बीजापुर रागमाला</b> श्रृंखला।</p></div><div class="tl-item rv"><time>1590–1611</time><p><b>गोलकोंडा</b> — मुहम्मद कुली कुतुब शाह के दरबारी चित्र।</p></div><div class="tl-item rv"><time>1605–1615</time><p><b>मुहम्मद अली</b> — ‘बाग़ में कवि’, गोलकोंडा।</p></div><div class="tl-item rv"><time>1611–1626</time><p><b>मुहम्मद कुतुब शाह</b> का व्यक्ति-चित्र; मुगल प्रभाव की झलक।</p></div><div class="tl-item rv"><time>1686–87</time><p><b>मुगल विजय</b> — दरबारी दौर समाप्त, प्रांतीय दौर शुरू।</p></div></div>
+  </div>
+</section>
+
+<section id="cards">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="sec-num">07</span><h2 class="sec-t">फ्लैशकार्ड — क्लिक कीजिए, पलटिए</h2></div>
+    <p class="lead rv">बारह कार्ड, बारह सबसे ज़्यादा पूछे जाने वाले तथ्य। पहले खुद सोचिए, फिर पलटकर जाँचिए।</p>
+    <div class="deck">
+      <button class="fc rv" aria-pressed="false" type="button" aria-label="दक्कनी शैली का मुख्य काल?">
+        <span class="fc-in">
+          <span class="fc-f">
+            <span class="q">दक्कनी शैली का मुख्य काल?</span>
+            <span class="hint">पलटने के लिए क्लिक कीजिये</span>
+            <span class="fc-num">01</span>
+          </span>
+          <span class="fc-b"><span class="a"><b>16वीं सदी के अंत से 1680 का दशक</b>; प्रभाव 19वीं सदी तक चला।</span><span class="tag">उत्तर</span></span>
+        </span>
+      </button>
+      <button class="fc rv" aria-pressed="false" type="button" aria-label="दक्कन की पाँच सल्तनतें कौन-सी थीं?">
+        <span class="fc-in">
+          <span class="fc-f">
+            <span class="q">दक्कन की पाँच सल्तनतें कौन-सी थीं?</span>
+            <span class="hint">पलटने के लिए क्लिक कीजिये</span>
+            <span class="fc-num">02</span>
+          </span>
+          <span class="fc-b"><span class="a"><b>अहमदनगर, बीजापुर, गोलकोंडा, बीदर और बरार</b>।</span><span class="tag">उत्तर</span></span>
+        </span>
+      </button>
+      <button class="fc rv" aria-pressed="false" type="button" aria-label="बीजापुर का राजवंश?">
+        <span class="fc-in">
+          <span class="fc-f">
+            <span class="q">बीजापुर का राजवंश?</span>
+            <span class="hint">पलटने के लिए क्लिक कीजिये</span>
+            <span class="fc-num">03</span>
+          </span>
+          <span class="fc-b"><span class="a"><b>आदिल शाही</b> — अली आदिल शाह प्रथम, इब्राहिम आदिल शाह द्वितीय।</span><span class="tag">उत्तर</span></span>
+        </span>
+      </button>
+      <button class="fc rv" aria-pressed="false" type="button" aria-label="गोलकोंडा का राजवंश?">
+        <span class="fc-in">
+          <span class="fc-f">
+            <span class="q">गोलकोंडा का राजवंश?</span>
+            <span class="hint">पलटने के लिए क्लिक कीजिये</span>
+            <span class="fc-num">04</span>
+          </span>
+          <span class="fc-b"><span class="a"><b>कुतुब शाही</b> — मुहम्मद कुली कुतुब शाह।</span><span class="tag">उत्तर</span></span>
+        </span>
+      </button>
+      <button class="fc rv" aria-pressed="false" type="button" aria-label="‘नुजूम-अल-उलूम’ क्या है?">
+        <span class="fc-in">
+          <span class="fc-f">
+            <span class="q">‘नुजूम-अल-उलूम’ क्या है?</span>
+            <span class="hint">पलटने के लिए क्लिक कीजिये</span>
+            <span class="fc-num">05</span>
+          </span>
+          <span class="fc-b"><span class="a">बीजापुर का <b>विश्वकोश (1570)</b> — जिसमें <b>876 लघु चित्र</b> हैं।</span><span class="tag">उत्तर</span></span>
+        </span>
+      </button>
+      <button class="fc rv" aria-pressed="false" type="button" aria-label="‘नौरस-नामा’ किसने लिखा?">
+        <span class="fc-in">
+          <span class="fc-f">
+            <span class="q">‘नौरस-नामा’ किसने लिखा?</span>
+            <span class="hint">पलटने के लिए क्लिक कीजिये</span>
+            <span class="fc-num">06</span>
+          </span>
+          <span class="fc-b"><span class="a"><b>इब्राहिम आदिल शाह द्वितीय</b> — भारतीय संगीत पर।</span><span class="tag">उत्तर</span></span>
+        </span>
+      </button>
+      <button class="fc rv" aria-pressed="false" type="button" aria-label="‘हज़रत अमीर खुसरो और निज़ामुद्दीन औलिया’ किस उपशैली का चित्र है?">
+        <span class="fc-in">
+          <span class="fc-f">
+            <span class="q">‘हज़रत अमीर खुसरो और निज़ामुद्दीन औलिया’ किस उपशैली का चित्र है?</span>
+            <span class="hint">पलटने के लिए क्लिक कीजिये</span>
+            <span class="fc-num">07</span>
+          </span>
+          <span class="fc-b"><span class="a"><b>हैदराबाद</b> — चित्रकार अज्ञात।</span><span class="tag">उत्तर</span></span>
+        </span>
+      </button>
+      <button class="fc rv" aria-pressed="false" type="button" aria-label="‘चाँद बीबी चौगान खेलती हुई’ किस उपशैली का?">
+        <span class="fc-in">
+          <span class="fc-f">
+            <span class="q">‘चाँद बीबी चौगान खेलती हुई’ किस उपशैली का?</span>
+            <span class="hint">पलटने के लिए क्लिक कीजिये</span>
+            <span class="fc-num">08</span>
+          </span>
+          <span class="fc-b"><span class="a"><b>गोलकोंडा</b> — चित्रकार अज्ञात।</span><span class="tag">उत्तर</span></span>
+        </span>
+      </button>
+      <button class="fc rv" aria-pressed="false" type="button" aria-label="उस चित्र में कितनी स्त्रियाँ घोड़ों पर हैं?">
+        <span class="fc-in">
+          <span class="fc-f">
+            <span class="q">उस चित्र में कितनी स्त्रियाँ घोड़ों पर हैं?</span>
+            <span class="hint">पलटने के लिए क्लिक कीजिये</span>
+            <span class="fc-num">09</span>
+          </span>
+          <span class="fc-b"><span class="a"><b>चार</b> — और नीचे एक निर्देशक खेल संभालती है।</span><span class="tag">उत्तर</span></span>
+        </span>
+      </button>
+      <button class="fc rv" aria-pressed="false" type="button" aria-label="दक्कन में आकाश और क्षितिज कैसे होते हैं?">
+        <span class="fc-in">
+          <span class="fc-f">
+            <span class="q">दक्कन में आकाश और क्षितिज कैसे होते हैं?</span>
+            <span class="hint">पलटने के लिए क्लिक कीजिये</span>
+            <span class="fc-num">10</span>
+          </span>
+          <span class="fc-b"><span class="a"><b>ऊँचा क्षितिज</b>, सुनहरा या गहरा नीला आकाश।</span><span class="tag">उत्तर</span></span>
+        </span>
+      </button>
+      <button class="fc rv" aria-pressed="false" type="button" aria-label="दक्कन में बैंगनी का क्या स्थान है?">
+        <span class="fc-in">
+          <span class="fc-f">
+            <span class="q">दक्कन में बैंगनी का क्या स्थान है?</span>
+            <span class="hint">पलटने के लिए क्लिक कीजिये</span>
+            <span class="fc-num">11</span>
+          </span>
+          <span class="fc-b"><span class="a"><b>उन्मुक्त प्रयोग</b> — यहाँ तक कि नीले रंग के पशु भी चित्रित होते हैं।</span><span class="tag">उत्तर</span></span>
+        </span>
+      </button>
+      <button class="fc rv" aria-pressed="false" type="button" aria-label="दक्कन और मुगल में मूल अंतर?">
+        <span class="fc-in">
+          <span class="fc-f">
+            <span class="q">दक्कन और मुगल में मूल अंतर?</span>
+            <span class="hint">पलटने के लिए क्लिक कीजिये</span>
+            <span class="fc-num">12</span>
+          </span>
+          <span class="fc-b"><span class="a">दक्कन <b>रंग-प्रधान, सजावटी, रोमानी</b>; मुगल <b>यथार्थ-प्रधान, दरबारी, संयमित</b>।</span><span class="tag">उत्तर</span></span>
+        </span>
+      </button></div>
+  </div>
+</section>
+
+<section id="quiz">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="sec-num">08</span><h2 class="sec-t">दस सवाल — खुद को जाँचिए</h2></div>
+    <p class="lead rv">हर सवाल पर एक विकल्प चुनिए। सही उत्तर हरा हो जाएगा और नीचे कारण दिखेगा।</p>
+    <div class="quiz">
+      <div class="q rv" data-a="A">
+        <p>1. दक्कनी शैली का मुख्य काल क्या है?</p>
+        <div class="opts"><button class="opt" type="button" data-k="A"><span class="k">A</span><span>16वीं सदी के अंत से 1680 का दशक</span></button><button class="opt" type="button" data-k="B"><span class="k">B</span><span>12वीं से 14वीं सदी</span></button><button class="opt" type="button" data-k="C"><span class="k">C</span><span>8वीं से 10वीं सदी</span></button><button class="opt" type="button" data-k="D"><span class="k">D</span><span>20वीं सदी</span></button></div>
+        <p class="why"><b>कारण</b> मुगल विजय (1686-87) के बाद दरबारी चित्रण समाप्त हुआ, पर प्रभाव 19वीं सदी तक रहा।</p>
+      </div>
+      <div class="q rv" data-a="B">
+        <p>2. दक्कन की सबसे प्रारंभिक चित्रकला-केंद्र कौन था?</p>
+        <div class="opts"><button class="opt" type="button" data-k="A"><span class="k">A</span><span>बीजापुर</span></button><button class="opt" type="button" data-k="B"><span class="k">B</span><span>अहमदनगर</span></button><button class="opt" type="button" data-k="C"><span class="k">C</span><span>गोलकोंडा</span></button><button class="opt" type="button" data-k="D"><span class="k">D</span><span>बीदर</span></button></div>
+        <p class="why"><b>कारण</b> अहमदनगर — हुसैन निज़ाम शाह प्रथम के समय तारीफ़-ए-हुसैन शाही बनी।</p>
+      </div>
+      <div class="q rv" data-a="A">
+        <p>3. बीजापुर का राजवंश कौन-सा था?</p>
+        <div class="opts"><button class="opt" type="button" data-k="A"><span class="k">A</span><span>आदिल शाही</span></button><button class="opt" type="button" data-k="B"><span class="k">B</span><span>कुतुब शाही</span></button><button class="opt" type="button" data-k="C"><span class="k">C</span><span>निज़ाम शाही</span></button><button class="opt" type="button" data-k="D"><span class="k">D</span><span>बरीद शाही</span></button></div>
+        <p class="why"><b>कारण</b> आदिल शाही — अली आदिल शाह प्रथम और इब्राहिम आदिल शाह द्वितीय।</p>
+      </div>
+      <div class="q rv" data-a="C">
+        <p>4. ‘नुजूम-अल-उलूम’ में कितने लघु चित्र हैं?</p>
+        <div class="opts"><button class="opt" type="button" data-k="A"><span class="k">A</span><span>76</span></button><button class="opt" type="button" data-k="B"><span class="k">B</span><span>176</span></button><button class="opt" type="button" data-k="C"><span class="k">C</span><span>876</span></button><button class="opt" type="button" data-k="D"><span class="k">D</span><span>1876</span></button></div>
+        <p class="why"><b>कारण</b> 876 लघु चित्र — 1570 में बीजापुर में बना विश्वकोश।</p>
+      </div>
+      <div class="q rv" data-a="B">
+        <p>5. ‘नौरस-नामा’ का विषय क्या है?</p>
+        <div class="opts"><button class="opt" type="button" data-k="A"><span class="k">A</span><span>ज्योतिष</span></button><button class="opt" type="button" data-k="B"><span class="k">B</span><span>भारतीय संगीत</span></button><button class="opt" type="button" data-k="C"><span class="k">C</span><span>शिकार</span></button><button class="opt" type="button" data-k="D"><span class="k">D</span><span>वास्तुकला</span></button></div>
+        <p class="why"><b>कारण</b> इब्राहिम आदिल शाह द्वितीय ने भारतीय संगीत पर यह ग्रंथ लिखा — संगीत और चित्रकला साथ चले।</p>
+      </div>
+      <div class="q rv" data-a="B">
+        <p>6. ‘हज़रत अमीर खुसरो और निज़ामुद्दीन औलिया’ में खुसरो क्या बजा रहे हैं?</p>
+        <div class="opts"><button class="opt" type="button" data-k="A"><span class="k">A</span><span>वीणा</span></button><button class="opt" type="button" data-k="B"><span class="k">B</span><span>सारंगी</span></button><button class="opt" type="button" data-k="C"><span class="k">C</span><span>बाँसुरी</span></button><button class="opt" type="button" data-k="D"><span class="k">D</span><span>मृदंग</span></button></div>
+        <p class="why"><b>कारण</b> सारंगी — छत पर नारंगी कालीन, संत के सिर पर प्रभामंडल।</p>
+      </div>
+      <div class="q rv" data-a="B">
+        <p>7. ‘चाँद बीबी चौगान खेलती हुई’ किस केंद्र का चित्र है?</p>
+        <div class="opts"><button class="opt" type="button" data-k="A"><span class="k">A</span><span>हैदराबाद</span></button><button class="opt" type="button" data-k="B"><span class="k">B</span><span>गोलकोंडा</span></button><button class="opt" type="button" data-k="C"><span class="k">C</span><span>बीजापुर</span></button><button class="opt" type="button" data-k="D"><span class="k">D</span><span>अहमदनगर</span></button></div>
+        <p class="why"><b>कारण</b> गोलकोंडा — चार स्त्रियाँ घोड़ों पर, नीचे निर्देशक, सामने सरोवर और पक्षी।</p>
+      </div>
+      <div class="q rv" data-a="B">
+        <p>8. दक्कन के चित्रों में क्षितिज कैसा होता है?</p>
+        <div class="opts"><button class="opt" type="button" data-k="A"><span class="k">A</span><span>नीचा, आकाश कम</span></button><button class="opt" type="button" data-k="B"><span class="k">B</span><span>ऊँचा, आकाश भरपूर</span></button><button class="opt" type="button" data-k="C"><span class="k">C</span><span>कोई क्षितिज नहीं</span></button><button class="opt" type="button" data-k="D"><span class="k">D</span><span>केवल काला</span></button></div>
+        <p class="why"><b>कारण</b> ऊँचा क्षितिज और सुनहरा या गहरा नीला आकाश — इससे वैभव और विस्तार का भाव बनता है।</p>
+      </div>
+      <div class="q rv" data-a="B">
+        <p>9. दक्कनी और मुगल शैली में मूल अंतर क्या है?</p>
+        <div class="opts"><button class="opt" type="button" data-k="A"><span class="k">A</span><span>दोनों एक जैसी हैं</span></button><button class="opt" type="button" data-k="B"><span class="k">B</span><span>दक्कन रंग-प्रधान-सजावटी, मुगल यथार्थ-प्रधान</span></button><button class="opt" type="button" data-k="C"><span class="k">C</span><span>दक्कन में कोई चेहरा नहीं</span></button><button class="opt" type="button" data-k="D"><span class="k">D</span><span>मुगल में कोई रंग नहीं</span></button></div>
+        <p class="why"><b>कारण</b> दक्कन रंग, सजावट और रोमानी भाव पर टिका है; मुगल हूबहू व्यक्ति-चित्र, परिप्रेक्ष्य और संयम पर।</p>
+      </div>
+      <div class="q rv" data-a="B">
+        <p>10. मुगल विजय के बाद दक्कनी शैली कहाँ जीवित रही?</p>
+        <div class="opts"><button class="opt" type="button" data-k="A"><span class="k">A</span><span>केवल दिल्ली</span></button><button class="opt" type="button" data-k="B"><span class="k">B</span><span>हैदराबाद और प्रांतीय दरबारों में</span></button><button class="opt" type="button" data-k="C"><span class="k">C</span><span>केवल लाहौर</span></button><button class="opt" type="button" data-k="D"><span class="k">D</span><span>केवल गोवा</span></button></div>
+        <p class="why"><b>कारण</b> हैदराबाद में निज़ामों तक — सरल, लोकप्रिय और कथात्मक रूप में; वहीं का ‘खुसरो-औलिया’ चित्र इसी दौर का है।</p>
+      </div></div>
+    <div class="score">
+      <div><span class="mono" style="color:var(--ink-3)">स्कोर</span> <b id="score-v">0 / 10</b></div>
+      <button class="reset" type="button">दोबारा</button>
+    </div>
+  </div>
+</section>
+
+<section id="exam">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="sec-num">09</span><h2 class="sec-t">परीक्षा की नज़र से</h2></div>
+    <p class="lead rv">इकाई 1 में 15 अंक हैं; दक्कन से लगभग हर वर्ष 2–6 अंक का प्रश्न आता है।</p>
+    <div class="exam"><div class="ex rv"><h4>1–2 अंक</h4><p>चित्र, उपशैली और ‘चित्रकार अज्ञात’ — तीन तथ्य याद रखें।</p></div><div class="ex rv"><h4>3 अंक</h4><p>किसी सल्तनत की दो-तीन विशेषताएँ — जैसे बीजापुर = लंबी आकृतियाँ, गहरा नीला आकाश।</p></div><div class="ex rv"><h4>4 अंक</h4><p>एक चित्र का विषय और संयोजन — ठोस विवरण (चार घोड़े, नीचे निर्देशक, सरोवर में पक्षी)।</p></div><div class="ex rv"><h4>6 अंक</h4><p>पाँच सल्तनतें + विशेषताएँ + दो उदाहरण — शीर्षक-वार लिखें।</p></div><div class="ex rv"><h4>तुलना</h4><p>दक्कनी बनाम मुगल — रंग बनाम यथार्थ, सजावट बनाम संयम, ऊँचा बनाम नीचा क्षितिज।</p></div><div class="ex rv"><h4>आखिरी रात</h4><p>दो सूचियाँ — दो चित्र-उपशैली, और पाँच सल्तनतों की एक-एक पहचान।</p></div></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <div><b>अध्याय 4 · दक्कनी लघु चित्रकला शैली</b><br>आधार: आपका भेजा हुआ अध्याय (chapter-04.pdf) — दोनों चित्र, पाँच सल्तनतें, कालक्रम और शैली-विशेषताएँ वहीं से लिए गए हैं। पेज पढ़ने के लिए है, रटने के लिए नहीं।</div>
+    <div class="mono" style="text-align:right">कक्षा 12 चित्रकला · CBSE 049 · UP बोर्ड · RBSE</div>
+  </div>
+</footer>
+<script>
+(function(){
+  var bar=document.querySelector('.prog i'), top=document.querySelector('.topbar');
+  function onScroll(){
+    var h=document.documentElement, sc=h.scrollTop||document.body.scrollTop;
+    var max=h.scrollHeight-h.clientHeight;
+    bar.style.width=(max>0?(sc/max*100):0)+'%';
+    top.classList.toggle('on', sc>20);
+  }
+  addEventListener('scroll',onScroll,{passive:true}); onScroll();
+
+  // reveal
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  },{rootMargin:'0px 0px -8% 0px',threshold:.08});
+  document.querySelectorAll('.rv').forEach(function(el,i){
+    el.style.transitionDelay=(Math.min(i%6,5)*60)+'ms'; io.observe(el);
+  });
+
+  // active nav
+  var links=[].slice.call(document.querySelectorAll('.navlinks a'));
+  var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'));}).filter(Boolean);
+  var navio=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting){
+        links.forEach(function(l){ l.classList.toggle('active', l.getAttribute('href')==='#'+e.target.id); });
+      }
+    });
+  },{rootMargin:'-45% 0px -50% 0px'});
+  secs.forEach(function(s){navio.observe(s);});
+
+  // typewriter
+  var tEl=document.querySelector('.type');
+  if(tEl){
+    var lines;try{lines=JSON.parse(tEl.getAttribute('data-lines'));}catch(e){lines=[tEl.textContent||'']}
+    var li=0, ci=0, out=document.createElement('span');
+    var cur=document.createElement('i'); cur.className='cur'; cur.setAttribute('aria-hidden','true');
+    tEl.textContent=''; tEl.appendChild(out); tEl.appendChild(cur);
+    var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(reduce){ out.textContent=lines.join(' '); cur.remove(); }
+    else{
+      (function tick(){
+        var line=lines[li];
+        if(ci<=line.length){ out.textContent=line.slice(0,ci); ci++; setTimeout(tick, 26); }
+        else if(li<lines.length-1){ setTimeout(function(){ li++; ci=0; out.textContent=''; tick(); }, 1500); }
+      })();
+    }
+  }
+
+  // flip cards
+  document.querySelectorAll('.fc').forEach(function(c){
+    c.addEventListener('click',function(){
+      var on=c.getAttribute('aria-pressed')==='true';
+      c.setAttribute('aria-pressed', on?'false':'true');
+    });
+  });
+
+  // quiz
+  var answered=0, right=0, total=document.querySelectorAll('.q').length;
+  var scoreEl=document.getElementById('score-v');
+  document.querySelectorAll('.q').forEach(function(q){
+    var correct=q.getAttribute('data-a');
+    q.querySelectorAll('.opt').forEach(function(b){
+      b.addEventListener('click',function(){
+        if(q.dataset.done) return;
+        q.dataset.done='1';
+        q.querySelectorAll('.opt').forEach(function(o){
+          o.disabled=true;
+          if(o.dataset.k===correct) o.classList.add('good');
+        });
+        if(b.dataset.k!==correct) b.classList.add('bad'); else right++;
+        answered++;
+        var w=q.querySelector('.why'); if(w) w.classList.add('on');
+        if(scoreEl) scoreEl.textContent=right+' / '+total;
+      });
+    });
+  });
+  var rs=document.querySelector('.reset');
+  if(rs) rs.addEventListener('click',function(){
+    answered=0; right=0; if(scoreEl) scoreEl.textContent='0 / '+total;
+    document.querySelectorAll('.q').forEach(function(q){
+      delete q.dataset.done;
+      q.querySelectorAll('.opt').forEach(function(o){ o.disabled=false; o.classList.remove('good','bad'); });
+      var w=q.querySelector('.why'); if(w) w.classList.remove('on');
+    });
+  });
+})();
+</script>
+</body>
+</html>

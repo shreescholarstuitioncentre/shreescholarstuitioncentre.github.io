@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>बंगाल चित्रकला शैली — कहानी की तरह नोट्स</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:ital@0;1&family=Mukta:wght@300;400;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --ink:#2a2118; --ink-2:#574636; --ink-3:#8a7862;
+  --bg:#f8f2e7; --surface:#fffdf7; --surface-2:#f3ebdc;
+  --line:rgba(42,33,24,.13); --line-2:rgba(42,33,24,.07);
+  --accent:#b4532a; --accent-d:#8c3d1d; --accent-tint:rgba(180,83,42,.09);
+  --second:#5f7a4f; --second-tint:rgba(95,122,79,.11);
+  --gold:#b8862c;
+  --shadow:0 1px 2px rgba(42,33,24,.05),0 8px 24px -12px rgba(42,33,24,.18);
+  --f-display:'Tiro Devanagari Hindi','Noto Serif Devanagari',Georgia,serif;
+  --f-body:'Mukta','Noto Sans Devanagari',-apple-system,'Segoe UI',sans-serif;
+  --f-mono:'IBM Plex Mono',ui-monospace,'Courier New',monospace;
+  --maxw:1080px;
+}
+html[data-theme="navy"]{
+  --ink:#182338; --ink-2:#48566e; --ink-3:#7e8b9f;
+  --bg:#f6f3ea; --surface:#fffdf6; --surface-2:#efe9da;
+  --line:rgba(24,35,56,.14); --line-2:rgba(24,35,56,.07);
+  --accent:#1e3a5f; --accent-d:#132842; --accent-tint:rgba(30,58,95,.08);
+  --second:#8f3a34; --second-tint:rgba(143,58,52,.10);
+  --gold:#c39b3f;
+  --shadow:0 1px 2px rgba(24,35,56,.05),0 10px 28px -14px rgba(24,35,56,.22);
+  --f-display:'Instrument Serif',Georgia,serif;
+  --f-body:'Karla',-apple-system,'Segoe UI',sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --ink:#f0e7d8; --ink-2:#c4b5a0; --ink-3:#93826d;
+    --bg:#181410; --surface:#211c17; --surface-2:#2a241d;
+    --line:rgba(240,231,216,.14); --line-2:rgba(240,231,216,.07);
+    --accent:#e08756; --accent-d:#f0a67c; --accent-tint:rgba(224,135,86,.13);
+    --second:#9dba86; --second-tint:rgba(157,186,134,.13);
+    --gold:#d8ae5c; --shadow:0 1px 2px rgba(0,0,0,.4),0 12px 30px -14px rgba(0,0,0,.7);
+  }
+  html[data-theme="navy"]{
+    --ink:#e8eef7; --ink-2:#a9b8cd; --ink-3:#7a8a9f;
+    --bg:#0f1725; --surface:#16202f; --surface-2:#1d2939;
+    --line:rgba(232,238,247,.14); --line-2:rgba(232,238,247,.07);
+    --accent:#7fa8d8; --accent-d:#a8c6ec; --accent-tint:rgba(127,168,216,.13);
+    --second:#d99a92; --second-tint:rgba(217,154,146,.12);
+    --gold:#e2c073;
+  }
+}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:var(--f-body);font-size:17px;line-height:1.72;
+  font-weight:400;letter-spacing:.005em;
+  background-image:radial-gradient(circle at 12% 8%,var(--accent-tint),transparent 42%),
+                   radial-gradient(circle at 88% 22%,var(--second-tint),transparent 40%);
+  background-repeat:no-repeat;
+}
+img,svg{max-width:100%}
+::selection{background:var(--accent);color:#fff}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+.mono{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase}
+
+/* ---------- progress + nav ---------- */
+.prog{position:fixed;inset:0 0 auto;height:3px;background:transparent;z-index:90}
+.prog i{display:block;height:100%;width:0;background:var(--accent);transition:width .12s linear}
+.topbar{
+  position:fixed;top:0;left:0;right:0;z-index:80;padding:10px 0;
+  background:color-mix(in srgb,var(--bg) 86%,transparent);
+  backdrop-filter:blur(10px);border-bottom:1px solid transparent;
+  transition:border-color .3s,background .3s;
+}
+.topbar.on{border-bottom-color:var(--line)}
+.topbar .wrap{display:flex;align-items:center;gap:18px;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--f-display);font-size:.98rem;letter-spacing:.01em}
+.brand b{font-weight:400}
+.brand i{width:9px;height:9px;border-radius:50%;background:var(--accent);display:block;flex:none}
+.navlinks{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.navlinks::-webkit-scrollbar{display:none}
+.navlinks a{
+  color:var(--ink-2);text-decoration:none;font-family:var(--f-mono);font-size:.68rem;
+  letter-spacing:.12em;text-transform:uppercase;padding:7px 10px;border-radius:100px;
+  white-space:nowrap;border:1px solid transparent;transition:.22s
+}
+.navlinks a:hover{color:var(--accent);background:var(--accent-tint)}
+.navlinks a.active{color:var(--accent);border-color:var(--line);background:var(--surface)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;padding:132px 0 64px;overflow:hidden}
+.hero-arch{position:absolute;right:-40px;top:70px;width:min(46vw,430px);opacity:.5;pointer-events:none}
+.hero-arch path,.hero-arch circle,.hero-arch line{fill:none;stroke:var(--accent);stroke-width:1.4}
+.hero-arch .fill{fill:var(--accent-tint);stroke:none}
+.draw{stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 2.6s cubic-bezier(.4,0,.2,1) .3s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.kicker{display:inline-flex;align-items:center;gap:9px;color:var(--accent);margin-bottom:22px}
+.kicker span{width:26px;height:1px;background:var(--accent);display:block}
+h1.hero-t{
+  font-family:var(--f-display);font-weight:400;margin:0 0 18px;
+  font-size:clamp(2.3rem,6.4vw,4.3rem);line-height:1.08;letter-spacing:-.01em;max-width:17ch
+}
+.hero-sub{font-size:clamp(1.02rem,2.1vw,1.2rem);color:var(--ink-2);max-width:56ch;margin:0 0 30px}
+.hero-sub b{color:var(--ink);font-weight:600}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:40px}
+.pill{
+  border:1px solid var(--line);background:var(--surface);border-radius:100px;
+  padding:7px 14px;font-family:var(--f-mono);font-size:.68rem;letter-spacing:.11em;
+  text-transform:uppercase;color:var(--ink-2)
+}
+.pill b{color:var(--accent);font-weight:500}
+.type{
+  font-family:var(--f-display);font-size:clamp(1.05rem,2.4vw,1.35rem);color:var(--accent-d);
+  border-left:2px solid var(--accent);padding-left:18px;min-height:3.4em;max-width:60ch
+}
+.type .cur{display:inline-block;width:1px;height:1.05em;background:var(--accent);vertical-align:-.16em;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.scroll-cue{display:flex;align-items:center;gap:10px;margin-top:46px;color:var(--ink-3)}
+.scroll-cue i{width:1px;height:38px;background:linear-gradient(var(--ink-3),transparent);display:block}
+.scroll-cue b{font-weight:400}
+
+/* ---------- section shell ---------- */
+section{padding:72px 0;position:relative}
+.sec-head{display:flex;align-items:flex-start;gap:20px;margin-bottom:34px}
+.sec-num{
+  font-family:var(--f-mono);font-size:.72rem;letter-spacing:.14em;color:var(--accent);
+  border:1px solid var(--line);border-radius:100px;padding:6px 12px;flex:none;margin-top:6px
+}
+.sec-t{font-family:var(--f-display);font-weight:400;font-size:clamp(1.6rem,3.9vw,2.5rem);line-height:1.15;margin:0}
+.sec-t small{display:block;font-family:var(--f-body);font-size:.86rem;color:var(--ink-3);margin-top:8px;letter-spacing:.02em}
+.lead{font-size:1.1rem;color:var(--ink-2);max-width:68ch}
+.lead b{color:var(--ink);font-weight:600}
+.rule{height:1px;background:var(--line);margin:44px 0}
+
+/* ---------- story cards ---------- */
+.beats{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin:30px 0}
+.beat{
+  background:var(--surface);border:1px solid var(--line-2);border-radius:14px;
+  padding:18px 18px 16px;box-shadow:var(--shadow);position:relative;overflow:hidden
+}
+.beat::before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:var(--accent);opacity:.55}
+.beat h4{margin:0 0 7px;font-family:var(--f-mono);font-size:.66rem;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--accent);font-weight:400}
+.beat p{margin:0;font-size:.95rem;color:var(--ink-2);line-height:1.62}
+
+.centres{display:flex;flex-wrap:wrap;gap:9px;margin:26px 0 6px}
+.chip{
+  border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:9px 13px;
+  font-size:.9rem;color:var(--ink-2);transition:.2s
+}
+.chip b{display:block;color:var(--ink);font-weight:600;font-size:.95rem;margin-bottom:1px}
+.chip:hover{border-color:var(--accent);transform:translateY(-2px)}
+
+/* ---------- tables ---------- */
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface);margin:26px 0}
+table{width:100%;border-collapse:collapse;min-width:560px}
+thead th{
+  text-align:left;padding:13px 16px;font-family:var(--f-mono);font-size:.65rem;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--ink-3);font-weight:400;border-bottom:1px solid var(--line);
+  background:var(--surface-2);position:sticky;top:0
+}
+tbody td{padding:13px 16px;border-bottom:1px solid var(--line-2);font-size:.95rem;vertical-align:top;color:var(--ink-2)}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover td{background:var(--accent-tint)}
+td b{color:var(--ink);font-weight:600}
+td small{display:block;color:var(--ink-3);font-size:.82rem;margin-top:3px}
+
+/* ---------- features list ---------- */
+.feats{list-style:none;padding:0;margin:24px 0;display:grid;gap:11px}
+.feats li{
+  position:relative;padding-left:30px;color:var(--ink-2);font-size:.98rem;
+  break-inside:avoid
+}
+.feats li::before{
+  content:"";position:absolute;left:8px;top:.62em;width:7px;height:7px;
+  border:1px solid var(--accent);border-radius:2px;transform:rotate(45deg)
+}
+.feats li b{color:var(--ink);font-weight:600}
+
+/* ---------- callouts ---------- */
+.call{
+  border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:0 14px 14px 0;
+  background:linear-gradient(90deg,var(--accent-tint),transparent 70%);
+  padding:18px 20px;margin:26px 0
+}
+.call h4{margin:0 0 6px;font-family:var(--f-mono);font-size:.66rem;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--gold);font-weight:400}
+.call p{margin:0;font-size:.97rem;color:var(--ink-2)}
+.call p b{color:var(--ink)}
+.trick{display:flex;gap:14px;align-items:flex-start}
+.trick .big{font-family:var(--f-display);font-size:1.5rem;line-height:1.2;color:var(--accent);flex:none}
+
+/* ---------- timeline ---------- */
+.tl{position:relative;margin:38px 0 10px;padding-left:34px}
+.tl::before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:1px;background:var(--line)}
+.tl-item{position:relative;padding:0 0 26px}
+.tl-item::before{
+  content:"";position:absolute;left:-30px;top:8px;width:9px;height:9px;border-radius:50%;
+  background:var(--bg);border:2px solid var(--accent)
+}
+.tl-item time{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.12em;color:var(--accent);display:block;margin-bottom:3px}
+.tl-item p{margin:0;font-size:.97rem;color:var(--ink-2)}
+.tl-item p b{color:var(--ink)}
+
+/* ---------- flip cards ---------- */
+.deck{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(238px,1fr))}
+.fc{display:block;perspective:1400px;height:212px;cursor:pointer;border:0;background:none;padding:0;
+  text-align:left;font-family:inherit;-webkit-tap-highlight-color:transparent}
+.fc:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:16px}
+.fc-in{display:block;position:relative;width:100%;height:100%;transform-style:preserve-3d;
+  transition:transform .62s cubic-bezier(.4,.05,.2,1)}
+.fc[aria-pressed="true"] .fc-in{transform:rotateY(180deg)}
+.fc-f,.fc-b{
+  display:flex;flex-direction:column;justify-content:space-between;
+  position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  border-radius:14px;padding:18px 18px 16px;border:1px solid var(--line);overflow:hidden
+}
+.fc-f{background:var(--surface);box-shadow:var(--shadow)}
+.fc-b{background:var(--accent);color:#fff;transform:rotateY(180deg);border-color:transparent}
+.fc-f::after{content:"";position:absolute;right:0;top:0;width:34px;height:34px;
+  background:linear-gradient(225deg,var(--surface-2) 50%,transparent 50%);border-left:1px solid var(--line-2)}
+.fc-num{position:absolute;right:11px;bottom:10px;font-family:var(--f-mono);font-size:.62rem;
+  letter-spacing:.1em;color:var(--ink-3)}
+.fc-f .q{display:block;font-size:.97rem;color:var(--ink);line-height:1.5;padding-right:14px;font-weight:500}
+.fc-f .hint{display:block;font-family:var(--f-mono);font-size:.58rem;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--ink-3);padding-top:12px}
+.fc-b .a{display:block;font-size:.95rem;line-height:1.55}
+.fc-b .a b{font-weight:700}
+.fc-b .tag{display:block;font-family:var(--f-mono);font-size:.58rem;letter-spacing:.13em;
+  text-transform:uppercase;opacity:.78;padding-top:12px}
+@media (max-width:640px){.fc{height:232px}}
+
+/* ---------- quiz ---------- */
+.quiz{display:grid;gap:12px;margin-top:28px}
+.q{
+  border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:18px 20px;
+  box-shadow:var(--shadow)
+}
+.q > p{margin:0 0 12px;font-weight:600;font-size:1rem;color:var(--ink)}
+.opts{display:grid;gap:7px}
+.opt{
+  display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;
+  border:1px solid var(--line-2);background:transparent;border-radius:9px;padding:9px 12px;
+  font-family:inherit;font-size:.93rem;color:var(--ink-2);cursor:pointer;transition:.18s
+}
+.opt:hover:not(:disabled){border-color:var(--accent);background:var(--accent-tint);color:var(--ink)}
+.opt .k{font-family:var(--f-mono);font-size:.66rem;color:var(--ink-3);padding-top:2px;flex:none}
+.opt.good{border-color:#4c7a45;background:rgba(76,122,69,.12);color:var(--ink)}
+.opt.bad{border-color:#a8453c;background:rgba(168,69,60,.1);color:var(--ink)}
+.opt:disabled{cursor:default}
+.why{margin:12px 0 0;font-size:.9rem;color:var(--ink-2);border-top:1px dashed var(--line);padding-top:11px;display:none}
+.why.on{display:block;animation:fadeUp .35s ease both}
+.why b{color:var(--accent)}
+.score{
+  margin-top:18px;border:1px solid var(--line);border-radius:14px;background:var(--surface-2);
+  padding:16px 20px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap
+}
+.score b{font-family:var(--f-display);font-size:1.5rem;color:var(--accent)}
+.reset{
+  border:1px solid var(--line);background:var(--surface);border-radius:100px;padding:8px 16px;
+  font-family:var(--f-mono);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--ink-2);cursor:pointer
+}
+.reset:hover{border-color:var(--accent);color:var(--accent)}
+
+/* ---------- exam box ---------- */
+.exam{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.ex{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px}
+.ex h4{margin:0 0 8px;font-size:1rem;font-weight:600;color:var(--ink)}
+.ex p{margin:0;font-size:.92rem;color:var(--ink-2)}
+
+/* ---------- footer ---------- */
+footer{padding:56px 0 70px;border-top:1px solid var(--line);margin-top:20px}
+.foot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;color:var(--ink-3);font-size:.86rem}
+.foot b{color:var(--ink-2);font-weight:600}
+
+/* ---------- reveal ---------- */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.3,1),transform .7s cubic-bezier(.2,.7,.3,1)}
+.rv.in{opacity:1;transform:none}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important}
+  .rv{opacity:1;transform:none}
+  html{scroll-behavior:auto}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .hero{padding:112px 0 40px}
+  section{padding:52px 0}
+  .sec-head{gap:14px}
+  .fc{height:200px}
+  .hero-arch{opacity:.28;width:64vw;right:-70px}
+}
+
+.zig{position:relative;margin:36px 0 0;padding-left:34px}
+.zig::before{content:"";position:absolute;left:10px;top:12px;bottom:12px;width:1px;background:var(--line)}
+.chap{position:relative;padding:0 0 30px}
+.chap::before{content:"";position:absolute;left:-29px;top:14px;width:11px;height:11px;border-radius:50%;
+  background:var(--bg);border:2px solid var(--accent)}
+.chap .yr{font-family:var(--f-mono);font-size:.68rem;letter-spacing:.14em;color:var(--accent)}
+.chap h3{font-family:var(--f-display);font-size:clamp(1.15rem,2.6vw,1.4rem);margin:7px 0 9px;font-weight:400;line-height:1.25}
+.chap p{margin:0;color:var(--ink-2);font-size:.98rem;max-width:64ch}
+.chap .tag{display:inline-block;margin-top:11px;font-family:var(--f-mono);font-size:.61rem;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--ink-3);border:1px solid var(--line);border-radius:100px;padding:4px 11px}
+.pt{display:grid;grid-template-columns:86px 1fr;border:1px solid var(--line);border-radius:16px;overflow:hidden;
+  background:var(--surface);box-shadow:var(--shadow);margin:0 0 18px}
+.sw{display:flex;flex-direction:column}
+.sw i{flex:1;display:block;min-height:34px}
+.pt-body{padding:20px 22px;min-width:0}
+.pt-body h3{font-family:var(--f-display);font-size:1.22rem;margin:0 0 3px;font-weight:400;line-height:1.25}
+.pt-body .who{font-family:var(--f-mono);font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.kv{display:grid;grid-template-columns:104px 1fr;gap:5px 14px;margin:14px 0 0;font-size:.94rem}
+.kv dt{font-family:var(--f-mono);font-size:.6rem;letter-spacing:.11em;text-transform:uppercase;color:var(--ink-3);padding-top:5px}
+.kv dd{margin:0;color:var(--ink-2)}
+@media (max-width:600px){
+  .pt{grid-template-columns:44px 1fr}
+  .kv{grid-template-columns:1fr;gap:2px}
+  .kv dt{padding-top:8px}
+}
+</style>
+</head>
+<body>
+<div class="prog"><i></i></div>
+<div class="topbar">
+  <div class="wrap">
+    <div class="brand"><i></i><b>चित्रकला · अध्याय 6</b></div>
+    <nav class="navlinks"><a href="#kahani">कहानी</a><a href="#paintings">छह चित्र</a><a href="#pehchan">पहचान</a><a href="#spot">कौन-सा चित्र</a><a href="#features">विशेषताएँ</a><a href="#timeline">कालक्रम</a><a href="#cards">फ्लैशकार्ड</a><a href="#quiz">क्विज़</a><a href="#exam">परीक्षा</a></nav>
+  </div>
+</div>
+
+<header class="hero">
+  <svg class="hero-arch" viewBox="0 0 420 520" aria-hidden="true">
+    <path class="fill" d="M210 40c92 0 168 62 168 150v290H42V190C42 102 118 40 210 40z"/>
+    <path class="draw" d="M210 40c92 0 168 62 168 150v290H42V190C42 102 118 40 210 40z"/>
+    <path class="draw" d="M210 78c72 0 130 50 130 120v282H80V198C80 128 138 78 210 78z"/>
+    <circle class="draw" cx="210" cy="150" r="34"/>
+    <circle class="draw" cx="210" cy="150" r="18"/>
+    <path class="draw" d="M210 300c0-38 26-58 26-88M210 300c0-38-26-58-26-88M210 300v90"/>
+  </svg>
+  <div class="wrap">
+    <div class="kicker mono"><span></span>कक्षा 12 · चित्रकला · इकाई 2</div>
+    <h1 class="hero-t">बंगाल चित्रकला शैली की कहानी</h1>
+    <p class="hero-sub">1905 में बंगाल बँट रहा था और स्वदेशी आंदोलन चल रहा था — उसी समय अवनींद्रनाथ ने ‘भारत माता’ बनाई। यह <b>नकल के विरुद्ध खड़ी हुई कला</b> की कहानी है।</p>
+    <div class="hero-meta"><span class="pill">6 चित्र</span><span class="pill">1900–1950</span><span class="pill">वॉश तकनीक</span><span class="pill">थ्योरी 15 अंक</span></div>
+    <div class="type" data-lines="[&quot;1905। बंगाल का विभाजन, स्वदेशी आंदोलन — और उसी साल अवनींद्रनाथ टैगोर की ‘भारत माता’।&quot;, &quot;यह कहानी उस पीढ़ी की है जिसने पाश्चात्य नकल छोड़कर अपनी परंपरा, अपनी रेखा और अपना भाव चुना।&quot;]"></div>
+    <div class="scroll-cue"><i></i><b class="mono">स्क्रॉल कीजिए — कहानी शुरू होती है</b></div>
+  </div>
+</header>
+
+<section id="kahani">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="sec-num">00</span><h2 class="sec-t">पहले यह समझिए: बंगाल शैली क्या थी</h2></div>
+    <p class="lead rv">19वीं सदी के अंत में भारतीय कला या तो पाश्चात्य अकादमिक थी या रवि वर्मा जैसी ‘नकल’। बंगाल शैली ने इसके विरुद्ध <b>भारतीय परंपरा, भारतीय तकनीक और भारतीय भाव</b> को खड़ा किया।</p>
+    <div class="beats"><div class="beat rv"><h4>सन्धर्भ</h4><p>स्वदेशी आंदोलन; पाश्चात्य अकादमिक शिक्षा और रवि वर्मा शैली के प्रति प्रतिक्रिया।</p></div><div class="beat rv"><h4>जनक</h4><p>अवनींद्रनाथ टैगोर (1871-1951) और ई. बी. हैवेल — 1896 में कला-शिक्षा का भारतीयकरण।</p></div><div class="beat rv"><h4>तीन स्रोत</h4><p>अजंता की भित्ति-चित्र, मुगल-राजपूत लघु चित्र, और जापानी वॉश तकनीक (ताइकान व हिशिदा)।</p></div><div class="beat rv"><h4>तकनीक</h4><p>वॉश तकनीक — जल रंग की पतली परतें, धुँधलापन, कोमल वातावरण।</p></div><div class="beat rv"><h4>रेखा और रंग</h4><p>महीन लयात्मक रेखा प्रधान, और रंग उसके अधीन — सौम्य, मिट्टी जैसे, पारदर्शी।</p></div><div class="beat rv"><h4>विषय</h4><p>पौराणिक कथाएँ, रामायण-महाभारत, कालिदास का साहित्य, इतिहास, भक्ति और ग्रामीण जीवन।</p></div></div>
+    <div class="rule"></div>
+    <div class="sec-head rv"><span class="sec-num">01</span><h2 class="sec-t">एक परिवार, एक आंदोलन, एक शैली<small>बंगाल शैली की कहानी राष्ट्रवाद की कहानी है — हर तिथि स्वदेशी आंदोलन के किसी मोड़ से जुड़ी है।</small></h2></div>
+    <div class="zig"><div class="chap rv"><span class="yr">1857 · टैगोर परिवार</span><h3>बंगाल पुनर्जागरण</h3><p>रवीन्द्रनाथ और अवनींद्रनाथ का परिवार बंगाल पुनर्जागरण का केंद्र था — साहित्य, संगीत और चित्रकला तीनों वहीं से निकले।</p><span class="tag">टैगोर परिवार</span></div><div class="chap rv"><span class="yr">1871 · अवनींद्रनाथ का जन्म</span><h3>जो शैली बनाएगा</h3><p>अवनींद्रनाथ टैगोर का जन्म — आगे यही कलाकार बंगाल शैली के जनक बने।</p><span class="tag">अवनींद्रनाथ टैगोर</span></div><div class="chap rv"><span class="yr">1896 · कलकत्ता</span><h3>कला-शिक्षा का भारतीयकरण</h3><p>ई. बी. हैवेल और अवनींद्रनाथ ने कलकत्ता कला विद्यालय में भारतीय परंपरा को पढ़ाना शुरू किया — अजंता और लघु चित्र पाठ्यक्रम में आए।</p><span class="tag">हैवेल · अवनींद्रनाथ</span></div><div class="chap rv"><span class="yr">1905 · ‘भारत माता’</span><h3>आंदोलन की छवि</h3><p>बंगाल विभाजन और स्वदेशी आंदोलन के बीच अवनींद्रनाथ ने ‘भारत माता’ बनाई — चार हाथ, केसरिया वस्त्र, पुस्तक, अन्न और माला। यह राष्ट्रवाद का प्रतीक बन गई।</p><span class="tag">अवनींद्रनाथ टैगोर</span></div><div class="chap rv"><span class="yr">लगभग 1907 · ‘शिव और सती’</span><h3>करुणा की रेखा</h3><p>नंदलाल बोस ने शिव को सती के निर्जीव शरीर के साथ चित्रित किया — अजंता जैसी कोमल रेखा और गहरा शोक।</p><span class="tag">नंदलाल बोस</span></div><div class="chap rv"><span class="yr">1913 · ‘यात्रा का अंत’</span><h3>थका हुआ ऊँट</h3><p>अवनींद्रनाथ ने संध्या के लाल आकाश के सामने थके ऊँट को चित्रित किया — वॉश तकनीक की सबसे सुंदर मिसाल; प्रतीक जीवन-यात्रा के अंत का।</p><span class="tag">अवनींद्रनाथ टैगोर</span></div><div class="chap rv"><span class="yr">1919 · कला भवन</span><h3>शांतिनिकेतन</h3><p>कला भवन (शांतिनिकेतन) की स्थापना हुई और नंदलाल बोस चित्रकला विभाग के प्रमुख बने — यहीं से कला स्वतंत्र प्रयोग की ओर मुड़ी।</p><span class="tag">नंदलाल बोस</span></div><div class="chap rv"><span class="yr">1920 का दशक · नए नाम</span><h3>शैली का विस्तार</h3><p>चुगताई (लाहौर), क्षितीन्द्रनाथ मजुमदार और राम गोपाल विजयवर्गीय जैसे कलाकार उभरे — शैली कलकत्ता से पूरे भारत में फैली।</p><span class="tag">चुगताई · मजुमदार · विजयवर्गीय</span></div><div class="chap rv"><span class="yr">1937 · हरिपुरा</span><h3>कला और राष्ट्र</h3><p>गांधीजी के निमंत्रण पर नंदलाल बोस ने हरिपुरा कांग्रेस अधिवेशन के लिए पोस्टर बनाए — किसान, ढोलकिया और दूध बिलोने वाली स्त्री राष्ट्र-निर्माण के सहभागी बने।</p><span class="tag">नंदलाल बोस</span></div><div class="chap rv"><span class="yr">1947 · स्वतंत्रता</span><h3>विरासत</h3><p>स्वतंत्रता के बाद बंगाल शैली का प्रभाव स्वतंत्र भारत की कला-शिक्षा में उतरा; आगे रवीन्द्रनाथ, जामिनी रॉय और प्रगतिशील संघ ने आधुनिकता की राह ली।</p><span class="tag">—</span></div></div>
+  </div>
+</section>
+
+<section id="paintings">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="sec-num">02</span><h2 class="sec-t">छह चित्र — चार निर्धारित, दो पूरक<small>पाठ्यक्रम में चार चित्र निर्धारित हैं; ‘रसलीला’ और ‘हल चलाने वाला किसान’ कुछ वर्ष पहले तक पाठ्यक्रम में थे और आज भी पत्रों-पुस्तकों में आते हैं।</small></h2></div>
+    <article class="pt rv">
+          <div class="sw" aria-hidden="true"><i style="background:#b8452a"></i><i style="background:#c9a06a"></i><i style="background:#6b6a63"></i></div>
+          <div class="pt-body">
+            <span class="who">अवनींद्रनाथ टैगोर · 1913 · कलकत्ता</span>
+            <h3>यात्रा का अंत</h3>
+            <dl class="kv">
+              <dt>दिखता क्या है</dt><dd>संध्या के लाल-नारंगी आकाश के सामने एक थका हुआ ऊँट बैठ गया है — घुटने मुड़े, गर्दन झुकी, शरीर शिथिल। कोई मनुष्य नहीं, केवल ऊँट और आकाश।</dd>
+              <dt>संयोजन</dt><dd>ऊँट लगभग पूरे फलक में, नीचे सूनी ज़मीन; ऊपर आकाश की लाल पट्टी — इससे अकेलापन और थकान गहरी होती है।</dd>
+              <dt>सौंदर्य</dt><dd>वॉश तकनीक का शिखर — रंग की पतली परतें, धुँधला कोमल वातावरण, महीन रेखा; कुछ कहा नहीं जाता, फिर भी सब कह दिया जाता है।</dd>
+              <dt>मूल्य</dt><dd>श्रम की थकान और जीवन-यात्रा के अंत का करुण प्रतीक।</dd>
+            </dl>
+          </div>
+        </article><article class="pt rv">
+          <div class="sw" aria-hidden="true"><i style="background:#4a5a6b"></i><i style="background:#c9a24a"></i><i style="background:#8a5a4a"></i></div>
+          <div class="pt-body">
+            <span class="who">नंदलाल बोस · लगभग 1907</span>
+            <h3>शिव और सती</h3>
+            <dl class="kv">
+              <dt>दिखता क्या है</dt><dd>सती ने दक्ष के यज्ञ में अपना शरीर त्याग दिया — शिव उनके निर्जीव शरीर को लिए बैठे हैं, सिर झुका हुआ, देह शिथिल।</dd>
+              <dt>संयोजन</dt><dd>केवल दो आकृतियाँ, सादी पृष्ठभूमि; शरीर की झुकी रेखा और शिव की स्थिर मुद्रा — पूरा फलक शोक से भर जाता है।</dd>
+              <dt>सौंदर्य</dt><dd>अजंता जैसी कोमल, बहती रेखा; सौम्य रंग; करुणा (pathos) का सीधा और संयमित चित्रण।</dd>
+              <dt>मूल्य</dt><dd>प्रेम, विरह और शोक की गरिमा — भाव की तीव्रता बिना नाटकीयता।</dd>
+            </dl>
+          </div>
+        </article><article class="pt rv">
+          <div class="sw" aria-hidden="true"><i style="background:#8a5a7a"></i><i style="background:#c9a24a"></i><i style="background:#e8e2d4"></i></div>
+          <div class="pt-body">
+            <span class="who">एम. ए. आर. चुगताई · 20वीं सदी · लाहौर</span>
+            <h3>राधिका</h3>
+            <dl class="kv">
+              <dt>दिखता क्या है</dt><dd>आदर्श नायिका राधिका — प्रतीक्षा और श्रृंगार में; चेहरा शांत, आँखें झुकी हुई, अलंकार सजे हुए।</dd>
+              <dt>संयोजन</dt><dd>एक ही आकृति फलक के केंद्र में; पृष्ठभूमि सादी और अलंकृत हाशिया — दृष्टि चेहरे और आभूषण पर।</dd>
+              <dt>सौंदर्य</dt><dd>मुगल-फ़ारसी अलंकरण, महीन रेखा और कोमल वॉश; चुगताई ने लघु-चित्र परंपरा को बंगाल शैली के भाव से जोड़ा।</dd>
+              <dt>मूल्य</dt><dd>सौंदर्य, संयम और प्रतीक्षा की गरिमा।</dd>
+            </dl>
+          </div>
+        </article><article class="pt rv">
+          <div class="sw" aria-hidden="true"><i style="background:#3f5f6b"></i><i style="background:#6b7a8a"></i><i style="background:#c9a24a"></i></div>
+          <div class="pt-body">
+            <span class="who">राम गोपाल विजयवर्गीय · 20वीं सदी · राजस्थान-शांतिनिकेतन</span>
+            <h3>मेघदूत</h3>
+            <dl class="kv">
+              <dt>दिखता क्या है</dt><dd>कालिदास के ‘मेघदूत’ का प्रसंग — यक्ष अपनी प्रियतमा से बिछड़ा है और बादल को संदेश ले जाने के लिए कहता है।</dd>
+              <dt>संयोजन</dt><dd>बादल और वर्षा का दृश्य, विरही आकृति; लंबी लयात्मक रेखाएँ और धुँधले नीले-धूसर रंग।</dd>
+              <dt>सौंदर्य</dt><dd>काव्यात्मक और गीतात्मक — वर्षा, बादल और विरह का भाव एक साथ; वॉश तकनीक से कोमल वातावरण।</dd>
+              <dt>मूल्य</dt><dd>विरह की पीड़ा में भी आशा और संदेश का भरोसा।</dd>
+            </dl>
+          </div>
+        </article><article class="pt rv">
+          <div class="sw" aria-hidden="true"><i style="background:#4d6b4a"></i><i style="background:#d9a441"></i><i style="background:#8a5a4a"></i></div>
+          <div class="pt-body">
+            <span class="who">क्षितीन्द्रनाथ मजुमदार · 20वीं सदी · बंगाल</span>
+            <h3>रसलीला (पूरक)</h3>
+            <dl class="kv">
+              <dt>दिखता क्या है</dt><dd>कृष्ण, राधा और सखियों का नृत्य — रासलीला; पतली देहें, सरल रेखा और ग्रामीण वन की पृष्ठभूमि।</dd>
+              <dt>संयोजन</dt><dd>आकृतियाँ एक साथ, वृक्षों के बीच; कोई दरबारी वैभव नहीं — गाँव का सहज वातावरण।</dd>
+              <dt>सौंदर्य</dt><dd>सरल, लयात्मक रेखा और हल्के रंग; कृष्ण और गोपियाँ एक ही अनुपात में — मानव और ईश्वर एक स्तर पर।</dd>
+              <dt>मूल्य</dt><dd>भक्ति, आनंद और सामूहिक उल्लास।</dd>
+            </dl>
+          </div>
+        </article><article class="pt rv">
+          <div class="sw" aria-hidden="true"><i style="background:#6b5a3a"></i><i style="background:#8a7a4a"></i><i style="background:#c9a06a"></i></div>
+          <div class="pt-body">
+            <span class="who">नंदलाल बोस · 20वीं सदी</span>
+            <h3>हल चलाने वाला किसान (पूरक)</h3>
+            <dl class="kv">
+              <dt>दिखता क्या है</dt><dd>एक किसान हल चलाता हुआ — मिट्टी, बैल और श्रम; कोई पौराणिक कथा नहीं, केवल देश का रोज़ का काम।</dd>
+              <dt>संयोजन</dt><dd>किसान और बैल फलक के केंद्र में, झुकी देह; पृष्ठभूमि में खेत और सरल आकाश।</dd>
+              <dt>सौंदर्य</dt><dd>सरल रेखा, मिट्टी जैसे रंग और सीधा भाव; स्वदेशी आंदोलन का सौंदर्यशास्त्र — श्रम ही राष्ट्र है।</dd>
+              <dt>मूल्य</dt><dd>श्रम की गरिमा, आत्मनिर्भरता और राष्ट्र-निर्माण में किसान का योगदान।</dd>
+            </dl>
+          </div>
+        </article>
+  </div>
+</section>
+
+<section id="upshaili">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="sec-num">03</span><h2 class="sec-t">बंगाल शैली की पहचान — एक तालिका में</h2></div>
+    <p class="lead rv">यही तालिका छह अंक के उत्तर का ढाँचा है — उद्भव, विशेषताएँ और चित्रकार, तीनों एक साथ।</p>
+    <div class="tbl-wrap rv"><table><thead><tr><th>बिंदु</th><th>विवरण</th></tr></thead><tbody><tr><td><b>काल</b></td><td>20वीं सदी का प्रारंभ से मध्य तक (लगभग 1900-1950)</td></tr><tr><td><b>स्थान</b></td><td>कलकत्ता से आरंभ, फिर शांतिनिकेतन तथा पूरे भारत में प्रभाव</td></tr><tr><td><b>जनक</b></td><td>अवनींद्रनाथ टैगोर (1871-1951), सहयोगी ई. बी. हैवेल</td></tr><tr><td><b>पृष्ठभूमि</b></td><td>स्वदेशी आंदोलन; पाश्चात्य अकादमिक शिक्षा और रवि वर्मा शैली के प्रति प्रतिक्रिया</td></tr><tr><td><b>स्रोत</b></td><td>अजंता की भित्ति-चित्र, मुगल-राजपूत लघु चित्र, जापानी वॉश तकनीक (ताइकान व हिशिदा)</td></tr><tr><td><b>तकनीक</b></td><td>वॉश — जल रंग की परतें, धुँधलापन, कोमल वातावरण</td></tr><tr><td><b>रेखा व रंग</b></td><td>महीन, लयात्मक, कोमल रेखा; सौम्य और मिट्टी जैसे रंग</td></tr><tr><td><b>विषय</b></td><td>पौराणिक कथाएँ, रामायण-महाभारत, कालिदास का साहित्य, इतिहास, भक्ति और ग्रामीण जीवन</td></tr></tbody></table></div>
+  </div>
+</section>
+
+<section id="pehchan">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="sec-num">04</span><h2 class="sec-t">एक नज़र में पहचान — ‘कौन-सा चित्र है?’</h2></div>
+    <p class="lead rv">क्लू पढ़िए, चित्र और चित्रकार दोनों याद आ जाएँगे।</p>
+    <div class="tbl-wrap rv"><table><thead><tr><th>अगर चित्र में दिखे…</th><th>तो वह है</th></tr></thead><tbody><tr><td>संध्या का लाल आकाश और थका हुआ ऊँट</td><td><b>यात्रा का अंत — अवनींद्रनाथ, 1913</b></td></tr><tr><td>निर्जीव शरीर को लिए शोक में डूबे शिव</td><td><b>शिव और सती — नंदलाल बोस, लगभग 1907</b></td></tr><tr><td>आदर्श नायिका, मुगल-फ़ारसी अलंकार, महीन रेखा</td><td><b>राधिका — चुगताई, लाहौर</b></td></tr><tr><td>वर्षा, बादल और विरह का संदेश</td><td><b>मेघदूत — विजयवर्गीय</b></td></tr><tr><td>कृष्ण-राधा का नृत्य, ग्रामीण वन, पतली देहें</td><td><b>रसलीला — क्षितीन्द्रनाथ मजुमदार</b></td></tr><tr><td>हल चलाता किसान, मिट्टी जैसे रंग</td><td><b>हल चलाने वाला किसान — नंदलाल बोस</b></td></tr><tr><td>धुँधले, कोमल रंग और महीन बहती रेखा</td><td><b>पूरी बंगाल शैली — वॉश तकनीक</b></td></tr></tbody></table></div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="sec-num">05</span><h2 class="sec-t">शैली की सात पहचान<small>ये सात बिंदु 3 अंक और 6 अंक — दोनों उत्तरों का ढाँचा बन जाते हैं।</small></h2></div>
+    <ul class="feats rv"><li><b>वॉश तकनीक</b> — जल रंग की पतली परतें, धुँधलापन और कोमल वातावरण; यही शैली की सबसे बड़ी पहचान।</li><li><b>महीन, लयात्मक रेखा</b> — अजंता और लघु चित्रों से आई; रेखा प्रधान, रंग उसके अधीन।</li><li><b>सौम्य, मिट्टी जैसे रंग</b> — चटक रंग नहीं; शांति और आंतरिकता का भाव।</li><li><b>तीन स्रोत</b> — अजंता की भित्ति-चित्र, मुगल-राजपूत लघु चित्र और जापानी वॉश।</li><li><b>पौराणिक और साहित्यिक विषय</b> — रामायण, महाभारत, कालिदास, भक्ति और इतिहास।</li><li><b>राष्ट्रवादी भाव</b> — ‘भारत माता’ और हरिपुरा पोस्टर कला को आंदोलन से जोड़ते हैं।</li><li><b>सीमा</b> — आलोचना यह है कि यह शैली अतीत की ओर भागती है (पलायनवाद) और समकालीन समाज की कठोर सच्चाइयों से दूर रहती है।</li></ul>
+  </div>
+</section>
+
+<section id="timeline">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="sec-num">06</span><h2 class="sec-t">कालक्रम — दस तिथियाँ</h2></div>
+    <p class="lead rv">बंगाल शैली की कहानी राष्ट्रवाद की कहानी है — हर तिथि स्वदेशी आंदोलन के किसी मोड़ से जुड़ी है।</p>
+    <div class="tl"><div class="tl-item rv"><time>1857</time><p><b>टैगोर परिवार</b> — बंगाल पुनर्जागरण का केंद्र।</p></div><div class="tl-item rv"><time>1871</time><p><b>अवनींद्रनाथ टैगोर</b> का जन्म।</p></div><div class="tl-item rv"><time>1896</time><p><b>हैवेल और अवनींद्रनाथ</b> — कला-शिक्षा का भारतीयकरण।</p></div><div class="tl-item rv"><time>1905</time><p><b>‘भारत माता’</b>; बंगाल विभाजन और स्वदेशी आंदोलन।</p></div><div class="tl-item rv"><time>लगभग 1907</time><p><b>नंदलाल बोस</b> — ‘शिव और सती’।</p></div><div class="tl-item rv"><time>1913</time><p><b>अवनींद्रनाथ</b> — ‘यात्रा का अंत’।</p></div><div class="tl-item rv"><time>1919</time><p><b>कला भवन</b> (शांतिनिकेतन); नंदलाल चित्रकला विभाग के प्रमुख।</p></div><div class="tl-item rv"><time>1920 का दशक</time><p><b>चुगताई, मजुमदार, विजयवर्गीय</b> का उदय।</p></div><div class="tl-item rv"><time>1937</time><p><b>हरिपुरा पोस्टर</b> — नंदलाल बोस, गांधीजी के निमंत्रण पर।</p></div><div class="tl-item rv"><time>1947</time><p><b>स्वतंत्रता</b>; शैली का प्रभाव स्वतंत्र भारत की कला-शिक्षा में।</p></div></div>
+  </div>
+</section>
+
+<section id="cards">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="sec-num">07</span><h2 class="sec-t">फ्लैशकार्ड — क्लिक कीजिए, पलटिए</h2></div>
+    <p class="lead rv">बारह कार्ड, बारह सबसे ज़्यादा पूछे जाने वाले तथ्य। पहले खुद सोचिए, फिर पलटकर जाँचिए।</p>
+    <div class="deck">
+      <button class="fc rv" aria-pressed="false" type="button" aria-label="बंगाल शैली के जनक कौन हैं?">
+        <span class="fc-in">
+          <span class="fc-f">
+            <span class="q">बंगाल शैली के जनक कौन हैं?</span>
+            <span class="hint">पलटने के लिए क्लिक कीजिये</span>
+            <span class="fc-num">01</span>
+          </span>
+          <span class="fc-b"><span class="a"><b>अवनींद्रनाथ टैगोर</b> (1871-1951) — सहयोगी ई. बी. हैवेल।</span><span class="tag">उत्तर</span></span>
+        </span>
+      </button>
+      <button class="fc rv" aria-pressed="false" type="button" aria-label="शैली का मुख्य काल?">
+        <span class="fc-in">
+          <span class="fc-f">
+            <span class="q">शैली का मुख्य काल?</span>
+            <span class="hint">पलटने के लिए क्लिक कीजिये</span>
+            <span class="fc-num">02</span>
+          </span>
+          <span class="fc-b"><span class="a"><b>20वीं सदी का प्रारंभ से मध्य (लगभग 1900-1950)</b>।</span><span class="tag">उत्तर</span></span>
+        </span>
+      </button>
+      <button class="fc rv" aria-pressed="false" type="button" aria-label="शैली की सबसे बड़ी तकनीक कौन-सी है?">
+        <span class="fc-in">
+          <span class="fc-f">
+            <span class="q">शैली की सबसे बड़ी तकनीक कौन-सी है?</span>
+            <span class="hint">पलटने के लिए क्लिक कीजिये</span>
+            <span class="fc-num">03</span>
+          </span>
+          <span class="fc-b"><span class="a"><b>वॉश तकनीक</b> — जल रंग की परतें और धुँधला कोमल वातावरण।</span><span class="tag">उत्तर</span></span>
+        </span>
+      </button>
+      <button class="fc rv" aria-pressed="false" type="button" aria-label="वॉश तकनीक कहाँ से आई?">
+        <span class="fc-in">
+          <span class="fc-f">
+            <span class="q">वॉश तकनीक कहाँ से आई?</span>
+            <span class="hint">पलटने के लिए क्लिक कीजिये</span>
+            <span class="fc-num">04</span>
+          </span>
+          <span class="fc-b"><span class="a"><b>जापान</b> से — ताइकान और हिशिदा से प्रभाव।</span><span class="tag">उत्तर</span></span>
+        </span>
+      </button>
+      <button class="fc rv" aria-pressed="false" type="button" aria-label="‘भारत माता’ किसने और कब बनाई?">
+        <span class="fc-in">
+          <span class="fc-f">
+            <span class="q">‘भारत माता’ किसने और कब बनाई?</span>
+            <span class="hint">पलटने के लिए क्लिक कीजिये</span>
+            <span class="fc-num">05</span>
+          </span>
+          <span class="fc-b"><span class="a"><b>अवनींद्रनाथ</b>, <b>1905</b> — स्वदेशी आंदोलन के बीच।</span><span class="tag">उत्तर</span></span>
+        </span>
+      </button>
+      <button class="fc rv" aria-pressed="false" type="button" aria-label="‘यात्रा का अंत’ में क्या दिखाया गया है?">
+        <span class="fc-in">
+          <span class="fc-f">
+            <span class="q">‘यात्रा का अंत’ में क्या दिखाया गया है?</span>
+            <span class="hint">पलटने के लिए क्लिक कीजिये</span>
+            <span class="fc-num">06</span>
+          </span>
+          <span class="fc-b"><span class="a">संध्या के लाल आकाश के सामने <b>थका हुआ ऊँट</b> — अवनींद्रनाथ, 1913।</span><span class="tag">उत्तर</span></span>
+        </span>
+      </button>
+      <button class="fc rv" aria-pressed="false" type="button" aria-label="‘शिव और सती’ किसकी कृति है?">
+        <span class="fc-in">
+          <span class="fc-f">
+            <span class="q">‘शिव और सती’ किसकी कृति है?</span>
+            <span class="hint">पलटने के लिए क्लिक कीजिये</span>
+            <span class="fc-num">07</span>
+          </span>
+          <span class="fc-b"><span class="a"><b>नंदलाल बोस</b>, लगभग 1907 — अजंता जैसी कोमल रेखा।</span><span class="tag">उत्तर</span></span>
+        </span>
+      </button>
+      <button class="fc rv" aria-pressed="false" type="button" aria-label="‘राधिका’ के चित्रकार?">
+        <span class="fc-in">
+          <span class="fc-f">
+            <span class="q">‘राधिका’ के चित्रकार?</span>
+            <span class="hint">पलटने के लिए क्लिक कीजिये</span>
+            <span class="fc-num">08</span>
+          </span>
+          <span class="fc-b"><span class="a"><b>एम. ए. आर. चुगताई</b> — लाहौर; मुगल-फ़ारसी अलंकार।</span><span class="tag">उत्तर</span></span>
+        </span>
+      </button>
+      <button class="fc rv" aria-pressed="false" type="button" aria-label="‘मेघदूत’ किस काव्य पर आधारित है?">
+        <span class="fc-in">
+          <span class="fc-f">
+            <span class="q">‘मेघदूत’ किस काव्य पर आधारित है?</span>
+            <span class="hint">पलटने के लिए क्लिक कीजिये</span>
+            <span class="fc-num">09</span>
+          </span>
+          <span class="fc-b"><span class="a"><b>कालिदास के मेघदूत</b> पर — विरह और बादल का संदेश।</span><span class="tag">उत्तर</span></span>
+        </span>
+      </button>
+      <button class="fc rv" aria-pressed="false" type="button" aria-label="‘रसलीला’ किसकी कृति है?">
+        <span class="fc-in">
+          <span class="fc-f">
+            <span class="q">‘रसलीला’ किसकी कृति है?</span>
+            <span class="hint">पलटने के लिए क्लिक कीजिये</span>
+            <span class="fc-num">10</span>
+          </span>
+          <span class="fc-b"><span class="a"><b>क्षितीन्द्रनाथ मजुमदार</b> — कृष्ण, राधा और सखियों का नृत्य।</span><span class="tag">उत्तर</span></span>
+        </span>
+      </button>
+      <button class="fc rv" aria-pressed="false" type="button" aria-label="हरिपुरा पोस्टर किसने और कब बनाए?">
+        <span class="fc-in">
+          <span class="fc-f">
+            <span class="q">हरिपुरा पोस्टर किसने और कब बनाए?</span>
+            <span class="hint">पलटने के लिए क्लिक कीजिये</span>
+            <span class="fc-num">11</span>
+          </span>
+          <span class="fc-b"><span class="a"><b>नंदलाल बोस</b>, <b>1937</b> — गांधीजी के निमंत्रण पर।</span><span class="tag">उत्तर</span></span>
+        </span>
+      </button>
+      <button class="fc rv" aria-pressed="false" type="button" aria-label="बंगाल शैली की मुख्य आलोचना क्या है?">
+        <span class="fc-in">
+          <span class="fc-f">
+            <span class="q">बंगाल शैली की मुख्य आलोचना क्या है?</span>
+            <span class="hint">पलटने के लिए क्लिक कीजिये</span>
+            <span class="fc-num">12</span>
+          </span>
+          <span class="fc-b"><span class="a"><b>पलायनवाद</b> — अतीत की ओर भागना और समकालीन समाज से दूरी।</span><span class="tag">उत्तर</span></span>
+        </span>
+      </button></div>
+  </div>
+</section>
+
+<section id="quiz">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="sec-num">08</span><h2 class="sec-t">दस सवाल — खुद को जाँचिए</h2></div>
+    <p class="lead rv">हर सवाल पर एक विकल्प चुनिए। सही उत्तर हरा हो जाएगा और नीचे कारण दिखेगा।</p>
+    <div class="quiz">
+      <div class="q rv" data-a="B">
+        <p>1. बंगाल शैली के जनक कौन माने जाते हैं?</p>
+        <div class="opts"><button class="opt" type="button" data-k="A"><span class="k">A</span><span>नंदलाल बोस</span></button><button class="opt" type="button" data-k="B"><span class="k">B</span><span>अवनींद्रनाथ टैगोर</span></button><button class="opt" type="button" data-k="C"><span class="k">C</span><span>चुगताई</span></button><button class="opt" type="button" data-k="D"><span class="k">D</span><span>रवि वर्मा</span></button></div>
+        <p class="why"><b>कारण</b> अवनींद्रनाथ टैगोर — ई. बी. हैवेल के सहयोग से, 1896 में कला-शिक्षा के भारतीयकरण से।</p>
+      </div>
+      <div class="q rv" data-a="B">
+        <p>2. शैली की मुख्य तकनीक कौन-सी है?</p>
+        <div class="opts"><button class="opt" type="button" data-k="A"><span class="k">A</span><span>तेल रंग</span></button><button class="opt" type="button" data-k="B"><span class="k">B</span><span>वॉश तकनीक</span></button><button class="opt" type="button" data-k="C"><span class="k">C</span><span>वुडकट</span></button><button class="opt" type="button" data-k="D"><span class="k">D</span><span>मोज़ेक</span></button></div>
+        <p class="why"><b>कारण</b> वॉश — जल रंग की पतली परतें, धुँधलापन और कोमल वातावरण।</p>
+      </div>
+      <div class="q rv" data-a="B">
+        <p>3. ‘भारत माता’ किस वर्ष बनी?</p>
+        <div class="opts"><button class="opt" type="button" data-k="A"><span class="k">A</span><span>1896</span></button><button class="opt" type="button" data-k="B"><span class="k">B</span><span>1905</span></button><button class="opt" type="button" data-k="C"><span class="k">C</span><span>1913</span></button><button class="opt" type="button" data-k="D"><span class="k">D</span><span>1919</span></button></div>
+        <p class="why"><b>कारण</b> 1905 में, बंगाल विभाजन और स्वदेशी आंदोलन के बीच।</p>
+      </div>
+      <div class="q rv" data-a="B">
+        <p>4. ‘यात्रा का अंत’ किसकी कृति है?</p>
+        <div class="opts"><button class="opt" type="button" data-k="A"><span class="k">A</span><span>नंदलाल बोस</span></button><button class="opt" type="button" data-k="B"><span class="k">B</span><span>अवनींद्रनाथ टैगोर</span></button><button class="opt" type="button" data-k="C"><span class="k">C</span><span>चुगताई</span></button><button class="opt" type="button" data-k="D"><span class="k">D</span><span>विजयवर्गीय</span></button></div>
+        <p class="why"><b>कारण</b> अवनींद्रनाथ, 1913 — संध्या के लाल आकाश के सामने थका ऊँट।</p>
+      </div>
+      <div class="q rv" data-a="B">
+        <p>5. ‘शिव और सती’ की रेखा किस परंपरा की याद दिलाती है?</p>
+        <div class="opts"><button class="opt" type="button" data-k="A"><span class="k">A</span><span>मुगल लघु चित्र</span></button><button class="opt" type="button" data-k="B"><span class="k">B</span><span>अजंता की भित्ति-चित्र</span></button><button class="opt" type="button" data-k="C"><span class="k">C</span><span>दक्कन</span></button><button class="opt" type="button" data-k="D"><span class="k">D</span><span>यूरोपीय अकादमिक</span></button></div>
+        <p class="why"><b>कारण</b> अजंता जैसी कोमल, बहती रेखा — नंदलाल बोस की पहचान।</p>
+      </div>
+      <div class="q rv" data-a="B">
+        <p>6. ‘राधिका’ के चित्रकार कौन हैं?</p>
+        <div class="opts"><button class="opt" type="button" data-k="A"><span class="k">A</span><span>क्षितीन्द्रनाथ मजुमदार</span></button><button class="opt" type="button" data-k="B"><span class="k">B</span><span>एम. ए. आर. चुगताई</span></button><button class="opt" type="button" data-k="C"><span class="k">C</span><span>राम गोपाल विजयवर्गीय</span></button><button class="opt" type="button" data-k="D"><span class="k">D</span><span>नंदलाल बोस</span></button></div>
+        <p class="why"><b>कारण</b> चुगताई, लाहौर — मुगल-फ़ारसी अलंकार और कोमल वॉश।</p>
+      </div>
+      <div class="q rv" data-a="B">
+        <p>7. ‘मेघदूत’ का विषय क्या है?</p>
+        <div class="opts"><button class="opt" type="button" data-k="A"><span class="k">A</span><span>युद्ध</span></button><button class="opt" type="button" data-k="B"><span class="k">B</span><span>विरह और संदेश</span></button><button class="opt" type="button" data-k="C"><span class="k">C</span><span>शिकार</span></button><button class="opt" type="button" data-k="D"><span class="k">D</span><span>राज्याभिषेक</span></button></div>
+        <p class="why"><b>कारण</b> कालिदास का मेघदूत — यक्ष का विरह और बादल के हाथ संदेश।</p>
+      </div>
+      <div class="q rv" data-a="C">
+        <p>8. कला भवन की स्थापना कब हुई?</p>
+        <div class="opts"><button class="opt" type="button" data-k="A"><span class="k">A</span><span>1896</span></button><button class="opt" type="button" data-k="B"><span class="k">B</span><span>1905</span></button><button class="opt" type="button" data-k="C"><span class="k">C</span><span>1919</span></button><button class="opt" type="button" data-k="D"><span class="k">D</span><span>1937</span></button></div>
+        <p class="why"><b>कारण</b> 1919 में शांतिनिकेतन में — और नंदलाल बोस चित्रकला विभाग के प्रमुख बने।</p>
+      </div>
+      <div class="q rv" data-a="B">
+        <p>9. हरिपुरा पोस्टर किसने बनाए?</p>
+        <div class="opts"><button class="opt" type="button" data-k="A"><span class="k">A</span><span>अवनींद्रनाथ</span></button><button class="opt" type="button" data-k="B"><span class="k">B</span><span>नंदलाल बोस</span></button><button class="opt" type="button" data-k="C"><span class="k">C</span><span>जामिनी रॉय</span></button><button class="opt" type="button" data-k="D"><span class="k">D</span><span>रवीन्द्रनाथ</span></button></div>
+        <p class="why"><b>कारण</b> 1937 में गांधीजी के निमंत्रण पर नंदलाल बोस ने — किसान, ढोलकिया और दूध बिलोने वाली स्त्री।</p>
+      </div>
+      <div class="q rv" data-a="B">
+        <p>10. बंगाल शैली की मुख्य आलोचना क्या है?</p>
+        <div class="opts"><button class="opt" type="button" data-k="A"><span class="k">A</span><span>रंग बहुत चटक हैं</span></button><button class="opt" type="button" data-k="B"><span class="k">B</span><span>अतीत की ओर पलायन</span></button><button class="opt" type="button" data-k="C"><span class="k">C</span><span>तकनीक बहुत कठिन</span></button><button class="opt" type="button" data-k="D"><span class="k">D</span><span>विषय बहुत आधुनिक</span></button></div>
+        <p class="why"><b>कारण</b> आलोचक कहते हैं कि यह शैली अतीत की ओर भागती है और समकालीन समाज की सच्चाइयों से दूर रहती है।</p>
+      </div></div>
+    <div class="score">
+      <div><span class="mono" style="color:var(--ink-3)">स्कोर</span> <b id="score-v">0 / 10</b></div>
+      <button class="reset" type="button">दोबारा</button>
+    </div>
+  </div>
+</section>
+
+<section id="exam">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="sec-num">09</span><h2 class="sec-t">परीक्षा की नज़र से</h2></div>
+    <p class="lead rv">बंगाल शैली इकाई 2 का हिस्सा है; यहाँ से लगभग हर वर्ष 4–6 अंक का प्रश्न आता है।</p>
+    <div class="exam"><div class="ex rv"><h4>1–2 अंक</h4><p>चित्र, चित्रकार, वर्ष — तीन तथ्य बिना सोचे याद होने चाहिए।</p></div><div class="ex rv"><h4>3 अंक</h4><p>शैली की दो-तीन विशेषताएँ — वॉश, महीन रेखा, सौम्य रंग।</p></div><div class="ex rv"><h4>4 अंक</h4><p>एक चित्र का विषय और संयोजन — ठोस विवरण (थका ऊँट, लाल आकाश, दो आकृतियाँ)।</p></div><div class="ex rv"><h4>6 अंक</h4><p>उद्भव-विकास + विशेषताएँ + चित्रकार + एक उदाहरण — शीर्षक-वार लिखें।</p></div><div class="ex rv"><h4>तुलना</h4><p>बंगाल शैली बनाम रवि वर्मा — भारतीय तकनीक बनाम पाश्चात्य, भाव बनाम यथार्थ।</p></div><div class="ex rv"><h4>आखिरी रात</h4><p>दो सूचियाँ — चार चित्र-चित्रकार, और शैली की सात पहचान।</p></div></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <div><b>अध्याय 6 · बंगाल चित्रकला शैली</b><br>आधार: आपका भेजा हुआ अध्याय (chapter-06.pdf) — छह चित्र, शैली की पहचान, कालक्रम और विशेषताएँ वहीं से लिए गए हैं। पेज पढ़ने के लिए है, रटने के लिए नहीं।</div>
+    <div class="mono" style="text-align:right">कक्षा 12 चित्रकला · CBSE 049 · UP बोर्ड · RBSE</div>
+  </div>
+</footer>
+<script>
+(function(){
+  var bar=document.querySelector('.prog i'), top=document.querySelector('.topbar');
+  function onScroll(){
+    var h=document.documentElement, sc=h.scrollTop||document.body.scrollTop;
+    var max=h.scrollHeight-h.clientHeight;
+    bar.style.width=(max>0?(sc/max*100):0)+'%';
+    top.classList.toggle('on', sc>20);
+  }
+  addEventListener('scroll',onScroll,{passive:true}); onScroll();
+
+  // reveal
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  },{rootMargin:'0px 0px -8% 0px',threshold:.08});
+  document.querySelectorAll('.rv').forEach(function(el,i){
+    el.style.transitionDelay=(Math.min(i%6,5)*60)+'ms'; io.observe(el);
+  });
+
+  // active nav
+  var links=[].slice.call(document.querySelectorAll('.navlinks a'));
+  var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'));}).filter(Boolean);
+  var navio=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting){
+        links.forEach(function(l){ l.classList.toggle('active', l.getAttribute('href')==='#'+e.target.id); });
+      }
+    });
+  },{rootMargin:'-45% 0px -50% 0px'});
+  secs.forEach(function(s){navio.observe(s);});
+
+  // typewriter
+  var tEl=document.querySelector('.type');
+  if(tEl){
+    var lines;try{lines=JSON.parse(tEl.getAttribute('data-lines'));}catch(e){lines=[tEl.textContent||'']}
+    var li=0, ci=0, out=document.createElement('span');
+    var cur=document.createElement('i'); cur.className='cur'; cur.setAttribute('aria-hidden','true');
+    tEl.textContent=''; tEl.appendChild(out); tEl.appendChild(cur);
+    var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(reduce){ out.textContent=lines.join(' '); cur.remove(); }
+    else{
+      (function tick(){
+        var line=lines[li];
+        if(ci<=line.length){ out.textContent=line.slice(0,ci); ci++; setTimeout(tick, 26); }
+        else if(li<lines.length-1){ setTimeout(function(){ li++; ci=0; out.textContent=''; tick(); }, 1500); }
+      })();
+    }
+  }
+
+  // flip cards
+  document.querySelectorAll('.fc').forEach(function(c){
+    c.addEventListener('click',function(){
+      var on=c.getAttribute('aria-pressed')==='true';
+      c.setAttribute('aria-pressed', on?'false':'true');
+    });
+  });
+
+  // quiz
+  var answered=0, right=0, total=document.querySelectorAll('.q').length;
+  var scoreEl=document.getElementById('score-v');
+  document.querySelectorAll('.q').forEach(function(q){
+    var correct=q.getAttribute('data-a');
+    q.querySelectorAll('.opt').forEach(function(b){
+      b.addEventListener('click',function(){
+        if(q.dataset.done) return;
+        q.dataset.done='1';
+        q.querySelectorAll('.opt').forEach(function(o){
+          o.disabled=true;
+          if(o.dataset.k===correct) o.classList.add('good');
+        });
+        if(b.dataset.k!==correct) b.classList.add('bad'); else right++;
+        answered++;
+        var w=q.querySelector('.why'); if(w) w.classList.add('on');
+        if(scoreEl) scoreEl.textContent=right+' / '+total;
+      });
+    });
+  });
+  var rs=document.querySelector('.reset');
+  if(rs) rs.addEventListener('click',function(){
+    answered=0; right=0; if(scoreEl) scoreEl.textContent='0 / '+total;
+    document.querySelectorAll('.q').forEach(function(q){
+      delete q.dataset.done;
+      q.querySelectorAll('.opt').forEach(function(o){ o.disabled=false; o.classList.remove('good','bad'); });
+      var w=q.querySelector('.why'); if(w) w.classList.remove('on');
+    });
+  });
+})();
+</script>
+</body>
+</html>

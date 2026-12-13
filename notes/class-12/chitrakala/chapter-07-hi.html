@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>आधुनिक भारतीय चित्रकला — कहानी की तरह नोट्स</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:ital@0;1&family=Mukta:wght@300;400;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --ink:#2a2118; --ink-2:#574636; --ink-3:#8a7862;
+  --bg:#f8f2e7; --surface:#fffdf7; --surface-2:#f3ebdc;
+  --line:rgba(42,33,24,.13); --line-2:rgba(42,33,24,.07);
+  --accent:#b4532a; --accent-d:#8c3d1d; --accent-tint:rgba(180,83,42,.09);
+  --second:#5f7a4f; --second-tint:rgba(95,122,79,.11);
+  --gold:#b8862c;
+  --shadow:0 1px 2px rgba(42,33,24,.05),0 8px 24px -12px rgba(42,33,24,.18);
+  --f-display:'Tiro Devanagari Hindi','Noto Serif Devanagari',Georgia,serif;
+  --f-body:'Mukta','Noto Sans Devanagari',-apple-system,'Segoe UI',sans-serif;
+  --f-mono:'IBM Plex Mono',ui-monospace,'Courier New',monospace;
+  --maxw:1080px;
+}
+html[data-theme="navy"]{
+  --ink:#182338; --ink-2:#48566e; --ink-3:#7e8b9f;
+  --bg:#f6f3ea; --surface:#fffdf6; --surface-2:#efe9da;
+  --line:rgba(24,35,56,.14); --line-2:rgba(24,35,56,.07);
+  --accent:#1e3a5f; --accent-d:#132842; --accent-tint:rgba(30,58,95,.08);
+  --second:#8f3a34; --second-tint:rgba(143,58,52,.10);
+  --gold:#c39b3f;
+  --shadow:0 1px 2px rgba(24,35,56,.05),0 10px 28px -14px rgba(24,35,56,.22);
+  --f-display:'Instrument Serif',Georgia,serif;
+  --f-body:'Karla',-apple-system,'Segoe UI',sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --ink:#f0e7d8; --ink-2:#c4b5a0; --ink-3:#93826d;
+    --bg:#181410; --surface:#211c17; --surface-2:#2a241d;
+    --line:rgba(240,231,216,.14); --line-2:rgba(240,231,216,.07);
+    --accent:#e08756; --accent-d:#f0a67c; --accent-tint:rgba(224,135,86,.13);
+    --second:#9dba86; --second-tint:rgba(157,186,134,.13);
+    --gold:#d8ae5c; --shadow:0 1px 2px rgba(0,0,0,.4),0 12px 30px -14px rgba(0,0,0,.7);
+  }
+  html[data-theme="navy"]{
+    --ink:#e8eef7; --ink-2:#a9b8cd; --ink-3:#7a8a9f;
+    --bg:#0f1725; --surface:#16202f; --surface-2:#1d2939;
+    --line:rgba(232,238,247,.14); --line-2:rgba(232,238,247,.07);
+    --accent:#7fa8d8; --accent-d:#a8c6ec; --accent-tint:rgba(127,168,216,.13);
+    --second:#d99a92; --second-tint:rgba(217,154,146,.12);
+    --gold:#e2c073;
+  }
+}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:var(--f-body);font-size:17px;line-height:1.72;
+  font-weight:400;letter-spacing:.005em;
+  background-image:radial-gradient(circle at 12% 8%,var(--accent-tint),transparent 42%),
+                   radial-gradient(circle at 88% 22%,var(--second-tint),transparent 40%);
+  background-repeat:no-repeat;
+}
+img,svg{max-width:100%}
+::selection{background:var(--accent);color:#fff}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+.mono{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase}
+
+/* ---------- progress + nav ---------- */
+.prog{position:fixed;inset:0 0 auto;height:3px;background:transparent;z-index:90}
+.prog i{display:block;height:100%;width:0;background:var(--accent);transition:width .12s linear}
+.topbar{
+  position:fixed;top:0;left:0;right:0;z-index:80;padding:10px 0;
+  background:color-mix(in srgb,var(--bg) 86%,transparent);
+  backdrop-filter:blur(10px);border-bottom:1px solid transparent;
+  transition:border-color .3s,background .3s;
+}
+.topbar.on{border-bottom-color:var(--line)}
+.topbar .wrap{display:flex;align-items:center;gap:18px;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--f-display);font-size:.98rem;letter-spacing:.01em}
+.brand b{font-weight:400}
+.brand i{width:9px;height:9px;border-radius:50%;background:var(--accent);display:block;flex:none}
+.navlinks{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.navlinks::-webkit-scrollbar{display:none}
+.navlinks a{
+  color:var(--ink-2);text-decoration:none;font-family:var(--f-mono);font-size:.68rem;
+  letter-spacing:.12em;text-transform:uppercase;padding:7px 10px;border-radius:100px;
+  white-space:nowrap;border:1px solid transparent;transition:.22s
+}
+.navlinks a:hover{color:var(--accent);background:var(--accent-tint)}
+.navlinks a.active{color:var(--accent);border-color:var(--line);background:var(--surface)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;padding:132px 0 64px;overflow:hidden}
+.hero-arch{position:absolute;right:-40px;top:70px;width:min(46vw,430px);opacity:.5;pointer-events:none}
+.hero-arch path,.hero-arch circle,.hero-arch line{fill:none;stroke:var(--accent);stroke-width:1.4}
+.hero-arch .fill{fill:var(--accent-tint);stroke:none}
+.draw{stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 2.6s cubic-bezier(.4,0,.2,1) .3s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.kicker{display:inline-flex;align-items:center;gap:9px;color:var(--accent);margin-bottom:22px}
+.kicker span{width:26px;height:1px;background:var(--accent);display:block}
+h1.hero-t{
+  font-family:var(--f-display);font-weight:400;margin:0 0 18px;
+  font-size:clamp(2.3rem,6.4vw,4.3rem);line-height:1.08;letter-spacing:-.01em;max-width:17ch
+}
+.hero-sub{font-size:clamp(1.02rem,2.1vw,1.2rem);color:var(--ink-2);max-width:56ch;margin:0 0 30px}
+.hero-sub b{color:var(--ink);font-weight:600}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:40px}
+.pill{
+  border:1px solid var(--line);background:var(--surface);border-radius:100px;
+  padding:7px 14px;font-family:var(--f-mono);font-size:.68rem;letter-spacing:.11em;
+  text-transform:uppercase;color:var(--ink-2)
+}
+.pill b{color:var(--accent);font-weight:500}
+.type{
+  font-family:var(--f-display);font-size:clamp(1.05rem,2.4vw,1.35rem);color:var(--accent-d);
+  border-left:2px solid var(--accent);padding-left:18px;min-height:3.4em;max-width:60ch
+}
+.type .cur{display:inline-block;width:1px;height:1.05em;background:var(--accent);vertical-align:-.16em;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.scroll-cue{display:flex;align-items:center;gap:10px;margin-top:46px;color:var(--ink-3)}
+.scroll-cue i{width:1px;height:38px;background:linear-gradient(var(--ink-3),transparent);display:block}
+.scroll-cue b{font-weight:400}
+
+/* ---------- section shell ---------- */
+section{padding:72px 0;position:relative}
+.sec-head{display:flex;align-items:flex-start;gap:20px;margin-bottom:34px}
+.sec-num{
+  font-family:var(--f-mono);font-size:.72rem;letter-spacing:.14em;color:var(--accent);
+  border:1px solid var(--line);border-radius:100px;padding:6px 12px;flex:none;margin-top:6px
+}
+.sec-t{font-family:var(--f-display);font-weight:400;font-size:clamp(1.6rem,3.9vw,2.5rem);line-height:1.15;margin:0}
+.sec-t small{display:block;font-family:var(--f-body);font-size:.86rem;color:var(--ink-3);margin-top:8px;letter-spacing:.02em}
+.lead{font-size:1.1rem;color:var(--ink-2);max-width:68ch}
+.lead b{color:var(--ink);font-weight:600}
+.rule{height:1px;background:var(--line);margin:44px 0}
+
+/* ---------- story cards ---------- */
+.beats{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin:30px 0}
+.beat{
+  background:var(--surface);border:1px solid var(--line-2);border-radius:14px;
+  padding:18px 18px 16px;box-shadow:var(--shadow);position:relative;overflow:hidden
+}
+.beat::before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:var(--accent);opacity:.55}
+.beat h4{margin:0 0 7px;font-family:var(--f-mono);font-size:.66rem;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--accent);font-weight:400}
+.beat p{margin:0;font-size:.95rem;color:var(--ink-2);line-height:1.62}
+
+.centres{display:flex;flex-wrap:wrap;gap:9px;margin:26px 0 6px}
+.chip{
+  border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:9px 13px;
+  font-size:.9rem;color:var(--ink-2);transition:.2s
+}
+.chip b{display:block;color:var(--ink);font-weight:600;font-size:.95rem;margin-bottom:1px}
+.chip:hover{border-color:var(--accent);transform:translateY(-2px)}
+
+/* ---------- tables ---------- */
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface);margin:26px 0}
+table{width:100%;border-collapse:collapse;min-width:560px}
+thead th{
+  text-align:left;padding:13px 16px;font-family:var(--f-mono);font-size:.65rem;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--ink-3);font-weight:400;border-bottom:1px solid var(--line);
+  background:var(--surface-2);position:sticky;top:0
+}
+tbody td{padding:13px 16px;border-bottom:1px solid var(--line-2);font-size:.95rem;vertical-align:top;color:var(--ink-2)}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover td{background:var(--accent-tint)}
+td b{color:var(--ink);font-weight:600}
+td small{display:block;color:var(--ink-3);font-size:.82rem;margin-top:3px}
+
+/* ---------- features list ---------- */
+.feats{list-style:none;padding:0;margin:24px 0;display:grid;gap:11px}
+.feats li{
+  position:relative;padding-left:30px;color:var(--ink-2);font-size:.98rem;
+  break-inside:avoid
+}
+.feats li::before{
+  content:"";position:absolute;left:8px;top:.62em;width:7px;height:7px;
+  border:1px solid var(--accent);border-radius:2px;transform:rotate(45deg)
+}
+.feats li b{color:var(--ink);font-weight:600}
+
+/* ---------- callouts ---------- */
+.call{
+  border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:0 14px 14px 0;
+  background:linear-gradient(90deg,var(--accent-tint),transparent 70%);
+  padding:18px 20px;margin:26px 0
+}
+.call h4{margin:0 0 6px;font-family:var(--f-mono);font-size:.66rem;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--gold);font-weight:400}
+.call p{margin:0;font-size:.97rem;color:var(--ink-2)}
+.call p b{color:var(--ink)}
+.trick{display:flex;gap:14px;align-items:flex-start}
+.trick .big{font-family:var(--f-display);font-size:1.5rem;line-height:1.2;color:var(--accent);flex:none}
+
+/* ---------- timeline ---------- */
+.tl{position:relative;margin:38px 0 10px;padding-left:34px}
+.tl::before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:1px;background:var(--line)}
+.tl-item{position:relative;padding:0 0 26px}
+.tl-item::before{
+  content:"";position:absolute;left:-30px;top:8px;width:9px;height:9px;border-radius:50%;
+  background:var(--bg);border:2px solid var(--accent)
+}
+.tl-item time{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.12em;color:var(--accent);display:block;margin-bottom:3px}
+.tl-item p{margin:0;font-size:.97rem;color:var(--ink-2)}
+.tl-item p b{color:var(--ink)}
+
+/* ---------- flip cards ---------- */
+.deck{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(238px,1fr))}
+.fc{display:block;perspective:1400px;height:212px;cursor:pointer;border:0;background:none;padding:0;
+  text-align:left;font-family:inherit;-webkit-tap-highlight-color:transparent}
+.fc:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:16px}
+.fc-in{display:block;position:relative;width:100%;height:100%;transform-style:preserve-3d;
+  transition:transform .62s cubic-bezier(.4,.05,.2,1)}
+.fc[aria-pressed="true"] .fc-in{transform:rotateY(180deg)}
+.fc-f,.fc-b{
+  display:flex;flex-direction:column;justify-content:space-between;
+  position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  border-radius:14px;padding:18px 18px 16px;border:1px solid var(--line);overflow:hidden
+}
+.fc-f{background:var(--surface);box-shadow:var(--shadow)}
+.fc-b{background:var(--accent);color:#fff;transform:rotateY(180deg);border-color:transparent}
+.fc-f::after{content:"";position:absolute;right:0;top:0;width:34px;height:34px;
+  background:linear-gradient(225deg,var(--surface-2) 50%,transparent 50%);border-left:1px solid var(--line-2)}
+.fc-num{position:absolute;right:11px;bottom:10px;font-family:var(--f-mono);font-size:.62rem;
+  letter-spacing:.1em;color:var(--ink-3)}
+.fc-f .q{display:block;font-size:.97rem;color:var(--ink);line-height:1.5;padding-right:14px;font-weight:500}
+.fc-f .hint{display:block;font-family:var(--f-mono);font-size:.58rem;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--ink-3);padding-top:12px}
+.fc-b .a{display:block;font-size:.95rem;line-height:1.55}
+.fc-b .a b{font-weight:700}
+.fc-b .tag{display:block;font-family:var(--f-mono);font-size:.58rem;letter-spacing:.13em;
+  text-transform:uppercase;opacity:.78;padding-top:12px}
+@media (max-width:640px){.fc{height:232px}}
+
+/* ---------- quiz ---------- */
+.quiz{display:grid;gap:12px;margin-top:28px}
+.q{
+  border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:18px 20px;
+  box-shadow:var(--shadow)
+}
+.q > p{margin:0 0 12px;font-weight:600;font-size:1rem;color:var(--ink)}
+.opts{display:grid;gap:7px}
+.opt{
+  display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;
+  border:1px solid var(--line-2);background:transparent;border-radius:9px;padding:9px 12px;
+  font-family:inherit;font-size:.93rem;color:var(--ink-2);cursor:pointer;transition:.18s
+}
+.opt:hover:not(:disabled){border-color:var(--accent);background:var(--accent-tint);color:var(--ink)}
+.opt .k{font-family:var(--f-mono);font-size:.66rem;color:var(--ink-3);padding-top:2px;flex:none}
+.opt.good{border-color:#4c7a45;background:rgba(76,122,69,.12);color:var(--ink)}
+.opt.bad{border-color:#a8453c;background:rgba(168,69,60,.1);color:var(--ink)}
+.opt:disabled{cursor:default}
+.why{margin:12px 0 0;font-size:.9rem;color:var(--ink-2);border-top:1px dashed var(--line);padding-top:11px;display:none}
+.why.on{display:block;animation:fadeUp .35s ease both}
+.why b{color:var(--accent)}
+.score{
+  margin-top:18px;border:1px solid var(--line);border-radius:14px;background:var(--surface-2);
+  padding:16px 20px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap
+}
+.score b{font-family:var(--f-display);font-size:1.5rem;color:var(--accent)}
+.reset{
+  border:1px solid var(--line);background:var(--surface);border-radius:100px;padding:8px 16px;
+  font-family:var(--f-mono);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--ink-2);cursor:pointer
+}
+.reset:hover{border-color:var(--accent);color:var(--accent)}
+
+/* ---------- exam box ---------- */
+.exam{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.ex{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px}
+.ex h4{margin:0 0 8px;font-size:1rem;font-weight:600;color:var(--ink)}
+.ex p{margin:0;font-size:.92rem;color:var(--ink-2)}
+
+/* ---------- footer ---------- */
+footer{padding:56px 0 70px;border-top:1px solid var(--line);margin-top:20px}
+.foot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;color:var(--ink-3);font-size:.86rem}
+.foot b{color:var(--ink-2);font-weight:600}
+
+/* ---------- reveal ---------- */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.3,1),transform .7s cubic-bezier(.2,.7,.3,1)}
+.rv.in{opacity:1;transform:none}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important}
+  .rv{opacity:1;transform:none}
+  html{scroll-behavior:auto}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .hero{padding:112px 0 40px}
+  section{padding:52px 0}
+  .sec-head{gap:14px}
+  .fc{height:200px}
+  .hero-arch{opacity:.28;width:64vw;right:-70px}
+}
+
+.zig{position:relative;margin:36px 0 0;padding-left:34px}
+.zig::before{content:"";position:absolute;left:10px;top:12px;bottom:12px;width:1px;background:var(--line)}
+.chap{position:relative;padding:0 0 30px}
+.chap::before{content:"";position:absolute;left:-29px;top:14px;width:11px;height:11px;border-radius:50%;
+  background:var(--bg);border:2px solid var(--accent)}
+.chap .yr{font-family:var(--f-mono);font-size:.68rem;letter-spacing:.14em;color:var(--accent)}
+.chap h3{font-family:var(--f-display);font-size:clamp(1.15rem,2.6vw,1.4rem);margin:7px 0 9px;font-weight:400;line-height:1.25}
+.chap p{margin:0;color:var(--ink-2);font-size:.98rem;max-width:64ch}
+.chap .tag{display:inline-block;margin-top:11px;font-family:var(--f-mono);font-size:.61rem;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--ink-3);border:1px solid var(--line);border-radius:100px;padding:4px 11px}
+.pt{display:grid;grid-template-columns:86px 1fr;border:1px solid var(--line);border-radius:16px;overflow:hidden;
+  background:var(--surface);box-shadow:var(--shadow);margin:0 0 18px}
+.sw{display:flex;flex-direction:column}
+.sw i{flex:1;display:block;min-height:34px}
+.pt-body{padding:20px 22px;min-width:0}
+.pt-body h3{font-family:var(--f-display);font-size:1.22rem;margin:0 0 3px;font-weight:400;line-height:1.25}
+.pt-body .who{font-family:var(--f-mono);font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.kv{display:grid;grid-template-columns:104px 1fr;gap:5px 14px;margin:14px 0 0;font-size:.94rem}
+.kv dt{font-family:var(--f-mono);font-size:.6rem;letter-spacing:.11em;text-transform:uppercase;color:var(--ink-3);padding-top:5px}
+.kv dd{margin:0;color:var(--ink-2)}
+@media (max-width:600px){
+  .pt{grid-template-columns:44px 1fr}
+  .kv{grid-template-columns:1fr;gap:2px}
+  .kv dt{padding-top:8px}
+}
+</style>
+</head>
+<body>
+<div class="prog"><i></i></div>
+<div class="topbar">
+  <div class="wrap">
+    <div class="brand"><i></i><b>चित्रकला · अध्याय 7</b></div>
+    <nav class="navlinks"><a href="#kahani">कहानी</a><a href="#paintings">छह चित्र</a><a href="#padav">पड़ाव</a><a href="#spot">कौन-सा चित्र</a><a href="#features">विशेषताएँ</a><a href="#timeline">कालक्रम</a><a href="#cards">फ्लैशकार्ड</a><a href="#quiz">क्विज़</a><a href="#exam">परीक्षा</a></nav>
+  </div>
+</div>
+
+<header class="hero">
+  <svg class="hero-arch" viewBox="0 0 420 520" aria-hidden="true">
+    <path class="fill" d="M210 40c92 0 168 62 168 150v290H42V190C42 102 118 40 210 40z"/>
+    <path class="draw" d="M210 40c92 0 168 62 168 150v290H42V190C42 102 118 40 210 40z"/>
+    <path class="draw" d="M210 78c72 0 130 50 130 120v282H80V198C80 128 138 78 210 78z"/>
+    <circle class="draw" cx="210" cy="150" r="34"/>
+    <circle class="draw" cx="210" cy="150" r="18"/>
+    <path class="draw" d="M210 300c0-38 26-58 26-88M210 300c0-38-26-58-26-88M210 300v90"/>
+  </svg>
+  <div class="wrap">
+    <div class="kicker mono"><span></span>कक्षा 12 · चित्रकला · इकाई 2</div>
+    <h1 class="hero-t">आधुनिक भारतीय चित्रकला की कहानी</h1>
+    <p class="hero-sub">1848 में केरल में एक लड़का पैदा हुआ जो देवताओं को तेल रंग में उतारेगा। फिर आए जामिनी, अमृता और हुसैन — <b>चार कलाकार, चार जवाब</b>: नकल, लोक, रंग और सपाट आकार।</p>
+    <div class="hero-meta"><span class="pill">6 चित्र</span><span class="pill">1848–1990</span><span class="pill">चार पड़ाव</span><span class="pill">थ्योरी 15 अंक</span></div>
+    <div class="type" data-lines="[&quot;राजा रवि वर्मा ने पहली बार भारतीय देवताओं को पाश्चात्य तेल-तकनीक में उतारा — और घर-घर पहुँच गए।&quot;, &quot;फिर हर पीढ़ी ने एक नया सवाल पूछा — और चार अलग जवाब दिए: लोक-रेखा, रंग-खंड, सपाट आकार और आखिर में अमूर्तन।&quot;]"></div>
+    <div class="scroll-cue"><i></i><b class="mono">स्क्रॉल कीजिए — कहानी शुरू होती है</b></div>
+  </div>
+</header>
+
+<section id="kahani">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="sec-num">00</span><h2 class="sec-t">पहले यह समझिए: आधुनिक कला का सवाल क्या था</h2></div>
+    <p class="lead rv">एक ही सवाल हर पीढ़ी से पूछा गया — <b>भारतीय कला क्या हो?</b> हर कलाकार ने अलग जवाब दिया, और यही जवाबों की कड़ी आधुनिक भारतीय कला का इतिहास है।</p>
+    <div class="beats"><div class="beat rv"><h4>रवि वर्मा का जवाब</h4><p>विषय भारतीय, तकनीक पाश्चात्य — तेल रंग, यथार्थवाद, और ओलेग्राफ से जन-प्रसार।</p></div><div class="beat rv"><h4>बंगाल शैली का जवाब</h4><p>तकनीक भी भारतीय चाहिए — वॉश, अजंता, लघु चित्र और स्वदेशी भाव।</p></div><div class="beat rv"><h4>जामिनी रॉय का जवाब</h4><p>लोक-कला — कालीघाट पट की मोटी रेखा, सपाट रंग और बादामी आँखें; कला घर के लिए।</p></div><div class="beat rv"><h4>अमृता का जवाब</h4><p>रंग-खंड और स्त्री-अनुभव — बिना रेखा, बिना गहराई; गाँव की स्त्रियाँ कला का केंद्र।</p></div><div class="beat rv"><h4>हुसैन का जवाब</h4><p>सपाट कटे आकार और बड़ा फलक — भारतीय विषय, आधुनिक भाषा।</p></div><div class="beat rv"><h4>आगे के जवाब</h4><p>अमूर्तन, नव-तांत्रिक कला, बड़ौदा की कथात्मक आकृति और 1990 के बाद नई मीडिया।</p></div></div>
+    <div class="rule"></div>
+    <div class="sec-head rv"><span class="sec-num">01</span><h2 class="sec-t">चार कलाकार, चार मोड़<small>आधुनिक कला की कहानी संस्थाओं और समूहों की कहानी है — हर मोड़ एक नई संस्था या नए समूह से जुड़ा है।</small></h2></div>
+    <div class="zig"><div class="chap rv"><span class="yr">1848 · केरल</span><h3>रवि वर्मा का जन्म</h3><p>केरल के किलिमनूर में राजा रवि वर्मा का जन्म — आगे इन्होंने पहली बार भारतीय पौराणिक विषयों को पेशेवर तेल-तकनीक में चित्रित किया।</p><span class="tag">राजा रवि वर्मा</span></div><div class="chap rv"><span class="yr">1896 · कलकत्ता</span><h3>कला-शिक्षा का भारतीयकरण</h3><p>हैवेल और अवनींद्रनाथ ने कलकत्ता कला विद्यालय में भारतीय परंपरा को पढ़ाना शुरू किया — ‘नकल’ के विरुद्ध पहली संस्थागत चोट।</p><span class="tag">हैवेल · अवनींद्रनाथ</span></div><div class="chap rv"><span class="yr">1919 · शांतिनिकेतन</span><h3>कला भवन</h3><p>कला भवन बना और कला प्रकृति, लोक-जीवन और स्वतंत्र प्रयोग की ओर मुड़ी — रवीन्द्रनाथ, बेनोडे बिहारी और रामकिंकर यहीं से।</p><span class="tag">रवीन्द्रनाथ · बेनोडे बिहारी · रामकिंकर</span></div><div class="chap rv"><span class="yr">1934–40 · अमृता</span><h3>भारत लौटना और रंग-खंड</h3><p>अमृता शेरगिल पेरिस से भारत लौटीं (1934), ‘तीन कन्याएँ’ (1935) बनाईं और 1940 में ‘हल्दी पीसने वालियाँ’ — गाँव की स्त्रियाँ पहली बार आधुनिक रंग-भाषा में।</p><span class="tag">अमृता शेरगिल</span></div><div class="chap rv"><span class="yr">1943 · कलकत्ता ग्रुप</span><h3>युद्ध और सामाजिक यथार्थ</h3><p>कलकत्ता ग्रुप बना — बंगाल शैली के रोमानी अतीत के बजाय युद्ध, अकाल, गरीबी और अंधकार को चित्रित किया।</p><span class="tag">परितोष सेन · सुभो टैगोर</span></div><div class="chap rv"><span class="yr">1946 · बंबई</span><h3>प्रगतिशील कलाकार संघ</h3><p>सूज़ा, हुसैन, रज़ा, आरा, गाडे और बक्रे ने यह समूह बनाया — भारतीय कला को अंतरराष्ट्रीय आधुनिकता से जोड़ा।</p><span class="tag">सूज़ा · हुसैन · रज़ा · आरा · गाडे · बक्रे</span></div><div class="chap rv"><span class="yr">1963 · ग्रुप 1890</span><h3>अमूर्तन की ओर</h3><p>ग्रुप 1890 बना — आकृति हटने लगी और रंग, रेखा तथा भारतीय मिथक नए ढंग से जुड़े।</p><span class="tag">जे. स्वामीनाथन · हिम्मत शाह</span></div><div class="chap rv"><span class="yr">1980 का दशक · हुसैन</span><h3>मदर टेरेसा</h3><p>हुसैन ने मदर टेरेसा पर श्रृंखला बनाई — बिना चेहरे, सपाट कटे आकार में; सेवा का सार्वभौमिक रूप।</p><span class="tag">एम. एफ. हुसैन</span></div><div class="chap rv"><span class="yr">1990 के बाद</span><h3>नई मीडिया</h3><p>स्थापना कला, वीडियो और डिजिटल माध्यम आए — कला अब केवल कैनवास पर नहीं रही।</p><span class="tag">नई पीढ़ी</span></div></div>
+  </div>
+</section>
+
+<section id="paintings">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="sec-num">02</span><h2 class="sec-t">छह चित्र — चार निर्धारित, दो पूरक<small>पाठ्यक्रम में चार चित्र निर्धारित हैं; ‘तीन कन्याएँ’ और ‘जादूगर’ कुछ वर्ष पहले तक पाठ्यक्रम में थे और आज भी पुस्तकों-पत्रों में आते हैं।</small></h2></div>
+    <article class="pt rv">
+          <div class="sw" aria-hidden="true"><i style="background:#2b3f63"></i><i style="background:#8a6a3a"></i><i style="background:#c9721f"></i></div>
+          <div class="pt-body">
+            <span class="who">राजा रवि वर्मा · 19वीं सदी उत्तरार्ध · तेल रंग</span>
+            <h3>समुद्र के गर्व का विनाश करते राम</h3>
+            <dl class="kv">
+              <dt>दिखता क्या है</dt><dd>रामायण का प्रसंग — समुद्र ने रास्ता नहीं दिया, राम ने धनुष उठाया, और समुद्र-देवता लहरों से उभरकर हाथ जोड़े विनती करते हैं।</dd>
+              <dt>संयोजन</dt><dd>राम धनुष-बाण के साथ मुख्य आकृति; दूसरी ओर लहरों से उभरती देव-आकृति; पीछे गहरा नीला-हरा जल और धूमिल आकाश।</dd>
+              <dt>सौंदर्य</dt><dd>पाश्चात्य अकादमिक यथार्थवाद — छाया-प्रकाश, परिप्रेक्ष्य, सटीक शरीर-रचना और वस्त्र; विषय भारतीय।</dd>
+              <dt>मूल्य</dt><dd>धर्म का साहस, संकल्प की शक्ति और विनम्रता — शक्ति दिखाकर भी संवाद का रास्ता खुला।</dd>
+            </dl>
+          </div>
+        </article><article class="pt rv">
+          <div class="sw" aria-hidden="true"><i style="background:#b8322a"></i><i style="background:#c9a06a"></i><i style="background:#4d6b4a"></i></div>
+          <div class="pt-body">
+            <span class="who">जामिनी रॉय · 20वीं सदी मध्य · बंगाल</span>
+            <h3>माँ और बच्चा</h3>
+            <dl class="kv">
+              <dt>दिखता क्या है</dt><dd>माँ बच्चे को गोद में लिए — सरल, स्थिर और स्नेहपूर्ण मुद्रा; कोई पृष्ठभूमि-विवरण नहीं।</dd>
+              <dt>संयोजन</dt><dd>दो आकृतियाँ फलक के केंद्र में; मोटी काली रेखा आकृतियों को घेरती है, रंग सपाट और मिट्टी जैसे।</dd>
+              <dt>सौंदर्य</dt><dd>कालीघाट पट और लोक-कला से ली मोटी रेखा, सपाट रंग, बादामी आँखें; कोई छाया या गहराई नहीं।</dd>
+              <dt>मूल्य</dt><dd>मातृत्व, स्नेह, सादगी और जन-निकटता — कला घर के लिए, संग्रहालय के लिए नहीं।</dd>
+            </dl>
+          </div>
+        </article><article class="pt rv">
+          <div class="sw" aria-hidden="true"><i style="background:#d9a441"></i><i style="background:#b8322a"></i><i style="background:#3f5f6b"></i></div>
+          <div class="pt-body">
+            <span class="who">अमृता शेरगिल · 1940 · तेल रंग</span>
+            <h3>हल्दी पीसने वालियाँ</h3>
+            <dl class="kv">
+              <dt>दिखता क्या है</dt><dd>गाँव की स्त्रियाँ हल्दी पीसती हुईं — झुकी देह, काम में लगे हाथ, शांत चेहरे।</dd>
+              <dt>संयोजन</dt><dd>आकृतियाँ रेखा से नहीं, चटक रंग-खंडों से बनीं; कोई गहराई या छाया नहीं, इसलिए चित्र सपाट और तीव्र।</dd>
+              <dt>सौंदर्य</dt><dd>बसोहली लघु-चित्र की चटक सपाट रंग-योजना और गोगाँ के रंग-खंड — दोनों का प्रभाव; पेरिस की आधुनिक तकनीक।</dd>
+              <dt>मूल्य</dt><dd>श्रम की गरिमा, स्त्री-सहभागिता, सामूहिकता और सहानुभूति।</dd>
+            </dl>
+          </div>
+        </article><article class="pt rv">
+          <div class="sw" aria-hidden="true"><i style="background:#e8e2d4"></i><i style="background:#b8322a"></i><i style="background:#2b3f63"></i></div>
+          <div class="pt-body">
+            <span class="who">एम. एफ. हुसैन · 1980 का दशक</span>
+            <h3>मदर टेरेसा</h3>
+            <dl class="kv">
+              <dt>दिखता क्या है</dt><dd>मदर टेरेसा बिना चेहरे, सपाट कटे आकार में, बार-बार दोहराई गई — गोद में बच्चा या दीन-दुखी लिए हुए।</dd>
+              <dt>संयोजन</dt><dd>मध्य में मुख्य आकृति, चारों ओर उसी आकृति का दोहराव; सपाट रंग-क्षेत्र; मध्य मुद्रा माइकलएंजेलो की ‘पिएता’ जैसी।</dd>
+              <dt>सौंदर्य</dt><dd>सपाट कटे आकार, अनुपस्थित चेहरा, सशक्त रेखा और बड़ा फलक — भारतीय विषय पर आधुनिक भाषा।</dd>
+              <dt>मूल्य</dt><dd>करुणा, सेवा, त्याग और मानवता — चेहरा न होने से आकृति हर सेवक की प्रतीक बन जाती है।</dd>
+            </dl>
+          </div>
+        </article><article class="pt rv">
+          <div class="sw" aria-hidden="true"><i style="background:#3f5f6b"></i><i style="background:#8a5a4a"></i><i style="background:#c9a24a"></i></div>
+          <div class="pt-body">
+            <span class="who">अमृता शेरगिल · 1935</span>
+            <h3>तीन कन्याएँ (पूरक)</h3>
+            <dl class="kv">
+              <dt>दिखता क्या है</dt><dd>तीन स्त्रियाँ सुस्त और चिंतित मुद्रा में — चेहरों पर उदासी, देह में शिथिलता; अकेलापन और प्रतीक्षा का चित्र।</dd>
+              <dt>संयोजन</dt><dd>तीनों आकृतियाँ निकट बैठी, सरल पृष्ठभूमि, गहरे शांत रंग; कोई कथा नहीं, केवल मनोदशा।</dd>
+              <dt>सौंदर्य</dt><dd>भारतीय लघु-चित्र की रंग-योजना और यूरोपीय आधुनिकता का संगम; सरल आकृतियाँ और गहरे रंग।</dd>
+              <dt>मूल्य</dt><dd>स्त्री-अनुभव की गरिमा, अंतर्मुखता और सहानुभूति।</dd>
+            </dl>
+          </div>
+        </article><article class="pt rv">
+          <div class="sw" aria-hidden="true"><i style="background:#6b5a3a"></i><i style="background:#b8322a"></i><i style="background:#2b3f63"></i></div>
+          <div class="pt-body">
+            <span class="who">गगनेंद्रनाथ टैगोर · 20वीं सदी प्रारंभ</span>
+            <h3>जादूगर (पूरक)</h3>
+            <dl class="kv">
+              <dt>दिखता क्या है</dt><dd>जादूगर और उसके चारों ओर की आकृतियाँ ज्यामितीय खंडों में बँटी हुई — रंग सीमित और सपाट।</dd>
+              <dt>संयोजन</dt><dd>आकृतियाँ टूटकर तलों में बँटी हैं, एक ही समय में कई दृष्टिकोण; फिर भी दृश्य पहचाना जाता है।</dd>
+              <dt>सौंदर्य</dt><dd>भारतीय विषय पर क्यूबिज़्म का पहला बड़ा प्रयोग — रेखा और तल का ज्यामितीय खेल।</dd>
+              <dt>मूल्य</dt><dd>नवीनता, साहस और परंपरा से संवाद — आधुनिकता नकल नहीं, अनुवाद हो सकती है।</dd>
+            </dl>
+          </div>
+        </article>
+  </div>
+</section>
+
+<section id="upshaili">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="sec-num">03</span><h2 class="sec-t">आधुनिक कला के पड़ाव — एक तालिका में</h2></div>
+    <p class="lead rv">यही तालिका छह अंक के उत्तर की रीढ़ है — कला कंपनी स्कूल से 1990 के दशक तक कैसे बदली।</p>
+    <div class="tbl-wrap rv"><table><thead><tr><th>पड़ाव</th><th>समय</th><th>विशेषता</th><th>प्रमुख नाम</th></tr></thead><tbody><tr><td><b>कंपनी स्कूल</b></td><td>18वीं-19वीं सदी</td><td>यूरोपीय ग्राहकों के लिए भारतीय विषय, जल रंग, यथार्थ विवरण</td><td>अज्ञात दरबारी चित्रकार</td></tr><tr><td><b>रवि वर्मा का युग</b></td><td>19वीं सदी उत्तरार्ध</td><td>तेल रंग में पौराणिक विषय, पाश्चात्य यथार्थवाद, ओलेग्राफ से जन-प्रसार</td><td>राजा रवि वर्मा</td></tr><tr><td><b>बंगाल शैली</b></td><td>20वीं सदी प्रारंभ</td><td>स्वदेशी पुनरुत्थान, वॉश तकनीक, भारतीय परंपरा की वापसी</td><td>अवनींद्रनाथ, नंदलाल</td></tr><tr><td><b>शांतिनिकेतन</b></td><td>1919 के बाद</td><td>कला भवन; प्रकृति, लोक-जीवन और स्वतंत्र प्रयोग</td><td>रवीन्द्रनाथ, बेनोडे बिहारी, रामकिंकर</td></tr><tr><td><b>कलकत्ता ग्रुप</b></td><td>1943</td><td>युद्ध-कालीन यथार्थ, सामाजिक विषय, अंधकार</td><td>परितोष सेन, सुभो टैगोर</td></tr><tr><td><b>प्रगतिशील संघ</b></td><td>1946, बंबई</td><td>आधुनिकतावाद, स्वतंत्र प्रयोग, अंतरराष्ट्रीय भाषा</td><td>सूज़ा, हुसैन, रज़ा, आरा, गाडे, बक्रे</td></tr><tr><td><b>ग्रुप 1890</b></td><td>1963</td><td>अमूर्तन और भारतीय मिथक का नया मेल</td><td>जे. स्वामीनाथन, हिम्मत शाह</td></tr><tr><td><b>नव-तांत्रिक कला</b></td><td>1960-70 का दशक</td><td>बिंदु, त्रिकोण, यंत्र और रंग-क्षेत्र</td><td>रज़ा, बीरेन डे, संतोष, पणिकर</td></tr><tr><td><b>कथात्मक आकृति</b></td><td>1970-80 का दशक</td><td>बड़ौदा; लोक-कथा, व्यंग्य और शहरी जीवन</td><td>सुब्रमण्यम, खाखर, शेख</td></tr><tr><td><b>नई मीडिया</b></td><td>1990 के बाद</td><td>स्थापना, वीडियो, फोटो-यथार्थवाद</td><td>नई पीढ़ी</td></tr></tbody></table></div>
+  </div>
+</section>
+
+<section id="pehchan">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="sec-num">04</span><h2 class="sec-t">एक नज़र में पहचान — ‘कौन-सा चित्र है?’</h2></div>
+    <p class="lead rv">क्लू पढ़िए, चित्र और चित्रकार दोनों याद आ जाएँगे।</p>
+    <div class="tbl-wrap rv"><table><thead><tr><th>अगर चित्र में दिखे…</th><th>तो वह है</th></tr></thead><tbody><tr><td>धनुषधारी राम और लहरों से उभरती देव-आकृति, तेल रंग</td><td><b>समुद्र के गर्व का विनाश करते राम — रवि वर्मा</b></td></tr><tr><td>मोटी काली रेखा, सपाट रंग, बादामी आँखें, माँ-बच्चा</td><td><b>माँ और बच्चा — जामिनी रॉय</b></td></tr><tr><td>हल्दी पीसती स्त्रियाँ, चटक रंग-खंड, कोई रेखा नहीं</td><td><b>हल्दी पीसने वालियाँ — अमृता, 1940</b></td></tr><tr><td>बिना चेहरे, सपाट कटे आकार, दोहराव</td><td><b>मदर टेरेसा — हुसैन, 1980 का दशक</b></td></tr><tr><td>तीन स्त्रियाँ, सुस्त मुद्रा, गहरे शांत रंग</td><td><b>तीन कन्याएँ — अमृता, 1935</b></td></tr><tr><td>ज्यामितीय खंडों में बँटी आकृतियाँ, सीमित रंग</td><td><b>जादूगर — गगनेंद्रनाथ</b></td></tr><tr><td>कोई रेखा नहीं, केवल रंग के टुकड़े</td><td><b>अमृता की शैली — रंग-खंड</b></td></tr></tbody></table></div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="sec-num">05</span><h2 class="sec-t">आधुनिक कला की सात पहचान<small>ये सात बिंदु 3 अंक और 6 अंक — दोनों उत्तरों का ढाँचा बन जाते हैं।</small></h2></div>
+    <ul class="feats rv"><li><b>व्यक्तिगत अभिव्यक्ति</b> — हर कलाकार की अपनी शैली; दरबार या शैली के नियम नहीं।</li><li><b>विषय का बदलाव</b> — देवता-राजा से हटकर गाँव, स्त्री, श्रम, नगर और पहचान।</li><li><b>नई सामग्री</b> — तेल, टेम्पेरा, ऐक्रेलिक, छापा-कला, स्थापना और वीडियो।</li><li><b>लोक-परंपरा की वापसी</b> — जामिनी की लोक-रेखा और बाद में बड़ौदा की लोक-कथा।</li><li><b>अमूर्तन</b> — आकृति हटकर रंग, रेखा और रूप ही विषय बन गए।</li><li><b>समूह और संस्थाएँ</b> — कलकत्ता ग्रुप (1943), प्रगतिशील संघ (1946), ग्रुप 1890 (1963)।</li><li><b>आलोचना</b> — कुछ आलोचक कहते हैं कि आधुनिक कला जनता से दूर होकर बाज़ार और संग्रहालय तक सिमट गई।</li></ul>
+  </div>
+</section>
+
+<section id="timeline">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="sec-num">06</span><h2 class="sec-t">कालक्रम — दस तिथियाँ</h2></div>
+    <p class="lead rv">आधुनिक कला की कहानी संस्थाओं और समूहों की कहानी है — तिथियाँ इन्हीं से जुड़ी हैं।</p>
+    <div class="tl"><div class="tl-item rv"><time>1848</time><p><b>राजा रवि वर्मा</b> का जन्म (केरल)।</p></div><div class="tl-item rv"><time>1887</time><p><b>जामिनी रॉय</b> का जन्म।</p></div><div class="tl-item rv"><time>1896</time><p>कलकत्ता कला विद्यालय में <b>भारतीयकरण</b>।</p></div><div class="tl-item rv"><time>1919</time><p>शांतिनिकेतन में <b>कला भवन</b> की स्थापना।</p></div><div class="tl-item rv"><time>1935</time><p><b>‘तीन कन्याएँ’</b> — अमृता शेरगिल।</p></div><div class="tl-item rv"><time>1940</time><p><b>‘हल्दी पीसने वालियाँ’</b> — अमृता।</p></div><div class="tl-item rv"><time>1943</time><p><b>कलकत्ता ग्रुप</b> की स्थापना।</p></div><div class="tl-item rv"><time>1946</time><p>बंबई में <b>प्रगतिशील कलाकार संघ</b>।</p></div><div class="tl-item rv"><time>1963</time><p><b>ग्रुप 1890</b>।</p></div><div class="tl-item rv"><time>1980 का दशक</time><p>हुसैन की <b>‘मदर टेरेसा’</b> श्रृंखला; 1990 के बाद स्थापना कला और नई मीडिया।</p></div></div>
+  </div>
+</section>
+
+<section id="cards">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="sec-num">07</span><h2 class="sec-t">फ्लैशकार्ड — क्लिक कीजिए, पलटिए</h2></div>
+    <p class="lead rv">बारह कार्ड, बारह सबसे ज़्यादा पूछे जाने वाले तथ्य। पहले खुद सोचिए, फिर पलटकर जाँचिए।</p>
+    <div class="deck">
+      <button class="fc rv" aria-pressed="false" type="button" aria-label="रवि वर्मा का जन्म कब और कहाँ?">
+        <span class="fc-in">
+          <span class="fc-f">
+            <span class="q">रवि वर्मा का जन्म कब और कहाँ?</span>
+            <span class="hint">पलटने के लिए क्लिक कीजिये</span>
+            <span class="fc-num">01</span>
+          </span>
+          <span class="fc-b"><span class="a"><b>1848, केरल</b> (किलिमनूर, त्रावणकोर)।</span><span class="tag">उत्तर</span></span>
+        </span>
+      </button>
+      <button class="fc rv" aria-pressed="false" type="button" aria-label="रवि वर्मा का माध्यम क्या था?">
+        <span class="fc-in">
+          <span class="fc-f">
+            <span class="q">रवि वर्मा का माध्यम क्या था?</span>
+            <span class="hint">पलटने के लिए क्लिक कीजिये</span>
+            <span class="fc-num">02</span>
+          </span>
+          <span class="fc-b"><span class="a"><b>तेल रंग</b> — पाश्चात्य अकादमिक यथार्थवाद में।</span><span class="tag">उत्तर</span></span>
+        </span>
+      </button>
+      <button class="fc rv" aria-pressed="false" type="button" aria-label="‘समुद्र के गर्व का विनाश करते राम’ का स्रोत?">
+        <span class="fc-in">
+          <span class="fc-f">
+            <span class="q">‘समुद्र के गर्व का विनाश करते राम’ का स्रोत?</span>
+            <span class="hint">पलटने के लिए क्लिक कीजिये</span>
+            <span class="fc-num">03</span>
+          </span>
+          <span class="fc-b"><span class="a"><b>रामायण</b> — राम ने समुद्र से रास्ता माँगा।</span><span class="tag">उत्तर</span></span>
+        </span>
+      </button>
+      <button class="fc rv" aria-pressed="false" type="button" aria-label="जामिनी रॉय की शैली का स्रोत?">
+        <span class="fc-in">
+          <span class="fc-f">
+            <span class="q">जामिनी रॉय की शैली का स्रोत?</span>
+            <span class="hint">पलटने के लिए क्लिक कीजिये</span>
+            <span class="fc-num">04</span>
+          </span>
+          <span class="fc-b"><span class="a"><b>कालीघाट पट और बंगाल लोक-कला</b>।</span><span class="tag">उत्तर</span></span>
+        </span>
+      </button>
+      <button class="fc rv" aria-pressed="false" type="button" aria-label="जामिनी रॉय की तीन पहचान?">
+        <span class="fc-in">
+          <span class="fc-f">
+            <span class="q">जामिनी रॉय की तीन पहचान?</span>
+            <span class="hint">पलटने के लिए क्लिक कीजिये</span>
+            <span class="fc-num">05</span>
+          </span>
+          <span class="fc-b"><span class="a"><b>मोटी काली रेखा, सपाट रंग, बादामी आँखें</b>।</span><span class="tag">उत्तर</span></span>
+        </span>
+      </button>
+      <button class="fc rv" aria-pressed="false" type="button" aria-label="अमृता का जन्म कहाँ हुआ?">
+        <span class="fc-in">
+          <span class="fc-f">
+            <span class="q">अमृता का जन्म कहाँ हुआ?</span>
+            <span class="hint">पलटने के लिए क्लिक कीजिये</span>
+            <span class="fc-num">06</span>
+          </span>
+          <span class="fc-b"><span class="a"><b>बुडापेस्ट, हंगरी</b> — 1913; शिक्षा पेरिस में।</span><span class="tag">उत्तर</span></span>
+        </span>
+      </button>
+      <button class="fc rv" aria-pressed="false" type="button" aria-label="‘हल्दी पीसने वालियाँ’ किस वर्ष बनी?">
+        <span class="fc-in">
+          <span class="fc-f">
+            <span class="q">‘हल्दी पीसने वालियाँ’ किस वर्ष बनी?</span>
+            <span class="hint">पलटने के लिए क्लिक कीजिये</span>
+            <span class="fc-num">07</span>
+          </span>
+          <span class="fc-b"><span class="a"><b>1940</b> — अमृता शेरगिल।</span><span class="tag">उत्तर</span></span>
+        </span>
+      </button>
+      <button class="fc rv" aria-pressed="false" type="button" aria-label="उस चित्र पर किन दो प्रभाव माने जाते हैं?">
+        <span class="fc-in">
+          <span class="fc-f">
+            <span class="q">उस चित्र पर किन दो प्रभाव माने जाते हैं?</span>
+            <span class="hint">पलटने के लिए क्लिक कीजिये</span>
+            <span class="fc-num">08</span>
+          </span>
+          <span class="fc-b"><span class="a"><b>बसोहली लघु-चित्र</b> और <b>गोगाँ</b> के रंग-खंड।</span><span class="tag">उत्तर</span></span>
+        </span>
+      </button>
+      <button class="fc rv" aria-pressed="false" type="button" aria-label="‘मदर टेरेसा’ के चित्रकार?">
+        <span class="fc-in">
+          <span class="fc-f">
+            <span class="q">‘मदर टेरेसा’ के चित्रकार?</span>
+            <span class="hint">पलटने के लिए क्लिक कीजिये</span>
+            <span class="fc-num">09</span>
+          </span>
+          <span class="fc-b"><span class="a"><b>एम. एफ. हुसैन</b> — 1980 का दशक।</span><span class="tag">उत्तर</span></span>
+        </span>
+      </button>
+      <button class="fc rv" aria-pressed="false" type="button" aria-label="प्रगतिशील कलाकार संघ कब बना?">
+        <span class="fc-in">
+          <span class="fc-f">
+            <span class="q">प्रगतिशील कलाकार संघ कब बना?</span>
+            <span class="hint">पलटने के लिए क्लिक कीजिये</span>
+            <span class="fc-num">10</span>
+          </span>
+          <span class="fc-b"><span class="a"><b>1946, बंबई</b> — सूज़ा, हुसैन, रज़ा, आरा, गाडे, बक्रे।</span><span class="tag">उत्तर</span></span>
+        </span>
+      </button>
+      <button class="fc rv" aria-pressed="false" type="button" aria-label="कलकत्ता ग्रुप कब बना?">
+        <span class="fc-in">
+          <span class="fc-f">
+            <span class="q">कलकत्ता ग्रुप कब बना?</span>
+            <span class="hint">पलटने के लिए क्लिक कीजिये</span>
+            <span class="fc-num">11</span>
+          </span>
+          <span class="fc-b"><span class="a"><b>1943</b> — युद्ध-कालीन यथार्थ और सामाजिक विषय।</span><span class="tag">उत्तर</span></span>
+        </span>
+      </button>
+      <button class="fc rv" aria-pressed="false" type="button" aria-label="‘जादूगर’ किसकी कृति है?">
+        <span class="fc-in">
+          <span class="fc-f">
+            <span class="q">‘जादूगर’ किसकी कृति है?</span>
+            <span class="hint">पलटने के लिए क्लिक कीजिये</span>
+            <span class="fc-num">12</span>
+          </span>
+          <span class="fc-b"><span class="a"><b>गगनेंद्रनाथ टैगोर</b> — भारतीय विषय पर क्यूबिज़्म।</span><span class="tag">उत्तर</span></span>
+        </span>
+      </button></div>
+  </div>
+</section>
+
+<section id="quiz">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="sec-num">08</span><h2 class="sec-t">दस सवाल — खुद को जाँचिए</h2></div>
+    <p class="lead rv">हर सवाल पर एक विकल्प चुनिए। सही उत्तर हरा हो जाएगा और नीचे कारण दिखेगा।</p>
+    <div class="quiz">
+      <div class="q rv" data-a="B">
+        <p>1. रवि वर्मा किस माध्यम के लिए प्रसिद्ध हैं?</p>
+        <div class="opts"><button class="opt" type="button" data-k="A"><span class="k">A</span><span>वॉश</span></button><button class="opt" type="button" data-k="B"><span class="k">B</span><span>तेल रंग</span></button><button class="opt" type="button" data-k="C"><span class="k">C</span><span>टेम्पेरा</span></button><button class="opt" type="button" data-k="D"><span class="k">D</span><span>वुडकट</span></button></div>
+        <p class="why"><b>कारण</b> तेल रंग — पाश्चात्य यथार्थवादी तकनीक में उन्होंने भारतीय पौराणिक विषय चित्रित किए।</p>
+      </div>
+      <div class="q rv" data-a="B">
+        <p>2. ‘माँ और बच्चा’ के चित्रकार कौन हैं?</p>
+        <div class="opts"><button class="opt" type="button" data-k="A"><span class="k">A</span><span>अमृता शेरगिल</span></button><button class="opt" type="button" data-k="B"><span class="k">B</span><span>जामिनी रॉय</span></button><button class="opt" type="button" data-k="C"><span class="k">C</span><span>हुसैन</span></button><button class="opt" type="button" data-k="D"><span class="k">D</span><span>गगनेंद्रनाथ</span></button></div>
+        <p class="why"><b>कारण</b> जामिनी रॉय — मोटी काली रेखा, सपाट रंग और बादामी आँखें।</p>
+      </div>
+      <div class="q rv" data-a="B">
+        <p>3. ‘हल्दी पीसने वालियाँ’ किस वर्ष बनी?</p>
+        <div class="opts"><button class="opt" type="button" data-k="A"><span class="k">A</span><span>1935</span></button><button class="opt" type="button" data-k="B"><span class="k">B</span><span>1940</span></button><button class="opt" type="button" data-k="C"><span class="k">C</span><span>1946</span></button><button class="opt" type="button" data-k="D"><span class="k">D</span><span>1950</span></button></div>
+        <p class="why"><b>कारण</b> 1940 में — अमृता शेरगिल; आकृतियाँ रेखा से नहीं, चटक रंग-खंडों से बनी हैं।</p>
+      </div>
+      <div class="q rv" data-a="B">
+        <p>4. ‘मदर टेरेसा’ में आकृति कैसी है?</p>
+        <div class="opts"><button class="opt" type="button" data-k="A"><span class="k">A</span><span>यथार्थ चेहरे के साथ</span></button><button class="opt" type="button" data-k="B"><span class="k">B</span><span>बिना चेहरे, सपाट कटे आकार में</span></button><button class="opt" type="button" data-k="C"><span class="k">C</span><span>केवल रेखा-चित्र</span></button><button class="opt" type="button" data-k="D"><span class="k">D</span><span>मूर्ति जैसी</span></button></div>
+        <p class="why"><b>कारण</b> बिना चेहरे — इसीलिए आकृति किसी एक व्यक्ति की नहीं, सेवा के सार्वभौमिक रूप की प्रतीक बन जाती है।</p>
+      </div>
+      <div class="q rv" data-a="B">
+        <p>5. प्रगतिशील कलाकार संघ की स्थापना कब हुई?</p>
+        <div class="opts"><button class="opt" type="button" data-k="A"><span class="k">A</span><span>1943</span></button><button class="opt" type="button" data-k="B"><span class="k">B</span><span>1946</span></button><button class="opt" type="button" data-k="C"><span class="k">C</span><span>1950</span></button><button class="opt" type="button" data-k="D"><span class="k">D</span><span>1963</span></button></div>
+        <p class="why"><b>कारण</b> 1946 में बंबई में — सूज़ा, हुसैन, रज़ा, आरा, गाडे और बक्रे।</p>
+      </div>
+      <div class="q rv" data-a="B">
+        <p>6. कलकत्ता ग्रुप की विशेषता क्या थी?</p>
+        <div class="opts"><button class="opt" type="button" data-k="A"><span class="k">A</span><span>पौराणिक विषय</span></button><button class="opt" type="button" data-k="B"><span class="k">B</span><span>युद्ध-कालीन यथार्थ और सामाजिक विषय</span></button><button class="opt" type="button" data-k="C"><span class="k">C</span><span>केवल अमूर्तन</span></button><button class="opt" type="button" data-k="D"><span class="k">D</span><span>केवल लोक-कला</span></button></div>
+        <p class="why"><b>कारण</b> 1943 में बना यह समूह युद्ध, अकाल, गरीबी और अंधकार को चित्रित करता था।</p>
+      </div>
+      <div class="q rv" data-a="A">
+        <p>7. ‘तीन कन्याएँ’ किसकी कृति है?</p>
+        <div class="opts"><button class="opt" type="button" data-k="A"><span class="k">A</span><span>अमृता शेरगिल</span></button><button class="opt" type="button" data-k="B"><span class="k">B</span><span>जामिनी रॉय</span></button><button class="opt" type="button" data-k="C"><span class="k">C</span><span>हुसैन</span></button><button class="opt" type="button" data-k="D"><span class="k">D</span><span>चुगताई</span></button></div>
+        <p class="why"><b>कारण</b> अमृता, 1935 — तीन स्त्रियाँ, सुस्त मुद्रा, गहरे शांत रंग।</p>
+      </div>
+      <div class="q rv" data-a="B">
+        <p>8. ‘जादूगर’ में किस पाश्चात्य शैली का प्रभाव है?</p>
+        <div class="opts"><button class="opt" type="button" data-k="A"><span class="k">A</span><span>इंप्रेशनिज़्म</span></button><button class="opt" type="button" data-k="B"><span class="k">B</span><span>क्यूबिज़्म</span></button><button class="opt" type="button" data-k="C"><span class="k">C</span><span>बारोक</span></button><button class="opt" type="button" data-k="D"><span class="k">D</span><span>रोकोको</span></button></div>
+        <p class="why"><b>कारण</b> क्यूबिज़्म — गगनेंद्रनाथ ने आकृतियों को ज्यामितीय खंडों में बाँटा।</p>
+      </div>
+      <div class="q rv" data-a="B">
+        <p>9. जामिनी रॉय ने लोक-कला की ओर क्यों रुख किया?</p>
+        <div class="opts"><button class="opt" type="button" data-k="A"><span class="k">A</span><span>क्योंकि वह सस्ती थी</span></button><button class="opt" type="button" data-k="B"><span class="k">B</span><span>क्योंकि बंगाल शैली और पाश्चात्य शिक्षा दोनों जन-जीवन से दूर लगीं</span></button><button class="opt" type="button" data-k="C"><span class="k">C</span><span>क्योंकि उन्हें पेरिस में सिखाया गया</span></button><button class="opt" type="button" data-k="D"><span class="k">D</span><span>क्योंकि उन्हें रंग पसंद नहीं थे</span></button></div>
+        <p class="why"><b>कारण</b> उन्हें लगा कि दोनों दिशाएँ आम भारतीय जीवन से दूर हैं; कालीघाट पट में उन्हें सरल और सच्ची भाषा मिली।</p>
+      </div>
+      <div class="q rv" data-a="B">
+        <p>10. आधुनिक भारतीय कला में ‘अमूर्तन’ का क्या अर्थ है?</p>
+        <div class="opts"><button class="opt" type="button" data-k="A"><span class="k">A</span><span>यथार्थ का सटीक चित्रण</span></button><button class="opt" type="button" data-k="B"><span class="k">B</span><span>आकृति हटाकर रंग-रेखा-रूप पर जोर</span></button><button class="opt" type="button" data-k="C"><span class="k">C</span><span>केवल चेहरे बनाना</span></button><button class="opt" type="button" data-k="D"><span class="k">D</span><span>केवल प्रकृति बनाना</span></button></div>
+        <p class="why"><b>कारण</b> आकृति को सरल या हटाकर रंग, रेखा और रूप पर जोर — रज़ा, संतोष और पणिकर इसी दिशा में थे।</p>
+      </div></div>
+    <div class="score">
+      <div><span class="mono" style="color:var(--ink-3)">स्कोर</span> <b id="score-v">0 / 10</b></div>
+      <button class="reset" type="button">दोबारा</button>
+    </div>
+  </div>
+</section>
+
+<section id="exam">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="sec-num">09</span><h2 class="sec-t">परीक्षा की नज़र से</h2></div>
+    <p class="lead rv">आधुनिक चित्रकला इकाई 2 का हिस्सा है; यहाँ से लगभग हर वर्ष 4–6 अंक का प्रश्न आता है।</p>
+    <div class="exam"><div class="ex rv"><h4>1–2 अंक</h4><p>चित्र, चित्रकार, वर्ष — तीन तथ्य बिना सोचे याद होने चाहिए।</p></div><div class="ex rv"><h4>3 अंक</h4><p>किसी कलाकार की दो-तीन विशेषताएँ — जैसे जामिनी = मोटी रेखा, सपाट रंग, बादामी आँखें।</p></div><div class="ex rv"><h4>4 अंक</h4><p>एक चित्र का विषय और संयोजन — ठोस विवरण (छह आकृतियाँ, लाल गेंद, दोहराव)।</p></div><div class="ex rv"><h4>6 अंक</h4><p>पड़ावों का क्रम + विशेषताएँ + दो उदाहरण — शीर्षक-वार लिखें।</p></div><div class="ex rv"><h4>तुलना</h4><p>रवि वर्मा बनाम जामिनी रॉय — माध्यम, आकृति और दर्शक, तीन अंतर।</p></div><div class="ex rv"><h4>आखिरी रात</h4><p>दो सूचियाँ — चार चित्र-चित्रकार-वर्ष, और पड़ावों का क्रम (1943, 1946, 1963)।</p></div></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <div><b>अध्याय 7 · आधुनिक प्रवृत्तियाँ — चित्रकला</b><br>आधार: आपका भेजा हुआ अध्याय (chapter-07.pdf) — छह चित्र, पड़ावों की तालिका, कालक्रम और विशेषताएँ वहीं से लिए गए हैं। पेज पढ़ने के लिए है, रटने के लिए नहीं।</div>
+    <div class="mono" style="text-align:right">कक्षा 12 चित्रकला · CBSE 049 · UP बोर्ड · RBSE</div>
+  </div>
+</footer>
+<script>
+(function(){
+  var bar=document.querySelector('.prog i'), top=document.querySelector('.topbar');
+  function onScroll(){
+    var h=document.documentElement, sc=h.scrollTop||document.body.scrollTop;
+    var max=h.scrollHeight-h.clientHeight;
+    bar.style.width=(max>0?(sc/max*100):0)+'%';
+    top.classList.toggle('on', sc>20);
+  }
+  addEventListener('scroll',onScroll,{passive:true}); onScroll();
+
+  // reveal
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  },{rootMargin:'0px 0px -8% 0px',threshold:.08});
+  document.querySelectorAll('.rv').forEach(function(el,i){
+    el.style.transitionDelay=(Math.min(i%6,5)*60)+'ms'; io.observe(el);
+  });
+
+  // active nav
+  var links=[].slice.call(document.querySelectorAll('.navlinks a'));
+  var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'));}).filter(Boolean);
+  var navio=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting){
+        links.forEach(function(l){ l.classList.toggle('active', l.getAttribute('href')==='#'+e.target.id); });
+      }
+    });
+  },{rootMargin:'-45% 0px -50% 0px'});
+  secs.forEach(function(s){navio.observe(s);});
+
+  // typewriter
+  var tEl=document.querySelector('.type');
+  if(tEl){
+    var lines;try{lines=JSON.parse(tEl.getAttribute('data-lines'));}catch(e){lines=[tEl.textContent||'']}
+    var li=0, ci=0, out=document.createElement('span');
+    var cur=document.createElement('i'); cur.className='cur'; cur.setAttribute('aria-hidden','true');
+    tEl.textContent=''; tEl.appendChild(out); tEl.appendChild(cur);
+    var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(reduce){ out.textContent=lines.join(' '); cur.remove(); }
+    else{
+      (function tick(){
+        var line=lines[li];
+        if(ci<=line.length){ out.textContent=line.slice(0,ci); ci++; setTimeout(tick, 26); }
+        else if(li<lines.length-1){ setTimeout(function(){ li++; ci=0; out.textContent=''; tick(); }, 1500); }
+      })();
+    }
+  }
+
+  // flip cards
+  document.querySelectorAll('.fc').forEach(function(c){
+    c.addEventListener('click',function(){
+      var on=c.getAttribute('aria-pressed')==='true';
+      c.setAttribute('aria-pressed', on?'false':'true');
+    });
+  });
+
+  // quiz
+  var answered=0, right=0, total=document.querySelectorAll('.q').length;
+  var scoreEl=document.getElementById('score-v');
+  document.querySelectorAll('.q').forEach(function(q){
+    var correct=q.getAttribute('data-a');
+    q.querySelectorAll('.opt').forEach(function(b){
+      b.addEventListener('click',function(){
+        if(q.dataset.done) return;
+        q.dataset.done='1';
+        q.querySelectorAll('.opt').forEach(function(o){
+          o.disabled=true;
+          if(o.dataset.k===correct) o.classList.add('good');
+        });
+        if(b.dataset.k!==correct) b.classList.add('bad'); else right++;
+        answered++;
+        var w=q.querySelector('.why'); if(w) w.classList.add('on');
+        if(scoreEl) scoreEl.textContent=right+' / '+total;
+      });
+    });
+  });
+  var rs=document.querySelector('.reset');
+  if(rs) rs.addEventListener('click',function(){
+    answered=0; right=0; if(scoreEl) scoreEl.textContent='0 / '+total;
+    document.querySelectorAll('.q').forEach(function(q){
+      delete q.dataset.done;
+      q.querySelectorAll('.opt').forEach(function(o){ o.disabled=false; o.classList.remove('good','bad'); });
+      var w=q.querySelector('.why'); if(w) w.classList.remove('on');
+    });
+  });
+})();
+</script>
+</body>
+</html>

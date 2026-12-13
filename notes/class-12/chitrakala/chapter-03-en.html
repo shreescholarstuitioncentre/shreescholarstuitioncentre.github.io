@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="navy">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Mughal School — Notes as a Story</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Karla:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --ink:#2a2118; --ink-2:#574636; --ink-3:#8a7862;
+  --bg:#f8f2e7; --surface:#fffdf7; --surface-2:#f3ebdc;
+  --line:rgba(42,33,24,.13); --line-2:rgba(42,33,24,.07);
+  --accent:#b4532a; --accent-d:#8c3d1d; --accent-tint:rgba(180,83,42,.09);
+  --second:#5f7a4f; --second-tint:rgba(95,122,79,.11);
+  --gold:#b8862c;
+  --shadow:0 1px 2px rgba(42,33,24,.05),0 8px 24px -12px rgba(42,33,24,.18);
+  --f-display:'Tiro Devanagari Hindi','Noto Serif Devanagari',Georgia,serif;
+  --f-body:'Mukta','Noto Sans Devanagari',-apple-system,'Segoe UI',sans-serif;
+  --f-mono:'IBM Plex Mono',ui-monospace,'Courier New',monospace;
+  --maxw:1080px;
+}
+html[data-theme="navy"]{
+  --ink:#182338; --ink-2:#48566e; --ink-3:#7e8b9f;
+  --bg:#f6f3ea; --surface:#fffdf6; --surface-2:#efe9da;
+  --line:rgba(24,35,56,.14); --line-2:rgba(24,35,56,.07);
+  --accent:#1e3a5f; --accent-d:#132842; --accent-tint:rgba(30,58,95,.08);
+  --second:#8f3a34; --second-tint:rgba(143,58,52,.10);
+  --gold:#c39b3f;
+  --shadow:0 1px 2px rgba(24,35,56,.05),0 10px 28px -14px rgba(24,35,56,.22);
+  --f-display:'Instrument Serif',Georgia,serif;
+  --f-body:'Karla',-apple-system,'Segoe UI',sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --ink:#f0e7d8; --ink-2:#c4b5a0; --ink-3:#93826d;
+    --bg:#181410; --surface:#211c17; --surface-2:#2a241d;
+    --line:rgba(240,231,216,.14); --line-2:rgba(240,231,216,.07);
+    --accent:#e08756; --accent-d:#f0a67c; --accent-tint:rgba(224,135,86,.13);
+    --second:#9dba86; --second-tint:rgba(157,186,134,.13);
+    --gold:#d8ae5c; --shadow:0 1px 2px rgba(0,0,0,.4),0 12px 30px -14px rgba(0,0,0,.7);
+  }
+  html[data-theme="navy"]{
+    --ink:#e8eef7; --ink-2:#a9b8cd; --ink-3:#7a8a9f;
+    --bg:#0f1725; --surface:#16202f; --surface-2:#1d2939;
+    --line:rgba(232,238,247,.14); --line-2:rgba(232,238,247,.07);
+    --accent:#7fa8d8; --accent-d:#a8c6ec; --accent-tint:rgba(127,168,216,.13);
+    --second:#d99a92; --second-tint:rgba(217,154,146,.12);
+    --gold:#e2c073;
+  }
+}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:var(--f-body);font-size:17px;line-height:1.72;
+  font-weight:400;letter-spacing:.005em;
+  background-image:radial-gradient(circle at 12% 8%,var(--accent-tint),transparent 42%),
+                   radial-gradient(circle at 88% 22%,var(--second-tint),transparent 40%);
+  background-repeat:no-repeat;
+}
+img,svg{max-width:100%}
+::selection{background:var(--accent);color:#fff}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+.mono{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase}
+
+/* ---------- progress + nav ---------- */
+.prog{position:fixed;inset:0 0 auto;height:3px;background:transparent;z-index:90}
+.prog i{display:block;height:100%;width:0;background:var(--accent);transition:width .12s linear}
+.topbar{
+  position:fixed;top:0;left:0;right:0;z-index:80;padding:10px 0;
+  background:color-mix(in srgb,var(--bg) 86%,transparent);
+  backdrop-filter:blur(10px);border-bottom:1px solid transparent;
+  transition:border-color .3s,background .3s;
+}
+.topbar.on{border-bottom-color:var(--line)}
+.topbar .wrap{display:flex;align-items:center;gap:18px;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--f-display);font-size:.98rem;letter-spacing:.01em}
+.brand b{font-weight:400}
+.brand i{width:9px;height:9px;border-radius:50%;background:var(--accent);display:block;flex:none}
+.navlinks{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.navlinks::-webkit-scrollbar{display:none}
+.navlinks a{
+  color:var(--ink-2);text-decoration:none;font-family:var(--f-mono);font-size:.68rem;
+  letter-spacing:.12em;text-transform:uppercase;padding:7px 10px;border-radius:100px;
+  white-space:nowrap;border:1px solid transparent;transition:.22s
+}
+.navlinks a:hover{color:var(--accent);background:var(--accent-tint)}
+.navlinks a.active{color:var(--accent);border-color:var(--line);background:var(--surface)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;padding:132px 0 64px;overflow:hidden}
+.hero-arch{position:absolute;right:-40px;top:70px;width:min(46vw,430px);opacity:.5;pointer-events:none}
+.hero-arch path,.hero-arch circle,.hero-arch line{fill:none;stroke:var(--accent);stroke-width:1.4}
+.hero-arch .fill{fill:var(--accent-tint);stroke:none}
+.draw{stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 2.6s cubic-bezier(.4,0,.2,1) .3s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.kicker{display:inline-flex;align-items:center;gap:9px;color:var(--accent);margin-bottom:22px}
+.kicker span{width:26px;height:1px;background:var(--accent);display:block}
+h1.hero-t{
+  font-family:var(--f-display);font-weight:400;margin:0 0 18px;
+  font-size:clamp(2.3rem,6.4vw,4.3rem);line-height:1.08;letter-spacing:-.01em;max-width:17ch
+}
+.hero-sub{font-size:clamp(1.02rem,2.1vw,1.2rem);color:var(--ink-2);max-width:56ch;margin:0 0 30px}
+.hero-sub b{color:var(--ink);font-weight:600}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:40px}
+.pill{
+  border:1px solid var(--line);background:var(--surface);border-radius:100px;
+  padding:7px 14px;font-family:var(--f-mono);font-size:.68rem;letter-spacing:.11em;
+  text-transform:uppercase;color:var(--ink-2)
+}
+.pill b{color:var(--accent);font-weight:500}
+.type{
+  font-family:var(--f-display);font-size:clamp(1.05rem,2.4vw,1.35rem);color:var(--accent-d);
+  border-left:2px solid var(--accent);padding-left:18px;min-height:3.4em;max-width:60ch
+}
+.type .cur{display:inline-block;width:1px;height:1.05em;background:var(--accent);vertical-align:-.16em;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.scroll-cue{display:flex;align-items:center;gap:10px;margin-top:46px;color:var(--ink-3)}
+.scroll-cue i{width:1px;height:38px;background:linear-gradient(var(--ink-3),transparent);display:block}
+.scroll-cue b{font-weight:400}
+
+/* ---------- section shell ---------- */
+section{padding:72px 0;position:relative}
+.sec-head{display:flex;align-items:flex-start;gap:20px;margin-bottom:34px}
+.sec-num{
+  font-family:var(--f-mono);font-size:.72rem;letter-spacing:.14em;color:var(--accent);
+  border:1px solid var(--line);border-radius:100px;padding:6px 12px;flex:none;margin-top:6px
+}
+.sec-t{font-family:var(--f-display);font-weight:400;font-size:clamp(1.6rem,3.9vw,2.5rem);line-height:1.15;margin:0}
+.sec-t small{display:block;font-family:var(--f-body);font-size:.86rem;color:var(--ink-3);margin-top:8px;letter-spacing:.02em}
+.lead{font-size:1.1rem;color:var(--ink-2);max-width:68ch}
+.lead b{color:var(--ink);font-weight:600}
+.rule{height:1px;background:var(--line);margin:44px 0}
+
+/* ---------- story cards ---------- */
+.beats{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin:30px 0}
+.beat{
+  background:var(--surface);border:1px solid var(--line-2);border-radius:14px;
+  padding:18px 18px 16px;box-shadow:var(--shadow);position:relative;overflow:hidden
+}
+.beat::before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:var(--accent);opacity:.55}
+.beat h4{margin:0 0 7px;font-family:var(--f-mono);font-size:.66rem;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--accent);font-weight:400}
+.beat p{margin:0;font-size:.95rem;color:var(--ink-2);line-height:1.62}
+
+.centres{display:flex;flex-wrap:wrap;gap:9px;margin:26px 0 6px}
+.chip{
+  border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:9px 13px;
+  font-size:.9rem;color:var(--ink-2);transition:.2s
+}
+.chip b{display:block;color:var(--ink);font-weight:600;font-size:.95rem;margin-bottom:1px}
+.chip:hover{border-color:var(--accent);transform:translateY(-2px)}
+
+/* ---------- tables ---------- */
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface);margin:26px 0}
+table{width:100%;border-collapse:collapse;min-width:560px}
+thead th{
+  text-align:left;padding:13px 16px;font-family:var(--f-mono);font-size:.65rem;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--ink-3);font-weight:400;border-bottom:1px solid var(--line);
+  background:var(--surface-2);position:sticky;top:0
+}
+tbody td{padding:13px 16px;border-bottom:1px solid var(--line-2);font-size:.95rem;vertical-align:top;color:var(--ink-2)}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover td{background:var(--accent-tint)}
+td b{color:var(--ink);font-weight:600}
+td small{display:block;color:var(--ink-3);font-size:.82rem;margin-top:3px}
+
+/* ---------- features list ---------- */
+.feats{list-style:none;padding:0;margin:24px 0;display:grid;gap:11px}
+.feats li{
+  position:relative;padding-left:30px;color:var(--ink-2);font-size:.98rem;
+  break-inside:avoid
+}
+.feats li::before{
+  content:"";position:absolute;left:8px;top:.62em;width:7px;height:7px;
+  border:1px solid var(--accent);border-radius:2px;transform:rotate(45deg)
+}
+.feats li b{color:var(--ink);font-weight:600}
+
+/* ---------- callouts ---------- */
+.call{
+  border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:0 14px 14px 0;
+  background:linear-gradient(90deg,var(--accent-tint),transparent 70%);
+  padding:18px 20px;margin:26px 0
+}
+.call h4{margin:0 0 6px;font-family:var(--f-mono);font-size:.66rem;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--gold);font-weight:400}
+.call p{margin:0;font-size:.97rem;color:var(--ink-2)}
+.call p b{color:var(--ink)}
+.trick{display:flex;gap:14px;align-items:flex-start}
+.trick .big{font-family:var(--f-display);font-size:1.5rem;line-height:1.2;color:var(--accent);flex:none}
+
+/* ---------- timeline ---------- */
+.tl{position:relative;margin:38px 0 10px;padding-left:34px}
+.tl::before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:1px;background:var(--line)}
+.tl-item{position:relative;padding:0 0 26px}
+.tl-item::before{
+  content:"";position:absolute;left:-30px;top:8px;width:9px;height:9px;border-radius:50%;
+  background:var(--bg);border:2px solid var(--accent)
+}
+.tl-item time{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.12em;color:var(--accent);display:block;margin-bottom:3px}
+.tl-item p{margin:0;font-size:.97rem;color:var(--ink-2)}
+.tl-item p b{color:var(--ink)}
+
+/* ---------- flip cards ---------- */
+.deck{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(238px,1fr))}
+.fc{display:block;perspective:1400px;height:212px;cursor:pointer;border:0;background:none;padding:0;
+  text-align:left;font-family:inherit;-webkit-tap-highlight-color:transparent}
+.fc:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:16px}
+.fc-in{display:block;position:relative;width:100%;height:100%;transform-style:preserve-3d;
+  transition:transform .62s cubic-bezier(.4,.05,.2,1)}
+.fc[aria-pressed="true"] .fc-in{transform:rotateY(180deg)}
+.fc-f,.fc-b{
+  display:flex;flex-direction:column;justify-content:space-between;
+  position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  border-radius:14px;padding:18px 18px 16px;border:1px solid var(--line);overflow:hidden
+}
+.fc-f{background:var(--surface);box-shadow:var(--shadow)}
+.fc-b{background:var(--accent);color:#fff;transform:rotateY(180deg);border-color:transparent}
+.fc-f::after{content:"";position:absolute;right:0;top:0;width:34px;height:34px;
+  background:linear-gradient(225deg,var(--surface-2) 50%,transparent 50%);border-left:1px solid var(--line-2)}
+.fc-num{position:absolute;right:11px;bottom:10px;font-family:var(--f-mono);font-size:.62rem;
+  letter-spacing:.1em;color:var(--ink-3)}
+.fc-f .q{display:block;font-size:.97rem;color:var(--ink);line-height:1.5;padding-right:14px;font-weight:500}
+.fc-f .hint{display:block;font-family:var(--f-mono);font-size:.58rem;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--ink-3);padding-top:12px}
+.fc-b .a{display:block;font-size:.95rem;line-height:1.55}
+.fc-b .a b{font-weight:700}
+.fc-b .tag{display:block;font-family:var(--f-mono);font-size:.58rem;letter-spacing:.13em;
+  text-transform:uppercase;opacity:.78;padding-top:12px}
+@media (max-width:640px){.fc{height:232px}}
+
+/* ---------- quiz ---------- */
+.quiz{display:grid;gap:12px;margin-top:28px}
+.q{
+  border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:18px 20px;
+  box-shadow:var(--shadow)
+}
+.q > p{margin:0 0 12px;font-weight:600;font-size:1rem;color:var(--ink)}
+.opts{display:grid;gap:7px}
+.opt{
+  display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;
+  border:1px solid var(--line-2);background:transparent;border-radius:9px;padding:9px 12px;
+  font-family:inherit;font-size:.93rem;color:var(--ink-2);cursor:pointer;transition:.18s
+}
+.opt:hover:not(:disabled){border-color:var(--accent);background:var(--accent-tint);color:var(--ink)}
+.opt .k{font-family:var(--f-mono);font-size:.66rem;color:var(--ink-3);padding-top:2px;flex:none}
+.opt.good{border-color:#4c7a45;background:rgba(76,122,69,.12);color:var(--ink)}
+.opt.bad{border-color:#a8453c;background:rgba(168,69,60,.1);color:var(--ink)}
+.opt:disabled{cursor:default}
+.why{margin:12px 0 0;font-size:.9rem;color:var(--ink-2);border-top:1px dashed var(--line);padding-top:11px;display:none}
+.why.on{display:block;animation:fadeUp .35s ease both}
+.why b{color:var(--accent)}
+.score{
+  margin-top:18px;border:1px solid var(--line);border-radius:14px;background:var(--surface-2);
+  padding:16px 20px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap
+}
+.score b{font-family:var(--f-display);font-size:1.5rem;color:var(--accent)}
+.reset{
+  border:1px solid var(--line);background:var(--surface);border-radius:100px;padding:8px 16px;
+  font-family:var(--f-mono);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--ink-2);cursor:pointer
+}
+.reset:hover{border-color:var(--accent);color:var(--accent)}
+
+/* ---------- exam box ---------- */
+.exam{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.ex{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px}
+.ex h4{margin:0 0 8px;font-size:1rem;font-weight:600;color:var(--ink)}
+.ex p{margin:0;font-size:.92rem;color:var(--ink-2)}
+
+/* ---------- footer ---------- */
+footer{padding:56px 0 70px;border-top:1px solid var(--line);margin-top:20px}
+.foot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;color:var(--ink-3);font-size:.86rem}
+.foot b{color:var(--ink-2);font-weight:600}
+
+/* ---------- reveal ---------- */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.3,1),transform .7s cubic-bezier(.2,.7,.3,1)}
+.rv.in{opacity:1;transform:none}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important}
+  .rv{opacity:1;transform:none}
+  html{scroll-behavior:auto}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .hero{padding:112px 0 40px}
+  section{padding:52px 0}
+  .sec-head{gap:14px}
+  .fc{height:200px}
+  .hero-arch{opacity:.28;width:64vw;right:-70px}
+}
+
+.zig{position:relative;margin:36px 0 0;padding-left:34px}
+.zig::before{content:"";position:absolute;left:10px;top:12px;bottom:12px;width:1px;background:var(--line)}
+.chap{position:relative;padding:0 0 30px}
+.chap::before{content:"";position:absolute;left:-29px;top:14px;width:11px;height:11px;border-radius:50%;
+  background:var(--bg);border:2px solid var(--accent)}
+.chap .yr{font-family:var(--f-mono);font-size:.68rem;letter-spacing:.14em;color:var(--accent)}
+.chap h3{font-family:var(--f-display);font-size:clamp(1.15rem,2.6vw,1.4rem);margin:7px 0 9px;font-weight:400;line-height:1.25}
+.chap p{margin:0;color:var(--ink-2);font-size:.98rem;max-width:64ch}
+.chap .tag{display:inline-block;margin-top:11px;font-family:var(--f-mono);font-size:.61rem;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--ink-3);border:1px solid var(--line);border-radius:100px;padding:4px 11px}
+.pt{display:grid;grid-template-columns:86px 1fr;border:1px solid var(--line);border-radius:16px;overflow:hidden;
+  background:var(--surface);box-shadow:var(--shadow);margin:0 0 18px}
+.sw{display:flex;flex-direction:column}
+.sw i{flex:1;display:block;min-height:34px}
+.pt-body{padding:20px 22px;min-width:0}
+.pt-body h3{font-family:var(--f-display);font-size:1.22rem;margin:0 0 3px;font-weight:400;line-height:1.25}
+.pt-body .who{font-family:var(--f-mono);font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.kv{display:grid;grid-template-columns:104px 1fr;gap:5px 14px;margin:14px 0 0;font-size:.94rem}
+.kv dt{font-family:var(--f-mono);font-size:.6rem;letter-spacing:.11em;text-transform:uppercase;color:var(--ink-3);padding-top:5px}
+.kv dd{margin:0;color:var(--ink-2)}
+@media (max-width:600px){
+  .pt{grid-template-columns:44px 1fr}
+  .kv{grid-template-columns:1fr;gap:2px}
+  .kv dt{padding-top:8px}
+}
+</style>
+</head>
+<body>
+<div class="prog"><i></i></div>
+<div class="topbar">
+  <div class="wrap">
+    <div class="brand"><i></i><b>Fine Arts · Chapter 3</b></div>
+    <nav class="navlinks"><a href="#kahani">Story</a><a href="#paintings">Four works</a><a href="#badshah">Emperors</a><a href="#pehchan">Spot it</a><a href="#features">Features</a><a href="#timeline">Timeline</a><a href="#cards">Cards</a><a href="#quiz">Quiz</a><a href="#exam">Exam</a></nav>
+  </div>
+</div>
+
+<header class="hero">
+  <svg class="hero-arch" viewBox="0 0 420 520" aria-hidden="true">
+    <path class="fill" d="M210 40c92 0 168 62 168 150v290H42V190C42 102 118 40 210 40z"/>
+    <path class="draw" d="M210 40c92 0 168 62 168 150v290H42V190C42 102 118 40 210 40z"/>
+    <path class="draw" d="M210 78c72 0 130 50 130 120v282H80V198C80 128 138 78 210 78z"/>
+    <circle class="draw" cx="210" cy="150" r="34"/>
+    <circle class="draw" cx="210" cy="150" r="18"/>
+    <path class="draw" d="M210 300c0-38 26-58 26-88M210 300c0-38-26-58-26-88M210 300v90"/>
+  </svg>
+  <div class="wrap">
+    <div class="kicker mono"><span></span>Class 12 · Fine Arts · Unit 1</div>
+    <h1 class="hero-t">The Story of the Mughal School</h1>
+    <p class="hero-sub">One emperor brings it, another expands it, a third refines it, a fourth decorates it — and a fifth shuts the door. <b>Four emperors, four paintings, one school.</b></p>
+    <div class="hero-meta"><span class="pill">No sub-schools</span><span class="pill">4 works</span><span class="pill">16th–18th c.</span><span class="pill">15 theory marks</span></div>
+    <div class="type" data-lines="[&quot;Humayun returns from Iran with two master painters — Mir Sayyid Ali and Abd-us-Samad.&quot;, &quot;His son Akbar gives them an entire tasvirkhana, where hundreds of hands work on one sheet of paper.&quot;]"></div>
+    <div class="scroll-cue"><i></i><b class="mono">Scroll — the story begins</b></div>
+  </div>
+</header>
+
+<section id="kahani">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="sec-num">00</span><h2 class="sec-t">First, understand this: how a Mughal painting was made</h2></div>
+    <p class="lead rv">The Mughal school has no sub-schools — its development follows the <b>temper of the emperors</b>. And it was never one artist's work, but the product of an organised workshop.</p>
+    <div class="beats"><div class="beat rv"><h4>The kitab-khana</h4><p>The imperial workshop — painters, calligraphers, binders and gold-workers under one roof. The ustad drew the line, pupils laid the colour.</p></div><div class="beat rv"><h4>Persia + India + Europe</h4><p>Persian technique, Indian subjects, and from European prints shading and perspective — three currents meeting.</p></div><div class="beat rv"><h4>Material</h4><p>Paper, mineral colours, gold and silver, fine brushes; ornamental borders and calligraphy at the edges.</p></div><div class="beat rv"><h4>Subjects</h4><p>Court, hunt, portraiture, history, birds, animals and flowers — the world, not the temple.</p></div><div class="beat rv"><h4>Two great gifts</h4><p>(1) Exact likeness of a face — the Mughal signature. (2) Nature study — under Jahangir, birds and flowers were painted like stars.</p></div><div class="beat rv"><h4>The end</h4><p>Aurangzeb withdrew patronage — artists scattered to Rajput, Pahari and Deccani courts, carrying Mughal finesse with them.</p></div></div>
+    <div class="rule"></div>
+    <div class="sec-head rv"><span class="sec-num">01</span><h2 class="sec-t">Five emperors, five turns<small>The history of Mughal painting is the history of its court. Read in this order — who added what.</small></h2></div>
+    <div class="zig"><div class="chap rv"><span class="yr">1526 · Babur</span><h3>An empire, but no art</h3><p>Babur founded the Mughal empire, but painting found no patron — the court was still busy with wars.</p><span class="tag">—</span></div><div class="chap rv"><span class="yr">1540–55 · Humayun's exile</span><h3>A meeting in Persia</h3><p>In exile Humayun came into contact with Mir Sayyid Ali and Abd-us-Samad — this is where Mughal painting was founded.</p><span class="tag">Mir Sayyid Ali · Abd-us-Samad</span></div><div class="chap rv"><span class="yr">1555–56 · Return to Delhi</span><h3>The kitab-khana begins</h3><p>Humayun returned and the imperial kitab-khana (atelier) began — from it came every large project that followed.</p><span class="tag">The kitab-khana</span></div><div class="chap rv"><span class="yr">1562–77 · Hamzanama</span><h3>1,400 paintings on cloth</h3><p>Akbar's most ambitious project — the Hamzanama, about 1,400 paintings on cloth. Its scale organised the workshop itself.</p><span class="tag">The Hamzanama</span></div><div class="chap rv"><span class="yr">1580–1600 · Akbar's court</span><h3>Crowds, energy, Indian faces</h3><p>Vast manuscripts were made — the Razmnama (Persian Mahabharata), Akbarnama and Tutinama; crowded, energetic compositions, with Indian faces and colour entering the court.</p><span class="tag">Basawan · Daswanth · Miskin</span></div><div class="chap rv"><span class="yr">1605–27 · Jahangir</span><h3>The peak — nature and faces</h3><p>Under Jahangir portraiture and nature study reached their height. Mansoor's falcon and Abul Hasan's faces remain the standard.</p><span class="tag">Ustad Mansoor · Abul Hasan</span></div><div class="chap rv"><span class="yr">1628–58 · Shah Jahan</span><h3>Gold and grandeur</h3><p>Formality, gold and courtly splendour — dynastic histories like the Padshahnama, and night scenes such as Dara Shukoh's procession.</p><span class="tag">Haji Madni · Faquirullah Khan</span></div><div class="chap rv"><span class="yr">1658–1707 · Aurangzeb</span><h3>The door closes</h3><p>Patronage withdrawn — artists scattered to Rajput, Pahari and Deccani courts. This is the period of decline, yet Mughal finesse survived in other schools.</p><span class="tag">—</span></div></div>
+  </div>
+</section>
+
+<section id="paintings">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="sec-num">02</span><h2 class="sec-t">Four works — four emperors, four lessons<small>Each painting comes from a different reign, so together they tell the whole history of the school.</small></h2></div>
+    <article class="pt rv">
+          <div class="sw" aria-hidden="true"><i style="background:#2b3f63"></i><i style="background:#8a6a3a"></i><i style="background:#4a6b4a"></i></div>
+          <div class="pt-body">
+            <span class="who">Miskin · Akbar's reign (c. 1585–90)</span>
+            <h3>Krishna Lifting Mount Govardhan</h3>
+            <dl class="kv">
+              <dt>What you see</dt><dd>An episode from the Harivamsa Purana — Krishna lifts Mount Govardhan on his finger to shelter the people of Braj and their cattle from Indra's anger. The crowd below, the mountain above.</dd>
+              <dt>Composition</dt><dd>A vertical composition — the mountain fills the upper half, the figures below; a dark blue sky and the sheer weight of the rock create the tension.</dd>
+              <dt>Aesthetic quality</dt><dd>Mughal realism — minute detail in rocks, animals and faces; crowded, yet the composition stays readable.</dd>
+              <dt>Values</dt><dd>Protection, trust and standing together in a crisis.</dd>
+            </dl>
+          </div>
+        </article><article class="pt rv">
+          <div class="sw" aria-hidden="true"><i style="background:#c9a24a"></i><i style="background:#8a7a6a"></i><i style="background:#e8e2d4"></i></div>
+          <div class="pt-body">
+            <span class="who">Ustad Mansoor · Jahangir's reign</span>
+            <h3>Falcon on a Bird-Rest</h3>
+            <dl class="kv">
+              <dt>What you see</dt><dd>A royal pet falcon perched on a bird-rest — no scene, no story, only one bird.</dd>
+              <dt>Composition</dt><dd>A single subject on a plain ground; the bird at the centre of the sheet, all attention on feather, beak and eye.</dd>
+              <dt>Aesthetic quality</dt><dd>Pure nature study — every feather separate, a glint in the eye, the grip of the talons exact; Mansoor was called Nadir-ul-Asr, the wonder of the age.</dd>
+              <dt>Values</dt><dd>Close observation of nature, patience and respect for craft.</dd>
+            </dl>
+          </div>
+        </article><article class="pt rv">
+          <div class="sw" aria-hidden="true"><i style="background:#d9b46a"></i><i style="background:#8a6a4a"></i><i style="background:#6b7a5a"></i></div>
+          <div class="pt-body">
+            <span class="who">Ustad Faquirullah Khan · Shah Jahan's reign (c. 1640)</span>
+            <h3>Kabir and Raidas</h3>
+            <dl class="kv">
+              <dt>What you see</dt><dd>Two saint-poets together — Kabir weaving at one side, Raidas seated at the other, each looking at the other.</dd>
+              <dt>Composition</dt><dd>A horizontal, almost symmetrical composition; a plain rural background; colour limited to yellows and browns.</dd>
+              <dt>Aesthetic quality</dt><dd>Naturalism becomes human feeling here — postures, hands and gaze easy and true; the mood is simplicity and calm.</dd>
+              <dt>Values</dt><dd>Religious harmony, the dignity of labour and spiritual conversation.</dd>
+            </dl>
+          </div>
+        </article><article class="pt rv">
+          <div class="sw" aria-hidden="true"><i style="background:#b8322a"></i><i style="background:#2b2b3a"></i><i style="background:#c9a24a"></i></div>
+          <div class="pt-body">
+            <span class="who">Haji Madni · Shah Jahan's reign</span>
+            <h3>Marriage Procession of Dara Shukoh</h3>
+            <dl class="kv">
+              <dt>What you see</dt><dd>A grand night scene of Shah Jahan's reign — Dara Shukoh on a brown stallion wearing the sehra, Shah Jahan on a white horse with a nimbus around his head; elephants, horses, torches, music, dance, gifts and fireworks.</dd>
+              <dt>Composition</dt><dd>A long procession with the crowd kept in order; the darkness of night and the light of fireworks give both depth and festivity.</dd>
+              <dt>Aesthetic quality</dt><dd>The height of Mughal splendour — gold, silk, caparisoned elephants and courtly etiquette; dramatic use of light and shade.</dd>
+              <dt>Values</dt><dd>Celebration, family bonds and the public display of imperial responsibility.</dd>
+            </dl>
+          </div>
+        </article>
+  </div>
+</section>
+
+<section id="upshaili">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="sec-num">03</span><h2 class="sec-t">Reign by reign — the skeleton of a six-mark answer</h2></div>
+    <p class="lead rv">The Mughal school has no sub-schools, so this table is what your answer is built from.</p>
+    <div class="tbl-wrap rv"><table><thead><tr><th>Emperor</th><th>Period</th><th>Contribution to painting</th><th>Works and artists</th></tr></thead><tbody><tr><td><b>Humayun</b></td><td>1530–1556</td><td>Foundation of Mughal painting; brought two Persian masters; Persian technique on an Indian theme</td><td>Mir Sayyid Ali, Abd-us-Samad</td></tr><tr><td><b>Akbar</b></td><td>1556–1605</td><td>The atelier organised at scale; vast manuscripts; crowded energetic compositions; Indian faces and colour; European shading and perspective</td><td>Hamzanama, Razmnama, Akbarnama, Tutinama; Basawan, Daswanth, Miskin</td></tr><tr><td><b>Jahangir</b></td><td>1605–1627</td><td>The peak — portraiture and nature study; refinement and naturalism</td><td>Mansoor's falcon, Abul Hasan's portraits</td></tr><tr><td><b>Shah Jahan</b></td><td>1628–1658</td><td>Formality, gold, grandeur and dynastic history</td><td>Padshahnama; Haji Madni, Faquirullah Khan</td></tr><tr><td><b>Aurangzeb</b></td><td>1658–1707</td><td>Patronage withdrawn; artists dispersed to Rajput, Pahari and Deccani courts — the period of decline</td><td>—</td></tr></tbody></table></div>
+  </div>
+</section>
+
+<section id="pehchan">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="sec-num">04</span><h2 class="sec-t">Spot it at a glance — 'which reign is this?'</h2></div>
+    <p class="lead rv">Read the clue and both the emperor and the painter come back to you.</p>
+    <div class="tbl-wrap rv"><table><thead><tr><th>If the painting shows…</th><th>Then the reign and painter</th></tr></thead><tbody><tr><td>A huge mountain, a dark blue sky, a crowd of villagers below</td><td><b>Akbar's reign — Miskin</b></td></tr><tr><td>One bird on a plain ground, every feather clear</td><td><b>Jahangir's reign — Mansoor</b></td></tr><tr><td>Two saints, yellow-brown tones, one weaving</td><td><b>Shah Jahan's reign — Faquirullah Khan</b></td></tr><tr><td>Night, fireworks, elephants and a wedding procession</td><td><b>Shah Jahan's reign — Haji Madni</b></td></tr><tr><td>A crowded, energetic composition with Indian faces</td><td><b>Akbar's reign</b></td></tr><tr><td>Gold, formality and courtly grandeur</td><td><b>Shah Jahan's reign</b></td></tr><tr><td>Exact likeness of a face, minute jewellery</td><td><b>Jahangir's reign (the peak)</b></td></tr></tbody></table></div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="sec-num">05</span><h2 class="sec-t">Seven marks of the school<small>These seven points become the skeleton of both a 3-mark and a 6-mark answer.</small></h2></div>
+    <ul class="feats rv"><li><b>Realism and likeness</b> — a face exactly as it was, with correct proportion; the Mughal signature.</li><li><b>Minute detail</b> — thin lines, fine jewellery, the weave of cloth and carpet.</li><li><b>Perspective and shading</b> — European prints brought depth and a three-dimensional feel.</li><li><b>Secular subjects</b> — court, hunt, portraiture, history and nature; few religious pictures.</li><li><b>Borders, calligraphy and gold</b> — ornamental margins, sometimes with verse.</li><li><b>A collective workshop</b> — the kitab-khana: master, pupils, calligrapher and specialists together.</li><li><b>Portraiture and nature study</b> — both at their height under Jahangir.</li></ul>
+  </div>
+</section>
+
+<section id="timeline">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="sec-num">06</span><h2 class="sec-t">The timeline — ten dates</h2></div>
+    <p class="lead rv">Dates are the spine of the story. Learn them in order: who came first, who after.</p>
+    <div class="tl"><div class="tl-item rv"><time>1526</time><p><b>Babur</b> founds the empire; painting gets no patronage.</p></div><div class="tl-item rv"><time>1540–1555</time><p><b>Humayun's exile</b> — contact with the two Persian masters.</p></div><div class="tl-item rv"><time>1555–56</time><p>Return to Delhi; the <b>kitab-khana</b> begins.</p></div><div class="tl-item rv"><time>1562–1577</time><p>The <b>Hamzanama</b> — about 1,400 paintings on cloth.</p></div><div class="tl-item rv"><time>1580–1600</time><p><b>Razmnama, Akbarnama, Tutinama</b> illustrated.</p></div><div class="tl-item rv"><time>1585–1590</time><p><b>Miskin</b> — Krishna Lifting Mount Govardhan.</p></div><div class="tl-item rv"><time>1605–1627</time><p><b>Jahangir's reign</b> — the peak; Mansoor's falcon.</p></div><div class="tl-item rv"><time>1628–1658</time><p><b>Shah Jahan</b> — gold, grandeur, the Padshahnama.</p></div><div class="tl-item rv"><time>c. 1640</time><p><b>Faquirullah Khan</b> — Kabir and Raidas.</p></div><div class="tl-item rv"><time>1658–1707</time><p><b>Aurangzeb</b> — patronage ends, the school disperses.</p></div></div>
+  </div>
+</section>
+
+<section id="cards">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="sec-num">07</span><h2 class="sec-t">Flashcards — click to flip</h2></div>
+    <p class="lead rv">Twelve cards, twelve most-asked facts. Answer in your head first, then flip.</p>
+    <div class="deck">
+      <button class="fc rv" aria-pressed="false" type="button" aria-label="Who laid the foundation of Mughal painting?">
+        <span class="fc-in">
+          <span class="fc-f">
+            <span class="q">Who laid the foundation of Mughal painting?</span>
+            <span class="hint">Click to flip</span>
+            <span class="fc-num">01</span>
+          </span>
+          <span class="fc-b"><span class="a"><b>Humayun</b> — he brought Mir Sayyid Ali and Abd-us-Samad from Persia.</span><span class="tag">Answer</span></span>
+        </span>
+      </button>
+      <button class="fc rv" aria-pressed="false" type="button" aria-label="Why does the Mughal school have no sub-schools?">
+        <span class="fc-in">
+          <span class="fc-f">
+            <span class="q">Why does the Mughal school have no sub-schools?</span>
+            <span class="hint">Click to flip</span>
+            <span class="fc-num">02</span>
+          </span>
+          <span class="fc-b"><span class="a">Because its development follows the <b>temper of the emperors</b> — Humayun, Akbar, Jahangir, Shah Jahan, Aurangzeb.</span><span class="tag">Answer</span></span>
+        </span>
+      </button>
+      <button class="fc rv" aria-pressed="false" type="button" aria-label="What was the Hamzanama?">
+        <span class="fc-in">
+          <span class="fc-f">
+            <span class="q">What was the Hamzanama?</span>
+            <span class="hint">Click to flip</span>
+            <span class="fc-num">03</span>
+          </span>
+          <span class="fc-b"><span class="a">Akbar's project — about <b>1,400 paintings on cloth</b>.</span><span class="tag">Answer</span></span>
+        </span>
+      </button>
+      <button class="fc rv" aria-pressed="false" type="button" aria-label="Who painted Krishna Lifting Mount Govardhan?">
+        <span class="fc-in">
+          <span class="fc-f">
+            <span class="q">Who painted Krishna Lifting Mount Govardhan?</span>
+            <span class="hint">Click to flip</span>
+            <span class="fc-num">04</span>
+          </span>
+          <span class="fc-b"><span class="a"><b>Miskin</b>, Akbar's reign — from the <b>Harivamsa Purana</b>.</span><span class="tag">Answer</span></span>
+        </span>
+      </button>
+      <button class="fc rv" aria-pressed="false" type="button" aria-label="Who painted Falcon on a Bird-Rest?">
+        <span class="fc-in">
+          <span class="fc-f">
+            <span class="q">Who painted Falcon on a Bird-Rest?</span>
+            <span class="hint">Click to flip</span>
+            <span class="fc-num">05</span>
+          </span>
+          <span class="fc-b"><span class="a"><b>Ustad Mansoor</b>, Jahangir's reign — pure nature study.</span><span class="tag">Answer</span></span>
+        </span>
+      </button>
+      <button class="fc rv" aria-pressed="false" type="button" aria-label="What title did Mansoor receive?">
+        <span class="fc-in">
+          <span class="fc-f">
+            <span class="q">What title did Mansoor receive?</span>
+            <span class="hint">Click to flip</span>
+            <span class="fc-num">06</span>
+          </span>
+          <span class="fc-b"><span class="a"><b>Nadir-ul-Asr</b> — the wonder of the age.</span><span class="tag">Answer</span></span>
+        </span>
+      </button>
+      <button class="fc rv" aria-pressed="false" type="button" aria-label="Which reign does Kabir and Raidas belong to?">
+        <span class="fc-in">
+          <span class="fc-f">
+            <span class="q">Which reign does Kabir and Raidas belong to?</span>
+            <span class="hint">Click to flip</span>
+            <span class="fc-num">07</span>
+          </span>
+          <span class="fc-b"><span class="a"><b>Shah Jahan's (c. 1640)</b> — by Faquirullah Khan.</span><span class="tag">Answer</span></span>
+        </span>
+      </button>
+      <button class="fc rv" aria-pressed="false" type="button" aria-label="What is the composition of Kabir and Raidas like?">
+        <span class="fc-in">
+          <span class="fc-f">
+            <span class="q">What is the composition of Kabir and Raidas like?</span>
+            <span class="hint">Click to flip</span>
+            <span class="fc-num">08</span>
+          </span>
+          <span class="fc-b"><span class="a"><b>Horizontal and almost symmetrical</b> — Kabir weaving, Raidas seated.</span><span class="tag">Answer</span></span>
+        </span>
+      </button>
+      <button class="fc rv" aria-pressed="false" type="button" aria-label="Which horse does Shah Jahan ride in Dara Shukoh's procession?">
+        <span class="fc-in">
+          <span class="fc-f">
+            <span class="q">Which horse does Shah Jahan ride in Dara Shukoh's procession?</span>
+            <span class="hint">Click to flip</span>
+            <span class="fc-num">09</span>
+          </span>
+          <span class="fc-b"><span class="a">A <b>white horse</b>, with a nimbus around his head.</span><span class="tag">Answer</span></span>
+        </span>
+      </button>
+      <button class="fc rv" aria-pressed="false" type="button" aria-label="What is the strongest mark of Mughal painting?">
+        <span class="fc-in">
+          <span class="fc-f">
+            <span class="q">What is the strongest mark of Mughal painting?</span>
+            <span class="hint">Click to flip</span>
+            <span class="fc-num">10</span>
+          </span>
+          <span class="fc-b"><span class="a"><b>Exact likeness of a face</b> and minute naturalism.</span><span class="tag">Answer</span></span>
+        </span>
+      </button>
+      <button class="fc rv" aria-pressed="false" type="button" aria-label="What did European influence bring?">
+        <span class="fc-in">
+          <span class="fc-f">
+            <span class="q">What did European influence bring?</span>
+            <span class="hint">Click to flip</span>
+            <span class="fc-num">11</span>
+          </span>
+          <span class="fc-b"><span class="a"><b>Shading and perspective</b> — depth and a three-dimensional feel.</span><span class="tag">Answer</span></span>
+        </span>
+      </button>
+      <button class="fc rv" aria-pressed="false" type="button" aria-label="Where did the artists go under Aurangzeb?">
+        <span class="fc-in">
+          <span class="fc-f">
+            <span class="q">Where did the artists go under Aurangzeb?</span>
+            <span class="hint">Click to flip</span>
+            <span class="fc-num">12</span>
+          </span>
+          <span class="fc-b"><span class="a">To <b>Rajput, Pahari and Deccani courts</b> — Mughal finesse travelled with them.</span><span class="tag">Answer</span></span>
+        </span>
+      </button></div>
+  </div>
+</section>
+
+<section id="quiz">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="sec-num">08</span><h2 class="sec-t">Ten questions — test yourself</h2></div>
+    <p class="lead rv">Pick one option for each. The right answer turns green and the reason appears below.</p>
+    <div class="quiz">
+      <div class="q rv" data-a="B">
+        <p>1. Who brought Mughal painting to India?</p>
+        <div class="opts"><button class="opt" type="button" data-k="A"><span class="k">A</span><span>Akbar</span></button><button class="opt" type="button" data-k="B"><span class="k">B</span><span>Humayun</span></button><button class="opt" type="button" data-k="C"><span class="k">C</span><span>Shah Jahan</span></button><button class="opt" type="button" data-k="D"><span class="k">D</span><span>Aurangzeb</span></button></div>
+        <p class="why"><b>Why</b> In exile Humayun came into contact with Mir Sayyid Ali and Abd-us-Samad — that is where the school began.</p>
+      </div>
+      <div class="q rv" data-a="C">
+        <p>2. How many paintings did the Hamzanama have?</p>
+        <div class="opts"><button class="opt" type="button" data-k="A"><span class="k">A</span><span>About 140</span></button><button class="opt" type="button" data-k="B"><span class="k">B</span><span>About 400</span></button><button class="opt" type="button" data-k="C"><span class="k">C</span><span>About 1,400</span></button><button class="opt" type="button" data-k="D"><span class="k">D</span><span>About 4,000</span></button></div>
+        <p class="why"><b>Why</b> About 1,400 paintings on cloth — Akbar's most ambitious project.</p>
+      </div>
+      <div class="q rv" data-a="B">
+        <p>3. Which text is the source of Krishna Lifting Mount Govardhan?</p>
+        <div class="opts"><button class="opt" type="button" data-k="A"><span class="k">A</span><span>The Bhagavata</span></button><button class="opt" type="button" data-k="B"><span class="k">B</span><span>The Harivamsa Purana</span></button><button class="opt" type="button" data-k="C"><span class="k">C</span><span>The Ramayana</span></button><button class="opt" type="button" data-k="D"><span class="k">D</span><span>The Akbarnama</span></button></div>
+        <p class="why"><b>Why</b> The Harivamsa Purana — Miskin, Akbar's reign, c. 1585–90.</p>
+      </div>
+      <div class="q rv" data-a="B">
+        <p>4. Ustad Mansoor served which emperor?</p>
+        <div class="opts"><button class="opt" type="button" data-k="A"><span class="k">A</span><span>Akbar</span></button><button class="opt" type="button" data-k="B"><span class="k">B</span><span>Jahangir</span></button><button class="opt" type="button" data-k="C"><span class="k">C</span><span>Shah Jahan</span></button><button class="opt" type="button" data-k="D"><span class="k">D</span><span>Aurangzeb</span></button></div>
+        <p class="why"><b>Why</b> Jahangir's court — he was called Nadir-ul-Asr, and the falcon is his best-known work.</p>
+      </div>
+      <div class="q rv" data-a="B">
+        <p>5. What is the main mood of Kabir and Raidas?</p>
+        <div class="opts"><button class="opt" type="button" data-k="A"><span class="k">A</span><span>War</span></button><button class="opt" type="button" data-k="B"><span class="k">B</span><span>Religious harmony and calm</span></button><button class="opt" type="button" data-k="C"><span class="k">C</span><span>Hunting</span></button><button class="opt" type="button" data-k="D"><span class="k">D</span><span>A coronation</span></button></div>
+        <p class="why"><b>Why</b> Two saints looking at each other; yellow-brown tones and a plain ground give simplicity and harmony.</p>
+      </div>
+      <div class="q rv" data-a="B">
+        <p>6. What kind of composition does Kabir and Raidas have?</p>
+        <div class="opts"><button class="opt" type="button" data-k="A"><span class="k">A</span><span>Vertical</span></button><button class="opt" type="button" data-k="B"><span class="k">B</span><span>Horizontal and almost symmetrical</span></button><button class="opt" type="button" data-k="C"><span class="k">C</span><span>A single figure</span></button><button class="opt" type="button" data-k="D"><span class="k">D</span><span>Three tiers</span></button></div>
+        <p class="why"><b>Why</b> Kabir weaves on one side, Raidas sits on the other — nearly symmetrical, a quiet conversation.</p>
+      </div>
+      <div class="q rv" data-a="C">
+        <p>7. Dara Shukoh's Marriage Procession belongs to which reign?</p>
+        <div class="opts"><button class="opt" type="button" data-k="A"><span class="k">A</span><span>Akbar</span></button><button class="opt" type="button" data-k="B"><span class="k">B</span><span>Jahangir</span></button><button class="opt" type="button" data-k="C"><span class="k">C</span><span>Shah Jahan</span></button><button class="opt" type="button" data-k="D"><span class="k">D</span><span>Aurangzeb</span></button></div>
+        <p class="why"><b>Why</b> Shah Jahan's reign — by Haji Madni; night, fireworks and imperial splendour.</p>
+      </div>
+      <div class="q rv" data-a="B">
+        <p>8. Where did perspective in Mughal painting come from?</p>
+        <div class="opts"><button class="opt" type="button" data-k="A"><span class="k">A</span><span>Persia</span></button><button class="opt" type="button" data-k="B"><span class="k">B</span><span>European prints</span></button><button class="opt" type="button" data-k="C"><span class="k">C</span><span>The Deccan</span></button><button class="opt" type="button" data-k="D"><span class="k">D</span><span>Rajput courts</span></button></div>
+        <p class="why"><b>Why</b> European pictures reached Akbar's court, and from them came shading and perspective.</p>
+      </div>
+      <div class="q rv" data-a="B">
+        <p>9. Why is the Mughal school not divided into sub-schools?</p>
+        <div class="opts"><button class="opt" type="button" data-k="A"><span class="k">A</span><span>There was only one painter</span></button><button class="opt" type="button" data-k="B"><span class="k">B</span><span>Its development follows the emperors' reigns</span></button><button class="opt" type="button" data-k="C"><span class="k">C</span><span>It had only religious subjects</span></button><button class="opt" type="button" data-k="D"><span class="k">D</span><span>It was a very small art</span></button></div>
+        <p class="why"><b>Why</b> It is the art of one court; its phases are the reigns of Humayun, Akbar, Jahangir, Shah Jahan and Aurangzeb.</p>
+      </div>
+      <div class="q rv" data-a="B">
+        <p>10. What is Aurangzeb's period called in Mughal painting?</p>
+        <div class="opts"><button class="opt" type="button" data-k="A"><span class="k">A</span><span>The golden age</span></button><button class="opt" type="button" data-k="B"><span class="k">B</span><span>The period of decline</span></button><button class="opt" type="button" data-k="C"><span class="k">C</span><span>The early phase</span></button><button class="opt" type="button" data-k="D"><span class="k">D</span><span>The age of nature</span></button></div>
+        <p class="why"><b>Why</b> Imperial patronage was withdrawn and artists dispersed to other courts — the period of decline.</p>
+      </div></div>
+    <div class="score">
+      <div><span class="mono" style="color:var(--ink-3)">Score</span> <b id="score-v">0 / 10</b></div>
+      <button class="reset" type="button">Reset</button>
+    </div>
+  </div>
+</section>
+
+<section id="exam">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="sec-num">09</span><h2 class="sec-t">From the examiner's side</h2></div>
+    <p class="lead rv">Unit 1 carries 15 marks, and a 4–6 mark question from the Mughal school comes almost every year.</p>
+    <div class="exam"><div class="ex rv"><h4>1–2 marks</h4><p>Title, painter, reign — three facts, known without thinking.</p></div><div class="ex rv"><h4>3 marks</h4><p>Two or three traits of a reign — Jahangir = nature study, portraits, refinement.</p></div><div class="ex rv"><h4>4 marks</h4><p>Subject and composition of one work — two or three concrete details (dark blue sky, white horse, fireworks).</p></div><div class="ex rv"><h4>6 marks</h4><p>Development reign by reign, features and two examples — in headed points.</p></div><div class="ex rv"><h4>Comparison</h4><p>Mughal vs Rajasthani — realism vs feeling, court vs devotion, perspective vs flat.</p></div><div class="ex rv"><h4>Last night</h4><p>Two lists — the four works with painter and reign, and the five emperors' contributions.</p></div></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <div><b>Chapter 3 · The Mughal School of Miniature Painting</b><br>Source: the chapter file you shared (chapter-03.pdf) — the four works, the reign-by-reign development, the timeline and the features are taken from it. This page is for reading, not cramming.</div>
+    <div class="mono" style="text-align:right">Class 12 Fine Arts · CBSE 049 · UP Board · RBSE</div>
+  </div>
+</footer>
+<script>
+(function(){
+  var bar=document.querySelector('.prog i'), top=document.querySelector('.topbar');
+  function onScroll(){
+    var h=document.documentElement, sc=h.scrollTop||document.body.scrollTop;
+    var max=h.scrollHeight-h.clientHeight;
+    bar.style.width=(max>0?(sc/max*100):0)+'%';
+    top.classList.toggle('on', sc>20);
+  }
+  addEventListener('scroll',onScroll,{passive:true}); onScroll();
+
+  // reveal
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  },{rootMargin:'0px 0px -8% 0px',threshold:.08});
+  document.querySelectorAll('.rv').forEach(function(el,i){
+    el.style.transitionDelay=(Math.min(i%6,5)*60)+'ms'; io.observe(el);
+  });
+
+  // active nav
+  var links=[].slice.call(document.querySelectorAll('.navlinks a'));
+  var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'));}).filter(Boolean);
+  var navio=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting){
+        links.forEach(function(l){ l.classList.toggle('active', l.getAttribute('href')==='#'+e.target.id); });
+      }
+    });
+  },{rootMargin:'-45% 0px -50% 0px'});
+  secs.forEach(function(s){navio.observe(s);});
+
+  // typewriter
+  var tEl=document.querySelector('.type');
+  if(tEl){
+    var lines;try{lines=JSON.parse(tEl.getAttribute('data-lines'));}catch(e){lines=[tEl.textContent||'']}
+    var li=0, ci=0, out=document.createElement('span');
+    var cur=document.createElement('i'); cur.className='cur'; cur.setAttribute('aria-hidden','true');
+    tEl.textContent=''; tEl.appendChild(out); tEl.appendChild(cur);
+    var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(reduce){ out.textContent=lines.join(' '); cur.remove(); }
+    else{
+      (function tick(){
+        var line=lines[li];
+        if(ci<=line.length){ out.textContent=line.slice(0,ci); ci++; setTimeout(tick, 26); }
+        else if(li<lines.length-1){ setTimeout(function(){ li++; ci=0; out.textContent=''; tick(); }, 1500); }
+      })();
+    }
+  }
+
+  // flip cards
+  document.querySelectorAll('.fc').forEach(function(c){
+    c.addEventListener('click',function(){
+      var on=c.getAttribute('aria-pressed')==='true';
+      c.setAttribute('aria-pressed', on?'false':'true');
+    });
+  });
+
+  // quiz
+  var answered=0, right=0, total=document.querySelectorAll('.q').length;
+  var scoreEl=document.getElementById('score-v');
+  document.querySelectorAll('.q').forEach(function(q){
+    var correct=q.getAttribute('data-a');
+    q.querySelectorAll('.opt').forEach(function(b){
+      b.addEventListener('click',function(){
+        if(q.dataset.done) return;
+        q.dataset.done='1';
+        q.querySelectorAll('.opt').forEach(function(o){
+          o.disabled=true;
+          if(o.dataset.k===correct) o.classList.add('good');
+        });
+        if(b.dataset.k!==correct) b.classList.add('bad'); else right++;
+        answered++;
+        var w=q.querySelector('.why'); if(w) w.classList.add('on');
+        if(scoreEl) scoreEl.textContent=right+' / '+total;
+      });
+    });
+  });
+  var rs=document.querySelector('.reset');
+  if(rs) rs.addEventListener('click',function(){
+    answered=0; right=0; if(scoreEl) scoreEl.textContent='0 / '+total;
+    document.querySelectorAll('.q').forEach(function(q){
+      delete q.dataset.done;
+      q.querySelectorAll('.opt').forEach(function(o){ o.disabled=false; o.classList.remove('good','bad'); });
+      var w=q.querySelector('.why'); if(w) w.classList.remove('on');
+    });
+  });
+})();
+</script>
+</body>
+</html>
