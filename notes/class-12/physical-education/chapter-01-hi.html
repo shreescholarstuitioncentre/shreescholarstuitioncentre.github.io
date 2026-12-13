@@ -1,0 +1,668 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>अध्याय 1 — खेल आयोजनों का प्रबंधन | कहानी से समझिए | कक्षा 12 शारीरिक शिक्षा</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Tiro+Devanagari+Hindi:ital@0;1&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6efe3; --bg2:#fbf6ec; --surface:#fffdf7; --surface2:#f0e5d3;
+  --ink:#241a12; --dim:#7b6a56; --line:rgba(60,40,20,.14);
+  --terra:#b4451f; --terra-d:#8d3315; --terra-bg:rgba(180,69,31,.10);
+  --sage:#3f6b46; --sage-bg:rgba(63,107,70,.11);
+  --amber:#a9761d; --amber-bg:rgba(169,118,29,.13);
+  --blue:#2f5d7c; --blue-bg:rgba(47,93,124,.11);
+  --shadow:0 2px 12px rgba(60,40,20,.08), 0 1px 2px rgba(60,40,20,.06);
+  --shadow-lg:0 18px 40px -18px rgba(60,40,20,.35);
+  --f-disp:'Tiro Devanagari Hindi','Noto Serif Devanagari',serif;
+  --f-body:'Baloo 2','Noto Sans Devanagari',sans-serif;
+  --f-mono:'JetBrains Mono',ui-monospace,monospace;
+  --r:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; font-family:var(--f-body); color:var(--ink); background:var(--bg);
+  background-image:
+    radial-gradient(900px 500px at 12% -8%, rgba(180,69,31,.10), transparent 60%),
+    radial-gradient(800px 480px at 92% 8%, rgba(63,107,70,.10), transparent 62%),
+    repeating-linear-gradient(0deg, transparent 0 27px, rgba(60,40,20,.028) 27px 28px);
+  font-size:17px; line-height:1.85; -webkit-font-smoothing:antialiased;
+}
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--terra),var(--amber),var(--sage));z-index:99;transition:width .1s linear}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:92vh;display:grid;place-items:center;padding:64px 20px 40px;overflow:hidden}
+.hero-in{max-width:1000px;text-align:center;position:relative;z-index:2}
+.kicker{display:inline-flex;gap:10px;align-items:center;font-family:var(--f-mono);font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--terra);background:var(--terra-bg);border:1px solid rgba(180,69,31,.25);padding:7px 16px;border-radius:99px;opacity:0;animation:fadeUp .8s .1s forwards}
+h1.hero-t{font-family:var(--f-disp);font-size:clamp(34px,6.4vw,72px);line-height:1.18;margin:22px 0 10px;letter-spacing:-.01em;opacity:0;animation:fadeUp .9s .22s forwards}
+.hero-sub{font-size:clamp(16px,2.1vw,21px);color:var(--dim);max-width:720px;margin:0 auto;opacity:0;animation:fadeUp .9s .38s forwards}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:30px;opacity:0;animation:fadeUp .9s .54s forwards}
+.pill{font-family:var(--f-mono);font-size:12px;background:var(--surface);border:1px solid var(--line);padding:7px 14px;border-radius:99px;box-shadow:var(--shadow)}
+.pill b{color:var(--terra)}
+.scroll-hint{margin-top:44px;font-family:var(--f-mono);font-size:11px;letter-spacing:.2em;color:var(--dim);opacity:0;animation:fadeUp .9s .7s forwards}
+.scroll-hint span{display:block;width:1px;height:34px;background:linear-gradient(var(--terra),transparent);margin:10px auto 0;animation:drop 1.8s infinite}
+@keyframes drop{0%{transform:scaleY(.2);transform-origin:top;opacity:0}40%{opacity:1}100%{transform:scaleY(1);transform-origin:top;opacity:0}}
+@keyframes fadeUp{to{opacity:1;transform:none}}
+.fade-el{opacity:0;transform:translateY(18px)}
+.hero-blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.5;z-index:1}
+.b1{width:420px;height:420px;background:rgba(180,69,31,.28);top:-80px;left:-60px;animation:float1 16s ease-in-out infinite}
+.b2{width:380px;height:380px;background:rgba(63,107,70,.24);bottom:-90px;right:-50px;animation:float2 19s ease-in-out infinite}
+@keyframes float1{50%{transform:translate(60px,40px) scale(1.1)}}
+@keyframes float2{50%{transform:translate(-50px,-30px) scale(1.08)}}
+
+/* ---------- layout ---------- */
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+section.blk{padding:74px 0 8px;scroll-margin-top:20px}
+.eyebrow{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--terra);display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.eyebrow::before{content:"";width:26px;height:1px;background:var(--terra)}
+h2{font-family:var(--f-disp);font-size:clamp(25px,3.6vw,40px);line-height:1.28;margin:0 0 12px;letter-spacing:-.01em}
+.lead{font-size:clamp(16px,1.9vw,19px);color:var(--dim);max-width:74ch;margin:0 0 26px}
+
+/* story beats */
+.beat{position:relative;margin:0 0 26px;padding:20px 24px 20px 58px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--amber);border-radius:14px;box-shadow:var(--shadow);font-size:16.5px}
+.beat::before{content:"दिन";position:absolute;left:-1px;top:0;bottom:0;width:40px;display:grid;place-items:center;background:var(--amber-bg);color:var(--amber);font-family:var(--f-mono);font-size:10px;letter-spacing:.1em;writing-mode:vertical-rl;border-radius:10px 0 0 10px}
+.beat b{color:var(--terra-d)}
+
+/* cards */
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:22px 22px 20px;box-shadow:var(--shadow);position:relative;overflow:hidden;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.card .num{font-family:var(--f-mono);font-size:12px;color:var(--terra);letter-spacing:.14em;margin-bottom:8px;display:block}
+.card h3{font-family:var(--f-disp);font-size:21px;margin:0 0 8px;line-height:1.35}
+.card p{margin:0;font-size:15.5px;color:#3a2c20}
+.card ul{margin:8px 0 0;padding-left:20px;font-size:15px;color:#3a2c20}
+.card li{margin-bottom:4px}
+.card.accent{background:linear-gradient(180deg,var(--terra-bg),var(--surface) 60%);border-color:rgba(180,69,31,.28)}
+.card.sage{background:linear-gradient(180deg,var(--sage-bg),var(--surface) 60%);border-color:rgba(63,107,70,.26)}
+.card.blue{background:linear-gradient(180deg,var(--blue-bg),var(--surface) 60%);border-color:rgba(47,93,124,.24)}
+.card::after{content:"";position:absolute;inset:0;background:radial-gradient(220px 120px at 100% 0,rgba(169,118,29,.16),transparent 70%);opacity:0;transition:opacity .4s}
+.card:hover::after{opacity:1}
+
+/* tabs */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+.tab{font-family:var(--f-body);font-size:14.5px;font-weight:600;padding:9px 18px;border-radius:99px;border:1px solid var(--line);background:var(--surface);cursor:pointer;color:var(--dim);transition:.25s}
+.tab[aria-selected="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.panel{display:none}
+.panel.on{display:block;animation:fadeUp .45s both}
+
+/* table */
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface);box-shadow:var(--shadow);margin:18px 0}
+table{border-collapse:collapse;width:100%;font-size:15px;min-width:520px}
+th{background:var(--ink);color:#fff;text-align:left;padding:12px 14px;font-weight:600;font-size:13.5px;letter-spacing:.02em}
+td{padding:11px 14px;border-top:1px solid var(--line);vertical-align:top}
+tbody tr:nth-child(even){background:rgba(60,40,20,.025)}
+tbody tr:hover{background:var(--amber-bg)}
+td b{color:var(--terra-d)}
+code{font-family:var(--f-mono);font-size:13.5px;background:var(--surface2);padding:2px 7px;border-radius:6px;color:var(--terra-d)}
+
+/* formula strip */
+.formulas{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));margin:22px 0}
+.f-box{background:var(--ink);color:#f7efe2;border-radius:14px;padding:18px 18px 16px;box-shadow:var(--shadow-lg)}
+.f-box .fl{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:#c9a86b;display:block;margin-bottom:6px}
+.f-box .fv{font-family:var(--f-mono);font-size:19px;color:#fff;font-weight:600}
+.f-box small{display:block;color:#cbbba4;font-size:12.5px;margin-top:6px;font-family:var(--f-body)}
+
+/* interactive box */
+.lab{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:22px;box-shadow:var(--shadow);margin:22px 0}
+.lab-head{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.lab-head .dot{width:8px;height:8px;border-radius:50%;background:var(--sage);box-shadow:0 0 0 4px var(--sage-bg)}
+.lab-head h3{font-family:var(--f-disp);font-size:19px;margin:0}
+.lab p.hint{margin:0 0 16px;font-size:14px;color:var(--dim)}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+input[type=number]{font-family:var(--f-mono);font-size:15px;width:92px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg2);color:var(--ink)}
+button.go{font-family:var(--f-body);font-weight:700;font-size:14.5px;padding:10px 22px;border-radius:10px;border:none;background:var(--terra);color:#fff;cursor:pointer;transition:.25s}
+button.go:hover{background:var(--terra-d);transform:translateY(-1px)}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.stat{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:10px 16px;min-width:110px}
+.stat span{display:block;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.14em;color:var(--dim);text-transform:uppercase}
+.stat b{font-family:var(--f-mono);font-size:20px;color:var(--terra-d)}
+.bracket{display:flex;gap:26px;overflow-x:auto;padding:8px 4px 16px}
+.rcol{min-width:170px;flex:0 0 auto}
+.rcol h4{font-family:var(--f-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin:0 0 10px;text-align:center}
+.match{background:var(--bg2);border:1px solid var(--line);border-radius:10px;margin-bottom:10px;overflow:hidden;animation:fadeUp .4s both}
+.match div{padding:6px 10px;font-size:13.5px;font-family:var(--f-mono)}
+.match div:first-child{border-bottom:1px solid var(--line)}
+.match .bye{color:var(--sage);font-weight:600;background:var(--sage-bg)}
+.match .tbd{color:var(--dim);font-style:italic}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:6px 0 14px}
+.chip{font-family:var(--f-mono);font-size:12.5px;background:var(--sage-bg);color:var(--sage);border:1px solid rgba(63,107,70,.3);padding:3px 10px;border-radius:99px}
+.rd{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.rd .m{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-family:var(--f-mono);font-size:13px}
+
+/* quiz */
+.quiz{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:24px;box-shadow:var(--shadow)}
+.q{margin-bottom:20px;padding-bottom:18px;border-bottom:1px dashed var(--line)}
+.q:last-of-type{border:none}
+.q p.qt{font-weight:600;margin:0 0 10px;font-size:16px}
+.opt{display:block;width:100%;text-align:left;font-family:var(--f-body);font-size:15px;padding:11px 16px;margin-bottom:7px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);cursor:pointer;transition:.2s;color:var(--ink)}
+.opt:hover{border-color:var(--terra);background:var(--terra-bg)}
+.opt.right{background:var(--sage-bg);border-color:var(--sage);color:var(--sage);font-weight:700}
+.opt.wrong{background:rgba(180,69,31,.13);border-color:var(--terra);color:var(--terra-d)}
+.fb{font-size:14px;color:var(--dim);margin-top:6px;display:none}
+.fb.show{display:block;animation:fadeUp .3s both}
+.score{font-family:var(--f-mono);font-size:15px;background:var(--ink);color:#f7efe2;padding:12px 18px;border-radius:12px;display:inline-block;margin-top:6px}
+
+/* misc */
+.note{background:var(--amber-bg);border:1px solid rgba(169,118,29,.3);border-left:4px solid var(--amber);border-radius:12px;padding:16px 20px;margin:20px 0;font-size:15.5px}
+.note b{color:var(--terra-d)}
+.vs{display:grid;gap:14px;grid-template-columns:1fr 1fr;margin:20px 0}
+@media(max-width:680px){.vs{grid-template-columns:1fr}}
+.vs .side{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:var(--shadow)}
+.vs .side h4{font-family:var(--f-disp);font-size:18px;margin:0 0 10px}
+.vs .side ul{margin:0;padding-left:20px;font-size:15px}
+.timeline{position:relative;padding-left:34px;margin:24px 0}
+.timeline::before{content:"";position:absolute;left:11px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--terra),var(--amber),var(--sage))}
+.tl{position:relative;margin-bottom:20px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;box-shadow:var(--shadow)}
+.tl::before{content:"";position:absolute;left:-30px;top:22px;width:12px;height:12px;border-radius:50%;background:var(--terra);box-shadow:0 0 0 4px var(--terra-bg)}
+.tl h4{margin:0 0 4px;font-family:var(--f-disp);font-size:17px}
+.tl p{margin:0;font-size:15px;color:#3a2c20}
+footer{margin-top:70px;padding:40px 20px 60px;border-top:1px solid var(--line);text-align:center;color:var(--dim);font-size:14px}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.08s}.rv.d2{transition-delay:.16s}.rv.d3{transition-delay:.24s}.rv.d4{transition-delay:.32s}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+@media(max-width:620px){body{font-size:16px}section.blk{padding:52px 0 6px}.beat{padding:16px 16px 16px 46px}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <div class="hero-blob b1"></div><div class="hero-blob b2"></div>
+  <div class="hero-in">
+    <div class="kicker">कक्षा 12 · शारीरिक शिक्षा · अध्याय 1</div>
+    <h1 class="hero-t">खेल आयोजनों का प्रबंधन</h1>
+    <p class="hero-sub">एक कहानी से पूरा अध्याय — रिया को स्कूल का वार्षिक खेल समारोह मिला, और उसके पास सिर्फ़ <b>21 दिन</b> थे। उसी 21 दिन में छिपा है पूरा प्रबंधन, टूर्नामेंट और फिक्स्चर।</p>
+    <div class="hero-meta">
+      <span class="pill">5 कार्य · 10 समितियाँ</span>
+      <span class="pill">3 टूर्नामेंट प्रकार</span>
+      <span class="pill">फिक्स्चर + बाय + सीडिंग</span>
+      <span class="pill"><b>बोर्ड पैटर्न</b> प्रश्न</span>
+    </div>
+    <div class="scroll-hint">नीचे स्क्रॉल कीजिए<span></span></div>
+  </div>
+</header>
+
+<!-- ============ STORY START ============ -->
+<section class="blk wrap" id="s1">
+  <div class="eyebrow rv">कहानी की शुरुआत</div>
+  <h2 class="rv d1">21 दिन, एक मैदान, और एक डर</h2>
+  <p class="lead rv d2">अध्याय की हर परिभाषा इसी कहानी में छिपी है। पहले कहानी पढ़िए, फिर परिभाषा अपने आप याद रहेगी।</p>
+
+  <div class="beat rv">सुबह की प्रार्थना सभा। प्रिंसिपल ने घोषणा की — इस साल का <b>वार्षिक खेल समारोह</b> 21 दिन बाद होगा। और ज़िम्मेदारी मिली 17 साल की <b>रिया</b> को, जो स्कूल की खेल कप्तान है।</div>
+
+  <div class="beat rv d1">रिया खुश थी। पर शाम को जब उसने एक कागज़ पर लिखा — "मैदान, बिजली, पानी, 600 खिलाड़ी, 40 मैच, निर्णायक, एंबुलेंस, ट्रॉफी, चाय…" — तो सूची खत्म ही नहीं हुई। वह डर गई।</div>
+
+  <div class="beat rv d2">तब उसके कोच ने कहा: <b>"तुम्हें हीरो नहीं बनना है, रिया। तुम्हें प्रबंधक बनना है।"</b> और उन्होंने बोर्ड पर पाँच शब्द लिखे — नियोजन, संगठन, कर्मचारी-व्यवस्था, निर्देशन, नियंत्रण। यही पाँच शब्द पूरा अध्याय हैं।</div>
+
+  <div class="note rv d3"><b>याद रखिए:</b> खेल आयोजन प्रबंधन का अर्थ है — सीमित समय, धन और लोगों के साथ एक खेल प्रतियोगिता को योजनाबद्ध ढंग से पूरा करना। रिया की कहानी में हर कदम इसी परिभाषा का उदाहरण है।</div>
+</section>
+
+<!-- ============ 5 FUNCTIONS ============ -->
+<section class="blk wrap" id="s2">
+  <div class="eyebrow rv">भाग 1 · प्रबंधन के कार्य</div>
+  <h2 class="rv d1">पाँच कार्य, पाँच दिन</h2>
+  <p class="lead rv d2">प्रबंधन के पाँच कार्य एक-दूसरे के बाद चलते हैं, पर एक-दूसरे में घुसे रहते हैं। रिया ने इन्हें पाँच दिनों में बाँटा।</p>
+
+  <div class="grid g2">
+    <div class="card accent rv">
+      <span class="num">कार्य 01 · दिन 1</span>
+      <h3>नियोजन / Planning</h3>
+      <p>करने से पहले तय करना — क्या करना है, कैसे, कब, कहाँ और किसके द्वारा।</p>
+      <ul>
+        <li>उद्देश्य तय करना (600 खिलाड़ी, 3 दिन, 8 खेल)</li>
+        <li>कार्यक्रम व समय-सारिणी बनाना</li>
+        <li>बजट का अनुमान (₹85,000)</li>
+        <li>नीति तय करना — कौन-सा खेल पहले</li>
+      </ul>
+      <p style="margin-top:10px"><b>लाभ:</b> अनिश्चितता कम, भ्रम कम, अपव्यय कम, नियंत्रण आसान।</p>
+    </div>
+
+    <div class="card sage rv d1">
+      <span class="num">कार्य 02 · दिन 2</span>
+      <h3>संगठन / Organising</h3>
+      <p>काम को छोटे-छोटे हिस्सों में बाँटना और हर हिस्से को ज़िम्मेदारी व अधिकार देना।</p>
+      <ul>
+        <li>कार्य विभाजन — किसे क्या देना है</li>
+        <li>समितियाँ बनाना (10 समितियाँ)</li>
+        <li>अधिकार का बँटवारा — कौन पैसा खर्च कर सकता है</li>
+        <li>संसाधन जुटाना — मैदान, टेंट, उपकरण</li>
+      </ul>
+      <p style="margin-top:10px"><b>यही वह कदम है जहाँ "मैं सब करूँगी" टूटता है।</b></p>
+    </div>
+
+    <div class="card blue rv d2">
+      <span class="num">कार्य 03 · दिन 3</span>
+      <h3>कर्मचारी-व्यवस्था / Staffing</h3>
+      <p>सही व्यक्ति को सही काम पर रखना — भर्ती, चयन, नियुक्ति और प्रशिक्षण।</p>
+      <ul>
+        <li>निर्णायक व रेफरी चुनना</li>
+        <li>स्वयंसेवक (volunteers) भर्ती करना</li>
+        <li>चिकित्सक व फिज़ियो की व्यवस्था</li>
+        <li>एक दिन का प्रशिक्षण शिविर</li>
+      </ul>
+      <p style="margin-top:10px"><b>गलत व्यक्ति + अच्छी योजना = असफल आयोजन।</b></p>
+    </div>
+
+    <div class="card rv d3">
+      <span class="num">कार्य 04 · दिन 4</span>
+      <h3>निर्देशन / Directing</h3>
+      <p>काम के दौरान लोगों को निर्देश देना, प्रेरित करना, पर्यवेक्षण करना और संवाद बनाए रखना।</p>
+      <ul>
+        <li>नेतृत्व — संकट में रिया का शांत रहना</li>
+        <li>प्रेरणा — "तुम कर लोगे" कहना</li>
+        <li>संवाद — वॉकी-टॉकी पर साफ़ निर्देश</li>
+        <li>पर्यवेक्षण — हर मैदान पर नज़र</li>
+      </ul>
+      <p style="margin-top:10px"><b>निर्देशन को "प्रबंधन का हृदय" कहा जाता है।</b></p>
+    </div>
+
+    <div class="card rv d4">
+      <span class="num">कार्य 05 · दिन 5</span>
+      <h3>नियंत्रण / Controlling</h3>
+      <p>जो हुआ उसकी तुलना जो होना चाहिए था से करना, और अंतर दिखे तो सुधारना।</p>
+      <ul>
+        <li>मानक तय — "100 मीटर दौड़ 4:15 तक खत्म"</li>
+        <li>वास्तविक प्रदर्शन मापना</li>
+        <li>तुलना करना</li>
+        <li>सुधारात्मक कार्रवाई — कार्यक्रम बदलना</li>
+      </ul>
+      <p style="margin-top:10px"><b>बिना नियंत्रण के योजना केवल कागज़ है।</b></p>
+    </div>
+
+    <div class="card accent rv d4" style="display:flex;flex-direction:column;justify-content:center">
+      <h3 style="margin-bottom:6px">एक लाइन में याद रखिए</h3>
+      <p style="font-size:16px"><b>नियोजन</b> सोचता है → <b>संगठन</b> बाँटता है → <b>कर्मचारी-व्यवस्था</b> जोड़ता है → <b>निर्देशन</b> चलाता है → <b>नियंत्रण</b> जाँचता है।</p>
+      <p style="margin-top:10px;color:var(--dim);font-size:14.5px">बोर्ड में 5 अंक का प्रश्न अक्सर "पाँच कार्य समझाइए" होता है — पाँचों के साथ एक उदाहरण लिखिए, पूरे अंक मिलेंगे।</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COMMITTEES ============ -->
+<section class="blk wrap" id="s3">
+  <div class="eyebrow rv">भाग 2 · समितियाँ</div>
+  <h2 class="rv d1">दस समितियाँ — आयोजन की रीढ़</h2>
+  <p class="lead rv d2">रिया ने कागज़ पर दस खाने बनाए। हर खाने में एक नाम, एक काम और एक ज़िम्मेदार व्यक्ति। बोर्ड में "किसी समिति की ज़िम्मेदारियाँ लिखिए" बहुत बार आता है — इसलिए तीनों समय के हिसाब से देखिए।</p>
+
+  <div class="tabs rv d2" role="tablist">
+    <button class="tab" role="tab" aria-selected="true" data-p="p1">आयोजन से पहले</button>
+    <button class="tab" role="tab" aria-selected="false" data-p="p2">आयोजन के दौरान</button>
+    <button class="tab" role="tab" aria-selected="false" data-p="p3">आयोजन के बाद</button>
+  </div>
+
+  <div class="panel on" id="p1">
+    <div class="grid g3">
+      <div class="card"><span class="num">समिति 01</span><h3>संगठन समिति</h3><p>पूरे आयोजन की मुख्य समिति। अध्यक्ष व सचिव चुनना, बाकी समितियाँ बनाना, बजट पास करना, समय-सारिणी स्वीकृत करना।</p></div>
+      <div class="card"><span class="num">समिति 02</span><h3>तकनीकी समिति</h3><p>खेल के नियम, फिक्स्चर बनाना, निर्णायकों की नियुक्ति, मैदान की माप व रेखाएँ जाँचना, उपकरण की गुणवत्ता तय करना।</p></div>
+      <div class="card"><span class="num">समिति 03</span><h3>वित्त समिति</h3><p>बजट बनाना, प्रायोजक (sponsors) खोजना, चंदा व टिकट की आय, खर्च का हिसाब, बिल पास करना।</p></div>
+      <div class="card"><span class="num">समिति 04</span><h3>प्रचार-प्रसार समिति</h3><p>पोस्टर, बैनर, सोशल मीडिया, अख़बार में विज्ञापन, स्थानीय TV, स्कूल असेंबली में घोषणा, उद्घाटन की जानकारी।</p></div>
+      <div class="card"><span class="num">समिति 05</span><h3>स्वागत समिति</h3><p>मुख्य अतिथि व अभिभावकों को निमंत्रण, स्वागत, पंजीकरण (registration), आवास व ठहरने की व्यवस्था।</p></div>
+      <div class="card"><span class="num">समिति 06</span><h3>परिवहन समिति</h3><p>खिलाड़ियों, अतिथियों व उपकरण के लिए बस/वाहन, पार्किंग, समय-सारिणी के अनुसार आना-जाना।</p></div>
+    </div>
+  </div>
+
+  <div class="panel" id="p2">
+    <div class="grid g3">
+      <div class="card sage"><span class="num">समिति 07</span><h3>चिकित्सा समिति</h3><p>डॉक्टर, नर्स, प्राथमिक चिकित्सा बॉक्स, स्ट्रेचर, एंबुलेंस, मैदान के पास प्राथमिक उपचार केंद्र।</p></div>
+      <div class="card sage"><span class="num">समिति 08</span><h3>जलपान समिति</h3><p>खिलाड़ियों व अतिथियों के लिए पीने का पानी, हल्का भोजन, समय पर जलपान, साफ़-सफ़ाई व कचरा प्रबंधन।</p></div>
+      <div class="card sage"><span class="num">समिति 09</span><h3>मैदान व उपकरण समिति</h3><p>मैदान तैयार करना, रेखाएँ खींचना, गड्ढे व मुद्रा बनाना, गोला/भाला/गेंद/जाल/सीटी की व्यवस्था व वापसी।</p></div>
+      <div class="card sage"><span class="num">समिति 10</span><h3>समारोह व पुरस्कार समिति</h3><p>उद्घाटन व समापन समारोह, मंच सजावट, ट्रॉफी व मेडल, प्रमाणपत्र, फोटोग्राफी, मशाल (torch)।</p></div>
+      <div class="card"><span class="num">अतिरिक्त</span><h3>अनुशासन व सुरक्षा</h3><p>भीड़ नियंत्रण, गेट पर चेकिंग, मैदान में प्रवेश नियम, विवाद निपटाना।</p></div>
+      <div class="card"><span class="num">अतिरिक्त</span><h3>लेखा व रिपोर्ट</h3><p>हर मैच का परिणाम, रिकॉर्ड, समय, फोटो और अंतिम रिपोर्ट तैयार करना।</p></div>
+    </div>
+  </div>
+
+  <div class="panel" id="p3">
+    <div class="grid g2">
+      <div class="card blue"><h3>बाद के काम</h3>
+        <ul>
+          <li>परिणाम की घोषणा व पुरस्कार वितरण</li>
+          <li>उपकरण वापस जमा करना और हिसाब</li>
+          <li>वित्तीय रिपोर्ट — आय, खर्च, बचत</li>
+          <li>आयोजन की समीक्षा बैठक</li>
+          <li>मीडिया व प्रायोजकों को धन्यवाद पत्र</li>
+          <li>रिकॉर्ड व फोटो का संग्रह, अगली बार के लिए सीख</li>
+        </ul>
+      </div>
+      <div class="card accent"><h3>बोर्ड में कैसे पूछा जाता है</h3>
+        <p>"आयोजन से पहले की तीन समितियों की ज़िम्मेदारियाँ लिखिए" — ऐसे प्रश्न में समिति का नाम + 2-3 काम + "कब" (पहले/दौरान/बाद) लिखना ज़रूरी है।</p>
+        <p style="margin-top:10px;color:var(--dim);font-size:14.5px">टिप: हर समिति का नाम उसके काम से जोड़कर याद कीजिए — वित्त वाली पैसा देखती है, चिकित्सा वाली घायल को।</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TOURNAMENTS ============ -->
+<section class="blk wrap" id="s4">
+  <div class="eyebrow rv">भाग 3 · टूर्नामेंट</div>
+  <h2 class="rv d1">तीन तरीके, तीन सोच</h2>
+  <p class="lead rv d2">रिया के पास 16 टीमें थीं और 4 दिन। कौन-सा टूर्नामेंट चुनें? यही सवाल पूरा "प्रकार" वाला हिस्सा है।</p>
+
+  <div class="grid g3">
+    <div class="card accent rv">
+      <span class="num">प्रकार 01</span>
+      <h3>नॉकआउट<br><small style="font-family:var(--f-mono);font-size:12px;color:var(--dim)">Knockout / एकल-निष्कासन</small></h3>
+      <p>हारने वाली टीम बाहर। कम समय, कम खर्च, ज़्यादा रोमांच।</p>
+      <ul>
+        <li><b>कुल मैच = N − 1</b></li>
+        <li>कम समय व कम खर्च</li>
+        <li>कमज़ोर टीम का खेल जल्दी खत्म</li>
+        <li>दोष: अच्छी टीम भी एक खराब दिन से बाहर</li>
+      </ul>
+    </div>
+    <div class="card sage rv d1">
+      <span class="num">प्रकार 02</span>
+      <h3>लीग<br><small style="font-family:var(--f-mono);font-size:12px;color:var(--dim)">League / राउंड-रॉबिन</small></h3>
+      <p>हर टीम हर टीम से खेले। सबसे भरोसेमंद विजेता, पर सबसे ज़्यादा मैच।</p>
+      <ul>
+        <li><b>एकल लीग: N(N−1)/2</b></li>
+        <li><b>द्वि लीग: N(N−1)</b></li>
+        <li>सही विजेता, सबको बराबर मौका</li>
+        <li>दोष: बहुत समय, खर्च व थकान</li>
+      </ul>
+    </div>
+    <div class="card blue rv d2">
+      <span class="num">प्रकार 03</span>
+      <h3>संयोजन<br><small style="font-family:var(--f-mono);font-size:12px;color:var(--dim)">Combination</small></h3>
+      <p>दोनों का मिश्रण — पहले नॉकआउट से छँटाई, फिर लीग से विजेता।</p>
+      <ul>
+        <li>नॉकआउट-कम-लीग (सबसे लोकप्रिय)</li>
+        <li>लीग-कम-नॉकआउट</li>
+        <li>समय भी बचता, विजेता भी सही</li>
+        <li>दोष: योजना जटिल हो जाती</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="lab rv d2">
+    <div class="lab-head"><span class="dot"></span><h3>चलिए, खुद फिक्स्चर बनाइए</h3></div>
+    <p class="hint">टीमों की संख्या डालिए और देखिए — कितने मैच, कितने राउंड, किसे बाय मिलेगी। (नॉकआउट)</p>
+    <div class="controls">
+      <input type="number" id="kn" value="21" min="2" max="64">
+      <button class="go" onclick="ko()">फिक्स्चर बनाओ</button>
+    </div>
+    <div id="koOut"></div>
+  </div>
+
+  <div class="lab rv d3">
+    <div class="lab-head"><span class="dot" style="background:var(--blue);box-shadow:0 0 0 4px var(--blue-bg)"></span><h3>लीग फिक्स्चर (चक्रीय विधि)</h3></div>
+    <p class="hint">टीमों की संख्या डालिए — हर राउंड में कौन किससे खेलेगा, तालिका में देखिए।</p>
+    <div class="controls">
+      <input type="number" id="lg" value="6" min="2" max="16">
+      <button class="go" onclick="lgfix()">लीग बनाओ</button>
+    </div>
+    <div id="lgOut"></div>
+  </div>
+</section>
+
+<!-- ============ FIXTURE DETAIL ============ -->
+<section class="blk wrap" id="s5">
+  <div class="eyebrow rv">भाग 4 · फिक्स्चर के सूत्र</div>
+  <h2 class="rv d1">जो सूत्र याद हैं, वही अंक हैं</h2>
+  <p class="lead rv d2">फिक्स्चर वाले प्रश्न में हर बार यही चार-पाँच चीज़ें पूछी जाती हैं। इन्हें एक बार समझ लीजिए, ज़िंदगी भर काम आएँगे।</p>
+
+  <div class="formulas">
+    <div class="f-box rv"><span class="fl">नॉकआउट में कुल मैच</span><div class="fv">N − 1</div><small>16 टीम → 15 मैच</small></div>
+    <div class="f-box rv d1"><span class="fl">बाय (Bye)</span><div class="fv">2ⁿ − N</div><small>अगली घात 2 में से टीमें घटाइए · 21 टीम → 32 − 21 = 11</small></div>
+    <div class="f-box rv d2"><span class="fl">राउंड</span><div class="fv">log₂ (2ⁿ)</div><small>21 टीम → 32 → 5 राउंड</small></div>
+    <div class="f-box rv d3"><span class="fl">एकल लीग मैच</span><div class="fv">N(N−1) / 2</div><small>8 टीम → 28 मैच</small></div>
+    <div class="f-box rv d4"><span class="fl">द्वि लीग मैच</span><div class="fv">N(N−1)</div><small>8 टीम → 56 मैच</small></div>
+    <div class="f-box rv d4"><span class="fl">लीग राउंड</span><div class="fv">N − 1</div><small>विषम टीम हों तो एक "बाय" जोड़कर सम बनाइए</small></div>
+  </div>
+
+  <div class="grid g2">
+    <div class="card rv"><h3>बाय (Bye) क्या है?</h3>
+      <p>जब टीमों की संख्या 2, 4, 8, 16, 32 जैसी "पूरी" संख्या न हो, तो कुछ टीमों को पहले राउंड में खेलना ही नहीं पड़ता — उन्हें सीधे अगले राउंड में प्रवेश मिल जाता है। इस "बिना खेले आगे जाने" को <b>बाय</b> कहते हैं।</p>
+      <p style="margin-top:8px"><b>बाय किसे मिलती है?</b> पहली बाय — निचले हाफ की अंतिम टीम; दूसरी — ऊपरी हाफ की पहली; तीसरी — ऊपरी हाफ की अंतिम; चौथी — निचले हाफ की पहली। फिर यही क्रम दोहरता है।</p>
+      <p style="margin-top:8px;color:var(--dim);font-size:14.5px">नियम का सार: बाय इस तरह बाँटिए कि हर हाफ में खेलने वाली टीमें <b>सम संख्या</b> में बचें।</p>
+    </div>
+    <div class="card sage rv d1"><h3>सीडिंग (Seeding) क्या है?</h3>
+      <p>मजबूत टीमों को फिक्स्चर में इस तरह रखना कि वे शुरू में एक-दूसरे से न टकराएँ और फाइनल में मिलें। इससे अच्छी टीमें जल्दी बाहर नहीं होतीं और प्रतियोगिता का स्तर बना रहता है।</p>
+      <p style="margin-top:8px"><b>विशेष सीडिंग:</b> कुछ टीमों को पहले राउंड से छूट देकर सीधे क्वार्टर फाइनल या सेमीफाइनल में रखना — जैसे पिछली चैंपियन टीम को।</p>
+      <p style="margin-top:8px;color:var(--dim);font-size:14.5px">याद रखिए: बाय = खाली जगह; सीडिंग = जानबूझकर की गई जगह।</p>
+    </div>
+  </div>
+
+  <div class="note rv d2"><b>परीक्षा की चेतावनी:</b> "19 टीमों का नॉकआउट फिक्स्चर बनाइए" जैसे प्रश्न में चार चीज़ें लिखिए — कुल मैच (18), बाय (13), राउंड (5), और बाय का वितरण (ऊपरी हाफ 6, निचला 7)। चारों लिखने पर पूरे अंक मिलते हैं।</div>
+
+  <h3 class="rv d2" style="font-family:var(--f-disp);font-size:22px;margin:34px 0 10px">लीग फिक्स्चर की तीन विधियाँ</h3>
+  <div class="grid g3">
+    <div class="card rv"><span class="num">विधि 01</span><h3>सीढ़ीनुमा (Staircase)</h3><p>टीमों को 1,2,3… लिखकर सीढ़ी की तरह जोड़ा जाता है — 1-2, 1-3, 1-4 … फिर 2-3, 2-4। सरल पर बड़ी संख्या में उलझ जाता है।</p></div>
+    <div class="card sage rv d1"><span class="num">विधि 02</span><h3>चक्रीय (Cyclic)</h3><p>एक टीम (या बाय) को स्थिर रखकर बाकी टीमों को वृत्त में घुमाया जाता है। सबसे व्यवस्थित और परीक्षा में सबसे ज़्यादा पूछा जाने वाला।</p></div>
+    <div class="card blue rv d2"><span class="num">विधि 03</span><h3>तालिका (Tabular)</h3><p>टीमों की पंक्ति-स्तंभ तालिका बनाकर जहाँ टीम अपने से मिले वहाँ ✕ लगाते हैं और बाकी खानों में मैच नंबर भरते हैं।</p></div>
+  </div>
+</section>
+
+<!-- ============ INTRAMURAL ============ -->
+<section class="blk wrap" id="s6">
+  <div class="eyebrow rv">भाग 5 · कहाँ और किसके बीच</div>
+  <h2 class="rv d1">घर के अंदर या बाहर?</h2>
+  <p class="lead rv d2">रिया के स्कूल में दो तरह की प्रतियोगिताएँ होती थीं — अपने सदनों के बीच, और दूसरे स्कूलों के साथ। दोनों के उद्देश्य अलग हैं।</p>
+
+  <div class="vs">
+    <div class="side rv">
+      <h4>इंट्राम्यूरल (अंतःस्कूली)</h4>
+      <ul>
+        <li>एक ही संस्था के अंदर — जैसे गांधी सदन बनाम नेहरू सदन</li>
+        <li>उद्देश्य: <b>सामूहिक सहभागिता</b>, सभी को खेलने का मौका</li>
+        <li>प्रतिभा खोजना, मनोरंजन, अनुशासन, तनाव कम करना</li>
+        <li>कम खर्च, कम तैयारी, हर बच्चा शामिल</li>
+        <li>जीत से ज़्यादा <b>भागीदारी</b> मायने रखती है</li>
+      </ul>
+    </div>
+    <div class="side rv d1">
+      <h4>एक्सट्राम्यूरल (अंतर्संस्थागत)</h4>
+      <ul>
+        <li>दो या अधिक संस्थाओं के बीच — जैसे स्कूल बनाम स्कूल</li>
+        <li>उद्देश्य: <b>उच्च स्तरीय प्रतिस्पर्धा</b> और प्रतिष्ठा</li>
+        <li>चुने हुए कुछ खिलाड़ी ही भाग लेते हैं</li>
+        <li>ज़्यादा खर्च, यात्रा, नियम व निर्णायक</li>
+        <li>जीत, रिकॉर्ड व स्तर मायने रखते हैं</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COMMUNITY SPORTS ============ -->
+<section class="blk wrap" id="s7">
+  <div class="eyebrow rv">भाग 6 · समुदाय के लिए खेल</div>
+  <h2 class="rv d1">जब मैदान सबके लिए खुलता है</h2>
+  <p class="lead rv d2">समारोह के आख़िरी दिन रिया ने एक नया विचार रखा — सिर्फ़ खिलाड़ियों का नहीं, पूरे शहर का दौड़ कार्यक्रम। यही "सामुदायिक खेल" हैं।</p>
+
+  <div class="timeline">
+    <div class="tl rv"><h4>खेल दिवस / Sports Day</h4><p>साल में एक दिन पूरा समर्पित — प्रतियोगिताएँ, प्रदर्शन, पुरस्कार। उद्देश्य: खेल के प्रति रुचि जगाना, प्रतिभा दिखाना, विद्यालयीन जीवन में उत्साह बढ़ाना।</p></div>
+    <div class="tl rv d1"><h4>स्वास्थ्य दौड़ / Health Run</h4><p>स्वास्थ्य जागरूकता के लिए सामूहिक दौड़। उद्देश्य: फिटनेस का संदेश, मोटापा-मधुमेह जैसी बीमारियों से बचाव, लोगों को नियमित व्यायाम की ओर लाना।</p></div>
+    <div class="tl rv d2"><h4>रन फ़ॉर फ़न / मस्ती की दौड़</h4><p>बिना प्रतिस्पर्धा के, केवल आनंद के लिए दौड़। उद्देश्य: खेल को बोझ न बनाकर मज़े से जोड़ना, सभी उम्र के लोगों को शामिल करना, तनाव कम करना।</p></div>
+    <div class="tl rv d3"><h4>रन फ़ॉर स्पेसिफ़िक कॉज़</h4><p>किसी ख़ास मक़सद के लिए दौड़ — जैसे कैंसर जागरूकता, पोलियो उन्मूलन, स्वच्छता, बेटी बचाओ। उद्देश्य: धन जुटाना और सामाजिक संदेश देना।</p></div>
+    <div class="tl rv d4"><h4>रन फ़ॉर यूनिटी</h4><p>एकता व सद्भाव के लिए दौड़। उद्देश्य: राष्ट्रीय एकता, सांप्रदायिक सद्भाव, "सब साथ हैं" का संदेश।</p></div>
+  </div>
+</section>
+
+<!-- ============ EXAM CORNER ============ -->
+<section class="blk wrap" id="s8">
+  <div class="eyebrow rv">भाग 7 · परीक्षा कोना</div>
+  <h2 class="rv d1">10 लाइनें जो हर साल काम आती हैं</h2>
+
+  <div class="tbl-wrap rv d1">
+    <table>
+      <thead><tr><th style="width:32%">बिंदु</th><th>एक लाइन में उत्तर</th></tr></thead>
+      <tbody>
+        <tr><td>प्रबंधन के 5 कार्य</td><td>नियोजन, संगठन, कर्मचारी-व्यवस्था, निर्देशन, नियंत्रण</td></tr>
+        <tr><td>नियोजन का अर्थ</td><td>करने से पहले सोचकर तय करना — क्या, कैसे, कब, कहाँ, किसके द्वारा</td></tr>
+        <tr><td>निर्देशन</td><td>नेतृत्व, प्रेरणा, संवाद व पर्यवेक्षण — "प्रबंधन का हृदय"</td></tr>
+        <tr><td>नियंत्रण के 3 चरण</td><td>मानक तय → वास्तविक माप → तुलना व सुधार</td></tr>
+        <tr><td>नॉकआउट मैच</td><td><code>N − 1</code></td></tr>
+        <tr><td>बाय</td><td><code>2ⁿ − N</code> (अगली पूरी घात में से टीमें घटाइए)</td></tr>
+        <tr><td>एकल लीग मैच</td><td><code>N(N−1)/2</code></td></tr>
+        <tr><td>बाय किसे</td><td>पहली — निचले हाफ की अंतिम टीम; दूसरी — ऊपरी हाफ की पहली</td></tr>
+        <tr><td>इंट्राम्यूरल</td><td>एक ही संस्था के अंदर — सहभागिता व प्रतिभा खोज</td></tr>
+        <tr><td>एक्सट्राम्यूरल</td><td>दो या अधिक संस्थाओं के बीच — प्रतिस्पर्धा व प्रतिष्ठा</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============ QUIZ ============ -->
+<section class="blk wrap" id="s9">
+  <div class="eyebrow rv">अभ्यास</div>
+  <h2 class="rv d1">आठ सवाल — खुद जाँचिए</h2>
+  <p class="lead rv d2">हर सवाल पर क्लिक कीजिए। गलत हुआ तो भी सही उत्तर दिख जाएगा — यही सीखने का तरीका है।</p>
+  <div class="quiz rv d2" id="quiz"></div>
+  <div id="scoreBox" style="margin-top:14px"></div>
+</section>
+
+<footer>
+  <p><b>कक्षा 12 शारीरिक शिक्षा · अध्याय 1 — खेल आयोजनों का प्रबंधन</b></p>
+  <p style="margin-top:6px">यह पेज CBSE पाठ्यक्रम (इकाई 1) तथा प्रमुख पुस्तकों की सामग्री पर आधारित है। बोर्ड में हर साल कुछ प्रश्न दोहराए जाते हैं — इसलिए सूत्र और समितियाँ सबसे पहले याद कीजिए।</p>
+</footer>
+
+<script>
+/* ---------- progress ---------- */
+const bar=document.getElementById('bar');
+addEventListener('scroll',()=>{const h=document.documentElement;bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+
+/* ---------- reveal ---------- */
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+/* ---------- tabs ---------- */
+document.querySelectorAll('.tab').forEach(t=>{
+  t.addEventListener('click',()=>{
+    document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected','false'));
+    t.setAttribute('aria-selected','true');
+    document.querySelectorAll('.panel').forEach(p=>p.classList.remove('on'));
+    document.getElementById(t.dataset.p).classList.add('on');
+  });
+});
+
+/* ---------- knockout generator ---------- */
+function nextPow2(n){let p=1;while(p<n)p*=2;return p;}
+function ko(){
+  const n=Math.max(2,Math.min(64,parseInt(document.getElementById('kn').value)||2));
+  const p=nextPow2(n), byes=p-n, rounds=Math.round(Math.log2(p));
+  // teams
+  const teams=[];for(let i=1;i<=n;i++)teams.push(i);
+  const upper=Math.ceil(n/2);
+  const up=teams.slice(0,upper), low=teams.slice(upper);
+  const byeList=[];
+  let ui=0, li=low.length-1, uiEnd=up.length-1, liStart=0, mode=0;
+  while(byeList.length<byes){
+    if(mode===0 && li>=0 && !byeList.includes(low[li])){byeList.push(low[li]);li--;}
+    else if(mode===1 && ui<=uiEnd && !byeList.includes(up[ui])){byeList.push(up[ui]);ui++;}
+    else if(mode===2 && uiEnd>=ui && !byeList.includes(up[uiEnd])){byeList.push(up[uiEnd]);uiEnd--;}
+    else if(mode===3 && liStart<low.length && !byeList.includes(low[liStart])){byeList.push(low[liStart]);liStart++;}
+    mode=(mode+1)%4;
+    if(byeList.length===byes)break;
+    // safety
+    if(li<liStart && ui>uiEnd) break;
+  }
+  const playing=teams.filter(t=>!byeList.includes(t));
+  const r1=[];
+  for(let i=0;i<playing.length;i+=2){
+    if(i+1<playing.length) r1.push([playing[i],playing[i+1]]);
+    else r1.push([playing[i],'—']);
+  }
+  let html=`<div class="stats">
+    <div class="stat"><span>टीमें</span><b>${n}</b></div>
+    <div class="stat"><span>कुल मैच</span><b>${n-1}</b></div>
+    <div class="stat"><span>राउंड</span><b>${rounds}</b></div>
+    <div class="stat"><span>बाय</span><b>${byes}</b></div>
+    <div class="stat"><span>अगली घात 2</span><b>${p}</b></div>
+  </div>`;
+  if(byes>0){
+    html+=`<p style="font-size:14.5px;color:var(--dim);margin:0 0 6px">बाय पाने वाली टीमें (पहले राउंड में नहीं खेलेंगी):</p><div class="chips">${byeList.map(t=>`<span class="chip">टीम ${t}</span>`).join('')}</div>`;
+  }
+  html+=`<div class="bracket">`;
+  html+=`<div class="rcol"><h4>राउंड 1</h4>`;
+  r1.forEach((m,i)=>{html+=`<div class="match" style="animation-delay:${i*40}ms"><div>टीम ${m[0]}</div><div>${m[1]==='—'?'<span class="bye">बाय</span>':'टीम '+m[1]}</div></div>`;});
+  html+=`</div>`;
+  let cnt=Math.ceil(p/4);
+  for(let r=2;r<=rounds;r++){
+    html+=`<div class="rcol"><h4>${r===rounds?'फाइनल':(r===rounds-1?'सेमीफाइनल':'राउंड '+r)}</h4>`;
+    for(let i=0;i<cnt;i++){html+=`<div class="match"><div class="tbd">विजेता</div><div class="tbd">विजेता</div></div>`;}
+    html+=`</div>`;
+    cnt=Math.max(1,Math.floor(cnt/2));
+  }
+  html+=`</div>`;
+  document.getElementById('koOut').innerHTML=html;
+}
+
+/* ---------- league generator ---------- */
+function lgfix(){
+  const n=Math.max(2,Math.min(16,parseInt(document.getElementById('lg').value)||2));
+  let teams=[];for(let i=1;i<=n;i++)teams.push('टीम '+i);
+  const odd=n%2===1;
+  if(odd)teams.push('बाय');
+  const m=teams.length, rounds=m-1, per=m/2;
+  let arr=teams.slice(), out=[];
+  for(let r=0;r<rounds;r++){
+    const pairs=[];
+    for(let i=0;i<per;i++){
+      const a=arr[i], b=arr[m-1-i];
+      if(a!=='बाय'&&b!=='बाय')pairs.push([a,b]);
+    }
+    out.push(pairs);
+    const fixed=arr[0], rest=arr.slice(1);
+    rest.unshift(rest.pop());
+    arr=[fixed,...rest];
+  }
+  const total=n*(n-1)/2;
+  let html=`<div class="stats">
+    <div class="stat"><span>टीमें</span><b>${n}</b></div>
+    <div class="stat"><span>कुल मैच</span><b>${total}</b></div>
+    <div class="stat"><span>राउंड</span><b>${odd?n:rounds}</b></div>
+  </div>`;
+  if(odd)html+=`<p style="font-size:14px;color:var(--dim);margin:0 0 10px">विषम संख्या है, इसलिए हर राउंड में एक टीम को विश्राम मिलेगा।</p>`;
+  html+=`<div class="rd">`;
+  out.forEach((p,i)=>{
+    html+=`<div class="m"><b style="color:var(--terra)">राउंड ${i+1}</b><br>${p.map(x=>x[0]+' × '+x[1]).join('<br>')}</div>`;
+  });
+  html+=`</div>`;
+  document.getElementById('lgOut').innerHTML=html;
+}
+ko();lgfix();
+
+/* ---------- quiz ---------- */
+const QS=[
+  {q:'प्रबंधन का कौन-सा कार्य "प्रबंधन का हृदय" कहलाता है?',o:['नियोजन','निर्देशन','नियंत्रण','संगठन'],a:1,e:'निर्देशन में नेतृत्व, प्रेरणा, संवाद व पर्यवेक्षण आते हैं — इसलिए इसे प्रबंधन का हृदय कहा जाता है।'},
+  {q:'16 टीमों के नॉकआउट में कुल मैच कितने होंगे?',o:['16','15','8','31'],a:1,e:'सूत्र N − 1 = 16 − 1 = 15 मैच।'},
+  {q:'21 टीमों के नॉकआउट में बाय कितनी होंगी?',o:['5','11','21','10'],a:1,e:'अगली घात 2 = 32; बाय = 32 − 21 = 11।'},
+  {q:'8 टीमों की एकल लीग में कुल मैच?',o:['28','56','7','8'],a:0,e:'N(N−1)/2 = 8×7/2 = 28 मैच।'},
+  {q:'पहली बाय किसे दी जाती है?',o:['ऊपरी हाफ की पहली टीम','निचले हाफ की अंतिम टीम','कोई भी टीम','सबसे मजबूत टीम'],a:1,e:'पहली बाय निचले हाफ की अंतिम टीम को, दूसरी ऊपरी हाफ की पहली टीम को।'},
+  {q:'कौन-सा टूर्नामेंट सबसे कम खर्चीला व कम समय लेने वाला है?',o:['लीग','संयोजन','नॉकआउट','द्वि लीग'],a:2,e:'नॉकआउट में कुल मैच N−1 होते हैं, इसलिए समय व खर्च सबसे कम।'},
+  {q:'इंट्राम्यूरल प्रतियोगिता कहाँ होती है?',o:['दो स्कूलों के बीच','एक ही संस्था के अंदर','जिला स्तर पर','राज्य स्तर पर'],a:1,e:'इंट्राम्यूरल एक ही संस्था के अंदर होती है — उद्देश्य सामूहिक सहभागिता।'},
+  {q:'"रन फ़ॉर यूनिटी" का मुख्य उद्देश्य क्या है?',o:['धन जुटाना','राष्ट्रीय एकता व सद्भाव','मनोरंजन','प्रतिभा खोज'],a:1,e:'रन फ़ॉर यूनिटी एकता, सांप्रदायिक सद्भाव व राष्ट्रीय भावना के लिए होती है।'}
+];
+let done=0,right=0;
+const qb=document.getElementById('quiz');
+QS.forEach((item,qi)=>{
+  const d=document.createElement('div');d.className='q';
+  d.innerHTML=`<p class="qt">${qi+1}. ${item.q}</p>`;
+  item.o.forEach((op,oi)=>{
+    const b=document.createElement('button');b.className='opt';b.textContent=op;
+    b.onclick=()=>{
+      if(d.dataset.ans)return;
+      d.dataset.ans='1';done++;
+      if(oi===item.a){b.classList.add('right');right++;}
+      else{b.classList.add('wrong');d.querySelectorAll('.opt')[item.a].classList.add('right');}
+      const f=d.querySelector('.fb');f.textContent='✓ '+item.e;f.classList.add('show');
+      document.getElementById('scoreBox').innerHTML=`<div class="score">स्कोर: ${right} / ${done} सही</div>`;
+      if(done===QS.length){
+        document.getElementById('scoreBox').innerHTML=`<div class="score">आपका स्कोर: ${right} / ${QS.length} — ${right>=7?'बहुत बढ़िया! अध्याय तैयार है।':right>=5?'अच्छा! सूत्र दोहरा लीजिए।':'भाग A और सूत्र फिर पढ़िए, फिर दोबारा कोशिश कीजिए।'}</div>`;
+      }
+    };
+    d.appendChild(b);
+  });
+  const f=document.createElement('div');f.className='fb';d.appendChild(f);
+  qb.appendChild(d);
+});
+</script>
+</body>
+</html>

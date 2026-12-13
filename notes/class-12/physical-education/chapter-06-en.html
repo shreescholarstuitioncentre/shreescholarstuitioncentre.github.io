@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chapter 6 — Test and Measurement in Sports | Learn Through a Story | Class 12</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Karla:ital,wght@0,300;0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f2f2ee; --bg2:#fafaf7; --surface:#ffffff; --surface2:#e6e6df;
+  --ink:#22262b; --dim:#616a72; --line:rgba(34,38,43,.13);
+  --char:#2b2f36; --char-d:#171a1e; --char-bg:rgba(43,47,54,.08);
+  --copper:#a3562a; --copper-bg:rgba(163,86,42,.11);
+  --teal:#376b6b; --teal-bg:rgba(55,107,107,.11);
+  --rose:#8f2f45; --rose-bg:rgba(143,47,69,.10);
+  --shadow:0 2px 12px rgba(34,38,43,.07), 0 1px 2px rgba(34,38,43,.05);
+  --shadow-lg:0 20px 44px -20px rgba(34,38,43,.34);
+  --f-disp:'Libre Baskerville',Georgia,serif;
+  --f-body:'Karla',system-ui,sans-serif;
+  --f-mono:'JetBrains Mono',ui-monospace,monospace;
+  --r:14px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;font-family:var(--f-body);color:var(--ink);background:var(--bg);font-size:16.5px;line-height:1.78;
+  background-image:
+    radial-gradient(880px 470px at 9% -7%,rgba(43,47,54,.10),transparent 62%),
+    radial-gradient(760px 430px at 95% 6%,rgba(163,86,42,.12),transparent 64%),
+    linear-gradient(rgba(34,38,43,.02) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(34,38,43,.02) 1px,transparent 1px);
+  background-size:auto,auto,34px 34px,34px 34px;
+  -webkit-font-smoothing:antialiased;
+}
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--char),var(--copper),var(--teal));z-index:99;transition:width .1s linear}
+
+.hero{position:relative;min-height:91vh;display:grid;place-items:center;padding:66px 20px 40px;overflow:hidden}
+.hero-in{max-width:1010px;text-align:center;position:relative;z-index:2}
+.kicker{display:inline-flex;gap:9px;align-items:center;font-family:var(--f-mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--char);background:var(--char-bg);border:1px solid rgba(43,47,54,.2);padding:7px 16px;border-radius:99px;opacity:0;animation:fadeUp .8s .1s forwards}
+h1.hero-t{font-family:var(--f-disp);font-size:clamp(34px,5.8vw,64px);line-height:1.12;margin:24px 0 12px;letter-spacing:-.01em;font-weight:700;opacity:0;animation:fadeUp .9s .22s forwards}
+h1.hero-t em{font-style:italic;font-weight:400;color:var(--copper)}
+.hero-sub{font-size:clamp(16px,2vw,20px);color:var(--dim);max-width:765px;margin:0 auto;opacity:0;animation:fadeUp .9s .38s forwards}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:30px;opacity:0;animation:fadeUp .9s .54s forwards}
+.pill{font-family:var(--f-mono);font-size:11px;background:var(--surface);border:1px solid var(--line);padding:7px 14px;border-radius:99px;box-shadow:var(--shadow)}
+.pill b{color:var(--copper)}
+.scroll-hint{margin-top:44px;font-family:var(--f-mono);font-size:10px;letter-spacing:.2em;color:var(--dim);opacity:0;animation:fadeUp .9s .7s forwards}
+.scroll-hint span{display:block;width:1px;height:34px;background:linear-gradient(var(--char),transparent);margin:10px auto 0;animation:drop 1.8s infinite}
+@keyframes drop{0%{transform:scaleY(.2);transform-origin:top;opacity:0}40%{opacity:1}100%{transform:scaleY(1);transform-origin:top;opacity:0}}
+@keyframes fadeUp{to{opacity:1;transform:none}}
+.hero-blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.4;z-index:1}
+.b1{width:430px;height:430px;background:rgba(43,47,54,.24);top:-90px;left:-70px;animation:float1 17s ease-in-out infinite}
+.b2{width:390px;height:390px;background:rgba(163,86,42,.26);bottom:-100px;right:-60px;animation:float2 20s ease-in-out infinite}
+@keyframes float1{50%{transform:translate(66px,42px) scale(1.09)}}
+@keyframes float2{50%{transform:translate(-54px,-32px) scale(1.07)}}
+
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+section.blk{padding:72px 0 8px;scroll-margin-top:20px}
+.eyebrow{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--copper);display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.eyebrow::before{content:"";width:26px;height:1px;background:var(--copper)}
+h2{font-family:var(--f-disp);font-size:clamp(26px,3.8vw,42px);line-height:1.18;margin:0 0 12px;font-weight:700;letter-spacing:-.01em}
+.lead{font-size:clamp(16px,1.85vw,18.5px);color:var(--dim);max-width:74ch;margin:0 0 26px}
+
+.beat{position:relative;margin:0 0 24px;padding:20px 24px 20px 62px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--copper);border-radius:13px;box-shadow:var(--shadow);font-size:16px}
+.beat::before{content:"DAY";position:absolute;left:-1px;top:0;bottom:0;width:42px;display:grid;place-items:center;background:var(--copper-bg);color:var(--copper);font-family:var(--f-mono);font-size:9.5px;letter-spacing:.14em;writing-mode:vertical-rl;border-radius:9px 0 0 9px}
+.beat b{color:var(--char-d)}
+
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(285px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(235px,1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:22px 22px 20px;box-shadow:var(--shadow);position:relative;overflow:hidden;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.card .num{font-family:var(--f-mono);font-size:10.5px;color:var(--copper);letter-spacing:.13em;margin-bottom:8px;display:block;text-transform:uppercase}
+.card h3{font-family:var(--f-disp);font-size:20px;margin:0 0 8px;line-height:1.25;font-weight:700}
+.card p{margin:0;font-size:15px;color:#2a3037}
+.card ul{margin:8px 0 0;padding-left:19px;font-size:14.5px;color:#2a3037}
+.card li{margin-bottom:4px}
+.card.accent{background:linear-gradient(180deg,var(--char-bg),var(--surface) 62%);border-color:rgba(43,47,54,.2)}
+.card.clay{background:linear-gradient(180deg,var(--copper-bg),var(--surface) 62%);border-color:rgba(163,86,42,.24)}
+.card.gold{background:linear-gradient(180deg,var(--teal-bg),var(--surface) 62%);border-color:rgba(55,107,107,.24)}
+
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+.tab{font-family:var(--f-body);font-size:13.5px;font-weight:500;padding:9px 17px;border-radius:99px;border:1px solid var(--line);background:var(--surface);cursor:pointer;color:var(--dim);transition:.25s}
+.tab[aria-selected="true"]{background:var(--char);color:#fff;border-color:var(--char)}
+.panel{display:none}
+.panel.on{display:block;animation:fadeUp .45s both}
+
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:13px;background:var(--surface);box-shadow:var(--shadow);margin:18px 0}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:560px}
+th{background:var(--char-d);color:#fff;text-align:left;padding:12px 14px;font-weight:500;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase}
+td{padding:11px 14px;border-top:1px solid var(--line);vertical-align:top}
+tbody tr:nth-child(even){background:rgba(34,38,43,.02)}
+tbody tr:hover{background:var(--copper-bg)}
+td b{color:var(--char-d)}
+code{font-family:var(--f-mono);font-size:12.5px;background:var(--surface2);padding:2px 7px;border-radius:5px;color:var(--char-d)}
+
+.calc{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:22px;box-shadow:var(--shadow);margin:22px 0}
+.calc h3{font-family:var(--f-disp);font-size:19px;margin:0 0 4px;font-weight:700}
+.calc p.hint{font-size:13.5px;color:var(--dim);margin:0 0 16px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;margin-bottom:14px}
+.field{display:flex;flex-direction:column;gap:5px}
+.field label{font-family:var(--f-mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.field input{font-family:var(--f-mono);font-size:15px;width:130px;padding:9px 12px;border:1px solid var(--line);border-radius:9px;background:var(--bg2);color:var(--ink)}
+button.go{font-family:var(--f-body);font-weight:500;font-size:14px;padding:10px 22px;border-radius:9px;border:none;background:var(--char);color:#fff;cursor:pointer;transition:.25s}
+button.go:hover{background:var(--char-d);transform:translateY(-1px)}
+.result{background:var(--char-d);color:#f1f2ef;border-radius:11px;padding:16px 18px;font-family:var(--f-mono);font-size:13.5px;line-height:1.75;display:none}
+.result.show{display:block;animation:fadeUp .35s both}
+.result b{color:#f0b184;font-size:20px}
+
+.note{background:var(--copper-bg);border:1px solid rgba(163,86,42,.28);border-left:4px solid var(--copper);border-radius:11px;padding:16px 20px;margin:20px 0;font-size:15px}
+.note b{color:var(--char-d)}
+.timeline{position:relative;padding-left:34px;margin:24px 0}
+.timeline::before{content:"";position:absolute;left:11px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--char),var(--copper),var(--teal))}
+.tl{position:relative;margin-bottom:20px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;box-shadow:var(--shadow)}
+.tl::before{content:"";position:absolute;left:-30px;top:22px;width:12px;height:12px;border-radius:50%;background:var(--char);box-shadow:0 0 0 4px var(--char-bg)}
+.tl h4{margin:0 0 4px;font-family:var(--f-disp);font-size:18px;font-weight:700}
+.tl p{margin:0;font-size:14.5px;color:#2a3037}
+
+.quiz{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:24px;box-shadow:var(--shadow)}
+.q{margin-bottom:20px;padding-bottom:18px;border-bottom:1px dashed var(--line)}
+.q:last-of-type{border:none}
+.q p.qt{font-weight:500;margin:0 0 10px;font-size:15.5px}
+.opt{display:block;width:100%;text-align:left;font-family:var(--f-body);font-size:14.5px;padding:11px 16px;margin-bottom:7px;border-radius:9px;border:1px solid var(--line);background:var(--bg2);cursor:pointer;transition:.2s;color:var(--ink)}
+.opt:hover{border-color:var(--char);background:var(--char-bg)}
+.opt.right{background:var(--teal-bg);border-color:var(--teal);color:var(--teal);font-weight:600}
+.opt.wrong{background:var(--rose-bg);border-color:var(--rose);color:var(--rose)}
+.fb{font-size:13.5px;color:var(--dim);margin-top:6px;display:none}
+.fb.show{display:block;animation:fadeUp .3s both}
+.score{font-family:var(--f-mono);font-size:13.5px;background:var(--char-d);color:#f1f2ef;padding:12px 18px;border-radius:11px;display:inline-block;margin-top:6px}
+
+footer{margin-top:70px;padding:40px 20px 60px;border-top:1px solid var(--line);text-align:center;color:var(--dim);font-size:13.5px}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.08s}.rv.d2{transition-delay:.16s}.rv.d3{transition-delay:.24s}.rv.d4{transition-delay:.32s}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+@media(max-width:620px){body{font-size:16px}section.blk{padding:52px 0 6px}.beat{padding:16px 16px 16px 50px}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+
+<header class="hero">
+  <div class="hero-blob b1"></div><div class="hero-blob b2"></div>
+  <div class="hero-in">
+    <div class="kicker">Class 12 · Physical Education · Chapter 6</div>
+    <h1 class="hero-t">Test and <em>Measurement</em><br>in Sports</h1>
+    <p class="hero-sub">The new coach, <b>Arun sir</b>, had one stopwatch, one tape and <b>300 children</b> — and three days to pick the teams. He did not pick anyone because he "looked good". He <b>measured</b>.</p>
+    <div class="hero-meta">
+      <span class="pill">Test · Measurement · Evaluation</span>
+      <span class="pill">Khelo India · Harvard · Rockport</span>
+      <span class="pill">Rikli–Jones · Johnsen–Methney</span>
+      <span class="pill"><b>Live calculators</b></span>
+    </div>
+    <div class="scroll-hint">SCROLL TO BEGIN<span></span></div>
+  </div>
+</header>
+
+<section class="blk wrap" id="s1">
+  <div class="eyebrow rv">The story begins</div>
+  <h2 class="rv d1">Three days, 300 children, one stopwatch</h2>
+  <p class="lead rv d2">Arun sir's biggest question was — "whom do I select?" The answer was: "the ones I can measure."</p>
+
+  <div class="beat rv">On day one he lined everyone up. Some ran 50 metres, some 600, some had height and weight recorded, some were asked to sit and reach forward. Against every child's name a <b>number</b> was written on the sheet.</div>
+
+  <div class="beat rv d1">On day two <b>Ravi</b> asked, "Sir, why wasn't I picked?" Arun sir showed him the sheet — "Your 50 m is 7.4 seconds; the boy selected ran 6.8. I did not reject you, I <b>measured</b> you." That is the difference between guessing and measurement.</div>
+
+  <div class="beat rv d2">On day three <b>Priya</b> (distance runner) was put on a bench — five minutes, thirty steps a minute, then her pulse was counted. <b>Sameer</b> (basketball) did the 8-foot up-and-go. And in the evening Arun sir visited <b>Dadi</b> — his 68-year-old grandmother — who had a different test altogether: standing up from a chair.</div>
+
+  <div class="note rv d3"><b>The chapter in one line:</b> a test is the tool, measurement is the number, evaluation is the meaning of that number. All three are different — and all three are the foundation of team selection.</div>
+</section>
+
+<section class="blk wrap" id="s2">
+  <div class="eyebrow rv">Part 1 · Three words</div>
+  <h2 class="rv d1">Test, measurement and evaluation</h2>
+  <p class="lead rv d2">These three words come first in every board paper — and this is where most confusion lives.</p>
+
+  <div class="tbl-wrap rv d1">
+    <table>
+      <thead><tr><th style="width:18%">Term</th><th style="width:34%">Meaning</th><th>Example from Arun sir's field</th></tr></thead>
+      <tbody>
+        <tr><td><b>Test</b></td><td>The <b>tool or procedure</b> used to measure a quality or ability.</td><td>Making the children run 50 m to measure speed.</td></tr>
+        <tr><td><b>Measurement</b></td><td>Converting the result into a <b>number</b>.</td><td>Ravi's time is 7.4 seconds, weight 48 kg.</td></tr>
+        <tr><td><b>Evaluation</b></td><td>Judging the <b>value or level</b> of that number against norms.</td><td>"7.4 s is average, 6.8 s is excellent" — and selecting the team.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="grid g2">
+    <div class="card accent rv"><h3>Importance in sports</h3>
+      <ul>
+        <li>To know the present fitness level</li>
+        <li>Talent identification and team selection</li>
+        <li>To check the progress of training</li>
+        <li>To find weaknesses and correct them</li>
+        <li>To compare with norms</li>
+        <li>To motivate the player</li>
+        <li>To check fitness after injury</li>
+      </ul>
+    </div>
+    <div class="card clay rv d1"><h3>Qualities of a good test</h3>
+      <ul>
+        <li><b>Validity</b> — it measures what it claims to measure</li>
+        <li><b>Reliability</b> — gives nearly the same result each time</li>
+        <li><b>Objectivity</b> — same result whoever measures</li>
+        <li><b>Norms</b> — a table for comparison</li>
+        <li>Simple, safe and inexpensive</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="blk wrap" id="s3">
+  <div class="eyebrow rv">Part 2 · Fitness of school children</div>
+  <h2 class="rv d1">The Khelo India Fitness Test</h2>
+  <p class="lead rv d2">Arun sir used this battery on day one — it is made for schools and needs almost no equipment.</p>
+
+  <div class="tabs rv d2" role="tablist">
+    <button class="tab" role="tab" aria-selected="true" data-p="k1">5–8 years</button>
+    <button class="tab" role="tab" aria-selected="false" data-p="k2">9–18 years</button>
+  </div>
+
+  <div class="panel on" id="k1">
+    <div class="grid g3">
+      <div class="card accent"><span class="num">Test 01</span><h3>BMI</h3><p>Body composition from height and weight: weight (kg) ÷ height² (m). Catches both obesity and underweight.</p></div>
+      <div class="card gold"><span class="num">Test 02</span><h3>Flamingo Balance</h3><p>Standing on one leg and holding balance; the number of falls in 60 seconds is counted. Measures <b>static balance</b>.</p></div>
+      <div class="card clay"><span class="num">Test 03</span><h3>Plate Tapping</h3><p>Tapping two plates alternately with the hand in a set time. Measures <b>speed and eye-hand coordination</b>.</p></div>
+    </div>
+  </div>
+
+  <div class="panel" id="k2">
+    <div class="grid g3">
+      <div class="card accent"><span class="num">Test 01</span><h3>BMI</h3><p>An estimate of body composition from weight and height.</p></div>
+      <div class="card clay"><span class="num">Test 02</span><h3>50 m sprint</h3><p>Measures <b>speed</b> — a fast run from a standing start.</p></div>
+      <div class="card gold"><span class="num">Test 03</span><h3>600 m run/walk</h3><p>Measures <b>endurance</b> — completing the distance by running and walking.</p></div>
+      <div class="card accent"><span class="num">Test 04</span><h3>Sit and Reach</h3><p>Measures <b>flexibility</b> — sitting and reaching forward, distance recorded.</p></div>
+      <div class="card clay"><span class="num">Test 05</span><h3>Partial Curl-Up</h3><p>Measures <b>abdominal muscular endurance</b> — sit-ups in 30 seconds.</p></div>
+      <div class="card gold"><span class="num">Test 06</span><h3>Push-ups</h3><p>Measures <b>upper body strength</b> — push-ups for boys, modified (knee) push-ups for girls.</p></div>
+    </div>
+  </div>
+
+  <div class="note rv d2"><b>In the exam:</b> for "write the six items of the Khelo India Fitness Test" — BMI, 50 m, 600 m, sit and reach, curl-up, push-ups. Always write the quality each one measures (speed / endurance / flexibility / strength) beside it.</div>
+</section>
+
+<section class="blk wrap" id="s4">
+  <div class="eyebrow rv">Part 3 · Cardio-respiratory fitness</div>
+  <h2 class="rv d1">The Harvard Step Test</h2>
+  <p class="lead rv d2">Priya was put on a bench — that is the Harvard Step Test. It measures <b>how quickly the pulse returns to normal after exercise</b>, which shows how fit the heart is.</p>
+
+  <div class="grid g2">
+    <div class="card accent rv"><h3>Procedure</h3>
+      <ul>
+        <li><b>Bench:</b> 20 inches (about 50.8 cm) high</li>
+        <li><b>Rate:</b> 30 steps up and down per minute (one step every 2 seconds)</li>
+        <li><b>Duration:</b> up to 5 minutes (stop if exhausted)</li>
+        <li>Sit down immediately after stopping</li>
+        <li><b>Pulse:</b> count between 1 and 1.5 minutes after exercise</li>
+      </ul>
+    </div>
+    <div class="card clay rv d1"><h3>Fitness Index</h3>
+      <p style="font-family:var(--f-mono);font-size:14px;background:var(--bg2);padding:12px;border-radius:9px;margin-bottom:10px">FI = (duration in seconds × 100) ÷ (5.5 × pulse)</p>
+      <p><b>Rating:</b> above 90 excellent · 80–90 very good · 65–79 good · 55–64 poor · below 55 very poor</p>
+      <p style="margin-top:8px;color:var(--dim);font-size:14px">The faster the pulse returns to normal, the higher the index — the fitter the heart.</p>
+    </div>
+  </div>
+
+  <div class="calc rv d2">
+    <h3>Work out the index yourself</h3>
+    <p class="hint">Priya did 300 seconds (5 minutes) and her pulse was 120. Try your own figures.</p>
+    <div class="row">
+      <div class="field"><label>Duration (sec)</label><input type="number" id="dur" value="300" min="30" max="300"></div>
+      <div class="field"><label>Pulse (1–1.5 min)</label><input type="number" id="pulse" value="120" min="40" max="200"></div>
+      <button class="go" onclick="harvard()">Calculate index</button>
+    </div>
+    <div class="result" id="hres"></div>
+  </div>
+
+  <div class="note rv d3"><b>Careful:</b> do not do this test with knee or heart problems; keep the bench height and the stepping rate identical every time, or the comparison is worthless.</div>
+</section>
+
+<section class="blk wrap" id="s5">
+  <div class="eyebrow rv">Part 4 · Two more tests</div>
+  <h2 class="rv d1">Rockport and BMR</h2>
+  <div class="grid g2">
+    <div class="card clay rv"><h3>Rockport Walking Test</h3>
+      <p><b>What it measures:</b> an estimate of VO₂max (maximum oxygen uptake).</p>
+      <p style="margin-top:8px"><b>Procedure:</b> walk one mile (1.6 km) as fast as possible; record the time and the heart rate at the end; put these with weight, age and sex into the formula.</p>
+      <p style="margin-top:8px"><b>For whom:</b> older, less fit people who cannot run — walking is safe for them.</p>
+    </div>
+    <div class="card accent rv d1"><h3>BMR (Basal Metabolic Rate)</h3>
+      <p><b>What it is:</b> the energy needed at complete rest just to stay alive — breathing, heartbeat, temperature.</p>
+      <p style="margin-top:8px"><b>Harris–Benedict formula:</b> men = 88.362 + (13.397 × weight kg) + (4.799 × height cm) − (5.677 × age); women = 447.593 + (9.247 × weight) + (3.098 × height) − (4.330 × age).</p>
+      <p style="margin-top:8px"><b>Affected by:</b> age, sex, body size, muscle mass, thyroid, climate, diet.</p>
+    </div>
+  </div>
+
+  <div class="calc rv d2">
+    <h3>BMI calculator</h3>
+    <p class="hint">The first item of the Khelo India battery — enter weight and height.</p>
+    <div class="row">
+      <div class="field"><label>Weight (kg)</label><input type="number" id="wt" value="48" min="15" max="150"></div>
+      <div class="field"><label>Height (cm)</label><input type="number" id="ht" value="155" min="90" max="220"></div>
+      <button class="go" onclick="bmi()">Calculate BMI</button>
+    </div>
+    <div class="result" id="bres"></div>
+  </div>
+</section>
+
+<section class="blk wrap" id="s6">
+  <div class="eyebrow rv">Part 5 · For older adults</div>
+  <h2 class="rv d1">The Rikli and Jones Senior Citizen Test</h2>
+  <p class="lead rv d2">Arun sir went to Dadi because you cannot ask a 68-year-old to sprint 50 metres. She had six different tests — measuring <b>everyday tasks</b>.</p>
+
+  <div class="grid g3">
+    <div class="card accent rv"><span class="num">Test 01</span><h3>Chair Stand</h3><p>Standing up and sitting down from a chair for 30 seconds without using the hands. Measures <b>lower body strength</b>.</p></div>
+    <div class="card clay rv d1"><span class="num">Test 02</span><h3>Arm Curl</h3><p>Curling a light weight (5 lb women, 8 lb men) for 30 seconds. Measures <b>upper body strength</b>.</p></div>
+    <div class="card gold rv d2"><span class="num">Test 03</span><h3>Chair Sit and Reach</h3><p>Sitting on a chair with one leg straight, reaching forward. Measures <b>lower body flexibility</b>.</p></div>
+    <div class="card accent rv"><span class="num">Test 04</span><h3>Back Scratch</h3><p>One hand over the shoulder, the other from below, reaching towards each other. Measures <b>upper body flexibility</b>.</p></div>
+    <div class="card clay rv d1"><span class="num">Test 05</span><h3>8-Foot Up and Go</h3><p>Stand, walk eight feet and return to the chair. Measures <b>agility and dynamic balance</b> — and the risk of falling.</p></div>
+    <div class="card gold rv d2"><span class="num">Test 06</span><h3>6-Minute Walk</h3><p>How far the person can walk in six minutes. Measures <b>aerobic endurance</b>.</p></div>
+  </div>
+</section>
+
+<section class="blk wrap" id="s7">
+  <div class="eyebrow rv">Part 6 · And a few more</div>
+  <h2 class="rv d1">The ones older papers still ask</h2>
+  <p class="lead rv d2">Some tests are still asked in UP Board and in older question papers — look at them once.</p>
+
+  <div class="timeline">
+    <div class="tl rv"><h4>Johnsen–Methney Motor Educability Test</h4><p>Measures the ability to learn new skills quickly. Four items — front roll, back roll, jumping half-turn, jumping full-turn. Each item is scored 0–10, total 40.</p></div>
+    <div class="tl rv d1"><h4>AAPHER Youth Fitness Test</h4><p>Six items — pull-ups (flexed arm hang for girls), sit-ups, shuttle run, standing long jump, 50-yard dash and 600-yard run.</p></div>
+    <div class="tl rv d2"><h4>Barrow Three-Item Test</h4><p>General motor ability — standing broad jump (power), zig-zag run (agility), medicine ball put (power).</p></div>
+    <div class="tl rv d3"><h4>Kraus–Weber Test</h4><p>Six items for minimum muscular fitness — testing the abdominal, hip and back muscles; the result is pass or fail.</p></div>
+    <div class="tl rv d4"><h4>Sit and Reach, and body fat</h4><p><b>Sit and reach:</b> distance beyond the 10-inch mark on the box is the score. <b>Fat percentage (Slaughter–Lohman):</b> boys = 0.735 × (triceps + calf) + 1.0; girls = 0.610 × (triceps + calf) + 5.1.</p></div>
+  </div>
+</section>
+
+<section class="blk wrap" id="s8">
+  <div class="eyebrow rv">Part 7 · Exam corner</div>
+  <h2 class="rv d1">10 lines that work every year</h2>
+  <div class="tbl-wrap rv d1">
+    <table>
+      <thead><tr><th style="width:30%">Point</th><th>Answer</th></tr></thead>
+      <tbody>
+        <tr><td>Test / measurement / evaluation</td><td>Tool / number / meaning and level of the number</td></tr>
+        <tr><td>Khelo India (9–18)</td><td>BMI, 50 m, 600 m, sit and reach, curl-up, push-ups</td></tr>
+        <tr><td>Harvard Step Test</td><td>Bench 20 inches, 30 steps/min, 5 minutes; FI = (time × 100) ÷ (5.5 × pulse)</td></tr>
+        <tr><td>FI rating</td><td>90+ excellent · 80–90 very good · 65–79 good · 55–64 poor · below 55 very poor</td></tr>
+        <tr><td>Rockport test</td><td>Walk one mile to estimate VO₂max</td></tr>
+        <tr><td>BMR</td><td>Energy needed at rest; Harris–Benedict formula</td></tr>
+        <tr><td>Rikli–Jones</td><td>Chair stand, arm curl, chair sit and reach, back scratch, 8-foot up and go, 6-minute walk</td></tr>
+        <tr><td>Johnsen–Methney</td><td>Motor educability — 4 items, total 40 marks</td></tr>
+        <tr><td>Barrow test</td><td>Broad jump + zig-zag run + medicine ball put</td></tr>
+        <tr><td>Sit and reach</td><td>Flexibility; distance beyond the 10-inch mark</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="blk wrap" id="s9">
+  <div class="eyebrow rv">Practice</div>
+  <h2 class="rv d1">Eight questions — test yourself</h2>
+  <div class="quiz rv d2" id="quiz"></div>
+  <div id="scoreBox" style="margin-top:14px"></div>
+</section>
+
+<footer>
+  <p><b>Class 12 Physical Education · Chapter 6 — Test and Measurement in Sports</b></p>
+  <p style="margin-top:6px">Based on the CBSE syllabus (Unit 6) and standard textbooks. Check a child's health before starting any test.</p>
+</footer>
+
+<script>
+const bar=document.getElementById('bar');
+addEventListener('scroll',()=>{const h=document.documentElement;bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+document.querySelectorAll('.tab').forEach(t=>{
+  t.addEventListener('click',()=>{
+    document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected','false'));
+    t.setAttribute('aria-selected','true');
+    document.querySelectorAll('.panel').forEach(p=>p.classList.remove('on'));
+    document.getElementById(t.dataset.p).classList.add('on');
+  });
+});
+
+function harvard(){
+  const d=Math.max(30,Math.min(300,+document.getElementById('dur').value||300));
+  const p=Math.max(40,Math.min(200,+document.getElementById('pulse').value||120));
+  const fi=(d*100)/(5.5*p);
+  let r;
+  if(fi>90)r='Excellent';
+  else if(fi>=80)r='Very good';
+  else if(fi>=65)r='Good';
+  else if(fi>=55)r='Poor';
+  else r='Very poor';
+  const el=document.getElementById('hres');
+  el.innerHTML=`Fitness Index = <b>${fi.toFixed(1)}</b><br>Rating: ${r}<br><span style="opacity:.75">Working: (${d} × 100) ÷ (5.5 × ${p}) = ${fi.toFixed(1)}</span>`;
+  el.classList.add('show');
+}
+function bmi(){
+  const w=Math.max(15,Math.min(150,+document.getElementById('wt').value||48));
+  const h=Math.max(90,Math.min(220,+document.getElementById('ht').value||155))/100;
+  const v=w/(h*h);
+  let r;
+  if(v<18.5)r='Underweight';
+  else if(v<25)r='Normal (healthy)';
+  else if(v<30)r='Overweight';
+  else r='Obesity';
+  const el=document.getElementById('bres');
+  el.innerHTML=`BMI = <b>${v.toFixed(1)}</b><br>Category: ${r}<br><span style="opacity:.75">Working: ${w} ÷ (${h.toFixed(2)})² = ${v.toFixed(1)}</span>`;
+  el.classList.add('show');
+}
+harvard();bmi();
+
+const QS=[
+ {q:'What is the correct order of test, measurement and evaluation?',o:['Measurement → test → evaluation','Test → measurement → evaluation','Evaluation → measurement → test','All three are the same'],a:1,e:'First the test (tool), then measurement (number), then evaluation (meaning).'},
+ {q:'In the Khelo India battery, the 50 m sprint measures:',o:['Endurance','Speed','Flexibility','Strength'],a:1,e:'The 50 m sprint measures speed; the 600 m measures endurance.'},
+ {q:'The height of the bench in the Harvard Step Test is:',o:['15 inches','18 inches','20 inches','24 inches'],a:2,e:'20 inches (about 50.8 cm), at 30 steps per minute.'},
+ {q:'If duration is 300 s and pulse is 100, the index is:',o:['45.5','54.5','60','72'],a:1,e:'(300 × 100) ÷ (5.5 × 100) = 30000 ÷ 550 = 54.5 (poor).'},
+ {q:'The Flamingo Balance Test measures:',o:['Speed','Static balance','Strength','Flexibility'],a:1,e:'Standing on one leg measures static balance.'},
+ {q:'The Rikli–Jones test is meant for:',o:['Children','Senior citizens','Elite athletes','Only women'],a:1,e:'It measures the functional fitness of adults above 60 years.'},
+ {q:'BMR means:',o:['Energy needed at rest','Energy used during exercise','Calories in food','Maximum heart rate'],a:0,e:'Basal Metabolic Rate — the basic energy need of the body at complete rest.'},
+ {q:'The Johnsen–Methney test carries a total of:',o:['20 marks','30 marks','40 marks','50 marks'],a:2,e:'Four items scored 0–10 each — total 40.'}
+];
+let done=0,right=0;
+const qb=document.getElementById('quiz');
+QS.forEach((item,qi)=>{
+  const d=document.createElement('div');d.className='q';
+  d.innerHTML=`<p class="qt">${qi+1}. ${item.q}</p>`;
+  item.o.forEach((op,oi)=>{
+    const b=document.createElement('button');b.className='opt';b.textContent=op;
+    b.onclick=()=>{
+      if(d.dataset.ans)return;
+      d.dataset.ans='1';done++;
+      if(oi===item.a){b.classList.add('right');right++;}
+      else{b.classList.add('wrong');d.querySelectorAll('.opt')[item.a].classList.add('right');}
+      const f=d.querySelector('.fb');f.textContent='✓ '+item.e;f.classList.add('show');
+      document.getElementById('scoreBox').innerHTML=`<div class="score">Score: ${right} / ${done} correct</div>`;
+      if(done===QS.length){
+        document.getElementById('scoreBox').innerHTML=`<div class="score">Your score: ${right} / ${QS.length} — ${right>=7?'Excellent! This chapter is ready.':right>=5?'Good! Revise the formulas once.':'Read Parts 3 and 6 again, then try once more.'}</div>`;
+      }
+    };
+    d.appendChild(b);
+  });
+  const f=document.createElement('div');f.className='fb';d.appendChild(f);
+  qb.appendChild(d);
+});
+</script>
+</body>
+</html>

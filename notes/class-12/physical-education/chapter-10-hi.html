@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>अध्याय 10 — खेलों में प्रशिक्षण | कहानी से समझिए | कक्षा 12 शारीरिक शिक्षा</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Tiro+Devanagari+Hindi:ital@0;1&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f2e9; --bg2:#fcf9f1; --surface:#fffdf7; --surface2:#eae1cf;
+  --ink:#2a2118; --dim:#75695a; --line:rgba(60,45,30,.14);
+  --brown:#5a3e2b; --brown-d:#3d2a1c; --brown-bg:rgba(90,62,43,.10);
+  --olive:#6f8a2f; --olive-bg:rgba(111,138,47,.13);
+  --gold:#9c7a1e; --gold-bg:rgba(156,122,30,.14);
+  --rose:#8c3049; --rose-bg:rgba(140,48,73,.10);
+  --shadow:0 2px 12px rgba(60,45,30,.08), 0 1px 2px rgba(60,45,30,.05);
+  --shadow-lg:0 20px 44px -20px rgba(60,45,30,.34);
+  --f-disp:'Tiro Devanagari Hindi','Noto Serif Devanagari',serif;
+  --f-body:'Baloo 2','Noto Sans Devanagari',sans-serif;
+  --f-mono:'JetBrains Mono',ui-monospace,monospace;
+  --r:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;font-family:var(--f-body);color:var(--ink);background:var(--bg);font-size:17px;line-height:1.86;
+  background-image:
+    radial-gradient(880px 470px at 10% -8%,rgba(90,62,43,.12),transparent 62%),
+    radial-gradient(760px 440px at 94% 6%,rgba(111,138,47,.12),transparent 64%),
+    repeating-linear-gradient(0deg,transparent 0 28px,rgba(60,45,30,.022) 28px 29px);
+  -webkit-font-smoothing:antialiased;
+}
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--brown),var(--gold),var(--olive));z-index:99;transition:width .1s linear}
+
+.hero{position:relative;min-height:92vh;display:grid;place-items:center;padding:64px 20px 40px;overflow:hidden}
+.hero-in{max-width:1010px;text-align:center;position:relative;z-index:2}
+.kicker{display:inline-flex;gap:9px;align-items:center;font-family:var(--f-mono);font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--brown);background:var(--brown-bg);border:1px solid rgba(90,62,43,.24);padding:7px 16px;border-radius:99px;opacity:0;animation:fadeUp .8s .1s forwards}
+h1.hero-t{font-family:var(--f-disp);font-size:clamp(31px,5.9vw,64px);line-height:1.22;margin:22px 0 12px;opacity:0;animation:fadeUp .9s .22s forwards}
+.hero-sub{font-size:clamp(16px,2vw,20.5px);color:var(--dim);max-width:760px;margin:0 auto;opacity:0;animation:fadeUp .9s .38s forwards}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:30px;opacity:0;animation:fadeUp .9s .54s forwards}
+.pill{font-family:var(--f-mono);font-size:11.5px;background:var(--surface);border:1px solid var(--line);padding:7px 14px;border-radius:99px;box-shadow:var(--shadow)}
+.pill b{color:var(--brown)}
+.scroll-hint{margin-top:44px;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.2em;color:var(--dim);opacity:0;animation:fadeUp .9s .7s forwards}
+.scroll-hint span{display:block;width:1px;height:34px;background:linear-gradient(var(--brown),transparent);margin:10px auto 0;animation:drop 1.8s infinite}
+@keyframes drop{0%{transform:scaleY(.2);transform-origin:top;opacity:0}40%{opacity:1}100%{transform:scaleY(1);transform-origin:top;opacity:0}}
+@keyframes fadeUp{to{opacity:1;transform:none}}
+.hero-blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.45;z-index:1}
+.b1{width:430px;height:430px;background:rgba(90,62,43,.24);top:-90px;left:-70px;animation:float1 17s ease-in-out infinite}
+.b2{width:390px;height:390px;background:rgba(111,138,47,.26);bottom:-100px;right:-60px;animation:float2 20s ease-in-out infinite}
+@keyframes float1{50%{transform:translate(66px,42px) scale(1.09)}}
+@keyframes float2{50%{transform:translate(-54px,-32px) scale(1.07)}}
+
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+section.blk{padding:72px 0 8px;scroll-margin-top:20px}
+.eyebrow{font-family:var(--f-mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--olive);display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.eyebrow::before{content:"";width:26px;height:1px;background:var(--olive)}
+h2{font-family:var(--f-disp);font-size:clamp(25px,3.7vw,42px);line-height:1.25;margin:0 0 12px}
+.lead{font-size:clamp(16px,1.9vw,19px);color:var(--dim);max-width:74ch;margin:0 0 26px}
+
+.beat{position:relative;margin:0 0 24px;padding:20px 24px 20px 62px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--olive);border-radius:14px;box-shadow:var(--shadow);font-size:16.5px}
+.beat::before{content:"सप्ताह";position:absolute;left:-1px;top:0;bottom:0;width:42px;display:grid;place-items:center;background:var(--olive-bg);color:var(--olive);font-family:var(--f-mono);font-size:8.5px;letter-spacing:.1em;writing-mode:vertical-rl;border-radius:10px 0 0 10px}
+.beat b{color:var(--brown-d)}
+
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(285px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(235px,1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:22px 22px 20px;box-shadow:var(--shadow);position:relative;overflow:hidden;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.card .num{font-family:var(--f-mono);font-size:11px;color:var(--brown);letter-spacing:.13em;margin-bottom:8px;display:block}
+.card h3{font-family:var(--f-disp);font-size:21px;margin:0 0 8px;line-height:1.35}
+.card p{margin:0;font-size:15.5px;color:#3a3025}
+.card ul{margin:8px 0 0;padding-left:19px;font-size:15px;color:#3a3025}
+.card li{margin-bottom:4px}
+.card.accent{background:linear-gradient(180deg,var(--brown-bg),var(--surface) 62%);border-color:rgba(90,62,43,.26)}
+.card.clay{background:linear-gradient(180deg,var(--olive-bg),var(--surface) 62%);border-color:rgba(111,138,47,.26)}
+.card.gold{background:linear-gradient(180deg,var(--gold-bg),var(--surface) 62%);border-color:rgba(156,122,30,.26)}
+
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+.tab{font-family:var(--f-body);font-size:14px;font-weight:600;padding:9px 17px;border-radius:99px;border:1px solid var(--line);background:var(--surface);cursor:pointer;color:var(--dim);transition:.25s}
+.tab[aria-selected="true"]{background:var(--brown);color:#fff;border-color:var(--brown)}
+.panel{display:none}
+.panel.on{display:block;animation:fadeUp .45s both}
+
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface);box-shadow:var(--shadow);margin:18px 0}
+table{border-collapse:collapse;width:100%;font-size:15px;min-width:540px}
+th{background:var(--brown-d);color:#fff;text-align:left;padding:12px 14px;font-weight:600;font-size:13px}
+td{padding:11px 14px;border-top:1px solid var(--line);vertical-align:top}
+tbody tr:nth-child(even){background:rgba(60,45,30,.022)}
+tbody tr:hover{background:var(--gold-bg)}
+td b{color:var(--brown-d)}
+code{font-family:var(--f-mono);font-size:13.5px;background:var(--surface2);padding:2px 7px;border-radius:6px;color:var(--brown-d)}
+
+/* supercompensation chart */
+.sc{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:22px;box-shadow:var(--shadow);margin:22px 0}
+.sc h3{font-family:var(--f-disp);font-size:20px;margin:0 0 4px}
+.sc p.hint{font-size:14px;color:var(--dim);margin:0 0 18px}
+.wave{display:flex;align-items:flex-end;gap:6px;height:150px;margin-bottom:10px}
+.wave .b{flex:1;border-radius:6px 6px 0 0;background:var(--surface2);position:relative;transition:.4s}
+.wave .b.dip{background:var(--rose)}
+.wave .b.rise{background:var(--olive)}
+.wave .b span{position:absolute;bottom:-24px;left:0;right:0;text-align:center;font-family:var(--f-mono);font-size:9.5px;color:var(--dim)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:30px;font-size:13px;color:var(--dim)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+
+.note{background:var(--gold-bg);border:1px solid rgba(156,122,30,.3);border-left:4px solid var(--gold);border-radius:12px;padding:16px 20px;margin:20px 0;font-size:15.5px}
+.note b{color:var(--brown-d)}
+.timeline{position:relative;padding-left:34px;margin:24px 0}
+.timeline::before{content:"";position:absolute;left:11px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--brown),var(--gold),var(--olive))}
+.tl{position:relative;margin-bottom:20px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;box-shadow:var(--shadow)}
+.tl::before{content:"";position:absolute;left:-30px;top:22px;width:12px;height:12px;border-radius:50%;background:var(--brown);box-shadow:0 0 0 4px var(--brown-bg)}
+.tl h4{margin:0 0 4px;font-family:var(--f-disp);font-size:18px}
+.tl p{margin:0;font-size:15px;color:#3a3025}
+
+.quiz{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:24px;box-shadow:var(--shadow)}
+.q{margin-bottom:20px;padding-bottom:18px;border-bottom:1px dashed var(--line)}
+.q:last-of-type{border:none}
+.q p.qt{font-weight:600;margin:0 0 10px;font-size:16px}
+.opt{display:block;width:100%;text-align:left;font-family:var(--f-body);font-size:15px;padding:11px 16px;margin-bottom:7px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);cursor:pointer;transition:.2s;color:var(--ink)}
+.opt:hover{border-color:var(--brown);background:var(--brown-bg)}
+.opt.right{background:var(--olive-bg);border-color:var(--olive);color:var(--olive);font-weight:700}
+.opt.wrong{background:var(--rose-bg);border-color:var(--rose);color:var(--rose)}
+.fb{font-size:14px;color:var(--dim);margin-top:6px;display:none}
+.fb.show{display:block;animation:fadeUp .3s both}
+.score{font-family:var(--f-mono);font-size:14px;background:var(--brown-d);color:#faf3e6;padding:12px 18px;border-radius:12px;display:inline-block;margin-top:6px}
+
+footer{margin-top:70px;padding:40px 20px 60px;border-top:1px solid var(--line);text-align:center;color:var(--dim);font-size:14px}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.08s}.rv.d2{transition-delay:.16s}.rv.d3{transition-delay:.24s}.rv.d4{transition-delay:.32s}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+@media(max-width:620px){body{font-size:16px}section.blk{padding:52px 0 6px}.beat{padding:16px 16px 16px 50px}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+
+<header class="hero">
+  <div class="hero-blob b1"></div><div class="hero-blob b2"></div>
+  <div class="hero-in">
+    <div class="kicker">कक्षा 12 · शारीरिक शिक्षा · अध्याय 10</div>
+    <h1 class="hero-t">खेलों में प्रशिक्षण</h1>
+    <p class="hero-sub">गर्मी की छुट्टियों में छह हफ़्ते का प्रशिक्षण शिविर लगा। कोच <b>संजय सर</b> के पास चार खिलाड़ी थे और एक ही नियम — <b>"मेहनत नापी जाएगी, अंदाज़े से नहीं।"</b> छह हफ्तों में चारों ने वह सीखा जो किताब में लिखा है।</p>
+    <div class="hero-meta">
+      <span class="pill">8 सिद्धांत</span>
+      <span class="pill">भार · अनुकूलन · रिकवरी</span>
+      <span class="pill">शक्ति · सहनशक्ति · गति · लचीलापन</span>
+      <span class="pill"><b>बोर्ड पैटर्न</b> प्रश्न</span>
+    </div>
+    <div class="scroll-hint">नीचे स्क्रॉल कीजिए<span></span></div>
+  </div>
+</header>
+
+<section class="blk wrap" id="s1">
+  <div class="eyebrow rv">कहानी की शुरुआत</div>
+  <h2 class="rv d1">छह हफ्ते, चार खिलाड़ी, एक नियम</h2>
+  <p class="lead rv d2">प्रशिक्षण का मतलब "ज़्यादा पसीना" नहीं — बल्कि <b>सही भार, सही विश्राम और सही तरीका</b> है। यही चारों ने छह हफ्तों में सीखा।</p>
+
+  <div class="beat rv">पहला हफ्ता — <b>रवि</b> (100 मीटर)। संजय सर ने उसे 50–60 मीटर की <b>त्वरण दौड़ें</b> दीं, पूरे विश्राम के साथ। रवि ने पूछा — "सर, थकान ही नहीं हो रही, प्रशिक्षण कैसा?" जवाब मिला — "गति थकान से नहीं, <b>ताज़गी</b> से बनती है।"</div>
+
+  <div class="beat rv d1">दूसरा हफ्ता — <b>प्रिया</b> (800 मीटर)। उसे <b>अंतराल विधि</b> मिली: नाड़ी 180 तक, फिर 120–130 तक गिरने पर दोबारा। तीसरे दिन उल्टी जैसी लगी — यही अपूर्ण विश्राम का असर था।</div>
+
+  <div class="beat rv d2">तीसरा हफ्ता — <b>समीर</b> (कबड्डी) ने अपनी मर्ज़ी से दोगुना अभ्यास किया। सातवें दिन वह थका, नींद खराब, विश्राम नाड़ी 58 से 74। संजय सर ने कहा — "यह <b>अति-प्रशिक्षण</b> है। शरीर को भार नहीं, <b>विश्राम</b> चाहिए।"</div>
+
+  <div class="beat rv d3">चौथा हफ्ता — <b>नेहा</b> (जिम्नास्टिक)। वह वार्म-अप में केवल स्ट्रेचिंग करती थी; एक दिन बिना जॉगिंग किए कलाबाज़ी की और कूल्हे में खिंचाव आ गया। पाँचवें हफ्ते सबने <b>सर्किट प्रशिक्षण</b> शुरू किया, और छठे हफ्ते परीक्षण हुआ — हर किसी का अपना सुधार।</div>
+
+  <div class="note rv d3"><b>अध्याय का सार:</b> <b>खेल प्रशिक्षण</b> वह व्यवस्थित व योजनाबद्ध प्रक्रिया है जिसमें शारीरिक, तकनीकी, सामरिक व मानसिक तैयारी से खिलाड़ी का प्रदर्शन उच्चतम स्तर तक पहुँचाया जाता है।</div>
+</section>
+
+<section class="blk wrap" id="s2">
+  <div class="eyebrow rv">भाग 1 · बुनियाद</div>
+  <h2 class="rv d1">आठ सिद्धांत, जो संजय सर ने दीवार पर टाँगे</h2>
+  <div class="grid g3">
+    <div class="card accent rv"><span class="num">सिद्धांत 01</span><h3>निरंतरता</h3><p>प्रशिक्षण नियमित हो — लंबे अंतराल से फिटनेस व कौशल दोनों घटते हैं।</p></div>
+    <div class="card clay rv d1"><span class="num">सिद्धांत 02</span><h3>क्रमिक भार</h3><p>भार धीरे-धीरे बढ़े, अन्यथा शरीर अनुकूलन नहीं कर पाता और वही भार सुधार देना बंद कर देता है।</p></div>
+    <div class="card gold rv d2"><span class="num">सिद्धांत 03</span><h3>व्यक्तिगत भिन्नता</h3><p>हर खिलाड़ी की आयु, क्षमता व अनुकूलन दर अलग — इसीलिए रवि को 6 दौड़ें, प्रिया को 8।</p></div>
+    <div class="card rv"><span class="num">सिद्धांत 04</span><h3>विविधता</h3><p>एक ही अभ्यास बार-बार कराने से ऊब व अधिक-उपयोग की चोट होती है।</p></div>
+    <div class="card accent rv d1"><span class="num">सिद्धांत 05</span><h3>विशिष्टता</h3><p>प्रशिक्षण उसी खेल की मांग के अनुसार — स्प्रिंटर को मैराथन नहीं दौड़ाना।</p></div>
+    <div class="card clay rv d2"><span class="num">सिद्धांत 06</span><h3>विश्राम व रिकवरी</h3><p>अनुकूलन विश्राम में होता है — बिना रिकवरी के केवल थकान जमा होती है।</p></div>
+    <div class="card gold rv"><span class="num">सिद्धांत 07</span><h3>सामान्य से विशिष्ट</h3><p>पहले सामान्य फिटनेस, फिर खेल-विशिष्ट तैयारी।</p></div>
+    <div class="card rv d1"><span class="num">सिद्धांत 08</span><h3>सक्रिय सहभागिता</h3><p>जो खिलाड़ी अपनी योजना व लक्ष्य समझता है, वह बेहतर प्रशिक्षण लेता है।</p></div>
+  </div>
+</section>
+
+<section class="blk wrap" id="s3">
+  <div class="eyebrow rv">भाग 2 · भार और रिकवरी</div>
+  <h2 class="rv d1">समीर ने क्यों खुद को थका दिया</h2>
+  <p class="lead rv d2">शरीर भार सहकर मज़बूत होता है — पर <b>विश्राम</b> में होता है। यही पूरा सुपर-कम्पन्सेशन का खेल है।</p>
+
+  <div class="tbl-wrap rv d1">
+    <table>
+      <thead><tr><th style="width:24%">शब्द</th><th>अर्थ</th></tr></thead>
+      <tbody>
+        <tr><td><b>प्रशिक्षण भार</b></td><td>शरीर पर पड़ने वाला कुल कार्य-भार; चार घटक — <b>मात्रा</b> (दूरी, दोहराव, समय), <b>तीव्रता</b> (गति, भार, नाड़ी), <b>घनत्व</b> (कार्य-विश्राम अनुपात), <b>जटिलता</b> (कौशल की कठिनाई)।</td></tr>
+        <tr><td><b>अधिभार</b></td><td>आदत से थोड़ा अधिक भार देना — बहुत कम से सुधार नहीं, बहुत अधिक से चोट व अति-प्रशिक्षण।</td></tr>
+        <tr><td><b>अनुकूलन</b></td><td>बार-बार भार सहने पर शरीर में स्थायी सुधार — मांसपेशी, हृदय, फेफड़े व तंत्रिका-तंत्र में।</td></tr>
+        <tr><td><b>रिकवरी</b></td><td>भार के बाद शरीर का सामान्य होना; <b>अनुकूलन यहीं होता है</b>।</td></tr>
+        <tr><td><b>सुपर-कम्पन्सेशन</b></td><td>रिकवरी के बाद शरीर पहले से थोड़ा अधिक सक्षम हो जाता है — यही अगले भार का सही समय है।</td></tr>
+        <tr><td><b>अति-प्रशिक्षण के संकेत</b></td><td>लगातार थकान, नींद न आना, भूख कम, विश्राम नाड़ी बढ़ना, चिड़चिड़ापन, प्रदर्शन गिरना, बार-बार बीमारी।</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sc rv d2">
+    <h3>सुपर-कम्पन्सेशन — एक नज़र में</h3>
+    <p class="hint">भार के बाद प्रदर्शन पहले गिरता, फिर लौटता, और थोड़ा ऊपर जाता। अगला भार उसी शिखर पर दें।</p>
+    <div class="wave">
+      <div class="b" style="height:70%"><span>आराम</span></div>
+      <div class="b dip" style="height:30%"><span>भार</span></div>
+      <div class="b dip" style="height:22%"><span>थकान</span></div>
+      <div class="b" style="height:70%"><span>रिकवरी</span></div>
+      <div class="b rise" style="height:95%"><span>शिखर</span></div>
+      <div class="b" style="height:70%"><span>वापसी</span></div>
+    </div>
+    <div class="legend">
+      <span><i style="background:var(--rose)"></i>भार व थकान — प्रदर्शन नीचे</span>
+      <span><i style="background:var(--olive)"></i>सुपर-कम्पन्सेशन — सबसे अच्छा समय</span>
+      <span><i style="background:var(--surface2)"></i>सामान्य स्तर</span>
+    </div>
+  </div>
+
+  <div class="note rv d3"><b>परीक्षा में:</b> "अधिभार, अनुकूलन व रिकवरी समझाइए" — तीनों की परिभाषा + एक उदाहरण (जैसे "भार के बाद 48 घंटे में मांसपेशी मरम्मत")। सुपर-कम्पन्सेशन का नाम लिखने पर उत्तर पूरा हो जाता है।</div>
+</section>
+
+<section class="blk wrap" id="s4">
+  <div class="eyebrow rv">भाग 3 · पहले और बाद में</div>
+  <h2 class="rv d1">वार्म-अप और कूल-डाउन</h2>
+  <p class="lead rv d2">नेहा की चोट का कारण वार्म-अप था। संजय सर ने अगले दिन से नियम बना दिया — "पहले पसीना, फिर अभ्यास।"</p>
+
+  <div class="grid g2">
+    <div class="card accent rv"><h3>वार्म-अप</h3>
+      <p><b>प्रकार:</b> <b>सामान्य</b> — जॉगिंग, जोड़-चक्र, हल्की स्ट्रेचिंग (सबके लिए समान); <b>विशिष्ट</b> — खेल से जुड़े अभ्यास (शैडो बैटिंग, रन-अप, शूटिंग)।</p>
+      <p style="margin-top:8px"><b>विधि:</b> 5–10 मिनट जॉगिंग → जोड़-चक्र → स्ट्रेचिंग → क्रमिक स्प्रिंट; कुल 10–20 मिनट, स्पर्धा से 5–10 मिनट पहले समाप्त।</p>
+      <p style="margin-top:8px"><b>महत्व:</b> मांसपेशी का तापमान व लचीलापन बढ़ता, रक्त-प्रवाह बढ़ता, चोट का जोखिम घटता, हृदय गति धीरे बढ़ती, मन तैयार होता।</p>
+    </div>
+    <div class="card clay rv d1"><h3>कूल-डाउन (लिम्बरिंग डाउन)</h3>
+      <p><b>विधि:</b> 3–5 मिनट धीमी जॉगिंग या चलना → मुख्य मांसपेशियों की हल्की स्ट्रेचिंग (10–30 सेकंड) → गहरी श्वास → तरल।</p>
+      <p style="margin-top:8px"><b>महत्व:</b> रक्त-संचार बना रहता, लैक्टिक अम्ल जल्दी निकलता, अगले दिन की अकड़न घटती, हृदय गति धीरे सामान्य होती, रिकवरी तेज़।</p>
+      <p style="margin-top:8px;color:var(--dim);font-size:14.5px">संजय सर का नियम: "कूल-डाउन छोड़ने वाला अगले दिन आधा खिलाड़ी होता है।"</p>
+    </div>
+  </div>
+</section>
+
+<section class="blk wrap" id="s5">
+  <div class="eyebrow rv">भाग 4 · चार शब्द</div>
+  <h2 class="rv d1">कौशल, तकनीक, युक्ति, रणनीति</h2>
+  <div class="tbl-wrap rv d1">
+    <table>
+      <thead><tr><th style="width:22%">शब्द</th><th>अर्थ</th><th>उदाहरण</th></tr></thead>
+      <tbody>
+        <tr><td><b>कौशल</b></td><td>अभ्यास से प्राप्त कार्य करने की क्षमता</td><td>सही समय पर शॉट खेलना</td></tr>
+        <tr><td><b>तकनीक</b></td><td>क्रिया करने का आदर्श वैज्ञानिक तरीका</td><td>गेंदबाज़ी का सही एक्शन</td></tr>
+        <tr><td><b>युक्ति (tactics)</b></td><td>मैच के दौरान प्रतिद्वंद्वी के विरुद्ध निर्णय</td><td>कमजोर पक्ष पर स्मैश</td></tr>
+        <tr><td><b>रणनीति (strategy)</b></td><td>मैच से पहले बनी व्यापक योजना</td><td>पूरे टूर्नामेंट की योजना</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="blk wrap" id="s6">
+  <div class="eyebrow rv">भाग 5 · चक्र</div>
+  <h2 class="rv d1">सूक्ष्म, मध्यम, वृहद</h2>
+  <div class="timeline">
+    <div class="tl rv"><h4>सूक्ष्म चक्र — लगभग 1 सप्ताह</h4><p>दैनिक योजना — कौन-से दिन कठोर, कौन-से हल्के, कौन-सा विश्राम। जैसे संजय सर का "तीन कठोर, दो हल्के, एक सक्रिय रिकवरी, एक विश्राम"।</p></div>
+    <div class="tl rv d1"><h4>मध्यम चक्र — 2 से 6 सप्ताह</h4><p>कई सूक्ष्म चक्रों का समूह, एक मुख्य उद्देश्य के साथ — जैसे शिविर के पहले चार हफ्ते शक्ति बनाने के, अगले दो हफ्ते गति तेज़ करने के।</p></div>
+    <div class="tl rv d2"><h4>वृहद चक्र — लगभग 1 वर्ष या 4 वर्ष</h4><p>पूरे सत्र की योजना — तैयारी काल (अधिक मात्रा), प्रतियोगिता काल (अधिक तीव्रता, शिखर), संक्रमण काल (विश्राम)।</p></div>
+  </div>
+</section>
+
+<section class="blk wrap" id="s7">
+  <div class="eyebrow rv">भाग 6 · चारों की विधियाँ</div>
+  <h2 class="rv d1">शक्ति, सहनशक्ति, गति, लचीलापन</h2>
+  <p class="lead rv d2">यही हिस्सा बोर्ड में सबसे ज़्यादा अंक देता है — "विकास की विधियाँ लिखिए"। टैब बदलकर चारों देखिए।</p>
+
+  <div class="tabs rv d2" role="tablist">
+    <button class="tab" role="tab" aria-selected="true" data-p="m1">शक्ति</button>
+    <button class="tab" role="tab" aria-selected="false" data-p="m2">सहनशक्ति</button>
+    <button class="tab" role="tab" aria-selected="false" data-p="m3">गति</button>
+    <button class="tab" role="tab" aria-selected="false" data-p="m4">लचीलापन</button>
+  </div>
+
+  <div class="panel on" id="m1">
+    <div class="card accent"><h3>शक्ति — तीन प्रकार, पाँच विधियाँ</h3>
+      <p><b>मांसपेशीय क्रिया के आधार पर:</b> <b>आइसोमेट्रिक</b> (तनाव, लंबाई नहीं बदलती — दीवार धकेलना, प्लैंक), <b>आइसोटोनिक</b> (लंबाई बदलती व गति दिखती — वेट ट्रेनिंग, कैलिस्थेनिक्स), <b>आइसोकाइनेटिक</b> (मशीन पर पूरी गति-सीमा में समान बल — रोइंग, तैराकी)।</p>
+      <p style="margin-top:8px"><b>विधियाँ:</b> वेट ट्रेनिंग (क्रमिक भार), आइसोमेट्रिक व्यायाम, <b>प्लायोमेट्रिक</b> (गहरी छलांग, बाउंडिंग — विस्फोटक शक्ति), सर्किट प्रशिक्षण, शरीर-भार व्यायाम।</p>
+      <p style="margin-top:8px"><b>सावधानी:</b> वार्म-अप, सही तकनीक, क्रमिक भार, लगातार श्वास, 16 वर्ष से कम में भारी भार नहीं।</p>
+    </div>
+  </div>
+
+  <div class="panel" id="m2">
+    <div class="card clay"><h3>सहनशक्ति — चार विधियाँ</h3>
+      <p><b>सतत विधि:</b> बिना विश्राम लंबा कार्य — धीमी (नाड़ी 140–160, 30 मिनट+), तेज़ (160–180, 20 मिनट+), परिवर्तनीय गति।</p>
+      <p style="margin-top:8px"><b>फार्टलेक:</b> स्वीडिश "गति का खेल" — खिलाड़ी अपनी भावना व भू-भाग के अनुसार गति बदलता।</p>
+      <p style="margin-top:8px"><b>अंतराल विधि:</b> नाड़ी 180 तक, फिर 120–130 तक गिरने पर दोबारा — <b>अपूर्ण विश्राम</b>।</p>
+      <p style="margin-top:8px"><b>पुनरावृत्ति विधि:</b> 90–100% तीव्रता, <b>पूर्ण विश्राम</b> — गति-सहनशक्ति के लिए सर्वोत्तम।</p>
+    </div>
+  </div>
+
+  <div class="panel" id="m3">
+    <div class="card gold"><h3>गति — तीन विधियाँ</h3>
+      <p><b>त्वरण दौड़:</b> स्थिर अवस्था से 50–60 मीटर में अधिकतम गति; 6–12 दोहराव, <b>पूर्ण विश्राम</b>।</p>
+      <p style="margin-top:8px"><b>गति दौड़:</b> एक समान गति से दौड़ की दूरी से 10–20% अधिक; 800 मीटर व अधिक के लिए।</p>
+      <p style="margin-top:8px"><b>स्प्रिंट ड्रिल:</b> हाई नीज़, बट किक्स, स्किपिंग, बाउंडिंग, आर्म-एक्शन — स्ट्राइड व आवृत्ति सुधारते।</p>
+      <p style="margin-top:8px;color:var(--dim);font-size:14.5px">ध्यान: गति की ऊपरी सीमा आनुवंशिकता (फास्ट ट्विच तंतु) तय करती है।</p>
+    </div>
+  </div>
+
+  <div class="panel" id="m4">
+    <div class="card"><h3>लचीलापन — चार विधियाँ</h3>
+      <p><b>धीमी स्ट्रेचिंग:</b> बिना झटके धीरे खींचना — बुनियादी विधि।</p>
+      <p style="margin-top:8px"><b>स्ट्रेच एंड होल्ड:</b> अधिकतम बिंदु पर 6–8 सेकंड रोकना — खेल में सर्वाधिक प्रयुक्त।</p>
+      <p style="margin-top:8px"><b>बैलिस्टिक:</b> लय व संवेग से स्विंग — असरदार पर चोट का जोखिम।</p>
+      <p style="margin-top:8px"><b>PNF:</b> 5–7 सेकंड तीव्र संकुचन, फिर 8–10 सेकंड खींचकर रोकना; 4–8 दोहराव।</p>
+      <p style="margin-top:8px;color:var(--dim);font-size:14.5px">साथ में <b>समन्वय क्षमता</b> — नए कौशल, जिम्नास्टिक, संतुलन अभ्यास व लयबद्ध गति से विकसित होती है।</p>
+    </div>
+  </div>
+</section>
+
+<section class="blk wrap" id="s8">
+  <div class="eyebrow rv">भाग 7 · सर्किट</div>
+  <h2 class="rv d1">पाँचवें हफ्ते का बदलाव</h2>
+  <p class="lead rv d2">सर्किट प्रशिक्षण में 6–10 व्यायाम (स्टेशन) वृत्त में रखे जाते हैं; हर स्टेशन निश्चित समय या दोहराव तक, फिर अगला।</p>
+
+  <div class="grid g2">
+    <div class="card accent rv"><h3>उदाहरण सर्किट (8 स्टेशन)</h3>
+      <ul>
+        <li>स्क्वाट</li><li>पुश-अप</li><li>सिट-अप</li><li>रस्सी कूद</li>
+        <li>बेंच पर स्टेप-अप</li><li>शटल रन</li><li>बर्पी</li><li>बैक एक्सटेंशन</li>
+      </ul>
+      <p style="margin-top:8px">हर स्टेशन 30 सेकंड, विश्राम 15–20 सेकंड, 2–3 चक्र।</p>
+    </div>
+    <div class="card clay rv d1"><h3>महत्व</h3>
+      <ul>
+        <li>एक साथ कई घटक — शक्ति, सहनशक्ति, गति, फुर्ती</li>
+        <li>समय की बचत (20–30 मिनट)</li>
+        <li>कम स्थान व उपकरण</li>
+        <li>अनेक खिलाड़ी एक साथ</li>
+        <li>रुचि बनी रहती — हर 30 सेकंड में बदलाव</li>
+        <li>प्रगति मापना आसान</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="blk wrap" id="s9">
+  <div class="eyebrow rv">भाग 8 · परीक्षा कोना</div>
+  <h2 class="rv d1">10 लाइनें, जो हर साल काम आती हैं</h2>
+  <div class="tbl-wrap rv d1">
+    <table>
+      <thead><tr><th style="width:30%">बिंदु</th><th>उत्तर</th></tr></thead>
+      <tbody>
+        <tr><td>प्रशिक्षण के सिद्धांत</td><td>निरंतरता, क्रमिक भार, व्यक्तिगत भिन्नता, विविधता, विशिष्टता, विश्राम, सामान्य से विशिष्ट</td></tr>
+        <tr><td>भार के घटक</td><td>मात्रा, तीव्रता, घनत्व, जटिलता</td></tr>
+        <tr><td>सुपर-कम्पन्सेशन</td><td>रिकवरी के बाद शरीर पहले से अधिक सक्षम — अगले भार का सही समय</td></tr>
+        <tr><td>वार्म-अप के प्रकार</td><td>सामान्य व विशिष्ट</td></tr>
+        <tr><td>चक्र</td><td>सूक्ष्म (1 सप्ताह), मध्यम (2–6 सप्ताह), वृहद (1 वर्ष/4 वर्ष)</td></tr>
+        <tr><td>शक्ति की विधियाँ</td><td>वेट ट्रेनिंग, आइसोमेट्रिक, प्लायोमेट्रिक, सर्किट</td></tr>
+        <tr><td>सहनशक्ति की विधियाँ</td><td>सतत, फार्टलेक, अंतराल, पुनरावृत्ति</td></tr>
+        <tr><td>गति की विधियाँ</td><td>त्वरण दौड़, गति दौड़, स्प्रिंट ड्रिल</td></tr>
+        <tr><td>लचीलापन की विधियाँ</td><td>धीमी स्ट्रेचिंग, स्ट्रेच एंड होल्ड, बैलिस्टिक, PNF</td></tr>
+        <tr><td>सर्किट प्रशिक्षण</td><td>6–10 स्टेशन; कई घटक एक साथ, कम समय-स्थान</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="blk wrap" id="s10">
+  <div class="eyebrow rv">अभ्यास</div>
+  <h2 class="rv d1">आठ सवाल — खुद जाँचिए</h2>
+  <div class="quiz rv d2" id="quiz"></div>
+  <div id="scoreBox" style="margin-top:14px"></div>
+</section>
+
+<footer>
+  <p><b>कक्षा 12 शारीरिक शिक्षा · अध्याय 10 — खेलों में प्रशिक्षण</b></p>
+  <p style="margin-top:6px">CBSE पाठ्यक्रम (इकाई 10) तथा प्रमुख पुस्तकों पर आधारित।</p>
+</footer>
+
+<script>
+const bar=document.getElementById('bar');
+addEventListener('scroll',()=>{const h=document.documentElement;bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+document.querySelectorAll('.tab').forEach(t=>{
+  t.addEventListener('click',()=>{
+    document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected','false'));
+    t.setAttribute('aria-selected','true');
+    document.querySelectorAll('.panel').forEach(p=>p.classList.remove('on'));
+    document.getElementById(t.dataset.p).classList.add('on');
+  });
+});
+
+const QS=[
+ {q:'"अधिभार" का अर्थ क्या है?',o:['भार घटाना','आदत से थोड़ा अधिक भार देना','विश्राम देना','भार पूरी तरह बंद करना'],a:1,e:'अधिभार = आदत से थोड़ा अधिक भार, जिससे शरीर अनुकूलन करे।'},
+ {q:'अनुकूलन मुख्यतः कब होता है?',o:['प्रशिक्षण के दौरान','विश्राम व रिकवरी में','मैच में','खाने के बाद'],a:1,e:'अनुकूलन रिकवरी में होता है — इसीलिए विश्राम प्रशिक्षण का हिस्सा है।'},
+ {q:'सूक्ष्म चक्र की अवधि कितनी होती है?',o:['1 दिन','लगभग 1 सप्ताह','2–6 सप्ताह','1 वर्ष'],a:1,e:'सूक्ष्म चक्र लगभग एक सप्ताह; मध्यम 2–6 सप्ताह; वृहद 1 वर्ष।'},
+ {q:'गति विकसित करने के लिए कौन-सी विधि उपयुक्त है?',o:['फार्टलेक','त्वरण दौड़','स्ट्रेच एंड होल्ड','आइसोमेट्रिक'],a:1,e:'त्वरण दौड़ — 50–60 मीटर में अधिकतम गति, पूर्ण विश्राम के साथ।'},
+ {q:'अंतराल विधि में विश्राम कैसा होता है?',o:['पूर्ण','अपूर्ण (नाड़ी 120–130 तक)','कोई विश्राम नहीं','केवल 5 मिनट'],a:1,e:'अपूर्ण विश्राम — नाड़ी 180 से 120–130 तक गिरने पर दोबारा कार्य।'},
+ {q:'PNF तकनीक किसे सुधारती है?',o:['शक्ति','लचीलापन','सहनशक्ति','गति'],a:1,e:'PNF — 5–7 सेकंड संकुचन, फिर 8–10 सेकंड खींचकर रोकना; लचीलापन बढ़ाता है।'},
+ {q:'सर्किट प्रशिक्षण में सामान्यतः कितने स्टेशन होते हैं?',o:['2–3','6–10','15–20','20–30'],a:1,e:'6–10 स्टेशन — हर स्टेशन निश्चित समय या दोहराव तक।'},
+ {q:'अति-प्रशिक्षण का लक्षण कौन-सा है?',o:['प्रदर्शन में सुधार','विश्राम नाड़ी बढ़ना व नींद बिगड़ना','भूख बढ़ना','बेहतर नींद'],a:1,e:'विश्राम नाड़ी बढ़ना, नींद बिगड़ना, थकान व प्रदर्शन गिरना — अति-प्रशिक्षण के संकेत।'}
+];
+let done=0,right=0;
+const qb=document.getElementById('quiz');
+QS.forEach((item,qi)=>{
+  const d=document.createElement('div');d.className='q';
+  d.innerHTML=`<p class="qt">${qi+1}. ${item.q}</p>`;
+  item.o.forEach((op,oi)=>{
+    const b=document.createElement('button');b.className='opt';b.textContent=op;
+    b.onclick=()=>{
+      if(d.dataset.ans)return;
+      d.dataset.ans='1';done++;
+      if(oi===item.a){b.classList.add('right');right++;}
+      else{b.classList.add('wrong');d.querySelectorAll('.opt')[item.a].classList.add('right');}
+      const f=d.querySelector('.fb');f.textContent='✓ '+item.e;f.classList.add('show');
+      document.getElementById('scoreBox').innerHTML=`<div class="score">स्कोर: ${right} / ${done} सही</div>`;
+      if(done===QS.length){
+        document.getElementById('scoreBox').innerHTML=`<div class="score">आपका स्कोर: ${right} / ${QS.length} — ${right>=7?'बहुत बढ़िया! अध्याय तैयार है।':right>=5?'अच्छा! चारों विधियाँ दोहरा लीजिए।':'भाग 2 व 6 फिर पढ़िए, फिर दोबारा कोशिश कीजिए।'}</div>`;
+      }
+    };
+    d.appendChild(b);
+  });
+  const f=document.createElement('div');f.className='fb';d.appendChild(f);
+  qb.appendChild(d);
+});
+</script>
+</body>
+</html>

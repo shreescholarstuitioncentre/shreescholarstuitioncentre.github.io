@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>अध्याय 6 — खेलों में परीक्षण एवं मापन | कहानी से समझिए | कक्षा 12 शारीरिक शिक्षा</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Tiro+Devanagari+Hindi:ital@0;1&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef3f6; --bg2:#f7fafc; --surface:#fffefb; --surface2:#e0eaf0;
+  --ink:#152430; --dim:#58707e; --line:rgba(21,36,48,.14);
+  --navy:#1f4e79; --navy-d:#123449; --navy-bg:rgba(31,78,121,.10);
+  --rust:#a3541e; --rust-bg:rgba(163,84,30,.11);
+  --gold:#96761c; --gold-bg:rgba(150,118,28,.13);
+  --rose:#8c3049; --rose-bg:rgba(140,48,73,.10);
+  --shadow:0 2px 12px rgba(21,36,48,.08), 0 1px 2px rgba(21,36,48,.05);
+  --shadow-lg:0 20px 44px -20px rgba(21,36,48,.34);
+  --f-disp:'Tiro Devanagari Hindi','Noto Serif Devanagari',serif;
+  --f-body:'Baloo 2','Noto Sans Devanagari',sans-serif;
+  --f-mono:'JetBrains Mono',ui-monospace,monospace;
+  --r:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;font-family:var(--f-body);color:var(--ink);background:var(--bg);font-size:17px;line-height:1.86;
+  background-image:
+    radial-gradient(880px 470px at 10% -8%,rgba(31,78,121,.13),transparent 62%),
+    radial-gradient(760px 440px at 94% 6%,rgba(163,84,30,.11),transparent 64%),
+    repeating-linear-gradient(0deg,transparent 0 28px,rgba(21,36,48,.022) 28px 29px);
+  -webkit-font-smoothing:antialiased;
+}
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--navy),var(--gold),var(--rust));z-index:99;transition:width .1s linear}
+
+.hero{position:relative;min-height:92vh;display:grid;place-items:center;padding:64px 20px 40px;overflow:hidden}
+.hero-in{max-width:1010px;text-align:center;position:relative;z-index:2}
+.kicker{display:inline-flex;gap:9px;align-items:center;font-family:var(--f-mono);font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--navy);background:var(--navy-bg);border:1px solid rgba(31,78,121,.24);padding:7px 16px;border-radius:99px;opacity:0;animation:fadeUp .8s .1s forwards}
+h1.hero-t{font-family:var(--f-disp);font-size:clamp(31px,5.9vw,64px);line-height:1.22;margin:22px 0 12px;opacity:0;animation:fadeUp .9s .22s forwards}
+.hero-sub{font-size:clamp(16px,2vw,20.5px);color:var(--dim);max-width:760px;margin:0 auto;opacity:0;animation:fadeUp .9s .38s forwards}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:30px;opacity:0;animation:fadeUp .9s .54s forwards}
+.pill{font-family:var(--f-mono);font-size:11.5px;background:var(--surface);border:1px solid var(--line);padding:7px 14px;border-radius:99px;box-shadow:var(--shadow)}
+.pill b{color:var(--navy)}
+.scroll-hint{margin-top:44px;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.2em;color:var(--dim);opacity:0;animation:fadeUp .9s .7s forwards}
+.scroll-hint span{display:block;width:1px;height:34px;background:linear-gradient(var(--navy),transparent);margin:10px auto 0;animation:drop 1.8s infinite}
+@keyframes drop{0%{transform:scaleY(.2);transform-origin:top;opacity:0}40%{opacity:1}100%{transform:scaleY(1);transform-origin:top;opacity:0}}
+@keyframes fadeUp{to{opacity:1;transform:none}}
+.hero-blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.45;z-index:1}
+.b1{width:430px;height:430px;background:rgba(31,78,121,.28);top:-90px;left:-70px;animation:float1 17s ease-in-out infinite}
+.b2{width:390px;height:390px;background:rgba(163,84,30,.24);bottom:-100px;right:-60px;animation:float2 20s ease-in-out infinite}
+@keyframes float1{50%{transform:translate(66px,42px) scale(1.09)}}
+@keyframes float2{50%{transform:translate(-54px,-32px) scale(1.07)}}
+
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+section.blk{padding:72px 0 8px;scroll-margin-top:20px}
+.eyebrow{font-family:var(--f-mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--navy);display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.eyebrow::before{content:"";width:26px;height:1px;background:var(--navy)}
+h2{font-family:var(--f-disp);font-size:clamp(25px,3.7vw,42px);line-height:1.25;margin:0 0 12px}
+.lead{font-size:clamp(16px,1.9vw,19px);color:var(--dim);max-width:74ch;margin:0 0 26px}
+
+.beat{position:relative;margin:0 0 24px;padding:20px 24px 20px 62px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--rust);border-radius:14px;box-shadow:var(--shadow);font-size:16.5px}
+.beat::before{content:"सुबह";position:absolute;left:-1px;top:0;bottom:0;width:42px;display:grid;place-items:center;background:var(--rust-bg);color:var(--rust);font-family:var(--f-mono);font-size:9.5px;letter-spacing:.1em;writing-mode:vertical-rl;border-radius:10px 0 0 10px}
+.beat b{color:var(--navy-d)}
+
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(285px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(235px,1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:22px 22px 20px;box-shadow:var(--shadow);position:relative;overflow:hidden;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.card .num{font-family:var(--f-mono);font-size:11px;color:var(--navy);letter-spacing:.13em;margin-bottom:8px;display:block}
+.card h3{font-family:var(--f-disp);font-size:21px;margin:0 0 8px;line-height:1.35}
+.card p{margin:0;font-size:15.5px;color:#2b3a46}
+.card ul{margin:8px 0 0;padding-left:19px;font-size:15px;color:#2b3a46}
+.card li{margin-bottom:4px}
+.card.accent{background:linear-gradient(180deg,var(--navy-bg),var(--surface) 62%);border-color:rgba(31,78,121,.26)}
+.card.clay{background:linear-gradient(180deg,var(--rust-bg),var(--surface) 62%);border-color:rgba(163,84,30,.26)}
+.card.gold{background:linear-gradient(180deg,var(--gold-bg),var(--surface) 62%);border-color:rgba(150,118,28,.26)}
+
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+.tab{font-family:var(--f-body);font-size:14px;font-weight:600;padding:9px 17px;border-radius:99px;border:1px solid var(--line);background:var(--surface);cursor:pointer;color:var(--dim);transition:.25s}
+.tab[aria-selected="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.panel{display:none}
+.panel.on{display:block;animation:fadeUp .45s both}
+
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface);box-shadow:var(--shadow);margin:18px 0}
+table{border-collapse:collapse;width:100%;font-size:15px;min-width:540px}
+th{background:var(--navy-d);color:#fff;text-align:left;padding:12px 14px;font-weight:600;font-size:13px}
+td{padding:11px 14px;border-top:1px solid var(--line);vertical-align:top}
+tbody tr:nth-child(even){background:rgba(21,36,48,.022)}
+tbody tr:hover{background:var(--gold-bg)}
+td b{color:var(--navy-d)}
+code{font-family:var(--f-mono);font-size:13.5px;background:var(--surface2);padding:2px 7px;border-radius:6px;color:var(--navy-d)}
+
+/* calculator */
+.calc{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:22px;box-shadow:var(--shadow);margin:22px 0}
+.calc h3{font-family:var(--f-disp);font-size:20px;margin:0 0 4px}
+.calc p.hint{font-size:14px;color:var(--dim);margin:0 0 16px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;margin-bottom:14px}
+.field{display:flex;flex-direction:column;gap:5px}
+.field label{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.field input{font-family:var(--f-mono);font-size:15px;width:130px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg2);color:var(--ink)}
+button.go{font-family:var(--f-body);font-weight:700;font-size:14.5px;padding:10px 22px;border-radius:10px;border:none;background:var(--navy);color:#fff;cursor:pointer;transition:.25s}
+button.go:hover{background:var(--navy-d);transform:translateY(-1px)}
+.result{background:var(--navy-d);color:#eef4f8;border-radius:12px;padding:16px 18px;font-family:var(--f-mono);font-size:14px;line-height:1.7;display:none}
+.result.show{display:block;animation:fadeUp .35s both}
+.result b{color:#ffd98a;font-size:20px}
+
+.note{background:var(--gold-bg);border:1px solid rgba(150,118,28,.3);border-left:4px solid var(--gold);border-radius:12px;padding:16px 20px;margin:20px 0;font-size:15.5px}
+.note b{color:var(--navy-d)}
+.timeline{position:relative;padding-left:34px;margin:24px 0}
+.timeline::before{content:"";position:absolute;left:11px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--navy),var(--gold),var(--rust))}
+.tl{position:relative;margin-bottom:20px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;box-shadow:var(--shadow)}
+.tl::before{content:"";position:absolute;left:-30px;top:22px;width:12px;height:12px;border-radius:50%;background:var(--navy);box-shadow:0 0 0 4px var(--navy-bg)}
+.tl h4{margin:0 0 4px;font-family:var(--f-disp);font-size:18px}
+.tl p{margin:0;font-size:15px;color:#2b3a46}
+
+.quiz{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:24px;box-shadow:var(--shadow)}
+.q{margin-bottom:20px;padding-bottom:18px;border-bottom:1px dashed var(--line)}
+.q:last-of-type{border:none}
+.q p.qt{font-weight:600;margin:0 0 10px;font-size:16px}
+.opt{display:block;width:100%;text-align:left;font-family:var(--f-body);font-size:15px;padding:11px 16px;margin-bottom:7px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);cursor:pointer;transition:.2s;color:var(--ink)}
+.opt:hover{border-color:var(--navy);background:var(--navy-bg)}
+.opt.right{background:var(--navy-bg);border-color:var(--navy);color:var(--navy);font-weight:700}
+.opt.wrong{background:var(--rose-bg);border-color:var(--rose);color:var(--rose)}
+.fb{font-size:14px;color:var(--dim);margin-top:6px;display:none}
+.fb.show{display:block;animation:fadeUp .3s both}
+.score{font-family:var(--f-mono);font-size:14px;background:var(--navy-d);color:#eef4f8;padding:12px 18px;border-radius:12px;display:inline-block;margin-top:6px}
+
+footer{margin-top:70px;padding:40px 20px 60px;border-top:1px solid var(--line);text-align:center;color:var(--dim);font-size:14px}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.08s}.rv.d2{transition-delay:.16s}.rv.d3{transition-delay:.24s}.rv.d4{transition-delay:.32s}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+@media(max-width:620px){body{font-size:16px}section.blk{padding:52px 0 6px}.beat{padding:16px 16px 16px 50px}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+
+<header class="hero">
+  <div class="hero-blob b1"></div><div class="hero-blob b2"></div>
+  <div class="hero-in">
+    <div class="kicker">कक्षा 12 · शारीरिक शिक्षा · अध्याय 6</div>
+    <h1 class="hero-t">खेलों में परीक्षण एवं मापन</h1>
+    <p class="hero-sub">नए कोच <b>अरुण सर</b> के पास एक स्टॉपवॉच, एक माप-फीता और <b>300 बच्चे</b> थे — और टीम चुनने के लिए सिर्फ़ तीन दिन। उन्होंने किसी को "अच्छा लगता है" कहकर नहीं चुना; उन्होंने <b>नापा</b>।</p>
+    <div class="hero-meta">
+      <span class="pill">Test · Measurement · Evaluation</span>
+      <span class="pill">Khelo India · Harvard · Rockport</span>
+      <span class="pill">Rikli–Jones · Johnsen–Methney</span>
+      <span class="pill"><b>लाइव कैलकुलेटर</b></span>
+    </div>
+    <div class="scroll-hint">नीचे स्क्रॉल कीजिए<span></span></div>
+  </div>
+</header>
+
+<section class="blk wrap" id="s1">
+  <div class="eyebrow rv">कहानी की शुरुआत</div>
+  <h2 class="rv d1">तीन दिन, तीन सौ बच्चे, एक स्टॉपवॉच</h2>
+  <p class="lead rv d2">अरुण सर के सामने सबसे बड़ा सवाल था — "किसे चुनूँ?" जवाब था: "जिसे नाप सकूँ।"</p>
+
+  <div class="beat rv">पहले दिन उन्होंने सबको एक लाइन में खड़ा किया। किसी को 50 मीटर दौड़ाया, किसी को 600 मीटर, किसी की लंबाई-वज़न नापी, किसी को ज़मीन पर बैठकर आगे झुकने को कहा। कागज़ पर हर बच्चे के आगे एक <b>संख्या</b> लिखी जा रही थी।</div>
+
+  <div class="beat rv d1">दूसरे दिन <b>रवि</b> ने पूछा — "सर, मुझे क्यों नहीं चुना?" अरुण सर ने कागज़ दिखाया — "तुम्हारा 50 मीटर 7.4 सेकंड है, चुने गए लड़के का 6.8। मैंने तुम्हें ख़ारिज नहीं किया, मैंने <b>नापा</b>।" यही अंतर है अंदाज़े और मापन का।</div>
+
+  <div class="beat rv d2">तीसरे दिन <b>प्रिया</b> (लंबी दूरी) को सीढ़ी पर चढ़ाया गया — 5 मिनट, मिनट में 30 बार, फिर नाड़ी गिनी। <b>समीर</b> (बास्केटबॉल) का 8-फुट अप एंड गो टेस्ट हुआ। और शाम को अरुण सर <b>दादी जी</b> के पास भी पहुँचे — 68 साल की दादी के लिए अलग टेस्ट था, कुर्सी उठाने वाला।</div>
+
+  <div class="note rv d3"><b>अध्याय का सार:</b> परीक्षण (test) = मापने का साधन; मापन (measurement) = संख्या में परिणाम; मूल्यांकन (evaluation) = उस संख्या का मतलब निकालना। तीनों अलग-अलग हैं — और तीनों खेल चयन की नींव हैं।</div>
+</section>
+
+<section class="blk wrap" id="s2">
+  <div class="eyebrow rv">भाग 1 · तीन शब्द</div>
+  <h2 class="rv d1">परीक्षण, मापन और मूल्यांकन</h2>
+  <p class="lead rv d2">यही तीन शब्द बोर्ड में सबसे पहले पूछे जाते हैं — और यहीं सबसे ज़्यादा भ्रम होता है।</p>
+
+  <div class="tbl-wrap rv d1">
+    <table>
+      <thead><tr><th style="width:18%">शब्द</th><th style="width:34%">अर्थ</th><th>अरुण सर के मैदान से उदाहरण</th></tr></thead>
+      <tbody>
+        <tr><td><b>परीक्षण</b><br>Test</td><td>किसी गुण या क्षमता को मापने का <b>साधन या विधि</b>।</td><td>गति नापने के लिए 50 मीटर दौड़ कराना।</td></tr>
+        <tr><td><b>मापन</b><br>Measurement</td><td>परीक्षण से प्राप्त परिणाम को <b>संख्या में बदलना</b>।</td><td>रवि का समय 7.4 सेकंड, वज़न 48 किलो।</td></tr>
+        <tr><td><b>मूल्यांकन</b><br>Evaluation</td><td>उस संख्या का <b>मान या स्तर तय करना</b> — मानकों से तुलना करके।</td><td>"7.4 सेकंड औसत है, 6.8 उत्तम" — और टीम में चुनना।</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="grid g2">
+    <div class="card accent rv"><h3>खेलों में परीक्षण-मापन का महत्व</h3>
+      <ul>
+        <li>खिलाड़ी का वर्तमान फिटनेस स्तर जानना</li>
+        <li>प्रतिभा की पहचान व टीम चयन</li>
+        <li>प्रशिक्षण की प्रगति जाँचना</li>
+        <li>कमज़ोरी का पता लगाकर सुधारना</li>
+        <li>मानकों (norms) से तुलना करना</li>
+        <li>खिलाड़ी को प्रेरित करना</li>
+        <li>चोट के बाद फिटनेस जाँचना</li>
+      </ul>
+    </div>
+    <div class="card clay rv d1"><h3>अच्छे परीक्षण की खूबियाँ</h3>
+      <ul>
+        <li><b>वैधता (validity):</b> वही नापे जो नापना है</li>
+        <li><b>विश्वसनीयता (reliability):</b> हर बार लगभग वही परिणाम</li>
+        <li><b>वस्तुनिष्ठता (objectivity):</b> किसी भी व्यक्ति के मापने पर एक जैसा</li>
+        <li><b>मानक (norms):</b> तुलना के लिए तालिका</li>
+        <li>सरल, सुरक्षित व कम खर्चीला</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="blk wrap" id="s3">
+  <div class="eyebrow rv">भाग 2 · स्कूली बच्चों की फिटनेस</div>
+  <h2 class="rv d1">Khelo India फिटनेस टेस्ट</h2>
+  <p class="lead rv d2">अरुण सर ने पहले दिन यही बैटरी इस्तेमाल की — क्योंकि यह स्कूल के लिए बनी है, और इसमें ज़्यादा उपकरण नहीं लगते।</p>
+
+  <div class="tabs rv d2" role="tablist">
+    <button class="tab" role="tab" aria-selected="true" data-p="k1">5–8 वर्ष</button>
+    <button class="tab" role="tab" aria-selected="false" data-p="k2">9–18 वर्ष</button>
+  </div>
+
+  <div class="panel on" id="k1">
+    <div class="grid g3">
+      <div class="card accent"><span class="num">टेस्ट 01</span><h3>BMI</h3><p>लंबाई व वज़न से शरीर-संरचना। वज़न (किलो) ÷ लंबाई² (मीटर)। मोटापा व कम वज़न दोनों पकड़ में आते हैं।</p></div>
+      <div class="card leaf"><span class="num">टेस्ट 02</span><h3>फ्लेमिंगो बैलेंस</h3><p>एक पैर पर खड़े होकर संतुलन बनाए रखना; 60 सेकंड में गिरने की संख्या गिनी जाती है। <b>स्थैतिक संतुलन</b> नापता है।</p></div>
+      <div class="card gold"><span class="num">टेस्ट 03</span><h3>प्लेट टैपिंग</h3><p>दो प्लेटों पर बारी-बारी से हाथ मारना, तय समय में। <b>गति व हाथ-आँख समन्वय</b> नापता है।</p></div>
+    </div>
+  </div>
+
+  <div class="panel" id="k2">
+    <div class="grid g3">
+      <div class="card accent"><span class="num">टेस्ट 01</span><h3>BMI</h3><p>वज़न व लंबाई से शरीर-संरचना का अनुमान।</p></div>
+      <div class="card leaf"><span class="num">टेस्ट 02</span><h3>50 मीटर दौड़</h3><p><b>गति (speed)</b> नापती है — स्थिर खड़े होकर तेज़ दौड़।</p></div>
+      <div class="card gold"><span class="num">टेस्ट 03</span><h3>600 मीटर दौड़/चलना</h3><p><b>सहनशक्ति (endurance)</b> — दौड़ते-चलते पूरा करना।</p></div>
+      <div class="card accent"><span class="num">टेस्ट 04</span><h3>सिट एंड रीच</h3><p><b>लचीलापन</b> — बैठकर आगे झुककर दूरी नापना।</p></div>
+      <div class="card leaf"><span class="num">टेस्ट 05</span><h3>पार्शियल कर्ल-अप</h3><p><b>पेट की मांसपेशी की सहनशक्ति</b> — 30 सेकंड में सिट-अप।</p></div>
+      <div class="card gold"><span class="num">टेस्ट 06</span><h3>पुश-अप</h3><p><b>ऊपरी शरीर की शक्ति</b> — लड़कों के लिए पुश-अप, लड़कियों के लिए संशोधित (घुटने टेककर) पुश-अप।</p></div>
+    </div>
+  </div>
+
+  <div class="note rv d2"><b>परीक्षा में:</b> "Khelo India फिटनेस टेस्ट के छह आइटम लिखिए" — BMI, 50 मीटर, 600 मीटर, सिट एंड रीच, कर्ल-अप, पुश-अप। हर आइटम के आगे जो गुण नापा जाता है (गति/सहनशक्ति/लचीलापन/शक्ति) ज़रूर लिखें।</div>
+</section>
+
+<section class="blk wrap" id="s4">
+  <div class="eyebrow rv">भाग 3 · हृदय-फेफड़ों की क्षमता</div>
+  <h2 class="rv d1">हार्वर्ड स्टेप टेस्ट</h2>
+  <p class="lead rv d2">प्रिया को सीढ़ी पर चढ़ाया गया — यही हार्वर्ड स्टेप टेस्ट है। यह <b>व्यायाम के बाद नाड़ी कितनी जल्दी सामान्य होती है</b>, उससे हृदय की क्षमता नापता है।</p>
+
+  <div class="grid g2">
+    <div class="card accent rv"><h3>विधि</h3>
+      <ul>
+        <li><b>बेंच:</b> 20 इंच (लगभग 50.8 सेमी) ऊँची</li>
+        <li><b>गति:</b> मिनट में 30 बार चढ़ना-उतरना (हर 2 सेकंड में एक कदम)</li>
+        <li><b>समय:</b> अधिकतम 5 मिनट (थक जाएँ तो रुक जाएँ)</li>
+        <li>रुकने के बाद बैठ जाएँ</li>
+        <li><b>नाड़ी:</b> 1 से 1.5 मिनट के बीच गिनें</li>
+      </ul>
+    </div>
+    <div class="card leaf rv d1"><h3>फिटनेस इंडेक्स</h3>
+      <p style="font-family:var(--f-mono);font-size:15px;background:var(--bg2);padding:12px;border-radius:10px;margin-bottom:10px">FI = (व्यायाम का समय सेकंड में × 100) ÷ (5.5 × नाड़ी)</p>
+      <p><b>रेटिंग:</b> 90 से अधिक = उत्तम · 80–90 = बहुत अच्छा · 65–79 = अच्छा · 55–64 = कमज़ोर · 55 से कम = बहुत कमज़ोर</p>
+      <p style="margin-top:8px;color:var(--dim);font-size:14.5px">नाड़ी जितनी जल्दी सामान्य होगी, इंडेक्स उतना ऊँचा — यानी हृदय उतना फिट।</p>
+    </div>
+  </div>
+
+  <div class="calc rv d2">
+    <h3>चलिए, खुद इंडेक्स निकालिए</h3>
+    <p class="hint">प्रिया ने 300 सेकंड (5 मिनट) किया और नाड़ी 120 थी। आप अपने आँकड़े डालकर देखिए।</p>
+    <div class="row">
+      <div class="field"><label>समय (सेकंड)</label><input type="number" id="dur" value="300" min="30" max="300"></div>
+      <div class="field"><label>नाड़ी (1–1.5 मिनट)</label><input type="number" id="pulse" value="120" min="40" max="200"></div>
+      <button class="go" onclick="harvard()">इंडेक्स निकालो</button>
+    </div>
+    <div class="result" id="hres"></div>
+  </div>
+
+  <div class="note rv d3"><b>ध्यान दिएँ:</b> घुटने या हृदय की समस्या हो तो यह टेस्ट न करें; बेंच की ऊँचाई व गति हर बार एक जैसी रखें, वरना तुलना ग़लत होगी।</div>
+</section>
+
+<section class="blk wrap" id="s5">
+  <div class="eyebrow rv">भाग 4 · दो और टेस्ट</div>
+  <h2 class="rv d1">रॉकपोर्ट और BMR</h2>
+  <div class="grid g2">
+    <div class="card clay rv"><h3>रॉकपोर्ट वॉक टेस्ट</h3>
+      <p><b>क्या नापता है:</b> VO₂max (अधिकतम ऑक्सीजन लेने की क्षमता) का अनुमान।</p>
+      <p style="margin-top:8px"><b>विधि:</b> 1 मील (1.6 किमी) जितनी तेज़ चल सकें चलें; अंत में समय व हृदय गति नोट करें; वज़न, आयु व लिंग के साथ सूत्र में डालें।</p>
+      <p style="margin-top:8px"><b>किसके लिए:</b> वृद्ध, कम फिट व दौड़ न कर सकने वाले लोग — चलना सुरक्षित रहता है।</p>
+    </div>
+    <div class="card accent rv d1"><h3>BMR (बेसल मेटाबॉलिक रेट)</h3>
+      <p><b>क्या है:</b> पूर्ण विश्राम में शरीर को केवल जीवित रहने के लिए चाहिए ऊर्जा — साँस, हृदय, तापमान।</p>
+      <p style="margin-top:8px"><b>हैरिस-बेनेडिक्ट सूत्र:</b> पुरुष = 88.362 + (13.397 × वज़न किग्रा) + (4.799 × लंबाई सेमी) − (5.677 × आयु); महिला = 447.593 + (9.247 × वज़न) + (3.098 × लंबाई) − (4.330 × आयु)।</p>
+      <p style="margin-top:8px"><b>प्रभाव:</b> आयु, लिंग, शरीर का आकार, मांसपेशी की मात्रा, थायरॉइड, मौसम, आहार।</p>
+    </div>
+  </div>
+
+  <div class="calc rv d2">
+    <h3>BMI कैलकुलेटर</h3>
+    <p class="hint">Khelo India बैटरी का पहला आइटम — वज़न और लंबाई डालिए।</p>
+    <div class="row">
+      <div class="field"><label>वज़न (किलो)</label><input type="number" id="wt" value="48" min="15" max="150"></div>
+      <div class="field"><label>लंबाई (सेमी)</label><input type="number" id="ht" value="155" min="90" max="220"></div>
+      <button class="go" onclick="bmi()">BMI निकालो</button>
+    </div>
+    <div class="result" id="bres"></div>
+  </div>
+</section>
+
+<section class="blk wrap" id="s6">
+  <div class="eyebrow rv">भाग 5 · बड़ों के लिए</div>
+  <h2 class="rv d1">रिकली और जोन्स सीनियर सिटिज़न टेस्ट</h2>
+  <p class="lead rv d2">अरुण सर दादी जी के पास इसलिए गए क्योंकि 68 साल की दादी को 50 मीटर नहीं दौड़ाया जा सकता। उनके लिए छह अलग टेस्ट हैं — जो <b>रोज़मर्रा के काम</b> नापते हैं।</p>
+
+  <div class="grid g3">
+    <div class="card accent rv"><span class="num">टेस्ट 01</span><h3>चेयर स्टैंड</h3><p>30 सेकंड में बिना हाथ के कुर्सी से उठना-बैठना। <b>पैरों की शक्ति</b> नापता है।</p></div>
+    <div class="card leaf rv d1"><span class="num">टेस्ट 02</span><h3>आर्म कर्ल</h3><p>30 सेकंड में हल्का वज़न (महिला 5 पाउंड, पुरुष 8 पाउंड) कोहनी मोड़कर उठाना। <b>हाथों की शक्ति</b>।</p></div>
+    <div class="card gold rv d2"><span class="num">टेस्ट 03</span><h3>चेयर सिट एंड रीच</h3><p>कुर्सी पर बैठकर पैर सीधा करके आगे झुकना। <b>निचले शरीर का लचीलापन</b>।</p></div>
+    <div class="card accent rv"><span class="num">टेस्ट 04</span><h3>बैक स्क्रैच</h3><p>एक हाथ ऊपर से, दूसरा नीचे से पीठ पर मिलाना। <b>ऊपरी शरीर का लचीलापन</b>।</p></div>
+    <div class="card leaf rv d1"><span class="num">टेस्ट 05</span><h3>8-फुट अप एंड गो</h3><p>कुर्सी से उठकर 8 फुट दूर जाकर लौटना। <b>फुर्ती व गतिशील संतुलन</b> — गिरने का जोखिम बताता है।</p></div>
+    <div class="card gold rv d2"><span class="num">टेस्ट 06</span><h3>6-मिनट वॉक</h3><p>6 मिनट में जितनी दूरी चल सकें। <b>एरोबिक सहनशक्ति</b>।</p></div>
+  </div>
+</section>
+
+<section class="blk wrap" id="s7">
+  <div class="eyebrow rv">भाग 6 · और भी टेस्ट</div>
+  <h2 class="rv d1">जो पुराने पेपर में आते हैं</h2>
+  <p class="lead rv d2">कुछ टेस्ट आज भी UP बोर्ड और पुराने प्रश्नपत्रों में पूछे जाते हैं — इन्हें भी एक बार देख लीजिए।</p>
+
+  <div class="timeline">
+    <div class="tl rv"><h4>जॉनसन-मेथनी मोटर एजुकेबिलिटी टेस्ट</h4><p>नए कौशल जल्दी सीखने की क्षमता नापता है। चार आइटम — फ्रंट रोल, बैक रोल, जंपिंग हाफ टर्न, जंपिंग फुल टर्न। हर आइटम 0–10 अंक, कुल 40।</p></div>
+    <div class="tl rv d1"><h4>AAPHER यूथ फिटनेस टेस्ट</h4><p>छह आइटम — पुल-अप (लड़कियों के लिए फ्लेक्स्ड आर्म हैंग), सिट-अप, शटल रन, स्टैंडिंग लॉन्ग जंप, 50 गज दौड़, 600 गज दौड़।</p></div>
+    <div class="tl rv d2"><h4>बैरो तीन-आइटम टेस्ट</h4><p>सामान्य मोटर क्षमता — स्टैंडिंग ब्रॉड जंप (शक्ति), ज़िग-ज़ैग रन (फुर्ती), मेडिसिन बॉल पुट (शक्ति)।</p></div>
+    <div class="tl rv d3"><h4>क्रॉस-वेबर टेस्ट</h4><p>न्यूनतम मांसपेशीय फिटनेस के छह आइटम — पेट, कूल्हे व पीठ की मांसपेशियों की जाँच; पास/फेल के रूप में परिणाम।</p></div>
+    <div class="tl rv d4"><h4>सिट एंड रीच व शरीर-वसा</h4><p><b>सिट एंड रीच:</b> बॉक्स पर 10 इंच के निशान से आगे की दूरी = स्कोर। <b>वसा प्रतिशत (Slaughter–Lohman):</b> लड़के = 0.735 × (ट्राइसेप्स + पिंडली) + 1.0; लड़कियाँ = 0.610 × (ट्राइसेप्स + पिंडली) + 5.1।</p></div>
+  </div>
+</section>
+
+<section class="blk wrap" id="s8">
+  <div class="eyebrow rv">भाग 7 · परीक्षा कोना</div>
+  <h2 class="rv d1">10 लाइनें, जो हर साल काम आती हैं</h2>
+  <div class="tbl-wrap rv d1">
+    <table>
+      <thead><tr><th style="width:32%">बिंदु</th><th>उत्तर</th></tr></thead>
+      <tbody>
+        <tr><td>परीक्षण / मापन / मूल्यांकन</td><td>साधन / संख्या / संख्या का अर्थ व स्तर</td></tr>
+        <tr><td>Khelo India (9–18)</td><td>BMI, 50 मी, 600 मी, सिट एंड रीच, कर्ल-अप, पुश-अप</td></tr>
+        <tr><td>हार्वर्ड स्टेप टेस्ट</td><td>बेंच 20 इंच, 30 कदम/मिनट, 5 मिनट; FI = (समय × 100) ÷ (5.5 × नाड़ी)</td></tr>
+        <tr><td>FI रेटिंग</td><td>90+ उत्तम · 80–90 बहुत अच्छा · 65–79 अच्छा · 55–64 कमज़ोर · 55 से कम बहुत कमज़ोर</td></tr>
+        <tr><td>रॉकपोर्ट टेस्ट</td><td>1 मील चलकर VO₂max का अनुमान</td></tr>
+        <tr><td>BMR</td><td>विश्राम में आवश्यक ऊर्जा; हैरिस-बेनेडिक्ट सूत्र</td></tr>
+        <tr><td>रिकली-जोन्स</td><td>चेयर स्टैंड, आर्म कर्ल, चेयर सिट एंड रीच, बैक स्क्रैच, 8-फुट अप एंड गो, 6-मिनट वॉक</td></tr>
+        <tr><td>जॉनसन-मेथनी</td><td>मोटर एजुकेबिलिटी — 4 आइटम, कुल 40 अंक</td></tr>
+        <tr><td>बैरो टेस्ट</td><td>ब्रॉड जंप + ज़िग-ज़ैग रन + मेडिसिन बॉल पुट</td></tr>
+        <tr><td>सिट एंड रीच</td><td>लचीलापन; 10 इंच के निशान से आगे की दूरी</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="blk wrap" id="s9">
+  <div class="eyebrow rv">अभ्यास</div>
+  <h2 class="rv d1">आठ सवाल — खुद जाँचिए</h2>
+  <div class="quiz rv d2" id="quiz"></div>
+  <div id="scoreBox" style="margin-top:14px"></div>
+</section>
+
+<footer>
+  <p><b>कक्षा 12 शारीरिक शिक्षा · अध्याय 6 — खेलों में परीक्षण एवं मापन</b></p>
+  <p style="margin-top:6px">CBSE पाठ्यक्रम (इकाई 6) तथा प्रमुख पुस्तकों पर आधारित। कोई भी परीक्षण शुरू करने से पहले बच्चे की सेहत जाँच लें।</p>
+</footer>
+
+<script>
+const bar=document.getElementById('bar');
+addEventListener('scroll',()=>{const h=document.documentElement;bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+document.querySelectorAll('.tab').forEach(t=>{
+  t.addEventListener('click',()=>{
+    document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected','false'));
+    t.setAttribute('aria-selected','true');
+    document.querySelectorAll('.panel').forEach(p=>p.classList.remove('on'));
+    document.getElementById(t.dataset.p).classList.add('on');
+  });
+});
+
+function harvard(){
+  const d=Math.max(30,Math.min(300,+document.getElementById('dur').value||300));
+  const p=Math.max(40,Math.min(200,+document.getElementById('pulse').value||120));
+  const fi=(d*100)/(5.5*p);
+  let r;
+  if(fi>90)r='उत्तम (Excellent)';
+  else if(fi>=80)r='बहुत अच्छा (Very good)';
+  else if(fi>=65)r='अच्छा (Good)';
+  else if(fi>=55)r='कमज़ोर (Poor)';
+  else r='बहुत कमज़ोर (Very poor)';
+  const el=document.getElementById('hres');
+  el.innerHTML=`फिटनेस इंडेक्स = <b>${fi.toFixed(1)}</b><br>रेटिंग: ${r}<br><span style="opacity:.75">हिसाब: (${d} × 100) ÷ (5.5 × ${p}) = ${fi.toFixed(1)}</span>`;
+  el.classList.add('show');
+}
+function bmi(){
+  const w=Math.max(15,Math.min(150,+document.getElementById('wt').value||48));
+  const h=Math.max(90,Math.min(220,+document.getElementById('ht').value||155))/100;
+  const v=w/(h*h);
+  let r;
+  if(v<18.5)r='कम वज़न';
+  else if(v<25)r='सामान्य (स्वस्थ)';
+  else if(v<30)r='अधिक वज़न';
+  else r='मोटापा';
+  const el=document.getElementById('bres');
+  el.innerHTML=`BMI = <b>${v.toFixed(1)}</b><br>श्रेणी: ${r}<br><span style="opacity:.75">हिसाब: ${w} ÷ (${h.toFixed(2)})² = ${v.toFixed(1)}</span>`;
+  el.classList.add('show');
+}
+harvard();bmi();
+
+const QS=[
+ {q:'परीक्षण, मापन व मूल्यांकन में सही क्रम क्या है?',o:['मापन → परीक्षण → मूल्यांकन','परीक्षण → मापन → मूल्यांकन','मूल्यांकन → मापन → परीक्षण','तीनों एक ही हैं'],a:1,e:'पहले परीक्षण (साधन), फिर मापन (संख्या), फिर मूल्यांकन (अर्थ)।'},
+ {q:'Khelo India बैटरी में 50 मीटर दौड़ क्या नापती है?',o:['सहनशक्ति','गति','लचीलापन','शक्ति'],a:1,e:'50 मीटर दौड़ गति (speed) नापती है; 600 मीटर सहनशक्ति।'},
+ {q:'हार्वर्ड स्टेप टेस्ट में बेंच की ऊँचाई कितनी होती है?',o:['15 इंच','18 इंच','20 इंच','24 इंच'],a:2,e:'20 इंच (लगभग 50.8 सेमी), गति 30 कदम प्रति मिनट।'},
+ {q:'FI = 300 सेकंड, नाड़ी 100 हो तो इंडेक्स कितना?',o:['45.5','54.5','60','72'],a:1,e:'(300 × 100) ÷ (5.5 × 100) = 30000 ÷ 550 = 54.5 (कमज़ोर)।'},
+ {q:'फ्लेमिंगो बैलेंस टेस्ट क्या नापता है?',o:['गति','स्थैतिक संतुलन','शक्ति','लचीलापन'],a:1,e:'एक पैर पर खड़े रहकर स्थैतिक संतुलन नापा जाता है।'},
+ {q:'रिकली-जोन्स टेस्ट किनके लिए है?',o:['बच्चों के लिए','वरिष्ठ नागरिकों के लिए','खिलाड़ियों के लिए','केवल महिलाओं के लिए'],a:1,e:'यह 60 वर्ष से अधिक आयु के लोगों की कार्यात्मक फिटनेस नापता है।'},
+ {q:'BMR का अर्थ क्या है?',o:['विश्राम में आवश्यक ऊर्जा','व्यायाम के समय ऊर्जा','भोजन की कैलोरी','अधिकतम हृदय गति'],a:0,e:'बेसल मेटाबॉलिक रेट — पूर्ण विश्राम में शरीर की मूल ऊर्जा आवश्यकता।'},
+ {q:'जॉनसन-मेथनी टेस्ट में कुल अंक कितने होते हैं?',o:['20','30','40','50'],a:2,e:'चार आइटम, हर एक 0–10 अंक — कुल 40।'}
+];
+let done=0,right=0;
+const qb=document.getElementById('quiz');
+QS.forEach((item,qi)=>{
+  const d=document.createElement('div');d.className='q';
+  d.innerHTML=`<p class="qt">${qi+1}. ${item.q}</p>`;
+  item.o.forEach((op,oi)=>{
+    const b=document.createElement('button');b.className='opt';b.textContent=op;
+    b.onclick=()=>{
+      if(d.dataset.ans)return;
+      d.dataset.ans='1';done++;
+      if(oi===item.a){b.classList.add('right');right++;}
+      else{b.classList.add('wrong');d.querySelectorAll('.opt')[item.a].classList.add('right');}
+      const f=d.querySelector('.fb');f.textContent='✓ '+item.e;f.classList.add('show');
+      document.getElementById('scoreBox').innerHTML=`<div class="score">स्कोर: ${right} / ${done} सही</div>`;
+      if(done===QS.length){
+        document.getElementById('scoreBox').innerHTML=`<div class="score">आपका स्कोर: ${right} / ${QS.length} — ${right>=7?'बहुत बढ़िया! अध्याय तैयार है।':right>=5?'अच्छा! सूत्र दोहरा लीजिए।':'भाग 3 व 6 फिर पढ़िए, फिर दोबारा कोशिश कीजिए।'}</div>`;
+      }
+    };
+    d.appendChild(b);
+  });
+  const f=document.createElement('div');f.className='fb';d.appendChild(f);
+  qb.appendChild(d);
+});
+</script>
+</body>
+</html>
