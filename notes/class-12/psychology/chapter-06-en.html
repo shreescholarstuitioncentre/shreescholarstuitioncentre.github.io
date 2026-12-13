@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 6 · Attitude and Social Cognition — Animated Notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f8fb;
+  --surface:#ffffff;
+  --surface-2:#eceff6;
+  --ink:#151d2b;
+  --ink-dim:#5c6675;
+  --line:rgba(21,29,43,.10);
+  --line-strong:rgba(21,29,43,.20);
+  --navy:#1f3a5f;
+  --navy-dim:rgba(31,58,95,.09);
+  --saffron:#c07a1e;
+  --saffron-dim:rgba(192,122,30,.13);
+  --brick:#a33a2b;
+  --brick-dim:rgba(163,58,43,.10);
+  --teal:#14625c;
+  --teal-dim:rgba(20,98,92,.10);
+  --serif:'Instrument Serif',Georgia,'Times New Roman',serif;
+  --sans:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,Consolas,monospace;
+  --shadow:0 1px 2px rgba(21,29,43,.05),0 8px 24px -12px rgba(21,29,43,.20);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);
+  font-size:16.5px;line-height:1.65;overflow-wrap:break-word;
+  background-image:
+    radial-gradient(ellipse 900px 520px at 6% -8%,rgba(31,58,95,.08),transparent 60%),
+    radial-gradient(ellipse 800px 500px at 96% 0%,rgba(192,122,30,.09),transparent 62%);
+  background-attachment:fixed;
+}
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--navy),var(--saffron),var(--brick));z-index:200;transition:width .12s linear}
+.shell{display:grid;grid-template-columns:240px minmax(0,1fr);max-width:1240px;margin:0 auto}
+.side{position:sticky;top:0;height:100vh;padding:34px 16px 34px 24px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:18px}
+.side__brand{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-dim)}
+.side__title{font-family:var(--serif);font-size:21px;line-height:1.2;margin:0;font-weight:400}
+.side nav{display:flex;flex-direction:column;gap:2px;overflow:auto}
+.side nav a{font-size:13px;color:var(--ink-dim);text-decoration:none;padding:6px 9px;border-radius:6px;border-left:2px solid transparent;transition:background .15s,color .15s,border-color .15s}
+.side nav a:hover{background:var(--surface-2);color:var(--ink)}
+.side nav a.active{background:var(--navy-dim);color:var(--navy);border-left-color:var(--navy);font-weight:500}
+.side__foot{margin-top:auto;font-size:11.5px;color:var(--ink-dim);line-height:1.5}
+main{min-width:0;padding:0 40px 90px}
+@media(max-width:980px){
+  .shell{grid-template-columns:1fr}
+  .side{position:static;height:auto;border-right:none;border-bottom:1px solid var(--line);padding:18px 18px 10px}
+  .side nav{flex-direction:row;overflow-x:auto;gap:6px;padding-bottom:8px}
+  .side nav a{white-space:nowrap;border-left:none;border-bottom:2px solid transparent}
+  .side nav a.active{border-left:none;border-bottom-color:var(--navy)}
+  .side__foot{display:none}
+  main{padding:0 18px 70px}
+}
+.hero{padding:62px 0 38px;border-bottom:1px solid var(--line)}
+.kicker{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--saffron);display:flex;align-items:center;gap:10px}
+.kicker::before{content:'';width:26px;height:1px;background:var(--saffron)}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(38px,6vw,66px);line-height:1.03;letter-spacing:-.5px;margin:16px 0 10px}
+h1 em{font-style:italic;color:var(--navy)}
+.hero__sub{font-size:18px;color:var(--ink-dim);max-width:56ch;margin:0 0 22px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;padding:4px 9px;border-radius:4px;background:var(--surface);border:1px solid var(--line-strong);color:var(--ink-dim)}
+.chip--hot{background:var(--saffron-dim);border-color:rgba(192,122,30,.32);color:var(--saffron)}
+.scroll-cue{margin-top:32px;font-family:var(--mono);font-size:10.5px;color:var(--ink-dim);letter-spacing:.14em;text-transform:uppercase;display:flex;align-items:center;gap:8px}
+.scroll-cue span{display:inline-block;animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+.story{margin:44px 0;padding:26px 28px;background:linear-gradient(180deg,#ffffff,#eef2f9);border:1px solid rgba(31,58,95,.16);border-radius:14px;box-shadow:var(--shadow)}
+.story__label{font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--navy);margin-bottom:14px}
+.story h3{font-family:var(--serif);font-size:26px;font-weight:400;margin:0 0 12px}
+.beat{display:grid;grid-template-columns:38px minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px dashed rgba(31,58,95,.18)}
+.beat:first-of-type{border-top:none}
+.beat__n{font-family:var(--mono);font-size:11px;color:var(--navy);padding-top:3px}
+.beat p{margin:0;font-size:15.5px}
+.beat q{font-family:var(--serif);font-style:italic;font-size:18px;color:var(--brick);quotes:'“' '”'}
+section.gal{padding:52px 0 10px;border-bottom:1px solid var(--line)}
+section.gal:last-of-type{border-bottom:none}
+.gal__head{display:flex;align-items:baseline;gap:14px;margin-bottom:6px;flex-wrap:wrap}
+.gal__num{font-family:var(--mono);font-size:11px;color:var(--surface);background:var(--ink);padding:3px 7px;border-radius:3px;letter-spacing:.1em}
+.gal__label{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--teal)}
+h2{font-family:var(--serif);font-weight:400;font-size:clamp(28px,3.6vw,40px);line-height:1.1;margin:8px 0 14px;letter-spacing:-.3px}
+.lede{font-size:17.5px;color:var(--ink-dim);max-width:66ch;margin:0 0 26px}
+h3.sub{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-dim);margin:34px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(208px,1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 20px;min-width:0}
+.card--accent{border-left:3px solid var(--brick)}
+.card--sage{border-left:3px solid var(--teal)}
+.card--blue{border-left:3px solid var(--navy)}
+.card--amber{border-left:3px solid var(--saffron)}
+.card__label{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-dim);margin-bottom:8px;display:flex;align-items:center;gap:7px}
+.card__label::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}
+.card h4{margin:0 0 8px;font-size:16.5px;font-weight:700;line-height:1.3}
+.card p{margin:0 0 8px;font-size:14.5px;color:var(--ink-dim)}
+.card p:last-child{margin-bottom:0}
+.card ul{margin:6px 0 0;padding-left:18px;font-size:14.5px;color:var(--ink-dim)}
+.card li{margin-bottom:5px}
+.card strong{color:var(--ink)}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface);margin:18px 0}
+table{width:100%;border-collapse:collapse;font-size:14px}
+thead th{background:var(--surface-2);font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-dim);text-align:left;padding:10px 14px;border-bottom:1px solid var(--line-strong);white-space:nowrap}
+td{padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:nth-child(even){background:rgba(21,29,43,.022)}
+td strong{color:var(--ink)}
+.tnum{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+details.th{border:1px solid var(--line);border-radius:10px;background:var(--surface);margin-bottom:10px;overflow:hidden}
+details.th summary{list-style:none;cursor:pointer;padding:15px 18px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;transition:background .15s}
+details.th summary::-webkit-details-marker{display:none}
+details.th summary:hover{background:var(--surface-2)}
+details.th .th__n{font-family:var(--mono);font-size:11px;color:var(--brick);background:var(--brick-dim);padding:3px 7px;border-radius:3px}
+details.th .th__t{font-weight:700;font-size:15.5px}
+details.th .th__t small{display:block;font-weight:400;font-size:12.5px;color:var(--ink-dim);margin-top:2px}
+details.th .th__x{font-family:var(--mono);font-size:14px;color:var(--ink-dim);transition:transform .2s}
+details.th[open] .th__x{transform:rotate(45deg)}
+details.th .th__b{padding:0 18px 18px;font-size:14.5px;color:var(--ink-dim);border-top:1px solid var(--line)}
+details.th .th__b p{margin:12px 0 0}
+details.th .th__b ul{margin:8px 0 0;padding-left:18px}
+details.th .th__b li{margin-bottom:5px}
+.exam{margin-top:12px;font-size:13px;padding:9px 12px;border-radius:7px;background:var(--teal-dim);color:#0b403c;border-left:2px solid var(--teal)}
+/* ABC attitude */
+.abc{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:18px 0}
+.abc__b{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;min-width:0}
+.abc__k{font-family:var(--mono);font-size:22px;color:var(--saffron);line-height:1;margin-bottom:6px}
+.abc__t{font-weight:700;font-size:14.5px;margin-bottom:4px}
+.abc__p{font-size:13.5px;color:var(--ink-dim);margin:0}
+/* triad */
+.triad{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 20px 6px;margin:20px 0}
+.triad svg{width:100%;height:auto;display:block;max-width:520px;margin:0 auto}
+.triad text{font-family:'JetBrains Mono',monospace;font-size:12px;fill:#5c6675}
+.triad text.b{fill:#151d2b;font-weight:600;font-size:13px}
+.steps{counter-reset:s;list-style:none;padding:0;margin:18px 0}
+.steps li{counter-increment:s;position:relative;padding:10px 0 10px 42px;border-bottom:1px solid var(--line);font-size:14.5px;color:var(--ink-dim)}
+.steps li:last-child{border-bottom:none}
+.steps li::before{content:counter(s);position:absolute;left:0;top:9px;width:24px;height:24px;border-radius:50%;background:var(--navy-dim);color:var(--navy);font-family:var(--mono);font-size:12px;display:flex;align-items:center;justify-content:center}
+.steps strong{color:var(--ink)}
+.tl{position:relative;margin:24px 0 8px;padding-left:26px}
+.tl::before{content:'';position:absolute;left:7px;top:6px;bottom:6px;width:1px;background:var(--line-strong)}
+.tl__i{position:relative;padding:0 0 20px}
+.tl__i::before{content:'';position:absolute;left:-24px;top:7px;width:9px;height:9px;border-radius:50%;background:var(--bg);border:2px solid var(--saffron)}
+.tl__d{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--saffron);margin-bottom:3px}
+.tl__t{font-weight:700;font-size:15px;margin-bottom:3px}
+.tl__p{font-size:14.5px;color:var(--ink-dim);margin:0}
+.callout{border-left:3px solid var(--saffron);background:var(--saffron-dim);border-radius:0 8px 8px 0;padding:14px 18px;margin:20px 0;font-size:14.5px}
+.callout--sage{border-color:var(--teal);background:var(--teal-dim)}
+.callout--blue{border-color:var(--navy);background:var(--navy-dim)}
+.callout__t{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:6px;font-weight:600}
+.callout p{margin:0 0 6px}
+.callout p:last-child{margin:0}
+.mn{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.mn__x{background:var(--surface);border:1px solid var(--line-strong);border-radius:8px;padding:10px 14px;font-size:14px;flex:1 1 150px;min-width:0}
+.mn__x b{display:block;font-family:var(--mono);font-size:16px;color:var(--brick);letter-spacing:.06em;margin-bottom:2px}
+.rev{counter-reset:r;list-style:none;padding:0;margin:18px 0}
+.rev li{counter-increment:r;position:relative;padding:10px 0 10px 44px;border-bottom:1px solid var(--line);font-size:15px}
+.rev li:last-child{border-bottom:none}
+.rev li::before{content:counter(r,decimal-leading-zero);position:absolute;left:0;top:10px;font-family:var(--mono);font-size:11px;color:var(--brick);background:var(--brick-dim);padding:2px 6px;border-radius:3px}
+.rv{opacity:0;transform:translateY(16px);transition:opacity .6s cubic-bezier(.2,.7,.2,1),transform .6s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .rv{opacity:1;transform:none}
+}
+footer{padding:40px 0 0;font-size:13px;color:var(--ink-dim);border-top:1px solid var(--line);margin-top:20px}
+footer p{margin:0 0 8px}
+footer b{color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="progress" id="prog"></div>
+
+<div class="shell">
+<aside class="side">
+  <div>
+    <div class="side__brand">Class 12 · Psychology</div>
+    <h2 class="side__title">Chapter 6<br>Attitude and<br>Social Cognition</h2>
+  </div>
+  <nav id="nav">
+    <a href="#story">The story</a>
+    <a href="#g1">1 · Social cognition &amp; attribution</a>
+    <a href="#g2">2 · Impressions &amp; biases</a>
+    <a href="#g3">3 · What is an attitude?</a>
+    <a href="#g4">4 · How attitudes form</a>
+    <a href="#g5">5 · How attitudes change</a>
+    <a href="#g6">6 · Prejudice</a>
+    <a href="#g7">7 · Helping &amp; media</a>
+    <a href="#rev">Revision &amp; tips</a>
+  </nav>
+  <div class="side__foot">NCERT Class XII · Psychology (037)<br>Notes written for board answers</div>
+</aside>
+
+<main>
+
+<header class="hero">
+  <div class="kicker">Chapter 06 · Animated notes</div>
+  <h1>How we read<br><em>other people</em></h1>
+  <p class="hero__sub">A story-led walk through <b>Attitude and Social Cognition</b> — how we explain behaviour, why first impressions stick, what an attitude is made of, how it changes, and how prejudice and helping behaviour work.</p>
+  <div class="chips">
+    <span class="chip chip--hot">Board weightage ≈ 8–10 marks</span>
+    <span class="chip">A-B-C model</span>
+    <span class="chip">Attitude change</span>
+    <span class="chip">Prejudice</span>
+    <span class="chip">Bystander effect</span>
+  </div>
+  <div class="scroll-cue"><span>↓</span> scroll to begin</div>
+</header>
+
+<section class="story rv" id="story">
+  <div class="story__label">The story that holds this chapter together</div>
+  <h3>Aman's new colony</h3>
+  <div class="beat"><div class="beat__n">01</div><p>Aman's family moves to a new colony. His uncle says, <q>Don't make friends with people from that lane — they are all dishonest.</q> Aman has never met a single one of them.</p></div>
+  <div class="beat"><div class="beat__n">02</div><p>At school a teacher runs a cleanliness drive. She does not lecture. She takes the students to the lane, has them work beside the residents, and lets them talk. Six weeks later the uncle's sentence sounds strange even to Aman.</p></div>
+  <div class="beat"><div class="beat__n">03</div><p>That is this whole chapter in miniature: how an attitude forms without evidence, how it can change, and what social cognition has to do with both.</p></div>
+</section>
+
+<section class="gal rv" id="g1">
+  <div class="gal__head"><span class="gal__num">ROOM 01</span><span class="gal__label">The reading room</span></div>
+  <h2>Social cognition — how we make sense of people</h2>
+  <p class="lede">Social cognition is the way we perceive, interpret, remember and use information about other people. Unlike perceiving a stone, it involves <b>inference</b> about intentions, motives and character.</p>
+
+  <h3 class="sub">Attribution — explaining why people behave as they do</h3>
+  <div class="grid g2">
+    <div class="card card--blue rv"><div class="card__label">Type 1</div><h4>Internal (dispositional)</h4><p>The cause lies inside the person — ability, effort, personality, motives. “She failed because she is lazy.”</p></div>
+    <div class="card card--sage rv"><div class="card__label">Type 2</div><h4>External (situational)</h4><p>The cause lies outside — task difficulty, luck, other people, circumstances. “She failed because the paper was unfair.”</p></div>
+  </div>
+
+  <details class="th rv"><summary><span class="th__n">01</span><span class="th__t">Kelley's covariation model <small>three kinds of information</small></span><span class="th__x">+</span></summary>
+    <div class="th__b">
+      <ul>
+        <li><b>Consensus</b> — do other people behave the same way towards this stimulus?</li>
+        <li><b>Consistency</b> — does this person behave the same way towards it over time?</li>
+        <li><b>Distinctiveness</b> — does he behave this way only towards this stimulus, or towards many?</li>
+      </ul>
+      <p><b>High consensus + high distinctiveness</b> → external cause (“everyone finds her boring, and he finds only her boring”).<br/>
+      <b>Low consensus + low distinctiveness</b> → internal cause (“only he finds her boring, and he finds everyone boring”).</p>
+    </div>
+  </details>
+
+  <h3 class="sub">Three biases that distort attribution</h3>
+  <div class="grid g3">
+    <div class="card card--accent rv"><div class="card__label">1</div><h4>Fundamental attribution error</h4><p>For others, we overestimate disposition and underestimate situation — “he is late, so he is careless”, ignoring the bus strike. It is weaker in collectivistic cultures.</p></div>
+    <div class="card card--accent rv"><div class="card__label">2</div><h4>Actor–observer effect</h4><p>We explain our own behaviour by the situation and others' by their character — “I was late because of traffic; she was late because she is careless.”</p></div>
+    <div class="card card--accent rv"><div class="card__label">3</div><h4>Self-serving bias</h4><p>Success is ours, failure is the world's — protecting self-esteem. Commoner in individualistic cultures.</p></div>
+  </div>
+</section>
+
+<section class="gal rv" id="g2">
+  <div class="gal__head"><span class="gal__num">ROOM 02</span><span class="gal__label">The first-look room</span></div>
+  <h2>Impression formation — the first ten seconds</h2>
+  <p class="lede">We build a picture of a person from scraps of information, and the picture then resists correction. Four biases do most of the work.</p>
+
+  <div class="grid g2">
+    <div class="card rv"><div class="card__label">1</div><h4>Primacy effect</h4><p>What we hear first weighs most, because it creates the frame for everything after. “Intelligent, hard-working, impulsive” sounds different from “impulsive, hard-working, intelligent”.</p></div>
+    <div class="card rv"><div class="card__label">2</div><h4>Recency effect</h4><p>The latest information dominates — especially after a time gap, or when the person is motivated to judge carefully.</p></div>
+    <div class="card rv"><div class="card__label">3</div><h4>Halo effect</h4><p>One good quality spreads to unrelated ones. A well-dressed candidate is judged more intelligent and honest; the reverse is the horn effect.</p></div>
+    <div class="card rv"><div class="card__label">4</div><h4>Central traits</h4><p>Some traits — “warm”, “cold” — change the whole impression far more than others such as “polite”.</p></div>
+  </div>
+
+  <div class="callout callout--blue rv"><div class="callout__t">Schemas and stereotypes</div><p>A <b>schema</b> is organised knowledge about a category of people, used to interpret new information quickly. A <b>stereotype</b> is a rigid, over-generalised schema about a group — the cognitive component of prejudice. Schemas are efficient; stereotypes are efficient <i>and</i> unjust.</p></div>
+</section>
+
+<section class="gal rv" id="g3">
+  <div class="gal__head"><span class="gal__num">ROOM 03</span><span class="gal__label">The attitude room</span></div>
+  <h2>What exactly is an attitude?</h2>
+  <p class="lede">An attitude is a <b>learned tendency to evaluate</b> a person, object or issue in a favourable or unfavourable way, and to act accordingly. It is not observable directly — it is inferred from what a person says, feels and does.</p>
+
+  <h3 class="sub">The A-B-C model</h3>
+  <div class="abc rv">
+    <div class="abc__b"><div class="abc__k">A</div><div class="abc__t">Affective</div><p class="abc__p">The feeling — “I dislike smoking.”</p></div>
+    <div class="abc__b"><div class="abc__k">B</div><div class="abc__t">Behavioural</div><p class="abc__p">The action tendency — “I avoid smokers.”</p></div>
+    <div class="abc__b"><div class="abc__k">C</div><div class="abc__t">Cognitive</div><p class="abc__p">The belief — “Smoking causes cancer.”</p></div>
+  </div>
+
+  <h3 class="sub">Features that distinguish one attitude from another</h3>
+  <div class="tw rv">
+    <table>
+      <thead><tr><th>Feature</th><th>What it means</th><th>Example</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Valence</strong></td><td>Positive or negative direction</td><td>For or against a policy</td></tr>
+        <tr><td><strong>Intensity</strong></td><td>Mild preference to strong commitment</td><td>“I prefer” vs “I would fight for”</td></tr>
+        <tr><td><strong>Complexity (multiplexity)</strong></td><td>How many member attitudes sit inside a broad one</td><td>Attitude against injustice contains caste, gender, labour</td></tr>
+        <tr><td><strong>Centrality</strong></td><td>Importance within the whole system; central attitudes resist change</td><td>Attitude to honesty</td></tr>
+        <tr><td><strong>Consistency</strong></td><td>Whether components and behaviour agree</td><td>LaPiere's study showed they may not</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="gal rv" id="g4">
+  <div class="gal__head"><span class="gal__num">ROOM 04</span><span class="gal__label">The learning room</span></div>
+  <h2>How attitudes are formed</h2>
+  <p class="lede">No one is born with an attitude towards a community, a subject or a brand. Attitudes are learned — and that is exactly why they can be unlearned.</p>
+
+  <div class="grid g2">
+    <div class="card card--sage rv"><div class="card__label">1</div><h4>Learning</h4><p><b>Classical conditioning</b> attaches a feeling to an object (a child frightened by a dog learns to fear dogs). <b>Instrumental conditioning</b> rewards some expressions and punishes others. <b>Observational learning</b> copies parents, teachers, peers and the media.</p></div>
+    <div class="card card--sage rv"><div class="card__label">2</div><h4>Socialisation</h4><p>Family and school supply the earliest and most emotionally charged attitudes — religion, caste, gender, achievement. The school adds attitudes to authority, competition and out-groups through its rules, textbooks and peer culture.</p></div>
+    <div class="card card--sage rv"><div class="card__label">3</div><h4>Reference groups</h4><p>We adopt the norms of groups we identify with, even without membership. Conformity to the group can produce an attitude against personal preference.</p></div>
+    <div class="card card--sage rv"><div class="card__label">4</div><h4>Personal experience and media</h4><p>Direct contact shapes attitudes most durably — favourable contact reduces prejudice. The media supply information, models and frames, usually mediated by opinion leaders (the <b>two-step flow</b>).</p></div>
+  </div>
+  <div class="callout callout--sage rv"><div class="callout__t">Mohsin's two-step concept</div><p>Change first occurs in the <b>source</b>; the <b>target</b> then identifies with the source. The same person can be both the one influenced and the one who influences others — which is how a village health worker changes a whole village.</p></div>
+</section>
+
+<section class="gal rv" id="g5">
+  <div class="gal__head"><span class="gal__num">ROOM 05</span><span class="gal__label">The change room</span></div>
+  <h2>How attitudes change</h2>
+  <p class="lede">Change may be <b>congruent</b> (same direction — positive becomes more positive) or <b>incongruent</b> (opposite direction). Three mechanisms explain it.</p>
+
+  <details class="th rv"><summary><span class="th__n">01</span><span class="th__t">Persuasive communication <small>source, message, audience, channel</small></span><span class="th__x">+</span></summary>
+    <div class="th__b">
+      <ul>
+        <li><b>Source</b> — credibility (expertise + trustworthiness) matters most when the audience is involved; attractiveness and similarity matter more when it is not.</li>
+        <li><b>Message</b> — clear, organised, one-sided or two-sided (two-sided works better with educated or initially opposed audiences), mild fear appeal paired with a remedy, repetition without boredom.</li>
+        <li><b>Audience</b> — age, education, self-esteem (moderate is most persuadable), prior attitude, involvement.</li>
+        <li><b>Channel</b> — face-to-face by a trusted person beats mass media for personal change; mass media creates awareness faster.</li>
+      </ul>
+    </div>
+  </details>
+
+  <details class="th rv"><summary><span class="th__n">02</span><span class="th__t">Cognitive dissonance <small>Festinger</small></span><span class="th__x">+</span></summary>
+    <div class="th__b">
+      <p>When two cognitions clash — or behaviour contradicts attitude — the person feels uncomfortable tension and is motivated to reduce it. Three routes: change the attitude, change the behaviour, or add a justifying belief.</p>
+      <p><b>Classic study:</b> people paid only one dollar to describe a boring task as interesting later rated it more interesting than those paid twenty — the small payment could not justify the lie, so the attitude changed.</p>
+    </div>
+  </details>
+
+  <details class="th rv"><summary><span class="th__n">03</span><span class="th__t">Balance theory <small>Heider · P-O-X</small></span><span class="th__x">+</span></summary>
+    <div class="th__b">
+      <p>Three elements: a person <b>P</b>, another person <b>O</b>, and an object or third person <b>X</b>. Each relation is positive or negative.</p>
+      <ul>
+        <li><b>Balanced</b> — all three positive, OR two negative and one positive.</li>
+        <li><b>Imbalanced</b> — all three negative, OR two positive and one negative.</li>
+      </ul>
+      <p>Imbalance creates pressure to change the weakest relation — change your attitude to X, persuade O, or come to dislike O.</p>
+    </div>
+  </details>
+
+  <div class="triad rv">
+    <svg viewBox="0 0 460 250" role="img" aria-label="Heider's P-O-X triad">
+      <circle cx="230" cy="46" r="26" fill="#eceff6" stroke="#1f3a5f" stroke-width="1.6"/>
+      <text x="230" y="51" text-anchor="middle" class="b">P</text>
+      <circle cx="106" cy="196" r="26" fill="#eceff6" stroke="#1f3a5f" stroke-width="1.6"/>
+      <text x="106" y="201" text-anchor="middle" class="b">O</text>
+      <circle cx="354" cy="196" r="26" fill="#eceff6" stroke="#1f3a5f" stroke-width="1.6"/>
+      <text x="354" y="201" text-anchor="middle" class="b">X</text>
+      <line x1="214" y1="68" x2="122" y2="176" stroke="#14625c" stroke-width="1.6"/>
+      <line x1="246" y1="68" x2="338" y2="176" stroke="#c07a1e" stroke-width="1.6"/>
+      <line x1="132" y1="196" x2="328" y2="196" stroke="#a33a2b" stroke-width="1.6"/>
+      <text x="140" y="112" class="b">likes</text>
+      <text x="286" y="112" class="b">likes</text>
+      <text x="196" y="188" class="b">dislikes</text>
+      <text x="30" y="235" style="font-size:10.5px">two positive + one negative = imbalanced</text>
+    </svg>
+  </div>
+
+  <h3 class="sub">Attitude and behaviour — the LaPiere study</h3>
+  <p class="lede">LaPiere travelled with a Chinese couple in the 1930s: almost every hotel and restaurant served them. Six months later, over ninety per cent of the same places refused Chinese guests by letter. Attitude and behaviour diverged.</p>
+  <div class="callout callout--blue rv"><div class="callout__t">When consistency is high</div><p>When the attitude is <b>strong and central</b>, when the person is <b>aware</b> of it while acting, when <b>external pressure</b> is low, when the behaviour is <b>freely chosen</b>, when attitude and behaviour are measured at the <b>same level of specificity</b>, and when the behaviour has <b>positive consequences</b>.</p></div>
+</section>
+
+<section class="gal rv" id="g6">
+  <div class="gal__head"><span class="gal__num">ROOM 06</span><span class="gal__label">The prejudice room</span></div>
+  <h2>Prejudice and discrimination</h2>
+  <p class="lede"><b>Prejudice</b> is a negative attitude towards a group based on faulty generalisation; <b>discrimination</b> is the behaviour that treats its members unequally. Prejudice is the feeling, discrimination the act.</p>
+
+  <h3 class="sub">Five sources</h3>
+  <div class="grid g3">
+    <div class="card card--accent rv"><div class="card__label">1</div><h4>Learning</h4><p>Family, peers, textbooks and media teach and reward prejudiced beliefs; conformity keeps them alive.</p></div>
+    <div class="card card--accent rv"><div class="card__label">2</div><h4>In-group bias</h4><p>Favouring “us” and devaluing “them” protects social identity and self-esteem.</p></div>
+    <div class="card card--accent rv"><div class="card__label">3</div><h4>Scapegoating</h4><p>Frustration is displaced onto a weak, available group, which is blamed for problems it did not cause.</p></div>
+    <div class="card card--accent rv"><div class="card__label">4</div><h4>Realistic conflict</h4><p>Competition for scarce jobs, land, water or power breeds hostility — Sherif's Robbers' Cave studies.</p></div>
+    <div class="card card--accent rv"><div class="card__label">5</div><h4>Self-fulfilling prophecy</h4><p>Expectations produce the very behaviour that seems to justify the stereotype.</p></div>
+  </div>
+
+  <h3 class="sub">How prejudice is reduced</h3>
+  <ol class="steps rv">
+    <li><strong>Intergroup contact under good conditions</strong> — equal status, common goals, cooperative tasks and institutional support. Contact alone is not enough.</li>
+    <li><strong>Superordinate goals</strong> — a shared goal neither group can achieve alone.</li>
+    <li><strong>Cooperative learning</strong> — jigsaw classrooms where each pupil holds part of what the group needs.</li>
+    <li><strong>Cognitive interventions</strong> — making people aware of their own biases and of the gap between their values and behaviour.</li>
+    <li><strong>Accurate information and education</strong> — correcting false stereotypes, though information alone is weak.</li>
+    <li><strong>Legislation and norms</strong> — laws and public disapproval raise the cost of discrimination.</li>
+    <li><strong>Media portrayals</strong> — realistic and varied images instead of one-dimensional ones.</li>
+  </ol>
+</section>
+
+<section class="gal rv" id="g7">
+  <div class="gal__head"><span class="gal__num">ROOM 07</span><span class="gal__label">The helping room</span></div>
+  <h2>Pro-social behaviour and the media</h2>
+  <p class="lede"><b>Pro-social behaviour</b> is any act that benefits others — helping, sharing, cooperating, comforting. <b>Altruism</b> is the special case where nothing is expected in return.</p>
+
+  <div class="grid g2">
+    <div class="card card--sage rv"><div class="card__label">The puzzle</div><h4>Bystander effect</h4>
+      <p>The more people present, the less likely any one of them helps. Two mechanisms: <b>diffusion of responsibility</b> (someone else will act) and <b>pluralistic ignorance</b> (everyone looks calm, so nothing must be wrong).</p>
+    </div>
+    <div class="card card--blue rv"><div class="card__label">Latane &amp; Darley</div><h4>Five steps to helping</h4>
+      <ol class="steps">
+        <li><strong>Notice</strong> the event</li>
+        <li><strong>Interpret</strong> it as an emergency</li>
+        <li><strong>Assume responsibility</strong></li>
+        <li><strong>Know how</strong> to help</li>
+        <li><strong>Decide</strong> to act</li>
+      </ol>
+      <p>Failure at any step stops help. In a real emergency, single out one person: “You in the blue shirt — call 112.”</p>
+    </div>
+  </div>
+
+  <h3 class="sub">What makes helping more likely</h3>
+  <div class="tw rv">
+    <table>
+      <thead><tr><th>Factor</th><th>Effect</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Empathy</strong></td><td>Genuine concern produces altruistic helping even at a cost (empathy–altruism hypothesis)</td></tr>
+        <tr><td><strong>Mood</strong></td><td>Happy people help more — the “feel good, do good” effect</td></tr>
+        <tr><td><strong>Competence</strong></td><td>Feeling able to help in <i>this</i> emergency increases intervention</td></tr>
+        <tr><td><strong>Norms</strong></td><td>Social responsibility norm and reciprocity norm guide helping</td></tr>
+        <tr><td><strong>Cost and similarity</strong></td><td>Low cost, similar victim, no self-blame — more helping</td></tr>
+        <tr><td><strong>A model</strong></td><td>Seeing one person help increases helping by others</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout rv"><div class="callout__t">Media and social behaviour</div><p>Media shape attitudes through advertising, agenda-setting and models. Prosocial content and real-life models of helping increase helping; heavy exposure to violent content is linked with greater acceptance of aggression and desensitisation. The <b>two-step flow</b> means opinion leaders interpret messages, and social media echo chambers strengthen existing attitudes and polarise groups.</p></div>
+</section>
+
+<section class="gal rv" id="rev">
+  <div class="gal__head"><span class="gal__num">REVISION</span><span class="gal__label">Before you close the chapter</span></div>
+  <h2>Twelve lines that hold the chapter</h2>
+  <ol class="rev">
+    <li><b>Social cognition</b> = how we perceive, interpret and remember information about people.</li>
+    <li><b>Attribution</b>: internal (disposition) vs external (situation); Kelley uses consensus, consistency, distinctiveness.</li>
+    <li>Biases: <b>fundamental attribution error, actor–observer effect, self-serving bias</b>.</li>
+    <li>Impressions are shaped by <b>primacy, recency, halo</b> and <b>central traits</b>; schemas guide them, stereotypes harden them.</li>
+    <li>An <b>attitude</b> is a learned evaluation with <b>affective, behavioural and cognitive</b> components (A-B-C).</li>
+    <li>Features: valence, intensity, <b>complexity</b>, <b>centrality</b>, consistency.</li>
+    <li>Formation: <b>learning, socialisation, reference groups, personal experience, media</b>; Mohsin's two-step concept.</li>
+    <li>Change: <b>persuasive communication</b> (source, message, audience, channel), <b>cognitive dissonance</b>, <b>balance theory</b>.</li>
+    <li><b>LaPiere</b>: behaviour may not match the attitude expressed; consistency rises with strong, central, freely acted-on attitudes.</li>
+    <li><b>Prejudice</b> = stereotype + hostility + discrimination; sources are learning, in-group bias, scapegoating, conflict, self-fulfilling prophecy.</li>
+    <li>Reduction: <b>equal-status contact, superordinate goals, cooperative learning, cognitive interventions, law, media</b>.</li>
+    <li><b>Pro-social behaviour</b>: empathy and norms help; <b>bystander effect</b> and diffusion of responsibility hinder — Latane and Darley's five steps.</li>
+  </ol>
+
+  <h3 class="sub">Mnemonics you can write in the margin</h3>
+  <div class="mn">
+    <div class="mn__x"><b>A-B-C</b>Affective, Behavioural, Cognitive</div>
+    <div class="mn__x"><b>C-C-D</b>Consensus, Consistency, Distinctiveness (Kelley)</div>
+    <div class="mn__x"><b>P-R-H-C</b>Primacy, Recency, Halo, Central traits</div>
+    <div class="mn__x"><b>N-I-A-K-D</b>Notice, Interpret, Assume, Know, Decide (helping)</div>
+  </div>
+
+  <h3 class="sub">How to answer, by marks</h3>
+  <div class="tw">
+    <table>
+      <thead><tr><th>Marks</th><th>What the examiner wants</th><th>Shape of the answer</th></tr></thead>
+      <tbody>
+        <tr><td class="tnum">1</td><td>Name or one example</td><td>One line.</td></tr>
+        <tr><td class="tnum">2</td><td>Definition + example</td><td>Two sentences.</td></tr>
+        <tr><td class="tnum">3</td><td>Concept + points</td><td>Definition, three points, one example.</td></tr>
+        <tr><td class="tnum">4</td><td>Concept + four points</td><td>Name the model/proponent; close with use.</td></tr>
+        <tr><td class="tnum">6</td><td>Full treatment</td><td>Definition → components/types → example → evaluation.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout callout--sage"><div class="callout__t">The five questions this chapter keeps asking</div>
+    <p>1. Explain the A-B-C model of attitudes. 2. How are attitudes formed and changed? 3. Explain balance theory / cognitive dissonance. 4. Identify and explain the sources of prejudice. 5. Explain the bystander effect and the five steps of helping.</p>
+  </div>
+</section>
+
+<footer>
+  <p><b>Source.</b> Notes follow the NCERT Class XII Psychology textbook, Chapter 6 (<i>Attitude and Social Cognition</i>), the common syllabus for CBSE, UP Board and ISC.</p>
+  <p><b>How to use.</b> Read one room, close it, and say the twelve revision lines aloud. For case questions, name the concept, quote the line from the case that shows it, then explain.</p>
+</footer>
+
+</main>
+</div>
+
+<script>
+(function(){
+  var prog = document.getElementById('prog');
+  function onScroll(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    prog.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
+  }
+  addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  var items = document.querySelectorAll('.rv');
+  if ('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, {rootMargin:'0px 0px -8% 0px', threshold:0.08});
+    items.forEach(function(el){ io.observe(el); });
+  } else {
+    items.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  var links = Array.prototype.slice.call(document.querySelectorAll('#nav a'));
+  var sections = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  function active(){
+    var y = scrollY + 140, best = 0;
+    sections.forEach(function(s, i){ if (s && s.offsetTop <= y) best = i; });
+    links.forEach(function(a, i){ a.classList.toggle('active', i === best); });
+  }
+  addEventListener('scroll', active, {passive:true});
+  active();
+})();
+</script>
+</body>
+</html>

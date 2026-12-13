@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 3 · Meeting Life Challenges — Animated Notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f7fa;
+  --surface:#ffffff;
+  --surface-2:#eceff5;
+  --ink:#141c26;
+  --ink-dim:#5b6674;
+  --line:rgba(20,28,38,.10);
+  --line-strong:rgba(20,28,38,.20);
+  --navy:#1b3a5c;
+  --navy-dim:rgba(27,58,92,.09);
+  --rust:#b4491b;
+  --rust-dim:rgba(180,73,27,.11);
+  --teal:#0f5f63;
+  --teal-dim:rgba(15,95,99,.10);
+  --gold:#9a6b12;
+  --gold-dim:rgba(154,107,18,.12);
+  --serif:'Instrument Serif',Georgia,'Times New Roman',serif;
+  --sans:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,Consolas,monospace;
+  --shadow:0 1px 2px rgba(20,28,38,.05),0 8px 24px -12px rgba(20,28,38,.20);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);
+  font-size:16.5px;line-height:1.65;overflow-wrap:break-word;
+  background-image:
+    radial-gradient(ellipse 900px 520px at 6% -8%,rgba(27,58,92,.08),transparent 60%),
+    radial-gradient(ellipse 800px 500px at 96% 0%,rgba(180,73,27,.08),transparent 62%);
+  background-attachment:fixed;
+}
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--navy),var(--rust),var(--gold));z-index:200;transition:width .12s linear}
+.shell{display:grid;grid-template-columns:240px minmax(0,1fr);max-width:1240px;margin:0 auto}
+.side{position:sticky;top:0;height:100vh;padding:34px 16px 34px 24px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:18px}
+.side__brand{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-dim)}
+.side__title{font-family:var(--serif);font-size:21px;line-height:1.2;margin:0;font-weight:400}
+.side nav{display:flex;flex-direction:column;gap:2px;overflow:auto}
+.side nav a{font-size:13px;color:var(--ink-dim);text-decoration:none;padding:6px 9px;border-radius:6px;border-left:2px solid transparent;transition:background .15s,color .15s,border-color .15s}
+.side nav a:hover{background:var(--surface-2);color:var(--ink)}
+.side nav a.active{background:var(--navy-dim);color:var(--navy);border-left-color:var(--navy);font-weight:500}
+.side__foot{margin-top:auto;font-size:11.5px;color:var(--ink-dim);line-height:1.5}
+main{min-width:0;padding:0 40px 90px}
+@media(max-width:980px){
+  .shell{grid-template-columns:1fr}
+  .side{position:static;height:auto;border-right:none;border-bottom:1px solid var(--line);padding:18px 18px 10px}
+  .side nav{flex-direction:row;overflow-x:auto;gap:6px;padding-bottom:8px}
+  .side nav a{white-space:nowrap;border-left:none;border-bottom:2px solid transparent}
+  .side nav a.active{border-left:none;border-bottom-color:var(--navy)}
+  .side__foot{display:none}
+  main{padding:0 18px 70px}
+}
+.hero{padding:62px 0 38px;border-bottom:1px solid var(--line)}
+.kicker{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--rust);display:flex;align-items:center;gap:10px}
+.kicker::before{content:'';width:26px;height:1px;background:var(--rust)}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(38px,6vw,66px);line-height:1.03;letter-spacing:-.5px;margin:16px 0 10px}
+h1 em{font-style:italic;color:var(--navy)}
+.hero__sub{font-size:18px;color:var(--ink-dim);max-width:56ch;margin:0 0 22px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;padding:4px 9px;border-radius:4px;background:var(--surface);border:1px solid var(--line-strong);color:var(--ink-dim)}
+.chip--hot{background:var(--rust-dim);border-color:rgba(180,73,27,.3);color:var(--rust)}
+.scroll-cue{margin-top:32px;font-family:var(--mono);font-size:10.5px;color:var(--ink-dim);letter-spacing:.14em;text-transform:uppercase;display:flex;align-items:center;gap:8px}
+.scroll-cue span{display:inline-block;animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+.story{margin:44px 0;padding:26px 28px;background:linear-gradient(180deg,#ffffff,#eef2f8);border:1px solid rgba(27,58,92,.18);border-radius:14px;box-shadow:var(--shadow)}
+.story__label{font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--navy);margin-bottom:14px}
+.story h3{font-family:var(--serif);font-size:26px;font-weight:400;margin:0 0 12px}
+.beat{display:grid;grid-template-columns:38px minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px dashed rgba(27,58,92,.2)}
+.beat:first-of-type{border-top:none}
+.beat__n{font-family:var(--mono);font-size:11px;color:var(--navy);padding-top:3px}
+.beat p{margin:0;font-size:15.5px}
+.beat q{font-family:var(--serif);font-style:italic;font-size:18px;color:var(--rust);quotes:'“' '”'}
+section.gal{padding:52px 0 10px;border-bottom:1px solid var(--line)}
+section.gal:last-of-type{border-bottom:none}
+.gal__head{display:flex;align-items:baseline;gap:14px;margin-bottom:6px;flex-wrap:wrap}
+.gal__num{font-family:var(--mono);font-size:11px;color:var(--surface);background:var(--ink);padding:3px 7px;border-radius:3px;letter-spacing:.1em}
+.gal__label{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--rust)}
+h2{font-family:var(--serif);font-weight:400;font-size:clamp(28px,3.6vw,40px);line-height:1.1;margin:8px 0 14px;letter-spacing:-.3px}
+.lede{font-size:17.5px;color:var(--ink-dim);max-width:66ch;margin:0 0 26px}
+h3.sub{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-dim);margin:34px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(208px,1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 20px;min-width:0}
+.card--accent{border-left:3px solid var(--rust)}
+.card--sage{border-left:3px solid var(--teal)}
+.card--blue{border-left:3px solid var(--navy)}
+.card--amber{border-left:3px solid var(--gold)}
+.card__label{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-dim);margin-bottom:8px;display:flex;align-items:center;gap:7px}
+.card__label::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}
+.card h4{margin:0 0 8px;font-size:16.5px;font-weight:700;line-height:1.3}
+.card p{margin:0 0 8px;font-size:14.5px;color:var(--ink-dim)}
+.card p:last-child{margin-bottom:0}
+.card ul{margin:6px 0 0;padding-left:18px;font-size:14.5px;color:var(--ink-dim)}
+.card li{margin-bottom:5px}
+.card strong{color:var(--ink)}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface);margin:18px 0}
+table{width:100%;border-collapse:collapse;font-size:14px}
+thead th{background:var(--surface-2);font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-dim);text-align:left;padding:10px 14px;border-bottom:1px solid var(--line-strong);white-space:nowrap}
+td{padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:nth-child(even){background:rgba(20,28,38,.022)}
+td strong{color:var(--ink)}
+.tnum{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+details.th{border:1px solid var(--line);border-radius:10px;background:var(--surface);margin-bottom:10px;overflow:hidden}
+details.th summary{list-style:none;cursor:pointer;padding:15px 18px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;transition:background .15s}
+details.th summary::-webkit-details-marker{display:none}
+details.th summary:hover{background:var(--surface-2)}
+details.th .th__n{font-family:var(--mono);font-size:11px;color:var(--rust);background:var(--rust-dim);padding:3px 7px;border-radius:3px}
+details.th .th__t{font-weight:700;font-size:15.5px}
+details.th .th__t small{display:block;font-weight:400;font-size:12.5px;color:var(--ink-dim);margin-top:2px}
+details.th .th__x{font-family:var(--mono);font-size:14px;color:var(--ink-dim);transition:transform .2s}
+details.th[open] .th__x{transform:rotate(45deg)}
+details.th .th__b{padding:0 18px 18px;font-size:14.5px;color:var(--ink-dim);border-top:1px solid var(--line)}
+details.th .th__b p{margin:12px 0 0}
+details.th .th__b ul{margin:8px 0 0;padding-left:18px}
+details.th .th__b li{margin-bottom:5px}
+.exam{margin-top:12px;font-size:13px;padding:9px 12px;border-radius:7px;background:var(--gold-dim);color:#5a3f05;border-left:2px solid var(--gold)}
+/* stress meter */
+.meter{margin:10px 0 16px}
+.meter__row{display:grid;grid-template-columns:150px minmax(0,1fr) 46px;gap:10px;align-items:center;margin-bottom:9px;font-size:13.5px}
+.meter__bar{height:9px;border-radius:5px;background:var(--surface-2);overflow:hidden}
+.meter__fill{height:100%;width:0;border-radius:5px;transition:width 1.1s cubic-bezier(.2,.7,.2,1) .2s}
+.in .meter__fill{width:var(--w)}
+.meter__v{font-family:var(--mono);font-size:11.5px;color:var(--ink-dim);text-align:right}
+/* gas timeline */
+.gas{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:0;margin:20px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface)}
+.gas__s{padding:16px 18px;border-right:1px solid var(--line);min-width:0}
+.gas__s:last-child{border-right:none}
+.gas__n{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--rust);margin-bottom:5px}
+.gas__t{font-weight:700;font-size:15px;margin-bottom:5px}
+.gas__p{font-size:13.5px;color:var(--ink-dim);margin:0}
+@media(max-width:760px){.gas{grid-template-columns:1fr}.gas__s{border-right:none;border-bottom:1px solid var(--line)}}
+.tl{position:relative;margin:24px 0 8px;padding-left:26px}
+.tl::before{content:'';position:absolute;left:7px;top:6px;bottom:6px;width:1px;background:var(--line-strong)}
+.tl__i{position:relative;padding:0 0 20px}
+.tl__i::before{content:'';position:absolute;left:-24px;top:7px;width:9px;height:9px;border-radius:50%;background:var(--bg);border:2px solid var(--teal)}
+.tl__d{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);margin-bottom:3px}
+.tl__t{font-weight:700;font-size:15px;margin-bottom:3px}
+.tl__p{font-size:14.5px;color:var(--ink-dim);margin:0}
+.callout{border-left:3px solid var(--gold);background:var(--gold-dim);border-radius:0 8px 8px 0;padding:14px 18px;margin:20px 0;font-size:14.5px}
+.callout--sage{border-color:var(--teal);background:var(--teal-dim)}
+.callout--blue{border-color:var(--navy);background:var(--navy-dim)}
+.callout__t{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:6px;font-weight:600}
+.callout p{margin:0 0 6px}
+.callout p:last-child{margin:0}
+.mn{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.mn__x{background:var(--surface);border:1px solid var(--line-strong);border-radius:8px;padding:10px 14px;font-size:14px;flex:1 1 150px;min-width:0}
+.mn__x b{display:block;font-family:var(--mono);font-size:16px;color:var(--rust);letter-spacing:.06em;margin-bottom:2px}
+.rev{counter-reset:r;list-style:none;padding:0;margin:18px 0}
+.rev li{counter-increment:r;position:relative;padding:10px 0 10px 44px;border-bottom:1px solid var(--line);font-size:15px}
+.rev li:last-child{border-bottom:none}
+.rev li::before{content:counter(r,decimal-leading-zero);position:absolute;left:0;top:10px;font-family:var(--mono);font-size:11px;color:var(--rust);background:var(--rust-dim);padding:2px 6px;border-radius:3px}
+.rv{opacity:0;transform:translateY(16px);transition:opacity .6s cubic-bezier(.2,.7,.2,1),transform .6s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .rv{opacity:1;transform:none}
+  .meter__fill{width:var(--w)}
+}
+footer{padding:40px 0 0;font-size:13px;color:var(--ink-dim);border-top:1px solid var(--line);margin-top:20px}
+footer p{margin:0 0 8px}
+footer b{color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="progress" id="prog"></div>
+
+<div class="shell">
+<aside class="side">
+  <div>
+    <div class="side__brand">Class 12 · Psychology</div>
+    <h2 class="side__title">Chapter 3<br>Meeting<br>Life Challenges</h2>
+  </div>
+  <nav id="nav">
+    <a href="#story">The story</a>
+    <a href="#g1">1 · What is stress?</a>
+    <a href="#g2">2 · Sources of stress</a>
+    <a href="#g3">3 · How the body reacts</a>
+    <a href="#g4">4 · Effects of stress</a>
+    <a href="#g5">5 · Appraisal &amp; hardiness</a>
+    <a href="#g6">6 · Coping</a>
+    <a href="#g7">7 · Life skills</a>
+    <a href="#rev">Revision &amp; tips</a>
+  </nav>
+  <div class="side__foot">NCERT Class XII · Psychology (037)<br>Notes written for board answers</div>
+</aside>
+
+<main>
+
+<header class="hero">
+  <div class="kicker">Chapter 03 · Animated notes</div>
+  <h1>When the storm<br><em>arrives inside you</em></h1>
+  <p class="hero__sub">A story-led walk through <b>Meeting Life Challenges</b> — what stress is, where it comes from, what it does to the body and mind, and the whole toolbox of ways to cope with it.</p>
+  <div class="chips">
+    <span class="chip chip--hot">Board weightage ≈ 9–15 marks</span>
+    <span class="chip">GAS</span>
+    <span class="chip">Coping strategies</span>
+    <span class="chip">Life skills</span>
+    <span class="chip">Hardiness</span>
+  </div>
+  <div class="scroll-cue"><span>↓</span> scroll to begin</div>
+</header>
+
+<section class="story rv" id="story">
+  <div class="story__label">The story that holds this chapter together</div>
+  <h3>Riya's storm</h3>
+  <div class="beat"><div class="beat__n">01</div><p>Board exams in six weeks, a father who has just lost his job, and a best friend who has stopped talking to her. Riya's hands shake before every test. <q>Am I weak, or is this normal?</q> she asks her school counsellor.</p></div>
+  <div class="beat"><div class="beat__n">02</div><p>The counsellor draws a small lab on paper — seven rooms. <q>Stress is not a character flaw,</q> she says. <q>It is a process. Come, let's look at each part of the process, then at the tools.</q></p></div>
+  <div class="beat"><div class="beat__n">03</div><p>By the last room Riya has not lost her problems — she has gained a vocabulary, three coping tools and five life skills. That shift, from being overwhelmed to being equipped, is what this chapter is about.</p></div>
+</section>
+
+<section class="gal rv" id="g1">
+  <div class="gal__head"><span class="gal__num">ROOM 01</span><span class="gal__label">The alarm room</span></div>
+  <h2>What exactly is stress?</h2>
+  <p class="lede">Stress is not the exam, the argument or the illness. It is <b>the pattern of responses</b> an organism makes when an event disturbs its equilibrium and exceeds its ability to cope. The event is the <b>stressor</b>; the response is <b>stress</b>.</p>
+
+  <div class="grid g2">
+    <div class="card card--sage rv">
+      <div class="card__label">Two faces</div>
+      <h4>Eustress and distress</h4>
+      <p><b>Eustress</b> is the stress of positive events — a wedding, a promotion, the first day at a new school. It energises and improves performance. <b>Distress</b> is the stress of negative events — failure, loss, conflict — and it drains and damages. Same body, different meaning.</p>
+    </div>
+    <div class="card card--accent rv">
+      <div class="card__label">Three views</div>
+      <h4>Stimulus, response, transaction</h4>
+      <p>As a <b>stimulus</b>, stress is the event itself (an exam, a flood). As a <b>response</b>, it is the bodily and mental reaction (racing heart, worry). As a <b>transaction</b>, it is the <b>appraisal</b> — whether I judge this demand as more than I can handle.</p>
+    </div>
+  </div>
+
+  <div class="callout callout--blue rv"><div class="callout__t">The definition to write</div><p>“Stress is the pattern of responses an organism makes to stimulus events that disturb its equilibrium and tax or exceed its ability to cope.” Add one example and you have a full 2-mark answer.</p></div>
+</section>
+
+<section class="gal rv" id="g2">
+  <div class="gal__head"><span class="gal__num">ROOM 02</span><span class="gal__label">The source room</span></div>
+  <h2>Where stress comes from</h2>
+  <p class="lede">Four families of stressors, plus one that happens entirely inside your head — conflict.</p>
+
+  <div class="grid g2">
+    <div class="card rv"><div class="card__label">1</div><h4>Life events</h4><p>Major changes that require readjustment — marriage, bereavement, a job loss, moving city. Holmes and Rahe's <b>Social Readjustment Rating Scale</b> gave each event a life-change unit; a high total predicts illness risk.</p></div>
+    <div class="card rv"><div class="card__label">2</div><h4>Everyday hassles</h4><p>Minor but frequent irritants — commuting, noise, water shortage, quarrels, deadlines. Small in isolation, powerful in accumulation: daily hassles often predict ill-health better than major events.</p></div>
+    <div class="card rv"><div class="card__label">3</div><h4>Traumatic events</h4><p>Sudden, severe, life-threatening events — accidents, disasters, violence, war. They can produce <b>PTSD</b>: re-experiencing, avoidance, hyper-arousal and emotional numbing.</p></div>
+    <div class="card rv"><div class="card__label">4</div><h4>Chronic strains</h4><p>Long-lasting pressures — poverty, illness in the family, a hostile workplace, caring for a dependent. There is no single event to recover from; the pressure simply continues.</p></div>
+  </div>
+
+  <h3 class="sub">The four conflicts — stress made by the mind</h3>
+  <div class="grid g2">
+    <div class="card card--blue rv"><div class="card__label">A–A</div><h4>Approach–Approach</h4><p>Two attractive options, only one can be chosen — two good colleges, two friends' weddings on the same day. Least stressful; the loss is only the unchosen good.</p></div>
+    <div class="card card--blue rv"><div class="card__label">A–V</div><h4>Avoidance–Avoidance</h4><p>Two unattractive options, one must be chosen — study or fail, take the medicine or stay ill. The person delays, hoping the choice will disappear.</p></div>
+    <div class="card card--blue rv"><div class="card__label">A–A/V</div><h4>Approach–Avoidance</h4><p>One goal with both good and bad aspects — a well-paid job in another city. The person oscillates: drawn in, then repelled. Most anxiety-producing.</p></div>
+    <div class="card card--blue rv"><div class="card__label">Double</div><h4>Double Approach–Avoidance</h4><p>Two options, each with pluses and minuses — two jobs, two courses, two cities. Common in real decisions and the hardest to resolve.</p></div>
+  </div>
+</section>
+
+<section class="gal rv" id="g3">
+  <div class="gal__head"><span class="gal__num">ROOM 03</span><span class="gal__label">The body room</span></div>
+  <h2>General Adaptation Syndrome — Selye's three stages</h2>
+  <p class="lede">Hans Selye found that whatever the stressor, the body follows the same three-stage path. He called it the <b>General Adaptation Syndrome</b> — general because any stressor triggers it, adaptive because it is an attempt to cope.</p>
+
+  <div class="gas rv">
+    <div class="gas__s"><div class="gas__n">Stage 1</div><div class="gas__t">Alarm reaction</div><p class="gas__p">The body recognises the threat and mobilises: adrenaline and cortisol rise, heart rate and breathing speed up, pupils dilate, digestion slows. The classic <b>fight-or-flight</b> response. Resistance temporarily <i>falls</i> below normal.</p></div>
+    <div class="gas__s"><div class="gas__n">Stage 2</div><div class="gas__t">Resistance</div><p class="gas__p">If the stressor continues, the body settles into a high-energy defensive state. It appears to cope, but the cost is high — resources are being spent, and resistance to <i>other</i> stressors drops.</p></div>
+    <div class="gas__s"><div class="gas__n">Stage 3</div><div class="gas__t">Exhaustion</div><p class="gas__p">Resources run out. The person collapses into fatigue, illness or breakdown — the stage where stress-related diseases appear and where <b>burnout</b> (emotional exhaustion, cynicism, reduced accomplishment) sets in.</p></div>
+  </div>
+
+  <div class="meter rv">
+    <div class="meter__row"><span>Alarm</span><div class="meter__bar"><div class="meter__fill" style="--w:35%;background:var(--teal)"></div></div><span class="meter__v">rise</span></div>
+    <div class="meter__row"><span>Resistance</span><div class="meter__bar"><div class="meter__fill" style="--w:70%;background:var(--gold)"></div></div><span class="meter__v">high</span></div>
+    <div class="meter__row"><span>Exhaustion</span><div class="meter__bar"><div class="meter__fill" style="--w:12%;background:var(--rust)"></div></div><span class="meter__v">collapse</span></div>
+  </div>
+  <p class="lede" style="margin-top:-6px">Read the bars as the body's <b>available energy</b>, not as the size of the stressor: it dips at alarm, holds high during resistance, and runs out at exhaustion.</p>
+</section>
+
+<section class="gal rv" id="g4">
+  <div class="gal__head"><span class="gal__num">ROOM 04</span><span class="gal__label">The effects room</span></div>
+  <h2>What stress does to you</h2>
+  <p class="lede">Stress shows up in three places at once: the body, the mind, and behaviour. A good answer names all three and gives one example of each.</p>
+
+  <div class="grid g3">
+    <div class="card card--accent rv"><div class="card__label">Physiological</div><h4>Inside the body</h4><p>Raised heart rate and blood pressure, sweating, dry mouth, tense muscles, headaches, digestive problems, disturbed sleep. Long term: hypertension, coronary heart disease, ulcers, asthma attacks, lowered immunity.</p></div>
+    <div class="card card--sage rv"><div class="card__label">Emotional</div><h4>Inside the mind</h4><p>Anxiety, irritability, sadness, anger, feeling overwhelmed, low self-esteem, loss of confidence, and in prolonged cases depression or burnout.</p></div>
+    <div class="card card--blue rv"><div class="card__label">Cognitive &amp; behavioural</div><h4>In thought and action</h4><p>Poor concentration and memory, indecision, negative thinking, catastrophising; and behaviourally — sleep and appetite change, withdrawal, procrastination, snapping at people, increased smoking or alcohol use.</p></div>
+  </div>
+
+  <h3 class="sub">Stress and the immune system</h3>
+  <div class="grid g2">
+    <div class="card rv"><div class="card__label">The field</div><h4>Psychoneuroimmunology</h4><p>The study of the links between the mind (psycho), the nervous system (neuro) and the immune system (immunology). It explains how psychological stress can make a person physically ill.</p></div>
+    <div class="card rv"><div class="card__label">The mechanism</div><h4>Fewer defenders</h4><p>Under stress, cortisol and other hormones suppress the activity of <b>leucocytes</b> (white blood cells) and <b>natural killer cells</b>, which fight antigens — viruses, bacteria, tumours. Hence students fall ill after exams, and stressed patients heal more slowly.</p></div>
+  </div>
+  <div class="callout rv"><div class="callout__t">Exam line</div><p>“Stress affects health through the immune system: prolonged stress reduces the number and activity of leucocytes and natural killer cells, so the body's resistance to infection falls.”</p></div>
+</section>
+
+<section class="gal rv" id="g5">
+  <div class="gal__head"><span class="gal__num">ROOM 05</span><span class="gal__label">The shield room</span></div>
+  <h2>Why the same event hurts one person and not another</h2>
+  <p class="lede">Two answers: how you <b>appraise</b> the event, and how <b>hardy</b> you are.</p>
+
+  <h3 class="sub">Cognitive appraisal — Lazarus</h3>
+  <div class="grid g2">
+    <div class="card card--blue rv"><div class="card__label">Step 1</div><h4>Primary appraisal</h4><p>“Is this a threat, a harm, a challenge — or irrelevant?” The same exam is a threat to one student, a challenge to another, and irrelevant to a third.</p></div>
+    <div class="card card--sage rv"><div class="card__label">Step 2</div><h4>Secondary appraisal</h4><p>“Do I have the resources to cope?” If yes, stress is low even when the demand is high. If no, the same demand becomes overwhelming. Stress lives in the gap between demand and perceived resources.</p></div>
+  </div>
+
+  <h3 class="sub">Hardiness — Kobasa's three C's</h3>
+  <div class="grid g3">
+    <div class="card card--amber rv"><div class="card__label">C1</div><h4>Commitment</h4><p>Involvement in work, relationships and community rather than alienation. “What I do matters.”</p></div>
+    <div class="card card--amber rv"><div class="card__label">C2</div><h4>Control</h4><p>The belief that one can influence events rather than being helpless. “I can act on this.”</p></div>
+    <div class="card card--amber rv"><div class="card__label">C3</div><h4>Challenge</h4><p>Seeing change and difficulty as normal and as an opportunity to grow, not as a threat. “This is hard, and I can learn from it.”</p></div>
+  </div>
+  <div class="callout callout--sage rv"><div class="callout__t">Why hardiness matters</div><p>Kobasa found that executives under equal stress differed in illness: those high on commitment, control and challenge stayed healthier. Hardiness does not remove the stressor — it changes the appraisal and the coping that follows.</p></div>
+</section>
+
+<section class="gal rv" id="g6">
+  <div class="gal__head"><span class="gal__num">ROOM 06</span><span class="gal__label">The toolbox</span></div>
+  <h2>Coping — what you actually do about it</h2>
+  <p class="lede"><b>Coping</b> is the process of managing the demands of a stressful situation and the emotions they produce. Psychologists classify it in two useful ways.</p>
+
+  <h3 class="sub">Endler and Parker's three strategies</h3>
+  <div class="grid g3">
+    <div class="card card--sage rv"><div class="card__label">1</div><h4>Task-oriented</h4><p>Attack the problem itself — plan, gather information, make a timetable, ask for help. Best when the stressor is controllable.</p></div>
+    <div class="card card--accent rv"><div class="card__label">2</div><h4>Emotion-oriented</h4><p>Manage the feeling — talk to a friend, reframe, pray, cry, use humour. Best when the stressor cannot be changed.</p></div>
+    <div class="card card--blue rv"><div class="card__label">3</div><h4>Avoidance-oriented</h4><p>Escape the situation — deny, distract, sleep, drink, procrastinate. Gives quick relief but usually makes the problem bigger.</p></div>
+  </div>
+
+  <h3 class="sub">Lazarus and Folkman's two strategies</h3>
+  <div class="tw rv">
+    <table>
+      <thead><tr><th>Strategy</th><th>Aim</th><th>Example</th><th>Best when</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Problem-focused</strong></td><td>Change the situation</td><td>Making a study plan, negotiating a deadline</td><td>The stressor is controllable</td></tr>
+        <tr><td><strong>Emotion-focused</strong></td><td>Change the response to it</td><td>Relaxation, reappraisal, seeking support</td><td>The stressor is not controllable</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="sub">Stress-management techniques you should be able to list</h3>
+  <div class="grid g2">
+    <div class="card rv"><div class="card__label">Body</div><h4>Relaxation and biofeedback</h4><p><b>Progressive muscle relaxation</b> — tensing and releasing muscle groups in turn. <b>Meditation and yoga</b> — attention training and breath control. <b>Biofeedback</b> — instruments show the person his own heart rate or muscle tension so that he learns to control it.</p></div>
+    <div class="card rv"><div class="card__label">Mind</div><h4>Cognitive restructuring</h4><p>Identifying irrational beliefs (“I must top or I am worthless”) and replacing them with realistic ones. Also <b>creative visualisation</b> — imagining a calm, successful performance — and <b>self-instruction</b> (“slow down, one question at a time”).</p></div>
+    <div class="card rv"><div class="card__label">Behaviour</div><h4>Skills and habits</h4><p><b>Assertiveness training</b> — saying no and expressing needs without aggression; <b>time management</b>; regular exercise; adequate sleep; balanced meals; reducing caffeine and screens.</p></div>
+    <div class="card rv"><div class="card__label">Social</div><h4>Support and humour</h4><p>Talking to family, friends or a counsellor buffers stress; so do hobbies, laughter, and belonging to a group. <b>Social support</b> is one of the strongest single protectors in the research.</p></div>
+  </div>
+</section>
+
+<section class="gal rv" id="g7">
+  <div class="gal__head"><span class="gal__num">ROOM 07</span><span class="gal__label">The life-skills room</span></div>
+  <h2>Ten life skills — WHO's list</h2>
+  <p class="lede">Life skills are the abilities for adaptive and positive behaviour that let a person deal effectively with the demands and challenges of everyday life. Learn the ten; any three are usually worth 3 marks.</p>
+
+  <div class="grid g3">
+    <div class="card rv"><div class="card__label">1</div><h4>Self-awareness</h4><p>Knowing your own character, strengths, weaknesses and feelings.</p></div>
+    <div class="card rv"><div class="card__label">2</div><h4>Empathy</h4><p>Understanding and sharing another person's feelings and situation.</p></div>
+    <div class="card rv"><div class="card__label">3</div><h4>Coping with stress</h4><p>Recognising sources of stress and acting to reduce them.</p></div>
+    <div class="card rv"><div class="card__label">4</div><h4>Coping with emotions</h4><p>Recognising emotions and responding to them appropriately.</p></div>
+    <div class="card rv"><div class="card__label">5</div><h4>Critical thinking</h4><p>Analysing information and its influences objectively.</p></div>
+    <div class="card rv"><div class="card__label">6</div><h4>Creative thinking</h4><p>Generating new possibilities and alternatives.</p></div>
+    <div class="card rv"><div class="card__label">7</div><h4>Decision making</h4><p>Choosing among options after weighing consequences.</p></div>
+    <div class="card rv"><div class="card__label">8</div><h4>Problem solving</h4><p>Working through a difficulty constructively rather than avoiding it.</p></div>
+    <div class="card rv"><div class="card__label">9</div><h4>Effective communication</h4><p>Expressing yourself clearly and listening, verbally and non-verbally.</p></div>
+    <div class="card rv"><div class="card__label">10</div><h4>Interpersonal relationships</h4><p>Building and maintaining healthy, respectful relationships.</p></div>
+  </div>
+</section>
+
+<section class="gal rv" id="rev">
+  <div class="gal__head"><span class="gal__num">REVISION</span><span class="gal__label">Before you close the lab</span></div>
+  <h2>Twelve lines that hold the chapter</h2>
+  <ol class="rev">
+    <li><b>Stress</b> = the response pattern when a demand disturbs equilibrium and exceeds the ability to cope; the event is the <b>stressor</b>.</li>
+    <li><b>Eustress</b> is positive stress; <b>distress</b> is negative stress.</li>
+    <li>Sources: <b>life events, everyday hassles, traumatic events, chronic strains</b> — plus <b>conflicts</b>.</li>
+    <li>Four conflicts: approach–approach, avoidance–avoidance, approach–avoidance, double approach–avoidance.</li>
+    <li><b>GAS (Selye)</b>: alarm → resistance → exhaustion; prolonged stress leads to <b>burnout</b>.</li>
+    <li>Effects are <b>physiological, emotional, cognitive and behavioural</b>.</li>
+    <li><b>Psychoneuroimmunology</b> links mind, nervous system and immunity; stress lowers leucocytes and natural killer cells.</li>
+    <li><b>Cognitive appraisal (Lazarus)</b>: primary (“is it a threat?”) and secondary (“can I cope?”).</li>
+    <li><b>Hardiness (Kobasa)</b>: commitment, control, challenge.</li>
+    <li><b>Coping</b>: task-, emotion- and avoidance-oriented (Endler &amp; Parker); problem-focused vs emotion-focused (Lazarus &amp; Folkman).</li>
+    <li>Management: relaxation, meditation, biofeedback, cognitive restructuring, assertiveness, time management, exercise, social support.</li>
+    <li><b>Ten life skills</b> (WHO): self-awareness, empathy, coping with stress, coping with emotions, critical thinking, creative thinking, decision making, problem solving, effective communication, interpersonal relationships.</li>
+  </ol>
+
+  <h3 class="sub">Mnemonics you can write in the margin</h3>
+  <div class="mn">
+    <div class="mn__x"><b>A–R–E</b>Alarm, Resistance, Exhaustion (GAS)</div>
+    <div class="mn__x"><b>C–C–C</b>Commitment, Control, Challenge (hardiness)</div>
+    <div class="mn__x"><b>T–E–A</b>Task, Emotion, Avoidance (Endler &amp; Parker)</div>
+    <div class="mn__x"><b>4 sources</b>Life events, Hassles, Trauma, Chronic strains</div>
+  </div>
+
+  <h3 class="sub">How to answer, by marks</h3>
+  <div class="tw">
+    <table>
+      <thead><tr><th>Marks</th><th>What the examiner wants</th><th>Shape of the answer</th></tr></thead>
+      <tbody>
+        <tr><td class="tnum">1</td><td>One term or example</td><td>Name it and stop.</td></tr>
+        <tr><td class="tnum">2</td><td>Definition + example</td><td>Two sentences, one concrete.</td></tr>
+        <tr><td class="tnum">3</td><td>Concept + three points</td><td>Definition, numbered points, example.</td></tr>
+        <tr><td class="tnum">4</td><td>Concept + four points / stages</td><td>Name the model and proponent; close with use.</td></tr>
+        <tr><td class="tnum">6</td><td>Full treatment</td><td>Definition → stages/types → effects → management.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout callout--sage"><div class="callout__t">The five questions this chapter keeps asking</div>
+    <p>1. Explain GAS with its three stages. 2. Name and explain the sources of stress. 3. What are the effects of stress on health? 4. Explain any three coping strategies. 5. Explain any three life skills.</p>
+  </div>
+</section>
+
+<footer>
+  <p><b>Source.</b> Notes follow the NCERT Class XII Psychology textbook, Chapter 3 (<i>Meeting Life Challenges</i>), the common syllabus for CBSE, UP Board and ISC.</p>
+  <p><b>How to use.</b> Read one room, close it, and say the twelve revision lines aloud. If you can do that, you can answer any 1, 2, 3, 4 or 6-mark question from this chapter.</p>
+</footer>
+
+</main>
+</div>
+
+<script>
+(function(){
+  var prog = document.getElementById('prog');
+  function onScroll(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    prog.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
+  }
+  addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  var items = document.querySelectorAll('.rv');
+  if ('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, {rootMargin:'0px 0px -8% 0px', threshold:0.08});
+    items.forEach(function(el){ io.observe(el); });
+  } else {
+    items.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  var links = Array.prototype.slice.call(document.querySelectorAll('#nav a'));
+  var sections = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  function active(){
+    var y = scrollY + 140, best = 0;
+    sections.forEach(function(s, i){ if (s && s.offsetTop <= y) best = i; });
+    links.forEach(function(a, i){ a.classList.toggle('active', i === best); });
+  }
+  addEventListener('scroll', active, {passive:true});
+  active();
+})();
+</script>
+</body>
+</html>

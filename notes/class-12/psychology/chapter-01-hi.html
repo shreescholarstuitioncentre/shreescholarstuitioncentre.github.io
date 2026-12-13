@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="hi" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>अध्याय 1 · मनोवैज्ञानिक गुणों में विभिन्नताएँ — एनिमेटेड नोट्स</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@400;600;700&family=Noto+Sans+Devanagari:wght@300;400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fbf9f4;
+  --surface:#ffffff;
+  --surface-2:#f3efe6;
+  --ink:#1b2230;
+  --ink-dim:#636a78;
+  --line:rgba(27,34,48,.10);
+  --line-strong:rgba(27,34,48,.20);
+  --blue:#1e3a5f;
+  --blue-dim:rgba(30,58,95,.09);
+  --gold:#b07d1a;
+  --gold-dim:rgba(176,125,26,.12);
+  --saffron:#b4491b;
+  --saffron-dim:rgba(180,73,27,.10);
+  --green:#3f6212;
+  --green-dim:rgba(63,98,18,.11);
+  --serif:'Noto Serif Devanagari',Georgia,serif;
+  --sans:'Noto Sans Devanagari',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,Consolas,monospace;
+  --shadow:0 1px 2px rgba(27,34,48,.05),0 8px 26px -14px rgba(27,34,48,.22);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);
+  font-size:16.5px;line-height:1.85;overflow-wrap:break-word;
+  background-image:
+    radial-gradient(ellipse 900px 520px at 10% -8%,rgba(30,58,95,.08),transparent 62%),
+    radial-gradient(ellipse 820px 520px at 94% 2%,rgba(176,125,26,.09),transparent 64%);
+  background-attachment:fixed;
+}
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--blue),var(--gold),var(--saffron));z-index:200;transition:width .12s linear}
+
+/* ---------- layout ---------- */
+.shell{display:grid;grid-template-columns:252px minmax(0,1fr);max-width:1260px;margin:0 auto}
+.side{position:sticky;top:0;height:100vh;padding:34px 16px 34px 24px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:18px}
+.side__brand{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-dim)}
+.side__title{font-family:var(--serif);font-size:19px;line-height:1.45;margin:0;font-weight:600}
+.side nav{display:flex;flex-direction:column;gap:2px;overflow:auto}
+.side nav a{font-size:13px;color:var(--ink-dim);text-decoration:none;padding:6px 9px;border-radius:6px;border-left:2px solid transparent;transition:background .15s,color .15s,border-color .15s;line-height:1.5}
+.side nav a:hover{background:var(--surface-2);color:var(--ink)}
+.side nav a.active{background:var(--blue-dim);color:var(--blue);border-left-color:var(--blue);font-weight:500}
+.side__foot{margin-top:auto;font-size:11.5px;color:var(--ink-dim);line-height:1.6}
+main{min-width:0;padding:0 40px 90px}
+@media(max-width:980px){
+  .shell{grid-template-columns:1fr}
+  .side{position:static;height:auto;border-right:none;border-bottom:1px solid var(--line);padding:18px 18px 10px}
+  .side nav{flex-direction:row;overflow-x:auto;gap:6px;padding-bottom:8px}
+  .side nav a{white-space:nowrap;border-left:none;border-bottom:2px solid transparent}
+  .side nav a.active{border-left:none;border-bottom-color:var(--blue)}
+  .side__foot{display:none}
+  main{padding:0 18px 70px}
+}
+
+/* ---------- hero ---------- */
+.hero{padding:60px 0 38px;border-bottom:1px solid var(--line)}
+.kicker{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--saffron);display:flex;align-items:center;gap:10px}
+.kicker::before{content:'';width:26px;height:1px;background:var(--saffron)}
+h1{font-family:var(--serif);font-weight:600;font-size:clamp(32px,5vw,54px);line-height:1.3;letter-spacing:-.2px;margin:14px 0 10px}
+h1 em{font-style:normal;color:var(--blue)}
+.hero__sub{font-size:17.5px;color:var(--ink-dim);max-width:58ch;margin:0 0 20px;line-height:1.8}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:11.5px;padding:4px 10px;border-radius:4px;background:var(--surface);border:1px solid var(--line-strong);color:var(--ink-dim)}
+.chip--hot{background:var(--saffron-dim);border-color:rgba(180,73,27,.3);color:var(--saffron)}
+.scroll-cue{margin-top:30px;font-size:11.5px;color:var(--ink-dim);display:flex;align-items:center;gap:8px}
+.scroll-cue span{display:inline-block;animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+
+/* ---------- story ---------- */
+.story{margin:42px 0;padding:24px 26px;background:linear-gradient(180deg,#fffefb,#f8f3e7);border:1px solid rgba(176,125,26,.22);border-radius:14px;box-shadow:var(--shadow)}
+.story__label{font-size:11px;letter-spacing:.08em;color:var(--gold);margin-bottom:12px}
+.story h3{font-family:var(--serif);font-size:24px;font-weight:600;margin:0 0 10px;line-height:1.45}
+.beat{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;padding:10px 0;border-top:1px dashed rgba(176,125,26,.25)}
+.beat:first-of-type{border-top:none}
+.beat__n{font-family:var(--mono);font-size:11px;color:var(--gold);padding-top:4px}
+.beat p{margin:0;font-size:15.5px}
+.beat q{font-family:var(--serif);font-size:17.5px;color:var(--blue);quotes:'“' '”'}
+
+/* ---------- sections ---------- */
+section.gal{padding:50px 0 10px;border-bottom:1px solid var(--line)}
+section.gal:last-of-type{border-bottom:none}
+.gal__head{display:flex;align-items:baseline;gap:12px;margin-bottom:6px;flex-wrap:wrap}
+.gal__num{font-family:var(--mono);font-size:10.5px;color:var(--surface);background:var(--blue);padding:3px 7px;border-radius:3px;letter-spacing:.08em}
+.gal__label{font-size:11px;color:var(--gold);letter-spacing:.04em}
+h2{font-family:var(--serif);font-weight:600;font-size:clamp(25px,3.2vw,36px);line-height:1.4;margin:8px 0 12px}
+.lede{font-size:17px;color:var(--ink-dim);max-width:64ch;margin:0 0 24px;line-height:1.85}
+h3.sub{font-size:12px;letter-spacing:.06em;color:var(--ink-dim);margin:32px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--line);font-weight:500}
+
+/* ---------- cards ---------- */
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(268px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(212px,1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 20px;min-width:0}
+.card--accent{border-left:3px solid var(--saffron)}
+.card--sage{border-left:3px solid var(--green)}
+.card--blue{border-left:3px solid var(--blue)}
+.card__label{font-size:11px;color:var(--ink-dim);margin-bottom:7px;display:flex;align-items:center;gap:7px}
+.card__label::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}
+.card h4{margin:0 0 8px;font-size:16.5px;font-weight:700;line-height:1.5}
+.card p{margin:0 0 8px;font-size:14.5px;color:var(--ink-dim);line-height:1.8}
+.card p:last-child{margin-bottom:0}
+.card ul{margin:6px 0 0;padding-left:20px;font-size:14.5px;color:var(--ink-dim)}
+.card li{margin-bottom:5px}
+.card strong{color:var(--ink)}
+
+/* ---------- formula ---------- */
+.formula{background:var(--blue);color:#f7f3e9;border-radius:14px;padding:24px 26px;margin:22px 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:center}
+.formula__eq{font-family:var(--mono);font-size:clamp(15px,2.2vw,22px);line-height:1.8}
+.formula__eq b{color:#f0c979}
+.formula__note{font-size:14px;color:rgba(247,243,233,.82);line-height:1.8}
+.formula__note strong{color:#fff}
+@media(max-width:760px){.formula{grid-template-columns:1fr}}
+
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:12px;margin:22px 0}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:15px 17px}
+.kpi__v{font-family:var(--serif);font-size:34px;line-height:1.1;color:var(--blue);font-weight:600}
+.kpi__v small{font-size:15px;font-family:var(--sans);color:var(--ink-dim);font-weight:400}
+.kpi__l{font-size:11.5px;color:var(--ink-dim);margin-top:5px}
+
+/* ---------- table ---------- */
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface);margin:18px 0}
+table{width:100%;border-collapse:collapse;font-size:14px}
+thead th{background:var(--surface-2);font-size:11.5px;color:var(--ink-dim);text-align:left;padding:10px 14px;border-bottom:1px solid var(--line-strong);white-space:nowrap;font-weight:500}
+td{padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.75}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:nth-child(even){background:rgba(27,34,48,.022)}
+td strong{color:var(--ink)}
+.tnum{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* ---------- theory details ---------- */
+details.th{border:1px solid var(--line);border-radius:10px;background:var(--surface);margin-bottom:10px;overflow:hidden}
+details.th summary{list-style:none;cursor:pointer;padding:14px 18px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;transition:background .15s}
+details.th summary::-webkit-details-marker{display:none}
+details.th summary:hover{background:var(--surface-2)}
+details.th .th__n{font-family:var(--mono);font-size:11px;color:var(--saffron);background:var(--saffron-dim);padding:3px 7px;border-radius:3px}
+details.th .th__t{font-weight:700;font-size:15.5px;line-height:1.5}
+details.th .th__t small{display:block;font-weight:400;font-size:12.5px;color:var(--ink-dim);margin-top:2px}
+details.th .th__x{font-family:var(--mono);font-size:14px;color:var(--ink-dim);transition:transform .2s}
+details.th[open] .th__x{transform:rotate(45deg)}
+details.th .th__b{padding:0 18px 18px;font-size:14.5px;color:var(--ink-dim);border-top:1px solid var(--line)}
+details.th .th__b p{margin:12px 0 0;line-height:1.85}
+details.th .th__b ul{margin:8px 0 0;padding-left:20px}
+details.th .th__b li{margin-bottom:5px}
+.exam{margin-top:12px;font-size:13px;padding:9px 12px;border-radius:7px;background:var(--green-dim);color:#2f4a0c;border-left:2px solid var(--green);line-height:1.7}
+
+/* ---------- curve ---------- */
+.curve{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 20px 8px;margin:20px 0}
+.curve svg{width:100%;height:auto;display:block}
+.curve path.line{stroke-dasharray:1200;stroke-dashoffset:1200;animation:draw 1.6s ease-out .3s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.curve text{font-family:'JetBrains Mono',monospace;font-size:11px;fill:#636a78}
+.curve text.big{font-size:12px;fill:#1b2230;font-weight:600}
+
+/* ---------- callouts ---------- */
+.callout{border-left:3px solid var(--gold);background:var(--gold-dim);border-radius:0 8px 8px 0;padding:14px 18px;margin:20px 0;font-size:14.5px;line-height:1.85}
+.callout--sage{border-color:var(--green);background:var(--green-dim)}
+.callout--blue{border-color:var(--blue);background:var(--blue-dim)}
+.callout__t{font-size:11px;letter-spacing:.05em;margin-bottom:6px;font-weight:700}
+.callout p{margin:0 0 6px}
+.callout p:last-child{margin:0}
+
+/* ---------- mnemonic ---------- */
+.mn{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.mn__x{background:var(--surface);border:1px solid var(--line-strong);border-radius:8px;padding:10px 14px;font-size:14px;flex:1 1 160px;min-width:0;line-height:1.7}
+.mn__x b{display:block;font-family:var(--mono);font-size:15px;color:var(--saffron);letter-spacing:.05em;margin-bottom:2px}
+
+/* ---------- revision list ---------- */
+.rev{counter-reset:r;list-style:none;padding:0;margin:18px 0}
+.rev li{counter-increment:r;position:relative;padding:10px 0 10px 46px;border-bottom:1px solid var(--line);font-size:15px;line-height:1.8}
+.rev li:last-child{border-bottom:none}
+.rev li::before{content:counter(r,decimal-leading-zero);position:absolute;left:0;top:12px;font-family:var(--mono);font-size:11px;color:var(--saffron);background:var(--saffron-dim);padding:2px 6px;border-radius:3px}
+
+/* ---------- reveal ---------- */
+.rv{opacity:0;transform:translateY(16px);transition:opacity .6s cubic-bezier(.2,.7,.2,1),transform .6s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .rv{opacity:1;transform:none}
+}
+
+footer{padding:38px 0 0;font-size:13px;color:var(--ink-dim);border-top:1px solid var(--line);margin-top:20px;line-height:1.8}
+footer p{margin:0 0 8px}
+footer b{color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="progress" id="prog"></div>
+
+<div class="shell">
+<aside class="side">
+  <div>
+    <div class="side__brand">कक्षा 12 · मनोविज्ञान</div>
+    <h2 class="side__title">अध्याय 1<br>मनोवैज्ञानिक गुणों में<br>विभिन्नताएँ</h2>
+  </div>
+  <nav id="nav">
+    <a href="#story">कहानी</a>
+    <a href="#g1">1 · व्यक्तिगत विभिन्नताएँ</a>
+    <a href="#g2">2 · बुद्धि और IQ</a>
+    <a href="#g3">3 · बुद्धि के सिद्धांत</a>
+    <a href="#g4">4 · संवेगात्मक बुद्धि</a>
+    <a href="#g5">5 · विशेष योग्यताएँ व सृजनात्मकता</a>
+    <a href="#g6">6 · मूल्यांकन</a>
+    <a href="#g7">7 · चरम स्तर व संस्कृति</a>
+    <a href="#rev">पुनरावृत्ति व सुझाव</a>
+  </nav>
+  <div class="side__foot">NCERT कक्षा XII · मनोविज्ञान (037)<br>बोर्ड उत्तरों के लिए लिखे नोट्स</div>
+</aside>
+
+<main>
+
+<header class="hero">
+  <div class="kicker">अध्याय 01 · एनिमेटेड नोट्स</div>
+  <h1>एक मन दूसरे मन से<br><em>भिन्न क्यों है?</em></h1>
+  <p class="hero__sub"><b>मनोवैज्ञानिक गुणों में विभिन्नताएँ</b> — बुद्धि, उसके सिद्धांत, संवेगात्मक बुद्धि, सृजनात्मकता, मूल्यांकन और योग्यता के दो चरम स्तर — सब कुछ कहानी के ढंग से, एक ही पृष्ठ पर।</p>
+  <div class="chips">
+    <span class="chip chip--hot">बोर्ड में लगभग 10 अंक</span>
+    <span class="chip">9 सिद्धांत</span>
+    <span class="chip">IQ व सामान्य वक्र</span>
+    <span class="chip">भारत में मूल्यांकन</span>
+    <span class="chip">6 अंक के उत्तर तैयार</span>
+  </div>
+  <div class="scroll-cue"><span>↓</span> पढ़ना शुरू कीजिए</div>
+</header>
+
+<section class="story rv" id="story">
+  <div class="story__label">इस अध्याय को जोड़ने वाली कहानी</div>
+  <h3>आरव “मन के संग्रहालय” में</h3>
+  <div class="beat"><div class="beat__n">01</div><p>आरव रोज़ छह घंटे पढ़ता है। उसकी सहेली निशा तीन घंटे पढ़कर भी उससे अधिक अंक लाती है। वह शिक्षक से पूछता है — <q>क्या मैं कम बुद्धिमान हूँ, या बस अलग हूँ?</q></p></div>
+  <div class="beat"><div class="beat__n">02</div><p>शिक्षक उसे मनोवैज्ञानिक डॉ. मीरा के पास भेजते हैं। वे उसे सात कक्षों वाले संग्रहालय में ले जाती हैं और कहती हैं — <q>हर कक्ष तुम्हारे प्रश्न का एक हिस्सा उत्तर देगा।</q></p></div>
+  <div class="beat"><div class="beat__n">03</div><p>अंतिम कक्ष तक आते-आते आरव “कौन अधिक बुद्धिमान है” पूछना छोड़ देता है। वह पूछने लगता है — <em>किस बात में बुद्धिमान, कैसे मापा गया, और किस संस्कृति में</em> — और यही इस अध्याय का सार है।</p></div>
+</section>
+
+<section class="gal rv" id="g1">
+  <div class="gal__head"><span class="gal__num">कक्ष 01</span><span class="gal__label">पहला कमरा</span></div>
+  <h2>कोई दो मन एक जैसे नहीं</h2>
+  <p class="lede">कक्षा में प्रवेश करते ही दिख जाता है — कोई बच्चा पहेली सेकंडों में हल कर देता है, कोई सुंदर लिखता है, कोई समूह को सहज ही संभाल लेता है। मनोविज्ञान इसी सामान्य तथ्य से आरंभ होता है — <b>व्यक्तिगत विभिन्नताएँ</b>।</p>
+
+  <div class="grid g2">
+    <div class="card card--accent rv">
+      <div class="card__label">परिभाषा</div>
+      <h4>व्यक्तिगत विभिन्नताएँ</h4>
+      <p>लोगों के मनोवैज्ञानिक गुणों — बुद्धि, योग्यता (एप्टीट्यूड), रुचि, व्यक्तित्व, अभिवृत्ति व मूल्य — में पाए जाने वाले अंतर। मनोविज्ञान यह दोनों देखता है कि <b>क्या</b> भिन्न है और <b>क्यों</b> भिन्न है।</p>
+    </div>
+    <div class="card card--sage rv">
+      <div class="card__label">दो स्रोत</div>
+      <h4>आनुवंशिकता × पर्यावरण</h4>
+      <p><b>आनुवंशिकता</b> सीमा देती है — जो क्षमता आप लेकर जन्मे। <b>पर्यावरण</b> तय करता है कि उस सीमा के भीतर आप कहाँ पहुँचेंगे: पोषण, विद्यालय, परिवार, संस्कृति व अवसर। अधिकांश अंतर दोनों की अंतःक्रिया का परिणाम है, किसी एक का चुनाव नहीं।</p>
+    </div>
+  </div>
+
+  <h3 class="sub">पाँच मनोवैज्ञानिक गुण जिनके नाम याद रखने हैं</h3>
+  <div class="grid g3">
+    <div class="card rv"><div class="card__label">1</div><h4>बुद्धि (Intelligence)</h4><p>जगत को समझने, तर्कसंगत रूप से सोचने तथा चुनौतियों का सामना करते हुए संसाधनों का प्रभावी उपयोग करने की समग्र क्षमता।</p></div>
+    <div class="card rv"><div class="card__label">2</div><h4>योग्यता (Aptitude)</h4><p>प्रशिक्षण से कोई कौशल अर्जित करने की <b>संभावना</b> — भविष्य की उपलब्धि का संकेत, उपलब्धि का प्रमाण नहीं।</p></div>
+    <div class="card rv"><div class="card__label">3</div><h4>रुचि (Interest)</h4><p>एक क्रिया को दूसरी पर वरीयता देना; रुचि-सूचियों से मापी जाती और कैरियर मार्गदर्शन में प्रयुक्त होती है।</p></div>
+    <div class="card rv"><div class="card__label">4</div><h4>अभिवृत्ति (Attitude)</h4><p>किसी व्यक्ति, वस्तु या मुद्दे का अनुकूल या प्रतिकूल मूल्यांकन करने की अधिगत प्रवृत्ति।</p></div>
+    <div class="card rv"><div class="card__label">5</div><h4>मूल्य (Values)</h4><p>इस बारे में स्थायी विश्वास कि क्या वांछनीय व अच्छा है — ईमानदारी, न्याय, उपलब्धि — जो अनेक अभिवृत्तियों का मार्गदर्शन करते हैं।</p></div>
+  </div>
+</section>
+
+<section class="gal rv" id="g2">
+  <div class="gal__head"><span class="gal__num">कक्ष 02</span><span class="gal__label">मापन का कमरा</span></div>
+  <h2>बुद्धि, और वह संख्या जो हम उसे देते हैं</h2>
+  <p class="lede"><b>मनोमितीय (साइकोमेट्रिक) उपागम</b> बुद्धि को मापनीय योग्यताओं का समूह मानता है और पूछता है: इसके भाग क्या हैं, और उन्हें अंक कैसे दें? वह अंक है IQ — और वह उतना ही अच्छा है जितना उसे देने वाला परीक्षण।</p>
+
+  <div class="formula rv">
+    <div class="formula__eq">
+      IQ = <b>MA</b> ÷ <b>CA</b> × 100
+    </div>
+    <div class="formula__note">
+      <strong>MA</strong> = मानसिक आयु (जिस आयु-स्तर के प्रश्न आप हल करते हैं)<br>
+      <strong>CA</strong> = कालानुक्रमिक आयु (आपकी वास्तविक आयु)<br><br>
+      आरव 12 वर्ष का है और 15 वर्ष के स्तर के प्रश्न हल करता है:<br>
+      IQ = 15 ÷ 12 × 100 = <strong>125</strong>
+    </div>
+  </div>
+
+  <h3 class="sub">IQ सामान्य वक्र पर कहाँ पड़ता है</h3>
+  <div class="curve rv">
+    <svg viewBox="0 0 640 210" role="img" aria-label="IQ का सामान्य वितरण, माध्य 100">
+      <line x1="30" y1="175" x2="610" y2="175" stroke="#dcd5c8" stroke-width="1"/>
+      <path class="line" d="M40 172 C 130 172, 175 168, 210 140 C 250 105, 275 40, 320 40 C 365 40, 390 105, 430 140 C 465 168, 510 172, 600 172"
+            fill="none" stroke="#1e3a5f" stroke-width="2.4" stroke-linecap="round"/>
+      <line x1="320" y1="40" x2="320" y2="175" stroke="#1e3a5f" stroke-width="1" stroke-dasharray="3 4" opacity=".5"/>
+      <text x="300" y="30" class="big">100</text>
+      <text x="205" y="192">70</text>
+      <text x="258" y="192">85</text>
+      <text x="373" y="192">115</text>
+      <text x="425" y="192">130</text>
+      <text x="42" y="192">55</text>
+      <text x="560" y="192">145</text>
+      <text x="26" y="205" style="font-size:10px">बौद्धिक न्यूनता ←</text>
+      <text x="470" y="205" style="font-size:10px">→ प्रतिभाशाली</text>
+    </svg>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi rv"><div class="kpi__v">100</div><div class="kpi__l">औसत IQ</div></div>
+    <div class="kpi rv"><div class="kpi__v">130<small>+</small></div><div class="kpi__l">प्रतिभाशाली</div></div>
+    <div class="kpi rv"><div class="kpi__v">70<small>−</small></div><div class="kpi__l">बौद्धिक न्यूनता</div></div>
+    <div class="kpi rv"><div class="kpi__v">68<small>%</small></div><div class="kpi__l">85 से 115 के बीच</div></div>
+  </div>
+
+  <h3 class="sub">NCERT सारणी के अनुसार वर्गीकरण</h3>
+  <div class="tw rv">
+    <table>
+      <thead><tr><th>IQ सीमा</th><th>वर्गीकरण</th><th>कक्षा में इसका अर्थ</th></tr></thead>
+      <tbody>
+        <tr><td class="tnum">130 व अधिक</td><td><strong>प्रतिभाशाली</strong></td><td>शीघ्र सीखता; दोहराव के स्थान पर संवर्धन चाहिए</td></tr>
+        <tr><td class="tnum">90 – 109</td><td>औसत</td><td>किसी भी कक्षा के अधिकांश विद्यार्थी</td></tr>
+        <tr><td class="tnum">80 – 89</td><td>औसत से नीचे</td><td>अधिक अभ्यास व संरचना चाहिए</td></tr>
+        <tr><td class="tnum">70 – 79</td><td>सीमांत</td><td>सहयोग मिले तो अनुत्तीर्ण नहीं होगा</td></tr>
+        <tr><td class="tnum">55 – 70</td><td>हल्की न्यूनता</td><td>विशेष सहायता से शिक्षित किया जा सकता</td></tr>
+        <tr><td class="tnum">40 – 55</td><td>मध्यम</td><td>स्वयं की देखभाल व सरल कार्य का प्रशिक्षण</td></tr>
+        <tr><td class="tnum">25 – 40</td><td>गंभीर</td><td>निरंतर देखरेख आवश्यक</td></tr>
+        <tr><td class="tnum">25 से कम</td><td>अति गंभीर</td><td>पूर्ण देखभाल; स्वयं-सहायता बहुत सीमित</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout callout--sage rv"><div class="callout__t">परीक्षा की पंक्ति</div><p>IQ किसी परीक्षण पर मिला <b>अंक</b> है, व्यक्ति पर चिपका स्थायी लेबल नहीं। वही बच्चा दो परीक्षणों पर, दो भाषाओं में, दो दिनों में भिन्न अंक पा सकता है — इसीलिए विश्वसनीयता, वैधता व मानक इतने महत्वपूर्ण हैं।</p></div>
+</section>
+
+<section class="gal rv" id="g3">
+  <div class="gal__head"><span class="gal__num">कक्ष 03</span><span class="gal__label">नौ द्वार</span></div>
+  <h2>नौ सिद्धांत, एक प्रश्न: बुद्धि किस चीज़ से बनी है?</h2>
+  <p class="lede">इस कक्ष का हर द्वार एक सिद्धांत है। एक-एक खोलिए — परीक्षक को <b>नाम, प्रस्तावक, मूल विचार और एक उदाहरण</b> इसी क्रम में चाहिए।</p>
+
+  <details class="th rv"><summary><span class="th__n">01</span><span class="th__t">द्वि-कारक सिद्धांत <small>स्पीयरमैन · 1927</small></span><span class="th__x">+</span></summary>
+    <div class="th__b">
+      <p>हर कार्य में दो कारक होते हैं: सामान्य कारक <b>g</b> जो सभी कार्यों में व्याप्त है, और विशिष्ट कारक <b>s</b> जो उस कार्य का अपना है। जो एक मानसिक कार्य में अच्छा है, वह सामान्यतः दूसरों में भी अच्छा होता है — क्योंकि <b>g</b> साझा है।</p>
+      <ul><li><b>g</b> — सामान्य मानसिक ऊर्जा, सभी योग्यताओं में सामान्य</li><li><b>s</b> — किसी विशेष कार्य तक सीमित, जैसे संगीत या अंकगणित</li></ul>
+      <p><b>उदाहरण:</b> तर्क में अच्छा विद्यार्थी सामान्यतः बोध में भी अच्छा होता — यही साझा <b>g</b> है।</p>
+      <div class="exam">उत्तर की शुरुआत: “स्पीयरमैन ने कहा कि बुद्धि में एक सामान्य कारक <i>g</i> तथा विशिष्ट कारक <i>s</i> होते हैं…”</div>
+    </div>
+  </details>
+
+  <details class="th rv"><summary><span class="th__n">02</span><span class="th__t">प्राथमिक मानसिक योग्यताएँ <small>थर्स्टन · 1938</small></span><span class="th__x">+</span></summary>
+    <div class="th__b">
+      <p>बुद्धि एक योग्यता नहीं, <b>सात स्वतंत्र प्राथमिक मानसिक योग्यताएँ</b> हैं:</p>
+      <ul><li>शाब्दिक बोध (Verbal comprehension)</li><li>शाब्दिक प्रवाह (Verbal fluency)</li><li>संख्यात्मक योग्यता</li><li>स्थानिक संबंध</li><li>प्रत्यक्षण गति</li><li>स्मृति</li><li>तर्क (आगमनात्मक व निगमनात्मक)</li></ul>
+      <p><b>परीक्षा बिंदु:</b> थर्स्टन ने एकल <i>g</i> को नकारा; बाद के शोध ने दिखाया कि सातों परस्पर सहसंबद्ध हैं, अतः द्वितीय-कोटि का सामान्य कारक स्वीकार किया गया।</p>
+    </div>
+  </details>
+
+  <details class="th rv"><summary><span class="th__n">03</span><span class="th__t">बुद्धि की संरचना <small>गिलफोर्ड · 1967</small></span><span class="th__x">+</span></summary>
+    <div class="th__b">
+      <p>बुद्धि तीन-आयामी संरचना है — <b>क्रियाएँ × विषय-वस्तु × उत्पाद</b> — जिससे 180 संभावित कारक बनते हैं।</p>
+      <ul><li><b>क्रियाएँ (6):</b> संज्ञान, स्मृति-अंकन, स्मृति-धारण, अपसारी चिंतन, अभिसारी चिंतन, मूल्यांकन</li><li><b>विषय-वस्तु (5):</b> दृश्य, श्रव्य, प्रतीकात्मक, अर्थगत, व्यवहारगत</li><li><b>उत्पाद (6):</b> इकाई, वर्ग, संबंध, तंत्र, रूपांतरण, निहितार्थ</li></ul>
+      <p><b>महत्व:</b> गिलफोर्ड ने <b>अपसारी चिंतन</b> की अवधारणा दी, जो आगे चलकर सृजनात्मकता के परीक्षण का आधार बनी।</p>
+    </div>
+  </details>
+
+  <details class="th rv"><summary><span class="th__n">04</span><span class="th__t">बहु-बुद्धि सिद्धांत <small>गार्डनर · 1983</small></span><span class="th__x">+</span></summary>
+    <div class="th__b">
+      <p>बुद्धि <b>एक इकाई नहीं</b>; ये कई तुलनात्मक रूप से स्वतंत्र बुद्धियाँ हैं, जिनका अपना तंत्रिका आधार और विकास-पथ है:</p>
+      <ul><li><b>भाषिक</b> — शब्द, लेखन, तर्क</li><li><b>तार्किक-गणितीय</b> — संख्या, तर्क, विज्ञान</li><li><b>स्थानिक</b> — नक्शा, डिज़ाइन, मानसिक घुमाव</li><li><b>संगीतिक</b> — लय, सुर, रचना</li><li><b>शारीरिक-गतिज</b> — खेल, नृत्य, शल्य चिकित्सा</li><li><b>अंतर्वैयक्तिक</b> — दूसरों को समझना</li><li><b>अंतःवैयक्तिक</b> — स्वयं को समझना</li><li><b>प्रकृतिवादी</b> — पेड़-पौधे, जीव, प्रकृति के प्रतिरूप पहचानना</li></ul>
+      <p><b>शिक्षा में प्रयोग:</b> गणित में कमजोर बच्चा संगीत या अंतर्वैयक्तिक कौशल में श्रेष्ठ हो सकता है, अतः विद्यालय को सफलता के अनेक मार्ग देने चाहिए। गार्डनर ने यह भी कहा कि ये बुद्धियाँ <b>मिलकर</b> काम करती हैं — नर्तक शारीरिक-गतिज के साथ संगीतिक व स्थानिक बुद्धि भी प्रयोग करता है।</p>
+      <div class="exam">बार-बार पूछा जाने वाला 3 अंक का प्रश्न: “कोई विद्यार्थी इसमें अच्छा है… बुद्धि पहचानिए और न्यायसंगत ठहराइए।”</div>
+    </div>
+  </details>
+
+  <details class="th rv"><summary><span class="th__n">05</span><span class="th__t">त्रिभुज सिद्धांत <small>स्टर्नबर्ग · 1985</small></span><span class="th__x">+</span></summary>
+    <div class="th__b">
+      <p>बुद्धि के तीन पक्ष:</p>
+      <ul><li><b>घटकीय</b> (विश्लेषणात्मक) — सूचना कैसे संसाधित होती है: संकेतन, संयोजन, तुलना। विद्यालय की “किताबी समझ”।</li><li><b>अनुभवात्मक</b> (सृजनात्मक) — <b>नवीनता</b> से निपटना और फिर नए कौशल को स्वचालित बना लेना।</li><li><b>प्रासंगिक</b> (व्यावहारिक) — वास्तविक परिवेश में अनुकूलन, उसे आकार देना और चुनना। “व्यवहार-कुशलता”।</li></ul>
+      <p><b>उदाहरण:</b> जो विद्यार्थी अनदेखी समस्या हल करता (अनुभवात्मक), विधि समझाता (घटकीय) और शिक्षक से समय-सीमा पर बात कर लेता है (प्रासंगिक)।</p>
+    </div>
+  </details>
+
+  <details class="th rv"><summary><span class="th__n">06</span><span class="th__t">PASS प्रतिमान <small>दास, नागलीरी व किर्बी · 1994</small></span><span class="th__x">+</span></summary>
+    <div class="th__b">
+      <p>लूरिया के मस्तिष्क-शोध पर आधारित — बुद्धि चार संज्ञानात्मक प्रक्रियाओं का कार्य है:</p>
+      <ul><li><b>P</b>lanning (योजना) — निर्णय, निगरानी, स्व-सुधार</li><li><b>A</b>ttention–Arousal (ध्यान-उद्बोधन) — केंद्रित ध्यान व सतर्कता</li><li><b>S</b>imultaneous (साथ-साथ) — अलग-अलग अंशों को जोड़कर समग्र देखना (जैसे प्रतिरूप पहचानना)</li><li><b>S</b>uccessive (क्रमिक) — सूचना को क्रम में रखना (जैसे चरणों का पालन)</li></ul>
+      <p><b>परीक्षा पंक्ति:</b> PASS बुद्धि के <i>पीछे की प्रक्रियाएँ</i> बताता है, कोई अंक नहीं — यह सूचना-प्रसंस्करण दृष्टि है।</p>
+    </div>
+  </details>
+
+  <details class="th rv"><summary><span class="th__n">07</span><span class="th__t">पदानुक्रमित प्रतिमान <small>वर्नन · 1961</small></span><span class="th__x">+</span></summary>
+    <div class="th__b">
+      <p>बुद्धि पदानुक्रम में व्यवस्थित है: सबसे ऊपर सामान्य कारक, फिर <b>प्रमुख समूह कारक</b> — शाब्दिक-शैक्षिक (<i>v:ed</i>) तथा स्थानिक-यांत्रिक (<i>k:m</i>) — फिर <b>लघु समूह कारक</b>, और तल पर विशिष्ट कारक।</p>
+      <p><b>उपयोग:</b> समझाता है कि योग्यताएँ न पूर्णतः अलग हैं (थर्स्टन) और न पूर्णतः एक (स्पीयरमैन) — वे नेस्टेड हैं।</p>
+    </div>
+  </details>
+
+  <details class="th rv"><summary><span class="th__n">08</span><span class="th__t">तरल व क्रिस्टलीय बुद्धि <small>कैटेल व हॉर्न</small></span><span class="th__x">+</span></summary>
+    <div class="th__b">
+      <ul><li><b>तरल (Gf)</b> — जैविक आधार; नई परिस्थितियों में तर्क करने की क्षमता; तुलनात्मक रूप से संस्कृति-मुक्त; <b>आयु के साथ घटती है</b>।</li><li><b>क्रिस्टलीय (Gc)</b> — शिक्षा व अनुभव से अर्जित ज्ञान व कौशल; संस्कृति-बद्ध; <b>आयु के साथ बढ़ती या स्थिर रहती है</b>।</li></ul>
+      <p><b>उदाहरण:</b> नई तरह की पहेली हल करना = Gf; राज्यों की राजधानियाँ जानना = Gc।</p>
+    </div>
+  </details>
+
+  <details class="th rv"><summary><span class="th__n">09</span><span class="th__t">स्तर I व स्तर II <small>जेन्सन</small></span><span class="th__x">+</span></summary>
+    <div class="th__b">
+      <ul><li><b>स्तर I — साहचर्य अधिगम:</b> रटना, तथ्यों का स्मरण, सरल साहचर्य। यह सबमें होता है।</li><li><b>स्तर II — संज्ञानात्मक सक्षमता:</b> अमूर्त तर्क, समस्या-समाधान, संबंध देखना। IQ परीक्षण मुख्यतः इसी को मापते हैं।</li></ul>
+      <p><b>कक्षा से जोड़िए:</b> बच्चा हर तिथि याद रख सकता है (स्तर I) परंतु कारणों का विश्लेषण नहीं कर पाता (स्तर II) — दोनों एक ही योग्यता नहीं।</p>
+    </div>
+  </details>
+
+  <div class="callout rv"><div class="callout__t">नौ को याद रखने की कुंजी</div><p><b>स्पी-थ-गि-गा-स्ट-पा-व-का-जे</b> → स्पीयरमैन, थर्स्टन, गिलफोर्ड, गार्डनर, स्टर्नबर्ग, PASS, वर्नन, कैटेल, जेन्सन। पाँच बार बोलिए और सूची आपकी।</p></div>
+</section>
+
+<section class="gal rv" id="g4">
+  <div class="gal__head"><span class="gal__num">कक्ष 04</span><span class="gal__label">हृदय का कमरा</span></div>
+  <h2>संवेगात्मक बुद्धि — भावनाएँ पढ़ने की क्षमता</h2>
+  <p class="lede">दो विद्यार्थी समान अंक लाते हैं। एक परीक्षा से पहले घबरा जाता है, दूसरा शांत रहकर मित्रों की सहायता करता है। IQ समान, <b>संवेगात्मक बुद्धि</b> भिन्न — अर्थात अपनी तथा दूसरों की भावनाओं की निगरानी करने, उनमें भेद करने और उस सूचना से चिंतन व कार्य का मार्गदर्शन करने की क्षमता।</p>
+
+  <div class="grid g3">
+    <div class="card card--accent rv"><div class="card__label">1</div><h4>आत्म-जागरूकता</h4><p>अपनी भावनाओं को होते ही पहचानना — “मैं इस समय चिंतित हूँ, और क्यों”।</p></div>
+    <div class="card card--accent rv"><div class="card__label">2</div><h4>आत्म-नियमन</h4><p>उन भावनाओं का प्रबंधन: स्वयं को शांत करना, तात्कालिक आवेग पर नियंत्रण।</p></div>
+    <div class="card card--accent rv"><div class="card__label">3</div><h4>अभिप्रेरणा</h4><p>भावनाओं को लक्ष्य की ओर लगाना — असफलता के बाद भी लगे रहना।</p></div>
+    <div class="card card--accent rv"><div class="card__label">4</div><h4>सहानुभूति</h4><p>दूसरों की भावनाएँ सही पढ़ना और उन पर प्रतिक्रिया देना — सहायक व्यवहार का आधार।</p></div>
+    <div class="card card--accent rv"><div class="card__label">5</div><h4>सामाजिक कौशल</h4><p>संबंध संभालना: सुनना, संघर्ष सुलझाना, वर्चस्व के बिना मनाना।</p></div>
+  </div>
+  <div class="callout callout--blue rv"><div class="callout__t">किन नामों को उद्धृत करें</div><p><b>सैलोवे व मेयर</b> ने संवेगात्मक बुद्धि को परिभाषित किया; <b>डैनियल गोलमैन</b> ने उपर्युक्त पाँच घटक लोकप्रिय बनाए। संवेगात्मक बुद्धि संबंधों व कार्य में सफलता का पूर्वानुमान <b>IQ से अलग</b> भी करती है — परंतु उसका स्थान नहीं लेती।</p></div>
+</section>
+
+<section class="gal rv" id="g5">
+  <div class="gal__head"><span class="gal__num">कक्ष 05</span><span class="gal__label">कार्यशाला</span></div>
+  <h2>विशेष योग्यताएँ — और सृजनात्मकता</h2>
+  <p class="lede">बुद्धि एक छत्र है। उसके नीचे संकीर्ण योग्यताएँ हैं जो विशेष प्रकार की सफलता बताती हैं — और एक गुण जिसे कोई IQ परीक्षण नहीं पकड़ पाता: सृजनात्मकता।</p>
+
+  <div class="tw rv">
+    <table>
+      <thead><tr><th>योग्यता</th><th>क्या है</th><th>कैसे मापी जाती है</th><th>उदाहरण</th></tr></thead>
+      <tbody>
+        <tr><td><strong>योग्यता (Aptitude)</strong></td><td>प्रशिक्षण से कौशल अर्जित करने की संभावना</td><td>विभेदक योग्यता परीक्षण (DAT)</td><td>अच्छी स्थानिक समझ → इंजीनियरिंग ड्राइंग</td></tr>
+        <tr><td><strong>उपलब्धि (Achievement)</strong></td><td>जो पहले सीख लिया गया</td><td>उपलब्धि परीक्षण, बोर्ड परीक्षा</td><td>गणित में प्राप्तांक</td></tr>
+        <tr><td><strong>रुचि (Interest)</strong></td><td>किसी क्रिया के प्रति वरीयता</td><td>रुचि-सूचियाँ</td><td>लेखाशास्त्र के स्थान पर जीव विज्ञान चुनना</td></tr>
+        <tr><td><strong>अभिवृत्ति (Attitude)</strong></td><td>किसी वस्तु या मुद्दे का मूल्यांकन</td><td>अभिवृत्ति पैमाने</td><td>पुनर्चक्रण के प्रति अनुकूल दृष्टि</td></tr>
+        <tr><td><strong>मूल्य (Values)</strong></td><td>इस बारे में स्थायी विश्वास कि क्या अच्छा है</td><td>मूल्य-सूचियाँ</td><td>अंकों से ऊपर ईमानदारी रखना</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="sub">सृजनात्मकता बुद्धि से भिन्न है</h3>
+  <div class="grid g2">
+    <div class="card card--sage rv">
+      <div class="card__label">मूल विचार</div>
+      <h4>नवीनता + उपयोगिता</h4>
+      <p>सृजनात्मकता कुछ <b>नया व मौलिक</b> उत्पन्न करने की क्षमता है, जो <b>उपयोगी या उपयुक्त</b> भी हो। यह <b>अपसारी चिंतन</b> में दिखती है — खुले प्रश्न पर अनेक संभावित उत्तर उत्पन्न करना, एक सही उत्तर (अभिसारी चिंतन) के स्थान पर।</p>
+      <p>गिलफोर्ड ने इसके घटक बताए: <b>प्रवाह</b> (अनेक विचार), <b>लचीलापन</b> (भिन्न श्रेणियाँ), <b>मौलिकता</b> (असामान्य विचार) तथा <b>विस्तार</b> (विवरण जोड़ना)।</p>
+    </div>
+    <div class="card card--blue rv">
+      <div class="card__label">प्रसिद्ध निष्कर्ष</div>
+      <h4>केवल बुद्धि सृजनात्मकता की गारंटी नहीं</h4>
+      <p>टर्मन के प्रतिभाशाली बच्चों के अध्ययन में उच्च IQ ने वयस्कता में सृजनात्मक उपलब्धि सुनिश्चित नहीं की। बुद्धि व सृजनात्मकता का सहसंबंध <b>धनात्मक परंतु मध्यम</b> है: एक सीमा के बाद सृजनात्मकता खुलापन, लगन, अभिप्रेरणा और भिन्न सोचने की स्वतंत्रता पर निर्भर करती है।</p>
+      <p>इसीलिए सृजनात्मकता के परीक्षण <b>मुक्त-अंत</b> होते हैं — “ईंट के कितने उपयोग सोच सकते हो?” — जिनका कोई एक सही उत्तर नहीं होता।</p>
+    </div>
+  </div>
+</section>
+
+<section class="gal rv" id="g6">
+  <div class="gal__head"><span class="gal__num">कक्ष 06</span><span class="gal__label">क्लिनिक</span></div>
+  <h2>व्यक्ति का मूल्यांकन वास्तव में कैसे होता है?</h2>
+  <p class="lede">मनोवैज्ञानिक परीक्षण व्यवहार के निदर्शन का संरचित व मानकीकृत साधन है। किसी भी अंक पर विश्वास करने से पहले तीन गुण पूरे होने चाहिए — और चुनने के लिए चार विधियाँ हैं।</p>
+
+  <div class="grid g3">
+    <div class="card rv"><div class="card__label">गुण 1</div><h4>विश्वसनीयता</h4><p>संगति: वही व्यक्ति परीक्षण दोहराने पर, या समानांतर रूप पर, लगभग वही अंक पाए। विश्वसनीय परीक्षण यादृच्छिक त्रुटि से मुक्त होता है।</p></div>
+    <div class="card rv"><div class="card__label">गुण 2</div><h4>वैधता</h4><p>क्या वह मापता है जिसका दावा करता है? केवल शब्दावली मापने वाला “बुद्धि परीक्षण” विश्वसनीय हो सकता है, वैध नहीं।</p></div>
+    <div class="card rv"><div class="card__label">गुण 3</div><h4>मानक</h4><p>प्रतिनिधिक तुलना-समूह के अंक। कच्चा अंक तब तक अर्थहीन है जब तक मानक के सामने न रखा जाए — “IQ 100” का अर्थ इसी से बनता है।</p></div>
+  </div>
+
+  <h3 class="sub">मूल्यांकन की चार विधियाँ</h3>
+  <div class="tw rv">
+    <table>
+      <thead><tr><th>विधि</th><th>क्या होता है</th><th>लाभ</th><th>सीमा</th></tr></thead>
+      <tbody>
+        <tr><td><strong>साक्षात्कार</strong></td><td>आमने-सामने बातचीत, संरचित या असंरचित</td><td>विस्तृत जानकारी, लचीलापन, तालमेल</td><td>समय लेने वाला; व्यक्तिपरक; सामाजिक वांछनीयता</td></tr>
+        <tr><td><strong>प्रेक्षण</strong></td><td>स्वाभाविक या नियंत्रित परिस्थिति में व्यवहार का अंकन</td><td>वास्तविक व्यवहार, स्व-कथन नहीं</td><td>प्रेक्षक पूर्वाग्रह; प्रतिक्रियाशीलता; निदर्शन दोष</td></tr>
+        <tr><td><strong>निर्धारण पैमाना</strong></td><td>व्यक्ति को श्रेणीबद्ध पैमाने (जैसे 1–5) पर आँकना</td><td>शीघ्र, तुलनीय, सरल अंकन</td><td>प्रभामंडल प्रभाव; केंद्रीय प्रवृत्ति; उदारता</td></tr>
+        <tr><td><strong>मनोवैज्ञानिक परीक्षण</strong></td><td>निश्चित अंकन वाले मानकीकृत प्रश्न</td><td>वस्तुनिष्ठ, विश्वसनीय, मानकीकृत</td><td>प्रशिक्षित प्रयोग आवश्यक; संस्कृति-बद्ध हो सकता</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="sub">भारत में मूल्यांकन — एक-एक पंक्ति में नाम</h3>
+  <div class="grid g3">
+    <div class="card rv"><div class="card__label">प्रक्षेपी</div><h4>रोर्शा व TAT</h4><p>स्याही के धब्बे (रोर्शा) और चित्र-कहानी कार्ड (थीमैटिक एपरसेप्शन टेस्ट) उन आवश्यकताओं व द्वंद्वों को उजागर करते हैं जिन्हें व्यक्ति सीधे नहीं बता सकता।</p></div>
+    <div class="card rv"><div class="card__label">स्व-कथन</div><h4>MMPI व JMPI</h4><p>MMPI व्यापक रूप से प्रयुक्त व्यक्तित्व सूची है; <b>JMPI</b> भारतीय परिवेश में उसका अनुकूलित रूप है।</p></div>
+    <div class="card rv"><div class="card__label">बुद्धि</div><h4>WISC-R व MISIC</h4><p>बच्चों के लिए वेक्सलर पैमाना तथा <b>MISIC</b> (मालिन का भारतीय बालक बुद्धि पैमाना), भारतीय निदर्शन के लिए अनुकूलित।</p></div>
+    <div class="card rv"><div class="card__label">भारतीय</div><h4>भाटिया बैटरी</h4><p>भारत में विकसित <b>निष्पादन</b> परीक्षणों की बैटरी — वहाँ उपयोगी जहाँ भाषा या शिक्षा शाब्दिक परीक्षण को विकृत कर देती।</p></div>
+    <div class="card rv"><div class="card__label">योग्यता</div><h4>DAT</h4><p>विभेदक योग्यता परीक्षण अलग-अलग योग्यताएँ — लिपिकीय, यांत्रिक, संख्यात्मक, शाब्दिक — मापता है; शैक्षिक व कैरियर मार्गदर्शन में प्रयुक्त।</p></div>
+    <div class="card rv"><div class="card__label">व्यक्तित्व</div><h4>16 PF</h4><p>कैटेल का 16 व्यक्तित्व कारक प्रश्नावली, जो भारत में भी व्यापक रूप से अनुकूलित व प्रयुक्त है।</p></div>
+  </div>
+</section>
+
+<section class="gal rv" id="g7">
+  <div class="gal__head"><span class="gal__num">कक्ष 07</span><span class="gal__label">अंतिम कमरा</span></div>
+  <h2>दो चरम स्तर — और संस्कृति का प्रश्न</h2>
+  <p class="lede">हर वितरण के दो सिरे होते हैं। एक सिरे पर वे बच्चे जिन्हें संवर्धन चाहिए; दूसरे पर वे जिन्हें सहायता। और इन दोनों के पार वह प्रश्न है जो संग्रहालय ने अंत के लिए बचाया — <b>क्या हर संस्कृति में बुद्धि एक जैसी है?</b></p>
+
+  <div class="grid g2">
+    <div class="card card--accent rv">
+      <div class="card__label">ऊपरी सिरा</div>
+      <h4>प्रतिभाशाली बच्चा — IQ 130+</h4>
+      <ul><li>शीघ्र सीखता, सहज स्मरण, जल्दी सामान्यीकरण</li><li>असामान्य, गहरे प्रश्न पूछता; प्रबल जिज्ञासा</li><li>चुने कार्यों में मौलिकता व लंबा ध्यान-काल</li><li>चुनौती-रहित कक्षा में ऊबा, बेचैन या अनुशासन-समस्या बन सकता</li></ul>
+      <p><b>शैक्षिक उपाय:</b> संवर्धन, त्वरण, स्वतंत्र परियोजनाएँ, मार्गदर्शन — वही कार्यपत्रक दोबारा नहीं।</p>
+    </div>
+    <div class="card card--blue rv">
+      <div class="card__label">निचला सिरा</div>
+      <h4>बौद्धिक न्यूनता — IQ 70 से कम</h4>
+      <p>बौद्धिक कार्यप्रणाली के साथ-साथ <b>अनुकूली व्यवहार</b> में भी कमी, जो विकास-काल में प्रकट होती है। स्तर: हल्की (55–70), मध्यम (40–55), गंभीर (25–40), अति गंभीर (25 से कम)।</p>
+      <p><b>शैक्षिक उपाय:</b> शीघ्र पहचान, व्यक्तिगत शिक्षा योजना, कार्यात्मक शिक्षा, व्यावसायिक प्रशिक्षण, परिवार की भागीदारी और सबसे बढ़कर — गरिमा।</p>
+    </div>
+  </div>
+
+  <h3 class="sub">तकनीकी बुद्धि बनाम समग्र (इंटीग्रल) बुद्धि</h3>
+  <div class="grid g2">
+    <div class="card rv"><div class="card__label">पाश्चात्य दृष्टि</div><h4>तकनीकी बुद्धि</h4>
+      <ul><li>उत्तर की <b>गति</b> तथा समस्या की <b>जटिलता</b> पर बल</li><li>तकनीकी विकास व व्यक्तिगत प्रदर्शन को महत्व</li><li>समयबद्ध, मानकीकृत परीक्षणों से मापन</li></ul>
+    </div>
+    <div class="card card--sage rv"><div class="card__label">भारतीय दृष्टि</div><h4>समग्र बुद्धि</h4>
+      <p>बुद्धि सामाजिक व सांस्कृतिक जीवन में अंतर्निहित है। इसकी चार सक्षमताएँ:</p>
+      <ul><li><b>संज्ञानात्मक</b> — जगत को समझने की सक्षमता</li><li><b>सामाजिक</b> — सामाजिक अंतर्क्रिया व संबंधों की सक्षमता</li><li><b>संवेगात्मक</b> — अपनी व दूसरों की भावनाओं के प्रबंधन की सक्षमता</li><li><b>उद्यमशील</b> — पहल लेने व संसाधन संभालने की सक्षमता</li></ul>
+    </div>
+  </div>
+  <div class="callout rv"><div class="callout__t">जो आरव ने अंत में समझा</div><p>परीक्षण उस परीक्षण पर, उस भाषा में, उस क्षण का <b>प्रदर्शन</b> मापता है। वह यह नहीं मापता कि बच्चा कितना आगे बढ़ सकता है, लोगों को कितना समझता है, या उसका समुदाय किसे बुद्धिमान मानता है। इसीलिए संस्कृति-निष्पक्ष परीक्षण, स्थानीय मानक और सूचना के अनेक स्रोत आवश्यक हैं।</p></div>
+</section>
+
+<section class="gal rv" id="rev">
+  <div class="gal__head"><span class="gal__num">पुनरावृत्ति</span><span class="gal__label">संग्रहालय बंद करने से पहले</span></div>
+  <h2>बारह पंक्तियाँ जो पूरा अध्याय थामे रखती हैं</h2>
+  <ol class="rev">
+    <li>मनोविज्ञान मनोवैज्ञानिक गुणों में <b>व्यक्तिगत विभिन्नताओं</b> से आरंभ होता है।</li>
+    <li>पाँच गुण: <b>बुद्धि, योग्यता, रुचि, अभिवृत्ति, मूल्य</b>।</li>
+    <li>आनुवंशिकता सीमा देती है; पर्यावरण तय करता है कि उस सीमा के भीतर आप कहाँ पहुँचेंगे।</li>
+    <li><b>IQ = MA/CA × 100</b>; औसत 100, प्रतिभाशाली ≥130, न्यूनता &lt;70।</li>
+    <li><b>स्पीयरमैन</b> — g + s; <b>थर्स्टन</b> — सात प्राथमिक मानसिक योग्यताएँ।</li>
+    <li><b>गिलफोर्ड</b> — क्रियाएँ × विषय-वस्तु × उत्पाद = 180 कारक; अपसारी चिंतन दिया।</li>
+    <li><b>गार्डनर</b> — आठ तुलनात्मक रूप से स्वतंत्र बुद्धियाँ; <b>स्टर्नबर्ग</b> — घटकीय, अनुभवात्मक, प्रासंगिक।</li>
+    <li><b>PASS</b> — योजना, ध्यान-उद्बोधन, साथ-साथ, क्रमिक; <b>वर्नन</b> — पदानुक्रमित।</li>
+    <li><b>कैटेल</b> — तरल (घटती) बनाम क्रिस्टलीय (बढ़ती); <b>जेन्सन</b> — स्तर I बनाम स्तर II।</li>
+    <li><b>संवेगात्मक बुद्धि</b> — आत्म-जागरूकता, आत्म-नियमन, अभिप्रेरणा, सहानुभूति, सामाजिक कौशल।</li>
+    <li>सृजनात्मकता = <b>नवीनता + उपयोगिता</b>, अपसारी चिंतन में दिखती; केवल बुद्धि उसकी गारंटी नहीं।</li>
+    <li>अच्छे परीक्षण के लिए <b>विश्वसनीयता, वैधता व मानक</b> आवश्यक; संस्कृति तय करती है कि बुद्धिमान किसे माना जाए।</li>
+  </ol>
+
+  <h3 class="sub">हाशिये पर लिखने योग्य संकेत-शब्द</h3>
+  <div class="mn">
+    <div class="mn__x"><b>स्पी-थ-गि-गा-स्ट-पा-व-का-जे</b>नौ सिद्धांत, क्रम में</div>
+    <div class="mn__x"><b>जाग-निय-अभि-सहा-सामा</b>संवेगात्मक बुद्धि के पाँच घटक</div>
+    <div class="mn__x"><b>प्र-ल-मौ-वि</b>प्रवाह, लचीलापन, मौलिकता, विस्तार</div>
+    <div class="mn__x"><b>वि-वै-मा</b>विश्वसनीयता, वैधता, मानक</div>
+  </div>
+
+  <h3 class="sub">अंकों के अनुसार उत्तर कैसे लिखें</h3>
+  <div class="tw">
+    <table>
+      <thead><tr><th>अंक</th><th>परीक्षक क्या चाहता है</th><th>उत्तर का ढाँचा</th></tr></thead>
+      <tbody>
+        <tr><td class="tnum">1</td><td>एक शब्द या एक उदाहरण</td><td>नाम लिखिए और रुक जाइए। व्याख्या नहीं।</td></tr>
+        <tr><td class="tnum">2</td><td>परिभाषा + एक उदाहरण</td><td>दो वाक्य, जिनमें एक ठोस उदाहरण हो।</td></tr>
+        <tr><td class="tnum">3</td><td>संकल्पना + दो-तीन बिंदु</td><td>परिभाषा, फिर क्रमांकित बिंदु, फिर एक पंक्ति का उदाहरण।</td></tr>
+        <tr><td class="tnum">4</td><td>संकल्पना + तीन-चार विस्तृत बिंदु</td><td>सिद्धांत का नाम व प्रस्तावक से शुरू करें; उपयोग या सीमा पर समाप्त करें।</td></tr>
+        <tr><td class="tnum">6</td><td>पूर्ण प्रस्तुति</td><td>परिभाषा → घटक/प्रकार → उदाहरण → मूल्यांकन। हर घटक के लिए अलग शीर्षक।</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout callout--sage"><div class="callout__t">इस अध्याय से बार-बार पूछे जाने वाले पाँच प्रश्न</div>
+    <p>1. सिद्धांत व उसके प्रस्तावक का नाम। 2. स्थिति में बुद्धि/योग्यता पहचानिए। 3. IQ निकालिए या उसकी व्याख्या कीजिए। 4. विश्वसनीयता व वैधता में अंतर। 5. बुद्धि संस्कृति-बद्ध क्यों है?</p>
+  </div>
+</section>
+
+<footer>
+  <p><b>स्रोत।</b> ये नोट्स NCERT कक्षा 12 मनोविज्ञान पाठ्यपुस्तक के अध्याय 1 (<i>मनोवैज्ञानिक गुणों में विभिन्नताएँ</i>) पर आधारित हैं, जो CBSE, यूपी बोर्ड तथा ISC का साझा पाठ्यक्रम है। नाम, वर्ष व IQ सीमाएँ पाठ्यपुस्तक के अनुसार हैं।</p>
+  <p><b>कैसे पढ़ें।</b> एक कक्ष पढ़िए, बंद कीजिए और बारह पुनरावृत्ति-पंक्तियाँ बोलकर दोहराइए। यदि यह कर सकें तो इस अध्याय का कोई भी 1, 2, 3, 4 या 6 अंक का प्रश्न हल कर सकेंगे।</p>
+</footer>
+
+</main>
+</div>
+
+<script>
+(function(){
+  var prog = document.getElementById('prog');
+  function onScroll(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    prog.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
+  }
+  addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  var items = document.querySelectorAll('.rv');
+  if ('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, {rootMargin:'0px 0px -8% 0px', threshold:0.08});
+    items.forEach(function(el){ io.observe(el); });
+  } else {
+    items.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  var links = Array.prototype.slice.call(document.querySelectorAll('#nav a'));
+  var sections = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  function active(){
+    var y = scrollY + 140, best = 0;
+    sections.forEach(function(s, i){ if (s && s.offsetTop <= y) best = i; });
+    links.forEach(function(a, i){ a.classList.toggle('active', i === best); });
+  }
+  addEventListener('scroll', active, {passive:true});
+  active();
+})();
+</script>
+</body>
+</html>

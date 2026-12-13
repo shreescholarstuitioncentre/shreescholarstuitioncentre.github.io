@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="hi" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>अध्याय 6 · अभिवृत्ति एवं सामाजिक संज्ञान — एनिमेटेड नोट्स</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@400;600;700&family=Noto+Sans+Devanagari:wght@300;400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f8f2;
+  --surface:#ffffff;
+  --surface-2:#eaf0e2;
+  --ink:#1c231a;
+  --ink-dim:#5f6a5a;
+  --line:rgba(28,35,26,.10);
+  --line-strong:rgba(28,35,26,.20);
+  --olive:#3f4d1e;
+  --olive-dim:rgba(63,77,30,.09);
+  --brick:#9c3b2e;
+  --brick-dim:rgba(156,59,46,.11);
+  --gold:#a8801f;
+  --gold-dim:rgba(168,128,31,.14);
+  --indigo:#23375e;
+  --indigo-dim:rgba(35,55,94,.09);
+  --serif:'Noto Serif Devanagari',Georgia,serif;
+  --sans:'Noto Sans Devanagari',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,Consolas,monospace;
+  --shadow:0 1px 2px rgba(28,35,26,.05),0 8px 26px -14px rgba(28,35,26,.22);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);
+  font-size:16.5px;line-height:1.85;overflow-wrap:break-word;
+  background-image:
+    radial-gradient(ellipse 900px 520px at 8% -8%,rgba(63,77,30,.08),transparent 62%),
+    radial-gradient(ellipse 820px 520px at 96% 2%,rgba(156,59,46,.08),transparent 64%);
+  background-attachment:fixed;
+}
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--olive),var(--gold),var(--brick));z-index:200;transition:width .12s linear}
+.shell{display:grid;grid-template-columns:252px minmax(0,1fr);max-width:1260px;margin:0 auto}
+.side{position:sticky;top:0;height:100vh;padding:34px 16px 34px 24px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:18px}
+.side__brand{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-dim)}
+.side__title{font-family:var(--serif);font-size:19px;line-height:1.45;margin:0;font-weight:600}
+.side nav{display:flex;flex-direction:column;gap:2px;overflow:auto}
+.side nav a{font-size:13px;color:var(--ink-dim);text-decoration:none;padding:6px 9px;border-radius:6px;border-left:2px solid transparent;transition:background .15s,color .15s,border-color .15s;line-height:1.5}
+.side nav a:hover{background:var(--surface-2);color:var(--ink)}
+.side nav a.active{background:var(--olive-dim);color:var(--olive);border-left-color:var(--olive);font-weight:500}
+.side__foot{margin-top:auto;font-size:11.5px;color:var(--ink-dim);line-height:1.6}
+main{min-width:0;padding:0 40px 90px}
+@media(max-width:980px){
+  .shell{grid-template-columns:1fr}
+  .side{position:static;height:auto;border-right:none;border-bottom:1px solid var(--line);padding:18px 18px 10px}
+  .side nav{flex-direction:row;overflow-x:auto;gap:6px;padding-bottom:8px}
+  .side nav a{white-space:nowrap;border-left:none;border-bottom:2px solid transparent}
+  .side nav a.active{border-left:none;border-bottom-color:var(--olive)}
+  .side__foot{display:none}
+  main{padding:0 18px 70px}
+}
+.hero{padding:60px 0 38px;border-bottom:1px solid var(--line)}
+.kicker{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--brick);display:flex;align-items:center;gap:10px}
+.kicker::before{content:'';width:26px;height:1px;background:var(--brick)}
+h1{font-family:var(--serif);font-weight:600;font-size:clamp(32px,5vw,54px);line-height:1.3;letter-spacing:-.2px;margin:14px 0 10px}
+h1 em{font-style:normal;color:var(--olive)}
+.hero__sub{font-size:17.5px;color:var(--ink-dim);max-width:58ch;margin:0 0 20px;line-height:1.8}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:11.5px;padding:4px 10px;border-radius:4px;background:var(--surface);border:1px solid var(--line-strong);color:var(--ink-dim)}
+.chip--hot{background:var(--brick-dim);border-color:rgba(156,59,46,.3);color:var(--brick)}
+.scroll-cue{margin-top:30px;font-size:11.5px;color:var(--ink-dim);display:flex;align-items:center;gap:8px}
+.scroll-cue span{display:inline-block;animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+.story{margin:42px 0;padding:24px 26px;background:linear-gradient(180deg,#fffdf8,#f0f4e6);border:1px solid rgba(63,77,30,.16);border-radius:14px;box-shadow:var(--shadow)}
+.story__label{font-size:11px;letter-spacing:.08em;color:var(--olive);margin-bottom:12px}
+.story h3{font-family:var(--serif);font-size:24px;font-weight:600;margin:0 0 10px;line-height:1.45}
+.beat{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;padding:10px 0;border-top:1px dashed rgba(63,77,30,.2)}
+.beat:first-of-type{border-top:none}
+.beat__n{font-family:var(--mono);font-size:11px;color:var(--olive);padding-top:4px}
+.beat p{margin:0;font-size:15.5px}
+.beat q{font-family:var(--serif);font-size:17.5px;color:var(--brick);quotes:'“' '”'}
+section.gal{padding:50px 0 10px;border-bottom:1px solid var(--line)}
+section.gal:last-of-type{border-bottom:none}
+.gal__head{display:flex;align-items:baseline;gap:12px;margin-bottom:6px;flex-wrap:wrap}
+.gal__num{font-family:var(--mono);font-size:10.5px;color:var(--surface);background:var(--olive);padding:3px 7px;border-radius:3px;letter-spacing:.08em}
+.gal__label{font-size:11px;color:var(--brick);letter-spacing:.04em}
+h2{font-family:var(--serif);font-weight:600;font-size:clamp(25px,3.2vw,36px);line-height:1.4;margin:8px 0 12px}
+.lede{font-size:17px;color:var(--ink-dim);max-width:64ch;margin:0 0 24px;line-height:1.85}
+h3.sub{font-size:12px;letter-spacing:.06em;color:var(--ink-dim);margin:32px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--line);font-weight:500}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(268px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(212px,1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 20px;min-width:0}
+.card--accent{border-left:3px solid var(--brick)}
+.card--sage{border-left:3px solid var(--olive)}
+.card--blue{border-left:3px solid var(--indigo)}
+.card--amber{border-left:3px solid var(--gold)}
+.card__label{font-size:11px;color:var(--ink-dim);margin-bottom:7px;display:flex;align-items:center;gap:7px}
+.card__label::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}
+.card h4{margin:0 0 8px;font-size:16.5px;font-weight:700;line-height:1.5}
+.card p{margin:0 0 8px;font-size:14.5px;color:var(--ink-dim);line-height:1.8}
+.card p:last-child{margin-bottom:0}
+.card ul{margin:6px 0 0;padding-left:20px;font-size:14.5px;color:var(--ink-dim)}
+.card li{margin-bottom:5px}
+.card strong{color:var(--ink)}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface);margin:18px 0}
+table{width:100%;border-collapse:collapse;font-size:14px}
+thead th{background:var(--surface-2);font-size:11.5px;color:var(--ink-dim);text-align:left;padding:10px 14px;border-bottom:1px solid var(--line-strong);white-space:nowrap;font-weight:500}
+td{padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.75}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:nth-child(even){background:rgba(28,35,26,.022)}
+td strong{color:var(--ink)}
+.tnum{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+details.th{border:1px solid var(--line);border-radius:10px;background:var(--surface);margin-bottom:10px;overflow:hidden}
+details.th summary{list-style:none;cursor:pointer;padding:14px 18px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;transition:background .15s}
+details.th summary::-webkit-details-marker{display:none}
+details.th summary:hover{background:var(--surface-2)}
+details.th .th__n{font-family:var(--mono);font-size:11px;color:var(--brick);background:var(--brick-dim);padding:3px 7px;border-radius:3px}
+details.th .th__t{font-weight:700;font-size:15.5px;line-height:1.5}
+details.th .th__t small{display:block;font-weight:400;font-size:12.5px;color:var(--ink-dim);margin-top:2px}
+details.th .th__x{font-family:var(--mono);font-size:14px;color:var(--ink-dim);transition:transform .2s}
+details.th[open] .th__x{transform:rotate(45deg)}
+details.th .th__b{padding:0 18px 18px;font-size:14.5px;color:var(--ink-dim);border-top:1px solid var(--line)}
+details.th .th__b p{margin:12px 0 0;line-height:1.85}
+details.th .th__b ul{margin:8px 0 0;padding-left:20px}
+details.th .th__b li{margin-bottom:5px}
+.exam{margin-top:12px;font-size:13px;padding:9px 12px;border-radius:7px;background:var(--gold-dim);color:#5a4408;border-left:2px solid var(--gold);line-height:1.7}
+.abc{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:18px 0}
+.abc__b{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;min-width:0}
+.abc__k{font-family:var(--mono);font-size:22px;color:var(--brick);line-height:1;margin-bottom:6px}
+.abc__t{font-weight:700;font-size:14.5px;margin-bottom:4px}
+.abc__p{font-size:13.5px;color:var(--ink-dim);margin:0;line-height:1.7}
+.triad{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 20px 6px;margin:20px 0}
+.triad svg{width:100%;height:auto;display:block;max-width:520px;margin:0 auto}
+.triad text{font-family:'JetBrains Mono',monospace;font-size:12px;fill:#5f6a5a}
+.triad text.b{fill:#1c231a;font-weight:600;font-size:13px}
+.steps{counter-reset:s;list-style:none;padding:0;margin:18px 0}
+.steps li{counter-increment:s;position:relative;padding:10px 0 10px 42px;border-bottom:1px solid var(--line);font-size:14.5px;color:var(--ink-dim);line-height:1.8}
+.steps li:last-child{border-bottom:none}
+.steps li::before{content:counter(s);position:absolute;left:0;top:11px;width:24px;height:24px;border-radius:50%;background:var(--olive-dim);color:var(--olive);font-family:var(--mono);font-size:12px;display:flex;align-items:center;justify-content:center}
+.steps strong{color:var(--ink)}
+.tl{position:relative;margin:24px 0 8px;padding-left:26px}
+.tl::before{content:'';position:absolute;left:7px;top:6px;bottom:6px;width:1px;background:var(--line-strong)}
+.tl__i{position:relative;padding:0 0 20px}
+.tl__i::before{content:'';position:absolute;left:-24px;top:9px;width:9px;height:9px;border-radius:50%;background:var(--bg);border:2px solid var(--gold)}
+.tl__d{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--gold);margin-bottom:3px}
+.tl__t{font-weight:700;font-size:15px;margin-bottom:3px}
+.tl__p{font-size:14.5px;color:var(--ink-dim);margin:0;line-height:1.8}
+.callout{border-left:3px solid var(--gold);background:var(--gold-dim);border-radius:0 8px 8px 0;padding:14px 18px;margin:20px 0;font-size:14.5px;line-height:1.85}
+.callout--sage{border-color:var(--olive);background:var(--olive-dim)}
+.callout--blue{border-color:var(--indigo);background:var(--indigo-dim)}
+.callout__t{font-size:11px;letter-spacing:.05em;margin-bottom:6px;font-weight:700}
+.callout p{margin:0 0 6px}
+.callout p:last-child{margin:0}
+.mn{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.mn__x{background:var(--surface);border:1px solid var(--line-strong);border-radius:8px;padding:10px 14px;font-size:14px;flex:1 1 160px;min-width:0;line-height:1.7}
+.mn__x b{display:block;font-family:var(--mono);font-size:15px;color:var(--brick);letter-spacing:.05em;margin-bottom:2px}
+.rev{counter-reset:r;list-style:none;padding:0;margin:18px 0}
+.rev li{counter-increment:r;position:relative;padding:10px 0 10px 46px;border-bottom:1px solid var(--line);font-size:15px;line-height:1.8}
+.rev li:last-child{border-bottom:none}
+.rev li::before{content:counter(r,decimal-leading-zero);position:absolute;left:0;top:12px;font-family:var(--mono);font-size:11px;color:var(--brick);background:var(--brick-dim);padding:2px 6px;border-radius:3px}
+.rv{opacity:0;transform:translateY(16px);transition:opacity .6s cubic-bezier(.2,.7,.2,1),transform .6s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .rv{opacity:1;transform:none}
+}
+footer{padding:38px 0 0;font-size:13px;color:var(--ink-dim);border-top:1px solid var(--line);margin-top:20px;line-height:1.8}
+footer p{margin:0 0 8px}
+footer b{color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="progress" id="prog"></div>
+
+<div class="shell">
+<aside class="side">
+  <div>
+    <div class="side__brand">कक्षा 12 · मनोविज्ञान</div>
+    <h2 class="side__title">अध्याय 6<br>अभिवृत्ति एवं<br>सामाजिक संज्ञान</h2>
+  </div>
+  <nav id="nav">
+    <a href="#story">कहानी</a>
+    <a href="#g1">1 · सामाजिक संज्ञान व निर्धारण</a>
+    <a href="#g2">2 · प्रभाव व पूर्वाग्रह</a>
+    <a href="#g3">3 · अभिवृत्ति क्या है?</a>
+    <a href="#g4">4 · अभिवृत्ति कैसे बनती है</a>
+    <a href="#g5">5 · अभिवृत्ति कैसे बदलती है</a>
+    <a href="#g6">6 · पूर्वाग्रह</a>
+    <a href="#g7">7 · सहायता व मीडिया</a>
+    <a href="#rev">पुनरावृत्ति व सुझाव</a>
+  </nav>
+  <div class="side__foot">NCERT कक्षा XII · मनोविज्ञान (037)<br>बोर्ड उत्तरों के लिए लिखे नोट्स</div>
+</aside>
+
+<main>
+
+<header class="hero">
+  <div class="kicker">अध्याय 06 · एनिमेटेड नोट्स</div>
+  <h1>हम दूसरों को<br><em>कैसे पढ़ते हैं</em></h1>
+  <p class="hero__sub"><b>अभिवृत्ति एवं सामाजिक संज्ञान</b> — हम व्यवहार की व्याख्या कैसे करते हैं, पहला प्रभाव क्यों टिकता है, अभिवृत्ति किस चीज़ से बनी होती है, वह कैसे बदलती है, और पूर्वाग्रह तथा सहायता-व्यवहार कैसे काम करते हैं।</p>
+  <div class="chips">
+    <span class="chip chip--hot">बोर्ड में लगभग 8–10 अंक</span>
+    <span class="chip">A-B-C प्रतिमान</span>
+    <span class="chip">अभिवृत्ति-परिवर्तन</span>
+    <span class="chip">पूर्वाग्रह</span>
+    <span class="chip">दर्शक प्रभाव</span>
+  </div>
+  <div class="scroll-cue"><span>↓</span> पढ़ना शुरू कीजिए</div>
+</header>
+
+<section class="story rv" id="story">
+  <div class="story__label">इस अध्याय को जोड़ने वाली कहानी</div>
+  <h3>अमन की नई कॉलोनी</h3>
+  <div class="beat"><div class="beat__n">01</div><p>अमन का परिवार नई कॉलोनी में आया। चाचा कहते हैं — <q>उस गली के लोगों से दोस्ती मत करना, वे सब बेईमान हैं।</q> अमन ने उनमें से किसी एक से आज तक बात नहीं की।</p></div>
+  <div class="beat"><div class="beat__n">02</div><p>विद्यालय में एक शिक्षिका स्वच्छता अभियान चलाती हैं। वे उपदेश नहीं देतीं। वे विद्यार्थियों को उसी गली में ले जाती हैं, वहाँ के लोगों के साथ काम कराती हैं और बातचीत करने देती हैं। छह सप्ताह बाद वही वाक्य अमन को भी अजीब लगने लगता है।</p></div>
+  <div class="beat"><div class="beat__n">03</div><p>यही पूरा अध्याय है छोटे रूप में: बिना प्रमाण अभिवृत्ति कैसे बनती है, वह कैसे बदल सकती है, और सामाजिक संज्ञान का इन दोनों से क्या संबंध है।</p></div>
+</section>
+
+<section class="gal rv" id="g1">
+  <div class="gal__head"><span class="gal__num">कमरा 01</span><span class="gal__label">पढ़ने का कमरा</span></div>
+  <h2>सामाजिक संज्ञान — लोगों को समझने का ढंग</h2>
+  <p class="lede">सामाजिक संज्ञान वह ढंग है जिससे हम अन्य लोगों के बारे में सूचना का प्रत्यक्षण, व्याख्या, स्मरण व उपयोग करते हैं। पत्थर देखने के विपरीत इसमें आशयों, उद्देश्यों व चरित्र के बारे में <b>अनुमान</b> सम्मिलित है।</p>
+
+  <h3 class="sub">निर्धारण — लोग वैसा व्यवहार क्यों करते हैं</h3>
+  <div class="grid g2">
+    <div class="card card--blue rv"><div class="card__label">प्रकार 1</div><h4>आंतरिक (स्वभावगत)</h4><p>कारण व्यक्ति के भीतर — योग्यता, प्रयास, व्यक्तित्व, उद्देश्य। “वह फेल हुई क्योंकि वह आलसी है।”</p></div>
+    <div class="card card--sage rv"><div class="card__label">प्रकार 2</div><h4>बाह्य (स्थितिजन्य)</h4><p>कारण बाहर — कार्य की कठिनाई, भाग्य, अन्य लोग, परिस्थितियाँ। “वह फेल हुई क्योंकि प्रश्न-पत्र अनुचित था।”</p></div>
+  </div>
+
+  <details class="th rv"><summary><span class="th__n">01</span><span class="th__t">केली का सहपरिवर्तन प्रतिमान <small>तीन प्रकार की सूचना</small></span><span class="th__x">+</span></summary>
+    <div class="th__b">
+      <ul>
+        <li><b>सहमति</b> — क्या अन्य लोग भी उस उद्दीपक के प्रति वैसा ही व्यवहार करते हैं?</li>
+        <li><b>संगति</b> — क्या यह व्यक्ति समय के साथ उसके प्रति वैसा ही व्यवहार करता है?</li>
+        <li><b>विशिष्टता</b> — क्या वह ऐसा व्यवहार केवल उसी उद्दीपक के प्रति करता है या अनेक के प्रति?</li>
+      </ul>
+      <p><b>उच्च सहमति + उच्च विशिष्टता</b> → बाह्य कारण (“सबको वह नीरस लगती है, और उसे केवल वही नीरस लगती है”)।<br/>
+      <b>निम्न सहमति + निम्न विशिष्टता</b> → आंतरिक कारण (“केवल उसे ही नीरस लगती है, और उसे सब नीरस लगते हैं”)।</p>
+    </div>
+  </details>
+
+  <h3 class="sub">तीन पूर्वाग्रह जो निर्धारण को विकृत करते हैं</h3>
+  <div class="grid g3">
+    <div class="card card--accent rv"><div class="card__label">1</div><h4>मूलभूत निर्धारण त्रुटि</h4><p>दूसरों के लिए हम स्वभाव को अधिक व स्थिति को कम आँकते हैं — “वह देर से आया, इसलिए लापरवाह है”, बस हड़ताल को अनदेखा करते हुए। सामूहिकतावादी संस्कृतियों में यह कम प्रबल है।</p></div>
+    <div class="card card--accent rv"><div class="card__label">2</div><h4>कर्ता-प्रेक्षक प्रभाव</h4><p>हम अपने व्यवहार को स्थिति से और दूसरों के व्यवहार को उनके स्वभाव से समझाते हैं — “मैं ट्रैफ़िक के कारण देर से आया; वह लापरवाही के कारण देर से आई।”</p></div>
+    <div class="card card--accent rv"><div class="card__label">3</div><h4>आत्म-सेवी पूर्वाग्रह</h4><p>सफलता अपनी, असफलता दुनिया की — आत्म-सम्मान की रक्षा। व्यक्तिवादी संस्कृतियों में अधिक सामान्य।</p></div>
+  </div>
+</section>
+
+<section class="gal rv" id="g2">
+  <div class="gal__head"><span class="gal__num">कमरा 02</span><span class="gal__label">पहली नज़र का कमरा</span></div>
+  <h2>प्रभाव-निर्माण — पहले दस सेकंड</h2>
+  <p class="lede">हम सूचना के टुकड़ों से व्यक्ति की तस्वीर बनाते हैं, और वह तस्वीर फिर सुधरने का प्रतिरोध करती है। चार पूर्वाग्रह यह अधिकांश काम करते हैं।</p>
+
+  <div class="grid g2">
+    <div class="card rv"><div class="card__label">1</div><h4>प्राथमिकता प्रभाव</h4><p>जो पहले सुनते हैं उसका भार सर्वाधिक, क्योंकि वह बाद की सब सूचना के लिए ढाँचा बना देता है। “बुद्धिमान, परिश्रमी, आवेगी” और “आवेगी, परिश्रमी, बुद्धिमान” — एक जैसे नहीं लगते।</p></div>
+    <div class="card rv"><div class="card__label">2</div><h4>नवीनता प्रभाव</h4><p>अंतिम सूचना हावी होती है — विशेषकर समय-अंतराल के बाद, या जब व्यक्ति सावधानी से निर्णय करना चाहे।</p></div>
+    <div class="card rv"><div class="card__label">3</div><h4>प्रभामंडल प्रभाव</h4><p>एक अच्छा गुण असंबंधित गुणों में फैल जाता है। सुसज्जित अभ्यर्थी को अधिक बुद्धिमान व ईमानदार माना जाता; विपरीत को शृंग प्रभाव कहते हैं।</p></div>
+    <div class="card rv"><div class="card__label">4</div><h4>केंद्रीय लक्षण</h4><p>कुछ लक्षण — “गर्म”, “ठंडा” — समग्र प्रभाव को “विनम्र” जैसे लक्षणों से कहीं अधिक बदल देते हैं।</p></div>
+  </div>
+
+  <div class="callout callout--blue rv"><div class="callout__t">संज्ञान-प्रारूप व रूढ़िबद्ध धारणाएँ</div><p><b>संज्ञान-प्रारूप (स्कीमा)</b> लोगों की किसी श्रेणी के बारे में संगठित ज्ञान है, जिससे नई सूचना की व्याख्या शीघ्र होती है। <b>रूढ़िबद्ध धारणा</b> किसी समूह के बारे में अनम्य, अति-सामान्यीकृत प्रारूप है — पूर्वाग्रह का संज्ञानात्मक घटक। प्रारूप कुशल हैं; रूढ़िबद्ध धारणाएँ कुशल <i>और</i> अन्यायपूर्ण।</p></div>
+</section>
+
+<section class="gal rv" id="g3">
+  <div class="gal__head"><span class="gal__num">कमरा 03</span><span class="gal__label">अभिवृत्ति का कमरा</span></div>
+  <h2>अभिवृत्ति वास्तव में क्या है?</h2>
+  <p class="lede">अभिवृत्ति किसी व्यक्ति, वस्तु या मुद्दे का <b>अनुकूल या प्रतिकूल मूल्यांकन करने की अधिगत प्रवृत्ति</b> है, और तदनुसार कार्य करने की। यह प्रत्यक्ष रूप से दिखती नहीं — इसका अनुमान इससे लगाया जाता है कि व्यक्ति क्या कहता, महसूस करता व करता है।</p>
+
+  <h3 class="sub">A-B-C प्रतिमान</h3>
+  <div class="abc rv">
+    <div class="abc__b"><div class="abc__k">A</div><div class="abc__t">भावात्मक</div><p class="abc__p">अनुभूति — “मुझे धूम्रपान पसंद नहीं।”</p></div>
+    <div class="abc__b"><div class="abc__k">B</div><div class="abc__t">व्यवहारात्मक</div><p class="abc__p">क्रिया की प्रवृत्ति — “मैं धूम्रपान करने वालों से बचता हूँ।”</p></div>
+    <div class="abc__b"><div class="abc__k">C</div><div class="abc__t">संज्ञानात्मक</div><p class="abc__p">विश्वास — “धूम्रपान कैंसर करता है।”</p></div>
+  </div>
+
+  <h3 class="sub">वे विशेषताएँ जो एक अभिवृत्ति को दूसरी से अलग करती हैं</h3>
+  <div class="tw rv">
+    <table>
+      <thead><tr><th>विशेषता</th><th>अर्थ</th><th>उदाहरण</th></tr></thead>
+      <tbody>
+        <tr><td><strong>संयोजकता</strong></td><td>सकारात्मक या नकारात्मक दिशा</td><td>किसी नीति के पक्ष या विपक्ष में</td></tr>
+        <tr><td><strong>तीव्रता</strong></td><td>हल्की पसंद से प्रबल प्रतिबद्धता तक</td><td>“मुझे पसंद है” बनाम “मैं इसके लिए लड़ूँगा”</td></tr>
+        <tr><td><strong>जटिलता (बहुस्तरीयता)</strong></td><td>एक व्यापक अभिवृत्ति के भीतर कितनी सदस्य अभिवृत्तियाँ</td><td>अन्याय के विरुद्ध अभिवृत्ति में जाति, लिंग, श्रम</td></tr>
+        <tr><td><strong>केंद्रीयता</strong></td><td>समग्र प्रणाली में महत्व; केंद्रीय अभिवृत्तियाँ परिवर्तन का प्रतिरोध करतीं</td><td>ईमानदारी के प्रति अभिवृत्ति</td></tr>
+        <tr><td><strong>संगति</strong></td><td>घटक व व्यवहार आपस में मेल खाते हैं या नहीं</td><td>ला पियरे के अध्ययन में नहीं खाते थे</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="gal rv" id="g4">
+  <div class="gal__head"><span class="gal__num">कमरा 04</span><span class="gal__label">अधिगम का कमरा</span></div>
+  <h2>अभिवृत्तियाँ कैसे बनती हैं</h2>
+  <p class="lede">किसी समुदाय, विषय या ब्रांड के प्रति अभिवृत्ति लेकर कोई जन्म नहीं लेता। अभिवृत्तियाँ अधिगत होती हैं — और इसीलिए भुलाई भी जा सकती हैं।</p>
+
+  <div class="grid g2">
+    <div class="card card--sage rv"><div class="card__label">1</div><h4>अधिगम</h4><p><b>शास्त्रीय अनुबंधन</b> किसी वस्तु से भावना जोड़ता है (कुत्ते से डरा बच्चा कुत्तों से डरना सीखता है)। <b>क्रियाप्रसूत अनुबंधन</b> कुछ अभिव्यक्तियों को पुरस्कृत व अन्य को दंडित करता है। <b>प्रेक्षणात्मक अधिगम</b> माता-पिता, शिक्षकों, साथियों व मीडिया की नकल कराता है।</p></div>
+    <div class="card card--sage rv"><div class="card__label">2</div><h4>समाजीकरण</h4><p>परिवार व विद्यालय आरंभिक व सर्वाधिक संवेगात्मक अभिवृत्तियाँ देते हैं — धर्म, जाति, लिंग, उपलब्धि। विद्यालय अपने नियमों, पाठ्यपुस्तकों व साथी-संस्कृति से सत्ता, प्रतिस्पर्धा व बहिःसमूहों के प्रति अभिवृत्तियाँ जोड़ता है।</p></div>
+    <div class="card card--sage rv"><div class="card__label">3</div><h4>संदर्भ-समूह</h4><p>हम उन समूहों के मानदंड अपनाते हैं जिनसे तादात्म्य रखते हैं, सदस्यता के बिना भी। समूह के प्रति अनुरूपता व्यक्तिगत पसंद के विरुद्ध अभिवृत्ति उत्पन्न कर सकती है।</p></div>
+    <div class="card card--sage rv"><div class="card__label">4</div><h4>व्यक्तिगत अनुभव व मीडिया</h4><p>प्रत्यक्ष संपर्क सबसे टिकाऊ अभिवृत्तियाँ बनाता है — अनुकूल संपर्क पूर्वाग्रह घटाता है। मीडिया सूचना, प्रतिरूप व ढाँचे देता है, प्रायः मत-नेताओं के माध्यम से (<b>द्वि-चरणीय प्रवाह</b>)।</p></div>
+  </div>
+  <div class="callout callout--sage rv"><div class="callout__t">मोहसिन की द्वि-चरणीय संकल्पना</div><p>परिवर्तन पहले <b>स्रोत</b> में होता है; फिर <b>लक्ष्य</b> स्रोत के साथ तादात्म्य स्थापित करता है। वही व्यक्ति प्रभावित होने वाला और दूसरों को प्रभावित करने वाला दोनों हो सकता है — इसी तरह एक स्वास्थ्य कार्यकर्ता पूरे गाँव को बदल देती है।</p></div>
+</section>
+
+<section class="gal rv" id="g5">
+  <div class="gal__head"><span class="gal__num">कमरा 05</span><span class="gal__label">परिवर्तन का कमरा</span></div>
+  <h2>अभिवृत्तियाँ कैसे बदलती हैं</h2>
+  <p class="lede">परिवर्तन <b>संगत</b> हो सकता है (उसी दिशा में — सकारात्मक और सकारात्मक) या <b>असंगत</b> (विपरीत दिशा में)। तीन तंत्र इसे समझाते हैं।</p>
+
+  <details class="th rv"><summary><span class="th__n">01</span><span class="th__t">प्रेरक संचार <small>स्रोत, संदेश, श्रोता, माध्यम</small></span><span class="th__x">+</span></summary>
+    <div class="th__b">
+      <ul>
+        <li><b>स्रोत</b> — विश्वसनीयता (विशेषज्ञता + भरोसेमंदता) तब सर्वाधिक महत्वपूर्ण जब श्रोता संलग्न हों; आकर्षण व समानता तब अधिक जब संलग्नता कम हो।</li>
+        <li><b>संदेश</b> — स्पष्ट, संगठित, एकपक्षीय या द्विपक्षीय (द्विपक्षीय शिक्षित या प्रारंभ में विरोधी श्रोताओं के लिए बेहतर), हल्की भय-अपील साथ में उपाय, पुनरावृत्ति बिना ऊब के।</li>
+        <li><b>श्रोता</b> — आयु, शिक्षा, आत्म-सम्मान (मध्यम सर्वाधिक प्रभावित), पूर्व अभिवृत्ति, संलग्नता।</li>
+        <li><b>माध्यम</b> — व्यक्तिगत परिवर्तन के लिए विश्वसनीय व्यक्ति द्वारा आमने-सामने संचार जन-माध्यमों से बेहतर; जन-माध्यम जागरूकता शीघ्र बनाते हैं।</li>
+      </ul>
+    </div>
+  </details>
+
+  <details class="th rv"><summary><span class="th__n">02</span><span class="th__t">संज्ञानात्मक असंगति <small>फेस्टिंगर</small></span><span class="th__x">+</span></summary>
+    <div class="th__b">
+      <p>जब दो संज्ञान टकराएँ — या व्यवहार अभिवृत्ति के विपरीत हो — व्यक्ति असहज तनाव अनुभव करता और उसे घटाने के लिए प्रेरित होता है। तीन मार्ग: अभिवृत्ति बदलना, व्यवहार बदलना, या उचित ठहराने वाला विश्वास जोड़ना।</p>
+      <p><b>प्रसिद्ध अध्ययन:</b> जिन लोगों को नीरस कार्य को रोचक बताने के लिए केवल एक डॉलर दिया गया, उन्होंने बाद में उसे बीस डॉलर पाने वालों से अधिक रोचक बताया — छोटा भुगतान झूठ को उचित नहीं ठहरा सका, अतः अभिवृत्ति बदल गई।</p>
+    </div>
+  </details>
+
+  <details class="th rv"><summary><span class="th__n">03</span><span class="th__t">संतुलन सिद्धांत <small>हाइडर · P-O-X</small></span><span class="th__x">+</span></summary>
+    <div class="th__b">
+      <p>तीन तत्व: व्यक्ति <b>P</b>, दूसरा व्यक्ति <b>O</b>, और कोई वस्तु या तीसरा व्यक्ति <b>X</b>। प्रत्येक संबंध सकारात्मक या नकारात्मक।</p>
+      <ul>
+        <li><b>संतुलित</b> — तीनों सकारात्मक, या दो नकारात्मक और एक सकारात्मक।</li>
+        <li><b>असंतुलित</b> — तीनों नकारात्मक, या दो सकारात्मक और एक नकारात्मक।</li>
+      </ul>
+      <p>असंतुलन सबसे कमजोर संबंध बदलने का दबाव बनाता है — X के प्रति अपनी अभिवृत्ति बदलना, O को मनाना, या O को नापसंद करने लगना।</p>
+    </div>
+  </details>
+
+  <div class="triad rv">
+    <svg viewBox="0 0 460 250" role="img" aria-label="हाइडर की P-O-X त्रयी">
+      <circle cx="230" cy="46" r="26" fill="#eaf0e2" stroke="#3f4d1e" stroke-width="1.6"/>
+      <text x="230" y="51" text-anchor="middle" class="b">P</text>
+      <circle cx="106" cy="196" r="26" fill="#eaf0e2" stroke="#3f4d1e" stroke-width="1.6"/>
+      <text x="106" y="201" text-anchor="middle" class="b">O</text>
+      <circle cx="354" cy="196" r="26" fill="#eaf0e2" stroke="#3f4d1e" stroke-width="1.6"/>
+      <text x="354" y="201" text-anchor="middle" class="b">X</text>
+      <line x1="214" y1="68" x2="122" y2="176" stroke="#23375e" stroke-width="1.6"/>
+      <line x1="246" y1="68" x2="338" y2="176" stroke="#a8801f" stroke-width="1.6"/>
+      <line x1="132" y1="196" x2="328" y2="196" stroke="#9c3b2e" stroke-width="1.6"/>
+      <text x="140" y="112" class="b">पसंद</text>
+      <text x="286" y="112" class="b">पसंद</text>
+      <text x="196" y="188" class="b">नापसंद</text>
+      <text x="30" y="235" style="font-size:10.5px">दो सकारात्मक + एक नकारात्मक = असंतुलित</text>
+    </svg>
+  </div>
+
+  <h3 class="sub">अभिवृत्ति और व्यवहार — ला पियरे का अध्ययन</h3>
+  <p class="lede">ला पियरे ने 1930 के दशक में एक चीनी दंपती के साथ यात्रा की: लगभग हर होटल व रेस्तरां ने उन्हें सेवा दी। छह माह बाद उन्हीं में से नब्बे प्रतिशत से अधिक ने पत्र द्वारा चीनी अतिथियों को मना कर दिया। अभिवृत्ति और व्यवहार अलग हो गए।</p>
+  <div class="callout callout--blue rv"><div class="callout__t">संगति कब अधिक होती है</div><p>जब अभिवृत्ति <b>प्रबल व केंद्रीय</b> हो, जब व्यक्ति कार्य करते समय उसके प्रति <b>सजग</b> हो, जब <b>बाह्य दबाव</b> कम हो, जब व्यवहार <b>स्वेच्छा से चुना</b> गया हो, जब अभिवृत्ति व व्यवहार <b>एक ही विशिष्टता-स्तर</b> पर मापे गए हों, और जब व्यवहार के परिणाम <b>सकारात्मक</b> हों।</p></div>
+</section>
+
+<section class="gal rv" id="g6">
+  <div class="gal__head"><span class="gal__num">कमरा 06</span><span class="gal__label">पूर्वाग्रह का कमरा</span></div>
+  <h2>पूर्वाग्रह और भेदभाव</h2>
+  <p class="lede"><b>पूर्वाग्रह</b> किसी समूह के प्रति दोषपूर्ण सामान्यीकरण पर आधारित नकारात्मक अभिवृत्ति है; <b>भेदभाव</b> वह व्यवहार है जो उसके सदस्यों के साथ असमान व्यवहार करता है। पूर्वाग्रह भावना है, भेदभाव क्रिया।</p>
+
+  <h3 class="sub">पाँच स्रोत</h3>
+  <div class="grid g3">
+    <div class="card card--accent rv"><div class="card__label">1</div><h4>अधिगम</h4><p>परिवार, साथी, पाठ्यपुस्तकें व मीडिया पूर्वाग्रही विश्वास सिखाते व पुरस्कृत करते हैं; अनुरूपता उन्हें जीवित रखती है।</p></div>
+    <div class="card card--accent rv"><div class="card__label">2</div><h4>अंतर्समूह पक्षपात</h4><p>“हमें” वरीयता और “उन्हें” हीन मानना सामाजिक पहचान व आत्म-सम्मान की रक्षा करता है।</p></div>
+    <div class="card card--accent rv"><div class="card__label">3</div><h4>बलि का बकरा</h4><p>कुंठा किसी कमजोर, सहज उपलब्ध समूह पर विस्थापित होती और उसे उन समस्याओं का दोषी ठहराया जाता जो उसने पैदा नहीं कीं।</p></div>
+    <div class="card card--accent rv"><div class="card__label">4</div><h4>यथार्थ संघर्ष</h4><p>दुर्लभ नौकरियों, भूमि, पानी या सत्ता की प्रतिस्पर्धा शत्रुता उत्पन्न करती है — शेरिफ के रॉबर्स' केव अध्ययन।</p></div>
+    <div class="card card--accent rv"><div class="card__label">5</div><h4>स्वयं-पूर्ण भविष्यवाणी</h4><p>अपेक्षाएँ वही व्यवहार उत्पन्न करती हैं जो रूढ़िबद्ध धारणा को उचित दिखता है।</p></div>
+  </div>
+
+  <h3 class="sub">पूर्वाग्रह कैसे घटता है</h3>
+  <ol class="steps rv">
+    <li><strong>अनुकूल दशाओं में अंतर्समूह संपर्क</strong> — समान दर्जा, साझा लक्ष्य, सहयोगात्मक कार्य व संस्थागत समर्थन। केवल संपर्क पर्याप्त नहीं।</li>
+    <li><strong>उच्चतर लक्ष्य</strong> — ऐसा साझा लक्ष्य जिसे कोई समूह अकेले प्राप्त न कर सके।</li>
+    <li><strong>सहयोगात्मक अधिगम</strong> — जिग्सॉ कक्षाएँ, जिनमें प्रत्येक विद्यार्थी के पास समूह के लिए आवश्यक सूचना का कुछ भाग होता है।</li>
+    <li><strong>संज्ञानात्मक हस्तक्षेप</strong> — लोगों को उनके पूर्वाग्रहों तथा मूल्यों-व्यवहार के अंतर के प्रति सजग करना।</li>
+    <li><strong>सही सूचना व शिक्षा</strong> — झूठी रूढ़िबद्ध धारणाएँ सुधारना, यद्यपि केवल सूचना कमजोर उपाय है।</li>
+    <li><strong>विधान व मानदंड</strong> — कानून व सार्वजनिक अस्वीकृति भेदभाव की कीमत बढ़ाते हैं।</li>
+    <li><strong>मीडिया चित्रण</strong> — एकांगी के स्थान पर यथार्थवादी व विविध चित्र।</li>
+  </ol>
+</section>
+
+<section class="gal rv" id="g7">
+  <div class="gal__head"><span class="gal__num">कमरा 07</span><span class="gal__label">सहायता का कमरा</span></div>
+  <h2>परोपकारी व्यवहार और मीडिया</h2>
+  <p class="lede"><b>परोपकारी (प्रो-सोशल) व्यवहार</b> वह कार्य है जो दूसरों को लाभ पहुँचाता — सहायता, बाँटना, सहयोग, सांत्वना। <b>परोपकारिता</b> उसकी वह विशेष दशा है जिसमें बदले में कुछ अपेक्षित नहीं।</p>
+
+  <div class="grid g2">
+    <div class="card card--sage rv"><div class="card__label">पहेली</div><h4>दर्शक प्रभाव</h4>
+      <p>जितने अधिक लोग उपस्थित, किसी एक के सहायता करने की संभावना उतनी कम। दो तंत्र: <b>उत्तरदायित्व का विसरण</b> (कोई और कार्य करेगा) तथा <b>बहुवचन अज्ञानता</b> (सब शांत हैं, तो कुछ गलत नहीं)।</p>
+    </div>
+    <div class="card card--blue rv"><div class="card__label">लाताने व डार्ले</div><h4>सहायता के पाँच चरण</h4>
+      <ol class="steps">
+        <li><strong>ध्यान देना</strong> घटना पर</li>
+        <li><strong>व्याख्या करना</strong> कि यह आपात है</li>
+        <li><strong>उत्तरदायित्व स्वीकार करना</strong></li>
+        <li><strong>सहायता करना जानना</strong></li>
+        <li><strong>कार्य का निर्णय लेना</strong></li>
+      </ol>
+      <p>किसी एक चरण की विफलता सहायता रोक देती है। वास्तविक आपात में किसी एक व्यक्ति को चुनिए: “आप, नीली शर्ट वाले — 112 पर कॉल कीजिए।”</p>
+    </div>
+  </div>
+
+  <h3 class="sub">सहायता की संभावना कब बढ़ती है</h3>
+  <div class="tw rv">
+    <table>
+      <thead><tr><th>कारक</th><th>प्रभाव</th></tr></thead>
+      <tbody>
+        <tr><td><strong>सहानुभूति</strong></td><td>सच्ची चिंता स्वयं की हानि सहकर भी परोपकारी सहायता उत्पन्न करती है (सहानुभूति–परोपकारिता परिकल्पना)</td></tr>
+        <tr><td><strong>मनोदशा</strong></td><td>प्रसन्न लोग अधिक सहायता करते — “अच्छा महसूस, अच्छा कार्य” प्रभाव</td></tr>
+        <tr><td><strong>सक्षमता</strong></td><td><i>इस</i> आपात स्थिति में सहायता की क्षमता का बोध हस्तक्षेप बढ़ाता है</td></tr>
+        <tr><td><strong>मानदंड</strong></td><td>सामाजिक उत्तरदायित्व तथा पारस्परिकता मानदंड सहायता का मार्गदर्शन करते</td></tr>
+        <tr><td><strong>लागत व समानता</strong></td><td>कम लागत, पीड़ित से समानता, स्वयं का दोष न होना — सहायता अधिक</td></tr>
+        <tr><td><strong>प्रतिरूप</strong></td><td>एक व्यक्ति को सहायता करते देख दूसरों की सहायता बढ़ती है</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout rv"><div class="callout__t">मीडिया और सामाजिक व्यवहार</div><p>मीडिया विज्ञापन, कार्यसूची-निर्धारण व प्रतिरूपों से अभिवृत्तियाँ बनाता है। परोपकारी सामग्री व सहायता करने वाले वास्तविक प्रतिरूप सहायता बढ़ाते हैं; हिंसक सामग्री के अधिक संपर्क का आक्रामकता की अधिक स्वीकृति व संवेदनहीनता से संबंध पाया गया। <b>द्वि-चरणीय प्रवाह</b> के कारण मत-नेता संदेशों की व्याख्या करते, और सोशल मीडिया के प्रतिध्वनि-कक्ष विद्यमान अभिवृत्तियाँ प्रबल व समूह ध्रुवीकृत करते हैं।</p></div>
+</section>
+
+<section class="gal rv" id="rev">
+  <div class="gal__head"><span class="gal__num">पुनरावृत्ति</span><span class="gal__label">अध्याय बंद करने से पहले</span></div>
+  <h2>बारह पंक्तियाँ जो पूरा अध्याय थामे रखती हैं</h2>
+  <ol class="rev">
+    <li><b>सामाजिक संज्ञान</b> = लोगों के बारे में सूचना का प्रत्यक्षण, व्याख्या व स्मरण।</li>
+    <li><b>निर्धारण</b>: आंतरिक (स्वभाव) बनाम बाह्य (स्थिति); केली — सहमति, संगति, विशिष्टता।</li>
+    <li>पूर्वाग्रह: <b>मूलभूत निर्धारण त्रुटि, कर्ता-प्रेक्षक प्रभाव, आत्म-सेवी पूर्वाग्रह</b>।</li>
+    <li>प्रभाव बनते हैं <b>प्राथमिकता, नवीनता, प्रभामंडल</b> व <b>केंद्रीय लक्षणों</b> से; प्रारूप मार्गदर्शन करते, रूढ़िबद्ध धारणाएँ कठोर करतीं।</li>
+    <li><b>अभिवृत्ति</b> अधिगत मूल्यांकन है, जिसके <b>भावात्मक, व्यवहारात्मक व संज्ञानात्मक</b> घटक हैं (A-B-C)।</li>
+    <li>विशेषताएँ: संयोजकता, तीव्रता, <b>जटिलता</b>, <b>केंद्रीयता</b>, संगति।</li>
+    <li>निर्माण: <b>अधिगम, समाजीकरण, संदर्भ-समूह, व्यक्तिगत अनुभव, मीडिया</b>; मोहसिन की द्वि-चरणीय संकल्पना।</li>
+    <li>परिवर्तन: <b>प्रेरक संचार</b> (स्रोत, संदेश, श्रोता, माध्यम), <b>संज्ञानात्मक असंगति</b>, <b>संतुलन सिद्धांत</b>।</li>
+    <li><b>ला पियरे</b>: व्यवहार व्यक्त अभिवृत्ति से मेल नहीं खा सकता; संगति प्रबल, केंद्रीय, स्वेच्छा से कार्यान्वित अभिवृत्ति में अधिक।</li>
+    <li><b>पूर्वाग्रह</b> = रूढ़िबद्ध धारणा + शत्रुता + भेदभाव; स्रोत अधिगम, अंतर्समूह पक्षपात, बलि, संघर्ष, स्वयं-पूर्ण भविष्यवाणी।</li>
+    <li>घटाने के उपाय: <b>समान दर्जे का संपर्क, उच्चतर लक्ष्य, सहयोगात्मक अधिगम, संज्ञानात्मक हस्तक्षेप, विधान, मीडिया</b>।</li>
+    <li><b>परोपकारी व्यवहार</b>: सहानुभूति व मानदंड सहायक; <b>दर्शक प्रभाव</b> व उत्तरदायित्व का विसरण बाधक — लाताने व डार्ले के पाँच चरण।</li>
+  </ol>
+
+  <h3 class="sub">हाशिये पर लिखने योग्य संकेत-शब्द</h3>
+  <div class="mn">
+    <div class="mn__x"><b>A-B-C</b>भावात्मक, व्यवहारात्मक, संज्ञानात्मक</div>
+    <div class="mn__x"><b>स-सं-वि</b>सहमति, संगति, विशिष्टता (केली)</div>
+    <div class="mn__x"><b>प्रा-न-प्र-के</b>प्राथमिकता, नवीनता, प्रभामंडल, केंद्रीय लक्षण</div>
+    <div class="mn__x"><b>ध्य-व्या-उ-जा-नि</b>ध्यान, व्याख्या, उत्तरदायित्व, जानना, निर्णय</div>
+  </div>
+
+  <h3 class="sub">अंकों के अनुसार उत्तर कैसे लिखें</h3>
+  <div class="tw">
+    <table>
+      <thead><tr><th>अंक</th><th>परीक्षक क्या चाहता है</th><th>उत्तर का ढाँचा</th></tr></thead>
+      <tbody>
+        <tr><td class="tnum">1</td><td>नाम या एक उदाहरण</td><td>एक पंक्ति।</td></tr>
+        <tr><td class="tnum">2</td><td>परिभाषा + उदाहरण</td><td>दो वाक्य।</td></tr>
+        <tr><td class="tnum">3</td><td>संकल्पना + बिंदु</td><td>परिभाषा, तीन बिंदु, एक उदाहरण।</td></tr>
+        <tr><td class="tnum">4</td><td>संकल्पना + चार बिंदु</td><td>प्रतिमान/प्रस्तावक का नाम; उपयोग पर समापन।</td></tr>
+        <tr><td class="tnum">6</td><td>पूर्ण प्रस्तुति</td><td>परिभाषा → घटक/प्रकार → उदाहरण → मूल्यांकन।</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout callout--sage"><div class="callout__t">इस अध्याय से बार-बार पूछे जाने वाले पाँच प्रश्न</div>
+    <p>1. अभिवृत्ति का A-B-C प्रतिमान समझाइए। 2. अभिवृत्तियाँ कैसे बनती व बदलती हैं? 3. संतुलन सिद्धांत / संज्ञानात्मक असंगति समझाइए। 4. पूर्वाग्रह के स्रोत पहचानिए व समझाइए। 5. दर्शक प्रभाव तथा सहायता के पाँच चरण समझाइए।</p>
+  </div>
+</section>
+
+<footer>
+  <p><b>स्रोत।</b> ये नोट्स NCERT कक्षा 12 मनोविज्ञान पाठ्यपुस्तक के अध्याय 6 (<i>अभिवृत्ति एवं सामाजिक संज्ञान</i>) पर आधारित हैं, जो CBSE, यूपी बोर्ड तथा ISC का साझा पाठ्यक्रम है।</p>
+  <p><b>कैसे पढ़ें।</b> एक कमरा पढ़िए, बंद कीजिए और बारह पुनरावृत्ति-पंक्तियाँ बोलकर दोहराइए। स्थिति-प्रश्न में पहले संकल्पना का नाम लिखिए, फिर स्थिति की वह पंक्ति उद्धृत कीजिए जो उसे दिखाती है, फिर व्याख्या कीजिए।</p>
+</footer>
+
+</main>
+</div>
+
+<script>
+(function(){
+  var prog = document.getElementById('prog');
+  function onScroll(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    prog.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
+  }
+  addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  var items = document.querySelectorAll('.rv');
+  if ('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, {rootMargin:'0px 0px -8% 0px', threshold:0.08});
+    items.forEach(function(el){ io.observe(el); });
+  } else {
+    items.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  var links = Array.prototype.slice.call(document.querySelectorAll('#nav a'));
+  var sections = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  function active(){
+    var y = scrollY + 140, best = 0;
+    sections.forEach(function(s, i){ if (s && s.offsetTop <= y) best = i; });
+    links.forEach(function(a, i){ a.classList.toggle('active', i === best); });
+  }
+  addEventListener('scroll', active, {passive:true});
+  active();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 4 · Psychological Disorders — Animated Notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#faf8f5;
+  --surface:#ffffff;
+  --surface-2:#f1ece4;
+  --ink:#1e2328;
+  --ink-dim:#616a70;
+  --line:rgba(30,35,40,.10);
+  --line-strong:rgba(30,35,40,.20);
+  --brick:#a63a2e;
+  --brick-dim:rgba(166,58,46,.10);
+  --teal:#1f6f6b;
+  --teal-dim:rgba(31,111,107,.10);
+  --ochre:#9a6b12;
+  --ochre-dim:rgba(154,107,18,.12);
+  --slate:#2f4858;
+  --slate-dim:rgba(47,72,88,.09);
+  --serif:'Instrument Serif',Georgia,'Times New Roman',serif;
+  --sans:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,Consolas,monospace;
+  --shadow:0 1px 2px rgba(30,35,40,.05),0 8px 24px -12px rgba(30,35,40,.20);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);
+  font-size:16.5px;line-height:1.65;overflow-wrap:break-word;
+  background-image:
+    radial-gradient(ellipse 900px 520px at 6% -8%,rgba(166,58,46,.07),transparent 60%),
+    radial-gradient(ellipse 800px 500px at 96% 0%,rgba(31,111,107,.08),transparent 62%);
+  background-attachment:fixed;
+}
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--brick),var(--ochre),var(--teal));z-index:200;transition:width .12s linear}
+.shell{display:grid;grid-template-columns:240px minmax(0,1fr);max-width:1240px;margin:0 auto}
+.side{position:sticky;top:0;height:100vh;padding:34px 16px 34px 24px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:18px}
+.side__brand{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-dim)}
+.side__title{font-family:var(--serif);font-size:21px;line-height:1.2;margin:0;font-weight:400}
+.side nav{display:flex;flex-direction:column;gap:2px;overflow:auto}
+.side nav a{font-size:13px;color:var(--ink-dim);text-decoration:none;padding:6px 9px;border-radius:6px;border-left:2px solid transparent;transition:background .15s,color .15s,border-color .15s}
+.side nav a:hover{background:var(--surface-2);color:var(--ink)}
+.side nav a.active{background:var(--brick-dim);color:var(--brick);border-left-color:var(--brick);font-weight:500}
+.side__foot{margin-top:auto;font-size:11.5px;color:var(--ink-dim);line-height:1.5}
+main{min-width:0;padding:0 40px 90px}
+@media(max-width:980px){
+  .shell{grid-template-columns:1fr}
+  .side{position:static;height:auto;border-right:none;border-bottom:1px solid var(--line);padding:18px 18px 10px}
+  .side nav{flex-direction:row;overflow-x:auto;gap:6px;padding-bottom:8px}
+  .side nav a{white-space:nowrap;border-left:none;border-bottom:2px solid transparent}
+  .side nav a.active{border-left:none;border-bottom-color:var(--brick)}
+  .side__foot{display:none}
+  main{padding:0 18px 70px}
+}
+.hero{padding:62px 0 38px;border-bottom:1px solid var(--line)}
+.kicker{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--brick);display:flex;align-items:center;gap:10px}
+.kicker::before{content:'';width:26px;height:1px;background:var(--brick)}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(38px,6vw,66px);line-height:1.03;letter-spacing:-.5px;margin:16px 0 10px}
+h1 em{font-style:italic;color:var(--teal)}
+.hero__sub{font-size:18px;color:var(--ink-dim);max-width:56ch;margin:0 0 22px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;padding:4px 9px;border-radius:4px;background:var(--surface);border:1px solid var(--line-strong);color:var(--ink-dim)}
+.chip--hot{background:var(--brick-dim);border-color:rgba(166,58,46,.3);color:var(--brick)}
+.scroll-cue{margin-top:32px;font-family:var(--mono);font-size:10.5px;color:var(--ink-dim);letter-spacing:.14em;text-transform:uppercase;display:flex;align-items:center;gap:8px}
+.scroll-cue span{display:inline-block;animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+.story{margin:44px 0;padding:26px 28px;background:linear-gradient(180deg,#ffffff,#f6f1ea);border:1px solid rgba(166,58,46,.16);border-radius:14px;box-shadow:var(--shadow)}
+.story__label{font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--brick);margin-bottom:14px}
+.story h3{font-family:var(--serif);font-size:26px;font-weight:400;margin:0 0 12px}
+.beat{display:grid;grid-template-columns:38px minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px dashed rgba(166,58,46,.18)}
+.beat:first-of-type{border-top:none}
+.beat__n{font-family:var(--mono);font-size:11px;color:var(--brick);padding-top:3px}
+.beat p{margin:0;font-size:15.5px}
+.beat q{font-family:var(--serif);font-style:italic;font-size:18px;color:var(--teal);quotes:'“' '”'}
+section.gal{padding:52px 0 10px;border-bottom:1px solid var(--line)}
+section.gal:last-of-type{border-bottom:none}
+.gal__head{display:flex;align-items:baseline;gap:14px;margin-bottom:6px;flex-wrap:wrap}
+.gal__num{font-family:var(--mono);font-size:11px;color:var(--surface);background:var(--ink);padding:3px 7px;border-radius:3px;letter-spacing:.1em}
+.gal__label{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--teal)}
+h2{font-family:var(--serif);font-weight:400;font-size:clamp(28px,3.6vw,40px);line-height:1.1;margin:8px 0 14px;letter-spacing:-.3px}
+.lede{font-size:17.5px;color:var(--ink-dim);max-width:66ch;margin:0 0 26px}
+h3.sub{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-dim);margin:34px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(208px,1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 20px;min-width:0}
+.card--accent{border-left:3px solid var(--brick)}
+.card--sage{border-left:3px solid var(--teal)}
+.card--blue{border-left:3px solid var(--slate)}
+.card--amber{border-left:3px solid var(--ochre)}
+.card__label{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-dim);margin-bottom:8px;display:flex;align-items:center;gap:7px}
+.card__label::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}
+.card h4{margin:0 0 8px;font-size:16.5px;font-weight:700;line-height:1.3}
+.card p{margin:0 0 8px;font-size:14.5px;color:var(--ink-dim)}
+.card p:last-child{margin-bottom:0}
+.card ul{margin:6px 0 0;padding-left:18px;font-size:14.5px;color:var(--ink-dim)}
+.card li{margin-bottom:5px}
+.card strong{color:var(--ink)}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface);margin:18px 0}
+table{width:100%;border-collapse:collapse;font-size:14px}
+thead th{background:var(--surface-2);font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-dim);text-align:left;padding:10px 14px;border-bottom:1px solid var(--line-strong);white-space:nowrap}
+td{padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:nth-child(even){background:rgba(30,35,40,.022)}
+td strong{color:var(--ink)}
+.tnum{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+details.th{border:1px solid var(--line);border-radius:10px;background:var(--surface);margin-bottom:10px;overflow:hidden}
+details.th summary{list-style:none;cursor:pointer;padding:15px 18px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;transition:background .15s}
+details.th summary::-webkit-details-marker{display:none}
+details.th summary:hover{background:var(--surface-2)}
+details.th .th__n{font-family:var(--mono);font-size:11px;color:var(--brick);background:var(--brick-dim);padding:3px 7px;border-radius:3px}
+details.th .th__t{font-weight:700;font-size:15.5px}
+details.th .th__t small{display:block;font-weight:400;font-size:12.5px;color:var(--ink-dim);margin-top:2px}
+details.th .th__x{font-family:var(--mono);font-size:14px;color:var(--ink-dim);transition:transform .2s}
+details.th[open] .th__x{transform:rotate(45deg)}
+details.th .th__b{padding:0 18px 18px;font-size:14.5px;color:var(--ink-dim);border-top:1px solid var(--line)}
+details.th .th__b p{margin:12px 0 0}
+details.th .th__b ul{margin:8px 0 0;padding-left:18px}
+details.th .th__b li{margin-bottom:5px}
+.exam{margin-top:12px;font-size:13px;padding:9px 12px;border-radius:7px;background:var(--ochre-dim);color:#5a3f05;border-left:2px solid var(--ochre)}
+.tl{position:relative;margin:24px 0 8px;padding-left:26px}
+.tl::before{content:'';position:absolute;left:7px;top:6px;bottom:6px;width:1px;background:var(--line-strong)}
+.tl__i{position:relative;padding:0 0 20px}
+.tl__i::before{content:'';position:absolute;left:-24px;top:7px;width:9px;height:9px;border-radius:50%;background:var(--bg);border:2px solid var(--teal)}
+.tl__d{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);margin-bottom:3px}
+.tl__t{font-weight:700;font-size:15px;margin-bottom:3px}
+.tl__p{font-size:14.5px;color:var(--ink-dim);margin:0}
+.callout{border-left:3px solid var(--ochre);background:var(--ochre-dim);border-radius:0 8px 8px 0;padding:14px 18px;margin:20px 0;font-size:14.5px}
+.callout--sage{border-color:var(--teal);background:var(--teal-dim)}
+.callout--blue{border-color:var(--slate);background:var(--slate-dim)}
+.callout__t{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:6px;font-weight:600}
+.callout p{margin:0 0 6px}
+.callout p:last-child{margin:0}
+.mn{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.mn__x{background:var(--surface);border:1px solid var(--line-strong);border-radius:8px;padding:10px 14px;font-size:14px;flex:1 1 150px;min-width:0}
+.mn__x b{display:block;font-family:var(--mono);font-size:16px;color:var(--brick);letter-spacing:.06em;margin-bottom:2px}
+.rev{counter-reset:r;list-style:none;padding:0;margin:18px 0}
+.rev li{counter-increment:r;position:relative;padding:10px 0 10px 44px;border-bottom:1px solid var(--line);font-size:15px}
+.rev li:last-child{border-bottom:none}
+.rev li::before{content:counter(r,decimal-leading-zero);position:absolute;left:0;top:10px;font-family:var(--mono);font-size:11px;color:var(--brick);background:var(--brick-dim);padding:2px 6px;border-radius:3px}
+.rv{opacity:0;transform:translateY(16px);transition:opacity .6s cubic-bezier(.2,.7,.2,1),transform .6s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .rv{opacity:1;transform:none}
+}
+footer{padding:40px 0 0;font-size:13px;color:var(--ink-dim);border-top:1px solid var(--line);margin-top:20px}
+footer p{margin:0 0 8px}
+footer b{color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="progress" id="prog"></div>
+
+<div class="shell">
+<aside class="side">
+  <div>
+    <div class="side__brand">Class 12 · Psychology</div>
+    <h2 class="side__title">Chapter 4<br>Psychological<br>Disorders</h2>
+  </div>
+  <nav id="nav">
+    <a href="#story">The story</a>
+    <a href="#g1">1 · What is abnormal?</a>
+    <a href="#g2">2 · Anxiety &amp; OCD</a>
+    <a href="#g3">3 · Trauma, somatic, dissociative</a>
+    <a href="#g4">4 · Mood disorders</a>
+    <a href="#g5">5 · Schizophrenia</a>
+    <a href="#g6">6 · Development, eating, substance</a>
+    <a href="#g7">7 · Stigma &amp; care</a>
+    <a href="#rev">Revision &amp; tips</a>
+  </nav>
+  <div class="side__foot">NCERT Class XII · Psychology (037)<br>Notes written for board answers</div>
+</aside>
+
+<main>
+
+<header class="hero">
+  <div class="kicker">Chapter 04 · Animated notes</div>
+  <h1>When the mind<br><em>loses its balance</em></h1>
+  <p class="hero__sub">A story-led walk through <b>Psychological Disorders</b> — how abnormality is judged, the main families of disorder, what each one looks like in real life, and why the words we use matter as much as the diagnosis.</p>
+  <div class="chips">
+    <span class="chip chip--hot">Board weightage ≈ 10–12 marks</span>
+    <span class="chip">13 disorder families</span>
+    <span class="chip">Positive vs negative symptoms</span>
+    <span class="chip">DSM-5 &amp; ICD</span>
+    <span class="chip">Case-based answers</span>
+  </div>
+  <div class="scroll-cue"><span>↓</span> scroll to begin</div>
+</header>
+
+<section class="story rv" id="story">
+  <div class="story__label">The story that holds this chapter together</div>
+  <h3>Kabir, the neighbour nobody understood</h3>
+  <div class="beat"><div class="beat__n">01</div><p>Kabir, twenty-four, has stopped going to work. He says the neighbours are “transmitting messages” through the water tank, and sometimes laughs aloud when nobody has spoken. The colony calls him <q>pagal</q> — and stops there.</p></div>
+  <div class="beat"><div class="beat__n">02</div><p>A psychology student in the same building visits a clinic with him. The psychiatrist does not begin with a label. She begins with questions: how long, how severe, how much distress, how much does it damage work and relationships?</p></div>
+  <div class="beat"><div class="beat__n">03</div><p>By the end of the visit Kabir has a name for his experience — not an insult but a description — and a plan. This chapter gives you that language: the criteria, the families, the symptoms, and the reasons.</p></div>
+</section>
+
+<section class="gal rv" id="g1">
+  <div class="gal__head"><span class="gal__num">ROOM 01</span><span class="gal__label">The judgement room</span></div>
+  <h2>What makes behaviour “abnormal”?</h2>
+  <p class="lede">Abnormality is not a thing you can weigh. It is a <b>judgement</b> made against the standards of a society at a time — which is why psychologists use several criteria together, never one.</p>
+
+  <div class="grid g2">
+    <div class="card card--accent rv"><div class="card__label">Criterion 1</div><h4>Deviance</h4><p>Behaviour that differs markedly from the accepted norms of the group — hearing voices, talking to oneself in public, wearing winter clothes in summer. But norms vary by culture, so deviance alone is not enough.</p></div>
+    <div class="card card--accent rv"><div class="card__label">Criterion 2</div><h4>Distress</h4><p>The person (or family) suffers — anxiety, sadness, fear, pain. Some disorders, however, cause little distress to the person and much to others.</p></div>
+    <div class="card card--accent rv"><div class="card__label">Criterion 3</div><h4>Dysfunction</h4><p>Work, study, self-care or relationships are impaired. This is often the most objective of the four.</p></div>
+    <div class="card card--accent rv"><div class="card__label">Criterion 4</div><h4>Danger</h4><p>Risk of harm to the person or to others. It is the least common criterion and must never be assumed from a diagnosis.</p></div>
+  </div>
+
+  <div class="callout callout--blue rv"><div class="callout__t">Why no single criterion works</div><p>A political protest is deviant but not disordered; a person with a phobia is distressed but functions; a workaholic is dysfunctional in family life but feels fine. Diagnosis therefore requires a <b>pattern</b> — duration, severity, impairment and context together.</p></div>
+
+  <h3 class="sub">Three historical explanations</h3>
+  <div class="tl rv">
+    <div class="tl__i"><div class="tl__d">Ancient</div><div class="tl__t">Supernatural</div><p class="tl__p">Abnormal behaviour explained by magical forces, evil spirits, curses; treatment by exorcism, prayer and punishment.</p></div>
+    <div class="tl__i"><div class="tl__d">Greek to 19th century</div><div class="tl__t">Biological</div><p class="tl__p">Hippocrates and later physicians looked for bodily causes — humours, brain damage, heredity; this view produced the first asylums and, later, medical treatment.</p></div>
+    <div class="tl__i"><div class="tl__d">20th century</div><div class="tl__t">Psychological</div><p class="tl__p">Freud and later learning theorists located the causes in unconscious conflict, faulty learning, maladaptive family patterns and severe stress.</p></div>
+    <div class="tl__i"><div class="tl__d">Today</div><div class="tl__t">Biopsychosocial</div><p class="tl__p">Disorder is understood as the interaction of biological, psychological and sociocultural factors — no single cause, no single cure.</p></div>
+  </div>
+
+  <h3 class="sub">Classification — why we label at all</h3>
+  <div class="grid g2">
+    <div class="card rv"><div class="card__label">Systems</div><h4>DSM-5 and ICD</h4><p><b>DSM-5</b> (American Psychiatric Association) lists disorders with explicit criteria, duration and exclusions; <b>ICD-10/11</b> (World Health Organization) is the international system used in India alongside DSM.</p></div>
+    <div class="card rv"><div class="card__label">Balance</div><h4>Useful and risky</h4><p>Classification improves communication, research and treatment, and helps insurance and policy. But labels can <b>stigmatise</b>, create <b>self-fulfilling expectations</b> and hide the person behind the disorder — which is why “a person with schizophrenia” is preferred to “a schizophrenic”.</p></div>
+  </div>
+</section>
+
+<section class="gal rv" id="g2">
+  <div class="gal__head"><span class="gal__num">ROOM 02</span><span class="gal__label">The fear room</span></div>
+  <h2>Anxiety disorders — when fear takes over</h2>
+  <p class="lede">Fear is normal and useful. It becomes a disorder when it is <b>excessive, persistent, out of proportion</b> and interferes with life. Six types are in the syllabus.</p>
+
+  <div class="grid g2">
+    <div class="card card--sage rv"><div class="card__label">1</div><h4>Generalised anxiety disorder</h4><p>Free-floating, persistent worry about many things — exams, health, money, family — for six months or more, with restlessness, fatigue, poor concentration, irritability, muscle tension and disturbed sleep.</p></div>
+    <div class="card card--sage rv"><div class="card__label">2</div><h4>Specific phobia</h4><p>Marked, persistent fear of a specific object or situation — heights, dogs, needles, blood — leading to avoidance. The fear is recognised as excessive but cannot be controlled.</p></div>
+    <div class="card card--sage rv"><div class="card__label">3</div><h4>Social phobia</h4><p>Fear of being judged, embarrassed or humiliated in social situations — speaking in class, eating in public, meeting strangers. Often begins in adolescence.</p></div>
+    <div class="card card--sage rv"><div class="card__label">4</div><h4>Panic disorder</h4><p>Recurrent, unexpected panic attacks — sudden intense fear with palpitations, choking, dizziness, trembling and a fear of dying or “going mad” — plus worry about the next attack.</p></div>
+    <div class="card card--sage rv"><div class="card__label">5</div><h4>Agoraphobia</h4><p>Fear of situations from which escape would be difficult or help unavailable — crowded markets, buses, open spaces. Often develops after panic attacks and leads to housebound behaviour.</p></div>
+    <div class="card card--sage rv"><div class="card__label">6</div><h4>Separation anxiety disorder</h4><p>Developmentally inappropriate, excessive anxiety about being separated from attachment figures — school refusal, clinging, nightmares about separation, physical complaints before leaving home.</p></div>
+  </div>
+
+  <h3 class="sub">Obsessive–compulsive disorder</h3>
+  <div class="grid g2">
+    <div class="card card--amber rv"><div class="card__label">Obsession</div><h4>The thought you cannot stop</h4><p>A recurrent, intrusive, unwanted thought or image — contamination, doubt (“did I lock the door?”), aggression, blasphemy. The person recognises it as his own but finds it distressing and tries to resist it.</p></div>
+    <div class="card card--amber rv"><div class="card__label">Compulsion</div><h4>The act you cannot resist</h4><p>A repetitive behaviour or mental act performed to reduce the anxiety the obsession produces — washing, checking, counting, arranging. It gives brief relief, which reinforces the cycle.</p></div>
+  </div>
+  <div class="callout rv"><div class="callout__t">Exam note</div><p>OCD was earlier grouped with anxiety disorders; in DSM-5 it has its own category, “obsessive-compulsive and related disorders”. Write the distinction between <b>obsession</b> (thought) and <b>compulsion</b> (act) — that pair is worth 2 marks on its own.</p></div>
+</section>
+
+<section class="gal rv" id="g3">
+  <div class="gal__head"><span class="gal__num">ROOM 03</span><span class="gal__label">The aftermath room</span></div>
+  <h2>Trauma, the body, and the self that slips</h2>
+  <p class="lede">Three families that begin with something overwhelming — an event, a bodily symptom, or a gap in memory.</p>
+
+  <h3 class="sub">Trauma and stressor-related disorders</h3>
+  <div class="grid g3">
+    <div class="card rv"><div class="card__label">PTSD</div><h4>Post-traumatic stress disorder</h4><p>After a life-threatening event: <b>re-experiencing</b> (flashbacks, nightmares), <b>avoidance</b> of reminders, <b>negative mood and cognition</b> (numbness, blame), and <b>hyper-arousal</b> (startle, sleeplessness, irritability), lasting over a month.</p></div>
+    <div class="card rv"><div class="card__label">Acute</div><h4>Acute stress disorder</h4><p>The same symptoms appearing within days of the event and lasting from three days to one month. If they persist, the diagnosis changes to PTSD.</p></div>
+    <div class="card rv"><div class="card__label">Adjustment</div><h4>Adjustment disorder</h4><p>Emotional or behavioural symptoms in response to an identifiable stressor — a break-up, failing an exam, moving city — out of proportion to it and impairing functioning, but not meeting criteria for another disorder.</p></div>
+  </div>
+
+  <h3 class="sub">Somatic symptom and related disorders</h3>
+  <div class="tw rv">
+    <table>
+      <thead><tr><th>Disorder</th><th>What happens</th><th>Key distinction</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Somatic symptom disorder</strong></td><td>One or more distressing bodily symptoms with excessive thoughts, anxiety and time spent on them</td><td>There <i>is</i> a real symptom; the response is disproportionate</td></tr>
+        <tr><td><strong>Illness anxiety disorder</strong></td><td>Preoccupation with having a serious illness, with few or no actual symptoms</td><td>The fear is of illness, not of a present symptom</td></tr>
+        <tr><td><strong>Conversion disorder</strong></td><td>Loss of a bodily function — vision, movement, sensation — with no medical explanation, often after stress</td><td>“Conversion” of psychological conflict into a physical sign</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="sub">Dissociative disorders</h3>
+  <div class="grid g2">
+    <div class="card card--blue rv"><div class="card__label">1</div><h4>Dissociative amnesia</h4><p>Inability to recall important personal information, usually after trauma, that is too extensive to be ordinary forgetting.</p></div>
+    <div class="card card--blue rv"><div class="card__label">2</div><h4>Dissociative fugue</h4><p>Amnesia plus sudden, unexpected travel away from home, sometimes with a new identity and confusion about the past.</p></div>
+    <div class="card card--blue rv"><div class="card__label">3</div><h4>Dissociative identity disorder</h4><p>Two or more distinct identities alternate in controlling behaviour, with gaps in memory between them. Often linked to severe early trauma.</p></div>
+    <div class="card card--blue rv"><div class="card__label">4</div><h4>Depersonalisation / derealisation</h4><p>Feeling detached from one's own body or thoughts (“as if I am watching myself”), or feeling that the world is unreal, foggy or dreamlike.</p></div>
+  </div>
+</section>
+
+<section class="gal rv" id="g4">
+  <div class="gal__head"><span class="gal__num">ROOM 04</span><span class="gal__label">The weather room</span></div>
+  <h2>Mood disorders — depression and mania</h2>
+  <p class="lede">Mood is the weather of the mind. In mood disorders the weather stops changing — it is either locked in grey or swinging between extremes.</p>
+
+  <div class="grid g2">
+    <div class="card card--accent rv">
+      <div class="card__label">Down</div>
+      <h4>Major depressive disorder</h4>
+      <p>For two weeks or more, five or more symptoms, including at least one of <b>depressed mood</b> or <b>loss of interest/pleasure</b>:</p>
+      <ul><li>Sadness, emptiness, hopelessness</li><li>Loss of interest in almost everything</li><li>Appetite and weight change</li><li>Insomnia or excessive sleep</li><li>Fatigue, loss of energy</li><li>Worthlessness or guilt</li><li>Poor concentration, indecision</li><li>Recurrent thoughts of death</li></ul>
+      <p><b>Persistent depressive disorder (dysthymia)</b> — a milder but long-lasting (two years) low mood.</p>
+    </div>
+    <div class="card card--blue rv">
+      <div class="card__label">Up and down</div>
+      <h4>Bipolar disorders</h4>
+      <p><b>Manic episode:</b> elevated or irritable mood, inflated self-esteem, decreased need for sleep, talkativeness, racing thoughts, distractibility, increased goal-directed activity and risky pleasure-seeking, lasting a week or more.</p>
+      <p><b>Bipolar I</b> — at least one manic episode, usually with depressive episodes.<br/>
+      <b>Bipolar II</b> — hypomanic (milder) episodes plus major depression, never full mania.<br/>
+      <b>Cyclothymic</b> — two years of alternating mild highs and lows.</p>
+    </div>
+  </div>
+  <div class="callout callout--sage rv"><div class="callout__t">The exam distinction</div><p>Depression is a disorder of <b>one pole</b>; bipolar disorder involves <b>both poles</b> — mania and depression. In a case question, look for the words “elated, sleepless, over-talkative, spending sprees” to choose bipolar.</p></div>
+</section>
+
+<section class="gal rv" id="g5">
+  <div class="gal__head"><span class="gal__num">ROOM 05</span><span class="gal__label">The broken-signal room</span></div>
+  <h2>Schizophrenia — when experience itself splits</h2>
+  <p class="lede">The most misunderstood disorder in the syllabus. It is <b>not</b> “split personality”. It is a disorder of thinking, perception, emotion and behaviour, usually beginning in late adolescence or early adulthood.</p>
+
+  <h3 class="sub">Symptoms, in two groups</h3>
+  <div class="grid g2">
+    <div class="card card--accent rv"><div class="card__label">Positive</div><h4>Added to experience</h4>
+      <ul>
+        <li><b>Delusions</b> — false beliefs held firmly despite evidence: persecution (“they are poisoning me”), grandeur, reference (“the news is about me”), control (“my thoughts are being inserted”).</li>
+        <li><b>Hallucinations</b> — perceptions without a stimulus, most often hearing voices.</li>
+        <li><b>Disorganised speech</b> — incoherence, loose associations, “word salad”.</li>
+      </ul>
+    </div>
+    <div class="card card--sage rv"><div class="card__label">Negative</div><h4>Taken away</h4>
+      <ul>
+        <li><b>Avolition</b> — loss of drive and initiative.</li>
+        <li><b>Alogia</b> — poverty of speech.</li>
+        <li><b>Flat or blunted affect</b> — little emotional expression.</li>
+        <li><b>Anhedonia</b> — no pleasure in what used to please.</li>
+        <li><b>Social withdrawal</b>, neglect of self-care.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 class="sub">Types described in the textbook</h3>
+  <div class="grid g3">
+    <div class="card rv"><div class="card__label">1</div><h4>Paranoid</h4><p>Prominent delusions of persecution or grandeur and hallucinations, with relatively preserved emotion and speech.</p></div>
+    <div class="card rv"><div class="card__label">2</div><h4>Disorganised</h4><p>Incoherent speech, inappropriate or flat emotion, bizarre behaviour; delusions are less organised.</p></div>
+    <div class="card rv"><div class="card__label">3</div><h4>Catatonic</h4><p>Motor disturbance — stupor, rigidity, posturing, excitement or excessive compliance.</p></div>
+    <div class="card rv"><div class="card__label">4</div><h4>Undifferentiated</h4><p>Features of more than one type without fitting any one clearly.</p></div>
+    <div class="card rv"><div class="card__label">5</div><h4>Residual</h4><p>Past episode with continuing negative symptoms only.</p></div>
+  </div>
+
+  <h3 class="sub">Why it happens — three levels of cause</h3>
+  <div class="tw rv">
+    <table>
+      <thead><tr><th>Level</th><th>What is involved</th><th>Evidence</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Biological</strong></td><td>Excess dopamine activity; structural and functional brain changes; genetic vulnerability</td><td>Antipsychotics block dopamine and reduce symptoms; risk rises with closeness of relationship to an affected relative</td></tr>
+        <tr><td><strong>Psychological</strong></td><td>Disturbed family communication, severe stress, maladaptive thinking patterns</td><td>Higher relapse in hostile, over-critical (“high expressed emotion”) families</td></tr>
+        <tr><td><strong>Sociocultural</strong></td><td>Migration, urban life, social isolation, poverty, stigma</td><td>Higher rates in some migrant and urban groups; better outcome where families are supportive</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout callout--blue rv"><div class="callout__t">The sentence to remember</div><p>“The diathesis–stress view: a biological vulnerability plus environmental stress produces the disorder — neither alone is sufficient.”</p></div>
+</section>
+
+<section class="gal rv" id="g6">
+  <div class="gal__head"><span class="gal__num">ROOM 06</span><span class="gal__label">The early-years room</span></div>
+  <h2>Development, eating and substance use</h2>
+
+  <h3 class="sub">Neurodevelopmental disorders</h3>
+  <div class="grid g2">
+    <div class="card rv"><div class="card__label">1</div><h4>Intellectual disability</h4><p>Deficits in intellectual functioning (IQ about 70 or below) <b>and</b> in adaptive behaviour, appearing in the developmental period. Levels: mild (55–70), moderate (40–55), severe (25–40), profound (below 25).</p></div>
+    <div class="card rv"><div class="card__label">2</div><h4>Autism spectrum disorder</h4><p>Persistent deficits in social communication and interaction, plus restricted, repetitive patterns of behaviour and interest; often with unusual sensory responses. It is a <b>spectrum</b> — presentation varies widely.</p></div>
+    <div class="card rv"><div class="card__label">3</div><h4>ADHD</h4><p>A persistent pattern of inattention and/or hyperactivity–impulsivity, beginning before age 12 and impairing school, home or social functioning.</p></div>
+    <div class="card rv"><div class="card__label">4</div><h4>Specific learning disorder</h4><p>Persistent difficulty in reading, writing or mathematics despite adequate teaching — e.g. dyslexia — not explained by low intelligence or poor schooling.</p></div>
+  </div>
+
+  <h3 class="sub">Feeding and eating disorders</h3>
+  <div class="tw rv">
+    <table>
+      <thead><tr><th>Disorder</th><th>Core feature</th><th>Key sign</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Anorexia nervosa</strong></td><td>Restriction of food intake, intense fear of gaining weight, disturbed body image</td><td>Significantly low body weight</td></tr>
+        <tr><td><strong>Bulimia nervosa</strong></td><td>Recurrent binge eating followed by compensatory behaviour — vomiting, laxatives, excessive exercise</td><td>Weight often normal; shame and secrecy</td></tr>
+        <tr><td><strong>Binge-eating disorder</strong></td><td>Recurrent binges without compensatory behaviour</td><td>Distress, often weight gain</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="sub">Substance-related and other disorders</h3>
+  <div class="grid g3">
+    <div class="card rv"><div class="card__label">Substance use</div><h4>Dependence and withdrawal</h4><p>Repeated use despite harm, tolerance, withdrawal symptoms on stopping, craving and loss of control. Alcohol, tobacco, cannabis and opioids are the commonest in India.</p></div>
+    <div class="card rv"><div class="card__label">Disruptive</div><h4>Conduct and impulse control</h4><p>Persistent violation of others' rights (conduct disorder), or failure to resist impulses — explosive anger, stealing, fire-setting.</p></div>
+    <div class="card rv"><div class="card__label">Elimination</div><h4>Enuresis and encopresis</h4><p>Repeated involuntary passage of urine or stool beyond the age at which control is expected — not due to a medical condition.</p></div>
+  </div>
+</section>
+
+<section class="gal rv" id="g7">
+  <div class="gal__head"><span class="gal__num">ROOM 07</span><span class="gal__label">The human room</span></div>
+  <h2>Stigma, rights and getting help</h2>
+  <p class="lede">A diagnosis is a description, not an identity. What happens after it — at home, in school, at work — decides much of the outcome.</p>
+
+  <div class="grid g2">
+    <div class="card card--accent rv"><div class="card__label">The problem</div><h4>Stigma</h4><p>People with mental disorders face labelling, rejection, discrimination in marriage and jobs, and blame (“it is all in your mind”). Stigma delays treatment for years and is often worse than the disorder itself.</p></div>
+    <div class="card card--sage rv"><div class="card__label">The response</div><h4>Rights and law</h4><p>The <b>Mental Healthcare Act, 2017</b> gives every person the right to accessible care, dignity, confidentiality and community living, and decriminalised attempted suicide by treating it as a need for care. The <b>National Mental Health Programme</b> works to take services to districts.</p></div>
+  </div>
+  <div class="callout callout--sage rv"><div class="callout__t">Language matters</div><p>Say “a person with schizophrenia”, not “a schizophrenic”; “a person who uses drugs”, not “an addict”. Person-first language reduces stigma and is increasingly expected in answers.</p></div>
+</section>
+
+<section class="gal rv" id="rev">
+  <div class="gal__head"><span class="gal__num">REVISION</span><span class="gal__label">Before you close the file</span></div>
+  <h2>Twelve lines that hold the chapter</h2>
+  <ol class="rev">
+    <li>Abnormality is judged by <b>deviance, distress, dysfunction and danger</b> — no single criterion is enough.</li>
+    <li>Historical views: <b>supernatural → biological → psychological → biopsychosocial</b>.</li>
+    <li>Classification: <b>DSM-5</b> and <b>ICD</b>; useful but risks stigma.</li>
+    <li><b>Anxiety disorders</b>: GAD, specific phobia, social phobia, panic disorder, agoraphobia, separation anxiety.</li>
+    <li><b>OCD</b> = obsession (thought) + compulsion (act) performed to reduce anxiety.</li>
+    <li><b>Trauma-related</b>: PTSD, acute stress, adjustment disorder. <b>Somatic</b>: somatic symptom, illness anxiety, conversion.</li>
+    <li><b>Dissociative</b>: amnesia, fugue, identity disorder, depersonalisation.</li>
+    <li><b>Depression</b> is one pole; <b>bipolar</b> is both — mania plus depression.</li>
+    <li><b>Schizophrenia</b>: positive (delusions, hallucinations, disorganised speech) and negative (avolition, alogia, flat affect, anhedonia) symptoms.</li>
+    <li>Causes of schizophrenia: <b>dopamine excess, genetic vulnerability, family stress, social adversity</b> — the diathesis–stress view.</li>
+    <li><b>Neurodevelopmental</b>: intellectual disability, autism spectrum, ADHD, specific learning disorder. <b>Eating</b>: anorexia, bulimia, binge-eating.</li>
+    <li><b>Stigma</b> delays care; the <b>Mental Healthcare Act, 2017</b> protects rights and dignity.</li>
+  </ol>
+
+  <h3 class="sub">Mnemonics you can write in the margin</h3>
+  <div class="mn">
+    <div class="mn__x"><b>4 Ds</b>Deviance, Distress, Dysfunction, Danger</div>
+    <div class="mn__x"><b>G-S-S-P-A-S</b>GAD, Specific, Social, Panic, Agoraphobia, Separation</div>
+    <div class="mn__x"><b>A-F-I</b>Amnesia, Fugue, Identity disorder (dissociative)</div>
+    <div class="mn__x"><b>A-A-A-D</b>Avolition, Alogia, Affect flat, Anhedonia (negative symptoms)</div>
+  </div>
+
+  <h3 class="sub">How to answer, by marks</h3>
+  <div class="tw">
+    <table>
+      <thead><tr><th>Marks</th><th>What the examiner wants</th><th>Shape of the answer</th></tr></thead>
+      <tbody>
+        <tr><td class="tnum">1</td><td>Name or one example</td><td>One line.</td></tr>
+        <tr><td class="tnum">2</td><td>Definition + example</td><td>Two sentences.</td></tr>
+        <tr><td class="tnum">3</td><td>Concept + symptoms</td><td>Definition, three symptoms, one example.</td></tr>
+        <tr><td class="tnum">4</td><td>Concept + types or causes</td><td>Definition, numbered types, one line each.</td></tr>
+        <tr><td class="tnum">6</td><td>Full treatment</td><td>Symptoms → types → causes → treatment/evaluation.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout callout--sage"><div class="callout__t">The five questions this chapter keeps asking</div>
+    <p>1. Explain the criteria of abnormality. 2. Identify the disorder in a case and justify. 3. Distinguish obsession and compulsion. 4. Explain the symptoms of schizophrenia. 5. What are the causes of schizophrenia?</p>
+  </div>
+</section>
+
+<footer>
+  <p><b>Source.</b> Notes follow the NCERT Class XII Psychology textbook, Chapter 4 (<i>Psychological Disorders</i>), the common syllabus for CBSE, UP Board and ISC.</p>
+  <p><b>How to use.</b> Read one room, close it, and say the twelve revision lines aloud. For case questions, name the disorder first, then justify with two symptoms from the case.</p>
+</footer>
+
+</main>
+</div>
+
+<script>
+(function(){
+  var prog = document.getElementById('prog');
+  function onScroll(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    prog.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
+  }
+  addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  var items = document.querySelectorAll('.rv');
+  if ('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, {rootMargin:'0px 0px -8% 0px', threshold:0.08});
+    items.forEach(function(el){ io.observe(el); });
+  } else {
+    items.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  var links = Array.prototype.slice.call(document.querySelectorAll('#nav a'));
+  var sections = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  function active(){
+    var y = scrollY + 140, best = 0;
+    sections.forEach(function(s, i){ if (s && s.offsetTop <= y) best = i; });
+    links.forEach(function(a, i){ a.classList.toggle('active', i === best); });
+  }
+  addEventListener('scroll', active, {passive:true});
+  active();
+})();
+</script>
+</body>
+</html>

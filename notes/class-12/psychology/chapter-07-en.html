@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 7 · Social Influence and Group Processes — Animated Notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f9fa;
+  --surface:#ffffff;
+  --surface-2:#eaeff2;
+  --ink:#132026;
+  --ink-dim:#586a72;
+  --line:rgba(19,32,38,.10);
+  --line-strong:rgba(19,32,38,.20);
+  --ocean:#123a4a;
+  --ocean-dim:rgba(18,58,74,.09);
+  --marigold:#b7791f;
+  --marigold-dim:rgba(183,121,31,.13);
+  --clay:#9a3b22;
+  --clay-dim:rgba(154,59,34,.10);
+  --sage:#3f6212;
+  --sage-dim:rgba(63,98,18,.11);
+  --serif:'Instrument Serif',Georgia,'Times New Roman',serif;
+  --sans:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,Consolas,monospace;
+  --shadow:0 1px 2px rgba(19,32,38,.05),0 8px 24px -12px rgba(19,32,38,.20);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);
+  font-size:16.5px;line-height:1.65;overflow-wrap:break-word;
+  background-image:
+    radial-gradient(ellipse 900px 520px at 6% -8%,rgba(18,58,74,.08),transparent 60%),
+    radial-gradient(ellipse 800px 500px at 96% 0%,rgba(183,121,31,.09),transparent 62%);
+  background-attachment:fixed;
+}
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--ocean),var(--marigold),var(--clay));z-index:200;transition:width .12s linear}
+.shell{display:grid;grid-template-columns:240px minmax(0,1fr);max-width:1240px;margin:0 auto}
+.side{position:sticky;top:0;height:100vh;padding:34px 16px 34px 24px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:18px}
+.side__brand{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-dim)}
+.side__title{font-family:var(--serif);font-size:21px;line-height:1.2;margin:0;font-weight:400}
+.side nav{display:flex;flex-direction:column;gap:2px;overflow:auto}
+.side nav a{font-size:13px;color:var(--ink-dim);text-decoration:none;padding:6px 9px;border-radius:6px;border-left:2px solid transparent;transition:background .15s,color .15s,border-color .15s}
+.side nav a:hover{background:var(--surface-2);color:var(--ink)}
+.side nav a.active{background:var(--ocean-dim);color:var(--ocean);border-left-color:var(--ocean);font-weight:500}
+.side__foot{margin-top:auto;font-size:11.5px;color:var(--ink-dim);line-height:1.5}
+main{min-width:0;padding:0 40px 90px}
+@media(max-width:980px){
+  .shell{grid-template-columns:1fr}
+  .side{position:static;height:auto;border-right:none;border-bottom:1px solid var(--line);padding:18px 18px 10px}
+  .side nav{flex-direction:row;overflow-x:auto;gap:6px;padding-bottom:8px}
+  .side nav a{white-space:nowrap;border-left:none;border-bottom:2px solid transparent}
+  .side nav a.active{border-left:none;border-bottom-color:var(--ocean)}
+  .side__foot{display:none}
+  main{padding:0 18px 70px}
+}
+.hero{padding:62px 0 38px;border-bottom:1px solid var(--line)}
+.kicker{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--marigold);display:flex;align-items:center;gap:10px}
+.kicker::before{content:'';width:26px;height:1px;background:var(--marigold)}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(38px,6vw,66px);line-height:1.03;letter-spacing:-.5px;margin:16px 0 10px}
+h1 em{font-style:italic;color:var(--ocean)}
+.hero__sub{font-size:18px;color:var(--ink-dim);max-width:56ch;margin:0 0 22px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;padding:4px 9px;border-radius:4px;background:var(--surface);border:1px solid var(--line-strong);color:var(--ink-dim)}
+.chip--hot{background:var(--marigold-dim);border-color:rgba(183,121,31,.32);color:var(--marigold)}
+.scroll-cue{margin-top:32px;font-family:var(--mono);font-size:10.5px;color:var(--ink-dim);letter-spacing:.14em;text-transform:uppercase;display:flex;align-items:center;gap:8px}
+.scroll-cue span{display:inline-block;animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+.story{margin:44px 0;padding:26px 28px;background:linear-gradient(180deg,#ffffff,#edf3f6);border:1px solid rgba(18,58,74,.16);border-radius:14px;box-shadow:var(--shadow)}
+.story__label{font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--ocean);margin-bottom:14px}
+.story h3{font-family:var(--serif);font-size:26px;font-weight:400;margin:0 0 12px}
+.beat{display:grid;grid-template-columns:38px minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px dashed rgba(18,58,74,.18)}
+.beat:first-of-type{border-top:none}
+.beat__n{font-family:var(--mono);font-size:11px;color:var(--ocean);padding-top:3px}
+.beat p{margin:0;font-size:15.5px}
+.beat q{font-family:var(--serif);font-style:italic;font-size:18px;color:var(--clay);quotes:'“' '”'}
+section.gal{padding:52px 0 10px;border-bottom:1px solid var(--line)}
+section.gal:last-of-type{border-bottom:none}
+.gal__head{display:flex;align-items:baseline;gap:14px;margin-bottom:6px;flex-wrap:wrap}
+.gal__num{font-family:var(--mono);font-size:11px;color:var(--surface);background:var(--ink);padding:3px 7px;border-radius:3px;letter-spacing:.1em}
+.gal__label{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--sage)}
+h2{font-family:var(--serif);font-weight:400;font-size:clamp(28px,3.6vw,40px);line-height:1.1;margin:8px 0 14px;letter-spacing:-.3px}
+.lede{font-size:17.5px;color:var(--ink-dim);max-width:66ch;margin:0 0 26px}
+h3.sub{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-dim);margin:34px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(208px,1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 20px;min-width:0}
+.card--accent{border-left:3px solid var(--clay)}
+.card--sage{border-left:3px solid var(--sage)}
+.card--blue{border-left:3px solid var(--ocean)}
+.card--amber{border-left:3px solid var(--marigold)}
+.card__label{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-dim);margin-bottom:8px;display:flex;align-items:center;gap:7px}
+.card__label::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}
+.card h4{margin:0 0 8px;font-size:16.5px;font-weight:700;line-height:1.3}
+.card p{margin:0 0 8px;font-size:14.5px;color:var(--ink-dim)}
+.card p:last-child{margin-bottom:0}
+.card ul{margin:6px 0 0;padding-left:18px;font-size:14.5px;color:var(--ink-dim)}
+.card li{margin-bottom:5px}
+.card strong{color:var(--ink)}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface);margin:18px 0}
+table{width:100%;border-collapse:collapse;font-size:14px}
+thead th{background:var(--surface-2);font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-dim);text-align:left;padding:10px 14px;border-bottom:1px solid var(--line-strong);white-space:nowrap}
+td{padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:nth-child(even){background:rgba(19,32,38,.022)}
+td strong{color:var(--ink)}
+.tnum{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+details.th{border:1px solid var(--line);border-radius:10px;background:var(--surface);margin-bottom:10px;overflow:hidden}
+details.th summary{list-style:none;cursor:pointer;padding:15px 18px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;transition:background .15s}
+details.th summary::-webkit-details-marker{display:none}
+details.th summary:hover{background:var(--surface-2)}
+details.th .th__n{font-family:var(--mono);font-size:11px;color:var(--clay);background:var(--clay-dim);padding:3px 7px;border-radius:3px}
+details.th .th__t{font-weight:700;font-size:15.5px}
+details.th .th__t small{display:block;font-weight:400;font-size:12.5px;color:var(--ink-dim);margin-top:2px}
+details.th .th__x{font-family:var(--mono);font-size:14px;color:var(--ink-dim);transition:transform .2s}
+details.th[open] .th__x{transform:rotate(45deg)}
+details.th .th__b{padding:0 18px 18px;font-size:14.5px;color:var(--ink-dim);border-top:1px solid var(--line)}
+details.th .th__b p{margin:12px 0 0}
+details.th .th__b ul{margin:8px 0 0;padding-left:18px}
+details.th .th__b li{margin-bottom:5px}
+.exam{margin-top:12px;font-size:13px;padding:9px 12px;border-radius:7px;background:var(--sage-dim);color:#2f4a0c;border-left:2px solid var(--sage)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:18px 0}
+.steps li{counter-increment:s;position:relative;padding:10px 0 10px 42px;border-bottom:1px solid var(--line);font-size:14.5px;color:var(--ink-dim)}
+.steps li:last-child{border-bottom:none}
+.steps li::before{content:counter(s);position:absolute;left:0;top:9px;width:24px;height:24px;border-radius:50%;background:var(--ocean-dim);color:var(--ocean);font-family:var(--mono);font-size:12px;display:flex;align-items:center;justify-content:center}
+.steps strong{color:var(--ink)}
+.tl{position:relative;margin:24px 0 8px;padding-left:26px}
+.tl::before{content:'';position:absolute;left:7px;top:6px;bottom:6px;width:1px;background:var(--line-strong)}
+.tl__i{position:relative;padding:0 0 20px}
+.tl__i::before{content:'';position:absolute;left:-24px;top:7px;width:9px;height:9px;border-radius:50%;background:var(--bg);border:2px solid var(--marigold)}
+.tl__d{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--marigold);margin-bottom:3px}
+.tl__t{font-weight:700;font-size:15px;margin-bottom:3px}
+.tl__p{font-size:14.5px;color:var(--ink-dim);margin:0}
+.callout{border-left:3px solid var(--marigold);background:var(--marigold-dim);border-radius:0 8px 8px 0;padding:14px 18px;margin:20px 0;font-size:14.5px}
+.callout--sage{border-color:var(--sage);background:var(--sage-dim)}
+.callout--blue{border-color:var(--ocean);background:var(--ocean-dim)}
+.callout__t{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:6px;font-weight:600}
+.callout p{margin:0 0 6px}
+.callout p:last-child{margin:0}
+.mn{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.mn__x{background:var(--surface);border:1px solid var(--line-strong);border-radius:8px;padding:10px 14px;font-size:14px;flex:1 1 150px;min-width:0}
+.mn__x b{display:block;font-family:var(--mono);font-size:16px;color:var(--clay);letter-spacing:.06em;margin-bottom:2px}
+.rev{counter-reset:r;list-style:none;padding:0;margin:18px 0}
+.rev li{counter-increment:r;position:relative;padding:10px 0 10px 44px;border-bottom:1px solid var(--line);font-size:15px}
+.rev li:last-child{border-bottom:none}
+.rev li::before{content:counter(r,decimal-leading-zero);position:absolute;left:0;top:10px;font-family:var(--mono);font-size:11px;color:var(--clay);background:var(--clay-dim);padding:2px 6px;border-radius:3px}
+.rv{opacity:0;transform:translateY(16px);transition:opacity .6s cubic-bezier(.2,.7,.2,1),transform .6s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .rv{opacity:1;transform:none}
+}
+footer{padding:40px 0 0;font-size:13px;color:var(--ink-dim);border-top:1px solid var(--line);margin-top:20px}
+footer p{margin:0 0 8px}
+footer b{color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="progress" id="prog"></div>
+
+<div class="shell">
+<aside class="side">
+  <div>
+    <div class="side__brand">Class 12 · Psychology</div>
+    <h2 class="side__title">Chapter 7<br>Social Influence<br>&amp; Group Processes</h2>
+  </div>
+  <nav id="nav">
+    <a href="#story">The story</a>
+    <a href="#g1">1 · Conformity</a>
+    <a href="#g2">2 · Compliance &amp; obedience</a>
+    <a href="#g3">3 · Minority influence</a>
+    <a href="#g4">4 · What is a group?</a>
+    <a href="#g5">5 · Formation &amp; structure</a>
+    <a href="#g6">6 · Performance in groups</a>
+    <a href="#g7">7 · Cooperation &amp; conflict</a>
+    <a href="#rev">Revision &amp; tips</a>
+  </nav>
+  <div class="side__foot">NCERT Class XII · Psychology (037)<br>Notes written for board answers</div>
+</aside>
+
+<main>
+
+<header class="hero">
+  <div class="kicker">Chapter 07 · Animated notes</div>
+  <h1>Nobody behaves<br><em>alone</em></h1>
+  <p class="hero__sub">A story-led walk through <b>Social Influence and Group Processes</b> — why we agree with a wrong majority, why we obey orders, how a group changes what we do, and when a team becomes wiser or worse than its members.</p>
+  <div class="chips">
+    <span class="chip chip--hot">Board weightage ≈ 6–11 marks</span>
+    <span class="chip">Asch &amp; Milgram</span>
+    <span class="chip">Group structure</span>
+    <span class="chip">Groupthink</span>
+    <span class="chip">Social loafing</span>
+  </div>
+  <div class="scroll-cue"><span>↓</span> scroll to begin</div>
+</header>
+
+<section class="story rv" id="story">
+  <div class="story__label">The story that holds this chapter together</div>
+  <h3>Vikas is made group leader</h3>
+  <div class="beat"><div class="beat__n">01</div><p>The teacher puts Vikas in charge of a five-member science project. <q>Make sure everyone contributes,</q> she says. Within a week he discovers that “everyone” is the hardest part of the project.</p></div>
+  <div class="beat"><div class="beat__n">02</div><p>Two members quietly agree with everything he says. One does nothing but is never absent. One argues with every plan — and turns out to be right. And when the teacher's favourite idea comes up, nobody dares to disagree.</p></div>
+  <div class="beat"><div class="beat__n">03</div><p>This chapter is the manual Vikas needed: how influence works, how groups form, and why a group can be braver, lazier, more extreme or wiser than the people inside it.</p></div>
+</section>
+
+<section class="gal rv" id="g1">
+  <div class="gal__head"><span class="gal__num">ROOM 01</span><span class="gal__label">The pressure room</span></div>
+  <h2>Conformity — agreeing with the group</h2>
+  <p class="lede"><b>Social influence</b> is the process by which others change our thoughts, feelings or behaviour. Its quietest form is <b>conformity</b>: changing to match the group, with no request and no order.</p>
+
+  <details class="th rv"><summary><span class="th__n">01</span><span class="th__t">Asch's line experiment <small>1951</small></span><span class="th__x">+</span></summary>
+    <div class="th__b">
+      <p>Participants compared a standard line with three comparison lines and said which matched. The task was easy — until confederates, posing as participants, unanimously gave a clearly wrong answer.</p>
+      <ul>
+        <li>About <b>one-third</b> of responses conformed to the wrong majority.</li>
+        <li>About <b>three-quarters</b> of participants conformed at least once.</li>
+        <li>Many said afterwards they never believed the group — they just did not want to look different.</li>
+      </ul>
+      <p><b>Two mechanisms:</b> <b>normative influence</b> (fear of rejection, wanting approval) and <b>informational influence</b> (assuming others know better).</p>
+    </div>
+  </details>
+
+  <h3 class="sub">What increases or decreases conformity</h3>
+  <div class="tw rv">
+    <table>
+      <thead><tr><th>Factor</th><th>Effect</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Group size</strong></td><td>Conformity rises with numbers, but levels off after about three or four</td></tr>
+        <tr><td><strong>Unanimity</strong></td><td>A single dissenting ally sharply reduces conformity — it breaks the appearance of consensus</td></tr>
+        <tr><td><strong>Cohesiveness</strong></td><td>The more attractive the group, the greater the conformity</td></tr>
+        <tr><td><strong>Status</strong></td><td>High-status groups and high-status members influence more</td></tr>
+        <tr><td><strong>Public response</strong></td><td>Stating the answer aloud increases conformity; private answers reduce it</td></tr>
+        <tr><td><strong>Prior commitment</strong></td><td>A person already publicly committed resists pressure</td></tr>
+        <tr><td><strong>Culture</strong></td><td>Collectivistic cultures show higher conformity than individualistic ones</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="gal rv" id="g2">
+  <div class="gal__head"><span class="gal__num">ROOM 02</span><span class="gal__label">The request room</span></div>
+  <h2>Compliance and obedience</h2>
+  <p class="lede">Conformity needs no request. <b>Compliance</b> follows a request; <b>obedience</b> follows an order from someone with authority.</p>
+
+  <h3 class="sub">Five techniques of compliance</h3>
+  <div class="grid g3">
+    <div class="card card--sage rv"><div class="card__label">1</div><h4>Foot-in-the-door</h4><p>A small request first, then a bigger one. Agreeing changes self-image — “I am the kind of person who helps” — so the larger request is accepted.</p></div>
+    <div class="card card--sage rv"><div class="card__label">2</div><h4>Door-in-the-face</h4><p>An unreasonably large request first; when refused, a smaller one looks moderate and is accepted.</p></div>
+    <div class="card card--sage rv"><div class="card__label">3</div><h4>Low-ball</h4><p>Agreement is obtained at an attractive cost, which is raised afterwards. Having committed, the person stays.</p></div>
+    <div class="card card--sage rv"><div class="card__label">4</div><h4>That's-not-all</h4><p>A deal is offered, then improved before the person answers, so the second offer feels generous.</p></div>
+    <div class="card card--sage rv"><div class="card__label">5</div><h4>Ingratiation</h4><p>Winning liking first — praise, flattery, a small favour — because we comply more with people we like.</p></div>
+  </div>
+
+  <details class="th rv"><summary><span class="th__n">02</span><span class="th__t">Milgram's obedience study <small>1963</small></span><span class="th__x">+</span></summary>
+    <div class="th__b">
+      <p>Participants were told to give increasing electric shocks to a “learner” for every error. A stern experimenter in a white coat said: “The experiment requires that you continue.”</p>
+      <p><b>Result:</b> about <b>65 per cent</b> went to the maximum level. Most were distressed — but continued.</p>
+      <p><b>What raised obedience:</b> legitimacy and prestige of the authority; the authority being physically present; distance from the victim; no disobedient peers; gradual escalation; the authority taking responsibility.</p>
+      <p><b>What lowered it:</b> the victim in the same room, instructions by telephone, an ordinary person instead of the scientist, and one defiant model.</p>
+      <div class="exam">This study is the standard 4–6 mark answer on obedience — write the procedure, the percentage, and the factors.</div>
+    </div>
+  </details>
+</section>
+
+<section class="gal rv" id="g3">
+  <div class="gal__head"><span class="gal__num">ROOM 03</span><span class="gal__label">The one voice room</span></div>
+  <h2>Minority influence and innovation</h2>
+  <p class="lede">Influence does not only flow from majority to minority. A small, steady group can change the majority — and that is how new ideas enter a society.</p>
+
+  <div class="grid g3">
+    <div class="card card--blue rv"><div class="card__label">Condition 1</div><h4>Consistency</h4><p>The minority repeats the same position across time and situations. This makes the majority take it seriously and re-examine the issue.</p></div>
+    <div class="card card--blue rv"><div class="card__label">Condition 2</div><h4>Confidence</h4><p>It presents its view with certainty, creating doubt about the majority's own judgement.</p></div>
+    <div class="card card--blue rv"><div class="card__label">Condition 3</div><h4>Flexibility</h4><p>It is not rigid or unreasonable, and shows willingness to negotiate — so it looks credible, not eccentric.</p></div>
+  </div>
+  <div class="callout callout--blue rv"><div class="callout__t">Conversion, then innovation</div><p>Moscovici showed that a consistent minority produces <b>conversion</b> — private, internal change in the majority, even when it is not admitted publicly. When the new position is eventually adopted widely, it becomes <b>innovation</b>. Reform movements — women's education, environmental protection — began exactly this way.</p></div>
+</section>
+
+<section class="gal rv" id="g4">
+  <div class="gal__head"><span class="gal__num">ROOM 04</span><span class="gal__label">The group room</span></div>
+  <h2>What makes a collection of people a group?</h2>
+  <p class="lede">A crowd at a bus stop is not a group. A <b>group</b> is two or more persons who <b>interact</b>, are <b>interdependent</b>, share <b>common goals or motives</b> and see themselves as a unit.</p>
+
+  <div class="grid g2">
+    <div class="card card--sage rv"><div class="card__label">Why join</div><h4>Six reasons</h4>
+      <ul>
+        <li><b>Security</b> — protection and reduced insecurity</li>
+        <li><b>Status</b> — recognition from belonging to a valued group</li>
+        <li><b>Self-esteem</b> — feeling valued and competent</li>
+        <li><b>Needs</b> — belongingness, affection, attention</li>
+        <li><b>Goals</b> — some aims can be reached only together</li>
+        <li><b>Knowledge</b> — information and guidance</li>
+      </ul>
+    </div>
+    <div class="card card--accent rv"><div class="card__label">Types</div><h4>Four useful pairs</h4>
+      <ul>
+        <li><b>Primary / secondary</b> — face-to-face warmth vs formal and goal-oriented</li>
+        <li><b>Formal / informal</b> — stated rules vs spontaneous friendship</li>
+        <li><b>In-group / out-group</b> — “we” vs “they”</li>
+        <li><b>Membership / reference</b> — the group you belong to vs the group you measure yourself against</li>
+      </ul>
+    </div>
+  </div>
+  <div class="callout callout--sage rv"><div class="callout__t">Group vs team</div><p>In a group, performance depends on individual contributions and the leader is held responsible. In a team, individual contribution <i>and</i> teamwork matter, skills are complementary, interdependence is high and members hold themselves and one another accountable.</p></div>
+</section>
+
+<section class="gal rv" id="g5">
+  <div class="gal__head"><span class="gal__num">ROOM 05</span><span class="gal__label">The growing room</span></div>
+  <h2>How groups form — and what holds them</h2>
+
+  <h3 class="sub">Tuckman's five stages</h3>
+  <ol class="steps rv">
+    <li><strong>Forming</strong> — members meet, are polite, exchange information and depend on a leader; purpose and roles are unclear.</li>
+    <li><strong>Storming</strong> — conflict about goals, methods and influence. This is the stage where members argue about <i>how</i> the target is to be achieved.</li>
+    <li><strong>Norming</strong> — shared norms are established, roles clarified, trust and cohesiveness develop.</li>
+    <li><strong>Performing</strong> — energy goes into the task rather than into internal conflict.</li>
+    <li><strong>Adjourning</strong> — the group disbands after the task, with satisfaction or regret.</li>
+  </ol>
+
+  <h3 class="sub">Group structure — four elements</h3>
+  <div class="grid g2">
+    <div class="card rv"><div class="card__label">1</div><h4>Roles</h4><p>Socially defined expectations about how a person in a given position should behave — captain, secretary, note-taker.</p></div>
+    <div class="card rv"><div class="card__label">2</div><h4>Norms</h4><p>Shared standards of behaviour the group expects — dress, punctuality, language, effort. Often unwritten.</p></div>
+    <div class="card rv"><div class="card__label">3</div><h4>Status</h4><p>The relative social position or rank given to a member by others; it carries prestige and influence.</p></div>
+    <div class="card rv"><div class="card__label">4</div><h4>Cohesiveness</h4><p>The degree of attraction among members and their commitment to the group — the “we-feeling”. It improves communication and satisfaction, but very high cohesiveness can produce groupthink.</p></div>
+  </div>
+</section>
+
+<section class="gal rv" id="g6">
+  <div class="gal__head"><span class="gal__num">ROOM 06</span><span class="gal__label">The performance room</span></div>
+  <h2>What a group does to individual performance</h2>
+
+  <div class="grid g2">
+    <div class="card card--sage rv"><div class="card__label">1</div><h4>Social facilitation</h4><p>Better performance on <b>simple, well-learnt</b> tasks when others are present — arousal strengthens the dominant (correct) response. On difficult or new tasks the same arousal <b>impairs</b> performance (social inhibition).</p></div>
+    <div class="card card--accent rv"><div class="card__label">2</div><h4>Social loafing</h4><p>Less effort in a <b>collective</b> task when individual contribution cannot be identified — responsibility is diffused and some members free-ride. Ringelmann's rope-pulling and clapping studies showed per-person effort falling as group size rose.</p></div>
+    <div class="card card--blue rv"><div class="card__label">3</div><h4>Group polarisation</h4><p>Discussion among like-minded members strengthens the group's initial tendency, so the decision becomes more extreme than the average pre-discussion view — through persuasive arguments, social comparison and the bandwagon effect.</p></div>
+    <div class="card card--amber rv"><div class="card__label">4</div><h4>Groupthink</h4><p>Desire for harmony and unanimity overrides realistic appraisal of alternatives. Symptoms: illusion of invulnerability, collective rationalisation, belief in the group's morality, stereotyping of outsiders, pressure on dissenters, self-censorship, illusion of unanimity, mindguards.</p></div>
+  </div>
+
+  <h3 class="sub">Reducing social loafing, preventing groupthink</h3>
+  <div class="tw rv">
+    <table>
+      <thead><tr><th>Problem</th><th>What works</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Social loafing</strong></td><td>Make individual contributions identifiable and evaluated; raise the importance and interest of the task; build commitment to group success; make each member feel his contribution matters; strengthen cohesiveness; keep the group a manageable size.</td></tr>
+        <tr><td><strong>Groupthink</strong></td><td>Leader invites criticism and does not state a preferred option; appoint a devil's advocate; invite outside experts; use anonymous voting and sub-groups; hold a second-chance review meeting; review rejected alternatives afterwards.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout callout--sage rv"><div class="callout__t">Exam line for a case</div><p>“Group polarisation, not groupthink: the group's <i>initial tendency</i> became stronger. Groupthink would show suppression of dissent and an illusion of unanimity.” That distinction decides the marks.</p></div>
+</section>
+
+<section class="gal rv" id="g7">
+  <div class="gal__head"><span class="gal__num">ROOM 07</span><span class="gal__label">The field room</span></div>
+  <h2>Cooperation, competition and conflict</h2>
+  <p class="lede"><b>Cooperation</b> is working together towards a shared goal where each person's success helps the others. <b>Competition</b> is striving for a goal only some can attain — one person's success is another's failure.</p>
+
+  <div class="tl rv">
+    <div class="tl__i"><div class="tl__d">Step 1</div><div class="tl__t">Sherif's Robbers' Cave study</div><p class="tl__p">Two groups of boys at a camp developed strong identities. When made to compete for limited prizes, hostility, raids and negative stereotyping appeared quickly — showing that <b>competition for scarce resources</b>, not personality, creates intergroup conflict.</p></div>
+    <div class="tl__i"><div class="tl__d">Step 2</div><div class="tl__t">Superordinate goals</div><p class="tl__p">The researchers then gave both groups goals that neither could achieve alone — restoring the water supply, pooling money for a film. Hostility fell and cross-group friendships formed.</p></div>
+    <div class="tl__i"><div class="tl__d">Step 3</div><div class="tl__t">What follows for practice</div><p class="tl__p">Intergroup conflict can be reduced by equal-status contact, cooperative tasks, open negotiation, fair allocation of resources, clear anti-discrimination norms and education that corrects stereotypes.</p></div>
+  </div>
+
+  <div class="callout rv"><div class="callout__t">Crowds and mobs</div><p>An audience watches with individual reactions. A <b>mob</b> has a definite purpose, polarised attention, shared emotion and a sense of power — so behaviour becomes homogeneous and personal restraint weakens. That is why a peaceful crowd can turn violent within minutes.</p></div>
+</section>
+
+<section class="gal rv" id="rev">
+  <div class="gal__head"><span class="gal__num">REVISION</span><span class="gal__label">Before you close the file</span></div>
+  <h2>Twelve lines that hold the chapter</h2>
+  <ol class="rev">
+    <li><b>Social influence</b> has four forms: conformity, compliance, obedience, conversion.</li>
+    <li><b>Asch</b>: about one-third conformed to a clearly wrong majority; normative and informational influence.</li>
+    <li>Conformity rises with size, unanimity, cohesiveness, status, public response; one ally breaks it.</li>
+    <li><b>Compliance</b> techniques: foot-in-the-door, door-in-the-face, low-ball, that's-not-all, ingratiation.</li>
+    <li><b>Milgram</b>: about 65 per cent obeyed to the maximum; obedience falls with distance from authority, closeness of victim, disobedient peers.</li>
+    <li><b>Minority influence</b> works when consistent, confident and flexible — conversion, and innovation in the long run.</li>
+    <li><b>Group</b> = two or more interdependent persons with shared goals and a “we-feeling”; people join for security, status, self-esteem, needs, goals, knowledge.</li>
+    <li>Types: primary–secondary, formal–informal, in-group–out-group, membership–reference.</li>
+    <li><b>Tuckman</b>: forming, storming, norming, performing, adjourning.</li>
+    <li><b>Structure</b> = roles, norms, status, cohesiveness.</li>
+    <li><b>Performance</b>: social facilitation on easy tasks, social inhibition on hard ones, social loafing in anonymous collective work, polarisation after discussion, groupthink under pressure for unanimity.</li>
+    <li><b>Sherif</b>: competition breeds hostility, superordinate goals restore cooperation.</li>
+  </ol>
+
+  <h3 class="sub">Mnemonics you can write in the margin</h3>
+  <div class="mn">
+    <div class="mn__x"><b>C-C-O-C</b>Conformity, Compliance, Obedience, Conversion</div>
+    <div class="mn__x"><b>F-D-L-T-I</b>Foot-in-door, Door-in-face, Low-ball, That's-not-all, Ingratiation</div>
+    <div class="mn__x"><b>F-S-N-P-A</b>Forming, Storming, Norming, Performing, Adjourning</div>
+    <div class="mn__x"><b>R-N-S-C</b>Roles, Norms, Status, Cohesiveness</div>
+  </div>
+
+  <h3 class="sub">How to answer, by marks</h3>
+  <div class="tw">
+    <table>
+      <thead><tr><th>Marks</th><th>What the examiner wants</th><th>Shape of the answer</th></tr></thead>
+      <tbody>
+        <tr><td class="tnum">1</td><td>Name or one example</td><td>One line.</td></tr>
+        <tr><td class="tnum">2</td><td>Definition + example</td><td>Two sentences.</td></tr>
+        <tr><td class="tnum">3</td><td>Concept + points</td><td>Definition, three points, one example.</td></tr>
+        <tr><td class="tnum">4</td><td>Concept + four points / case</td><td>Name the concept, then justify from the case.</td></tr>
+        <tr><td class="tnum">6</td><td>Full treatment</td><td>Definition → stages/types → example → evaluation.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout callout--sage"><div class="callout__t">The five questions this chapter keeps asking</div>
+    <p>1. Explain conformity and its factors (Asch). 2. Explain obedience (Milgram) and what affects it. 3. Explain Tuckman's stages. 4. Explain group polarisation / groupthink. 5. Identify four group-influence concepts in a case.</p>
+  </div>
+</section>
+
+<footer>
+  <p><b>Source.</b> Notes follow the NCERT Class XII Psychology textbook, Chapter 7 (<i>Social Influence and Group Processes</i>), the common syllabus for CBSE, UP Board and ISC.</p>
+  <p><b>How to use.</b> Read one room, close it, and say the twelve revision lines aloud. For the 4-mark case question, name each concept and quote the line from the case that shows it.</p>
+</footer>
+
+</main>
+</div>
+
+<script>
+(function(){
+  var prog = document.getElementById('prog');
+  function onScroll(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    prog.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
+  }
+  addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  var items = document.querySelectorAll('.rv');
+  if ('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, {rootMargin:'0px 0px -8% 0px', threshold:0.08});
+    items.forEach(function(el){ io.observe(el); });
+  } else {
+    items.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  var links = Array.prototype.slice.call(document.querySelectorAll('#nav a'));
+  var sections = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  function active(){
+    var y = scrollY + 140, best = 0;
+    sections.forEach(function(s, i){ if (s && s.offsetTop <= y) best = i; });
+    links.forEach(function(a, i){ a.classList.toggle('active', i === best); });
+  }
+  addEventListener('scroll', active, {passive:true});
+  active();
+})();
+</script>
+</body>
+</html>

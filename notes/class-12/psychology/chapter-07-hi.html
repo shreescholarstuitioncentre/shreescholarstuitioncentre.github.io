@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="hi" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>अध्याय 7 · सामाजिक प्रभाव एवं समूह प्रक्रम — एनिमेटेड नोट्स</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@400;600;700&family=Noto+Sans+Devanagari:wght@300;400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fbf5ec;
+  --surface:#ffffff;
+  --surface-2:#f2e9db;
+  --ink:#221b16;
+  --ink-dim:#6b5f54;
+  --line:rgba(34,27,22,.10);
+  --line-strong:rgba(34,27,22,.20);
+  --rust:#8a3b1e;
+  --rust-dim:rgba(138,59,30,.10);
+  --forest:#2f4f2f;
+  --forest-dim:rgba(47,79,47,.10);
+  --gold:#a67c1a;
+  --gold-dim:rgba(166,124,26,.14);
+  --slate:#2b3d4f;
+  --slate-dim:rgba(43,61,79,.09);
+  --serif:'Noto Serif Devanagari',Georgia,serif;
+  --sans:'Noto Sans Devanagari',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,Consolas,monospace;
+  --shadow:0 1px 2px rgba(34,27,22,.05),0 8px 26px -14px rgba(34,27,22,.22);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);
+  font-size:16.5px;line-height:1.85;overflow-wrap:break-word;
+  background-image:
+    radial-gradient(ellipse 900px 520px at 8% -8%,rgba(138,59,30,.08),transparent 62%),
+    radial-gradient(ellipse 820px 520px at 96% 2%,rgba(47,79,47,.08),transparent 64%);
+  background-attachment:fixed;
+}
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--rust),var(--gold),var(--forest));z-index:200;transition:width .12s linear}
+.shell{display:grid;grid-template-columns:252px minmax(0,1fr);max-width:1260px;margin:0 auto}
+.side{position:sticky;top:0;height:100vh;padding:34px 16px 34px 24px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:18px}
+.side__brand{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-dim)}
+.side__title{font-family:var(--serif);font-size:19px;line-height:1.45;margin:0;font-weight:600}
+.side nav{display:flex;flex-direction:column;gap:2px;overflow:auto}
+.side nav a{font-size:13px;color:var(--ink-dim);text-decoration:none;padding:6px 9px;border-radius:6px;border-left:2px solid transparent;transition:background .15s,color .15s,border-color .15s;line-height:1.5}
+.side nav a:hover{background:var(--surface-2);color:var(--ink)}
+.side nav a.active{background:var(--rust-dim);color:var(--rust);border-left-color:var(--rust);font-weight:500}
+.side__foot{margin-top:auto;font-size:11.5px;color:var(--ink-dim);line-height:1.6}
+main{min-width:0;padding:0 40px 90px}
+@media(max-width:980px){
+  .shell{grid-template-columns:1fr}
+  .side{position:static;height:auto;border-right:none;border-bottom:1px solid var(--line);padding:18px 18px 10px}
+  .side nav{flex-direction:row;overflow-x:auto;gap:6px;padding-bottom:8px}
+  .side nav a{white-space:nowrap;border-left:none;border-bottom:2px solid transparent}
+  .side nav a.active{border-left:none;border-bottom-color:var(--rust)}
+  .side__foot{display:none}
+  main{padding:0 18px 70px}
+}
+.hero{padding:60px 0 38px;border-bottom:1px solid var(--line)}
+.kicker{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:10px}
+.kicker::before{content:'';width:26px;height:1px;background:var(--gold)}
+h1{font-family:var(--serif);font-weight:600;font-size:clamp(32px,5vw,54px);line-height:1.3;letter-spacing:-.2px;margin:14px 0 10px}
+h1 em{font-style:normal;color:var(--rust)}
+.hero__sub{font-size:17.5px;color:var(--ink-dim);max-width:58ch;margin:0 0 20px;line-height:1.8}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:11.5px;padding:4px 10px;border-radius:4px;background:var(--surface);border:1px solid var(--line-strong);color:var(--ink-dim)}
+.chip--hot{background:var(--gold-dim);border-color:rgba(166,124,26,.32);color:var(--gold)}
+.scroll-cue{margin-top:30px;font-size:11.5px;color:var(--ink-dim);display:flex;align-items:center;gap:8px}
+.scroll-cue span{display:inline-block;animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+.story{margin:42px 0;padding:24px 26px;background:linear-gradient(180deg,#fffdf8,#f6ecdd);border:1px solid rgba(138,59,30,.16);border-radius:14px;box-shadow:var(--shadow)}
+.story__label{font-size:11px;letter-spacing:.08em;color:var(--rust);margin-bottom:12px}
+.story h3{font-family:var(--serif);font-size:24px;font-weight:600;margin:0 0 10px;line-height:1.45}
+.beat{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;padding:10px 0;border-top:1px dashed rgba(138,59,30,.2)}
+.beat:first-of-type{border-top:none}
+.beat__n{font-family:var(--mono);font-size:11px;color:var(--rust);padding-top:4px}
+.beat p{margin:0;font-size:15.5px}
+.beat q{font-family:var(--serif);font-size:17.5px;color:var(--forest);quotes:'“' '”'}
+section.gal{padding:50px 0 10px;border-bottom:1px solid var(--line)}
+section.gal:last-of-type{border-bottom:none}
+.gal__head{display:flex;align-items:baseline;gap:12px;margin-bottom:6px;flex-wrap:wrap}
+.gal__num{font-family:var(--mono);font-size:10.5px;color:var(--surface);background:var(--rust);padding:3px 7px;border-radius:3px;letter-spacing:.08em}
+.gal__label{font-size:11px;color:var(--gold);letter-spacing:.04em}
+h2{font-family:var(--serif);font-weight:600;font-size:clamp(25px,3.2vw,36px);line-height:1.4;margin:8px 0 12px}
+.lede{font-size:17px;color:var(--ink-dim);max-width:64ch;margin:0 0 24px;line-height:1.85}
+h3.sub{font-size:12px;letter-spacing:.06em;color:var(--ink-dim);margin:32px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--line);font-weight:500}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(268px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(212px,1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 20px;min-width:0}
+.card--accent{border-left:3px solid var(--rust)}
+.card--sage{border-left:3px solid var(--forest)}
+.card--blue{border-left:3px solid var(--slate)}
+.card--amber{border-left:3px solid var(--gold)}
+.card__label{font-size:11px;color:var(--ink-dim);margin-bottom:7px;display:flex;align-items:center;gap:7px}
+.card__label::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}
+.card h4{margin:0 0 8px;font-size:16.5px;font-weight:700;line-height:1.5}
+.card p{margin:0 0 8px;font-size:14.5px;color:var(--ink-dim);line-height:1.8}
+.card p:last-child{margin-bottom:0}
+.card ul{margin:6px 0 0;padding-left:20px;font-size:14.5px;color:var(--ink-dim)}
+.card li{margin-bottom:5px}
+.card strong{color:var(--ink)}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface);margin:18px 0}
+table{width:100%;border-collapse:collapse;font-size:14px}
+thead th{background:var(--surface-2);font-size:11.5px;color:var(--ink-dim);text-align:left;padding:10px 14px;border-bottom:1px solid var(--line-strong);white-space:nowrap;font-weight:500}
+td{padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.75}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:nth-child(even){background:rgba(34,27,22,.022)}
+td strong{color:var(--ink)}
+.tnum{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+details.th{border:1px solid var(--line);border-radius:10px;background:var(--surface);margin-bottom:10px;overflow:hidden}
+details.th summary{list-style:none;cursor:pointer;padding:14px 18px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;transition:background .15s}
+details.th summary::-webkit-details-marker{display:none}
+details.th summary:hover{background:var(--surface-2)}
+details.th .th__n{font-family:var(--mono);font-size:11px;color:var(--rust);background:var(--rust-dim);padding:3px 7px;border-radius:3px}
+details.th .th__t{font-weight:700;font-size:15.5px;line-height:1.5}
+details.th .th__t small{display:block;font-weight:400;font-size:12.5px;color:var(--ink-dim);margin-top:2px}
+details.th .th__x{font-family:var(--mono);font-size:14px;color:var(--ink-dim);transition:transform .2s}
+details.th[open] .th__x{transform:rotate(45deg)}
+details.th .th__b{padding:0 18px 18px;font-size:14.5px;color:var(--ink-dim);border-top:1px solid var(--line)}
+details.th .th__b p{margin:12px 0 0;line-height:1.85}
+details.th .th__b ul{margin:8px 0 0;padding-left:20px}
+details.th .th__b li{margin-bottom:5px}
+.exam{margin-top:12px;font-size:13px;padding:9px 12px;border-radius:7px;background:var(--forest-dim);color:#22401f;border-left:2px solid var(--forest);line-height:1.7}
+.steps{counter-reset:s;list-style:none;padding:0;margin:18px 0}
+.steps li{counter-increment:s;position:relative;padding:10px 0 10px 42px;border-bottom:1px solid var(--line);font-size:14.5px;color:var(--ink-dim);line-height:1.8}
+.steps li:last-child{border-bottom:none}
+.steps li::before{content:counter(s);position:absolute;left:0;top:11px;width:24px;height:24px;border-radius:50%;background:var(--rust-dim);color:var(--rust);font-family:var(--mono);font-size:12px;display:flex;align-items:center;justify-content:center}
+.steps strong{color:var(--ink)}
+.tl{position:relative;margin:24px 0 8px;padding-left:26px}
+.tl::before{content:'';position:absolute;left:7px;top:6px;bottom:6px;width:1px;background:var(--line-strong)}
+.tl__i{position:relative;padding:0 0 20px}
+.tl__i::before{content:'';position:absolute;left:-24px;top:9px;width:9px;height:9px;border-radius:50%;background:var(--bg);border:2px solid var(--gold)}
+.tl__d{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--gold);margin-bottom:3px}
+.tl__t{font-weight:700;font-size:15px;margin-bottom:3px}
+.tl__p{font-size:14.5px;color:var(--ink-dim);margin:0;line-height:1.8}
+.callout{border-left:3px solid var(--gold);background:var(--gold-dim);border-radius:0 8px 8px 0;padding:14px 18px;margin:20px 0;font-size:14.5px;line-height:1.85}
+.callout--sage{border-color:var(--forest);background:var(--forest-dim)}
+.callout--blue{border-color:var(--slate);background:var(--slate-dim)}
+.callout__t{font-size:11px;letter-spacing:.05em;margin-bottom:6px;font-weight:700}
+.callout p{margin:0 0 6px}
+.callout p:last-child{margin:0}
+.mn{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.mn__x{background:var(--surface);border:1px solid var(--line-strong);border-radius:8px;padding:10px 14px;font-size:14px;flex:1 1 160px;min-width:0;line-height:1.7}
+.mn__x b{display:block;font-family:var(--mono);font-size:15px;color:var(--rust);letter-spacing:.05em;margin-bottom:2px}
+.rev{counter-reset:r;list-style:none;padding:0;margin:18px 0}
+.rev li{counter-increment:r;position:relative;padding:10px 0 10px 46px;border-bottom:1px solid var(--line);font-size:15px;line-height:1.8}
+.rev li:last-child{border-bottom:none}
+.rev li::before{content:counter(r,decimal-leading-zero);position:absolute;left:0;top:12px;font-family:var(--mono);font-size:11px;color:var(--rust);background:var(--rust-dim);padding:2px 6px;border-radius:3px}
+.rv{opacity:0;transform:translateY(16px);transition:opacity .6s cubic-bezier(.2,.7,.2,1),transform .6s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .rv{opacity:1;transform:none}
+}
+footer{padding:38px 0 0;font-size:13px;color:var(--ink-dim);border-top:1px solid var(--line);margin-top:20px;line-height:1.8}
+footer p{margin:0 0 8px}
+footer b{color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="progress" id="prog"></div>
+
+<div class="shell">
+<aside class="side">
+  <div>
+    <div class="side__brand">कक्षा 12 · मनोविज्ञान</div>
+    <h2 class="side__title">अध्याय 7<br>सामाजिक प्रभाव एवं<br>समूह प्रक्रम</h2>
+  </div>
+  <nav id="nav">
+    <a href="#story">कहानी</a>
+    <a href="#g1">1 · अनुरूपता</a>
+    <a href="#g2">2 · अनुपालन व आज्ञापालन</a>
+    <a href="#g3">3 · अल्पमत प्रभाव</a>
+    <a href="#g4">4 · समूह क्या है?</a>
+    <a href="#g5">5 · निर्माण व संरचना</a>
+    <a href="#g6">6 · समूह में निष्पादन</a>
+    <a href="#g7">7 · सहयोग व संघर्ष</a>
+    <a href="#rev">पुनरावृत्ति व सुझाव</a>
+  </nav>
+  <div class="side__foot">NCERT कक्षा XII · मनोविज्ञान (037)<br>बोर्ड उत्तरों के लिए लिखे नोट्स</div>
+</aside>
+
+<main>
+
+<header class="hero">
+  <div class="kicker">अध्याय 07 · एनिमेटेड नोट्स</div>
+  <h1>कोई अकेले<br><em>व्यवहार नहीं करता</em></h1>
+  <p class="hero__sub"><b>सामाजिक प्रभाव एवं समूह प्रक्रम</b> — हम गलत बहुमत से क्यों सहमत हो जाते हैं, आदेश क्यों मान लेते हैं, समूह हमारे व्यवहार को कैसे बदलता है, और टीम अपने सदस्यों से बुद्धिमान या मूर्ख कब बन जाती है।</p>
+  <div class="chips">
+    <span class="chip chip--hot">बोर्ड में लगभग 6–11 अंक</span>
+    <span class="chip">एश व मिलग्राम</span>
+    <span class="chip">समूह-संरचना</span>
+    <span class="chip">समूह चिंतन</span>
+    <span class="chip">सामाजिक अलसीपन</span>
+  </div>
+  <div class="scroll-cue"><span>↓</span> पढ़ना शुरू कीजिए</div>
+</header>
+
+<section class="story rv" id="story">
+  <div class="story__label">इस अध्याय को जोड़ने वाली कहानी</div>
+  <h3>विकास को समूह का नेता बनाया गया</h3>
+  <div class="beat"><div class="beat__n">01</div><p>शिक्षक पाँच सदस्यों की विज्ञान परियोजना का भार विकास को देते हैं। <q>ध्यान रखना, सबका योगदान हो,</q> वे कहते हैं। एक सप्ताह में विकास समझ जाता है कि परियोजना का सबसे कठिन हिस्सा “सब” ही है।</p></div>
+  <div class="beat"><div class="beat__n">02</div><p>दो सदस्य हर बात पर चुपचाप सहमत हो जाते हैं। एक कुछ नहीं करता परंतु कभी अनुपस्थित नहीं। एक हर योजना से झगड़ता है — और सही निकलता है। और जब शिक्षक का पसंदीदा विचार आता है, कोई असहमति नहीं जताता।</p></div>
+  <div class="beat"><div class="beat__n">03</div><p>यह अध्याय वही पुस्तिका है जो विकास को चाहिए थी: प्रभाव कैसे काम करता है, समूह कैसे बनते हैं, और समूह अपने सदस्यों से अधिक साहसी, अधिक आलसी, अधिक चरम या अधिक बुद्धिमान क्यों हो सकता है।</p></div>
+</section>
+
+<section class="gal rv" id="g1">
+  <div class="gal__head"><span class="gal__num">कमरा 01</span><span class="gal__label">दबाव का कमरा</span></div>
+  <h2>अनुरूपता — समूह से सहमत हो जाना</h2>
+  <p class="lede"><b>सामाजिक प्रभाव</b> वह प्रक्रिया है जिसमें दूसरे हमारे विचार, भावनाएँ या व्यवहार बदल देते हैं। इसका सबसे शांत रूप <b>अनुरूपता</b> है: बिना अनुरोध और बिना आदेश, समूह से मेल खाने के लिए बदल जाना।</p>
+
+  <details class="th rv"><summary><span class="th__n">01</span><span class="th__t">एश का रेखा-प्रयोग <small>1951</small></span><span class="th__x">+</span></summary>
+    <div class="th__b">
+      <p>प्रतिभागी एक मानक रेखा की तीन तुलना-रेखाओं से तुलना करते और बताते कि कौन मेल खाती है। कार्य सरल था — जब तक सहयोगियों ने, प्रतिभागी बनकर, सर्वसम्मति से स्पष्ट रूप से गलत उत्तर नहीं दिया।</p>
+      <ul>
+        <li>लगभग <b>एक-तिहाई</b> उत्तर गलत बहुमत के अनुरूप थे।</li>
+        <li>लगभग <b>तीन-चौथाई</b> प्रतिभागियों ने कम-से-कम एक बार अनुरूपता दिखाई।</li>
+        <li>अनेक ने बाद में कहा कि वे समूह को नहीं मानते थे — बस भिन्न दिखना नहीं चाहते थे।</li>
+      </ul>
+      <p><b>दो तंत्र:</b> <b>मानकीय प्रभाव</b> (अस्वीकृति का भय, स्वीकृति की चाह) तथा <b>सूचनात्मक प्रभाव</b> (यह मानना कि दूसरे बेहतर जानते हैं)।</p>
+    </div>
+  </details>
+
+  <h3 class="sub">अनुरूपता कब बढ़ती व घटती है</h3>
+  <div class="tw rv">
+    <table>
+      <thead><tr><th>कारक</th><th>प्रभाव</th></tr></thead>
+      <tbody>
+        <tr><td><strong>समूह का आकार</strong></td><td>संख्या के साथ अनुरूपता बढ़ती है, परंतु लगभग तीन-चार के बाद स्थिर हो जाती</td></tr>
+        <tr><td><strong>सर्वसम्मति</strong></td><td>एक भी असहमत साथी अनुरूपता तेजी से घटाता — सहमति का आभास टूट जाता है</td></tr>
+        <tr><td><strong>सामंजस्य</strong></td><td>समूह जितना आकर्षक, अनुरूपता उतनी अधिक</td></tr>
+        <tr><td><strong>प्रतिष्ठा</strong></td><td>उच्च प्रतिष्ठा वाले समूह व सदस्य अधिक प्रभावित करते</td></tr>
+        <tr><td><strong>सार्वजनिक उत्तर</strong></td><td>उत्तर बोलकर देने पर अनुरूपता बढ़ती; निजी उत्तर से घटती</td></tr>
+        <tr><td><strong>पूर्व प्रतिबद्धता</strong></td><td>पहले सार्वजनिक रूप से प्रतिबद्ध व्यक्ति दबाव का प्रतिरोध करता</td></tr>
+        <tr><td><strong>संस्कृति</strong></td><td>सामूहिकतावादी संस्कृतियों में अनुरूपता व्यक्तिवादी से अधिक</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="gal rv" id="g2">
+  <div class="gal__head"><span class="gal__num">कमरा 02</span><span class="gal__label">अनुरोध का कमरा</span></div>
+  <h2>अनुपालन और आज्ञापालन</h2>
+  <p class="lede">अनुरूपता को अनुरोध की आवश्यकता नहीं। <b>अनुपालन</b> अनुरोध के बाद होता है; <b>आज्ञापालन</b> सत्ता वाले व्यक्ति के आदेश के बाद।</p>
+
+  <h3 class="sub">अनुपालन की पाँच तकनीकें</h3>
+  <div class="grid g3">
+    <div class="card card--sage rv"><div class="card__label">1</div><h4>द्वार-पर-पैर</h4><p>पहले छोटा अनुरोध, फिर बड़ा। स्वीकार करने से आत्म-छवि बदलती — “मैं उस प्रकार का व्यक्ति हूँ जो सहायता करता है” — अतः बड़ा अनुरोध भी मान लिया जाता।</p></div>
+    <div class="card card--sage rv"><div class="card__label">2</div><h4>द्वार-पर-मुख</h4><p>पहले अनुचित रूप से बड़ा अनुरोध; इनकार के बाद छोटा अनुरोध उचित लगता और स्वीकार हो जाता।</p></div>
+    <div class="card card--sage rv"><div class="card__label">3</div><h4>लो-बॉल</h4><p>आकर्षक लागत पर सहमति ली जाती, फिर लागत बढ़ा दी जाती। प्रतिबद्ध हो चुका व्यक्ति निर्णय पर टिका रहता।</p></div>
+    <div class="card card--sage rv"><div class="card__label">4</div><h4>बस-इतना-ही</h4><p>सौदा प्रस्तावित कर उत्तर देने से पहले उसे बेहतर बना दिया जाता, अतः दूसरा प्रस्ताव उदार लगता।</p></div>
+    <div class="card card--sage rv"><div class="card__label">5</div><h4>इंग्रेशिएशन</h4><p>पहले पसंद अर्जित करना — प्रशंसा, चापलूसी, छोटा उपकार — क्योंकि जिन्हें हम पसंद करते उनका अनुपालन अधिक करते हैं।</p></div>
+  </div>
+
+  <details class="th rv"><summary><span class="th__n">02</span><span class="th__t">मिलग्राम का आज्ञापालन अध्ययन <small>1963</small></span><span class="th__x">+</span></summary>
+    <div class="th__b">
+      <p>प्रतिभागियों को कहा गया कि प्रत्येक त्रुटि पर “शिक्षार्थी” को बढ़ती तीव्रता के विद्युत आघात दें। सफेद कोट पहने कठोर प्रयोगकर्ता ने कहा: “प्रयोग के लिए आवश्यक है कि आप जारी रखें।”</p>
+      <p><b>परिणाम:</b> लगभग <b>65 प्रतिशत</b> अधिकतम स्तर तक पहुँचे। अधिकांश व्यथित थे — परंतु जारी रहे।</p>
+      <p><b>आज्ञापालन बढ़ाने वाले कारक:</b> सत्ता की वैधता व प्रतिष्ठा; सत्ता की भौतिक उपस्थिति; पीड़ित से दूरी; अवज्ञाकारी साथियों का अभाव; क्रमिक वृद्धि; सत्ता द्वारा उत्तरदायित्व लेना।</p>
+      <p><b>घटाने वाले कारक:</b> पीड़ित का उसी कमरे में होना, टेलीफोन से निर्देश, वैज्ञानिक के स्थान पर साधारण व्यक्ति, और एक भी विद्रोही प्रतिरूप।</p>
+      <div class="exam">यह अध्ययन आज्ञापालन के 4–6 अंक वाले उत्तर का मानक है — प्रक्रिया, प्रतिशत और कारक लिखिए।</div>
+    </div>
+  </details>
+</section>
+
+<section class="gal rv" id="g3">
+  <div class="gal__head"><span class="gal__num">कमरा 03</span><span class="gal__label">एक आवाज़ का कमरा</span></div>
+  <h2>अल्पमत प्रभाव और नवाचार</h2>
+  <p class="lede">प्रभाव केवल बहुमत से अल्पमत की ओर नहीं बहता। एक छोटा, स्थिर समूह बहुमत को बदल सकता है — और नए विचार समाज में इसी तरह प्रवेश करते हैं।</p>
+
+  <div class="grid g3">
+    <div class="card card--blue rv"><div class="card__label">शर्त 1</div><h4>निरंतरता</h4><p>अल्पमत समय व स्थितियों में वही स्थिति दोहराता है। इससे बहुमत उसे गंभीरता से लेता और मुद्दे की पुनः जाँच करता है।</p></div>
+    <div class="card card--blue rv"><div class="card__label">शर्त 2</div><h4>आत्मविश्वास</h4><p>वह अपना दृष्टिकोण निश्चय के साथ प्रस्तुत करता, जिससे बहुमत के अपने निर्णय पर संदेह उत्पन्न होता है।</p></div>
+    <div class="card card--blue rv"><div class="card__label">शर्त 3</div><h4>लचीलापन</h4><p>वह अनम्य या अनुचित नहीं होता और बातचीत के लिए तैयार दिखता — अतः विश्वसनीय लगता, विचित्र नहीं।</p></div>
+  </div>
+  <div class="callout callout--blue rv"><div class="callout__t">परिवर्तन, फिर नवाचार</div><p>मोस्कोविसी ने दिखाया कि लगातार अल्पमत <b>परिवर्तन (कन्वर्ज़न)</b> उत्पन्न करता है — बहुमत में निजी, आंतरिक परिवर्तन, भले सार्वजनिक रूप से स्वीकार न हो। जब नई स्थिति अंततः व्यापक रूप से अपनाई जाए तो वह <b>नवाचार</b> बन जाती है। सुधार आंदोलन — महिला शिक्षा, पर्यावरण संरक्षण — ठीक इसी तरह शुरू हुए।</p></div>
+</section>
+
+<section class="gal rv" id="g4">
+  <div class="gal__head"><span class="gal__num">कमरा 04</span><span class="gal__label">समूह का कमरा</span></div>
+  <h2>कुछ लोगों का झुंड समूह कब बनता है?</h2>
+  <p class="lede">बस-स्टॉप पर खड़ी भीड़ समूह नहीं है। <b>समूह</b> दो या अधिक व्यक्ति हैं जो <b>अंतर्क्रिया</b> करते, <b>परस्पर निर्भर</b> हैं, <b>साझा लक्ष्य या प्रेरणाएँ</b> रखते और स्वयं को एक इकाई मानते हैं।</p>
+
+  <div class="grid g2">
+    <div class="card card--sage rv"><div class="card__label">क्यों जुड़ते हैं</div><h4>छह कारण</h4>
+      <ul>
+        <li><b>सुरक्षा</b> — रक्षा व असुरक्षा में कमी</li>
+        <li><b>प्रतिष्ठा</b> — प्रतिष्ठित समूह की सदस्यता से पहचान</li>
+        <li><b>आत्म-सम्मान</b> — मूल्यवान व सक्षम महसूस करना</li>
+        <li><b>आवश्यकताएँ</b> — अपनत्व, स्नेह, ध्यान</li>
+        <li><b>लक्ष्य</b> — कुछ उद्देश्य केवल मिलकर पूरे होते</li>
+        <li><b>ज्ञान</b> — सूचना व मार्गदर्शन</li>
+      </ul>
+    </div>
+    <div class="card card--accent rv"><div class="card__label">प्रकार</div><h4>चार उपयोगी जोड़े</h4>
+      <ul>
+        <li><b>प्राथमिक / द्वितीयक</b> — आमने-सामने स्नेह बनाम औपचारिक व लक्ष्य-उन्मुख</li>
+        <li><b>औपचारिक / अनौपचारिक</b> — घोषित नियम बनाम स्वतः बनी मित्रता</li>
+        <li><b>अंतर्समूह / बहिःसमूह</b> — “हम” बनाम “वे”</li>
+        <li><b>सदस्यता / संदर्भ</b> — जिसका सदस्य हैं बनाम जिससे स्वयं को आँकते हैं</li>
+      </ul>
+    </div>
+  </div>
+  <div class="callout callout--sage rv"><div class="callout__t">समूह बनाम टीम</div><p>समूह में निष्पादन व्यक्तिगत योगदानों पर निर्भर होता और नेता उत्तरदायी माना जाता। टीम में व्यक्तिगत योगदान <i>तथा</i> टीम-कार्य दोनों महत्वपूर्ण, कौशल पूरक, अन्योन्याश्रयता ऊँची और सदस्य स्वयं को व एक-दूसरे को उत्तरदायी मानते हैं।</p></div>
+</section>
+
+<section class="gal rv" id="g5">
+  <div class="gal__head"><span class="gal__num">कमरा 05</span><span class="gal__label">बढ़ने का कमरा</span></div>
+  <h2>समूह कैसे बनते हैं — और उन्हें कौन थामे रखता है</h2>
+
+  <h3 class="sub">टकमैन की पाँच अवस्थाएँ</h3>
+  <ol class="steps rv">
+    <li><strong>निर्माण</strong> — सदस्य मिलते, विनम्र रहते, सूचना बाँटते और नेता पर निर्भर होते; उद्देश्य व भूमिकाएँ अस्पष्ट।</li>
+    <li><strong>विक्षोभ</strong> — लक्ष्य, विधियों व प्रभाव पर संघर्ष। यही वह अवस्था है जिसमें सदस्य इस पर झगड़ते हैं कि लक्ष्य <i>कैसे</i> प्राप्त हो।</li>
+    <li><strong>मानदंड-निर्माण</strong> — साझा मानदंड बनते, भूमिकाएँ स्पष्ट होतीं, विश्वास व सामंजस्य विकसित होता।</li>
+    <li><strong>निष्पादन</strong> — ऊर्जा आंतरिक संघर्ष के स्थान पर कार्य में लगती।</li>
+    <li><strong>विसर्जन</strong> — कार्य के बाद समूह बिखर जाता, संतोष या खेद के साथ।</li>
+  </ol>
+
+  <h3 class="sub">समूह-संरचना — चार तत्व</h3>
+  <div class="grid g2">
+    <div class="card rv"><div class="card__label">1</div><h4>भूमिकाएँ</h4><p>किसी पद पर व्यक्ति कैसे व्यवहार करे, इस बारे में सामाजिक रूप से परिभाषित अपेक्षाएँ — कप्तान, सचिव, टिप्पणी-लेखक।</p></div>
+    <div class="card rv"><div class="card__label">2</div><h4>मानदंड</h4><p>समूह द्वारा अपेक्षित व्यवहार के साझा मानक — वेशभूषा, समयपालन, भाषा, प्रयास। प्रायः अलिखित।</p></div>
+    <div class="card rv"><div class="card__label">3</div><h4>प्रतिष्ठा</h4><p>सदस्य को दूसरों द्वारा दी गई सापेक्ष सामाजिक स्थिति या श्रेणी; इसमें प्रतिष्ठा व प्रभाव निहित है।</p></div>
+    <div class="card rv"><div class="card__label">4</div><h4>सामंजस्य</h4><p>सदस्यों के बीच आकर्षण व समूह के प्रति प्रतिबद्धता की मात्रा — “हम की भावना”। यह संचार व संतोष सुधारता है, परंतु अत्यधिक सामंजस्य समूह चिंतन उत्पन्न कर सकता।</p></div>
+  </div>
+</section>
+
+<section class="gal rv" id="g6">
+  <div class="gal__head"><span class="gal__num">कमरा 06</span><span class="gal__label">निष्पादन का कमरा</span></div>
+  <h2>समूह व्यक्तिगत निष्पादन के साथ क्या करता है</h2>
+
+  <div class="grid g2">
+    <div class="card card--sage rv"><div class="card__label">1</div><h4>सामाजिक सुविधा</h4><p><b>सरल, सुअधिगत</b> कार्यों पर दूसरों की उपस्थिति में बेहतर निष्पादन — उद्बोधन प्रमुख (सही) प्रतिक्रिया को प्रबल करता। कठिन या नए कार्य में वही उद्बोधन निष्पादन <b>बिगाड़ता</b> है (सामाजिक अवरोध)।</p></div>
+    <div class="card card--accent rv"><div class="card__label">2</div><h4>सामाजिक अलसीपन</h4><p><b>सामूहिक</b> कार्य में कम प्रयास जब व्यक्तिगत योगदान पहचाना न जा सके — उत्तरदायित्व बँटता और कुछ सदस्य मुफ्त में चढ़ जाते। रिंगेलमैन के रस्साकसी व ताली-प्रयोगों ने दिखाया कि समूह आकार के साथ प्रति-व्यक्ति प्रयास गिरता है।</p></div>
+    <div class="card card--blue rv"><div class="card__label">3</div><h4>समूह ध्रुवीकरण</h4><p>समान विचार वाले सदस्यों की चर्चा समूह की आरंभिक प्रवृत्ति प्रबल कर देती, अतः निर्णय चर्चा-पूर्व औसत से अधिक चरम हो जाता — प्रेरक तर्क, सामाजिक तुलना व बैंडवैगन प्रभाव से।</p></div>
+    <div class="card card--amber rv"><div class="card__label">4</div><h4>समूह चिंतन</h4><p>सामंजस्य व सर्वसम्मति की चाह विकल्पों के यथार्थवादी मूल्यांकन पर हावी हो जाती। लक्षण: अभेद्यता का भ्रम, सामूहिक तर्कसंगतीकरण, समूह की नैतिकता में विश्वास, बाहरी लोगों की रूढ़िबद्ध दृष्टि, असहमतों पर दबाव, स्व-अवरोधन, सर्वसम्मति का भ्रम, मन-रक्षक।</p></div>
+  </div>
+
+  <h3 class="sub">अलसीपन घटाना, चिंतन रोकना</h3>
+  <div class="tw rv">
+    <table>
+      <thead><tr><th>समस्या</th><th>क्या काम करता है</th></tr></thead>
+      <tbody>
+        <tr><td><strong>सामाजिक अलसीपन</strong></td><td>व्यक्तिगत योगदान पहचानने योग्य व मूल्यांकित बनाइए; कार्य का महत्व व रोचकता बढ़ाइए; समूह की सफलता के प्रति प्रतिबद्धता बनाइए; प्रत्येक को उसके योगदान का महत्व महसूस कराइए; सामंजस्य बढ़ाइए; समूह को सँभालने योग्य आकार में रखिए।</td></tr>
+        <tr><td><strong>समूह चिंतन</strong></td><td>नेता आलोचना आमंत्रित करे और अपना पसंदीदा विकल्प न बताए; शैतान का वकील नियुक्त हो; बाहरी विशेषज्ञ बुलाए जाएँ; गुप्त मतदान व उपसमूह चर्चा हो; दूसरा अवसर-बैठक रखी जाए; बाद में अस्वीकृत विकल्पों की समीक्षा हो।</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout callout--sage rv"><div class="callout__t">स्थिति-प्रश्न की पंक्ति</div><p>“यह समूह ध्रुवीकरण है, समूह चिंतन नहीं: समूह की <i>आरंभिक प्रवृत्ति</i> प्रबल हुई। समूह चिंतन में असहमति का दमन व सर्वसम्मति का भ्रम दिखता।” यही अंतर अंक तय करता है।</p></div>
+</section>
+
+<section class="gal rv" id="g7">
+  <div class="gal__head"><span class="gal__num">कमरा 07</span><span class="gal__label">मैदान का कमरा</span></div>
+  <h2>सहयोग, प्रतिस्पर्धा और संघर्ष</h2>
+  <p class="lede"><b>सहयोग</b> साझा लक्ष्य की ओर मिलकर कार्य करना है जहाँ प्रत्येक की सफलता दूसरों की सहायक होती। <b>प्रतिस्पर्धा</b> ऐसे लक्ष्य के लिए प्रयास है जिसे केवल कुछ ही प्राप्त कर सकते — एक की सफलता दूसरे की असफलता।</p>
+
+  <div class="tl rv">
+    <div class="tl__i"><div class="tl__d">चरण 1</div><div class="tl__t">शेरिफ का रॉबर्स' केव अध्ययन</div><p class="tl__p">शिविर में लड़कों के दो समूहों ने प्रबल पहचान बनाई। सीमित पुरस्कारों के लिए प्रतिस्पर्धा में लाए जाने पर शत्रुता, धावे व नकारात्मक रूढ़िबद्ध धारणा शीघ्र प्रकट हुई — यह दिखाते हुए कि <b>दुर्लभ संसाधनों की प्रतिस्पर्धा</b>, व्यक्तित्व नहीं, अंतर्समूह संघर्ष उत्पन्न करती है।</p></div>
+    <div class="tl__i"><div class="tl__d">चरण 2</div><div class="tl__t">उच्चतर लक्ष्य</div><p class="tl__p">तत्पश्चात शोधकर्ताओं ने दोनों समूहों को ऐसे लक्ष्य दिए जिन्हें कोई अकेले प्राप्त नहीं कर सकता था — जल-आपूर्ति बहाल करना, फिल्म हेतु धन जुटाना। शत्रुता घटी और अंतर्समूह मित्रताएँ बनीं।</p></div>
+    <div class="tl__i"><div class="tl__d">चरण 3</div><div class="tl__t">व्यवहार में इसका उपयोग</div><p class="tl__p">अंतर्समूह संघर्ष समान दर्जे के संपर्क, सहयोगात्मक कार्यों, खुली वार्ता, संसाधनों के न्यायपूर्ण वितरण, स्पष्ट भेदभाव-रोधी मानदंडों तथा रूढ़िबद्ध धारणाएँ सुधारती शिक्षा से घटाया जा सकता है।</p></div>
+  </div>
+
+  <div class="callout rv"><div class="callout__t">भीड़ और उन्मत्त भीड़</div><p>दर्शक व्यक्तिगत प्रतिक्रियाओं के साथ देखते हैं। <b>भीड़ (मॉब)</b> का निश्चित उद्देश्य, ध्रुवीकृत ध्यान, साझा भावना व शक्ति का बोध होता है — अतः व्यवहार एकरूप हो जाता और व्यक्तिगत संयम कमजोर पड़ता है। इसीलिए शांत भीड़ कुछ ही मिनटों में हिंसक हो सकती है।</p></div>
+</section>
+
+<section class="gal rv" id="rev">
+  <div class="gal__head"><span class="gal__num">पुनरावृत्ति</span><span class="gal__label">फ़ाइल बंद करने से पहले</span></div>
+  <h2>बारह पंक्तियाँ जो पूरा अध्याय थामे रखती हैं</h2>
+  <ol class="rev">
+    <li><b>सामाजिक प्रभाव</b> के चार रूप: अनुरूपता, अनुपालन, आज्ञापालन, परिवर्तन।</li>
+    <li><b>एश</b>: लगभग एक-तिहाई स्पष्ट रूप से गलत बहुमत के अनुरूप; मानकीय व सूचनात्मक प्रभाव।</li>
+    <li>अनुरूपता आकार, सर्वसम्मति, सामंजस्य, प्रतिष्ठा, सार्वजनिक उत्तर से बढ़ती; एक साथी इसे तोड़ देता।</li>
+    <li><b>अनुपालन</b> तकनीकें: द्वार-पर-पैर, द्वार-पर-मुख, लो-बॉल, बस-इतना-ही, इंग्रेशिएशन।</li>
+    <li><b>मिलग्राम</b>: लगभग 65 प्रतिशत अधिकतम तक आज्ञाकारी; सत्ता से दूरी, पीड़ित की निकटता, अवज्ञाकारी साथियों से आज्ञापालन गिरता।</li>
+    <li><b>अल्पमत प्रभाव</b> तब कार्य करता जब लगातार, आत्मविश्वासी व लचीला हो — परिवर्तन, और दीर्घकाल में नवाचार।</li>
+    <li><b>समूह</b> = दो या अधिक परस्पर निर्भर व्यक्ति, साझा लक्ष्य व “हम की भावना”; लोग सुरक्षा, प्रतिष्ठा, आत्म-सम्मान, आवश्यकता, लक्ष्य, ज्ञान हेतु जुड़ते।</li>
+    <li>प्रकार: प्राथमिक–द्वितीयक, औपचारिक–अनौपचारिक, अंतर्समूह–बहिःसमूह, सदस्यता–संदर्भ।</li>
+    <li><b>टकमैन</b>: निर्माण, विक्षोभ, मानदंड-निर्माण, निष्पादन, विसर्जन।</li>
+    <li><b>संरचना</b> = भूमिकाएँ, मानदंड, प्रतिष्ठा, सामंजस्य।</li>
+    <li><b>निष्पादन</b>: सरल कार्य पर सुविधा, कठिन पर अवरोध, गुमनाम सामूहिक कार्य में अलसीपन, चर्चा के बाद ध्रुवीकरण, सर्वसम्मति के दबाव में समूह चिंतन।</li>
+    <li><b>शेरिफ</b>: प्रतिस्पर्धा शत्रुता उत्पन्न करती, उच्चतर लक्ष्य सहयोग बहाल करते।</li>
+  </ol>
+
+  <h3 class="sub">हाशिये पर लिखने योग्य संकेत-शब्द</h3>
+  <div class="mn">
+    <div class="mn__x"><b>अ-अ-आ-प</b>अनुरूपता, अनुपालन, आज्ञापालन, परिवर्तन</div>
+    <div class="mn__x"><b>द्वा-द्वा-लो-ब-इं</b>द्वार-पर-पैर, द्वार-पर-मुख, लो-बॉल, बस-इतना-ही, इंग्रेशिएशन</div>
+    <div class="mn__x"><b>नि-वि-मा-नि-वि</b>निर्माण, विक्षोभ, मानदंड, निष्पादन, विसर्जन</div>
+    <div class="mn__x"><b>भू-मा-प्र-सा</b>भूमिका, मानदंड, प्रतिष्ठा, सामंजस्य</div>
+  </div>
+
+  <h3 class="sub">अंकों के अनुसार उत्तर कैसे लिखें</h3>
+  <div class="tw">
+    <table>
+      <thead><tr><th>अंक</th><th>परीक्षक क्या चाहता है</th><th>उत्तर का ढाँचा</th></tr></thead>
+      <tbody>
+        <tr><td class="tnum">1</td><td>नाम या एक उदाहरण</td><td>एक पंक्ति।</td></tr>
+        <tr><td class="tnum">2</td><td>परिभाषा + उदाहरण</td><td>दो वाक्य।</td></tr>
+        <tr><td class="tnum">3</td><td>संकल्पना + बिंदु</td><td>परिभाषा, तीन बिंदु, एक उदाहरण।</td></tr>
+        <tr><td class="tnum">4</td><td>संकल्पना + चार बिंदु / स्थिति</td><td>संकल्पना का नाम, फिर स्थिति से न्यायसंगत ठहराइए।</td></tr>
+        <tr><td class="tnum">6</td><td>पूर्ण प्रस्तुति</td><td>परिभाषा → अवस्थाएँ/प्रकार → उदाहरण → मूल्यांकन।</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout callout--sage"><div class="callout__t">इस अध्याय से बार-बार पूछे जाने वाले पाँच प्रश्न</div>
+    <p>1. अनुरूपता व उसके कारक समझाइए (एश)। 2. आज्ञापालन (मिलग्राम) व उसे प्रभावित करने वाले कारक। 3. टकमैन की अवस्थाएँ। 4. समूह ध्रुवीकरण / समूह चिंतन। 5. स्थिति में समूह-प्रभाव की चार संकल्पनाएँ पहचानिए।</p>
+  </div>
+</section>
+
+<footer>
+  <p><b>स्रोत।</b> ये नोट्स NCERT कक्षा 12 मनोविज्ञान पाठ्यपुस्तक के अध्याय 7 (<i>सामाजिक प्रभाव एवं समूह प्रक्रम</i>) पर आधारित हैं, जो CBSE, यूपी बोर्ड तथा ISC का साझा पाठ्यक्रम है।</p>
+  <p><b>कैसे पढ़ें।</b> एक कमरा पढ़िए, बंद कीजिए और बारह पुनरावृत्ति-पंक्तियाँ बोलकर दोहराइए। 4 अंक के स्थिति-प्रश्न में प्रत्येक संकल्पना का नाम लिखिए और स्थिति की वह पंक्ति उद्धृत कीजिए जो उसे दिखाती है।</p>
+</footer>
+
+</main>
+</div>
+
+<script>
+(function(){
+  var prog = document.getElementById('prog');
+  function onScroll(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    prog.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
+  }
+  addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  var items = document.querySelectorAll('.rv');
+  if ('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, {rootMargin:'0px 0px -8% 0px', threshold:0.08});
+    items.forEach(function(el){ io.observe(el); });
+  } else {
+    items.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  var links = Array.prototype.slice.call(document.querySelectorAll('#nav a'));
+  var sections = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  function active(){
+    var y = scrollY + 140, best = 0;
+    sections.forEach(function(s, i){ if (s && s.offsetTop <= y) best = i; });
+    links.forEach(function(a, i){ a.classList.toggle('active', i === best); });
+  }
+  addEventListener('scroll', active, {passive:true});
+  active();
+})();
+</script>
+</body>
+</html>

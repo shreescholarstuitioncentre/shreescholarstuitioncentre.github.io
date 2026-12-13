@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="hi" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>अध्याय 4 · मनोवैज्ञानिक विकार — एनिमेटेड नोट्स</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@400;600;700&family=Noto+Sans+Devanagari:wght@300;400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fdf9f1;
+  --surface:#ffffff;
+  --surface-2:#f2ece0;
+  --ink:#1b2230;
+  --ink-dim:#666d7a;
+  --line:rgba(27,34,48,.10);
+  --line-strong:rgba(27,34,48,.20);
+  --indigo:#22345c;
+  --indigo-dim:rgba(34,52,92,.09);
+  --copper:#b5651d;
+  --copper-dim:rgba(181,101,29,.12);
+  --plum:#6d213c;
+  --plum-dim:rgba(109,33,60,.10);
+  --green:#3f6212;
+  --green-dim:rgba(63,98,18,.11);
+  --serif:'Noto Serif Devanagari',Georgia,serif;
+  --sans:'Noto Sans Devanagari',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,Consolas,monospace;
+  --shadow:0 1px 2px rgba(27,34,48,.05),0 8px 26px -14px rgba(27,34,48,.22);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);
+  font-size:16.5px;line-height:1.85;overflow-wrap:break-word;
+  background-image:
+    radial-gradient(ellipse 900px 520px at 8% -8%,rgba(34,52,92,.08),transparent 62%),
+    radial-gradient(ellipse 820px 520px at 96% 2%,rgba(181,101,29,.10),transparent 64%);
+  background-attachment:fixed;
+}
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--indigo),var(--copper),var(--plum));z-index:200;transition:width .12s linear}
+.shell{display:grid;grid-template-columns:252px minmax(0,1fr);max-width:1260px;margin:0 auto}
+.side{position:sticky;top:0;height:100vh;padding:34px 16px 34px 24px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:18px}
+.side__brand{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-dim)}
+.side__title{font-family:var(--serif);font-size:19px;line-height:1.45;margin:0;font-weight:600}
+.side nav{display:flex;flex-direction:column;gap:2px;overflow:auto}
+.side nav a{font-size:13px;color:var(--ink-dim);text-decoration:none;padding:6px 9px;border-radius:6px;border-left:2px solid transparent;transition:background .15s,color .15s,border-color .15s;line-height:1.5}
+.side nav a:hover{background:var(--surface-2);color:var(--ink)}
+.side nav a.active{background:var(--indigo-dim);color:var(--indigo);border-left-color:var(--indigo);font-weight:500}
+.side__foot{margin-top:auto;font-size:11.5px;color:var(--ink-dim);line-height:1.6}
+main{min-width:0;padding:0 40px 90px}
+@media(max-width:980px){
+  .shell{grid-template-columns:1fr}
+  .side{position:static;height:auto;border-right:none;border-bottom:1px solid var(--line);padding:18px 18px 10px}
+  .side nav{flex-direction:row;overflow-x:auto;gap:6px;padding-bottom:8px}
+  .side nav a{white-space:nowrap;border-left:none;border-bottom:2px solid transparent}
+  .side nav a.active{border-left:none;border-bottom-color:var(--indigo)}
+  .side__foot{display:none}
+  main{padding:0 18px 70px}
+}
+.hero{padding:60px 0 38px;border-bottom:1px solid var(--line)}
+.kicker{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--copper);display:flex;align-items:center;gap:10px}
+.kicker::before{content:'';width:26px;height:1px;background:var(--copper)}
+h1{font-family:var(--serif);font-weight:600;font-size:clamp(32px,5vw,54px);line-height:1.3;letter-spacing:-.2px;margin:14px 0 10px}
+h1 em{font-style:normal;color:var(--indigo)}
+.hero__sub{font-size:17.5px;color:var(--ink-dim);max-width:58ch;margin:0 0 20px;line-height:1.8}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:11.5px;padding:4px 10px;border-radius:4px;background:var(--surface);border:1px solid var(--line-strong);color:var(--ink-dim)}
+.chip--hot{background:var(--copper-dim);border-color:rgba(181,101,29,.3);color:var(--copper)}
+.scroll-cue{margin-top:30px;font-size:11.5px;color:var(--ink-dim);display:flex;align-items:center;gap:8px}
+.scroll-cue span{display:inline-block;animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+.story{margin:42px 0;padding:24px 26px;background:linear-gradient(180deg,#fffdf9,#f7f1e5);border:1px solid rgba(34,52,92,.16);border-radius:14px;box-shadow:var(--shadow)}
+.story__label{font-size:11px;letter-spacing:.08em;color:var(--indigo);margin-bottom:12px}
+.story h3{font-family:var(--serif);font-size:24px;font-weight:600;margin:0 0 10px;line-height:1.45}
+.beat{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;padding:10px 0;border-top:1px dashed rgba(34,52,92,.2)}
+.beat:first-of-type{border-top:none}
+.beat__n{font-family:var(--mono);font-size:11px;color:var(--indigo);padding-top:4px}
+.beat p{margin:0;font-size:15.5px}
+.beat q{font-family:var(--serif);font-size:17.5px;color:var(--plum);quotes:'“' '”'}
+section.gal{padding:50px 0 10px;border-bottom:1px solid var(--line)}
+section.gal:last-of-type{border-bottom:none}
+.gal__head{display:flex;align-items:baseline;gap:12px;margin-bottom:6px;flex-wrap:wrap}
+.gal__num{font-family:var(--mono);font-size:10.5px;color:var(--surface);background:var(--indigo);padding:3px 7px;border-radius:3px;letter-spacing:.08em}
+.gal__label{font-size:11px;color:var(--copper);letter-spacing:.04em}
+h2{font-family:var(--serif);font-weight:600;font-size:clamp(25px,3.2vw,36px);line-height:1.4;margin:8px 0 12px}
+.lede{font-size:17px;color:var(--ink-dim);max-width:64ch;margin:0 0 24px;line-height:1.85}
+h3.sub{font-size:12px;letter-spacing:.06em;color:var(--ink-dim);margin:32px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--line);font-weight:500}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(268px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(212px,1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 20px;min-width:0}
+.card--accent{border-left:3px solid var(--plum)}
+.card--sage{border-left:3px solid var(--green)}
+.card--blue{border-left:3px solid var(--indigo)}
+.card--amber{border-left:3px solid var(--copper)}
+.card__label{font-size:11px;color:var(--ink-dim);margin-bottom:7px;display:flex;align-items:center;gap:7px}
+.card__label::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}
+.card h4{margin:0 0 8px;font-size:16.5px;font-weight:700;line-height:1.5}
+.card p{margin:0 0 8px;font-size:14.5px;color:var(--ink-dim);line-height:1.8}
+.card p:last-child{margin-bottom:0}
+.card ul{margin:6px 0 0;padding-left:20px;font-size:14.5px;color:var(--ink-dim)}
+.card li{margin-bottom:5px}
+.card strong{color:var(--ink)}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface);margin:18px 0}
+table{width:100%;border-collapse:collapse;font-size:14px}
+thead th{background:var(--surface-2);font-size:11.5px;color:var(--ink-dim);text-align:left;padding:10px 14px;border-bottom:1px solid var(--line-strong);white-space:nowrap;font-weight:500}
+td{padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.75}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:nth-child(even){background:rgba(27,34,48,.022)}
+td strong{color:var(--ink)}
+.tnum{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+details.th{border:1px solid var(--line);border-radius:10px;background:var(--surface);margin-bottom:10px;overflow:hidden}
+details.th summary{list-style:none;cursor:pointer;padding:14px 18px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;transition:background .15s}
+details.th summary::-webkit-details-marker{display:none}
+details.th summary:hover{background:var(--surface-2)}
+details.th .th__n{font-family:var(--mono);font-size:11px;color:var(--plum);background:var(--plum-dim);padding:3px 7px;border-radius:3px}
+details.th .th__t{font-weight:700;font-size:15.5px;line-height:1.5}
+details.th .th__t small{display:block;font-weight:400;font-size:12.5px;color:var(--ink-dim);margin-top:2px}
+details.th .th__x{font-family:var(--mono);font-size:14px;color:var(--ink-dim);transition:transform .2s}
+details.th[open] .th__x{transform:rotate(45deg)}
+details.th .th__b{padding:0 18px 18px;font-size:14.5px;color:var(--ink-dim);border-top:1px solid var(--line)}
+details.th .th__b p{margin:12px 0 0;line-height:1.85}
+details.th .th__b ul{margin:8px 0 0;padding-left:20px}
+details.th .th__b li{margin-bottom:5px}
+.exam{margin-top:12px;font-size:13px;padding:9px 12px;border-radius:7px;background:var(--green-dim);color:#2f4a0c;border-left:2px solid var(--green);line-height:1.7}
+.tl{position:relative;margin:24px 0 8px;padding-left:26px}
+.tl::before{content:'';position:absolute;left:7px;top:6px;bottom:6px;width:1px;background:var(--line-strong)}
+.tl__i{position:relative;padding:0 0 20px}
+.tl__i::before{content:'';position:absolute;left:-24px;top:9px;width:9px;height:9px;border-radius:50%;background:var(--bg);border:2px solid var(--copper)}
+.tl__d{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--copper);margin-bottom:3px}
+.tl__t{font-weight:700;font-size:15px;margin-bottom:3px}
+.tl__p{font-size:14.5px;color:var(--ink-dim);margin:0;line-height:1.8}
+.callout{border-left:3px solid var(--copper);background:var(--copper-dim);border-radius:0 8px 8px 0;padding:14px 18px;margin:20px 0;font-size:14.5px;line-height:1.85}
+.callout--sage{border-color:var(--green);background:var(--green-dim)}
+.callout--blue{border-color:var(--indigo);background:var(--indigo-dim)}
+.callout__t{font-size:11px;letter-spacing:.05em;margin-bottom:6px;font-weight:700}
+.callout p{margin:0 0 6px}
+.callout p:last-child{margin:0}
+.mn{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.mn__x{background:var(--surface);border:1px solid var(--line-strong);border-radius:8px;padding:10px 14px;font-size:14px;flex:1 1 160px;min-width:0;line-height:1.7}
+.mn__x b{display:block;font-family:var(--mono);font-size:15px;color:var(--plum);letter-spacing:.05em;margin-bottom:2px}
+.rev{counter-reset:r;list-style:none;padding:0;margin:18px 0}
+.rev li{counter-increment:r;position:relative;padding:10px 0 10px 46px;border-bottom:1px solid var(--line);font-size:15px;line-height:1.8}
+.rev li:last-child{border-bottom:none}
+.rev li::before{content:counter(r,decimal-leading-zero);position:absolute;left:0;top:12px;font-family:var(--mono);font-size:11px;color:var(--plum);background:var(--plum-dim);padding:2px 6px;border-radius:3px}
+.rv{opacity:0;transform:translateY(16px);transition:opacity .6s cubic-bezier(.2,.7,.2,1),transform .6s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .rv{opacity:1;transform:none}
+}
+footer{padding:38px 0 0;font-size:13px;color:var(--ink-dim);border-top:1px solid var(--line);margin-top:20px;line-height:1.8}
+footer p{margin:0 0 8px}
+footer b{color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="progress" id="prog"></div>
+
+<div class="shell">
+<aside class="side">
+  <div>
+    <div class="side__brand">कक्षा 12 · मनोविज्ञान</div>
+    <h2 class="side__title">अध्याय 4<br>मनोवैज्ञानिक<br>विकार</h2>
+  </div>
+  <nav id="nav">
+    <a href="#story">कहानी</a>
+    <a href="#g1">1 · असामान्य क्या है?</a>
+    <a href="#g2">2 · चिंता व OCD</a>
+    <a href="#g3">3 · आघात, कायिक, विघटन</a>
+    <a href="#g4">4 · मनोदशा विकार</a>
+    <a href="#g5">5 · स्किज़ोफ्रेनिया</a>
+    <a href="#g6">6 · विकास, भोजन, नशा</a>
+    <a href="#g7">7 · कलंक व देखभाल</a>
+    <a href="#rev">पुनरावृत्ति व सुझाव</a>
+  </nav>
+  <div class="side__foot">NCERT कक्षा XII · मनोविज्ञान (037)<br>बोर्ड उत्तरों के लिए लिखे नोट्स</div>
+</aside>
+
+<main>
+
+<header class="hero">
+  <div class="kicker">अध्याय 04 · एनिमेटेड नोट्स</div>
+  <h1>जब मन अपना<br><em>संतुलन खो देता है</em></h1>
+  <p class="hero__sub"><b>मनोवैज्ञानिक विकार</b> — असामान्यता कैसे आँकी जाती है, विकारों के मुख्य परिवार कौन-से हैं, हर एक वास्तविक जीवन में कैसा दिखता है, और शब्दों का चुनाव निदान जितना महत्वपूर्ण क्यों है।</p>
+  <div class="chips">
+    <span class="chip chip--hot">बोर्ड में लगभग 10–12 अंक</span>
+    <span class="chip">13 विकार-परिवार</span>
+    <span class="chip">सकारात्मक बनाम नकारात्मक लक्षण</span>
+    <span class="chip">DSM-5 व ICD</span>
+    <span class="chip">स्थिति-आधारित उत्तर</span>
+  </div>
+  <div class="scroll-cue"><span>↓</span> पढ़ना शुरू कीजिए</div>
+</header>
+
+<section class="story rv" id="story">
+  <div class="story__label">इस अध्याय को जोड़ने वाली कहानी</div>
+  <h3>कबीर — वह पड़ोसी जिसे कोई समझ नहीं पाया</h3>
+  <div class="beat"><div class="beat__n">01</div><p>चौबीस वर्षीय कबीर ने काम जाना बंद कर दिया है। वह कहता है कि पड़ोसी पानी की टंकी से उसे “संदेश भेज रहे हैं”, और कभी अकेले में ज़ोर से हँस पड़ता है। कॉलोनी उसे <q>पागल</q> कहकर बात वहीं रोक देती है।</p></div>
+  <div class="beat"><div class="beat__n">02</div><p>उसी इमारत में रहने वाला मनोविज्ञान का विद्यार्थी उसे क्लिनिक ले जाता है। मनोचिकित्सक लेबल से शुरू नहीं करतीं। वे प्रश्नों से शुरू करती हैं: कब से, कितना गंभीर, कितना कष्ट, और काम व रिश्तों को कितना हानि?</p></div>
+  <div class="beat"><div class="beat__n">03</div><p>भेंट के अंत तक कबीर के अनुभव का एक नाम है — गाली नहीं, विवरण — और एक योजना भी। यह अध्याय आपको वही भाषा देता है: कसौटियाँ, परिवार, लक्षण और कारण।</p></div>
+</section>
+
+<section class="gal rv" id="g1">
+  <div class="gal__head"><span class="gal__num">कमरा 01</span><span class="gal__label">निर्णय का कमरा</span></div>
+  <h2>व्यवहार “असामान्य” कब कहलाता है?</h2>
+  <p class="lede">असामान्यता तोली जाने वाली वस्तु नहीं। यह किसी समाज के उस समय के मानकों के सामने लिया गया <b>निर्णय</b> है — इसीलिए मनोवैज्ञानिक कई कसौटियाँ साथ प्रयोग करते हैं, कभी एक नहीं।</p>
+
+  <div class="grid g2">
+    <div class="card card--accent rv"><div class="card__label">कसौटी 1</div><h4>विचलन</h4><p>व्यवहार समूह के स्वीकृत मानदंडों से स्पष्ट रूप से भिन्न — आवाज़ें सुनना, सार्वजनिक रूप से स्वयं से बात करना, गर्मी में ऊनी कपड़े। परंतु मानदंड संस्कृति के साथ बदलते हैं, अतः केवल विचलन पर्याप्त नहीं।</p></div>
+    <div class="card card--accent rv"><div class="card__label">कसौटी 2</div><h4>कष्ट</h4><p>व्यक्ति (या परिवार) पीड़ा अनुभव करता — चिंता, उदासी, भय, दर्द। परंतु कुछ विकार व्यक्ति को कम और आसपास के लोगों को अधिक कष्ट देते हैं।</p></div>
+    <div class="card card--accent rv"><div class="card__label">कसौटी 3</div><h4>अक्रियाशीलता</h4><p>काम, पढ़ाई, स्वयं की देखभाल या संबंध बिगड़ते हैं। चारों में यह प्रायः सर्वाधिक वस्तुनिष्ठ है।</p></div>
+    <div class="card card--accent rv"><div class="card__label">कसौटी 4</div><h4>संकट</h4><p>स्वयं या दूसरों को हानि का जोखिम। यह सबसे कम पाई जाने वाली कसौटी है और निदान से इसका अनुमान कभी नहीं लगाना चाहिए।</p></div>
+  </div>
+
+  <div class="callout callout--blue rv"><div class="callout__t">एक भी कसौटी क्यों पर्याप्त नहीं</div><p>राजनीतिक विरोध विचलित है परंतु विकार नहीं; भय-ग्रस्त व्यक्ति कष्ट में है परंतु काम कर रहा है; काम में डूबा व्यक्ति पारिवारिक जीवन में अक्रियाशील है परंतु स्वयं ठीक महसूस करता है। इसीलिए निदान के लिए <b>प्रतिरूप</b> चाहिए — अवधि, गंभीरता, हानि और संदर्भ, सब मिलाकर।</p></div>
+
+  <h3 class="sub">ऐतिहासिक रूप से तीन व्याख्याएँ</h3>
+  <div class="tl rv">
+    <div class="tl__i"><div class="tl__d">प्राचीन</div><div class="tl__t">अलौकिक</div><p class="tl__p">असामान्य व्यवहार को जादुई शक्तियों, दुष्ट आत्माओं, श्राप से समझाया गया; उपचार — भूत-निकालना, प्रार्थना, दंड।</p></div>
+    <div class="tl__i"><div class="tl__d">यूनान से 19वीं सदी</div><div class="tl__t">जैविक</div><p class="tl__p">हिप्पोक्रेटिस व बाद के चिकित्सकों ने शारीरिक कारण खोजे — रस, मस्तिष्क-क्षति, आनुवंशिकता; इसी दृष्टि ने पहले पागलखाने और बाद में चिकित्सकीय उपचार दिए।</p></div>
+    <div class="tl__i"><div class="tl__d">20वीं सदी</div><div class="tl__t">मनोवैज्ञानिक</div><p class="tl__p">फ्रायड व बाद के अधिगम-सिद्धांतकारों ने कारण अचेतन द्वंद्व, दोषपूर्ण अधिगम, असमायोजी पारिवारिक प्रतिरूप तथा गंभीर तनाव में खोजे।</p></div>
+    <div class="tl__i"><div class="tl__d">आज</div><div class="tl__t">जैव-मनो-सामाजिक</div><p class="tl__p">विकार जैविक, मनोवैज्ञानिक व सामाजिक-सांस्कृतिक कारकों की अंतःक्रिया से समझा जाता है — न एक कारण, न एक इलाज।</p></div>
+  </div>
+
+  <h3 class="sub">वर्गीकरण — लेबल क्यों आवश्यक है</h3>
+  <div class="grid g2">
+    <div class="card rv"><div class="card__label">प्रणालियाँ</div><h4>DSM-5 व ICD</h4><p><b>DSM-5</b> (अमेरिकी मनोचिकित्सा संघ) विकारों के स्पष्ट मानदंड, अवधि व अपवर्जन देता है; <b>ICD-10/11</b> (विश्व स्वास्थ्य संगठन) अंतर्राष्ट्रीय प्रणाली है जो भारत में DSM के साथ प्रयुक्त होती है।</p></div>
+    <div class="card rv"><div class="card__label">संतुलन</div><h4>उपयोगी, परंतु जोखिम भरा</h4><p>वर्गीकरण संचार, शोध व उपचार सुधारता तथा नीति में सहायक है। परंतु लेबल <b>कलंकित</b> कर सकते, <b>स्वयं-पूर्ण अपेक्षाएँ</b> बना सकते और व्यक्ति को विकार के पीछे छिपा सकते हैं — इसीलिए “स्किज़ोफ्रेनिया से ग्रस्त व्यक्ति” कहना “स्किज़ोफ्रेनिक” से बेहतर है।</p></div>
+  </div>
+</section>
+
+<section class="gal rv" id="g2">
+  <div class="gal__head"><span class="gal__num">कमरा 02</span><span class="gal__label">भय का कमरा</span></div>
+  <h2>चिंता विकार — जब भय नियंत्रण ले लेता है</h2>
+  <p class="lede">भय सामान्य व उपयोगी है। वह विकार तब बनता है जब <b>अत्यधिक, लगातार, अनुपात से बाहर</b> हो और जीवन में बाधा डाले। पाठ्यक्रम में छह प्रकार हैं।</p>
+
+  <div class="grid g2">
+    <div class="card card--sage rv"><div class="card__label">1</div><h4>सामान्यीकृत चिंता विकार</h4><p>कई बातों — परीक्षा, स्वास्थ्य, धन, परिवार — पर छह माह या अधिक तक बहती, लगातार चिंता, साथ में बेचैनी, थकान, एकाग्रता की कमी, चिड़चिड़ापन, मांसपेशी-तनाव व नींद बिगड़ना।</p></div>
+    <div class="card card--sage rv"><div class="card__label">2</div><h4>विशिष्ट भय (फोबिया)</h4><p>किसी विशेष वस्तु या स्थिति — ऊँचाई, कुत्ते, सुई, रक्त — का स्पष्ट, लगातार भय, जिससे बचाव होता है। भय अत्यधिक है यह व्यक्ति जानता है, परंतु नियंत्रित नहीं कर पाता।</p></div>
+    <div class="card card--sage rv"><div class="card__label">3</div><h4>सामाजिक भय</h4><p>सामाजिक स्थितियों में आँके जाने, लज्जित या अपमानित होने का भय — कक्षा में बोलना, सार्वजनिक रूप से खाना, अजनबियों से मिलना। प्रायः किशोरावस्था में आरंभ।</p></div>
+    <div class="card card--sage rv"><div class="card__label">4</div><h4>पैनिक विकार</h4><p>बार-बार, अप्रत्याशित पैनिक आक्रमण — अचानक तीव्र भय, धड़कन, घुटन, चक्कर, कंपन तथा मरने या “पागल हो जाने” का भय — साथ में अगले आक्रमण की चिंता।</p></div>
+    <div class="card card--sage rv"><div class="card__label">5</div><h4>एगोराफोबिया</h4><p>उन स्थितियों का भय जहाँ से भागना कठिन या सहायता अनुपलब्ध हो — भीड़भाड़ वाले बाज़ार, बस, खुला मैदान। प्रायः पैनिक आक्रमणों के बाद विकसित होकर घर तक सीमित कर देता है।</p></div>
+    <div class="card card--sage rv"><div class="card__label">6</div><h4>पृथक्करण चिंता विकार</h4><p>आयु के अनुसार अनुपयुक्त, अत्यधिक चिंता कि प्रिय व्यक्ति से अलग होना पड़ेगा — विद्यालय जाने से इनकार, चिपके रहना, अलगाव के स्वप्न, घर से निकलने से पहले शारीरिक शिकायतें।</p></div>
+  </div>
+
+  <h3 class="sub">अनिवार्य चिंतन-बाध्यता विकार (OCD)</h3>
+  <div class="grid g2">
+    <div class="card card--amber rv"><div class="card__label">अनिवार्य चिंतन</div><h4>वह विचार जो रुकता नहीं</h4><p>बार-बार आने वाला, अवांछित, अंतर्वेधी विचार या चित्र — संदूषण, संदेह (“दरवाज़ा बंद किया या नहीं?”), आक्रामकता, धार्मिक विचार। व्यक्ति इसे अपना मानता है, परंतु कष्ट पाता और उसका प्रतिरोध करता है।</p></div>
+    <div class="card card--amber rv"><div class="card__label">बाध्यता</div><h4>वह कार्य जिसे रोक नहीं पाते</h4><p>चिंता घटाने के लिए बार-बार किया जाने वाला व्यवहार या मानसिक कार्य — धोना, जाँचना, गिनना, व्यवस्थित करना। इससे क्षणिक राहत मिलती है, जो चक्र को प्रबल कर देती है।</p></div>
+  </div>
+  <div class="callout rv"><div class="callout__t">परीक्षा बिंदु</div><p>OCD पहले चिंता विकारों में गिना जाता था; DSM-5 में इसकी अलग श्रेणी है — “अनिवार्य चिंतन-बाध्यता तथा संबंधित विकार”। <b>अनिवार्य चिंतन</b> (विचार) व <b>बाध्यता</b> (क्रिया) का अंतर लिखिए — यह जोड़ा अकेले 2 अंक का है।</p></div>
+</section>
+
+<section class="gal rv" id="g3">
+  <div class="gal__head"><span class="gal__num">कमरा 03</span><span class="gal__label">परिणाम का कमरा</span></div>
+  <h2>आघात, शरीर, और फिसलती हुई आत्म</h2>
+  <p class="lede">तीन परिवार जो किसी अभिभूत कर देने वाली चीज़ से आरंभ होते हैं — घटना, शारीरिक लक्षण, या स्मृति में अंतराल।</p>
+
+  <h3 class="sub">आघात व तनावकर्ता-संबंधी विकार</h3>
+  <div class="grid g3">
+    <div class="card rv"><div class="card__label">PTSD</div><h4>आघात-पश्चात तनाव विकार</h4><p>जीवन-संकट वाली घटना के बाद: <b>पुनः अनुभव</b> (फ्लैशबैक, स्वप्न), <b>बचाव</b> (स्मरण दिलाने वाली चीज़ों से दूरी), <b>नकारात्मक मनोदशा</b> (सुन्नता, आत्म-दोष), तथा <b>अति-सतर्कता</b> (चौंकना, नींद न आना, चिड़चिड़ापन) — एक माह से अधिक।</p></div>
+    <div class="card rv"><div class="card__label">तीव्र</div><h4>तीव्र तनाव विकार</h4><p>वही लक्षण घटना के कुछ दिनों में प्रकट होकर तीन दिन से एक माह तक रहते हैं। यदि बने रहें तो निदान PTSD हो जाता है।</p></div>
+    <div class="card rv"><div class="card__label">समायोजन</div><h4>समायोजन विकार</h4><p>किसी पहचाने जा सकने वाले तनावकर्ता — ब्रेकअप, परीक्षा में असफलता, शहर बदलना — के प्रति भावनात्मक या व्यवहारात्मक लक्षण, उससे अनुपात से अधिक, कार्य में बाधक, परंतु किसी अन्य विकार के मानदंड पूरे नहीं।</p></div>
+  </div>
+
+  <h3 class="sub">कायिक लक्षण व संबंधित विकार</h3>
+  <div class="tw rv">
+    <table>
+      <thead><tr><th>विकार</th><th>क्या होता है</th><th>मुख्य अंतर</th></tr></thead>
+      <tbody>
+        <tr><td><strong>कायिक लक्षण विकार</strong></td><td>एक या अधिक कष्टदायक शारीरिक लक्षण, उन पर अत्यधिक विचार, चिंता व समय व्यय</td><td>लक्षण <i>वास्तविक</i> है; प्रतिक्रिया अनुपात से अधिक</td></tr>
+        <tr><td><strong>रोग-चिंता विकार</strong></td><td>किसी गंभीर रोग होने की धुन, जबकि लक्षण बहुत कम या नहीं</td><td>भय रोग का है, वर्तमान लक्षण का नहीं</td></tr>
+        <tr><td><strong>रूपांतरण विकार</strong></td><td>दृष्टि, गति या संवेदना का लोप, जिसका चिकित्सकीय कारण नहीं; प्रायः तनाव के बाद</td><td>मनोवैज्ञानिक द्वंद्व का शारीरिक चिह्न में “रूपांतरण”</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="sub">विघटन विकार</h3>
+  <div class="grid g2">
+    <div class="card card--blue rv"><div class="card__label">1</div><h4>विघटन स्मृतिलोप</h4><p>महत्वपूर्ण व्यक्तिगत सूचना याद न रहना, प्रायः आघात के बाद, जो सामान्य भूल से कहीं अधिक व्यापक हो।</p></div>
+    <div class="card card--blue rv"><div class="card__label">2</div><h4>विघटन भ्रमण (फ्यूग)</h4><p>स्मृतिलोप के साथ अचानक, अप्रत्याशित रूप से घर से दूर चला जाना, कभी नई पहचान तथा अतीत के बारे में भ्रम।</p></div>
+    <div class="card card--blue rv"><div class="card__label">3</div><h4>विघटन पहचान विकार</h4><p>दो या अधिक भिन्न पहचानें बारी-बारी व्यवहार नियंत्रित करती हैं, उनके बीच स्मृति में अंतराल। प्रायः गंभीर प्रारंभिक आघात से जुड़ा।</p></div>
+    <div class="card card--blue rv"><div class="card__label">4</div><h4>वैयक्तिकता-लोप / अयथार्थता</h4><p>अपने शरीर या विचारों से अलगाव (“जैसे मैं स्वयं को देख रहा हूँ”), या संसार का अवास्तविक, धुँधला, स्वप्न जैसा लगना।</p></div>
+  </div>
+</section>
+
+<section class="gal rv" id="g4">
+  <div class="gal__head"><span class="gal__num">कमरा 04</span><span class="gal__label">मौसम का कमरा</span></div>
+  <h2>मनोदशा विकार — अवसाद और उन्माद</h2>
+  <p class="lede">मनोदशा मन का मौसम है। मनोदशा विकारों में मौसम बदलना रुक जाता है — या तो धूसर में जम जाता है, या दोनों चरमों के बीच झूलता रहता है।</p>
+
+  <div class="grid g2">
+    <div class="card card--accent rv">
+      <div class="card__label">नीचे</div>
+      <h4>प्रमुख अवसादी विकार</h4>
+      <p>दो सप्ताह या अधिक, पाँच या अधिक लक्षण, जिनमें कम-से-कम एक <b>अवसादी मनोदशा</b> या <b>रुचि/आनंद का लोप</b>:</p>
+      <ul><li>उदासी, शून्यता, निराशा</li><li>लगभग सब कुछ में रुचि का लोप</li><li>भूख व वज़न में परिवर्तन</li><li>अनिद्रा या अत्यधिक नींद</li><li>थकान, ऊर्जा की कमी</li><li>व्यर्थता या अपराध-बोध</li><li>एकाग्रता व निर्णय में कठिनाई</li><li>मृत्यु के बार-बार विचार</li></ul>
+      <p><b>दीर्घ अवसादी विकार (डिस्थाइमिया)</b> — हल्का परंतु दो वर्ष तक चलने वाला उदास मनोदशा।</p>
+    </div>
+    <div class="card card--blue rv">
+      <div class="card__label">ऊपर-नीचे</div>
+      <h4>द्विध्रुवी विकार</h4>
+      <p><b>उन्मादी प्रसंग:</b> उत्साहित या चिड़चिड़ी मनोदशा, बढ़ा हुआ आत्म-सम्मान, नींद की कम आवश्यकता, अत्यधिक बोलना, विचारों की तेज़ी, ध्यान भटकना, लक्ष्य-उन्मुख गतिविधि में वृद्धि तथा जोखिमभरा आनंद-अन्वेषण — एक सप्ताह या अधिक।</p>
+      <p><b>द्विध्रुवी I</b> — कम-से-कम एक उन्मादी प्रसंग, प्रायः अवसादी प्रसंगों के साथ।<br/>
+      <b>द्विध्रुवी II</b> — हल्के उन्माद (हाइपोमैनिया) तथा प्रमुख अवसाद, पूर्ण उन्माद कभी नहीं।<br/>
+      <b>साइक्लोथाइमिक</b> — दो वर्ष तक हल्के उच्च-निम्न का क्रम।</p>
+    </div>
+  </div>
+  <div class="callout callout--sage rv"><div class="callout__t">परीक्षा का अंतर</div><p>अवसाद <b>एक ध्रुव</b> का विकार है; द्विध्रुवी में <b>दोनों ध्रुव</b> — उन्माद व अवसाद। स्थिति-प्रश्न में “उत्साहित, नींद न आना, अत्यधिक बोलना, फिजूलखर्ची” शब्द दिखें तो द्विध्रुवी चुनिए।</p></div>
+</section>
+
+<section class="gal rv" id="g5">
+  <div class="gal__head"><span class="gal__num">कमरा 05</span><span class="gal__label">टूटे संकेत का कमरा</span></div>
+  <h2>स्किज़ोफ्रेनिया — जब अनुभव ही बिखर जाता है</h2>
+  <p class="lede">पाठ्यक्रम का सबसे अधिक गलत समझा जाने वाला विकार। यह “व्यक्तित्व का विभाजन” <b>नहीं</b> है। यह चिंतन, प्रत्यक्षण, संवेग व व्यवहार का विकार है, जो प्रायः किशोरावस्था के अंत या युवावस्था के आरंभ में शुरू होता है।</p>
+
+  <h3 class="sub">लक्षण, दो समूहों में</h3>
+  <div class="grid g2">
+    <div class="card card--accent rv"><div class="card__label">सकारात्मक</div><h4>अनुभव में जुड़ गए</h4>
+      <ul>
+        <li><b>भ्रम</b> — प्रमाण के बावजूद दृढ़ झूठा विश्वास: उत्पीड़न (“वे मुझे ज़हर दे रहे हैं”), महिमा, संदर्भ (“समाचार मेरे बारे में है”), नियंत्रण (“मेरे विचार डाले जा रहे हैं”)।</li>
+        <li><b>मतिभ्रम</b> — बिना उद्दीपक का प्रत्यक्षण, प्रायः आवाज़ें सुनना।</li>
+        <li><b>अव्यवस्थित वाणी</b> — असंगति, शिथिल साहचर्य, “शब्द-सलाद”।</li>
+      </ul>
+    </div>
+    <div class="card card--sage rv"><div class="card__label">नकारात्मक</div><h4>अनुभव से छिन गए</h4>
+      <ul>
+        <li><b>अभिप्रेरणा-लोप</b> — प्रेरणा व पहल का अभाव।</li>
+        <li><b>वाणी-लोप</b> — बोलने की न्यूनता।</li>
+        <li><b>सपाट या कुंद भाव</b> — संवेग की अल्प अभिव्यक्ति।</li>
+        <li><b>आनंद-लोप</b> — जो पहले प्रसन्न करता था, उसमें आनंद नहीं।</li>
+        <li><b>सामाजिक अलगाव</b>, स्वयं की देखभाल में उपेक्षा।</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 class="sub">पाठ्यपुस्तक में वर्णित प्रकार</h3>
+  <div class="grid g3">
+    <div class="card rv"><div class="card__label">1</div><h4>पैरानॉयड</h4><p>उत्पीड़न या महिमा के प्रमुख भ्रम तथा मतिभ्रम, संवेग व वाणी तुलनात्मक रूप से सुरक्षित।</p></div>
+    <div class="card rv"><div class="card__label">2</div><h4>अव्यवस्थित</h4><p>असंगत वाणी, अनुपयुक्त या सपाट संवेग, विचित्र व्यवहार; भ्रम कम संगठित।</p></div>
+    <div class="card rv"><div class="card__label">3</div><h4>कैटेटोनिक</h4><p>गतिक विकार — जड़ता, कठोरता, मुद्राएँ, उत्तेजना या अत्यधिक अनुपालन।</p></div>
+    <div class="card rv"><div class="card__label">4</div><h4>अविभेदित</h4><p>एक से अधिक प्रकार के लक्षण, परंतु किसी एक में स्पष्ट रूप से नहीं बैठते।</p></div>
+    <div class="card rv"><div class="card__label">5</div><h4>अवशिष्ट</h4><p>पूर्व प्रसंग के बाद केवल नकारात्मक लक्षण बने रहना।</p></div>
+  </div>
+
+  <h3 class="sub">कारण — तीन स्तर</h3>
+  <div class="tw rv">
+    <table>
+      <thead><tr><th>स्तर</th><th>क्या सम्मिलित</th><th>प्रमाण</th></tr></thead>
+      <tbody>
+        <tr><td><strong>जैविक</strong></td><td>डोपामिन की अधिकता; मस्तिष्क की संरचनात्मक व क्रियात्मक भिन्नताएँ; आनुवंशिक संवेदनशीलता</td><td>एंटीसाइकोटिक डोपामिन अवरुद्ध कर लक्षण घटाते हैं; संबंधी जितना निकट, जोखिम उतना अधिक</td></tr>
+        <tr><td><strong>मनोवैज्ञानिक</strong></td><td>अशांत पारिवारिक संचार, गंभीर तनाव, असमायोजी चिंतन-प्रतिरूप</td><td>शत्रुतापूर्ण, अति-आलोचनात्मक (“उच्च व्यक्त संवेग”) परिवारों में पुनरावृत्ति अधिक</td></tr>
+        <tr><td><strong>सामाजिक-सांस्कृतिक</strong></td><td>प्रवास, नगरीय जीवन, सामाजिक अलगाव, गरीबी, कलंक</td><td>कुछ प्रवासी व नगरीय समूहों में अधिक दर; सहयोगी परिवार में परिणाम बेहतर</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout callout--blue rv"><div class="callout__t">याद रखने योग्य वाक्य</div><p>“द्वंद्व-तनाव दृष्टि: जैविक संवेदनशीलता तथा पर्यावरणीय तनाव मिलकर विकार उत्पन्न करते हैं — कोई अकेला पर्याप्त नहीं।”</p></div>
+</section>
+
+<section class="gal rv" id="g6">
+  <div class="gal__head"><span class="gal__num">कमरा 06</span><span class="gal__label">प्रारंभिक वर्षों का कमरा</span></div>
+  <h2>विकास, भोजन और नशा</h2>
+
+  <h3 class="sub">विकासात्मक विकार</h3>
+  <div class="grid g2">
+    <div class="card rv"><div class="card__label">1</div><h4>बौद्धिक न्यूनता</h4><p>बौद्धिक कार्यप्रणाली में कमी (IQ लगभग 70 या कम) <b>तथा</b> अनुकूली व्यवहार में कमी, जो विकास-काल में प्रकट हो। स्तर: हल्की (55–70), मध्यम (40–55), गंभीर (25–40), अति गंभीर (25 से कम)।</p></div>
+    <div class="card rv"><div class="card__label">2</div><h4>ऑटिज़्म स्पेक्ट्रम विकार</h4><p>सामाजिक संचार व अंतर्क्रिया में लगातार कमी, तथा प्रतिबंधित, दोहराव वाले व्यवहार व रुचियाँ; प्रायः असामान्य संवेदी प्रतिक्रियाएँ। यह <b>स्पेक्ट्रम</b> है — अभिव्यक्ति व्यापक रूप से भिन्न।</p></div>
+    <div class="card rv"><div class="card__label">3</div><h4>ADHD</h4><p>असावधानी और/या अतिक्रियाशीलता-आवेगशीलता का लगातार प्रतिरूप, 12 वर्ष से पहले आरंभ, जो विद्यालय, घर या सामाजिक कार्य में बाधा डाले।</p></div>
+    <div class="card rv"><div class="card__label">4</div><h4>विशिष्ट अधिगम विकार</h4><p>पढ़ने, लिखने या गणित में लगातार कठिनाई, पर्याप्त शिक्षण के बावजूद — जैसे डिस्लेक्सिया — जो कम बुद्धि या खराब विद्यालयी व्यवस्था से नहीं समझाई जा सकती।</p></div>
+  </div>
+
+  <h3 class="sub">भोजन व खाने के विकार</h3>
+  <div class="tw rv">
+    <table>
+      <thead><tr><th>विकार</th><th>मूल विशेषता</th><th>मुख्य संकेत</th></tr></thead>
+      <tbody>
+        <tr><td><strong>एनोरेक्सिया नर्वोसा</strong></td><td>भोजन को सीमित करना, वज़न बढ़ने का तीव्र भय, विकृत देह-छवि</td><td>शरीर का भार स्पष्ट रूप से कम</td></tr>
+        <tr><td><strong>बुलिमिया नर्वोसा</strong></td><td>बार-बार अति-भोजन, फिर क्षतिपूर्ति — वमन, रेचक, अत्यधिक व्यायाम</td><td>वज़न प्रायः सामान्य; लज्जा व गोपनीयता</td></tr>
+        <tr><td><strong>अति-भोजन विकार</strong></td><td>बार-बार अति-भोजन, परंतु क्षतिपूर्ति व्यवहार नहीं</td><td>कष्ट, प्रायः वज़न में वृद्धि</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="sub">मादक द्रव्य व अन्य विकार</h3>
+  <div class="grid g3">
+    <div class="card rv"><div class="card__label">मादक द्रव्य</div><h4>निर्भरता व वंचन</h4><p>हानि के बावजूद बार-बार प्रयोग, सहनशीलता, रोकने पर वंचन-लक्षण, तीव्र चाह व नियंत्रण का लोप। भारत में सामान्यतः शराब, तंबाकू, भाँग व अफीम-वर्ग।</p></div>
+    <div class="card rv"><div class="card__label">व्यवधानकारी</div><h4>आचरण व आवेग नियंत्रण</h4><p>दूसरों के अधिकारों का लगातार उल्लंघन (आचरण विकार), या आवेग रोक न पाना — विस्फोटक क्रोध, चोरी, आग लगाना।</p></div>
+    <div class="card rv"><div class="card__label">उत्सर्जन</div><h4>एन्यूरेसिस व एन्कोप्रेसिस</h4><p>नियंत्रण की अपेक्षित आयु के बाद भी बार-बार अनैच्छिक मूत्र या मल त्याग — किसी चिकित्सकीय कारण से नहीं।</p></div>
+  </div>
+</section>
+
+<section class="gal rv" id="g7">
+  <div class="gal__head"><span class="gal__num">कमरा 07</span><span class="gal__label">मनुष्य का कमरा</span></div>
+  <h2>कलंक, अधिकार और सहायता</h2>
+  <p class="lede">निदान एक विवरण है, पहचान नहीं। उसके बाद घर, विद्यालय व कार्यस्थल पर क्या होता है — वही परिणाम का बड़ा हिस्सा तय करता है।</p>
+
+  <div class="grid g2">
+    <div class="card card--accent rv"><div class="card__label">समस्या</div><h4>कलंक</h4><p>मानसिक विकार वाले लोग लेबल, अस्वीकृति, विवाह व नौकरी में भेदभाव तथा दोषारोपण (“यह सब तुम्हारे दिमाग़ में है”) सहते हैं। कलंक उपचार को वर्षों टाल देता और प्रायः विकार से भी बुरा होता है।</p></div>
+    <div class="card card--sage rv"><div class="card__label">उत्तर</div><h4>अधिकार व विधि</h4><p><b>मानसिक स्वास्थ्य देखभाल अधिनियम, 2017</b> हर व्यक्ति को सुलभ देखभाल, गरिमा, गोपनीयता व समुदाय में रहने का अधिकार देता है, तथा आत्महत्या के प्रयास को अपराध की श्रेणी से हटाकर देखभाल की आवश्यकता मानता है। <b>राष्ट्रीय मानसिक स्वास्थ्य कार्यक्रम</b> ज़िलों तक सेवाएँ पहुँचाता है।</p></div>
+  </div>
+  <div class="callout callout--sage rv"><div class="callout__t">भाषा महत्वपूर्ण है</div><p>“स्किज़ोफ्रेनिया से ग्रस्त व्यक्ति” कहिए, “स्किज़ोफ्रेनिक” नहीं; “नशा करने वाला व्यक्ति” कहिए, “नशेड़ी” नहीं। व्यक्ति-प्रथम भाषा कलंक घटाती है और उत्तरों में अपेक्षित मानी जाती है।</p></div>
+</section>
+
+<section class="gal rv" id="rev">
+  <div class="gal__head"><span class="gal__num">पुनरावृत्ति</span><span class="gal__label">फ़ाइल बंद करने से पहले</span></div>
+  <h2>बारह पंक्तियाँ जो पूरा अध्याय थामे रखती हैं</h2>
+  <ol class="rev">
+    <li>असामान्यता की कसौटियाँ — <b>विचलन, कष्ट, अक्रियाशीलता, संकट</b>; कोई एक पर्याप्त नहीं।</li>
+    <li>ऐतिहासिक दृष्टियाँ: <b>अलौकिक → जैविक → मनोवैज्ञानिक → जैव-मनो-सामाजिक</b>।</li>
+    <li>वर्गीकरण: <b>DSM-5</b> व <b>ICD</b>; उपयोगी, परंतु कलंक का जोखिम।</li>
+    <li><b>चिंता विकार</b>: सामान्यीकृत, विशिष्ट भय, सामाजिक भय, पैनिक, एगोराफोबिया, पृथक्करण चिंता।</li>
+    <li><b>OCD</b> = अनिवार्य चिंतन (विचार) + बाध्यता (क्रिया), जो चिंता घटाने के लिए की जाती है।</li>
+    <li><b>आघात-संबंधी</b>: PTSD, तीव्र तनाव, समायोजन विकार। <b>कायिक</b>: कायिक लक्षण, रोग-चिंता, रूपांतरण।</li>
+    <li><b>विघटन</b>: स्मृतिलोप, भ्रमण, पहचान विकार, वैयक्तिकता-लोप।</li>
+    <li><b>अवसाद</b> एक ध्रुव; <b>द्विध्रुवी</b> दोनों — उन्माद तथा अवसाद।</li>
+    <li><b>स्किज़ोफ्रेनिया</b>: सकारात्मक (भ्रम, मतिभ्रम, अव्यवस्थित वाणी) व नकारात्मक (अभिप्रेरणा-लोप, वाणी-लोप, सपाट भाव, आनंद-लोप) लक्षण।</li>
+    <li>कारण: <b>डोपामिन अधिकता, आनुवंशिक संवेदनशीलता, पारिवारिक तनाव, सामाजिक विपत्ति</b> — द्वंद्व-तनाव दृष्टि।</li>
+    <li><b>विकासात्मक</b>: बौद्धिक न्यूनता, ऑटिज़्म स्पेक्ट्रम, ADHD, विशिष्ट अधिगम विकार। <b>भोजन</b>: एनोरेक्सिया, बुलिमिया, अति-भोजन।</li>
+    <li><b>कलंक</b> देखभाल टालता है; <b>मानसिक स्वास्थ्य देखभाल अधिनियम, 2017</b> अधिकार व गरिमा की रक्षा करता है।</li>
+  </ol>
+
+  <h3 class="sub">हाशिये पर लिखने योग्य संकेत-शब्द</h3>
+  <div class="mn">
+    <div class="mn__x"><b>4 D</b>विचलन, कष्ट, अक्रियाशीलता, संकट</div>
+    <div class="mn__x"><b>सा-वि-सा-पै-ए-पृ</b>सामान्यीकृत, विशिष्ट, सामाजिक, पैनिक, एगोरा, पृथक्करण</div>
+    <div class="mn__x"><b>स्मृ-भ्र-पह-वै</b>स्मृतिलोप, भ्रमण, पहचान, वैयक्तिकता-लोप</div>
+    <div class="mn__x"><b>अ-वा-भा-आ</b>अभिप्रेरणा-लोप, वाणी-लोप, सपाट भाव, आनंद-लोप</div>
+  </div>
+
+  <h3 class="sub">अंकों के अनुसार उत्तर कैसे लिखें</h3>
+  <div class="tw">
+    <table>
+      <thead><tr><th>अंक</th><th>परीक्षक क्या चाहता है</th><th>उत्तर का ढाँचा</th></tr></thead>
+      <tbody>
+        <tr><td class="tnum">1</td><td>नाम या एक उदाहरण</td><td>एक पंक्ति।</td></tr>
+        <tr><td class="tnum">2</td><td>परिभाषा + उदाहरण</td><td>दो वाक्य।</td></tr>
+        <tr><td class="tnum">3</td><td>संकल्पना + लक्षण</td><td>परिभाषा, तीन लक्षण, एक उदाहरण।</td></tr>
+        <tr><td class="tnum">4</td><td>संकल्पना + प्रकार या कारण</td><td>परिभाषा, क्रमांकित प्रकार, प्रत्येक पर एक पंक्ति।</td></tr>
+        <tr><td class="tnum">6</td><td>पूर्ण प्रस्तुति</td><td>लक्षण → प्रकार → कारण → उपचार/मूल्यांकन।</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout callout--sage"><div class="callout__t">इस अध्याय से बार-बार पूछे जाने वाले पाँच प्रश्न</div>
+    <p>1. असामान्यता की कसौटियाँ समझाइए। 2. स्थिति में विकार पहचानिए और न्यायसंगत ठहराइए। 3. अनिवार्य चिंतन व बाध्यता में अंतर। 4. स्किज़ोफ्रेनिया के लक्षण समझाइए। 5. स्किज़ोफ्रेनिया के कारण क्या हैं?</p>
+  </div>
+</section>
+
+<footer>
+  <p><b>स्रोत।</b> ये नोट्स NCERT कक्षा 12 मनोविज्ञान पाठ्यपुस्तक के अध्याय 4 (<i>मनोवैज्ञानिक विकार</i>) पर आधारित हैं, जो CBSE, यूपी बोर्ड तथा ISC का साझा पाठ्यक्रम है।</p>
+  <p><b>कैसे पढ़ें।</b> एक कमरा पढ़िए, बंद कीजिए और बारह पुनरावृत्ति-पंक्तियाँ बोलकर दोहराइए। स्थिति-प्रश्न में पहले विकार का नाम लिखिए, फिर स्थिति से दो लक्षण जोड़कर न्यायसंगत ठहराइए।</p>
+</footer>
+
+</main>
+</div>
+
+<script>
+(function(){
+  var prog = document.getElementById('prog');
+  function onScroll(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    prog.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
+  }
+  addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  var items = document.querySelectorAll('.rv');
+  if ('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, {rootMargin:'0px 0px -8% 0px', threshold:0.08});
+    items.forEach(function(el){ io.observe(el); });
+  } else {
+    items.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  var links = Array.prototype.slice.call(document.querySelectorAll('#nav a'));
+  var sections = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  function active(){
+    var y = scrollY + 140, best = 0;
+    sections.forEach(function(s, i){ if (s && s.offsetTop <= y) best = i; });
+    links.forEach(function(a, i){ a.classList.toggle('active', i === best); });
+  }
+  addEventListener('scroll', active, {passive:true});
+  active();
+})();
+</script>
+</body>
+</html>

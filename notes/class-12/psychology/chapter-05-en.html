@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 5 · Therapeutic Approaches — Animated Notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f9f6;
+  --surface:#ffffff;
+  --surface-2:#eaf0ea;
+  --ink:#182420;
+  --ink-dim:#5d6b64;
+  --line:rgba(24,36,32,.10);
+  --line-strong:rgba(24,36,32,.20);
+  --forest:#12433c;
+  --forest-dim:rgba(18,67,60,.09);
+  --copper:#a4652a;
+  --copper-dim:rgba(164,101,42,.12);
+  --slate:#2c3e50;
+  --slate-dim:rgba(44,62,80,.09);
+  --wine:#7a2331;
+  --wine-dim:rgba(122,35,49,.10);
+  --serif:'Instrument Serif',Georgia,'Times New Roman',serif;
+  --sans:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,Consolas,monospace;
+  --shadow:0 1px 2px rgba(24,36,32,.05),0 8px 24px -12px rgba(24,36,32,.20);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);
+  font-size:16.5px;line-height:1.65;overflow-wrap:break-word;
+  background-image:
+    radial-gradient(ellipse 900px 520px at 6% -8%,rgba(18,67,60,.08),transparent 60%),
+    radial-gradient(ellipse 800px 500px at 96% 0%,rgba(164,101,42,.08),transparent 62%);
+  background-attachment:fixed;
+}
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--forest),var(--copper),var(--wine));z-index:200;transition:width .12s linear}
+.shell{display:grid;grid-template-columns:240px minmax(0,1fr);max-width:1240px;margin:0 auto}
+.side{position:sticky;top:0;height:100vh;padding:34px 16px 34px 24px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:18px}
+.side__brand{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-dim)}
+.side__title{font-family:var(--serif);font-size:21px;line-height:1.2;margin:0;font-weight:400}
+.side nav{display:flex;flex-direction:column;gap:2px;overflow:auto}
+.side nav a{font-size:13px;color:var(--ink-dim);text-decoration:none;padding:6px 9px;border-radius:6px;border-left:2px solid transparent;transition:background .15s,color .15s,border-color .15s}
+.side nav a:hover{background:var(--surface-2);color:var(--ink)}
+.side nav a.active{background:var(--forest-dim);color:var(--forest);border-left-color:var(--forest);font-weight:500}
+.side__foot{margin-top:auto;font-size:11.5px;color:var(--ink-dim);line-height:1.5}
+main{min-width:0;padding:0 40px 90px}
+@media(max-width:980px){
+  .shell{grid-template-columns:1fr}
+  .side{position:static;height:auto;border-right:none;border-bottom:1px solid var(--line);padding:18px 18px 10px}
+  .side nav{flex-direction:row;overflow-x:auto;gap:6px;padding-bottom:8px}
+  .side nav a{white-space:nowrap;border-left:none;border-bottom:2px solid transparent}
+  .side nav a.active{border-left:none;border-bottom-color:var(--forest)}
+  .side__foot{display:none}
+  main{padding:0 18px 70px}
+}
+.hero{padding:62px 0 38px;border-bottom:1px solid var(--line)}
+.kicker{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--copper);display:flex;align-items:center;gap:10px}
+.kicker::before{content:'';width:26px;height:1px;background:var(--copper)}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(38px,6vw,66px);line-height:1.03;letter-spacing:-.5px;margin:16px 0 10px}
+h1 em{font-style:italic;color:var(--forest)}
+.hero__sub{font-size:18px;color:var(--ink-dim);max-width:56ch;margin:0 0 22px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;padding:4px 9px;border-radius:4px;background:var(--surface);border:1px solid var(--line-strong);color:var(--ink-dim)}
+.chip--hot{background:var(--copper-dim);border-color:rgba(164,101,42,.3);color:var(--copper)}
+.scroll-cue{margin-top:32px;font-family:var(--mono);font-size:10.5px;color:var(--ink-dim);letter-spacing:.14em;text-transform:uppercase;display:flex;align-items:center;gap:8px}
+.scroll-cue span{display:inline-block;animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+.story{margin:44px 0;padding:26px 28px;background:linear-gradient(180deg,#ffffff,#eef4ee);border:1px solid rgba(18,67,60,.16);border-radius:14px;box-shadow:var(--shadow)}
+.story__label{font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--forest);margin-bottom:14px}
+.story h3{font-family:var(--serif);font-size:26px;font-weight:400;margin:0 0 12px}
+.beat{display:grid;grid-template-columns:38px minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px dashed rgba(18,67,60,.18)}
+.beat:first-of-type{border-top:none}
+.beat__n{font-family:var(--mono);font-size:11px;color:var(--forest);padding-top:3px}
+.beat p{margin:0;font-size:15.5px}
+.beat q{font-family:var(--serif);font-style:italic;font-size:18px;color:var(--wine);quotes:'“' '”'}
+section.gal{padding:52px 0 10px;border-bottom:1px solid var(--line)}
+section.gal:last-of-type{border-bottom:none}
+.gal__head{display:flex;align-items:baseline;gap:14px;margin-bottom:6px;flex-wrap:wrap}
+.gal__num{font-family:var(--mono);font-size:11px;color:var(--surface);background:var(--ink);padding:3px 7px;border-radius:3px;letter-spacing:.1em}
+.gal__label{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--copper)}
+h2{font-family:var(--serif);font-weight:400;font-size:clamp(28px,3.6vw,40px);line-height:1.1;margin:8px 0 14px;letter-spacing:-.3px}
+.lede{font-size:17.5px;color:var(--ink-dim);max-width:66ch;margin:0 0 26px}
+h3.sub{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-dim);margin:34px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(208px,1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 20px;min-width:0}
+.card--accent{border-left:3px solid var(--wine)}
+.card--sage{border-left:3px solid var(--forest)}
+.card--blue{border-left:3px solid var(--slate)}
+.card--amber{border-left:3px solid var(--copper)}
+.card__label{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-dim);margin-bottom:8px;display:flex;align-items:center;gap:7px}
+.card__label::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}
+.card h4{margin:0 0 8px;font-size:16.5px;font-weight:700;line-height:1.3}
+.card p{margin:0 0 8px;font-size:14.5px;color:var(--ink-dim)}
+.card p:last-child{margin-bottom:0}
+.card ul{margin:6px 0 0;padding-left:18px;font-size:14.5px;color:var(--ink-dim)}
+.card li{margin-bottom:5px}
+.card strong{color:var(--ink)}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface);margin:18px 0}
+table{width:100%;border-collapse:collapse;font-size:14px}
+thead th{background:var(--surface-2);font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-dim);text-align:left;padding:10px 14px;border-bottom:1px solid var(--line-strong);white-space:nowrap}
+td{padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:nth-child(even){background:rgba(24,36,32,.022)}
+td strong{color:var(--ink)}
+.tnum{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+details.th{border:1px solid var(--line);border-radius:10px;background:var(--surface);margin-bottom:10px;overflow:hidden}
+details.th summary{list-style:none;cursor:pointer;padding:15px 18px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;transition:background .15s}
+details.th summary::-webkit-details-marker{display:none}
+details.th summary:hover{background:var(--surface-2)}
+details.th .th__n{font-family:var(--mono);font-size:11px;color:var(--wine);background:var(--wine-dim);padding:3px 7px;border-radius:3px}
+details.th .th__t{font-weight:700;font-size:15.5px}
+details.th .th__t small{display:block;font-weight:400;font-size:12.5px;color:var(--ink-dim);margin-top:2px}
+details.th .th__x{font-family:var(--mono);font-size:14px;color:var(--ink-dim);transition:transform .2s}
+details.th[open] .th__x{transform:rotate(45deg)}
+details.th .th__b{padding:0 18px 18px;font-size:14.5px;color:var(--ink-dim);border-top:1px solid var(--line)}
+details.th .th__b p{margin:12px 0 0}
+details.th .th__b ul{margin:8px 0 0;padding-left:18px}
+details.th .th__b li{margin-bottom:5px}
+.exam{margin-top:12px;font-size:13px;padding:9px 12px;border-radius:7px;background:var(--copper-dim);color:#5a3a10;border-left:2px solid var(--copper)}
+/* ABC model */
+.abc{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:18px 0}
+.abc__b{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;position:relative;min-width:0}
+.abc__k{font-family:var(--mono);font-size:22px;color:var(--copper);line-height:1;margin-bottom:6px}
+.abc__t{font-weight:700;font-size:14.5px;margin-bottom:4px}
+.abc__p{font-size:13.5px;color:var(--ink-dim);margin:0}
+/* steps */
+.steps{counter-reset:s;list-style:none;padding:0;margin:18px 0}
+.steps li{counter-increment:s;position:relative;padding:10px 0 10px 42px;border-bottom:1px solid var(--line);font-size:14.5px;color:var(--ink-dim)}
+.steps li:last-child{border-bottom:none}
+.steps li::before{content:counter(s);position:absolute;left:0;top:9px;width:24px;height:24px;border-radius:50%;background:var(--forest-dim);color:var(--forest);font-family:var(--mono);font-size:12px;display:flex;align-items:center;justify-content:center}
+.steps strong{color:var(--ink)}
+.tl{position:relative;margin:24px 0 8px;padding-left:26px}
+.tl::before{content:'';position:absolute;left:7px;top:6px;bottom:6px;width:1px;background:var(--line-strong)}
+.tl__i{position:relative;padding:0 0 20px}
+.tl__i::before{content:'';position:absolute;left:-24px;top:7px;width:9px;height:9px;border-radius:50%;background:var(--bg);border:2px solid var(--copper)}
+.tl__d{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--copper);margin-bottom:3px}
+.tl__t{font-weight:700;font-size:15px;margin-bottom:3px}
+.tl__p{font-size:14.5px;color:var(--ink-dim);margin:0}
+.callout{border-left:3px solid var(--copper);background:var(--copper-dim);border-radius:0 8px 8px 0;padding:14px 18px;margin:20px 0;font-size:14.5px}
+.callout--sage{border-color:var(--forest);background:var(--forest-dim)}
+.callout--blue{border-color:var(--slate);background:var(--slate-dim)}
+.callout__t{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:6px;font-weight:600}
+.callout p{margin:0 0 6px}
+.callout p:last-child{margin:0}
+.mn{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.mn__x{background:var(--surface);border:1px solid var(--line-strong);border-radius:8px;padding:10px 14px;font-size:14px;flex:1 1 150px;min-width:0}
+.mn__x b{display:block;font-family:var(--mono);font-size:16px;color:var(--wine);letter-spacing:.06em;margin-bottom:2px}
+.rev{counter-reset:r;list-style:none;padding:0;margin:18px 0}
+.rev li{counter-increment:r;position:relative;padding:10px 0 10px 44px;border-bottom:1px solid var(--line);font-size:15px}
+.rev li:last-child{border-bottom:none}
+.rev li::before{content:counter(r,decimal-leading-zero);position:absolute;left:0;top:10px;font-family:var(--mono);font-size:11px;color:var(--wine);background:var(--wine-dim);padding:2px 6px;border-radius:3px}
+.rv{opacity:0;transform:translateY(16px);transition:opacity .6s cubic-bezier(.2,.7,.2,1),transform .6s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .rv{opacity:1;transform:none}
+}
+footer{padding:40px 0 0;font-size:13px;color:var(--ink-dim);border-top:1px solid var(--line);margin-top:20px}
+footer p{margin:0 0 8px}
+footer b{color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="progress" id="prog"></div>
+
+<div class="shell">
+<aside class="side">
+  <div>
+    <div class="side__brand">Class 12 · Psychology</div>
+    <h2 class="side__title">Chapter 5<br>Therapeutic<br>Approaches</h2>
+  </div>
+  <nav id="nav">
+    <a href="#story">The story</a>
+    <a href="#g1">1 · What is psychotherapy?</a>
+    <a href="#g2">2 · Psychodynamic</a>
+    <a href="#g3">3 · Behaviour therapy</a>
+    <a href="#g4">4 · Cognitive therapy</a>
+    <a href="#g5">5 · Humanistic-existential</a>
+    <a href="#g6">6 · Biomedical &amp; rehabilitation</a>
+    <a href="#g7">7 · Alternatives &amp; ethics</a>
+    <a href="#rev">Revision &amp; tips</a>
+  </nav>
+  <div class="side__foot">NCERT Class XII · Psychology (037)<br>Notes written for board answers</div>
+</aside>
+
+<main>
+
+<header class="hero">
+  <div class="kicker">Chapter 05 · Animated notes</div>
+  <h1>How a mind<br><em>is helped to heal</em></h1>
+  <p class="hero__sub">A story-led walk through <b>Therapeutic Approaches</b> — what psychotherapy is, the five families of treatment, the techniques inside each, and the ethics that protect the person who comes for help.</p>
+  <div class="chips">
+    <span class="chip chip--hot">Board weightage ≈ 8–10 marks</span>
+    <span class="chip">5 approaches</span>
+    <span class="chip">CBT &amp; REBT</span>
+    <span class="chip">Biomedical</span>
+    <span class="chip">Ethics</span>
+  </div>
+  <div class="scroll-cue"><span>↓</span> scroll to begin</div>
+</header>
+
+<section class="story rv" id="story">
+  <div class="story__label">The story that holds this chapter together</div>
+  <h3>Reena and the knot in her chest</h3>
+  <div class="beat"><div class="beat__n">01</div><p>Every night Reena checks the door lock eleven times. If she stops at nine, something terrible will happen — she is sure of it. She knows it is silly. She cannot stop. <q>Can anyone fix this?</q> she asks.</p></div>
+  <div class="beat"><div class="beat__n">02</div><p>The therapist does not say “think positive”. She opens a studio with seven rooms and says: <q>There are five different ways to work on the same knot. We will find the one that fits you.</q></p></div>
+  <div class="beat"><div class="beat__n">03</div><p>By the end Reena knows what every approach does — one looks at the past, one at behaviour, one at thoughts, one at the whole person, one at the brain's chemistry — and why the therapist's ethics matter as much as her technique.</p></div>
+</section>
+
+<section class="gal rv" id="g1">
+  <div class="gal__head"><span class="gal__num">ROOM 01</span><span class="gal__label">The first session</span></div>
+  <h2>What psychotherapy is — and is not</h2>
+  <p class="lede">Psychotherapy is a <b>voluntary, contractual relationship</b> between a trained professional and a client, in which psychological principles are used to help the client understand himself and change his thoughts, feelings and behaviour.</p>
+
+  <div class="grid g2">
+    <div class="card card--sage rv"><div class="card__label">It is</div><h4>Five characteristics</h4>
+      <ul>
+        <li><b>Verbal interaction</b> — it works through talking and relating</li>
+        <li><b>A relationship</b> — a warm, confiding, confidential bond</li>
+        <li><b>Theory-based</b> — each approach follows a model of how disorders work</li>
+        <li><b>By a trained professional</b> — not advice from a well-wisher</li>
+        <li><b>Aimed at change</b> — relief of distress and personal growth</li>
+      </ul>
+    </div>
+    <div class="card card--accent rv"><div class="card__label">It is not</div><h4>Common confusions</h4>
+      <p>It is not <b>advice-giving</b>, not <b>medicine</b>, not <b>hypnosis</b>, not a <b>religious ritual</b>. The client is not a passive patient: he participates, decides goals and can end the relationship. A counsellor may help with everyday problems; psychotherapy treats psychological disorders.</p>
+    </div>
+  </div>
+
+  <h3 class="sub">The five approaches at a glance</h3>
+  <div class="tw rv">
+    <table>
+      <thead><tr><th>Approach</th><th>Core assumption</th><th>Main techniques</th><th>Best suited to</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Psychodynamic</strong></td><td>Unconscious conflicts from the past drive present behaviour</td><td>Free association, dream analysis, transference, interpretation</td><td>Long-standing patterns, anxiety, relationship difficulties</td></tr>
+        <tr><td><strong>Behaviour</strong></td><td>Maladaptive behaviour is learned and can be unlearned</td><td>Systematic desensitisation, aversive conditioning, token economy, modelling</td><td>Phobias, OCD, addictions, skills deficits</td></tr>
+        <tr><td><strong>Cognitive</strong></td><td>Faulty thinking produces emotional disturbance</td><td>Identifying schemas, negative automatic thoughts, REBT disputation</td><td>Depression, anxiety, irrational beliefs</td></tr>
+        <tr><td><strong>Humanistic-existential</strong></td><td>People grow when accepted and free; meaning matters</td><td>Client-centred listening, unconditional positive regard, Gestalt, logotherapy</td><td>Low self-worth, identity issues, grief</td></tr>
+        <tr><td><strong>Biomedical</strong></td><td>Disorder has a biological basis</td><td>Drugs, ECT, psychosurgery</td><td>Severe disorders, psychosis, bipolar</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="gal rv" id="g2">
+  <div class="gal__head"><span class="gal__num">ROOM 02</span><span class="gal__label">The past room</span></div>
+  <h2>Psychodynamic therapy — digging under the surface</h2>
+  <p class="lede">Freud's method assumes that symptoms are produced by unconscious conflicts, usually rooted in early relationships. Therapy brings the conflict into awareness so that the ego can deal with it.</p>
+
+  <div class="grid g2">
+    <div class="card card--blue rv"><div class="card__label">Technique 1</div><h4>Free association</h4><p>The client says whatever comes to mind without censoring, editing or judging. Material that the conscious mind would suppress slips out — and the therapist notices where the flow stops.</p></div>
+    <div class="card card--blue rv"><div class="card__label">Technique 2</div><h4>Dream analysis</h4><p>Dreams are the “royal road to the unconscious”. The <b>manifest content</b> is the story as remembered; the <b>latent content</b> is the hidden wish. Interpretation decodes symbols and condensation.</p></div>
+    <div class="card card--blue rv"><div class="card__label">Technique 3</div><h4>Transference</h4><p>The client begins to react to the therapist as he once reacted to a parent — love, anger, dependence. The therapist uses this re-living as material: the past is happening in the room.</p></div>
+    <div class="card card--blue rv"><div class="card__label">Technique 4</div><h4>Resistance and interpretation</h4><p><b>Resistance</b> is the client's avoidance — silence, lateness, forgetting — protecting the conflict. The therapist <b>interprets</b> it, and through repeated <b>working through</b> the insight becomes change.</p></div>
+  </div>
+  <div class="callout callout--blue rv"><div class="callout__t">Exam note</div><p>Psychodynamic therapy is <b>long, expensive and hard to test</b>; brief forms now exist. Its lasting contribution: the idea that childhood and unconscious processes matter.</p></div>
+</section>
+
+<section class="gal rv" id="g3">
+  <div class="gal__head"><span class="gal__num">ROOM 03</span><span class="gal__label">The practice room</span></div>
+  <h2>Behaviour therapy — change the response, not the story</h2>
+  <p class="lede">If a fear was learned, it can be unlearned. Behaviour therapy works on observable behaviour and its consequences, using the same conditioning principles that created the problem.</p>
+
+  <details class="th rv"><summary><span class="th__n">01</span><span class="th__t">Systematic desensitisation <small>Wolpe · for phobias</small></span><span class="th__x">+</span></summary>
+    <div class="th__b">
+      <p>Based on <b>reciprocal inhibition</b>: you cannot feel relaxed and frightened at the same time, so relaxation is paired with the feared stimulus.</p>
+      <ol class="steps">
+        <li><strong>Relaxation training</strong> — progressive muscle relaxation until the client can relax on cue.</li>
+        <li><strong>Build an anxiety hierarchy</strong> — feared situations ranked from mild to severe, e.g. seeing a dog at a distance → touching a dog.</li>
+        <li><strong>Gradual pairing</strong> — the client relaxes while imagining (or facing) the weakest item, then moves up only when fear has fallen.</li>
+        <li><strong>Generalisation</strong> — practice in real life until the fear no longer controls behaviour.</li>
+      </ol>
+      <div class="exam">A favourite 3–4 mark question: “Explain the steps of systematic desensitisation with an example.”</div>
+    </div>
+  </details>
+
+  <details class="th rv"><summary><span class="th__n">02</span><span class="th__t">Aversive conditioning <small>for unwanted attractions</small></span><span class="th__x">+</span></summary>
+    <div class="th__b">
+      <p>An unpleasant stimulus is paired with the undesirable behaviour so that the behaviour itself becomes aversive — for example a mild nausea-inducing drug paired with alcohol, or an unpleasant image paired with a fetish object.</p>
+      <p><b>Limitation:</b> the change is often situation-specific and may not last outside the clinic; ethically it is used only with consent and where other methods have failed.</p>
+    </div>
+  </details>
+
+  <details class="th rv"><summary><span class="th__n">03</span><span class="th__t">Token economy <small>operant conditioning</small></span><span class="th__x">+</span></summary>
+    <div class="th__b">
+      <p>Desired behaviours earn <b>tokens</b> that can be exchanged for privileges. Used in hospitals, special schools and rehabilitation units to build self-care, punctuality and cooperation.</p>
+      <p><b>Strength:</b> clear, immediate, works with people who cannot verbalise insight. <b>Weakness:</b> behaviour may stop when tokens stop — so the plan must shift to natural social rewards.</p>
+    </div>
+  </details>
+
+  <details class="th rv"><summary><span class="th__n">04</span><span class="th__t">Modelling and social skills training</span><span class="th__x">+</span></summary>
+    <div class="th__b">
+      <p>The therapist (or a peer) demonstrates the target behaviour; the client imitates, rehearses and receives feedback. Used for social anxiety, assertiveness, interview skills and for children with deficits.</p>
+      <p><b>Related:</b> <b>assertiveness training</b> — learning to refuse, request and express feelings without aggression; and <b>exposure</b> — facing the feared situation without escape so that the fear extinguishes.</p>
+    </div>
+  </details>
+
+  <div class="callout callout--sage rv"><div class="callout__t">Why behaviour therapy is popular</div><p>It is <b>brief, structured, measurable</b> and its effects are visible. Its limitation: it changes behaviour without necessarily changing the meaning the person gives to it — which is why CBT combines the two.</p></div>
+</section>
+
+<section class="gal rv" id="g4">
+  <div class="gal__head"><span class="gal__num">ROOM 04</span><span class="gal__label">The thinking room</span></div>
+  <h2>Cognitive therapy — change the thought, change the feeling</h2>
+  <p class="lede">Depression and anxiety are maintained by <b>distorted thinking</b>, not only by events. Cognitive therapy makes the thinking visible and then tests it.</p>
+
+  <div class="grid g2">
+    <div class="card card--amber rv"><div class="card__label">Beck</div><h4>Cognitive therapy</h4>
+      <ul>
+        <li><b>Core schemas</b> — deep beliefs formed early (“I am unlovable”), which filter all experience.</li>
+        <li><b>Negative automatic thoughts</b> — the quick, unbidden thoughts in a situation (“she didn't reply — she hates me”).</li>
+        <li><b>Cognitive distortions</b> — all-or-nothing thinking, catastrophising, over-generalisation, personalisation, mind-reading.</li>
+      </ul>
+      <p><b>Method:</b> identify the thought, examine the evidence for and against it, and replace it with a balanced alternative — then test the new belief behaviourally.</p>
+    </div>
+    <div class="card card--accent rv"><div class="card__label">Ellis</div><h4>Rational emotive therapy</h4>
+      <p>Ellis argued that it is not the event but the <b>belief</b> about it that disturbs us. His ABC model:</p>
+      <div class="abc">
+        <div class="abc__b"><div class="abc__k">A</div><div class="abc__t">Activating event</div><p class="abc__p">The exam result</p></div>
+        <div class="abc__b"><div class="abc__k">B</div><div class="abc__t">Belief</div><p class="abc__p">“I must top or I am worthless”</p></div>
+        <div class="abc__b"><div class="abc__k">C</div><div class="abc__t">Consequence</div><p class="abc__p">Anxiety, shame, withdrawal</p></div>
+      </div>
+      <p><b>D</b>isputation — the therapist challenges the “must”, “should” and “always”, and the client adopts a rational belief (“I want to do well, but my worth is not one exam”).</p>
+    </div>
+  </div>
+  <div class="callout rv"><div class="callout__t">CBT — the combination</div><p><b>Cognitive-behaviour therapy</b> pairs thought restructuring with behavioural tasks (exposure, activity scheduling, homework). It is the most researched treatment for anxiety and depression, and is now delivered in groups, online and in school programmes.</p></div>
+</section>
+
+<section class="gal rv" id="g5">
+  <div class="gal__head"><span class="gal__num">ROOM 05</span><span class="gal__label">The person room</span></div>
+  <h2>Humanistic and existential therapies</h2>
+  <p class="lede">Here the therapist does not interpret or instruct. The assumption is that a person grows when he is accepted, understood and free to choose.</p>
+
+  <div class="grid g3">
+    <div class="card card--sage rv"><div class="card__label">Rogers</div><h4>Client-centred therapy</h4>
+      <p>The client, not the therapist, is the expert on himself. Three conditions do the work:</p>
+      <ul>
+        <li><b>Unconditional positive regard</b> — acceptance without conditions or judgement</li>
+        <li><b>Empathy</b> — sensing the client's world as if from inside</li>
+        <li><b>Genuineness</b> — the therapist is real, not a role</li>
+      </ul>
+      <p>Therapist skills: <b>active listening</b>, reflecting feelings, paraphrasing. The goal: a fully functioning person, with a smaller gap between real and ideal self.</p>
+    </div>
+    <div class="card card--blue rv"><div class="card__label">Perls</div><h4>Gestalt therapy</h4>
+      <p>Focus on <b>here and now</b> experience rather than past explanations. The client is encouraged to own feelings, act out conflicts, speak to an empty chair, and integrate the parts of himself he disowns.</p>
+    </div>
+    <div class="card card--amber rv"><div class="card__label">Frankl</div><h4>Logotherapy</h4>
+      <p>Meaning is the central human need. Even suffering becomes bearable when it has meaning. The therapist helps the client find purpose in work, love and the attitude taken towards unavoidable pain.</p>
+    </div>
+  </div>
+  <div class="callout callout--sage rv"><div class="callout__t">Evaluation</div><p>Humanistic therapy is warm and respectful and improves self-acceptance, but it is <b>hard to measure</b> and slow for severe disorders, where structured or biomedical treatment is needed first.</p></div>
+</section>
+
+<section class="gal rv" id="g6">
+  <div class="gal__head"><span class="gal__num">ROOM 06</span><span class="gal__label">The medicine room</span></div>
+  <h2>Biomedical therapy and rehabilitation</h2>
+  <p class="lede">When the disturbance is severe, the body itself must be treated. Drugs act on neurotransmitters; other methods act on the brain or on daily functioning.</p>
+
+  <div class="tw rv">
+    <table>
+      <thead><tr><th>Drug group</th><th>Used for</th><th>How it works</th><th>Common caution</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Antipsychotics</strong></td><td>Schizophrenia, psychosis</td><td>Block dopamine receptors, reducing delusions and hallucinations</td><td>Movement side-effects; negative symptoms respond less</td></tr>
+        <tr><td><strong>Antidepressants</strong></td><td>Depression, some anxiety disorders</td><td>Raise availability of serotonin and noradrenaline at synapses</td><td>Take 2–4 weeks to act; must not be stopped abruptly</td></tr>
+        <tr><td><strong>Mood stabilisers</strong></td><td>Bipolar disorder</td><td>Prevent the swing into mania or depression</td><td>Blood monitoring needed for lithium</td></tr>
+        <tr><td><strong>Anxiolytics</strong></td><td>Acute anxiety, panic</td><td>Depress central nervous system activity</td><td>Dependence and drowsiness with long use</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="grid g2">
+    <div class="card rv"><div class="card__label">Other methods</div><h4>ECT and psychosurgery</h4>
+      <p><b>Electroconvulsive therapy</b> — a controlled seizure induced under anaesthesia, used for severe depression that has not responded to drugs, and in acute risk of suicide. It is not a punishment and is given with consent.</p>
+      <p><b>Psychosurgery</b> — very rarely, precise destruction of brain tissue for otherwise untreatable severe disorder. It is irreversible, so it is the last resort.</p>
+    </div>
+    <div class="card card--sage rv"><div class="card__label">After treatment</div><h4>Rehabilitation</h4>
+      <ul>
+        <li><b>Occupational therapy</b> — relearning daily living and work tasks</li>
+        <li><b>Cognitive retraining</b> — rebuilding attention, memory and problem solving</li>
+        <li><b>Vocational training</b> — a trade, a job, an income</li>
+        <li><b>Half-way homes and day-care centres</b> — a bridge between hospital and family</li>
+        <li><b>Family support and self-help groups</b> — reducing relapse and isolation</li>
+      </ul>
+    </div>
+  </div>
+  <div class="callout callout--blue rv"><div class="callout__t">The best answer</div><p>Drugs reduce symptoms but do not teach skills; psychotherapy teaches skills but works slowly in severe states. In practice, <b>combined treatment</b> — medicine plus therapy plus rehabilitation plus family — gives the best outcome.</p></div>
+</section>
+
+<section class="gal rv" id="g7">
+  <div class="gal__head"><span class="gal__num">ROOM 07</span><span class="gal__label">The ethics room</span></div>
+  <h2>Alternative therapies and the ethics of care</h2>
+
+  <h3 class="sub">Alternative and complementary methods</h3>
+  <div class="grid g3">
+    <div class="card rv"><div class="card__label">1</div><h4>Yoga and pranayama</h4><p>Postures, breath control and relaxation; reduce arousal and improve mood and attention. Widely used in India alongside medical care.</p></div>
+    <div class="card rv"><div class="card__label">2</div><h4>Meditation and mindfulness</h4><p>Training attention to the present moment; shown to reduce anxiety and rumination and to support relapse prevention in depression.</p></div>
+    <div class="card rv"><div class="card__label">3</div><h4>Relaxation and visualisation</h4><p>Progressive relaxation, guided imagery, biofeedback — used for stress, pain and performance anxiety.</p></div>
+  </div>
+  <p class="lede" style="margin-top:14px">They are <b>complementary</b>, not a replacement: they support recovery but do not cure psychosis or severe depression on their own. And they must be chosen with the same care as any treatment.</p>
+
+  <h3 class="sub">Six ethical standards</h3>
+  <div class="grid g2">
+    <div class="card card--accent rv"><div class="card__label">1</div><h4>Informed consent</h4><p>The client knows the nature, risks and alternatives of treatment and agrees freely — and may withdraw at any time.</p></div>
+    <div class="card card--accent rv"><div class="card__label">2</div><h4>Confidentiality</h4><p>What is shared stays private, with narrow legal exceptions (risk to life). Records are kept securely.</p></div>
+    <div class="card card--accent rv"><div class="card__label">3</div><h4>Competence</h4><p>The therapist works only within his training and refers on when the case exceeds it.</p></div>
+    <div class="card card--accent rv"><div class="card__label">4</div><h4>Boundaries and dual relationships</h4><p>No exploitation, no sexual relationship, no treating a friend or relative where objectivity would fail.</p></div>
+    <div class="card card--accent rv"><div class="card__label">5</div><h4>Client's autonomy</h4><p>The client's goals, values and choices are respected — therapy is not persuasion.</p></div>
+    <div class="card card--accent rv"><div class="card__label">6</div><h4>Records and referral</h4><p>Accurate records, honest limits of what therapy can offer, and a clear referral when another professional is needed.</p></div>
+  </div>
+
+  <h3 class="sub">What actually helps, beyond technique</h3>
+  <div class="tl rv">
+    <div class="tl__i"><div class="tl__d">Factor 1</div><div class="tl__t">The therapeutic alliance</div><p class="tl__p">A warm, trusting, collaborative bond between client and therapist predicts outcome across all approaches — often more than the specific technique.</p></div>
+    <div class="tl__i"><div class="tl__d">Factor 2</div><div class="tl__t">Catharsis and insight</div><p class="tl__p">Releasing bottled feeling and understanding one's pattern both relieve distress.</p></div>
+    <div class="tl__i"><div class="tl__d">Factor 3</div><div class="tl__t">Client factors</div><p class="tl__p">Motivation, hope, support at home and readiness to change shape the result.</p></div>
+    <div class="tl__i"><div class="tl__d">Factor 4</div><div class="tl__t">Therapist factors</div><p class="tl__p">Skill, warmth, credibility and the ability to listen without judging.</p></div>
+  </div>
+</section>
+
+<section class="gal rv" id="rev">
+  <div class="gal__head"><span class="gal__num">REVISION</span><span class="gal__label">Before you close the studio</span></div>
+  <h2>Twelve lines that hold the chapter</h2>
+  <ol class="rev">
+    <li><b>Psychotherapy</b> = voluntary, contractual relationship between a trained professional and a client, using psychological principles to relieve distress and promote growth.</li>
+    <li>It is <b>verbal, relational, theory-based, professional and aimed at change</b> — not advice or medicine.</li>
+    <li>Five approaches: <b>psychodynamic, behaviour, cognitive, humanistic-existential, biomedical</b>.</li>
+    <li><b>Psychodynamic</b>: free association, dream analysis, transference, resistance, interpretation.</li>
+    <li><b>Systematic desensitisation</b>: relaxation → hierarchy → gradual pairing → generalisation.</li>
+    <li>Other behaviour methods: <b>aversive conditioning, token economy, modelling, social skills training</b>.</li>
+    <li><b>Beck</b>: core schemas, negative automatic thoughts, cognitive distortions. <b>Ellis</b>: ABC — Activating event, Belief, Consequence, plus Disputation.</li>
+    <li><b>Rogers</b>: unconditional positive regard, empathy, genuineness, active listening. <b>Perls</b>: Gestalt, here and now. <b>Frankl</b>: logotherapy, meaning.</li>
+    <li><b>Biomedical</b>: antipsychotics, antidepressants, mood stabilisers, anxiolytics, ECT, psychosurgery.</li>
+    <li><b>Rehabilitation</b>: occupational therapy, cognitive retraining, vocational training, half-way homes, family support.</li>
+    <li><b>Alternative</b> methods — yoga, meditation, relaxation — are complementary, not a substitute.</li>
+    <li><b>Ethics</b>: informed consent, confidentiality, competence, boundaries, autonomy, records and referral.</li>
+  </ol>
+
+  <h3 class="sub">Mnemonics you can write in the margin</h3>
+  <div class="mn">
+    <div class="mn__x"><b>P-B-C-H-B</b>Psychodynamic, Behaviour, Cognitive, Humanistic, Biomedical</div>
+    <div class="mn__x"><b>R-H-P-G</b>Relaxation, Hierarchy, Pairing, Generalisation</div>
+    <div class="mn__x"><b>ABC-D</b>Activating event, Belief, Consequence, Disputation (Ellis)</div>
+    <div class="mn__x"><b>U-E-G</b>Unconditional regard, Empathy, Genuineness (Rogers)</div>
+  </div>
+
+  <h3 class="sub">How to answer, by marks</h3>
+  <div class="tw">
+    <table>
+      <thead><tr><th>Marks</th><th>What the examiner wants</th><th>Shape of the answer</th></tr></thead>
+      <tbody>
+        <tr><td class="tnum">1</td><td>Name or technique</td><td>One line.</td></tr>
+        <tr><td class="tnum">2</td><td>Definition + example</td><td>Two sentences.</td></tr>
+        <tr><td class="tnum">3</td><td>Concept + technique explained</td><td>Name, two or three steps, one example.</td></tr>
+        <tr><td class="tnum">4</td><td>Technique + procedure</td><td>Numbered steps and a case link.</td></tr>
+        <tr><td class="tnum">6</td><td>Full treatment</td><td>Assumption → techniques → example → evaluation.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout callout--sage"><div class="callout__t">The five questions this chapter keeps asking</div>
+    <p>1. What is psychotherapy and what are its characteristics? 2. Explain systematic desensitisation. 3. Explain REBT with the ABC model. 4. Explain Rogers' client-centred therapy. 5. Explain any three ethical standards.</p>
+  </div>
+</section>
+
+<footer>
+  <p><b>Source.</b> Notes follow the NCERT Class XII Psychology textbook, Chapter 5 (<i>Therapeutic Approaches</i>), the common syllabus for CBSE, UP Board and ISC.</p>
+  <p><b>How to use.</b> Read one room, close it, and say the twelve revision lines aloud. For case questions, name the approach, describe the technique in steps, then justify why it fits this client.</p>
+</footer>
+
+</main>
+</div>
+
+<script>
+(function(){
+  var prog = document.getElementById('prog');
+  function onScroll(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    prog.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
+  }
+  addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  var items = document.querySelectorAll('.rv');
+  if ('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, {rootMargin:'0px 0px -8% 0px', threshold:0.08});
+    items.forEach(function(el){ io.observe(el); });
+  } else {
+    items.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  var links = Array.prototype.slice.call(document.querySelectorAll('#nav a'));
+  var sections = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  function active(){
+    var y = scrollY + 140, best = 0;
+    sections.forEach(function(s, i){ if (s && s.offsetTop <= y) best = i; });
+    links.forEach(function(a, i){ a.classList.toggle('active', i === best); });
+  }
+  addEventListener('scroll', active, {passive:true});
+  active();
+})();
+</script>
+</body>
+</html>

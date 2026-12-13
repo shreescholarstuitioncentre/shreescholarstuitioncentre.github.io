@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="hi" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>अध्याय 5 · चिकित्सा उपागम — एनिमेटेड नोट्स</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@400;600;700&family=Noto+Sans+Devanagari:wght@300;400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fdf7ef;
+  --surface:#ffffff;
+  --surface-2:#f3e9da;
+  --ink:#241a1c;
+  --ink-dim:#6b5f5c;
+  --line:rgba(36,26,28,.10);
+  --line-strong:rgba(36,26,28,.20);
+  --maroon:#5b1f2a;
+  --maroon-dim:rgba(91,31,42,.09);
+  --mustard:#b08924;
+  --mustard-dim:rgba(176,137,36,.14);
+  --teal:#1d5f5a;
+  --teal-dim:rgba(29,95,90,.10);
+  --slate:#2f3e4e;
+  --slate-dim:rgba(47,62,78,.09);
+  --serif:'Noto Serif Devanagari',Georgia,serif;
+  --sans:'Noto Sans Devanagari',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,Consolas,monospace;
+  --shadow:0 1px 2px rgba(36,26,28,.05),0 8px 26px -14px rgba(36,26,28,.22);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);
+  font-size:16.5px;line-height:1.85;overflow-wrap:break-word;
+  background-image:
+    radial-gradient(ellipse 900px 520px at 8% -8%,rgba(91,31,42,.08),transparent 62%),
+    radial-gradient(ellipse 820px 520px at 96% 2%,rgba(176,137,36,.11),transparent 64%);
+  background-attachment:fixed;
+}
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--maroon),var(--mustard),var(--teal));z-index:200;transition:width .12s linear}
+.shell{display:grid;grid-template-columns:252px minmax(0,1fr);max-width:1260px;margin:0 auto}
+.side{position:sticky;top:0;height:100vh;padding:34px 16px 34px 24px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:18px}
+.side__brand{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-dim)}
+.side__title{font-family:var(--serif);font-size:19px;line-height:1.45;margin:0;font-weight:600}
+.side nav{display:flex;flex-direction:column;gap:2px;overflow:auto}
+.side nav a{font-size:13px;color:var(--ink-dim);text-decoration:none;padding:6px 9px;border-radius:6px;border-left:2px solid transparent;transition:background .15s,color .15s,border-color .15s;line-height:1.5}
+.side nav a:hover{background:var(--surface-2);color:var(--ink)}
+.side nav a.active{background:var(--maroon-dim);color:var(--maroon);border-left-color:var(--maroon);font-weight:500}
+.side__foot{margin-top:auto;font-size:11.5px;color:var(--ink-dim);line-height:1.6}
+main{min-width:0;padding:0 40px 90px}
+@media(max-width:980px){
+  .shell{grid-template-columns:1fr}
+  .side{position:static;height:auto;border-right:none;border-bottom:1px solid var(--line);padding:18px 18px 10px}
+  .side nav{flex-direction:row;overflow-x:auto;gap:6px;padding-bottom:8px}
+  .side nav a{white-space:nowrap;border-left:none;border-bottom:2px solid transparent}
+  .side nav a.active{border-left:none;border-bottom-color:var(--maroon)}
+  .side__foot{display:none}
+  main{padding:0 18px 70px}
+}
+.hero{padding:60px 0 38px;border-bottom:1px solid var(--line)}
+.kicker{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mustard);display:flex;align-items:center;gap:10px}
+.kicker::before{content:'';width:26px;height:1px;background:var(--mustard)}
+h1{font-family:var(--serif);font-weight:600;font-size:clamp(32px,5vw,54px);line-height:1.3;letter-spacing:-.2px;margin:14px 0 10px}
+h1 em{font-style:normal;color:var(--maroon)}
+.hero__sub{font-size:17.5px;color:var(--ink-dim);max-width:58ch;margin:0 0 20px;line-height:1.8}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:11.5px;padding:4px 10px;border-radius:4px;background:var(--surface);border:1px solid var(--line-strong);color:var(--ink-dim)}
+.chip--hot{background:var(--mustard-dim);border-color:rgba(176,137,36,.32);color:var(--mustard)}
+.scroll-cue{margin-top:30px;font-size:11.5px;color:var(--ink-dim);display:flex;align-items:center;gap:8px}
+.scroll-cue span{display:inline-block;animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+.story{margin:42px 0;padding:24px 26px;background:linear-gradient(180deg,#fffdf9,#f8efe1);border:1px solid rgba(91,31,42,.16);border-radius:14px;box-shadow:var(--shadow)}
+.story__label{font-size:11px;letter-spacing:.08em;color:var(--maroon);margin-bottom:12px}
+.story h3{font-family:var(--serif);font-size:24px;font-weight:600;margin:0 0 10px;line-height:1.45}
+.beat{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;padding:10px 0;border-top:1px dashed rgba(91,31,42,.2)}
+.beat:first-of-type{border-top:none}
+.beat__n{font-family:var(--mono);font-size:11px;color:var(--maroon);padding-top:4px}
+.beat p{margin:0;font-size:15.5px}
+.beat q{font-family:var(--serif);font-size:17.5px;color:var(--teal);quotes:'“' '”'}
+section.gal{padding:50px 0 10px;border-bottom:1px solid var(--line)}
+section.gal:last-of-type{border-bottom:none}
+.gal__head{display:flex;align-items:baseline;gap:12px;margin-bottom:6px;flex-wrap:wrap}
+.gal__num{font-family:var(--mono);font-size:10.5px;color:var(--surface);background:var(--maroon);padding:3px 7px;border-radius:3px;letter-spacing:.08em}
+.gal__label{font-size:11px;color:var(--mustard);letter-spacing:.04em}
+h2{font-family:var(--serif);font-weight:600;font-size:clamp(25px,3.2vw,36px);line-height:1.4;margin:8px 0 12px}
+.lede{font-size:17px;color:var(--ink-dim);max-width:64ch;margin:0 0 24px;line-height:1.85}
+h3.sub{font-size:12px;letter-spacing:.06em;color:var(--ink-dim);margin:32px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--line);font-weight:500}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(268px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(212px,1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 20px;min-width:0}
+.card--accent{border-left:3px solid var(--maroon)}
+.card--sage{border-left:3px solid var(--teal)}
+.card--blue{border-left:3px solid var(--slate)}
+.card--amber{border-left:3px solid var(--mustard)}
+.card__label{font-size:11px;color:var(--ink-dim);margin-bottom:7px;display:flex;align-items:center;gap:7px}
+.card__label::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}
+.card h4{margin:0 0 8px;font-size:16.5px;font-weight:700;line-height:1.5}
+.card p{margin:0 0 8px;font-size:14.5px;color:var(--ink-dim);line-height:1.8}
+.card p:last-child{margin-bottom:0}
+.card ul{margin:6px 0 0;padding-left:20px;font-size:14.5px;color:var(--ink-dim)}
+.card li{margin-bottom:5px}
+.card strong{color:var(--ink)}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface);margin:18px 0}
+table{width:100%;border-collapse:collapse;font-size:14px}
+thead th{background:var(--surface-2);font-size:11.5px;color:var(--ink-dim);text-align:left;padding:10px 14px;border-bottom:1px solid var(--line-strong);white-space:nowrap;font-weight:500}
+td{padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.75}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:nth-child(even){background:rgba(36,26,28,.022)}
+td strong{color:var(--ink)}
+.tnum{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+details.th{border:1px solid var(--line);border-radius:10px;background:var(--surface);margin-bottom:10px;overflow:hidden}
+details.th summary{list-style:none;cursor:pointer;padding:14px 18px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;transition:background .15s}
+details.th summary::-webkit-details-marker{display:none}
+details.th summary:hover{background:var(--surface-2)}
+details.th .th__n{font-family:var(--mono);font-size:11px;color:var(--maroon);background:var(--maroon-dim);padding:3px 7px;border-radius:3px}
+details.th .th__t{font-weight:700;font-size:15.5px;line-height:1.5}
+details.th .th__t small{display:block;font-weight:400;font-size:12.5px;color:var(--ink-dim);margin-top:2px}
+details.th .th__x{font-family:var(--mono);font-size:14px;color:var(--ink-dim);transition:transform .2s}
+details.th[open] .th__x{transform:rotate(45deg)}
+details.th .th__b{padding:0 18px 18px;font-size:14.5px;color:var(--ink-dim);border-top:1px solid var(--line)}
+details.th .th__b p{margin:12px 0 0;line-height:1.85}
+details.th .th__b ul{margin:8px 0 0;padding-left:20px}
+details.th .th__b li{margin-bottom:5px}
+.exam{margin-top:12px;font-size:13px;padding:9px 12px;border-radius:7px;background:var(--mustard-dim);color:#5c4406;border-left:2px solid var(--mustard);line-height:1.7}
+.abc{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:18px 0}
+.abc__b{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;min-width:0}
+.abc__k{font-family:var(--mono);font-size:22px;color:var(--mustard);line-height:1;margin-bottom:6px}
+.abc__t{font-weight:700;font-size:14.5px;margin-bottom:4px}
+.abc__p{font-size:13.5px;color:var(--ink-dim);margin:0;line-height:1.7}
+.steps{counter-reset:s;list-style:none;padding:0;margin:18px 0}
+.steps li{counter-increment:s;position:relative;padding:10px 0 10px 42px;border-bottom:1px solid var(--line);font-size:14.5px;color:var(--ink-dim);line-height:1.8}
+.steps li:last-child{border-bottom:none}
+.steps li::before{content:counter(s);position:absolute;left:0;top:11px;width:24px;height:24px;border-radius:50%;background:var(--teal-dim);color:var(--teal);font-family:var(--mono);font-size:12px;display:flex;align-items:center;justify-content:center}
+.steps strong{color:var(--ink)}
+.tl{position:relative;margin:24px 0 8px;padding-left:26px}
+.tl::before{content:'';position:absolute;left:7px;top:6px;bottom:6px;width:1px;background:var(--line-strong)}
+.tl__i{position:relative;padding:0 0 20px}
+.tl__i::before{content:'';position:absolute;left:-24px;top:9px;width:9px;height:9px;border-radius:50%;background:var(--bg);border:2px solid var(--mustard)}
+.tl__d{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--mustard);margin-bottom:3px}
+.tl__t{font-weight:700;font-size:15px;margin-bottom:3px}
+.tl__p{font-size:14.5px;color:var(--ink-dim);margin:0;line-height:1.8}
+.callout{border-left:3px solid var(--mustard);background:var(--mustard-dim);border-radius:0 8px 8px 0;padding:14px 18px;margin:20px 0;font-size:14.5px;line-height:1.85}
+.callout--sage{border-color:var(--teal);background:var(--teal-dim)}
+.callout--blue{border-color:var(--slate);background:var(--slate-dim)}
+.callout__t{font-size:11px;letter-spacing:.05em;margin-bottom:6px;font-weight:700}
+.callout p{margin:0 0 6px}
+.callout p:last-child{margin:0}
+.mn{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.mn__x{background:var(--surface);border:1px solid var(--line-strong);border-radius:8px;padding:10px 14px;font-size:14px;flex:1 1 160px;min-width:0;line-height:1.7}
+.mn__x b{display:block;font-family:var(--mono);font-size:15px;color:var(--maroon);letter-spacing:.05em;margin-bottom:2px}
+.rev{counter-reset:r;list-style:none;padding:0;margin:18px 0}
+.rev li{counter-increment:r;position:relative;padding:10px 0 10px 46px;border-bottom:1px solid var(--line);font-size:15px;line-height:1.8}
+.rev li:last-child{border-bottom:none}
+.rev li::before{content:counter(r,decimal-leading-zero);position:absolute;left:0;top:12px;font-family:var(--mono);font-size:11px;color:var(--maroon);background:var(--maroon-dim);padding:2px 6px;border-radius:3px}
+.rv{opacity:0;transform:translateY(16px);transition:opacity .6s cubic-bezier(.2,.7,.2,1),transform .6s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .rv{opacity:1;transform:none}
+}
+footer{padding:38px 0 0;font-size:13px;color:var(--ink-dim);border-top:1px solid var(--line);margin-top:20px;line-height:1.8}
+footer p{margin:0 0 8px}
+footer b{color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="progress" id="prog"></div>
+
+<div class="shell">
+<aside class="side">
+  <div>
+    <div class="side__brand">कक्षा 12 · मनोविज्ञान</div>
+    <h2 class="side__title">अध्याय 5<br>चिकित्सा<br>उपागम</h2>
+  </div>
+  <nav id="nav">
+    <a href="#story">कहानी</a>
+    <a href="#g1">1 · मनोचिकित्सा क्या है?</a>
+    <a href="#g2">2 · मनोगतिकी</a>
+    <a href="#g3">3 · व्यवहार चिकित्सा</a>
+    <a href="#g4">4 · संज्ञानात्मक चिकित्सा</a>
+    <a href="#g5">5 · मानवतावादी-अस्तित्ववादी</a>
+    <a href="#g6">6 · जैव चिकित्सा व पुनर्वास</a>
+    <a href="#g7">7 · वैकल्पिक व नैतिकता</a>
+    <a href="#rev">पुनरावृत्ति व सुझाव</a>
+  </nav>
+  <div class="side__foot">NCERT कक्षा XII · मनोविज्ञान (037)<br>बोर्ड उत्तरों के लिए लिखे नोट्स</div>
+</aside>
+
+<main>
+
+<header class="hero">
+  <div class="kicker">अध्याय 05 · एनिमेटेड नोट्स</div>
+  <h1>मन को ठीक होने में<br><em>सहायता कैसे की जाती है</em></h1>
+  <p class="hero__sub"><b>चिकित्सा उपागम</b> — मनोचिकित्सा क्या है, चिकित्सा के पाँच परिवार, हर एक के भीतर की तकनीकें, और वे नैतिक नियम जो सहायता माँगने आए व्यक्ति की रक्षा करते हैं।</p>
+  <div class="chips">
+    <span class="chip chip--hot">बोर्ड में लगभग 8–10 अंक</span>
+    <span class="chip">5 उपागम</span>
+    <span class="chip">CBT व REBT</span>
+    <span class="chip">जैव चिकित्सा</span>
+    <span class="chip">नैतिकता</span>
+  </div>
+  <div class="scroll-cue"><span>↓</span> पढ़ना शुरू कीजिए</div>
+</header>
+
+<section class="story rv" id="story">
+  <div class="story__label">इस अध्याय को जोड़ने वाली कहानी</div>
+  <h3>रीना और उसके सीने की गिरह</h3>
+  <div class="beat"><div class="beat__n">01</div><p>हर रात रीना दरवाज़े का ताला ग्यारह बार जाँचती है। यदि नौ बार पर रुक जाए, तो कुछ भयंकर हो जाएगा — उसे पक्का विश्वास है। वह जानती है कि यह बेतुका है। वह रुक नहीं पाती। <q>क्या इसे ठीक किया जा सकता है?</q></p></div>
+  <div class="beat"><div class="beat__n">02</div><p>चिकित्सक “सकारात्मक सोचिए” नहीं कहतीं। वे एक स्टूडियो के सात कमरे खोलती हैं और कहती हैं — <q>इसी गिरह पर काम करने के पाँच भिन्न तरीके हैं। हम वह चुनेंगे जो तुम्हारे लिए उपयुक्त है।</q></p></div>
+  <div class="beat"><div class="beat__n">03</div><p>अंत तक रीना जान जाती है कि हर उपागम क्या करता है — कोई अतीत देखता, कोई व्यवहार, कोई विचार, कोई संपूर्ण व्यक्ति, कोई मस्तिष्क की रसायन-क्रिया — और यह भी कि चिकित्सक की नैतिकता उसकी तकनीक जितनी ही महत्वपूर्ण है।</p></div>
+</section>
+
+<section class="gal rv" id="g1">
+  <div class="gal__head"><span class="gal__num">कमरा 01</span><span class="gal__label">पहला सत्र</span></div>
+  <h2>मनोचिकित्सा क्या है — और क्या नहीं</h2>
+  <p class="lede">मनोचिकित्सा प्रशिक्षित पेशेवर और ग्राहक के बीच <b>स्वैच्छिक, संविदात्मक संबंध</b> है, जिसमें मनोवैज्ञानिक सिद्धांतों की सहायता से ग्राहक स्वयं को समझता तथा अपने विचार, भावनाएँ व व्यवहार बदलता है।</p>
+
+  <div class="grid g2">
+    <div class="card card--sage rv"><div class="card__label">यह है</div><h4>पाँच विशेषताएँ</h4>
+      <ul>
+        <li><b>शाब्दिक अंतर्क्रिया</b> — काम बातचीत व संबंध से होता है</li>
+        <li><b>एक संबंध</b> — स्नेहपूर्ण, विश्वासपूर्ण, गोपनीय बंधन</li>
+        <li><b>सिद्धांत-आधारित</b> — हर उपागम किसी मॉडल पर चलता है</li>
+        <li><b>प्रशिक्षित पेशेवर द्वारा</b> — शुभचिंतक की सलाह नहीं</li>
+        <li><b>परिवर्तन के उद्देश्य से</b> — कष्ट में राहत व व्यक्तिगत विकास</li>
+      </ul>
+    </div>
+    <div class="card card--accent rv"><div class="card__label">यह नहीं है</div><h4>सामान्य भ्रांतियाँ</h4>
+      <p>यह <b>सलाह देना</b> नहीं, <b>दवा</b> नहीं, <b>सम्मोहन</b> नहीं, <b>धार्मिक कर्मकांड</b> नहीं। ग्राहक निष्क्रिय रोगी नहीं — वह भाग लेता, लक्ष्य तय करता और संबंध समाप्त कर सकता है। परामर्शदाता दैनिक समस्याओं में सहायता कर सकता; मनोचिकित्सा मनोवैज्ञानिक विकारों का उपचार करती है।</p>
+    </div>
+  </div>
+
+  <h3 class="sub">पाँच उपागम — एक दृष्टि में</h3>
+  <div class="tw rv">
+    <table>
+      <thead><tr><th>उपागम</th><th>मूल मान्यता</th><th>मुख्य तकनीकें</th><th>किसके लिए उपयुक्त</th></tr></thead>
+      <tbody>
+        <tr><td><strong>मनोगतिकी</strong></td><td>अतीत के अचेतन द्वंद्व वर्तमान व्यवहार चलाते हैं</td><td>मुक्त साहचर्य, स्वप्न-विश्लेषण, स्थानांतरण, व्याख्या</td><td>दीर्घकालिक प्रतिरूप, चिंता, संबंध-कठिनाइयाँ</td></tr>
+        <tr><td><strong>व्यवहार</strong></td><td>असमायोजी व्यवहार अधिगत है, अतः छोड़ा जा सकता है</td><td>क्रमिक विसंवेदीकरण, प्रतिकूल अनुबंधन, टोकन अर्थव्यवस्था, प्रतिरूपण</td><td>भय, OCD, व्यसन, कौशल की कमी</td></tr>
+        <tr><td><strong>संज्ञानात्मक</strong></td><td>दोषपूर्ण चिंतन भावनात्मक गड़बड़ी उत्पन्न करता है</td><td>प्रारूप, स्वचालित विचार, REBT में खंडन</td><td>अवसाद, चिंता, अतार्किक विश्वास</td></tr>
+        <tr><td><strong>मानवतावादी-अस्तित्ववादी</strong></td><td>स्वीकृति व स्वतंत्रता मिलने पर व्यक्ति बढ़ता है</td><td>ग्राहक-केंद्रित सुनना, अशर्त आदर, गेस्टाल्ट, लोगोथेरेपी</td><td>कम आत्म-मूल्य, पहचान, शोक</td></tr>
+        <tr><td><strong>जैव चिकित्सा</strong></td><td>विकार का जैविक आधार है</td><td>औषधियाँ, ECT, मनोशल्य चिकित्सा</td><td>गंभीर विकार, मनोविकृति, द्विध्रुवी</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="gal rv" id="g2">
+  <div class="gal__head"><span class="gal__num">कमरा 02</span><span class="gal__label">अतीत का कमरा</span></div>
+  <h2>मनोगतिकी चिकित्सा — सतह के नीचे खोदना</h2>
+  <p class="lede">फ्रायड की विधि मानती है कि लक्षण अचेतन द्वंद्वों से बनते हैं, जिनकी जड़ें प्रायः प्रारंभिक संबंधों में होती हैं। चिकित्सा उस द्वंद्व को चेतना में लाती है ताकि इगो उससे निपट सके।</p>
+
+  <div class="grid g2">
+    <div class="card card--blue rv"><div class="card__label">तकनीक 1</div><h4>मुक्त साहचर्य</h4><p>ग्राहक बिना सेंसर, बिना संपादन जो मन में आए कहता जाता है। जिसे चेतन मन दबाता, वह बाहर आ जाता है — और चिकित्सक देखता है कि धारा कहाँ रुकती है।</p></div>
+    <div class="card card--blue rv"><div class="card__label">तकनीक 2</div><h4>स्वप्न-विश्लेषण</h4><p>स्वप्न “अचेतन का राजमार्ग” है। <b>प्रकट विषयवस्तु</b> वह कहानी है जो याद रहती; <b>गुप्त विषयवस्तु</b> वह दबी इच्छा। व्याख्या प्रतीकों व संक्षेपण को खोलती है।</p></div>
+    <div class="card card--blue rv"><div class="card__label">तकनीक 3</div><h4>स्थानांतरण</h4><p>ग्राहक चिकित्सक के प्रति वैसी ही प्रतिक्रिया देने लगता है जैसी कभी माता-पिता के प्रति देता था — प्रेम, क्रोध, निर्भरता। चिकित्सक इस पुनर्जीवन को सामग्री बनाता है।</p></div>
+    <div class="card card--blue rv"><div class="card__label">तकनीक 4</div><h4>प्रतिरोध व व्याख्या</h4><p><b>प्रतिरोध</b> ग्राहक का बचाव है — मौन, देरी, भूलना — जो द्वंद्व की रक्षा करता है। चिकित्सक उसकी <b>व्याख्या</b> करता है, और बार-बार <b>वर्किंग थ्रू</b> से अंतर्दृष्टि परिवर्तन बन जाती है।</p></div>
+  </div>
+  <div class="callout callout--blue rv"><div class="callout__t">परीक्षा बिंदु</div><p>मनोगतिकी चिकित्सा <b>लंबी, खर्चीली व परीक्षण में कठिन</b> है; अब संक्षिप्त रूप भी हैं। स्थायी योगदान: यह विचार कि बाल्यावस्था व अचेतन प्रक्रियाएँ महत्वपूर्ण हैं।</p></div>
+</section>
+
+<section class="gal rv" id="g3">
+  <div class="gal__head"><span class="gal__num">कमरा 03</span><span class="gal__label">अभ्यास का कमरा</span></div>
+  <h2>व्यवहार चिकित्सा — कहानी नहीं, प्रतिक्रिया बदलिए</h2>
+  <p class="lede">यदि भय सीखा गया है तो उसे भुलाया भी जा सकता है। व्यवहार चिकित्सा प्रेक्षणीय व्यवहार व उसके परिणामों पर काम करती है, उन्हीं अनुबंधन सिद्धांतों से जिनसे समस्या बनी थी।</p>
+
+  <details class="th rv"><summary><span class="th__n">01</span><span class="th__t">क्रमिक विसंवेदीकरण <small>वोल्पे · भय के लिए</small></span><span class="th__x">+</span></summary>
+    <div class="th__b">
+      <p><b>पारस्परिक अवरोध</b> पर आधारित: व्यक्ति एक साथ शिथिल और भयभीत नहीं हो सकता, अतः शिथिलीकरण को भय-उद्दीपक के साथ जोड़ा जाता है।</p>
+      <ol class="steps">
+        <li><strong>शिथिलीकरण प्रशिक्षण</strong> — प्रगतिशील मांसपेशी शिथिलीकरण, जब तक ग्राहक संकेत पर शिथिल हो सके।</li>
+        <li><strong>चिंता-पदानुक्रम बनाना</strong> — भयकारी स्थितियाँ हल्की से तीव्र तक क्रम में, जैसे दूर से कुत्ता देखना → कुत्ते को छूना।</li>
+        <li><strong>क्रमिक युग्मन</strong> — ग्राहक सबसे हल्की स्थिति की कल्पना करते हुए शिथिल होता है, भय घटने पर ही अगली पर बढ़ता है।</li>
+        <li><strong>व्यापकीकरण</strong> — वास्तविक जीवन में अभ्यास, जब तक भय व्यवहार को नियंत्रित न करे।</li>
+      </ol>
+      <div class="exam">प्रिय 3–4 अंक का प्रश्न: “क्रमिक विसंवेदीकरण के चरण उदाहरण सहित समझाइए।”</div>
+    </div>
+  </details>
+
+  <details class="th rv"><summary><span class="th__n">02</span><span class="th__t">प्रतिकूल अनुबंधन <small>अवांछित आकर्षण के लिए</small></span><span class="th__x">+</span></summary>
+    <div class="th__b">
+      <p>अप्रिय उद्दीपक को अवांछित व्यवहार के साथ जोड़ा जाता है ताकि वह व्यवहार स्वयं अप्रिय हो जाए — जैसे शराब के साथ मतली उत्पन्न करने वाली दवा, या किसी वस्तु के साथ अप्रिय चित्र।</p>
+      <p><b>सीमा:</b> परिवर्तन प्रायः स्थिति-विशिष्ट रहता और क्लिनिक के बाहर टिकता नहीं; नैतिक रूप से इसका प्रयोग केवल सहमति तथा अन्य विधियों की विफलता पर किया जाता है।</p>
+    </div>
+  </details>
+
+  <details class="th rv"><summary><span class="th__n">03</span><span class="th__t">टोकन अर्थव्यवस्था <small>क्रियाप्रसूत अनुबंधन</small></span><span class="th__x">+</span></summary>
+    <div class="th__b">
+      <p>वांछित व्यवहार पर <b>टोकन</b> मिलते हैं जिन्हें सुविधाओं में बदला जा सकता है। अस्पतालों, विशेष विद्यालयों व पुनर्वास इकाइयों में स्वयं की देखभाल, समयपालन व सहयोग बनाने के लिए प्रयुक्त।</p>
+      <p><b>बल:</b> स्पष्ट, तात्कालिक, उन लोगों के साथ भी कार्य करता है जो अंतर्दृष्टि व्यक्त नहीं कर सकते। <b>कमजोरी:</b> टोकन रुकने पर व्यवहार रुक सकता है — अतः योजना को स्वाभाविक सामाजिक पुरस्कारों की ओर बढ़ाना चाहिए।</p>
+    </div>
+  </details>
+
+  <details class="th rv"><summary><span class="th__n">04</span><span class="th__t">प्रतिरूपण व सामाजिक कौशल प्रशिक्षण</span><span class="th__x">+</span></summary>
+    <div class="th__b">
+      <p>चिकित्सक (या साथी) लक्ष्य-व्यवहार दिखाता है; ग्राहक अनुकरण करता, अभ्यास करता और प्रतिपुष्टि पाता है। सामाजिक भय, अभिकथन, साक्षात्कार-कौशल तथा बच्चों की कमियों में प्रयुक्त।</p>
+      <p><b>संबंधित:</b> <b>अभिकथन प्रशिक्षण</b> — आक्रामकता के बिना मना करना, माँगना व भाव व्यक्त करना; तथा <b>एक्सपोज़र</b> — भयकारी स्थिति का सामना बिना भागे करना, जिससे भय शांत हो।</p>
+    </div>
+  </details>
+
+  <div class="callout callout--sage rv"><div class="callout__t">व्यवहार चिकित्सा लोकप्रिय क्यों</div><p>यह <b>संक्षिप्त, संरचित, मापनीय</b> है और इसके परिणाम दिखते हैं। सीमा: यह व्यवहार बदलती है, आवश्यक नहीं कि वह अर्थ भी बदले जो व्यक्ति उसे देता है — इसीलिए CBT दोनों को जोड़ती है।</p></div>
+</section>
+
+<section class="gal rv" id="g4">
+  <div class="gal__head"><span class="gal__num">कमरा 04</span><span class="gal__label">विचार का कमरा</span></div>
+  <h2>संज्ञानात्मक चिकित्सा — विचार बदलिए, भावना बदलेगी</h2>
+  <p class="lede">अवसाद व चिंता <b>विकृत चिंतन</b> से बने रहते हैं, केवल घटनाओं से नहीं। संज्ञानात्मक चिकित्सा उस चिंतन को दिखाती है और फिर उसकी जाँच करती है।</p>
+
+  <div class="grid g2">
+    <div class="card card--amber rv"><div class="card__label">बेक</div><h4>संज्ञानात्मक चिकित्सा</h4>
+      <ul>
+        <li><b>मूल प्रारूप</b> — प्रारंभ में बने गहरे विश्वास (“मैं अप्रिय हूँ”), जो हर अनुभव को छानते हैं।</li>
+        <li><b>नकारात्मक स्वचालित विचार</b> — स्थिति में तुरंत उठने वाले विचार (“उसने उत्तर नहीं दिया — वह मुझसे नफरत करती है”)।</li>
+        <li><b>संज्ञानात्मक विकृति</b> — सब-या-कुछ-नहीं सोच, भयानकीकरण, अति-सामान्यीकरण, व्यक्तिगतकरण, मन-पढ़ना।</li>
+      </ul>
+      <p><b>विधि:</b> विचार पहचानिए, उसके पक्ष-विपक्ष के प्रमाण जाँचिए, संतुलित विकल्प रखिए — फिर नए विश्वास का व्यवहार में परीक्षण।</p>
+    </div>
+    <div class="card card--accent rv"><div class="card__label">एलिस</div><h4>तार्किक भावनात्मक चिकित्सा</h4>
+      <p>एलिस का मत: हमें घटना नहीं, उसके बारे में <b>विश्वास</b> परेशान करता है। उनका ABC प्रतिमान:</p>
+      <div class="abc">
+        <div class="abc__b"><div class="abc__k">A</div><div class="abc__t">सक्रिय घटना</div><p class="abc__p">परीक्षा का परिणाम</p></div>
+        <div class="abc__b"><div class="abc__k">B</div><div class="abc__t">विश्वास</div><p class="abc__p">“मुझे टॉप करना ही है, वरना मैं व्यर्थ हूँ”</p></div>
+        <div class="abc__b"><div class="abc__k">C</div><div class="abc__t">परिणाम</div><p class="abc__p">चिंता, लज्जा, कटाव</p></div>
+      </div>
+      <p><b>D</b> — खंडन: चिकित्सक “होना ही चाहिए”, “कभी नहीं”, “सदैव” जैसे विश्वासों को चुनौती देता है, और ग्राहक तार्किक विश्वास अपनाता है (“मैं अच्छा करना चाहता हूँ, पर मेरा मूल्य एक परीक्षा नहीं”)।</p>
+    </div>
+  </div>
+  <div class="callout rv"><div class="callout__t">CBT — संयोजन</div><p><b>संज्ञानात्मक-व्यवहार चिकित्सा</b> विचार-पुनर्गठन को व्यवहारिक कार्यों (एक्सपोज़र, गतिविधि-योजना, गृहकार्य) के साथ जोड़ती है। चिंता व अवसाद के लिए यह सर्वाधिक शोधित उपचार है, और अब समूह, ऑनलाइन व विद्यालय कार्यक्रमों में दी जाती है।</p></div>
+</section>
+
+<section class="gal rv" id="g5">
+  <div class="gal__head"><span class="gal__num">कमरा 05</span><span class="gal__label">व्यक्ति का कमरा</span></div>
+  <h2>मानवतावादी और अस्तित्ववादी चिकित्सा</h2>
+  <p class="lede">यहाँ चिकित्सक व्याख्या या निर्देश नहीं देता। मान्यता यह है कि व्यक्ति तब बढ़ता है जब उसे स्वीकारा जाए, समझा जाए और चुनने की स्वतंत्रता मिले।</p>
+
+  <div class="grid g3">
+    <div class="card card--sage rv"><div class="card__label">रोजर्स</div><h4>ग्राहक-केंद्रित चिकित्सा</h4>
+      <p>ग्राहक, चिकित्सक नहीं, स्वयं का विशेषज्ञ है। कार्य तीन शर्तें करती हैं:</p>
+      <ul>
+        <li><b>अशर्त सकारात्मक आदर</b> — बिना शर्त, बिना निर्णय स्वीकृति</li>
+        <li><b>सहानुभूति</b> — ग्राहक के जगत को भीतर से महसूस करना</li>
+        <li><b>प्रामाणिकता</b> — चिकित्सक वास्तविक हो, भूमिका न निभाए</li>
+      </ul>
+      <p>कौशल: <b>सक्रिय सुनना</b>, भावों का प्रतिबिंबन, पुनर्कथन। लक्ष्य: पूर्णतः कार्यशील व्यक्ति, वास्तविक व आदर्श आत्म के बीच कम अंतर।</p>
+    </div>
+    <div class="card card--blue rv"><div class="card__label">पर्ल्स</div><h4>गेस्टाल्ट चिकित्सा</h4>
+      <p>अतीत की व्याख्या के स्थान पर <b>यहाँ और अब</b> के अनुभव पर बल। ग्राहक को अपनी भावनाएँ स्वीकारने, द्वंद्व अभिनीत करने, खाली कुर्सी से बात करने तथा अपने अस्वीकृत अंशों को समेकित करने के लिए प्रोत्साहित किया जाता है।</p>
+    </div>
+    <div class="card card--amber rv"><div class="card__label">फ्रैंकल</div><h4>लोगोथेरेपी</h4>
+      <p>अर्थ मनुष्य की केंद्रीय आवश्यकता है। कष्ट भी सह्य हो जाता है जब उसका अर्थ हो। चिकित्सक ग्राहक को कार्य, प्रेम तथा अपरिहार्य पीड़ा के प्रति अपनाए गए दृष्टिकोण में उद्देश्य खोजने में सहायता करता है।</p>
+    </div>
+  </div>
+  <div class="callout callout--sage rv"><div class="callout__t">मूल्यांकन</div><p>मानवतावादी चिकित्सा स्नेहपूर्ण व सम्मानजनक है और आत्म-स्वीकृति सुधारती है, परंतु <b>मापना कठिन</b> और गंभीर विकारों में धीमी है, जहाँ पहले संरचित या जैव चिकित्सा आवश्यक होती है।</p></div>
+</section>
+
+<section class="gal rv" id="g6">
+  <div class="gal__head"><span class="gal__num">कमरा 06</span><span class="gal__label">औषधि का कमरा</span></div>
+  <h2>जैव चिकित्सा और पुनर्वास</h2>
+  <p class="lede">जब गड़बड़ी गंभीर हो, शरीर का ही उपचार करना पड़ता है। औषधियाँ न्यूरोट्रांसमीटर पर काम करती हैं; अन्य विधियाँ मस्तिष्क या दैनिक कार्यक्षमता पर।</p>
+
+  <div class="tw rv">
+    <table>
+      <thead><tr><th>औषधि समूह</th><th>किसके लिए</th><th>कैसे काम करती है</th><th>सामान्य सावधानी</th></tr></thead>
+      <tbody>
+        <tr><td><strong>एंटीसाइकोटिक</strong></td><td>स्किज़ोफ्रेनिया, मनोविकृति</td><td>डोपामिन ग्राही अवरुद्ध कर भ्रम व मतिभ्रम घटाती हैं</td><td>गति-दुष्प्रभाव; नकारात्मक लक्षण कम घटते</td></tr>
+        <tr><td><strong>एंटीडिप्रेसेंट</strong></td><td>अवसाद, कुछ चिंता विकार</td><td>सिनैप्स पर सेरोटोनिन व नॉरएड्रेनालिन की उपलब्धता बढ़ाती हैं</td><td>असर 2–4 सप्ताह में; अचानक बंद न करें</td></tr>
+        <tr><td><strong>मनोदशा-स्थिरक</strong></td><td>द्विध्रुवी विकार</td><td>उन्माद या अवसाद के झूले को रोकती हैं</td><td>लिथियम के लिए रक्त-जाँच आवश्यक</td></tr>
+        <tr><td><strong>एंजाइओलिटिक</strong></td><td>तीव्र चिंता, पैनिक</td><td>केंद्रीय तंत्रिका तंत्र की क्रियाशीलता दबाती हैं</td><td>लंबे प्रयोग में निर्भरता व तंद्रा</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="grid g2">
+    <div class="card rv"><div class="card__label">अन्य विधियाँ</div><h4>ECT व मनोशल्य चिकित्सा</h4>
+      <p><b>विद्युत आक्षेपी चिकित्सा</b> — संज्ञाहरण के अंतर्गत नियंत्रित आक्षेप, गंभीर अवसाद के लिए जो औषधियों से ठीक न हुआ हो, तथा आत्महत्या के तीव्र जोखिम में। यह दंड नहीं और सहमति से दी जाती है।</p>
+      <p><b>मनोशल्य चिकित्सा</b> — अत्यंत विरले, अन्य उपचार से न सुधरने वाले गंभीर विकार में मस्तिष्क ऊतक का सटीक विनाश। यह अपरिवर्तनीय है, अतः अंतिम उपाय।</p>
+    </div>
+    <div class="card card--sage rv"><div class="card__label">उपचार के बाद</div><h4>पुनर्वास</h4>
+      <ul>
+        <li><b>व्यावसायिक चिकित्सा</b> — दैनिक जीवन व कार्य-कौशल पुनः सीखना</li>
+        <li><b>संज्ञानात्मक पुनर्प्रशिक्षण</b> — ध्यान, स्मृति व समस्या-समाधान फिर बनाना</li>
+        <li><b>व्यावसायिक प्रशिक्षण</b> — कोई हुनर, नौकरी, आय</li>
+        <li><b>अर्ध-मार्ग गृह व दिवा-देखभाल केंद्र</b> — अस्पताल व परिवार के बीच सेतु</li>
+        <li><b>परिवार का सहयोग व स्व-सहायता समूह</b> — पुनरावृत्ति व अलगाव घटाना</li>
+      </ul>
+    </div>
+  </div>
+  <div class="callout callout--blue rv"><div class="callout__t">सर्वोत्तम उत्तर</div><p>औषधियाँ लक्षण घटाती हैं परंतु कौशल नहीं सिखातीं; मनोचिकित्सा कौशल सिखाती है परंतु गंभीर अवस्थाओं में धीमी है। व्यवहार में <b>संयुक्त उपचार</b> — औषधि, चिकित्सा, पुनर्वास व परिवार — सर्वोत्तम परिणाम देता है।</p></div>
+</section>
+
+<section class="gal rv" id="g7">
+  <div class="gal__head"><span class="gal__num">कमरा 07</span><span class="gal__label">नैतिकता का कमरा</span></div>
+  <h2>वैकल्पिक चिकित्साएँ और देखभाल की नैतिकता</h2>
+
+  <h3 class="sub">वैकल्पिक व पूरक विधियाँ</h3>
+  <div class="grid g3">
+    <div class="card rv"><div class="card__label">1</div><h4>योग व प्राणायाम</h4><p>आसन, श्वास-नियंत्रण व शिथिलीकरण; उद्बोधन घटाते तथा मनोदशा व ध्यान सुधारते। भारत में चिकित्सकीय देखभाल के साथ व्यापक प्रयोग।</p></div>
+    <div class="card rv"><div class="card__label">2</div><h4>ध्यान व माइंडफुलनेस</h4><p>ध्यान को वर्तमान क्षण पर प्रशिक्षित करना; चिंता व पुनरावृत्त चिंतन घटाने तथा अवसाद की पुनरावृत्ति रोकने में सहायक पाया गया।</p></div>
+    <div class="card rv"><div class="card__label">3</div><h4>शिथिलीकरण व कल्पना</h4><p>प्रगतिशील शिथिलीकरण, निर्देशित कल्पना, बायोफीडबैक — तनाव, दर्द व प्रदर्शन-चिंता के लिए।</p></div>
+  </div>
+  <p class="lede" style="margin-top:14px">ये <b>पूरक</b> हैं, विकल्प नहीं: वे स्वास्थ्य-लाभ में सहायक हैं परंतु अकेले मनोविकृति या गंभीर अवसाद का इलाज नहीं। इनका चयन भी किसी भी उपचार जितनी सावधानी से होना चाहिए।</p>
+
+  <h3 class="sub">छह नैतिक मानक</h3>
+  <div class="grid g2">
+    <div class="card card--accent rv"><div class="card__label">1</div><h4>सूचित सहमति</h4><p>ग्राहक उपचार की प्रकृति, जोखिम व विकल्प जानकर स्वेच्छा से सहमत हो — और कभी भी हट सके।</p></div>
+    <div class="card card--accent rv"><div class="card__label">2</div><h4>गोपनीयता</h4><p>जो साझा हुआ वह निजी रहे, केवल सीमित विधिक अपवादों (जीवन-जोखिम) के साथ। अभिलेख सुरक्षित रखे जाएँ।</p></div>
+    <div class="card card--accent rv"><div class="card__label">3</div><h4>सक्षमता</h4><p>चिकित्सक केवल अपने प्रशिक्षण की सीमा में कार्य करे और परे जाने पर रेफ़र करे।</p></div>
+    <div class="card card--accent rv"><div class="card__label">4</div><h4>सीमाएँ व दोहरे संबंध</h4><p>शोषण नहीं, यौन संबंध नहीं, मित्र या संबंधी का उपचार नहीं जहाँ निष्पक्षता टूटे।</p></div>
+    <div class="card card--accent rv"><div class="card__label">5</div><h4>ग्राहक की स्वायत्तता</h4><p>ग्राहक के लक्ष्य, मूल्य व चुनाव सम्मानित हों — चिकित्सा अनुनय नहीं।</p></div>
+    <div class="card card--accent rv"><div class="card__label">6</div><h4>अभिलेख व रेफ़रल</h4><p>सही अभिलेख, चिकित्सा की सीमाओं की ईमानदार घोषणा, और आवश्यकता पर स्पष्ट रेफ़रल।</p></div>
+  </div>
+
+  <h3 class="sub">तकनीक से आगे क्या सहायता करता है</h3>
+  <div class="tl rv">
+    <div class="tl__i"><div class="tl__d">कारक 1</div><div class="tl__t">चिकित्सीय तालमेल</div><p class="tl__p">ग्राहक व चिकित्सक के बीच स्नेहपूर्ण, विश्वासपूर्ण, सहयोगी बंधन परिणाम का पूर्वानुमान करता है — प्रायः विशिष्ट तकनीक से भी अधिक।</p></div>
+    <div class="tl__i"><div class="tl__d">कारक 2</div><h4 class="tl__t">भाव-विरेचन व अंतर्दृष्टि</h4><p class="tl__p">दबी भावना छोड़ना और अपने प्रतिरूप को समझना — दोनों कष्ट घटाते हैं।</p></div>
+    <div class="tl__i"><div class="tl__d">कारक 3</div><div class="tl__t">ग्राहक के कारक</div><p class="tl__p">अभिप्रेरणा, आशा, घर का सहयोग व परिवर्तन के लिए तैयारी परिणाम बनाते हैं।</p></div>
+    <div class="tl__i"><div class="tl__d">कारक 4</div><div class="tl__t">चिकित्सक के कारक</div><p class="tl__p">कौशल, स्नेह, विश्वसनीयता और बिना निर्णय सुनने की क्षमता।</p></div>
+  </div>
+</section>
+
+<section class="gal rv" id="rev">
+  <div class="gal__head"><span class="gal__num">पुनरावृत्ति</span><span class="gal__label">स्टूडियो बंद करने से पहले</span></div>
+  <h2>बारह पंक्तियाँ जो पूरा अध्याय थामे रखती हैं</h2>
+  <ol class="rev">
+    <li><b>मनोचिकित्सा</b> = प्रशिक्षित पेशेवर व ग्राहक के बीच स्वैच्छिक, संविदात्मक संबंध, जिसमें मनोवैज्ञानिक सिद्धांतों से कष्ट घटाया व विकास बढ़ाया जाता है।</li>
+    <li>यह <b>शाब्दिक, संबंधात्मक, सिद्धांत-आधारित, पेशेवर व परिवर्तन-उन्मुख</b> है — सलाह या दवा नहीं।</li>
+    <li>पाँच उपागम: <b>मनोगतिकी, व्यवहार, संज्ञानात्मक, मानवतावादी-अस्तित्ववादी, जैव चिकित्सा</b>।</li>
+    <li><b>मनोगतिकी</b>: मुक्त साहचर्य, स्वप्न-विश्लेषण, स्थानांतरण, प्रतिरोध, व्याख्या।</li>
+    <li><b>क्रमिक विसंवेदीकरण</b>: शिथिलीकरण → पदानुक्रम → क्रमिक युग्मन → व्यापकीकरण।</li>
+    <li>अन्य व्यवहार विधियाँ: <b>प्रतिकूल अनुबंधन, टोकन अर्थव्यवस्था, प्रतिरूपण, सामाजिक कौशल प्रशिक्षण</b>।</li>
+    <li><b>बेक</b>: मूल प्रारूप, स्वचालित विचार, विकृति। <b>एलिस</b>: ABC — घटना, विश्वास, परिणाम, तथा खंडन।</li>
+    <li><b>रोजर्स</b>: अशर्त सकारात्मक आदर, सहानुभूति, प्रामाणिकता, सक्रिय सुनना। <b>पर्ल्स</b>: गेस्टाल्ट, यहाँ-और-अब। <b>फ्रैंकल</b>: लोगोथेरेपी, अर्थ।</li>
+    <li><b>जैव चिकित्सा</b>: एंटीसाइकोटिक, एंटीडिप्रेसेंट, मनोदशा-स्थिरक, एंजाइओलिटिक, ECT, मनोशल्य चिकित्सा।</li>
+    <li><b>पुनर्वास</b>: व्यावसायिक चिकित्सा, संज्ञानात्मक पुनर्प्रशिक्षण, व्यावसायिक प्रशिक्षण, अर्ध-मार्ग गृह, परिवार का सहयोग।</li>
+    <li><b>वैकल्पिक</b> विधियाँ — योग, ध्यान, शिथिलीकरण — पूरक हैं, विकल्प नहीं।</li>
+    <li><b>नैतिकता</b>: सूचित सहमति, गोपनीयता, सक्षमता, सीमाएँ, स्वायत्तता, अभिलेख व रेफ़रल।</li>
+  </ol>
+
+  <h3 class="sub">हाशिये पर लिखने योग्य संकेत-शब्द</h3>
+  <div class="mn">
+    <div class="mn__x"><b>म-व्य-सं-मा-जै</b>मनोगतिकी, व्यवहार, संज्ञानात्मक, मानवतावादी, जैव</div>
+    <div class="mn__x"><b>शि-प-यु-व्या</b>शिथिलीकरण, पदानुक्रम, युग्मन, व्यापकीकरण</div>
+    <div class="mn__x"><b>ABC-D</b>घटना, विश्वास, परिणाम, खंडन (एलिस)</div>
+    <div class="mn__x"><b>अ-स-प्र</b>अशर्त आदर, सहानुभूति, प्रामाणिकता (रोजर्स)</div>
+  </div>
+
+  <h3 class="sub">अंकों के अनुसार उत्तर कैसे लिखें</h3>
+  <div class="tw">
+    <table>
+      <thead><tr><th>अंक</th><th>परीक्षक क्या चाहता है</th><th>उत्तर का ढाँचा</th></tr></thead>
+      <tbody>
+        <tr><td class="tnum">1</td><td>नाम या तकनीक</td><td>एक पंक्ति।</td></tr>
+        <tr><td class="tnum">2</td><td>परिभाषा + उदाहरण</td><td>दो वाक्य।</td></tr>
+        <tr><td class="tnum">3</td><td>संकल्पना + तकनीक</td><td>नाम, दो-तीन चरण, एक उदाहरण।</td></tr>
+        <tr><td class="tnum">4</td><td>तकनीक + प्रक्रिया</td><td>क्रमांकित चरण तथा स्थिति से जोड़ाव।</td></tr>
+        <tr><td class="tnum">6</td><td>पूर्ण प्रस्तुति</td><td>मान्यता → तकनीकें → उदाहरण → मूल्यांकन।</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout callout--sage"><div class="callout__t">इस अध्याय से बार-बार पूछे जाने वाले पाँच प्रश्न</div>
+    <p>1. मनोचिकित्सा क्या है और उसकी विशेषताएँ? 2. क्रमिक विसंवेदीकरण समझाइए। 3. ABC प्रतिमान सहित REBT समझाइए। 4. रोजर्स की ग्राहक-केंद्रित चिकित्सा समझाइए। 5. कोई तीन नैतिक मानक समझाइए।</p>
+  </div>
+</section>
+
+<footer>
+  <p><b>स्रोत।</b> ये नोट्स NCERT कक्षा 12 मनोविज्ञान पाठ्यपुस्तक के अध्याय 5 (<i>चिकित्सा उपागम</i>) पर आधारित हैं, जो CBSE, यूपी बोर्ड तथा ISC का साझा पाठ्यक्रम है।</p>
+  <p><b>कैसे पढ़ें।</b> एक कमरा पढ़िए, बंद कीजिए और बारह पुनरावृत्ति-पंक्तियाँ बोलकर दोहराइए। स्थिति-प्रश्न में पहले उपागम का नाम लिखिए, फिर तकनीक चरणों में बताइए, फिर कारण दीजिए कि यह इस ग्राहक के लिए क्यों उपयुक्त है।</p>
+</footer>
+
+</main>
+</div>
+
+<script>
+(function(){
+  var prog = document.getElementById('prog');
+  function onScroll(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    prog.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
+  }
+  addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  var items = document.querySelectorAll('.rv');
+  if ('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, {rootMargin:'0px 0px -8% 0px', threshold:0.08});
+    items.forEach(function(el){ io.observe(el); });
+  } else {
+    items.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  var links = Array.prototype.slice.call(document.querySelectorAll('#nav a'));
+  var sections = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  function active(){
+    var y = scrollY + 140, best = 0;
+    sections.forEach(function(s, i){ if (s && s.offsetTop <= y) best = i; });
+    links.forEach(function(a, i){ a.classList.toggle('active', i === best); });
+  }
+  addEventListener('scroll', active, {passive:true});
+  active();
+})();
+</script>
+</body>
+</html>

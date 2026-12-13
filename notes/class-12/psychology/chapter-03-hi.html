@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="hi" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>अध्याय 3 · जीवन की चुनौतियों का सामना — एनिमेटेड नोट्स</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@400;600;700&family=Noto+Sans+Devanagari:wght@300;400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#faf6ee;
+  --surface:#ffffff;
+  --surface-2:#f2ece0;
+  --ink:#1d211c;
+  --ink-dim:#66675c;
+  --line:rgba(29,33,28,.10);
+  --line-strong:rgba(29,33,28,.20);
+  --teal:#0f4c4c;
+  --teal-dim:rgba(15,76,76,.09);
+  --maroon:#7a1f2b;
+  --maroon-dim:rgba(122,31,43,.10);
+  --ochre:#a06a15;
+  --ochre-dim:rgba(160,106,21,.13);
+  --slate:#2a3f52;
+  --slate-dim:rgba(42,63,82,.09);
+  --serif:'Noto Serif Devanagari',Georgia,serif;
+  --sans:'Noto Sans Devanagari',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,Consolas,monospace;
+  --shadow:0 1px 2px rgba(29,33,28,.05),0 8px 26px -14px rgba(29,33,28,.22);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);
+  font-size:16.5px;line-height:1.85;overflow-wrap:break-word;
+  background-image:
+    radial-gradient(ellipse 900px 520px at 8% -8%,rgba(15,76,76,.08),transparent 62%),
+    radial-gradient(ellipse 820px 520px at 96% 2%,rgba(160,106,21,.10),transparent 64%);
+  background-attachment:fixed;
+}
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--teal),var(--ochre),var(--maroon));z-index:200;transition:width .12s linear}
+.shell{display:grid;grid-template-columns:252px minmax(0,1fr);max-width:1260px;margin:0 auto}
+.side{position:sticky;top:0;height:100vh;padding:34px 16px 34px 24px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:18px}
+.side__brand{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-dim)}
+.side__title{font-family:var(--serif);font-size:19px;line-height:1.45;margin:0;font-weight:600}
+.side nav{display:flex;flex-direction:column;gap:2px;overflow:auto}
+.side nav a{font-size:13px;color:var(--ink-dim);text-decoration:none;padding:6px 9px;border-radius:6px;border-left:2px solid transparent;transition:background .15s,color .15s,border-color .15s;line-height:1.5}
+.side nav a:hover{background:var(--surface-2);color:var(--ink)}
+.side nav a.active{background:var(--teal-dim);color:var(--teal);border-left-color:var(--teal);font-weight:500}
+.side__foot{margin-top:auto;font-size:11.5px;color:var(--ink-dim);line-height:1.6}
+main{min-width:0;padding:0 40px 90px}
+@media(max-width:980px){
+  .shell{grid-template-columns:1fr}
+  .side{position:static;height:auto;border-right:none;border-bottom:1px solid var(--line);padding:18px 18px 10px}
+  .side nav{flex-direction:row;overflow-x:auto;gap:6px;padding-bottom:8px}
+  .side nav a{white-space:nowrap;border-left:none;border-bottom:2px solid transparent}
+  .side nav a.active{border-left:none;border-bottom-color:var(--teal)}
+  .side__foot{display:none}
+  main{padding:0 18px 70px}
+}
+.hero{padding:60px 0 38px;border-bottom:1px solid var(--line)}
+.kicker{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--maroon);display:flex;align-items:center;gap:10px}
+.kicker::before{content:'';width:26px;height:1px;background:var(--maroon)}
+h1{font-family:var(--serif);font-weight:600;font-size:clamp(32px,5vw,54px);line-height:1.3;letter-spacing:-.2px;margin:14px 0 10px}
+h1 em{font-style:normal;color:var(--teal)}
+.hero__sub{font-size:17.5px;color:var(--ink-dim);max-width:58ch;margin:0 0 20px;line-height:1.8}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:11.5px;padding:4px 10px;border-radius:4px;background:var(--surface);border:1px solid var(--line-strong);color:var(--ink-dim)}
+.chip--hot{background:var(--maroon-dim);border-color:rgba(122,31,43,.3);color:var(--maroon)}
+.scroll-cue{margin-top:30px;font-size:11.5px;color:var(--ink-dim);display:flex;align-items:center;gap:8px}
+.scroll-cue span{display:inline-block;animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+.story{margin:42px 0;padding:24px 26px;background:linear-gradient(180deg,#fffdf8,#f6f0e3);border:1px solid rgba(15,76,76,.18);border-radius:14px;box-shadow:var(--shadow)}
+.story__label{font-size:11px;letter-spacing:.08em;color:var(--teal);margin-bottom:12px}
+.story h3{font-family:var(--serif);font-size:24px;font-weight:600;margin:0 0 10px;line-height:1.45}
+.beat{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;padding:10px 0;border-top:1px dashed rgba(15,76,76,.2)}
+.beat:first-of-type{border-top:none}
+.beat__n{font-family:var(--mono);font-size:11px;color:var(--teal);padding-top:4px}
+.beat p{margin:0;font-size:15.5px}
+.beat q{font-family:var(--serif);font-size:17.5px;color:var(--maroon);quotes:'“' '”'}
+section.gal{padding:50px 0 10px;border-bottom:1px solid var(--line)}
+section.gal:last-of-type{border-bottom:none}
+.gal__head{display:flex;align-items:baseline;gap:12px;margin-bottom:6px;flex-wrap:wrap}
+.gal__num{font-family:var(--mono);font-size:10.5px;color:var(--surface);background:var(--teal);padding:3px 7px;border-radius:3px;letter-spacing:.08em}
+.gal__label{font-size:11px;color:var(--ochre);letter-spacing:.04em}
+h2{font-family:var(--serif);font-weight:600;font-size:clamp(25px,3.2vw,36px);line-height:1.4;margin:8px 0 12px}
+.lede{font-size:17px;color:var(--ink-dim);max-width:64ch;margin:0 0 24px;line-height:1.85}
+h3.sub{font-size:12px;letter-spacing:.06em;color:var(--ink-dim);margin:32px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--line);font-weight:500}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(268px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(212px,1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 20px;min-width:0}
+.card--accent{border-left:3px solid var(--maroon)}
+.card--sage{border-left:3px solid var(--teal)}
+.card--blue{border-left:3px solid var(--slate)}
+.card--amber{border-left:3px solid var(--ochre)}
+.card__label{font-size:11px;color:var(--ink-dim);margin-bottom:7px;display:flex;align-items:center;gap:7px}
+.card__label::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}
+.card h4{margin:0 0 8px;font-size:16.5px;font-weight:700;line-height:1.5}
+.card p{margin:0 0 8px;font-size:14.5px;color:var(--ink-dim);line-height:1.8}
+.card p:last-child{margin-bottom:0}
+.card ul{margin:6px 0 0;padding-left:20px;font-size:14.5px;color:var(--ink-dim)}
+.card li{margin-bottom:5px}
+.card strong{color:var(--ink)}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface);margin:18px 0}
+table{width:100%;border-collapse:collapse;font-size:14px}
+thead th{background:var(--surface-2);font-size:11.5px;color:var(--ink-dim);text-align:left;padding:10px 14px;border-bottom:1px solid var(--line-strong);white-space:nowrap;font-weight:500}
+td{padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.75}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:nth-child(even){background:rgba(29,33,28,.022)}
+td strong{color:var(--ink)}
+.tnum{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+details.th{border:1px solid var(--line);border-radius:10px;background:var(--surface);margin-bottom:10px;overflow:hidden}
+details.th summary{list-style:none;cursor:pointer;padding:14px 18px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;transition:background .15s}
+details.th summary::-webkit-details-marker{display:none}
+details.th summary:hover{background:var(--surface-2)}
+details.th .th__n{font-family:var(--mono);font-size:11px;color:var(--maroon);background:var(--maroon-dim);padding:3px 7px;border-radius:3px}
+details.th .th__t{font-weight:700;font-size:15.5px;line-height:1.5}
+details.th .th__t small{display:block;font-weight:400;font-size:12.5px;color:var(--ink-dim);margin-top:2px}
+details.th .th__x{font-family:var(--mono);font-size:14px;color:var(--ink-dim);transition:transform .2s}
+details.th[open] .th__x{transform:rotate(45deg)}
+details.th .th__b{padding:0 18px 18px;font-size:14.5px;color:var(--ink-dim);border-top:1px solid var(--line)}
+details.th .th__b p{margin:12px 0 0;line-height:1.85}
+details.th .th__b ul{margin:8px 0 0;padding-left:20px}
+details.th .th__b li{margin-bottom:5px}
+.exam{margin-top:12px;font-size:13px;padding:9px 12px;border-radius:7px;background:var(--ochre-dim);color:#5a3c06;border-left:2px solid var(--ochre);line-height:1.7}
+/* stress meter */
+.meter{margin:10px 0 16px}
+.meter__row{display:grid;grid-template-columns:112px minmax(0,1fr) 52px;gap:10px;align-items:center;margin-bottom:9px;font-size:13.5px}
+.meter__bar{height:9px;border-radius:5px;background:var(--surface-2);overflow:hidden}
+.meter__fill{height:100%;width:0;border-radius:5px;transition:width 1.1s cubic-bezier(.2,.7,.2,1) .2s}
+.in .meter__fill{width:var(--w)}
+.meter__v{font-family:var(--mono);font-size:11.5px;color:var(--ink-dim);text-align:right}
+/* gas */
+.gas{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:0;margin:20px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface)}
+.gas__s{padding:16px 18px;border-right:1px solid var(--line);min-width:0}
+.gas__s:last-child{border-right:none}
+.gas__n{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--maroon);margin-bottom:5px}
+.gas__t{font-weight:700;font-size:15px;margin-bottom:5px}
+.gas__p{font-size:13.5px;color:var(--ink-dim);margin:0;line-height:1.8}
+@media(max-width:760px){.gas{grid-template-columns:1fr}.gas__s{border-right:none;border-bottom:1px solid var(--line)}}
+.tl{position:relative;margin:24px 0 8px;padding-left:26px}
+.tl::before{content:'';position:absolute;left:7px;top:6px;bottom:6px;width:1px;background:var(--line-strong)}
+.tl__i{position:relative;padding:0 0 20px}
+.tl__i::before{content:'';position:absolute;left:-24px;top:9px;width:9px;height:9px;border-radius:50%;background:var(--bg);border:2px solid var(--teal)}
+.tl__d{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--teal);margin-bottom:3px}
+.tl__t{font-weight:700;font-size:15px;margin-bottom:3px}
+.tl__p{font-size:14.5px;color:var(--ink-dim);margin:0;line-height:1.8}
+.callout{border-left:3px solid var(--ochre);background:var(--ochre-dim);border-radius:0 8px 8px 0;padding:14px 18px;margin:20px 0;font-size:14.5px;line-height:1.85}
+.callout--sage{border-color:var(--teal);background:var(--teal-dim)}
+.callout--blue{border-color:var(--slate);background:var(--slate-dim)}
+.callout__t{font-size:11px;letter-spacing:.05em;margin-bottom:6px;font-weight:700}
+.callout p{margin:0 0 6px}
+.callout p:last-child{margin:0}
+.mn{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.mn__x{background:var(--surface);border:1px solid var(--line-strong);border-radius:8px;padding:10px 14px;font-size:14px;flex:1 1 160px;min-width:0;line-height:1.7}
+.mn__x b{display:block;font-family:var(--mono);font-size:15px;color:var(--maroon);letter-spacing:.05em;margin-bottom:2px}
+.rev{counter-reset:r;list-style:none;padding:0;margin:18px 0}
+.rev li{counter-increment:r;position:relative;padding:10px 0 10px 46px;border-bottom:1px solid var(--line);font-size:15px;line-height:1.8}
+.rev li:last-child{border-bottom:none}
+.rev li::before{content:counter(r,decimal-leading-zero);position:absolute;left:0;top:12px;font-family:var(--mono);font-size:11px;color:var(--maroon);background:var(--maroon-dim);padding:2px 6px;border-radius:3px}
+.rv{opacity:0;transform:translateY(16px);transition:opacity .6s cubic-bezier(.2,.7,.2,1),transform .6s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .rv{opacity:1;transform:none}
+  .meter__fill{width:var(--w)}
+}
+footer{padding:38px 0 0;font-size:13px;color:var(--ink-dim);border-top:1px solid var(--line);margin-top:20px;line-height:1.8}
+footer p{margin:0 0 8px}
+footer b{color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="progress" id="prog"></div>
+
+<div class="shell">
+<aside class="side">
+  <div>
+    <div class="side__brand">कक्षा 12 · मनोविज्ञान</div>
+    <h2 class="side__title">अध्याय 3<br>जीवन की चुनौतियों<br>का सामना</h2>
+  </div>
+  <nav id="nav">
+    <a href="#story">कहानी</a>
+    <a href="#g1">1 · तनाव क्या है?</a>
+    <a href="#g2">2 · तनाव के स्रोत</a>
+    <a href="#g3">3 · शरीर की प्रतिक्रिया</a>
+    <a href="#g4">4 · तनाव के प्रभाव</a>
+    <a href="#g5">5 · मूल्यांकन व दृढ़ता</a>
+    <a href="#g6">6 · सामना करना</a>
+    <a href="#g7">7 · जीवन कौशल</a>
+    <a href="#rev">पुनरावृत्ति व सुझाव</a>
+  </nav>
+  <div class="side__foot">NCERT कक्षा XII · मनोविज्ञान (037)<br>बोर्ड उत्तरों के लिए लिखे नोट्स</div>
+</aside>
+
+<main>
+
+<header class="hero">
+  <div class="kicker">अध्याय 03 · एनिमेटेड नोट्स</div>
+  <h1>जब तूफ़ान<br><em>भीतर आ जाए</em></h1>
+  <p class="hero__sub"><b>जीवन की चुनौतियों का सामना</b> — तनाव क्या है, कहाँ से आता है, शरीर व मन पर क्या करता है, और उससे निपटने का पूरा औज़ार-बक्सा — सब कुछ कहानी के ढंग से।</p>
+  <div class="chips">
+    <span class="chip chip--hot">बोर्ड में लगभग 9–15 अंक</span>
+    <span class="chip">GAS</span>
+    <span class="chip">सामना करने की रणनीतियाँ</span>
+    <span class="chip">जीवन कौशल</span>
+    <span class="chip">दृढ़ता (हार्डीनेस)</span>
+  </div>
+  <div class="scroll-cue"><span>↓</span> पढ़ना शुरू कीजिए</div>
+</header>
+
+<section class="story rv" id="story">
+  <div class="story__label">इस अध्याय को जोड़ने वाली कहानी</div>
+  <h3>रिया का तूफ़ान</h3>
+  <div class="beat"><div class="beat__n">01</div><p>छह सप्ताह बाद बोर्ड परीक्षा, पिता की नौकरी छूट गई है, और सबसे अच्छी सहेली ने बात करना बंद कर दिया है। हर परीक्षा से पहले रिया के हाथ काँपते हैं। वह परामर्शदाता से पूछती है — <q>क्या मैं कमजोर हूँ, या यह सामान्य है?</q></p></div>
+  <div class="beat"><div class="beat__n">02</div><p>परामर्शदाता कागज़ पर एक छोटी प्रयोगशाला बनाती हैं — सात कमरे। वे कहती हैं — <q>तनाव चरित्र की कमज़ोरी नहीं, एक प्रक्रिया है। चलिए, इसके हर हिस्से को देखें, फिर औज़ारों को।</q></p></div>
+  <div class="beat"><div class="beat__n">03</div><p>अंतिम कमरे तक रिया की समस्याएँ खत्म नहीं होतीं — पर उसके पास एक शब्दावली, तीन सामना-कौशल और पाँच जीवन कौशल आ जाते हैं। अभिभूत होने से सुसज्जित होने तक का यही बदलाव इस अध्याय का सार है।</p></div>
+</section>
+
+<section class="gal rv" id="g1">
+  <div class="gal__head"><span class="gal__num">कमरा 01</span><span class="gal__label">अलार्म का कमरा</span></div>
+  <h2>तनाव वास्तव में क्या है?</h2>
+  <p class="lede">तनाव परीक्षा, झगड़ा या बीमारी नहीं है। तनाव <b>प्रतिक्रियाओं का वह प्रतिरूप</b> है जो जीव तब बनाता है जब कोई घटना उसका संतुलन बिगाड़ देती है और उसकी सामना-क्षमता से बढ़ जाती है। घटना <b>तनावकर्ता (स्ट्रेसर)</b> है; प्रतिक्रिया <b>तनाव</b>।</p>
+
+  <div class="grid g2">
+    <div class="card card--sage rv">
+      <div class="card__label">दो रूप</div>
+      <h4>सुतनाव और दुस्तनाव</h4>
+      <p><b>सुतनाव (यूस्ट्रेस)</b> सकारात्मक घटनाओं का तनाव है — विवाह, पदोन्नति, नए विद्यालय का पहला दिन। यह ऊर्जा देता और प्रदर्शन सुधारता है। <b>दुस्तनाव (डिस्ट्रेस)</b> नकारात्मक घटनाओं का — असफलता, हानि, संघर्ष — जो शक्ति खींचता और हानि पहुँचाता है। शरीर वही, अर्थ भिन्न।</p>
+    </div>
+    <div class="card card--accent rv">
+      <div class="card__label">तीन दृष्टियाँ</div>
+      <h4>उद्दीपक, प्रतिक्रिया, लेन-देन</h4>
+      <p><b>उद्दीपक</b> के रूप में तनाव वह घटना है (परीक्षा, बाढ़)। <b>प्रतिक्रिया</b> के रूप में वह शारीरिक-मानसिक प्रतिक्रिया है (धड़कन बढ़ना, चिंता)। <b>लेन-देन</b> के रूप में वह <b>मूल्यांकन</b> है — क्या मैं इस माँग को अपनी क्षमता से बड़ी मानता हूँ।</p>
+    </div>
+  </div>
+
+  <div class="callout callout--blue rv"><div class="callout__t">लिखने योग्य परिभाषा</div><p>“तनाव उन उद्दीपक घटनाओं के प्रति जीव की प्रतिक्रियाओं का प्रतिरूप है जो उसका संतुलन बिगाड़ती हैं तथा उसकी सामना-क्षमता पर बोझ डालती या उससे अधिक हो जाती हैं।” एक उदाहरण जोड़िए — 2 अंक का उत्तर पूरा।</p></div>
+</section>
+
+<section class="gal rv" id="g2">
+  <div class="gal__head"><span class="gal__num">कमरा 02</span><span class="gal__label">स्रोत का कमरा</span></div>
+  <h2>तनाव कहाँ से आता है</h2>
+  <p class="lede">तनावकर्ताओं के चार परिवार, और एक जो पूरी तरह मन के भीतर बनता है — द्वंद्व।</p>
+
+  <div class="grid g2">
+    <div class="card rv"><div class="card__label">1</div><h4>जीवन की घटनाएँ</h4><p>बड़े परिवर्तन जिनके लिए पुनःसमायोजन चाहिए — विवाह, किसी की मृत्यु, नौकरी छूटना, शहर बदलना। होम्स व राहे के <b>सामाजिक पुनःसमायोजन मूल्यांकन पैमाने</b> ने हर घटना को जीवन-परिवर्तन इकाई दी; अधिक कुल अंक रोग-जोखिम बताते हैं।</p></div>
+    <div class="card rv"><div class="card__label">2</div><h4>दैनिक झंझटें</h4><p>छोटी परंतु बार-बार आने वाली irritants — यात्रा, शोर, पानी की कमी, झगड़े, समय-सीमाएँ। अकेले में छोटी, जमा होकर शक्तिशाली: दैनिक झंझटें प्रायः बड़ी घटनाओं से बेहतर ढंग से अस्वस्थता का पूर्वानुमान करती हैं।</p></div>
+    <div class="card rv"><div class="card__label">3</div><h4>आघातजनक घटनाएँ</h4><p>अचानक, गंभीर, जीवन-संकट वाली घटनाएँ — दुर्घटना, आपदा, हिंसा, युद्ध। ये <b>PTSD</b> उत्पन्न कर सकती हैं: घटना का बार-बार अनुभव, उससे बचाव, अति-सतर्कता तथा भावनात्मक सुन्नता।</p></div>
+    <div class="card rv"><div class="card__label">4</div><h4>दीर्घकालिक दबाव</h4><p>लंबे समय तक चलने वाले दबाव — गरीबी, परिवार में बीमारी, शत्रुतापूर्ण कार्यस्थल, किसी पर निर्भर व्यक्ति की देखभाल। यहाँ सुधरने के लिए कोई एक घटना नहीं; दबाव बस चलता रहता है।</p></div>
+  </div>
+
+  <h3 class="sub">चार द्वंद्व — मन द्वारा बनाया गया तनाव</h3>
+  <div class="grid g2">
+    <div class="card card--blue rv"><div class="card__label">उ–उ</div><h4>उपागम–उपागम</h4><p>दो आकर्षक विकल्प, केवल एक चुन सकते हैं — दो अच्छे महाविद्यालय, एक ही दिन दो मित्रों के विवाह। सबसे कम तनावपूर्ण; हानि केवल यह कि एक अच्छा विकल्प छूटा।</p></div>
+    <div class="card card--blue rv"><div class="card__label">प–प</div><h4>परिवर्जन–परिवर्जन</h4><p>दोनों विकल्प अप्रिय, एक चुनना ही है — पढ़ना या फेल होना, दवा लेना या बीमार रहना। व्यक्ति टालता रहता है, आशा में कि चुनाव ही टल जाए।</p></div>
+    <div class="card card--blue rv"><div class="card__label">उ–उ/प</div><h4>उपागम–परिवर्जन</h4><p>एक ही लक्ष्य में अच्छे व बुरे दोनों पक्ष — दूसरे शहर में अच्छी नौकरी। व्यक्ति डोलता रहता: खिंचता है, फिर पीछे हटता है। सर्वाधिक चिंता उत्पन्न करने वाला।</p></div>
+    <div class="card card--blue rv"><div class="card__label">दोहरा</div><h4>दोहरा उपागम–परिवर्जन</h4><p>दो विकल्प, दोनों में लाभ-हानि — दो नौकरियाँ, दो पाठ्यक्रम, दो शहर। वास्तविक जीवन के निर्णयों में सामान्य और सुलझाने में सबसे कठिन।</p></div>
+  </div>
+</section>
+
+<section class="gal rv" id="g3">
+  <div class="gal__head"><span class="gal__num">कमरा 03</span><span class="gal__label">शरीर का कमरा</span></div>
+  <h2>सामान्य अनुकूलन संलक्षण — सेली की तीन अवस्थाएँ</h2>
+  <p class="lede">हंस सेली ने पाया कि तनावकर्ता कोई भी हो, शरीर एक ही तीन-अवस्था वाले मार्ग से गुजरता है। उन्होंने इसे <b>सामान्य अनुकूलन संलक्षण (GAS)</b> कहा — सामान्य इसलिए कि कोई भी तनावकर्ता इसे जगाता है, अनुकूलन इसलिए कि यह सामना करने का प्रयास है।</p>
+
+  <div class="gas rv">
+    <div class="gas__s"><div class="gas__n">अवस्था 1</div><div class="gas__t">अलार्म प्रतिक्रिया</div><p class="gas__p">शरीर खतरे को पहचानकर तैयारी करता है: एड्रेनालिन व कोर्टिसोल बढ़ते, हृदयगति व श्वास तेज़, पुतलियाँ फैलतीं, पाचन धीमा। यही <b>लड़ो या भागो</b> प्रतिक्रिया है। प्रतिरोध क्षण भर के लिए सामान्य से <i>नीचे</i> गिरता है।</p></div>
+    <div class="gas__s"><div class="gas__n">अवस्था 2</div><div class="gas__t">प्रतिरोध</div><p class="gas__p">यदि तनावकर्ता बना रहे, शरीर उच्च-ऊर्जा वाली रक्षात्मक अवस्था में ठहर जाता है। बाहर से सामना होता दिखता है, परंतु कीमत भारी — संसाधन खर्च हो रहे हैं और <i>अन्य</i> तनावकर्ताओं के प्रति प्रतिरोध घटता है।</p></div>
+    <div class="gas__s"><div class="gas__n">अवस्था 3</div><div class="gas__t">थकावट</div><p class="gas__p">संसाधन समाप्त। व्यक्ति थकान, रोग या टूटन में गिर जाता है — यही वह अवस्था है जहाँ तनाव-जनित रोग प्रकट होते हैं और <b>बर्नआउट</b> (भावनात्मक थकावट, उदासीनता, उपलब्धि की कमी) होता है।</p></div>
+  </div>
+
+  <div class="meter rv">
+    <div class="meter__row"><span>अलार्म</span><div class="meter__bar"><div class="meter__fill" style="--w:35%;background:var(--teal)"></div></div><span class="meter__v">वृद्धि</span></div>
+    <div class="meter__row"><span>प्रतिरोध</span><div class="meter__bar"><div class="meter__fill" style="--w:70%;background:var(--ochre)"></div></div><span class="meter__v">उच्च</span></div>
+    <div class="meter__row"><span>थकावट</span><div class="meter__bar"><div class="meter__fill" style="--w:12%;background:var(--maroon)"></div></div><span class="meter__v">टूटन</span></div>
+  </div>
+  <p class="lede" style="margin-top:-6px">इन पट्टियों को शरीर की <b>उपलब्ध ऊर्जा</b> पढ़िए, तनावकर्ता का आकार नहीं: अलार्म में गिरावट, प्रतिरोध में ऊँची, थकावट में समाप्त।</p>
+</section>
+
+<section class="gal rv" id="g4">
+  <div class="gal__head"><span class="gal__num">कमरा 04</span><span class="gal__label">प्रभाव का कमरा</span></div>
+  <h2>तनाव आपके साथ क्या करता है</h2>
+  <p class="lede">तनाव एक साथ तीन जगह दिखता है: शरीर, मन और व्यवहार। अच्छे उत्तर में तीनों के नाम और एक-एक उदाहरण दीजिए।</p>
+
+  <div class="grid g3">
+    <div class="card card--accent rv"><div class="card__label">शारीरिक</div><h4>शरीर के भीतर</h4><p>हृदयगति व रक्तचाप बढ़ना, पसीना, मुँह सूखना, मांसपेशियों में तनाव, सिरदर्द, पाचन-समस्या, नींद बिगड़ना। दीर्घकाल में: उच्च रक्तचाप, हृदय रोग, अल्सर, दमा, प्रतिरक्षा में कमी।</p></div>
+    <div class="card card--sage rv"><div class="card__label">भावनात्मक</div><h4>मन के भीतर</h4><p>चिंता, चिड़चिड़ापन, उदासी, क्रोध, अभिभूत होने का बोध, आत्म-सम्मान में गिरावट, आत्मविश्वास की कमी; लंबे समय में अवसाद या बर्नआउट।</p></div>
+    <div class="card card--blue rv"><div class="card__label">संज्ञानात्मक व व्यवहारात्मक</div><h4>विचार व कार्य में</h4><p>एकाग्रता व स्मृति में कमी, निर्णय न ले पाना, नकारात्मक सोच; व्यवहार में — नींद-भूख बदलना, लोगों से कटना, टालना, चिढ़कर बोलना, धूम्रपान या नशे में वृद्धि।</p></div>
+  </div>
+
+  <h3 class="sub">तनाव और प्रतिरक्षा तंत्र</h3>
+  <div class="grid g2">
+    <div class="card rv"><div class="card__label">क्षेत्र</div><h4>मनो-तंत्रिका-प्रतिरक्षा विज्ञान</h4><p>यह मन (मनो), तंत्रिका तंत्र (न्यूरो) तथा प्रतिरक्षा तंत्र (इम्युनोलॉजी) के संबंधों का अध्ययन है। यही समझाता है कि मनोवैज्ञानिक तनाव व्यक्ति को शारीरिक रूप से बीमार कैसे बना देता है।</p></div>
+    <div class="card rv"><div class="card__label">क्रियाविधि</div><h4>रक्षक कोशिकाएँ कम</h4><p>तनाव में कोर्टिसोल व अन्य हार्मोन <b>श्वेत रक्त कोशिकाओं (ल्यूकोसाइट्स)</b> तथा <b>प्राकृतिक हत्यारा कोशिकाओं</b> की क्रियाशीलता दबा देते हैं, जो प्रतिजन — विषाणु, जीवाणु, ट्यूमर — से लड़ती हैं। इसीलिए परीक्षा के बाद विद्यार्थी बीमार पड़ते और तनावग्रस्त रोगी धीरे भरते हैं।</p></div>
+  </div>
+  <div class="callout rv"><div class="callout__t">परीक्षा पंक्ति</div><p>“तनाव प्रतिरक्षा तंत्र के माध्यम से स्वास्थ्य को प्रभावित करता है: दीर्घकालिक तनाव ल्यूकोसाइट्स व प्राकृतिक हत्यारा कोशिकाओं की संख्या व क्रियाशीलता घटा देता है, अतः संक्रमण के प्रति शरीर का प्रतिरोध गिर जाता है।”</p></div>
+</section>
+
+<section class="gal rv" id="g5">
+  <div class="gal__head"><span class="gal__num">कमरा 05</span><span class="gal__label">कवच का कमरा</span></div>
+  <h2>एक ही घटना किसी को तोड़ती है, किसी को नहीं — क्यों?</h2>
+  <p class="lede">दो उत्तर: आप घटना का <b>मूल्यांकन</b> कैसे करते हैं, और आप कितने <b>दृढ़</b> हैं।</p>
+
+  <h3 class="sub">संज्ञानात्मक मूल्यांकन — लाज़रस</h3>
+  <div class="grid g2">
+    <div class="card card--blue rv"><div class="card__label">चरण 1</div><h4>प्राथमिक मूल्यांकन</h4><p>“क्या यह खतरा है, हानि है, चुनौती है — या अप्रासंगिक?” वही परीक्षा एक विद्यार्थी के लिए खतरा, दूसरे के लिए चुनौती, तीसरे के लिए अप्रासंगिक है।</p></div>
+    <div class="card card--sage rv"><div class="card__label">चरण 2</div><h4>द्वितीयक मूल्यांकन</h4><p>“क्या मेरे पास सामना करने के संसाधन हैं?” यदि हाँ, तो माँग बड़ी होने पर भी तनाव कम रहता है। यदि नहीं, वही माँग अभिभूत कर देती है। तनाव माँग और समझी गई क्षमता के बीच के अंतर में रहता है।</p></div>
+  </div>
+
+  <h3 class="sub">दृढ़ता — कोबासा के तीन C</h3>
+  <div class="grid g3">
+    <div class="card card--amber rv"><div class="card__label">C1</div><h4>प्रतिबद्धता</h4><p>काम, संबंधों व समुदाय में जुड़ाव, अलगाव नहीं। “जो मैं करता हूँ उसका अर्थ है।”</p></div>
+    <div class="card card--amber rv"><div class="card__label">C2</div><h4>नियंत्रण</h4><p>यह विश्वास कि मैं घटनाओं को प्रभावित कर सकता हूँ, असहाय नहीं हूँ। “मैं इस पर कुछ कर सकता हूँ।”</p></div>
+    <div class="card card--amber rv"><div class="card__label">C3</div><h4>चुनौती</h4><p>परिवर्तन व कठिनाई को सामान्य तथा विकास का अवसर मानना, खतरा नहीं। “यह कठिन है, और मैं इससे सीख सकता हूँ।”</p></div>
+  </div>
+  <div class="callout callout--sage rv"><div class="callout__t">दृढ़ता क्यों महत्वपूर्ण है</div><p>कोबासा ने पाया कि समान तनाव में रहने वाले अधिकारियों में रोग भिन्न थे: प्रतिबद्धता, नियंत्रण व चुनौती में ऊँचे लोग स्वस्थ रहे। दृढ़ता तनावकर्ता को हटाती नहीं — वह मूल्यांकन और उसके बाद के सामना-व्यवहार को बदल देती है।</p></div>
+</section>
+
+<section class="gal rv" id="g6">
+  <div class="gal__head"><span class="gal__num">कमरा 06</span><span class="gal__label">औज़ार-बक्सा</span></div>
+  <h2>सामना करना — आप वास्तव में करते क्या हैं</h2>
+  <p class="lede"><b>सामना (कॉपिंग)</b> तनावपूर्ण स्थिति की माँगों तथा उनसे उत्पन्न भावनाओं के प्रबंधन की प्रक्रिया है। मनोवैज्ञानिक इसे दो उपयोगी ढंगों से वर्गीकृत करते हैं।</p>
+
+  <h3 class="sub">एंडलर व पार्कर की तीन रणनीतियाँ</h3>
+  <div class="grid g3">
+    <div class="card card--sage rv"><div class="card__label">1</div><h4>कार्य-उन्मुख</h4><p>समस्या पर ही प्रहार — योजना बनाना, सूचना जुटाना, समय-सारणी बनाना, सहायता माँगना। तब सर्वोत्तम जब तनावकर्ता नियंत्रणीय हो।</p></div>
+    <div class="card card--accent rv"><div class="card__label">2</div><h4>भावना-उन्मुख</h4><p>अनुभूति का प्रबंधन — मित्र से बात, पुनर्व्याख्या, प्रार्थना, रोना, हास्य। तब सर्वोत्तम जब तनावकर्ता बदला न जा सके।</p></div>
+    <div class="card card--blue rv"><div class="card__label">3</div><h4>परिवर्जन-उन्मुख</h4><p>स्थिति से बचना — इनकार, ध्यान भटकाना, सोना, नशा, टालना। शीघ्र राहत देता, परंतु प्रायः समस्या और बढ़ा देता है।</p></div>
+  </div>
+
+  <h3 class="sub">लाज़रस व फोकमैन की दो रणनीतियाँ</h3>
+  <div class="tw rv">
+    <table>
+      <thead><tr><th>रणनीति</th><th>उद्देश्य</th><th>उदाहरण</th><th>कब उपयुक्त</th></tr></thead>
+      <tbody>
+        <tr><td><strong>समस्या-केंद्रित</strong></td><td>स्थिति बदलना</td><td>अध्ययन योजना बनाना, समय-सीमा पर बात करना</td><td>तनावकर्ता नियंत्रणीय हो</td></tr>
+        <tr><td><strong>भावना-केंद्रित</strong></td><td>उसके प्रति प्रतिक्रिया बदलना</td><td>शिथिलीकरण, पुनर्मूल्यांकन, सहायता लेना</td><td>तनावकर्ता नियंत्रणीय न हो</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="sub">तनाव-प्रबंधन की तकनीकें जो सूचीबद्ध कर सकें</h3>
+  <div class="grid g2">
+    <div class="card rv"><div class="card__label">शरीर</div><h4>शिथिलीकरण व बायोफीडबैक</h4><p><b>प्रगतिशील मांसपेशी शिथिलीकरण</b> — मांसपेशी-समूहों को बारी-बारी तानना व छोड़ना। <b>ध्यान व योग</b> — ध्यान-प्रशिक्षण व श्वास-नियंत्रण। <b>बायोफीडबैक</b> — यंत्र व्यक्ति को उसकी हृदयगति या मांसपेशी-तनाव दिखाते हैं ताकि वह उसे नियंत्रित करना सीखे।</p></div>
+    <div class="card rv"><div class="card__label">मन</div><h4>संज्ञानात्मक पुनर्गठन</h4><p>अतार्किक विश्वासों (“मुझे टॉप करना ही है, वरना मैं व्यर्थ हूँ”) की पहचान कर उन्हें यथार्थवादी विश्वासों से बदलना। साथ में <b>सृजनात्मक कल्पना</b> — शांत, सफल प्रदर्शन की कल्पना — तथा <b>स्व-निर्देश</b> (“धीरे, एक प्रश्न एक बार में”)।</p></div>
+    <div class="card rv"><div class="card__label">व्यवहार</div><h4>कौशल व आदतें</h4><p><b>अभिकथन प्रशिक्षण</b> — आक्रामकता के बिना ‘ना’ कहना व आवश्यकताएँ व्यक्त करना; <b>समय-प्रबंधन</b>; नियमित व्यायाम; पर्याप्त नींद; संतुलित भोजन; कैफीन व स्क्रीन में कमी।</p></div>
+    <div class="card rv"><div class="card__label">सामाजिक</div><h4>सहारा व हास्य</h4><p>परिवार, मित्रों या परामर्शदाता से बात तनाव को सहारा देती है; शौक, हँसी तथा समूह की सदस्यता भी। शोध में <b>सामाजिक सहारा</b> सबसे प्रबल एकल रक्षकों में है।</p></div>
+  </div>
+</section>
+
+<section class="gal rv" id="g7">
+  <div class="gal__head"><span class="gal__num">कमरा 07</span><span class="gal__label">जीवन-कौशल का कमरा</span></div>
+  <h2>दस जीवन कौशल — WHO की सूची</h2>
+  <p class="lede">जीवन कौशल वे योग्यताएँ हैं जो अनुकूली व सकारात्मक व्यवहार संभव बनाती हैं, जिससे व्यक्ति दैनिक जीवन की माँगों व चुनौतियों का प्रभावी सामना कर सके। दस याद रखिए; कोई तीन प्रायः 3 अंक के लिए पूछे जाते हैं।</p>
+
+  <div class="grid g3">
+    <div class="card rv"><div class="card__label">1</div><h4>आत्म-जागरूकता</h4><p>अपने चरित्र, शक्तियों, कमजोरियों व भावनाओं को जानना।</p></div>
+    <div class="card rv"><div class="card__label">2</div><h4>सहानुभूति</h4><p>दूसरे की भावनाओं व स्थिति को समझना और उसमें साझीदार होना।</p></div>
+    <div class="card rv"><div class="card__label">3</div><h4>तनाव से सामना</h4><p>तनाव के स्रोतों को पहचानना और उन्हें घटाने के लिए कार्य करना।</p></div>
+    <div class="card rv"><div class="card__label">4</div><h4>भावनाओं से सामना</h4><p>भावनाओं को पहचानना और उन पर उपयुक्त प्रतिक्रिया देना।</p></div>
+    <div class="card rv"><div class="card__label">5</div><h4>समीक्षात्मक चिंतन</h4><p>सूचना तथा उसके प्रभावों का वस्तुनिष्ठ विश्लेषण।</p></div>
+    <div class="card rv"><div class="card__label">6</div><h4>सृजनात्मक चिंतन</h4><p>नई संभावनाएँ व विकल्प उत्पन्न करना।</p></div>
+    <div class="card rv"><div class="card__label">7</div><h4>निर्णय लेना</h4><p>परिणामों को तौलकर विकल्पों में से चुनना।</p></div>
+    <div class="card rv"><div class="card__label">8</div><h4>समस्या-समाधान</h4><p>कठिनाई पर रचनात्मक रूप से काम करना, उससे बचना नहीं।</p></div>
+    <div class="card rv"><div class="card__label">9</div><h4>प्रभावी संचार</h4><p>अपनी बात स्पष्ट कहना और सुनना — शाब्दिक व अशाब्दिक दोनों।</p></div>
+    <div class="card rv"><div class="card__label">10</div><h4>अंतर्वैयक्तिक संबंध</h4><p>स्वस्थ, सम्मानजनक संबंध बनाना व बनाए रखना।</p></div>
+  </div>
+</section>
+
+<section class="gal rv" id="rev">
+  <div class="gal__head"><span class="gal__num">पुनरावृत्ति</span><span class="gal__label">प्रयोगशाला बंद करने से पहले</span></div>
+  <h2>बारह पंक्तियाँ जो पूरा अध्याय थामे रखती हैं</h2>
+  <ol class="rev">
+    <li><b>तनाव</b> = माँग के संतुलन बिगाड़ने और सामना-क्षमता से बढ़ने पर उत्पन्न प्रतिक्रिया-प्रतिरूप; घटना <b>तनावकर्ता</b> है।</li>
+    <li><b>सुतनाव</b> सकारात्मक तनाव; <b>दुस्तनाव</b> नकारात्मक तनाव।</li>
+    <li>स्रोत: <b>जीवन की घटनाएँ, दैनिक झंझटें, आघातजनक घटनाएँ, दीर्घकालिक दबाव</b> — तथा <b>द्वंद्व</b>।</li>
+    <li>चार द्वंद्व: उपागम–उपागम, परिवर्जन–परिवर्जन, उपागम–परिवर्जन, दोहरा उपागम–परिवर्जन।</li>
+    <li><b>GAS (सेली)</b>: अलार्म → प्रतिरोध → थकावट; लंबा तनाव <b>बर्नआउट</b> देता है।</li>
+    <li>प्रभाव <b>शारीरिक, भावनात्मक, संज्ञानात्मक व व्यवहारात्मक</b> होते हैं।</li>
+    <li><b>मनो-तंत्रिका-प्रतिरक्षा विज्ञान</b> मन, तंत्रिका तंत्र व प्रतिरक्षा को जोड़ता; तनाव ल्यूकोसाइट्स व प्राकृतिक हत्यारा कोशिकाएँ घटाता है।</li>
+    <li><b>संज्ञानात्मक मूल्यांकन (लाज़रस)</b>: प्राथमिक (“खतरा है?”) व द्वितीयक (“सामना कर सकता हूँ?”)।</li>
+    <li><b>दृढ़ता (कोबासा)</b>: प्रतिबद्धता, नियंत्रण, चुनौती।</li>
+    <li><b>सामना</b>: कार्य-, भावना- व परिवर्जन-उन्मुख (एंडलर व पार्कर); समस्या-केंद्रित बनाम भावना-केंद्रित (लाज़रस व फोकमैन)।</li>
+    <li>प्रबंधन: शिथिलीकरण, ध्यान, बायोफीडबैक, संज्ञानात्मक पुनर्गठन, अभिकथन, समय-प्रबंधन, व्यायाम, सामाजिक सहारा।</li>
+    <li><b>दस जीवन कौशल</b> (WHO): आत्म-जागरूकता, सहानुभूति, तनाव से सामना, भावनाओं से सामना, समीक्षात्मक चिंतन, सृजनात्मक चिंतन, निर्णय लेना, समस्या-समाधान, प्रभावी संचार, अंतर्वैयक्तिक संबंध।</li>
+  </ol>
+
+  <h3 class="sub">हाशिये पर लिखने योग्य संकेत-शब्द</h3>
+  <div class="mn">
+    <div class="mn__x"><b>अ–प्र–थ</b>अलार्म, प्रतिरोध, थकावट (GAS)</div>
+    <div class="mn__x"><b>प्र–नि–चु</b>प्रतिबद्धता, नियंत्रण, चुनौती (दृढ़ता)</div>
+    <div class="mn__x"><b>का–भा–प</b>कार्य, भावना, परिवर्जन (एंडलर व पार्कर)</div>
+    <div class="mn__x"><b>4 स्रोत</b>जीवन घटनाएँ, झंझटें, आघात, दीर्घ दबाव</div>
+  </div>
+
+  <h3 class="sub">अंकों के अनुसार उत्तर कैसे लिखें</h3>
+  <div class="tw">
+    <table>
+      <thead><tr><th>अंक</th><th>परीक्षक क्या चाहता है</th><th>उत्तर का ढाँचा</th></tr></thead>
+      <tbody>
+        <tr><td class="tnum">1</td><td>एक शब्द या उदाहरण</td><td>नाम लिखिए और रुक जाइए।</td></tr>
+        <tr><td class="tnum">2</td><td>परिभाषा + उदाहरण</td><td>दो वाक्य, जिनमें एक ठोस उदाहरण।</td></tr>
+        <tr><td class="tnum">3</td><td>संकल्पना + तीन बिंदु</td><td>परिभाषा, क्रमांकित बिंदु, उदाहरण।</td></tr>
+        <tr><td class="tnum">4</td><td>संकल्पना + चार बिंदु / अवस्थाएँ</td><td>प्रतिमान व प्रस्तावक का नाम; उपयोग पर समापन।</td></tr>
+        <tr><td class="tnum">6</td><td>पूर्ण प्रस्तुति</td><td>परिभाषा → अवस्थाएँ/प्रकार → प्रभाव → प्रबंधन।</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout callout--sage"><div class="callout__t">इस अध्याय से बार-बार पूछे जाने वाले पाँच प्रश्न</div>
+    <p>1. GAS की तीन अवस्थाएँ समझाइए। 2. तनाव के स्रोतों के नाम व व्याख्या। 3. स्वास्थ्य पर तनाव के प्रभाव। 4. कोई तीन सामना-रणनीतियाँ समझाइए। 5. कोई तीन जीवन कौशल समझाइए।</p>
+  </div>
+</section>
+
+<footer>
+  <p><b>स्रोत।</b> ये नोट्स NCERT कक्षा 12 मनोविज्ञान पाठ्यपुस्तक के अध्याय 3 (<i>जीवन की चुनौतियों का सामना</i>) पर आधारित हैं, जो CBSE, यूपी बोर्ड तथा ISC का साझा पाठ्यक्रम है।</p>
+  <p><b>कैसे पढ़ें।</b> एक कमरा पढ़िए, बंद कीजिए और बारह पुनरावृत्ति-पंक्तियाँ बोलकर दोहराइए। यदि यह कर सकें तो इस अध्याय का कोई भी 1, 2, 3, 4 या 6 अंक का प्रश्न हल कर सकेंगे।</p>
+</footer>
+
+</main>
+</div>
+
+<script>
+(function(){
+  var prog = document.getElementById('prog');
+  function onScroll(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    prog.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
+  }
+  addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  var items = document.querySelectorAll('.rv');
+  if ('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, {rootMargin:'0px 0px -8% 0px', threshold:0.08});
+    items.forEach(function(el){ io.observe(el); });
+  } else {
+    items.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  var links = Array.prototype.slice.call(document.querySelectorAll('#nav a'));
+  var sections = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  function active(){
+    var y = scrollY + 140, best = 0;
+    sections.forEach(function(s, i){ if (s && s.offsetTop <= y) best = i; });
+    links.forEach(function(a, i){ a.classList.toggle('active', i === best); });
+  }
+  addEventListener('scroll', active, {passive:true});
+  active();
+})();
+</script>
+</body>
+</html>

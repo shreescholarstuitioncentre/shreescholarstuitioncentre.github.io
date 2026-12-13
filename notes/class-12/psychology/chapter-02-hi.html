@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="hi" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>अध्याय 2 · आत्म एवं व्यक्तित्व — एनिमेटेड नोट्स</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@400;600;700&family=Noto+Sans+Devanagari:wght@300;400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fbf7f8;
+  --surface:#ffffff;
+  --surface-2:#f3ecef;
+  --ink:#221a1f;
+  --ink-dim:#6a5f66;
+  --line:rgba(34,26,31,.10);
+  --line-strong:rgba(34,26,31,.20);
+  --plum:#4c1d3d;
+  --plum-dim:rgba(76,29,61,.09);
+  --gold:#a1782a;
+  --gold-dim:rgba(161,120,42,.13);
+  --teal:#155e59;
+  --teal-dim:rgba(21,94,89,.10);
+  --rose:#9f1239;
+  --rose-dim:rgba(159,18,57,.10);
+  --serif:'Noto Serif Devanagari',Georgia,serif;
+  --sans:'Noto Sans Devanagari',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,Consolas,monospace;
+  --shadow:0 1px 2px rgba(34,26,31,.05),0 8px 26px -14px rgba(34,26,31,.22);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);
+  font-size:16.5px;line-height:1.85;overflow-wrap:break-word;
+  background-image:
+    radial-gradient(ellipse 900px 520px at 8% -8%,rgba(76,29,61,.08),transparent 62%),
+    radial-gradient(ellipse 820px 520px at 96% 2%,rgba(161,120,42,.10),transparent 64%);
+  background-attachment:fixed;
+}
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--plum),var(--gold),var(--rose));z-index:200;transition:width .12s linear}
+.shell{display:grid;grid-template-columns:252px minmax(0,1fr);max-width:1260px;margin:0 auto}
+.side{position:sticky;top:0;height:100vh;padding:34px 16px 34px 24px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:18px}
+.side__brand{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-dim)}
+.side__title{font-family:var(--serif);font-size:19px;line-height:1.45;margin:0;font-weight:600}
+.side nav{display:flex;flex-direction:column;gap:2px;overflow:auto}
+.side nav a{font-size:13px;color:var(--ink-dim);text-decoration:none;padding:6px 9px;border-radius:6px;border-left:2px solid transparent;transition:background .15s,color .15s,border-color .15s;line-height:1.5}
+.side nav a:hover{background:var(--surface-2);color:var(--ink)}
+.side nav a.active{background:var(--plum-dim);color:var(--plum);border-left-color:var(--plum);font-weight:500}
+.side__foot{margin-top:auto;font-size:11.5px;color:var(--ink-dim);line-height:1.6}
+main{min-width:0;padding:0 40px 90px}
+@media(max-width:980px){
+  .shell{grid-template-columns:1fr}
+  .side{position:static;height:auto;border-right:none;border-bottom:1px solid var(--line);padding:18px 18px 10px}
+  .side nav{flex-direction:row;overflow-x:auto;gap:6px;padding-bottom:8px}
+  .side nav a{white-space:nowrap;border-left:none;border-bottom:2px solid transparent}
+  .side nav a.active{border-left:none;border-bottom-color:var(--plum)}
+  .side__foot{display:none}
+  main{padding:0 18px 70px}
+}
+.hero{padding:60px 0 38px;border-bottom:1px solid var(--line)}
+.kicker{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:10px}
+.kicker::before{content:'';width:26px;height:1px;background:var(--gold)}
+h1{font-family:var(--serif);font-weight:600;font-size:clamp(32px,5vw,54px);line-height:1.3;letter-spacing:-.2px;margin:14px 0 10px}
+h1 em{font-style:normal;color:var(--plum)}
+.hero__sub{font-size:17.5px;color:var(--ink-dim);max-width:58ch;margin:0 0 20px;line-height:1.8}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:11.5px;padding:4px 10px;border-radius:4px;background:var(--surface);border:1px solid var(--line-strong);color:var(--ink-dim)}
+.chip--hot{background:var(--gold-dim);border-color:rgba(161,120,42,.32);color:var(--gold)}
+.scroll-cue{margin-top:30px;font-size:11.5px;color:var(--ink-dim);display:flex;align-items:center;gap:8px}
+.scroll-cue span{display:inline-block;animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+.story{margin:42px 0;padding:24px 26px;background:linear-gradient(180deg,#fffdfe,#f7eff3);border:1px solid rgba(76,29,61,.18);border-radius:14px;box-shadow:var(--shadow)}
+.story__label{font-size:11px;letter-spacing:.08em;color:var(--plum);margin-bottom:12px}
+.story h3{font-family:var(--serif);font-size:24px;font-weight:600;margin:0 0 10px;line-height:1.45}
+.beat{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;padding:10px 0;border-top:1px dashed rgba(76,29,61,.22)}
+.beat:first-of-type{border-top:none}
+.beat__n{font-family:var(--mono);font-size:11px;color:var(--plum);padding-top:4px}
+.beat p{margin:0;font-size:15.5px}
+.beat q{font-family:var(--serif);font-size:17.5px;color:var(--teal);quotes:'“' '”'}
+section.gal{padding:50px 0 10px;border-bottom:1px solid var(--line)}
+section.gal:last-of-type{border-bottom:none}
+.gal__head{display:flex;align-items:baseline;gap:12px;margin-bottom:6px;flex-wrap:wrap}
+.gal__num{font-family:var(--mono);font-size:10.5px;color:var(--surface);background:var(--plum);padding:3px 7px;border-radius:3px;letter-spacing:.08em}
+.gal__label{font-size:11px;color:var(--gold);letter-spacing:.04em}
+h2{font-family:var(--serif);font-weight:600;font-size:clamp(25px,3.2vw,36px);line-height:1.4;margin:8px 0 12px}
+.lede{font-size:17px;color:var(--ink-dim);max-width:64ch;margin:0 0 24px;line-height:1.85}
+h3.sub{font-size:12px;letter-spacing:.06em;color:var(--ink-dim);margin:32px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--line);font-weight:500}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(268px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(212px,1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 20px;min-width:0}
+.card--accent{border-left:3px solid var(--rose)}
+.card--sage{border-left:3px solid var(--teal)}
+.card--blue{border-left:3px solid var(--plum)}
+.card--amber{border-left:3px solid var(--gold)}
+.card__label{font-size:11px;color:var(--ink-dim);margin-bottom:7px;display:flex;align-items:center;gap:7px}
+.card__label::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}
+.card h4{margin:0 0 8px;font-size:16.5px;font-weight:700;line-height:1.5}
+.card p{margin:0 0 8px;font-size:14.5px;color:var(--ink-dim);line-height:1.8}
+.card p:last-child{margin-bottom:0}
+.card ul{margin:6px 0 0;padding-left:20px;font-size:14.5px;color:var(--ink-dim)}
+.card li{margin-bottom:5px}
+.card strong{color:var(--ink)}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface);margin:18px 0}
+table{width:100%;border-collapse:collapse;font-size:14px}
+thead th{background:var(--surface-2);font-size:11.5px;color:var(--ink-dim);text-align:left;padding:10px 14px;border-bottom:1px solid var(--line-strong);white-space:nowrap;font-weight:500}
+td{padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.75}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:nth-child(even){background:rgba(34,26,31,.022)}
+td strong{color:var(--ink)}
+.tnum{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+details.th{border:1px solid var(--line);border-radius:10px;background:var(--surface);margin-bottom:10px;overflow:hidden}
+details.th summary{list-style:none;cursor:pointer;padding:14px 18px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;transition:background .15s}
+details.th summary::-webkit-details-marker{display:none}
+details.th summary:hover{background:var(--surface-2)}
+details.th .th__n{font-family:var(--mono);font-size:11px;color:var(--rose);background:var(--rose-dim);padding:3px 7px;border-radius:3px}
+details.th .th__t{font-weight:700;font-size:15.5px;line-height:1.5}
+details.th .th__t small{display:block;font-weight:400;font-size:12.5px;color:var(--ink-dim);margin-top:2px}
+details.th .th__x{font-family:var(--mono);font-size:14px;color:var(--ink-dim);transition:transform .2s}
+details.th[open] .th__x{transform:rotate(45deg)}
+details.th .th__b{padding:0 18px 18px;font-size:14.5px;color:var(--ink-dim);border-top:1px solid var(--line)}
+details.th .th__b p{margin:12px 0 0;line-height:1.85}
+details.th .th__b ul{margin:8px 0 0;padding-left:20px}
+details.th .th__b li{margin-bottom:5px}
+.exam{margin-top:12px;font-size:13px;padding:9px 12px;border-radius:7px;background:var(--gold-dim);color:#5a4008;border-left:2px solid var(--gold);line-height:1.7}
+.tl{position:relative;margin:24px 0 8px;padding-left:26px}
+.tl::before{content:'';position:absolute;left:7px;top:6px;bottom:6px;width:1px;background:var(--line-strong)}
+.tl__i{position:relative;padding:0 0 20px}
+.tl__i::before{content:'';position:absolute;left:-24px;top:9px;width:9px;height:9px;border-radius:50%;background:var(--bg);border:2px solid var(--teal)}
+.tl__d{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--teal);margin-bottom:3px}
+.tl__t{font-weight:700;font-size:15px;margin-bottom:3px}
+.tl__p{font-size:14.5px;color:var(--ink-dim);margin:0;line-height:1.8}
+.callout{border-left:3px solid var(--gold);background:var(--gold-dim);border-radius:0 8px 8px 0;padding:14px 18px;margin:20px 0;font-size:14.5px;line-height:1.85}
+.callout--sage{border-color:var(--teal);background:var(--teal-dim)}
+.callout--blue{border-color:var(--plum);background:var(--plum-dim)}
+.callout__t{font-size:11px;letter-spacing:.05em;margin-bottom:6px;font-weight:700}
+.callout p{margin:0 0 6px}
+.callout p:last-child{margin:0}
+.mn{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.mn__x{background:var(--surface);border:1px solid var(--line-strong);border-radius:8px;padding:10px 14px;font-size:14px;flex:1 1 160px;min-width:0;line-height:1.7}
+.mn__x b{display:block;font-family:var(--mono);font-size:15px;color:var(--rose);letter-spacing:.05em;margin-bottom:2px}
+.rev{counter-reset:r;list-style:none;padding:0;margin:18px 0}
+.rev li{counter-increment:r;position:relative;padding:10px 0 10px 46px;border-bottom:1px solid var(--line);font-size:15px;line-height:1.8}
+.rev li:last-child{border-bottom:none}
+.rev li::before{content:counter(r,decimal-leading-zero);position:absolute;left:0;top:12px;font-family:var(--mono);font-size:11px;color:var(--rose);background:var(--rose-dim);padding:2px 6px;border-radius:3px}
+.rv{opacity:0;transform:translateY(16px);transition:opacity .6s cubic-bezier(.2,.7,.2,1),transform .6s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .rv{opacity:1;transform:none}
+}
+footer{padding:38px 0 0;font-size:13px;color:var(--ink-dim);border-top:1px solid var(--line);margin-top:20px;line-height:1.8}
+footer p{margin:0 0 8px}
+footer b{color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="progress" id="prog"></div>
+
+<div class="shell">
+<aside class="side">
+  <div>
+    <div class="side__brand">कक्षा 12 · मनोविज्ञान</div>
+    <h2 class="side__title">अध्याय 2<br>आत्म एवं<br>व्यक्तित्व</h2>
+  </div>
+  <nav id="nav">
+    <a href="#story">कहानी</a>
+    <a href="#g1">1 · आत्म</a>
+    <a href="#g2">2 · व्यक्तित्व क्या है?</a>
+    <a href="#g3">3 · प्रकार उपागम</a>
+    <a href="#g4">4 · लक्षण उपागम</a>
+    <a href="#g5">5 · मनोगतिकी</a>
+    <a href="#g6">6 · व्यवहारवादी व मानवतावादी</a>
+    <a href="#g7">7 · मूल्यांकन</a>
+    <a href="#rev">पुनरावृत्ति व सुझाव</a>
+  </nav>
+  <div class="side__foot">NCERT कक्षा XII · मनोविज्ञान (037)<br>बोर्ड उत्तरों के लिए लिखे नोट्स</div>
+</aside>
+
+<main>
+
+<header class="hero">
+  <div class="kicker">अध्याय 02 · एनिमेटेड नोट्स</div>
+  <h1>अंकों के पीछे<br><em>कौन-सा व्यक्ति है?</em></h1>
+  <p class="hero__sub"><b>आत्म एवं व्यक्तित्व</b> — हम स्वयं को कैसे जानते हैं, मनोवैज्ञानिक लोगों को प्रकार व लक्षणों में क्यों बाँटते हैं, फ्रायड ने सतह के नीचे क्या देखा, और व्यक्तित्व वास्तव में कैसे मापा जाता है — सब कुछ कहानी के ढंग से।</p>
+  <div class="chips">
+    <span class="chip chip--hot">बोर्ड में लगभग 15–19 अंक</span>
+    <span class="chip">5 उपागम</span>
+    <span class="chip">रक्षा युक्तियाँ</span>
+    <span class="chip">बिग फाइव</span>
+    <span class="chip">मूल्यांकन विधियाँ</span>
+  </div>
+  <div class="scroll-cue"><span>↓</span> पढ़ना शुरू कीजिए</div>
+</header>
+
+<section class="story rv" id="story">
+  <div class="story__label">इस अध्याय को जोड़ने वाली कहानी</div>
+  <h3>मीरा आईनों के कक्ष में स्वयं से मिलती है</h3>
+  <div class="beat"><div class="beat__n">01</div><p>मीरा के रिपोर्ट कार्ड पर लिखा है — “कक्षा में औसत, बातूनी, लापरवाह”। घर पर वही मीरा है जो माँ की थकान भाँप लेती है। वह पूछती है — <q>असली मैं कौन-सी हूँ?</q></p></div>
+  <div class="beat"><div class="beat__n">02</div><p>उसकी मनोविज्ञान पढ़ने वाली चचेरी बहन उसे आईनों के एक कक्ष में ले जाती है। हर आईना अलग उत्तर दिखाता है — कोई उसका <b>आत्म</b>, कोई उसका <b>प्रकार</b>, कोई उसके <b>लक्षण</b>, कोई उसका <b>अचेतन</b>, कोई उसका <b>अधिगम-इतिहास</b>।</p></div>
+  <div class="beat"><div class="beat__n">03</div><p>कोई आईना गलत नहीं, परंतु कोई पूरा भी नहीं। अंतिम कक्ष तक मीरा समझ जाती है कि व्यक्तित्व कोई एक लेबल नहीं, <em>अनेक कोणों से देखा गया एक प्रतिरूप</em> है — और परीक्षा में यही लिखना है।</p></div>
+</section>
+
+<section class="gal rv" id="g1">
+  <div class="gal__head"><span class="gal__num">आईना 01</span><span class="gal__label">पहला कमरा</span></div>
+  <h2>आत्म — आप स्वयं को कैसे देखते हैं</h2>
+  <p class="lede">व्यक्तित्व का वर्णन करने से पहले मनोविज्ञान पूछता है कि आप स्वयं का वर्णन कैसे करते हैं। <b>आत्म</b> अपने बारे में आपके अनुभवों, विचारों व भावनाओं की समग्रता है — और यह एक वस्तु नहीं, एक छोटी प्रणाली है।</p>
+
+  <div class="grid g2">
+    <div class="card card--sage rv">
+      <div class="card__label">दो पहचानें</div>
+      <h4>व्यक्तिगत व सामाजिक पहचान</h4>
+      <p><b>व्यक्तिगत पहचान</b> — वे विशेषताएँ जिनसे आप स्वयं को एक व्यक्ति के रूप में बताते हैं: “मैं परिश्रमी हूँ, संकोची हूँ, अच्छा गाता हूँ।” <b>सामाजिक पहचान</b> — वे विशेषताएँ जो आपको समूहों से जोड़ती हैं: “मैं सिख हूँ, केरल से हूँ, कक्षा-मॉनिटर हूँ, क्रिकेट प्रशंसक हूँ।” दोनों मिलकर “मैं कौन हूँ?” का उत्तर देती हैं।</p>
+    </div>
+    <div class="card card--accent rv">
+      <div class="card__label">मूल विचार</div>
+      <h4>आत्म-संकल्पना</h4>
+      <p>अपनी प्रकृति, गुणों व सामान्य व्यवहार के बारे में आपके विश्वासों का समूह — “अपने बारे में मेरा सिद्धांत”। यह अंतर्क्रिया से बनती है: दूसरे आप पर कैसे प्रतिक्रिया देते हैं, वही वह आईना बन जाता है जिसमें आप स्वयं को देखते हैं।</p>
+    </div>
+  </div>
+
+  <h3 class="sub">आत्म से जुड़े चार गुण जिनके बारे में बोर्ड पूछता है</h3>
+  <div class="grid g3">
+    <div class="card rv"><div class="card__label">1</div><h4>आत्म-सम्मान</h4><p>स्वयं का <b>मूल्यांकन</b> — आप स्वयं को कितना पसंद करते व महत्व देते हैं। उच्च आत्म-सम्मान अहंकार नहीं; वह मूल्य की स्थिर भावना है जो असफलता के बाद भी बनी रहती है।</p></div>
+    <div class="card rv"><div class="card__label">2</div><h4>आत्म-कुशलता</h4><p>यह विश्वास कि <b>आप कोई विशेष कार्य कर सकते हैं</b> — “मैं यह प्रश्न-पत्र हल कर सकता हूँ”। बंडूरा ने दिखाया कि यह सामान्य आत्मविश्वास से बेहतर ढंग से प्रयास व लगन का पूर्वानुमान करता है।</p></div>
+    <div class="card rv"><div class="card__label">3</div><h4>आत्म-नियमन</h4><p>लक्ष्य तक पहुँचने के लिए अपने व्यवहार, विचार व भावनाओं पर नियंत्रण — कल की परीक्षा के लिए आज फिल्म छोड़ देना।</p></div>
+    <div class="card rv"><div class="card__label">4</div><h4>आत्म-निगरानी</h4><p>स्थिति के अनुसार अपने व्यवहार को देखना व समायोजित करना — मित्रों के साथ शोर करने वाला व्यक्ति साक्षात्कार में शांत रहता है।</p></div>
+  </div>
+
+  <div class="callout callout--sage rv"><div class="callout__t">इन दोनों को मिलाइए मत</div><p><b>आत्म-सम्मान</b> मूल्य का निर्णय है (“मैं एक योग्य व्यक्ति हूँ”)। <b>आत्म-कुशलता</b> किसी कार्य के लिए क्षमता का निर्णय है (“मैं यह विशेष कार्य कर सकता हूँ”)। किसी विद्यार्थी का आत्म-सम्मान ऊँचा हो सकता है और गणित के लिए आत्म-कुशलता निम्न।</p></div>
+
+  <h3 class="sub">संस्कृति भिन्न आत्म बनाती है</h3>
+  <div class="grid g2">
+    <div class="card card--blue rv"><div class="card__label">व्यक्तिवादी</div><h4>स्वतंत्र आत्म</h4><p>पाश्चात्य, व्यक्तिवादी संस्कृतियों में आत्म <b>व्यक्तिगत विशेषताओं</b> — विशिष्ट गुणों, योग्यताओं, उपलब्धियों — से परिभाषित होता है। स्थितियों में एकरूपता को महत्व दिया जाता; अलग दिखना स्वीकार्य है।</p></div>
+    <div class="card card--sage rv"><div class="card__label">सामूहिकतावादी</div><h4>परस्पर-निर्भर आत्म</h4><p>भारतीय व अन्य सामूहिकतावादी संस्कृतियों में आत्म <b>संबंधों व भूमिकाओं</b> से परिभाषित होता है — पुत्र, बहन, विद्यार्थी, पड़ोसी। व्यक्तिगत विशिष्टता से अधिक सामंजस्य व समूह के अनुरूप ढलना महत्वपूर्ण है।</p></div>
+  </div>
+  <p class="lede" style="margin-top:16px">मार्कस व कितायामा ने इन्हें आत्म की स्वतंत्र तथा परस्पर-निर्भर संकल्पना कहा। दोनों स्वस्थ हैं; ये “मैं कौन हूँ?” के दो भिन्न उत्तर हैं, जो संस्कृति के पुरस्कार से आकार पाते हैं।</p>
+</section>
+
+<section class="gal rv" id="g2">
+  <div class="gal__head"><span class="gal__num">आईना 02</span><span class="gal__label">परिभाषा का कमरा</span></div>
+  <h2>व्यक्तित्व — व्यवहार के पीछे का प्रतिरूप</h2>
+  <p class="lede"><b>व्यक्तित्व</b> वह विशिष्ट ढंग है जिसमें व्यक्ति सोचता, महसूस करता व व्यवहार करता है — तुलनात्मक रूप से स्थिर व स्थायी प्रतिरूप, जो स्थितियों में तथा समय के साथ व्यवहार को एकरूपता देता है।</p>
+
+  <div class="grid g3">
+    <div class="card rv"><div class="card__label">मुख्य शब्द 1</div><h4>संगति</h4><p>व्यवहार स्थितियों में पहचानने योग्य रूप से समान रहता है — ईमानदार विद्यार्थी परीक्षा-कक्ष में और मैदान में भी ईमानदार रहता है।</p></div>
+    <div class="card rv"><div class="card__label">मुख्य शब्द 2</div><h4>विशिष्टता</h4><p>दो लोगों में एक ही लक्षण हो सकता है परंतु उसकी तीव्रता भिन्न, अतः हर व्यक्तित्व अद्वितीय है — जैसे एक ही ईंटों से बने दो भिन्न घर।</p></div>
+    <div class="card rv"><div class="card__label">मुख्य शब्द 3</div><h4>स्थिरता, परंतु परिवर्तनशील</h4><p>व्यक्तित्व पूर्वानुमान योग्य स्थिर है, परंतु जमा हुआ नहीं: चिकित्सा, संबंध व अनुभव उसे बदल सकते हैं।</p></div>
+  </div>
+</section>
+
+<section class="gal rv" id="g3">
+  <div class="gal__head"><span class="gal__num">आईना 03</span><span class="gal__label">प्रकार का कमरा</span></div>
+  <h2>प्रकार उपागम — लोगों को खानों में बाँटना</h2>
+  <p class="lede">सबसे पुराना उपागम: लोगों को कुछ चौड़ी श्रेणियों में रख देना। प्रयोग करना सहज, याद रखना सहज — और, जैसा आगे दिखेगा, आलोचना करना भी सहज।</p>
+
+  <details class="th rv"><summary><span class="th__n">01</span><span class="th__t">चार प्रकृति-प्रकार <small>हिप्पोक्रेटिस · 400 ई.पू.</small></span><span class="th__x">+</span></summary>
+    <div class="th__b">
+      <p>व्यक्तित्व को शरीर के चार रसों के संतुलन से समझाया गया:</p>
+      <ul><li><b>सैंग्विन</b> — रक्त: प्रसन्न, आशावादी, मिलनसार</li><li><b>फ्लेग्मैटिक</b> — कफ: शांत, धीमा, निष्क्रिय, भरोसेमंद</li><li><b>मेलैंकोलिक</b> — काला पित्त: उदास, विचारशील, अलग-थलग</li><li><b>कोलेरिक</b> — पीला पित्त: चिड़चिड़ा, आक्रामक, महत्वाकांक्षी</li></ul>
+      <p><b>परीक्षा में:</b> इसे सबसे प्राचीन प्रकार-सिद्धांत बताइए, फिर कहिए कि यह शरीर-रसों पर आधारित था, प्रमाणों पर नहीं — इसीलिए इसे बदल दिया गया।</p>
+    </div>
+  </details>
+
+  <details class="th rv"><summary><span class="th__n">02</span><span class="th__t">शरीर-प्रकार <small>क्रेचमर · शेल्डन</small></span><span class="th__x">+</span></summary>
+    <div class="th__b">
+      <p>क्रेचमर ने शरीर-गठन को स्वभाव से जोड़ा; <b>शेल्डन</b> ने सबसे प्रसिद्ध रूप दिया — तीन शरीर-प्रकार तथा तीन स्वभाव:</p>
+      <ul><li><b>एंडोमॉर्फ</b> — मुलायम, गोल, भारी → शिथिल, मिलनसार, भोजन-प्रेमी</li><li><b>मेसोमॉर्फ</b> — मांसल, बलवान, खिलाड़ी → ऊर्जावान, दृढ़, साहसी</li><li><b>एक्टोमॉर्फ</b> — पतला, लंबा, कमजोर → संयमी, विचारशील, अंतर्मुखी</li></ul>
+      <p><b>आलोचना:</b> सहसंबंध कमजोर हैं और श्रेणियाँ शुद्ध नहीं — अधिकांश लोग मिश्रित हैं। यह उपागम व्यक्तियों से अधिक रूढ़िबद्ध धारणाओं का वर्णन करता है।</p>
+    </div>
+  </details>
+
+  <details class="th rv"><summary><span class="th__n">03</span><span class="th__t">अंतर्मुखी व बहिर्मुखी <small>कार्ल युंग</small></span><span class="th__x">+</span></summary>
+    <div class="th__b">
+      <p>युंग ने लोगों को उनकी मानसिक ऊर्जा की दिशा से बाँटा:</p>
+      <ul><li><b>अंतर्मुखी</b> — ऊर्जा भीतर की ओर; चिंतनशील, संकोची, कुछ घनिष्ठ संबंध पसंद</li><li><b>बहिर्मुखी</b> — ऊर्जा बाहर की ओर; मिलनसार, बातूनी, उद्दीपन की खोज</li></ul>
+      <p>युंग ने तीसरी संतुलित श्रेणी (<b>उभयमुखी</b>) भी स्वीकार की; बाद के मनोवैज्ञानिकों ने अंतर्मुखता–बहिर्मुखता को दो खानों के स्थान पर एक <b>आयाम</b> माना — यही लक्षण उपागम की ओर सेतु है।</p>
+    </div>
+  </details>
+
+  <details class="th rv"><summary><span class="th__n">04</span><span class="th__t">टाइप A व टाइप B <small>फ्रीडमैन व रोज़ेनमैन</small></span><span class="th__x">+</span></summary>
+    <div class="th__b">
+      <p>हृदय रोगियों के अध्ययन से बना व्यवहार-आधारित वर्गीकरण:</p>
+      <ul><li><b>टाइप A</b> — प्रतिस्पर्धी, अधीर, शत्रुतापूर्ण, सदैव जल्दी में, नियंत्रण की प्रबल आवश्यकता; हृदय रोग का अधिक जोखिम</li><li><b>टाइप B</b> — शिथिल, धैर्यवान, सहज, कम प्रतिस्पर्धी; कम जोखिम</li></ul>
+      <p><b>परीक्षा पंक्ति:</b> यह दिखाता है कि व्यक्तित्व-प्रतिरूप केवल वर्णन नहीं, <i>स्वास्थ्य जोखिम कारक</i> भी हो सकता है।</p>
+    </div>
+  </details>
+
+  <div class="callout rv"><div class="callout__t">प्रकार उपागम की आलोचना क्यों</div><p>अधिकांश लोग एक ही खाने में साफ-साफ नहीं बैठते; कोई मित्रों के साथ बहिर्मुखी और कक्षा में अंतर्मुखी हो सकता है। प्रकार <b>अति-सरलीकरण</b> करते और प्रायः <b>रूढ़िबद्ध धारणा</b> बन जाते हैं; वे लक्षण की <b>मात्रा</b> की उपेक्षा करते हैं। इसी कारण लक्षण उपागम ने इनका स्थान लिया।</p></div>
+</section>
+
+<section class="gal rv" id="g4">
+  <div class="gal__head"><span class="gal__num">आईना 04</span><span class="gal__label">लक्षण का कमरा</span></div>
+  <h2>लक्षण उपागम — कौन-सा खाना नहीं, कितना अधिक</h2>
+  <p class="lede"><b>लक्षण</b> वह तुलनात्मक रूप से स्थिर विशेषता है जो एक व्यक्ति को दूसरे से अलग करती है। “आप कौन-सा प्रकार हैं?” के स्थान पर लक्षण उपागम पूछता है “यह गुण आपमें कितना है?” — और उसे अंकों में मापा जा सकता है।</p>
+
+  <details class="th rv"><summary><span class="th__n">01</span><span class="th__t">प्रमुख, केंद्रीय व गौण लक्षण <small>गॉर्डन ऑलपोर्ट</small></span><span class="th__x">+</span></summary>
+    <div class="th__b">
+      <ul><li><b>प्रमुख लक्षण</b> — एक ऐसा प्रभावी लक्षण जो व्यक्ति के लगभग हर कार्य को रंग देता है; दुर्लभ। जिसका पूरा जीवन सेवा या सत्ता के इर्द-गिर्द संगठित हो।</li><li><b>केंद्रीय लक्षण</b> — वे 5–10 गुण जिनसे आप मित्र का वर्णन करते हैं: ईमानदार, स्नेही, चिंतित।</li><li><b>गौण लक्षण</b> — संकीर्ण पसंद, जो केवल कुछ स्थितियों में दिखती है: तेज़ संगीत पसंद, भीड़ नापसंद।</li></ul>
+      <p>ऑलपोर्ट ने <b>सामान्य लक्षण</b> (संस्कृति में साझा) तथा <b>व्यक्तिगत प्रवृत्तियाँ</b> (व्यक्ति-विशिष्ट) में भी अंतर किया — स्मरण कराते हुए कि सामान्यीकृत व व्यक्ति-केंद्रित, दोनों दृष्टियाँ आवश्यक हैं।</p>
+      <div class="exam">प्रसिद्ध 3 अंक का प्रश्न: “किसी व्यक्ति का पूरा जीवन एक ही गुण के इर्द-गिर्द संगठित है — लक्षण का नाम बताइए।” उत्तर: प्रमुख लक्षण।</div>
+    </div>
+  </details>
+
+  <details class="th rv"><summary><span class="th__n">02</span><span class="th__t">सोलह व्यक्तित्व कारक <small>रेमंड कैटेल</small></span><span class="th__x">+</span></summary>
+    <div class="th__b">
+      <p>कैटेल ने <b>कारक विश्लेषण</b> से हज़ारों लक्षण-शब्दों को 16 मूल <b>स्रोत लक्षणों</b> तक घटाया, जो <b>16 PF</b> प्रश्नावली से मापे जाते हैं: स्नेहशीलता, तर्कशीलता, संवेगात्मक स्थिरता, प्रभुत्व, सजीवता, नियम-चेतना, सामाजिक साहस, संवेदनशीलता, सतर्कता, अमूर्तता, निजता, आशंका, परिवर्तन के प्रति खुलापन, आत्म-निर्भरता, पूर्णतावाद, तनाव।</p>
+      <p>उन्होंने <b>पृष्ठ लक्षण</b> (जो हम देखते हैं — “वह सहायक है”) तथा <b>स्रोत लक्षण</b> (उनके पीछे के मूल कारक) में अंतर किया।</p>
+    </div>
+  </details>
+
+  <details class="th rv"><summary><span class="th__n">03</span><span class="th__t">तीन आयाम <small>हंस आइज़ेंक</small></span><span class="th__x">+</span></summary>
+    <div class="th__b">
+      <p>आइज़ेंक का मत था कि व्यक्तित्व तीन जैविक आयामों तक सिमट जाता है, जो <b>EPQ</b> से मापे जाते हैं:</p>
+      <ul><li><b>बहिर्मुखता–अंतर्मुखता</b> — मिलनसार, सजीव, उद्दीपन-खोजी बनाम संकोची, शांत</li><li><b>न्यूरोटिसिज़्म–स्थिरता</b> — चिंतित, मनोदशा-परिवर्तनशील बनाम शांत, संतुलित</li><li><b>साइकोटिसिज़्म</b> — कठोर, आवेगी, शत्रुतापूर्ण बनाम कोमल, सहयोगी</li></ul>
+      <p>उन्होंने हर आयाम को मस्तिष्क-कार्य व उद्बोधन से जोड़ा, अतः यह प्रतिमान वर्णन के साथ व्याख्या भी देता है।</p>
+    </div>
+  </details>
+
+  <details class="th rv"><summary><span class="th__n">04</span><span class="th__t">बिग फाइव <small>OCEAN</small></span><span class="th__x">+</span></summary>
+    <div class="th__b">
+      <p>आज सर्वाधिक स्वीकृत प्रतिमान: पाँच चौड़े कारक, जो संस्कृतियों में बार-बार पाए गए।</p>
+      <ul><li><b>O</b> — अनुभव के प्रति खुलापन: जिज्ञासु, कल्पनाशील बनाम पारंपरिक</li><li><b>C</b> — कर्तव्यनिष्ठा: संगठित, अनुशासित बनाम लापरवाह</li><li><b>E</b> — बहिर्मुखता: मिलनसार, दृढ़ बनाम अलग-थलग</li><li><b>A</b> — सहमतता: सहयोगी, विश्वासी बनाम ठंडा, विरोधी</li><li><b>N</b> — न्यूरोटिसिज़्म: चिंतित, संवेदनशील बनाम शांत, लचीला</li></ul>
+      <p><b>परीक्षा में प्रयोग:</b> जब स्थिति किसी व्यक्ति का वर्णन करे, व्यवहार को इन पाँच शब्दों पर उतारिए — “उच्च कर्तव्यनिष्ठा, निम्न सहमतता” — और उत्तर पूरे अंकों का हो जाएगा।</p>
+    </div>
+  </details>
+
+  <div class="tw rv">
+    <table>
+      <thead><tr><th>प्रतिमान</th><th>प्रस्तावक</th><th>कितने</th><th>एक पंक्ति में स्मरण</th></tr></thead>
+      <tbody>
+        <tr><td><strong>प्रमुख / केंद्रीय / गौण</strong></td><td>ऑलपोर्ट</td><td>3 स्तर</td><td>एक शासक लक्षण, कुछ केंद्रीय, अनेक छोटे</td></tr>
+        <tr><td><strong>16 PF</strong></td><td>कैटेल</td><td>16 कारक</td><td>पृष्ठ व्यवहार के पीछे स्रोत लक्षण</td></tr>
+        <tr><td><strong>PEN</strong></td><td>आइज़ेंक</td><td>3 आयाम</td><td>साइकोटिसिज़्म, बहिर्मुखता, न्यूरोटिसिज़्म</td></tr>
+        <tr><td><strong>बिग फाइव</strong></td><td>कोस्टा व मैकक्रे</td><td>5 कारक</td><td>OCEAN</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="gal rv" id="g5">
+  <div class="gal__head"><span class="gal__num">आईना 05</span><span class="gal__label">तहखाना</span></div>
+  <h2>मनोगतिकी उपागम — सतह के नीचे क्या है</h2>
+  <p class="lede">फ्रायड का दावा क्रांतिकारी था: आपको चलाने वाली अधिकांश शक्तियाँ <b>अचेतन</b> हैं। आप अपने ही घर के स्वामी नहीं; आप उन शक्तियों से मोल-भाव कर रहे हैं जिन्हें देख नहीं सकते।</p>
+
+  <h3 class="sub">मन के तीन स्तर</h3>
+  <div class="grid g3">
+    <div class="card card--blue rv"><div class="card__label">स्तर 1</div><h4>चेतन</h4><p>जो इस समय आपके ध्यान में है — यह वाक्य, पंखा, कल की योजना।</p></div>
+    <div class="card card--blue rv"><div class="card__label">स्तर 2</div><h4>पूर्वचेतन</h4><p>वे स्मृतियाँ व ज्ञान जो स्मरण में नहीं परंतु सहज लौटा जा सकता है — पुराना पता, कक्षा 5 में सीखी कविता।</p></div>
+    <div class="card card--blue rv"><div class="card__label">स्तर 3</div><h4>अचेतन</h4><p>वे इच्छाएँ, भय व द्वंद्व जिन्हें अस्वीकार्य होने के कारण चेतना से बाहर धकेला गया; ये भूल-चूक, स्वप्न, हास्य व लक्षणों में प्रकट होते हैं।</p></div>
+  </div>
+
+  <h3 class="sub">व्यक्तित्व के तीन भाग</h3>
+  <div class="tw rv">
+    <table>
+      <thead><tr><th>भाग</th><th>किस सिद्धांत से</th><th>क्या चाहता है</th><th>कक्षा में</th></tr></thead>
+      <tbody>
+        <tr><td><strong>इड</strong></td><td>सुख सिद्धांत</td><td>वृत्ति-आवश्यकताओं की तत्काल संतुष्टि; यथार्थ व नैतिकता का बोध नहीं</td><td>“मुझे उत्तर अभी चाहिए, मित्र के कागज़ से”</td></tr>
+        <tr><td><strong>इगो</strong></td><td>यथार्थ सिद्धांत</td><td>इड को यथार्थ व सुरक्षित ढंग से संतुष्ट करना; मध्यस्थ</td><td>“मैं कक्षा के बाद शिक्षक से पूछ लूँगा”</td></tr>
+        <tr><td><strong>सुपरइगो</strong></td><td>नैतिकता सिद्धांत</td><td>अंतःकरण व आदर्श-आत्म; गलत करने पर अपराध-बोध</td><td>“नकल करना गलत है, चाहे कोई न देखे”</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout callout--blue rv"><div class="callout__t">संतुलन</div><p>प्रबल इड और कमजोर इगो आवेगी व्यवहार देता है; अति-कठोर सुपरइगो अपराध-बोध व कठोरता देता है। फ्रायड के अनुसार स्वस्थ व्यक्तित्व में इगो इतना प्रबल होता है कि दोनों के बीच मोल-भाव कर सके।</p></div>
+
+  <h3 class="sub">रक्षा युक्तियाँ — इगो का आपातकालीन द्वार</h3>
+  <p class="lede" style="margin-bottom:14px">जब यथार्थ अत्यधिक भयावह हो, इगो उसे विकृत कर देता है। ये <b>अचेतन</b> होती हैं — व्यक्ति को पता नहीं होता कि वह ऐसा कर रहा है — और कम मात्रा में सामान्य हैं।</p>
+  <div class="grid g3">
+    <div class="card rv"><div class="card__label">1</div><h4>दमन</h4><p>धमकी देने वाले विचार या स्मृति को चेतना से बाहर धकेलना। आघात-ग्रस्त व्यक्ति घटना याद नहीं कर पाता।</p></div>
+    <div class="card rv"><div class="card__label">2</div><h4>इनकार</h4><p>तथ्य स्वीकार न करना। विद्यार्थी कहता है परिणाम “छपाई की गलती” है।</p></div>
+    <div class="card rv"><div class="card__label">3</div><h4>प्रक्षेपण</h4><p>अपनी अस्वीकार्य भावना दूसरों पर आरोपित करना। “कक्षा में सब मुझसे जलते हैं।”</p></div>
+    <div class="card rv"><div class="card__label">4</div><h4>प्रतिक्रिया-निर्माण</h4><p>जो महसूस हो उसका विपरीत दिखाना। किसी के प्रति शत्रुता अत्यधिक विनम्रता बन जाती है।</p></div>
+    <div class="card rv"><div class="card__label">5</div><h4>विस्थापन</h4><p>क्रोध को सुरक्षित लक्ष्य पर भेजना। शिक्षक से डाँट खाकर छोटे भाई पर चिल्लाना।</p></div>
+    <div class="card rv"><div class="card__label">6</div><h4>तर्कसंगतीकरण</h4><p>तार्किक बहाना गढ़ना। “मैं फेल हुआ क्योंकि प्रश्न-पत्र पाठ्यक्रम से बाहर था।”</p></div>
+    <div class="card rv"><div class="card__label">7</div><h4>उदात्तीकरण</h4><p>अस्वीकार्य आवेग को समाज-स्वीकृत कार्य में लगाना — आक्रामकता खेल या वाद-विवाद बन जाती है।</p></div>
+    <div class="card rv"><div class="card__label">8</div><h4>प्रतिगमन</h4><p>तनाव में बच्चों जैसा व्यवहार — नए भाई-बहन के जन्म पर बड़ा बच्चा अंगूठा चूसने लगता है।</p></div>
+    <div class="card rv"><div class="card__label">9</div><h4>क्षतिपूर्ति</h4><p>कमजोरी की भरपाई दूसरे क्षेत्र में — खेल में कमजोर विद्यार्थी कक्षा का वक्ता बन जाता है।</p></div>
+  </div>
+
+  <h3 class="sub">मनोलैंगिक अवस्थाएँ — सिद्धांत की समयरेखा</h3>
+  <div class="tl rv">
+    <div class="tl__i"><div class="tl__d">0 – 1 वर्ष</div><div class="tl__t">मुख अवस्था</div><p class="tl__p">मुँह से सुख — चूसना, दूध पीना, काटना। स्थिरीकरण निर्भरता, अधिक खाना, धूम्रपान या नाखून चबाने में दिख सकता है।</p></div>
+    <div class="tl__i"><div class="tl__d">1 – 3 वर्ष</div><div class="tl__t">गुदा अवस्था</div><p class="tl__p">शौच-प्रशिक्षण: धारण व त्याग में सुख। स्थिरीकरण व्यवस्थितता, हठ व कंजूसी से, या अव्यवस्था से जुड़ा।</p></div>
+    <div class="tl__i"><div class="tl__d">3 – 6 वर्ष</div><div class="tl__t">फैलिक अवस्था</div><p class="tl__p">जननांगों पर ध्यान; ईडिपस व इलेक्ट्रा द्वंद्व, जो समलिंगी अभिभावक के साथ तादात्म्य से सुलझते हैं। सुपरइगो यहीं विकसित होता है।</p></div>
+    <div class="tl__i"><div class="tl__d">6 – 12 वर्ष</div><div class="tl__t">प्रसुप्ति अवस्था</div><p class="tl__p">यौन आवेग दब जाते हैं; ऊर्जा विद्यालय, कौशल व समलिंगी मित्रताओं में लगती है।</p></div>
+    <div class="tl__i"><div class="tl__d">यौवन से आगे</div><div class="tl__t">जनन अवस्था</div><p class="tl__p">विपरीत लिंग के प्रति परिपक्व यौन रुचि; व्यक्ति वयस्क संबंधों की ओर बढ़ता है।</p></div>
+  </div>
+  <div class="callout rv"><div class="callout__t">यह मूल्यांकन हमेशा जोड़िए</div><p>फ्रायड की ताकत: उन्होंने दिखाया कि बाल्यावस्था व अचेतन प्रक्रियाएँ महत्वपूर्ण हैं, और व्यक्तित्व का पहला पूर्ण सिद्धांत दिया। कमजोरियाँ: संकल्पनाएँ <b>परीक्षण में कठिन</b>, प्रमाण छोटे नैदानिक नमूने से, तथा उन्होंने <b>यौन व जैविकता</b> पर अधिक बल देकर संस्कृति व अधिगम की उपेक्षा की।</p></div>
+</section>
+
+<section class="gal rv" id="g6">
+  <div class="gal__head"><span class="gal__num">आईना 06</span><span class="gal__label">कार्यशाला और उद्यान</span></div>
+  <h2>व्यवहारवादी और मानवतावादी उपागम</h2>
+  <p class="lede">“आप ऐसे क्यों हैं?” के दो बिल्कुल भिन्न उत्तर। व्यवहारवाद कहता है: क्योंकि आपने यह सीखा। मानवतावाद कहता है: क्योंकि आप कुछ बनने का प्रयास कर रहे हैं।</p>
+
+  <div class="grid g2">
+    <div class="card card--amber rv">
+      <div class="card__label">व्यवहारवादी</div>
+      <h4>व्यक्तित्व अधिगत है</h4>
+      <p>वाटसन, पावलोव व स्किनर का मत था कि व्यक्तित्व अधिगत प्रतिक्रियाओं का समूह है:</p>
+      <ul>
+        <li><b>शास्त्रीय अनुबंधन</b> — तटस्थ उद्दीपक प्रबल उद्दीपक के साथ जुड़कर प्रतिक्रिया उत्पन्न करने लगता है (कुत्ते के काटने के बाद बच्चा कुत्तों से डरना सीखता है)।</li>
+        <li><b>क्रियाप्रसूत अनुबंधन</b> — जिस व्यवहार पर पुनर्बलन मिले वह दोहराया जाता; दंडित व्यवहार छूट जाता।</li>
+        <li><b>प्रेक्षणात्मक अधिगम</b> — बंडूरा ने दिखाया कि बच्चे प्रतिरूपों की नकल करते, विशेषकर उनकी जिन्हें वे पसंद करते हैं।</li>
+      </ul>
+      <p><b>बंडूरा</b> ने <b>पारस्परिक निर्धारणवाद</b> जोड़ा: व्यक्ति, व्यवहार व पर्यावरण एक-दूसरे को प्रभावित करते हैं। उनकी <b>आत्म-कुशलता</b> की संकल्पना समझाती है कि समान कौशल वाले दो लोग भिन्न रूप से लगे क्यों रहते हैं।</p>
+    </div>
+    <div class="card card--sage rv">
+      <div class="card__label">मानवतावादी</div>
+      <h4>व्यक्तित्व एक प्रयास है</h4>
+      <p><b>कार्ल रोजर्स:</b> हर व्यक्ति में <b>वास्तविक आत्म</b> (मैं जो हूँ) तथा <b>आदर्श आत्म</b> (मैं जो बनना चाहता हूँ) होती है। दोनों के बीच बड़ा अंतर असुविधा व असंतोष देता है। विकास के लिए <b>अशर्त सकारात्मक आदर</b> — बिना शर्त मूल्य दिया जाना — तथा दूसरों से सहानुभूति व प्रामाणिकता आवश्यक है। परिणाम है <b>पूर्णतः कार्यशील व्यक्ति</b>।</p>
+      <p><b>अब्राहम मास्लो:</b> आवश्यकताएँ पदानुक्रम बनाती हैं — शारीरिक, सुरक्षा, अपनत्व, सम्मान, और अंत में <b>आत्म-सिद्धि</b>। व्यक्तित्व इससे आकार पाता है कि इस समय आप किस स्तर पर हैं।</p>
+    </div>
+  </div>
+  <div class="callout callout--sage rv"><div class="callout__t">परीक्षा का सेतु</div><p>व्यवहारवाद बताता है कि कोई प्रतिरूप <b>कैसे</b> बना; मानवतावाद बताता है कि व्यक्ति <b>क्यों</b> विकास की ओर बढ़ता है। अच्छे 6 अंक के उत्तर में एक से स्थिति समझाइए और दूसरे से उपाय सुझाइए।</p></div>
+</section>
+
+<section class="gal rv" id="g7">
+  <div class="gal__head"><span class="gal__num">आईना 07</span><span class="gal__label">मापन का कमरा</span></div>
+  <h2>व्यक्तित्व का मूल्यांकन</h2>
+  <p class="lede">तीन परिवार: व्यक्ति से पूछिए, व्यक्ति को कुछ अस्पष्ट दीजिए, या व्यक्ति का व्यवहार देखिए।</p>
+
+  <h3 class="sub">1 · स्व-कथन मापनी</h3>
+  <p class="lede" style="margin-bottom:12px">व्यक्ति स्वयं के बारे में संरचित प्रश्नों के उत्तर देता है। कुशल व अंकन-योग्य — परंतु <b>सामाजिक वांछनीयता</b> (अच्छा दिखने के लिए उत्तर) तथा स्वयं के अंधे धब्बों से सीमित।</p>
+  <div class="grid g3">
+    <div class="card rv"><div class="card__label">सर्वाधिक प्रचलित</div><h4>MMPI</h4><p>मिनेसोटा मल्टीफ़ेजिक पर्सनैलिटी इन्वेंटरी — नैदानिक मापनियों वाली विशाल सूची; <b>JMPI</b> इसका भारतीय अनुकूलन है।</p></div>
+    <div class="card rv"><div class="card__label">आइज़ेंक</div><h4>EPQ</h4><p>आइज़ेंक व्यक्तित्व प्रश्नावली — बहिर्मुखता, न्यूरोटिसिज़्म व साइकोटिसिज़्म मापती है।</p></div>
+    <div class="card rv"><div class="card__label">कैटेल</div><h4>16 PF</h4><p>सोलह व्यक्तित्व कारक प्रश्नावली — 16 स्रोत लक्षणों पर प्रोफ़ाइल देती है।</p></div>
+  </div>
+
+  <h3 class="sub">2 · प्रक्षेपी तकनीकें</h3>
+  <p class="lede" style="margin-bottom:12px">व्यक्ति को <b>अस्पष्ट</b> उद्दीपक दिया जाता और व्याख्या करने को कहा जाता है। स्पष्ट सही उत्तर न होने से रक्षाएँ ढीली पड़तीं और अचेतन आवश्यकताएँ प्रकट होतीं — परंतु अंकन व्यक्तिपरक व विश्वसनीयता कम।</p>
+  <div class="tw rv">
+    <table>
+      <thead><tr><th>तकनीक</th><th>व्यक्ति क्या करता है</th><th>क्या प्रकट होता है</th></tr></thead>
+      <tbody>
+        <tr><td><strong>रोर्शा स्याही-धब्बा परीक्षण</strong></td><td>दस धब्बों में जो दिखता है, बताता है</td><td>संवेगात्मक आवश्यकताएँ, द्वंद्व, यथार्थ को देखने का ढंग</td></tr>
+        <tr><td><strong>थीमैटिक एपरसेप्शन टेस्ट (TAT)</strong></td><td>चित्र-कार्डों पर कहानी बनाता है</td><td>अभिप्रेरणाएँ, कल्पनाएँ, संबंध, उपलब्धि की आवश्यकता</td></tr>
+        <tr><td><strong>वाक्य-पूर्ति</strong></td><td>अधूरे वाक्य पूरे करता है (“मेरे पिता…”)</td><td>स्वयं, परिवार व लक्ष्यों के प्रति अभिवृत्तियाँ</td></tr>
+        <tr><td><strong>शब्द-साहचर्य</strong></td><td>शब्द सुनकर पहला शब्द बोलता है</td><td>संवेगात्मक ग्रंथियाँ, असामान्य साहचर्य</td></tr>
+        <tr><td><strong>रोज़ेनज़्वाइग चित्र-कुंठा अध्ययन</strong></td><td>कुंठा-कार्टून पर उत्तर लिखता है</td><td>आक्रामकता की दिशा — बाहर, भीतर, या रचनात्मक</td></tr>
+        <tr><td><strong>ड्रॉ-अ-पर्सन</strong></td><td>मानव आकृति बनाता है</td><td>आत्म-छवि, परिपक्वता, संवेगात्मक समायोजन</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="sub">3 · व्यवहार विश्लेषण</h3>
+  <div class="tw rv">
+    <table>
+      <thead><tr><th>विधि</th><th>क्या होता है</th><th>सीमा</th></tr></thead>
+      <tbody>
+        <tr><td><strong>साक्षात्कार</strong></td><td>व्यक्ति के जीवन पर संरचित या असंरचित बातचीत</td><td>समय लेने वाला; व्यक्तिपरक; सामाजिक वांछनीयता</td></tr>
+        <tr><td><strong>प्रेक्षण</strong></td><td>स्वाभाविक या नियंत्रित परिस्थिति में व्यवहार का अंकन</td><td>प्रेक्षक पूर्वाग्रह; प्रतिक्रियाशीलता; निदर्शन दोष</td></tr>
+        <tr><td><strong>निर्धारण पैमाना</strong></td><td>अन्य लोग व्यक्ति को श्रेणीबद्ध आयामों पर आँकते हैं</td><td>प्रभामंडल प्रभाव; उदारता; केंद्रीय प्रवृत्ति</td></tr>
+        <tr><td><strong>स्थिति परीक्षण</strong></td><td>नियंत्रित स्थिति बनाकर व्यवहार देखा जाता है</td><td>कृत्रिम; सीमित व्यापकीकरण</td></tr>
+        <tr><td><strong>व्यक्ति-अध्ययन (केस स्टडी)</strong></td><td>अनेक स्रोतों से एक व्यक्ति का गहन अध्ययन</td><td>सामान्यीकरण योग्य नहीं; चिकित्सक के कौशल पर निर्भर</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout rv"><div class="callout__t">स्थिति-प्रश्न का नियम</div><p><b>विधि</b> का नाम बताइए, <b>क्यों</b> यह इस स्थिति के लिए उपयुक्त है, और <b>एक सीमा</b> लिखिए। यह तीन-भागीय ढाँचा मूल्यांकन के लगभग हर 3 व 4 अंक के प्रश्न में पूरे अंक दिलाता है।</p></div>
+</section>
+
+<section class="gal rv" id="rev">
+  <div class="gal__head"><span class="gal__num">पुनरावृत्ति</span><span class="gal__label">कक्ष से निकलने से पहले</span></div>
+  <h2>बारह पंक्तियाँ जो पूरा अध्याय थामे रखती हैं</h2>
+  <ol class="rev">
+    <li><b>आत्म</b> = अपने बारे में आपका समस्त ज्ञान व अनुभव; <b>व्यक्तिगत</b> व <b>सामाजिक</b> पहचान मिलकर।</li>
+    <li><b>आत्म-संकल्पना</b> स्वयं का सिद्धांत; <b>आत्म-सम्मान</b> उसका मूल्यांकन; <b>आत्म-कुशलता</b> कार्य-विशेष की क्षमता पर विश्वास।</li>
+    <li><b>आत्म-नियमन</b> लक्ष्य हेतु व्यवहार नियंत्रित करता; <b>आत्म-निगरानी</b> स्थिति के अनुसार व्यवहार समायोजित करती।</li>
+    <li>संस्कृति आत्म बनाती है: <b>स्वतंत्र</b> (व्यक्तिगत गुण) बनाम <b>परस्पर-निर्भर</b> (संबंध व भूमिकाएँ)।</li>
+    <li><b>व्यक्तित्व</b> = सोचने, महसूस करने व व्यवहार करने का विशिष्ट, संगत व विशिष्टतापूर्ण प्रतिरूप।</li>
+    <li><b>प्रकार उपागम</b>: हिप्पोक्रेटिस के चार रस, शेल्डन के शरीर-प्रकार, युंग के अंतर्मुखी–बहिर्मुखी, टाइप A–B।</li>
+    <li>प्रकार उपागम की आलोचना — अति-सरलीकरण व रूढ़िबद्ध धारणा।</li>
+    <li><b>लक्षण उपागम</b>: ऑलपोर्ट (प्रमुख, केंद्रीय, गौण), कैटेल (16 PF), आइज़ेंक (PEN), बिग फाइव (OCEAN)।</li>
+    <li><b>मनोगतिकी</b>: चेतन–पूर्वचेतन–अचेतन; इड (सुख), इगो (यथार्थ), सुपरइगो (नैतिकता)।</li>
+    <li><b>रक्षा युक्तियाँ</b> इगो की रक्षा करतीं: दमन, इनकार, प्रक्षेपण, प्रतिक्रिया-निर्माण, विस्थापन, तर्कसंगतीकरण, उदात्तीकरण, प्रतिगमन।</li>
+    <li><b>व्यवहारवाद</b> — व्यक्तित्व अधिगत (अनुबंधन, पुनर्बलन, प्रतिरूप, आत्म-कुशलता); <b>मानवतावाद</b> — वास्तविक बनाम आदर्श आत्म, अशर्त सकारात्मक आदर, आत्म-सिद्धि।</li>
+    <li>मूल्यांकन: <b>स्व-कथन</b> (MMPI, JMPI, EPQ, 16 PF), <b>प्रक्षेपी</b> (रोर्शा, TAT, वाक्य-पूर्ति, शब्द-साहचर्य, P-F, ड्रॉ-अ-पर्सन), <b>व्यवहार विश्लेषण</b> (साक्षात्कार, प्रेक्षण, निर्धारण पैमाना, स्थिति परीक्षण, केस स्टडी)।</li>
+  </ol>
+
+  <h3 class="sub">हाशिये पर लिखने योग्य संकेत-शब्द</h3>
+  <div class="mn">
+    <div class="mn__x"><b>OCEAN</b>खुलापन, कर्तव्यनिष्ठा, बहिर्मुखता, सहमतता, न्यूरोटिसिज़्म</div>
+    <div class="mn__x"><b>PEN</b>साइकोटिसिज़्म, बहिर्मुखता, न्यूरोटिसिज़्म (आइज़ेंक)</div>
+    <div class="mn__x"><b>द-इ-प्र-वि-त-प्र-उ</b>दमन, इनकार, प्रक्षेपण, विस्थापन, तर्कसंगतीकरण, प्रतिक्रिया, उदात्तीकरण</div>
+    <div class="mn__x"><b>मु-गु-फै-प्र-ज</b>मुख, गुदा, फैलिक, प्रसुप्ति, जनन</div>
+  </div>
+
+  <h3 class="sub">अंकों के अनुसार उत्तर कैसे लिखें</h3>
+  <div class="tw">
+    <table>
+      <thead><tr><th>अंक</th><th>परीक्षक क्या चाहता है</th><th>उत्तर का ढाँचा</th></tr></thead>
+      <tbody>
+        <tr><td class="tnum">1</td><td>एक शब्द या एक उदाहरण</td><td>नाम लिखिए और रुक जाइए।</td></tr>
+        <tr><td class="tnum">2</td><td>परिभाषा + एक उदाहरण</td><td>दो वाक्य, जिनमें एक ठोस उदाहरण।</td></tr>
+        <tr><td class="tnum">3</td><td>संकल्पना + दो-तीन बिंदु</td><td>परिभाषा, क्रमांकित बिंदु, एक उदाहरण।</td></tr>
+        <tr><td class="tnum">4</td><td>संकल्पना + तीन-चार विस्तृत बिंदु</td><td>उपागम व प्रस्तावक का नाम; उपयोग या सीमा पर समापन।</td></tr>
+        <tr><td class="tnum">6</td><td>पूर्ण प्रस्तुति</td><td>संरचना → घटक → उदाहरण → मूल्यांकन, हर भाग के लिए अलग शीर्षक।</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout callout--sage"><div class="callout__t">इस अध्याय से बार-बार पूछे जाने वाले पाँच प्रश्न</div>
+    <p>1. उपागम व उसके प्रस्तावक का नाम। 2. स्थिति में लक्षण या रक्षा युक्ति पहचानिए। 3. वास्तविक बनाम आदर्श आत्म समझाइए। 4. प्रकार व लक्षण उपागम की तुलना। 5. इस स्थिति के लिए कौन-सी मूल्यांकन विधि उपयुक्त है और क्यों?</p>
+  </div>
+</section>
+
+<footer>
+  <p><b>स्रोत।</b> ये नोट्स NCERT कक्षा 12 मनोविज्ञान पाठ्यपुस्तक के अध्याय 2 (<i>आत्म एवं व्यक्तित्व</i>) पर आधारित हैं, जो CBSE, यूपी बोर्ड तथा ISC का साझा पाठ्यक्रम है।</p>
+  <p><b>कैसे पढ़ें।</b> एक आईना पढ़िए, बंद कीजिए और बारह पुनरावृत्ति-पंक्तियाँ बोलकर दोहराइए। यदि यह कर सकें तो इस अध्याय का कोई भी 1, 2, 3, 4 या 6 अंक का प्रश्न हल कर सकेंगे।</p>
+</footer>
+
+</main>
+</div>
+
+<script>
+(function(){
+  var prog = document.getElementById('prog');
+  function onScroll(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    prog.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
+  }
+  addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  var items = document.querySelectorAll('.rv');
+  if ('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, {rootMargin:'0px 0px -8% 0px', threshold:0.08});
+    items.forEach(function(el){ io.observe(el); });
+  } else {
+    items.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  var links = Array.prototype.slice.call(document.querySelectorAll('#nav a'));
+  var sections = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  function active(){
+    var y = scrollY + 140, best = 0;
+    sections.forEach(function(s, i){ if (s && s.offsetTop <= y) best = i; });
+    links.forEach(function(a, i){ a.classList.toggle('active', i === best); });
+  }
+  addEventListener('scroll', active, {passive:true});
+  active();
+})();
+</script>
+</body>
+</html>

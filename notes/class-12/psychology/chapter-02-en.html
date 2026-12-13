@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 2 · Self and Personality — Animated Notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f8f4;
+  --surface:#ffffff;
+  --surface-2:#eef0e8;
+  --ink:#17211b;
+  --ink-dim:#5f6a62;
+  --line:rgba(23,33,27,.10);
+  --line-strong:rgba(23,33,27,.20);
+  --green:#14532d;
+  --green-dim:rgba(20,83,45,.09);
+  --amber:#a16207;
+  --amber-dim:rgba(161,98,7,.12);
+  --clay:#9a3412;
+  --clay-dim:rgba(154,52,18,.10);
+  --blue:#1e3a5f;
+  --blue-dim:rgba(30,58,95,.09);
+  --serif:'Instrument Serif',Georgia,'Times New Roman',serif;
+  --sans:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,Consolas,monospace;
+  --shadow:0 1px 2px rgba(23,33,27,.05),0 8px 24px -12px rgba(23,33,27,.18);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);
+  font-size:16.5px;line-height:1.65;overflow-wrap:break-word;
+  background-image:
+    radial-gradient(ellipse 880px 500px at 8% -6%,rgba(20,83,45,.08),transparent 60%),
+    radial-gradient(ellipse 760px 480px at 96% 2%,rgba(161,98,7,.08),transparent 62%);
+  background-attachment:fixed;
+}
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--green),var(--amber),var(--clay));z-index:200;transition:width .12s linear}
+.shell{display:grid;grid-template-columns:240px minmax(0,1fr);max-width:1240px;margin:0 auto}
+.side{position:sticky;top:0;height:100vh;padding:34px 16px 34px 24px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:18px}
+.side__brand{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-dim)}
+.side__title{font-family:var(--serif);font-size:21px;line-height:1.2;margin:0;font-weight:400}
+.side nav{display:flex;flex-direction:column;gap:2px;overflow:auto}
+.side nav a{font-size:13px;color:var(--ink-dim);text-decoration:none;padding:6px 9px;border-radius:6px;border-left:2px solid transparent;transition:background .15s,color .15s,border-color .15s}
+.side nav a:hover{background:var(--surface-2);color:var(--ink)}
+.side nav a.active{background:var(--green-dim);color:var(--green);border-left-color:var(--green);font-weight:500}
+.side__foot{margin-top:auto;font-size:11.5px;color:var(--ink-dim);line-height:1.5}
+main{min-width:0;padding:0 40px 90px}
+@media(max-width:980px){
+  .shell{grid-template-columns:1fr}
+  .side{position:static;height:auto;border-right:none;border-bottom:1px solid var(--line);padding:18px 18px 10px}
+  .side nav{flex-direction:row;overflow-x:auto;gap:6px;padding-bottom:8px}
+  .side nav a{white-space:nowrap;border-left:none;border-bottom:2px solid transparent}
+  .side nav a.active{border-left:none;border-bottom-color:var(--green)}
+  .side__foot{display:none}
+  main{padding:0 18px 70px}
+}
+.hero{padding:62px 0 38px;border-bottom:1px solid var(--line)}
+.kicker{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--amber);display:flex;align-items:center;gap:10px}
+.kicker::before{content:'';width:26px;height:1px;background:var(--amber)}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(38px,6vw,66px);line-height:1.03;letter-spacing:-.5px;margin:16px 0 10px}
+h1 em{font-style:italic;color:var(--green)}
+.hero__sub{font-size:18px;color:var(--ink-dim);max-width:56ch;margin:0 0 22px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;padding:4px 9px;border-radius:4px;background:var(--surface);border:1px solid var(--line-strong);color:var(--ink-dim)}
+.chip--hot{background:var(--amber-dim);border-color:rgba(161,98,7,.3);color:var(--amber)}
+.scroll-cue{margin-top:32px;font-family:var(--mono);font-size:10.5px;color:var(--ink-dim);letter-spacing:.14em;text-transform:uppercase;display:flex;align-items:center;gap:8px}
+.scroll-cue span{display:inline-block;animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+.story{margin:44px 0;padding:26px 28px;background:linear-gradient(180deg,#ffffff,#f1f4ea);border:1px solid rgba(20,83,45,.18);border-radius:14px;box-shadow:var(--shadow)}
+.story__label{font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--green);margin-bottom:14px}
+.story h3{font-family:var(--serif);font-size:26px;font-weight:400;margin:0 0 12px}
+.beat{display:grid;grid-template-columns:38px minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px dashed rgba(20,83,45,.2)}
+.beat:first-of-type{border-top:none}
+.beat__n{font-family:var(--mono);font-size:11px;color:var(--green);padding-top:3px}
+.beat p{margin:0;font-size:15.5px}
+.beat q{font-family:var(--serif);font-style:italic;font-size:18px;color:var(--clay);quotes:'“' '”'}
+section.gal{padding:52px 0 10px;border-bottom:1px solid var(--line)}
+section.gal:last-of-type{border-bottom:none}
+.gal__head{display:flex;align-items:baseline;gap:14px;margin-bottom:6px;flex-wrap:wrap}
+.gal__num{font-family:var(--mono);font-size:11px;color:var(--surface);background:var(--ink);padding:3px 7px;border-radius:3px;letter-spacing:.1em}
+.gal__label{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--amber)}
+h2{font-family:var(--serif);font-weight:400;font-size:clamp(28px,3.6vw,40px);line-height:1.1;margin:8px 0 14px;letter-spacing:-.3px}
+.lede{font-size:17.5px;color:var(--ink-dim);max-width:66ch;margin:0 0 26px}
+h3.sub{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-dim);margin:34px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(208px,1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 20px;min-width:0}
+.card--accent{border-left:3px solid var(--clay)}
+.card--sage{border-left:3px solid var(--green)}
+.card--blue{border-left:3px solid var(--blue)}
+.card--amber{border-left:3px solid var(--amber)}
+.card__label{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-dim);margin-bottom:8px;display:flex;align-items:center;gap:7px}
+.card__label::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}
+.card h4{margin:0 0 8px;font-size:16.5px;font-weight:700;line-height:1.3}
+.card p{margin:0 0 8px;font-size:14.5px;color:var(--ink-dim)}
+.card p:last-child{margin-bottom:0}
+.card ul{margin:6px 0 0;padding-left:18px;font-size:14.5px;color:var(--ink-dim)}
+.card li{margin-bottom:5px}
+.card strong{color:var(--ink)}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface);margin:18px 0}
+table{width:100%;border-collapse:collapse;font-size:14px}
+thead th{background:var(--surface-2);font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-dim);text-align:left;padding:10px 14px;border-bottom:1px solid var(--line-strong);white-space:nowrap}
+td{padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:nth-child(even){background:rgba(23,33,27,.022)}
+td strong{color:var(--ink)}
+.tnum{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+details.th{border:1px solid var(--line);border-radius:10px;background:var(--surface);margin-bottom:10px;overflow:hidden}
+details.th summary{list-style:none;cursor:pointer;padding:15px 18px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;transition:background .15s}
+details.th summary::-webkit-details-marker{display:none}
+details.th summary:hover{background:var(--surface-2)}
+details.th .th__n{font-family:var(--mono);font-size:11px;color:var(--clay);background:var(--clay-dim);padding:3px 7px;border-radius:3px}
+details.th .th__t{font-weight:700;font-size:15.5px}
+details.th .th__t small{display:block;font-weight:400;font-size:12.5px;color:var(--ink-dim);margin-top:2px}
+details.th .th__x{font-family:var(--mono);font-size:14px;color:var(--ink-dim);transition:transform .2s}
+details.th[open] .th__x{transform:rotate(45deg)}
+details.th .th__b{padding:0 18px 18px;font-size:14.5px;color:var(--ink-dim);border-top:1px solid var(--line)}
+details.th .th__b p{margin:12px 0 0}
+details.th .th__b ul{margin:8px 0 0;padding-left:18px}
+details.th .th__b li{margin-bottom:5px}
+.exam{margin-top:12px;font-size:13px;padding:9px 12px;border-radius:7px;background:var(--amber-dim);color:#5c3a05;border-left:2px solid var(--amber)}
+.tl{position:relative;margin:24px 0 8px;padding-left:26px}
+.tl::before{content:'';position:absolute;left:7px;top:6px;bottom:6px;width:1px;background:var(--line-strong)}
+.tl__i{position:relative;padding:0 0 20px}
+.tl__i::before{content:'';position:absolute;left:-24px;top:7px;width:9px;height:9px;border-radius:50%;background:var(--bg);border:2px solid var(--green)}
+.tl__d{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--green);margin-bottom:3px}
+.tl__t{font-weight:700;font-size:15px;margin-bottom:3px}
+.tl__p{font-size:14.5px;color:var(--ink-dim);margin:0}
+.callout{border-left:3px solid var(--amber);background:var(--amber-dim);border-radius:0 8px 8px 0;padding:14px 18px;margin:20px 0;font-size:14.5px}
+.callout--sage{border-color:var(--green);background:var(--green-dim)}
+.callout--blue{border-color:var(--blue);background:var(--blue-dim)}
+.callout__t{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:6px;font-weight:600}
+.callout p{margin:0 0 6px}
+.callout p:last-child{margin:0}
+.mn{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.mn__x{background:var(--surface);border:1px solid var(--line-strong);border-radius:8px;padding:10px 14px;font-size:14px;flex:1 1 150px;min-width:0}
+.mn__x b{display:block;font-family:var(--mono);font-size:16px;color:var(--clay);letter-spacing:.06em;margin-bottom:2px}
+.rev{counter-reset:r;list-style:none;padding:0;margin:18px 0}
+.rev li{counter-increment:r;position:relative;padding:10px 0 10px 44px;border-bottom:1px solid var(--line);font-size:15px}
+.rev li:last-child{border-bottom:none}
+.rev li::before{content:counter(r,decimal-leading-zero);position:absolute;left:0;top:10px;font-family:var(--mono);font-size:11px;color:var(--clay);background:var(--clay-dim);padding:2px 6px;border-radius:3px}
+.rv{opacity:0;transform:translateY(16px);transition:opacity .6s cubic-bezier(.2,.7,.2,1),transform .6s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .rv{opacity:1;transform:none}
+}
+footer{padding:40px 0 0;font-size:13px;color:var(--ink-dim);border-top:1px solid var(--line);margin-top:20px}
+footer p{margin:0 0 8px}
+footer b{color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="progress" id="prog"></div>
+
+<div class="shell">
+<aside class="side">
+  <div>
+    <div class="side__brand">Class 12 · Psychology</div>
+    <h2 class="side__title">Chapter 2<br>Self and<br>Personality</h2>
+  </div>
+  <nav id="nav">
+    <a href="#story">The story</a>
+    <a href="#g1">1 · The self</a>
+    <a href="#g2">2 · What is personality?</a>
+    <a href="#g3">3 · Type approach</a>
+    <a href="#g4">4 · Trait approach</a>
+    <a href="#g5">5 · Psychodynamic</a>
+    <a href="#g6">6 · Behavioural &amp; humanistic</a>
+    <a href="#g7">7 · Assessment</a>
+    <a href="#rev">Revision &amp; tips</a>
+  </nav>
+  <div class="side__foot">NCERT Class XII · Psychology (037)<br>Notes written for board answers</div>
+</aside>
+
+<main>
+
+<header class="hero">
+  <div class="kicker">Chapter 02 · Animated notes</div>
+  <h1>Who is the person<br><em>behind the marks?</em></h1>
+  <p class="hero__sub">A story-led walk through <b>Self and Personality</b> — how we come to know ourselves, why psychologists describe people in types and traits, what Freud found under the surface, and how personality is actually measured.</p>
+  <div class="chips">
+    <span class="chip chip--hot">Board weightage ≈ 15–19 marks</span>
+    <span class="chip">5 approaches</span>
+    <span class="chip">Defence mechanisms</span>
+    <span class="chip">Big Five</span>
+    <span class="chip">Assessment methods</span>
+  </div>
+  <div class="scroll-cue"><span>↓</span> scroll to begin</div>
+</header>
+
+<section class="story rv" id="story">
+  <div class="story__label">The story that holds this chapter together</div>
+  <h3>Meera meets herself in a hall of mirrors</h3>
+  <div class="beat"><div class="beat__n">01</div><p>Meera's report card says “average in class, talkative, careless”. At home she is the one who notices when her mother is tired. <q>Which one is the real me?</q> she asks.</p></div>
+  <div class="beat"><div class="beat__n">02</div><p>Her cousin, a psychology student, takes her to a hall of mirrors. Each mirror shows a different answer — one shows her <b>self</b>, one her <b>type</b>, one her <b>traits</b>, one her <b>unconscious</b>, one her <b>learning history</b>.</p></div>
+  <div class="beat"><div class="beat__n">03</div><p>None of the mirrors is wrong; none is complete. By the last room Meera understands that personality is not one label but <em>a pattern seen from several angles</em> — and that is what you will write in the exam.</p></div>
+</section>
+
+<section class="gal rv" id="g1">
+  <div class="gal__head"><span class="gal__num">MIRROR 01</span><span class="gal__label">The first room</span></div>
+  <h2>The self — how you see yourself</h2>
+  <p class="lede">Before psychology describes your personality, it asks how you describe yourself. The <b>self</b> is the totality of your experiences, ideas, thoughts and feelings about yourself — and it is not one thing but a small system.</p>
+
+  <div class="grid g2">
+    <div class="card card--sage rv">
+      <div class="card__label">Two identities</div>
+      <h4>Personal and social identity</h4>
+      <p><b>Personal identity</b> — the attributes you use to describe yourself as an individual: “I am hard-working, shy, a good singer.” <b>Social identity</b> — the attributes that link you to groups: “I am a Sikh, a Keralite, a class monitor, a cricket fan.” Both together answer the question “who am I?”</p>
+    </div>
+    <div class="card card--accent rv">
+      <div class="card__label">Core idea</div>
+      <h4>Self-concept</h4>
+      <p>The set of beliefs you hold about your own nature, qualities and typical behaviour — the “theory of myself”. It develops through interaction: how others respond to you becomes the mirror in which you see yourself.</p>
+    </div>
+  </div>
+
+  <h3 class="sub">Four self-related qualities the board asks about</h3>
+  <div class="grid g3">
+    <div class="card rv"><div class="card__label">1</div><h4>Self-esteem</h4><p>The <b>evaluation</b> of yourself — how much you like and value who you are. High self-esteem is not arrogance; it is a stable sense of worth that survives failure.</p></div>
+    <div class="card rv"><div class="card__label">2</div><h4>Self-efficacy</h4><p>The belief that <b>you can succeed at a specific task</b> — “I can solve this paper”. Bandura showed it predicts effort and persistence better than general self-confidence.</p></div>
+    <div class="card rv"><div class="card__label">3</div><h4>Self-regulation</h4><p>Controlling your own behaviour, thoughts and emotions in order to reach a goal — delaying a film today for a test tomorrow.</p></div>
+    <div class="card rv"><div class="card__label">4</div><h4>Self-monitoring</h4><p>Watching and adjusting your behaviour to suit the situation — the person who is loud with friends and quiet in an interview.</p></div>
+  </div>
+
+  <div class="callout callout--sage rv"><div class="callout__t">Do not mix these two</div><p><b>Self-esteem</b> is a judgement of worth (“I am a worthwhile person”). <b>Self-efficacy</b> is a judgement of capability for a task (“I can do this particular thing”). A student may have high self-esteem and low self-efficacy for mathematics.</p></div>
+
+  <h3 class="sub">Culture builds a different self</h3>
+  <div class="grid g2">
+    <div class="card card--blue rv"><div class="card__label">Individualistic</div><h4>Independent self</h4><p>In Western, individualistic cultures the self is defined by <b>personal attributes</b> — unique traits, abilities, achievements. Consistency across situations is valued; standing out is acceptable.</p></div>
+    <div class="card card--sage rv"><div class="card__label">Collectivistic</div><h4>Interdependent self</h4><p>In Indian and other collectivistic cultures the self is defined by <b>relationships and roles</b> — son, sister, student, neighbour. Harmony and adjusting to the group are valued over personal uniqueness.</p></div>
+  </div>
+  <p class="lede" style="margin-top:16px">Markus and Kitayama called these the independent and interdependent construals of self. Both are healthy; they are different answers to “who am I?”, shaped by what the culture rewards.</p>
+</section>
+
+<section class="gal rv" id="g2">
+  <div class="gal__head"><span class="gal__num">MIRROR 02</span><span class="gal__label">The definition room</span></div>
+  <h2>Personality — the pattern behind behaviour</h2>
+  <p class="lede"><b>Personality</b> is the characteristic way in which a person thinks, feels and behaves — a relatively stable and enduring pattern that gives coherence to behaviour across situations and over time.</p>
+
+  <div class="grid g3">
+    <div class="card rv"><div class="card__label">Key word 1</div><h4>Consistency</h4><p>Behaviour remains recognisably similar across situations — the honest student is honest in the exam hall and on the playground.</p></div>
+    <div class="card rv"><div class="card__label">Key word 2</div><h4>Distinctiveness</h4><p>Two people may share a trait yet differ in intensity, so each personality is unique — like two houses built from the same bricks.</p></div>
+    <div class="card rv"><div class="card__label">Key word 3</div><h4>Stability with change</h4><p>Personality is stable enough to predict, but not frozen: therapy, relationships and experience can change it.</p></div>
+  </div>
+</section>
+
+<section class="gal rv" id="g3">
+  <div class="gal__head"><span class="gal__num">MIRROR 03</span><span class="gal__label">The type room</span></div>
+  <h2>The type approach — sorting people into boxes</h2>
+  <p class="lede">The oldest approach: place people into a few broad categories. Easy to use, easy to remember — and, as you will see, easy to criticise.</p>
+
+  <details class="th rv"><summary><span class="th__n">01</span><span class="th__t">Four temperaments <small>Hippocrates · 400 BCE</small></span><span class="th__x">+</span></summary>
+    <div class="th__b">
+      <p>Personality was explained by the balance of four bodily humours:</p>
+      <ul><li><b>Sanguine</b> — blood: cheerful, optimistic, sociable</li><li><b>Phlegmatic</b> — phlegm: calm, slow, passive, dependable</li><li><b>Melancholic</b> — black bile: sad, thoughtful, withdrawn</li><li><b>Choleric</b> — yellow bile: irritable, aggressive, ambitious</li></ul>
+      <p><b>Exam use:</b> name it as the earliest type theory, then say it was replaced because it rested on bodily fluids, not evidence.</p>
+    </div>
+  </details>
+
+  <details class="th rv"><summary><span class="th__n">02</span><span class="th__t">Body types <small>Kretschmer · Sheldon</small></span><span class="th__x">+</span></summary>
+    <div class="th__b">
+      <p>Kretschmer linked body build to temperament; <b>Sheldon</b> gave the best-known version, relating three body types to three temperaments:</p>
+      <ul><li><b>Endomorph</b> — soft, round, heavy → relaxed, sociable, food-loving</li><li><b>Mesomorph</b> — muscular, strong, athletic → energetic, assertive, adventurous</li><li><b>Ectomorph</b> — thin, tall, fragile → restrained, thoughtful, introverted</li></ul>
+      <p><b>Criticism:</b> the correlations are weak and the categories are not pure — most people are mixtures. The approach describes stereotypes better than persons.</p>
+    </div>
+  </details>
+
+  <details class="th rv"><summary><span class="th__n">03</span><span class="th__t">Introvert and extravert <small>Carl Jung</small></span><span class="th__x">+</span></summary>
+    <div class="th__b">
+      <p>Jung divided people by the direction of their psychic energy:</p>
+      <ul><li><b>Introvert</b> — energy turned inward; reflective, reserved, prefers few close relationships</li><li><b>Extravert</b> — energy turned outward; sociable, talkative, seeks stimulation</li></ul>
+      <p>Jung also allowed a third, balanced category (<b>ambivert</b>), and later psychologists treated introversion–extraversion as a <b>dimension</b> rather than two boxes — the bridge to the trait approach.</p>
+    </div>
+  </details>
+
+  <details class="th rv"><summary><span class="th__n">04</span><span class="th__t">Type A and Type B <small>Friedman &amp; Rosenman</small></span><span class="th__x">+</span></summary>
+    <div class="th__b">
+      <p>A behavioural typology built from heart patients:</p>
+      <ul><li><b>Type A</b> — competitive, impatient, hostile, always in a hurry, strong need to control; higher risk of coronary heart disease</li><li><b>Type B</b> — relaxed, patient, easy-going, less competitive; lower risk</li></ul>
+      <p><b>Exam line:</b> it shows that a personality pattern can be a <i>health risk factor</i>, not just a description.</p>
+    </div>
+  </details>
+
+  <div class="callout rv"><div class="callout__t">Why the type approach is criticised</div><p>Most people do not fit neatly into one box; a person can be extraverted with friends and introverted in class. Types also <b>oversimplify</b> and often become <b>stereotypes</b>, and they ignore the <b>degree</b> of a characteristic. This is exactly why the trait approach replaced it.</p></div>
+</section>
+
+<section class="gal rv" id="g4">
+  <div class="gal__head"><span class="gal__num">MIRROR 04</span><span class="gal__label">The trait room</span></div>
+  <h2>The trait approach — measuring how much, not which box</h2>
+  <p class="lede">A <b>trait</b> is a relatively stable characteristic that distinguishes one person from another. Instead of asking “which type are you?”, the trait approach asks “how much of this quality do you have?” — and that can be scored.</p>
+
+  <details class="th rv"><summary><span class="th__n">01</span><span class="th__t">Cardinal, central and secondary traits <small>Gordon Allport</small></span><span class="th__x">+</span></summary>
+    <div class="th__b">
+      <ul><li><b>Cardinal trait</b> — one dominant trait that colours almost everything a person does; rare. A person whose whole life is organised around service, or around power.</li><li><b>Central traits</b> — the 5–10 qualities you would use to describe a friend: honest, warm, anxious.</li><li><b>Secondary traits</b> — narrower preferences that appear only in certain situations: likes loud music, dislikes crowds.</li></ul>
+      <p>Allport also distinguished <b>common traits</b> (shared within a culture) from <b>personal dispositions</b> (unique to the individual) — a reminder that nomothetic and idiographic views both matter.</p>
+      <div class="exam">Classic 3-mark question: “A person's entire life is organised around one quality — name the trait.” Answer: cardinal trait.</div>
+    </div>
+  </details>
+
+  <details class="th rv"><summary><span class="th__n">02</span><span class="th__t">Sixteen personality factors <small>Raymond Cattell</small></span><span class="th__x">+</span></summary>
+    <div class="th__b">
+      <p>Cattell used <b>factor analysis</b> to reduce thousands of trait words to 16 basic <b>source traits</b>, measured by the <b>16 PF</b> questionnaire: warmth, reasoning, emotional stability, dominance, liveliness, rule-consciousness, social boldness, sensitivity, vigilance, abstractedness, privateness, apprehension, openness to change, self-reliance, perfectionism, tension.</p>
+      <p>He distinguished <b>surface traits</b> (what we observe — “he is helpful”) from <b>source traits</b> (the underlying factors that produce them).</p>
+    </div>
+  </details>
+
+  <details class="th rv"><summary><span class="th__n">03</span><span class="th__t">Three dimensions <small>Hans Eysenck</small></span><span class="th__x">+</span></summary>
+    <div class="th__b">
+      <p>Eysenck argued that personality reduces to three biologically based dimensions, measured by the <b>EPQ</b>:</p>
+      <ul><li><b>Extraversion–Introversion</b> — sociable, lively, stimulation-seeking vs reserved, quiet</li><li><b>Neuroticism–Stability</b> — anxious, moody, easily upset vs calm, even-tempered</li><li><b>Psychoticism</b> — tough-minded, impulsive, hostile vs tender-minded, cooperative</li></ul>
+      <p>He linked each dimension to brain functioning and arousal, so the model is both descriptive and explanatory.</p>
+    </div>
+  </details>
+
+  <details class="th rv"><summary><span class="th__n">04</span><span class="th__t">The Big Five <small>OCEAN</small></span><span class="th__x">+</span></summary>
+    <div class="th__b">
+      <p>The most widely accepted model today: five broad factors, found again and again across cultures.</p>
+      <ul><li><b>O</b>penness to experience — curious, imaginative, artistic vs conventional</li><li><b>C</b>onscientiousness — organised, disciplined, dependable vs careless</li><li><b>E</b>xtraversion — sociable, assertive, energetic vs withdrawn</li><li><b>A</b>greeableness — cooperative, trusting, kind vs cold, antagonistic</li><li><b>N</b>euroticism — anxious, moody, vulnerable vs calm, resilient</li></ul>
+      <p><b>Exam use:</b> when a case describes a person, map the behaviour onto these five words — “high conscientiousness, low agreeableness” — and you have a full-mark answer.</p>
+    </div>
+  </details>
+
+  <div class="tw rv">
+    <table>
+      <thead><tr><th>Model</th><th>Proponent</th><th>How many</th><th>One-line memory</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Cardinal / central / secondary</strong></td><td>Allport</td><td>3 levels</td><td>One ruling trait, few central ones, many small ones</td></tr>
+        <tr><td><strong>16 PF</strong></td><td>Cattell</td><td>16 factors</td><td>Source traits behind surface behaviour</td></tr>
+        <tr><td><strong>PEN</strong></td><td>Eysenck</td><td>3 dimensions</td><td>Psychoticism, Extraversion, Neuroticism</td></tr>
+        <tr><td><strong>Big Five</strong></td><td>Costa &amp; McCrae</td><td>5 factors</td><td>OCEAN</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="gal rv" id="g5">
+  <div class="gal__head"><span class="gal__num">MIRROR 05</span><span class="gal__label">The basement</span></div>
+  <h2>Psychodynamic approach — what lies under the surface</h2>
+  <p class="lede">Freud's claim was radical: most of what drives you is <b>unconscious</b>. You are not the master of your own house; you are negotiating with forces you cannot see.</p>
+
+  <h3 class="sub">Three levels of the mind</h3>
+  <div class="grid g3">
+    <div class="card card--blue rv"><div class="card__label">Level 1</div><h4>Conscious</h4><p>What you are aware of right now — this sentence, the fan, your plan for tomorrow.</p></div>
+    <div class="card card--blue rv"><div class="card__label">Level 2</div><h4>Preconscious</h4><p>Memories and knowledge that are not in awareness but can be brought back easily — your old address, a poem learnt in Class 5.</p></div>
+    <div class="card card--blue rv"><div class="card__label">Level 3</div><h4>Unconscious</h4><p>Wishes, fears and conflicts pushed out of awareness because they are unacceptable; they surface in slips, dreams, jokes and symptoms.</p></div>
+  </div>
+
+  <h3 class="sub">Three parts of personality</h3>
+  <div class="tw rv">
+    <table>
+      <thead><tr><th>Part</th><th>Operates by</th><th>What it wants</th><th>In a classroom</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Id</strong></td><td>Pleasure principle</td><td>Immediate satisfaction of instinctual needs; no sense of reality or morality</td><td>“I want the answer now, from my friend's paper”</td></tr>
+        <tr><td><strong>Ego</strong></td><td>Reality principle</td><td>To satisfy the id in ways that are realistic and safe; the mediator</td><td>“I'll ask the teacher after class instead”</td></tr>
+        <tr><td><strong>Superego</strong></td><td>Morality principle</td><td>Conscience and the ego-ideal; guilt when you do wrong</td><td>“Copying is wrong, even if nobody sees”</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout callout--blue rv"><div class="callout__t">The balance</div><p>A strong id with a weak ego produces impulsive behaviour; an over-strict superego produces guilt and rigidity. Freud said a healthy personality has an ego strong enough to negotiate between the two.</p></div>
+
+  <h3 class="sub">Defence mechanisms — the ego's emergency exit</h3>
+  <p class="lede" style="margin-bottom:14px">When reality is too threatening, the ego distorts it. These are <b>unconscious</b> — the person does not know he is doing it — and they are normal in small doses.</p>
+  <div class="grid g3">
+    <div class="card rv"><div class="card__label">1</div><h4>Repression</h4><p>Pushing a threatening thought or memory out of awareness. A trauma victim cannot recall the event.</p></div>
+    <div class="card rv"><div class="card__label">2</div><h4>Denial</h4><p>Refusing to accept a fact. A student insists the result is “a printing mistake”.</p></div>
+    <div class="card rv"><div class="card__label">3</div><h4>Projection</h4><p>Attributing your own unacceptable feeling to others. “Everyone in class is jealous of me.”</p></div>
+    <div class="card rv"><div class="card__label">4</div><h4>Reaction formation</h4><p>Showing the opposite of what you feel. Hostility towards a person becomes exaggerated politeness.</p></div>
+    <div class="card rv"><div class="card__label">5</div><h4>Displacement</h4><p>Redirecting anger to a safer target. Scolded by a teacher, you shout at your younger brother.</p></div>
+    <div class="card rv"><div class="card__label">6</div><h4>Rationalisation</h4><p>Inventing a logical excuse. “I failed because the paper was out of syllabus.”</p></div>
+    <div class="card rv"><div class="card__label">7</div><h4>Sublimation</h4><p>Channelling unacceptable impulses into socially valued activity — aggression becomes sport or debate.</p></div>
+    <div class="card rv"><div class="card__label">8</div><h4>Regression</h4><p>Returning to childish behaviour under stress — an older child starts thumb-sucking after a sibling is born.</p></div>
+    <div class="card rv"><div class="card__label">9</div><h4>Compensation</h4><p>Making up for a weakness by developing another area — weak in sport, becomes the class debater.</p></div>
+  </div>
+
+  <h3 class="sub">Psychosexual stages — the timeline of the theory</h3>
+  <div class="tl rv">
+    <div class="tl__i"><div class="tl__d">0 – 1 year</div><div class="tl__t">Oral stage</div><p class="tl__p">Pleasure through the mouth — sucking, feeding, biting. Fixation may show as dependency, over-eating, smoking or nail-biting.</p></div>
+    <div class="tl__i"><div class="tl__d">1 – 3 years</div><div class="tl__t">Anal stage</div><p class="tl__p">Toilet training: pleasure in retention and expulsion. Fixation linked to orderliness, obstinacy and stinginess, or to messiness.</p></div>
+    <div class="tl__i"><div class="tl__d">3 – 6 years</div><div class="tl__t">Phallic stage</div><p class="tl__p">Focus on the genitals; the Oedipus and Electra conflicts, resolved by identifying with the same-sex parent. Superego develops here.</p></div>
+    <div class="tl__i"><div class="tl__d">6 – 12 years</div><div class="tl__t">Latency stage</div><p class="tl__p">Sexual urges are repressed; energy goes into school, skills and same-sex friendships.</p></div>
+    <div class="tl__i"><div class="tl__d">Puberty onward</div><div class="tl__t">Genital stage</div><p class="tl__p">Mature sexual interest in the opposite sex; the person moves towards adult relationships.</p></div>
+  </div>
+  <div class="callout rv"><div class="callout__t">Evaluation you should always add</div><p>Freud's strength: he showed that childhood and unconscious processes matter, and he gave psychology its first full theory of personality. His weaknesses: the concepts are <b>hard to test</b>, the evidence came from a small clinical sample, and he over-emphasised <b>sex and biology</b> while underestimating culture and learning.</p></div>
+</section>
+
+<section class="gal rv" id="g6">
+  <div class="gal__head"><span class="gal__num">MIRROR 06</span><span class="gal__label">The workshop and the garden</span></div>
+  <h2>Behavioural and humanistic approaches</h2>
+  <p class="lede">Two very different answers to “why are you like this?”. Behaviourism says: because of what you learned. Humanism says: because of what you are trying to become.</p>
+
+  <div class="grid g2">
+    <div class="card card--amber rv">
+      <div class="card__label">Behavioural</div>
+      <h4>Personality is learned</h4>
+      <p>Watson, Pavlov and Skinner argued that personality is a set of learned responses:</p>
+      <ul>
+        <li><b>Classical conditioning</b> — a neutral stimulus paired with a strong one comes to produce the response (a child learns to fear dogs after a bite).</li>
+        <li><b>Operant conditioning</b> — behaviour that is reinforced is repeated; punished behaviour drops out.</li>
+        <li><b>Observational learning</b> — Bandura showed that children imitate models, especially those they admire.</li>
+      </ul>
+      <p><b>Bandura</b> added <b>reciprocal determinism</b>: the person, the behaviour and the environment influence one another. His concept of <b>self-efficacy</b> explains why two people with the same skills persist differently.</p>
+    </div>
+    <div class="card card--sage rv">
+      <div class="card__label">Humanistic</div>
+      <h4>Personality is a striving</h4>
+      <p><b>Carl Rogers:</b> every person has a <b>real self</b> (who I am) and an <b>ideal self</b> (who I want to be). A large gap between them produces unhappiness. Growth needs <b>unconditional positive regard</b> — being valued without conditions — plus empathy and genuineness from others. The result is a <b>fully functioning person</b>.</p>
+      <p><b>Abraham Maslow:</b> needs form a hierarchy — physiological, safety, belonging, esteem, and finally <b>self-actualisation</b>. Personality is shaped by which level currently occupies you.</p>
+    </div>
+  </div>
+  <div class="callout callout--sage rv"><div class="callout__t">Exam bridge</div><p>Behavioural theory explains <b>how</b> a pattern was acquired; humanistic theory explains <b>why</b> a person moves towards growth. A good 6-mark answer uses one to explain the case and the other to suggest the remedy.</p></div>
+</section>
+
+<section class="gal rv" id="g7">
+  <div class="gal__head"><span class="gal__num">MIRROR 07</span><span class="gal__label">The measuring room</span></div>
+  <h2>Assessing personality</h2>
+  <p class="lede">Three families of techniques: ask the person, give the person something ambiguous, or watch the person behave.</p>
+
+  <h3 class="sub">1 · Self-report measures</h3>
+  <p class="lede" style="margin-bottom:12px">The person answers structured questions about himself. Efficient and scorable — but limited by <b>social desirability</b> (answering to look good) and by the person's own blind spots.</p>
+  <div class="grid g3">
+    <div class="card rv"><div class="card__label">Best known</div><h4>MMPI</h4><p>Minnesota Multiphasic Personality Inventory — a large inventory with clinical scales; the <b>JMPI</b> is its Indian adaptation.</p></div>
+    <div class="card rv"><div class="card__label">Eysenck</div><h4>EPQ</h4><p>Eysenck Personality Questionnaire — measures extraversion, neuroticism and psychoticism.</p></div>
+    <div class="card rv"><div class="card__label">Cattell</div><h4>16 PF</h4><p>Sixteen Personality Factor questionnaire — scores a profile on the 16 source traits.</p></div>
+  </div>
+
+  <h3 class="sub">2 · Projective techniques</h3>
+  <p class="lede" style="margin-bottom:12px">The person is given an <b>ambiguous</b> stimulus and asked to interpret it. Because there is no obvious right answer, defences drop and unconscious needs appear — but scoring is subjective and reliability is lower.</p>
+  <div class="tw rv">
+    <table>
+      <thead><tr><th>Technique</th><th>What the person does</th><th>What it reveals</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Rorschach Inkblot Test</strong></td><td>Describes what he sees in ten inkblots</td><td>Emotional needs, conflicts, way of perceiving reality</td></tr>
+        <tr><td><strong>Thematic Apperception Test (TAT)</strong></td><td>Makes up a story about picture cards</td><td>Motives, fantasies, relationships, achievement needs</td></tr>
+        <tr><td><strong>Sentence completion</strong></td><td>Finishes incomplete sentences (“My father…” )</td><td>Attitudes towards self, family, goals</td></tr>
+        <tr><td><strong>Word association</strong></td><td>Responds to a word with the first word that comes</td><td>Emotional complexes, unusual associations</td></tr>
+        <tr><td><strong>Rosenzweig Picture-Frustration Study</strong></td><td>Writes responses to frustration cartoons</td><td>Aggression direction — outward, inward, or constructive</td></tr>
+        <tr><td><strong>Draw-a-Person</strong></td><td>Draws a human figure</td><td>Self-image, maturity, emotional adjustment</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="sub">3 · Behavioural analysis</h3>
+  <div class="tw rv">
+    <table>
+      <thead><tr><th>Method</th><th>What happens</th><th>Limitation</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Interview</strong></td><td>Structured or unstructured conversation about the person's life</td><td>Time-consuming; subjectivity; social desirability</td></tr>
+        <tr><td><strong>Observation</strong></td><td>Recording behaviour in natural or controlled settings</td><td>Observer bias; reactivity; sampling</td></tr>
+        <tr><td><strong>Rating scale</strong></td><td>Others rate the person on graded dimensions</td><td>Halo effect; leniency; central tendency</td></tr>
+        <tr><td><strong>Situational test</strong></td><td>A controlled situation is created and behaviour observed</td><td>Artificial; limited generalisation</td></tr>
+        <tr><td><strong>Case study</strong></td><td>In-depth study of one person using many sources</td><td>Not generalisable; depends on the clinician's skill</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout rv"><div class="callout__t">The rule for case questions</div><p>Name the <b>method</b>, state <b>why</b> it suits this case, and give <b>one limitation</b>. That three-part shape earns full marks in almost every 3 and 4-mark question on assessment.</p></div>
+</section>
+
+<section class="gal rv" id="rev">
+  <div class="gal__head"><span class="gal__num">REVISION</span><span class="gal__label">Before you leave the hall</span></div>
+  <h2>Twelve lines that hold the chapter</h2>
+  <ol class="rev">
+    <li><b>Self</b> = all that you know and feel about yourself; <b>personal</b> and <b>social</b> identity together.</li>
+    <li><b>Self-concept</b> is the theory of oneself; <b>self-esteem</b> is its evaluation; <b>self-efficacy</b> is belief in capability for a task.</li>
+    <li><b>Self-regulation</b> controls behaviour for a goal; <b>self-monitoring</b> adjusts behaviour to the situation.</li>
+    <li>Culture shapes the self: <b>independent</b> (personal attributes) vs <b>interdependent</b> (relationships and roles).</li>
+    <li><b>Personality</b> = characteristic, consistent and distinctive pattern of thinking, feeling and behaving.</li>
+    <li><b>Type approach</b>: Hippocrates' four humours, Sheldon's body types, Jung's introvert–extravert, Type A–B.</li>
+    <li>Type approach is criticised for oversimplifying and creating stereotypes.</li>
+    <li><b>Trait approach</b>: Allport (cardinal, central, secondary), Cattell (16 PF), Eysenck (PEN), Big Five (OCEAN).</li>
+    <li><b>Psychodynamic</b>: conscious–preconscious–unconscious; id (pleasure), ego (reality), superego (morality).</li>
+    <li><b>Defence mechanisms</b> protect the ego: repression, denial, projection, reaction formation, displacement, rationalisation, sublimation, regression.</li>
+    <li><b>Behavioural</b> — personality is learned (conditioning, reinforcement, modelling, self-efficacy); <b>humanistic</b> — real vs ideal self, unconditional positive regard, self-actualisation.</li>
+    <li>Assessment: <b>self-report</b> (MMPI, JMPI, EPQ, 16 PF), <b>projective</b> (Rorschach, TAT, sentence completion, word association, P-F, Draw-a-Person), <b>behavioural analysis</b> (interview, observation, rating scale, situational test, case study).</li>
+  </ol>
+
+  <h3 class="sub">Mnemonics you can write in the margin</h3>
+  <div class="mn">
+    <div class="mn__x"><b>OCEAN</b>Openness, Conscientiousness, Extraversion, Agreeableness, Neuroticism</div>
+    <div class="mn__x"><b>PEN</b>Psychoticism, Extraversion, Neuroticism (Eysenck)</div>
+    <div class="mn__x"><b>SPDRRRS</b>Repression, Denial, Projection, Displacement, Rationalisation, Reaction formation, Sublimation</div>
+    <div class="mn__x"><b>O-A-P-L-G</b>Oral, Anal, Phallic, Latency, Genital</div>
+  </div>
+
+  <h3 class="sub">How to answer, by marks</h3>
+  <div class="tw">
+    <table>
+      <thead><tr><th>Marks</th><th>What the examiner wants</th><th>Shape of the answer</th></tr></thead>
+      <tbody>
+        <tr><td class="tnum">1</td><td>One term or one example</td><td>Name it and stop.</td></tr>
+        <tr><td class="tnum">2</td><td>Definition + one example</td><td>Two sentences, one concrete.</td></tr>
+        <tr><td class="tnum">3</td><td>Concept + two or three points</td><td>Definition, numbered points, one example.</td></tr>
+        <tr><td class="tnum">4</td><td>Concept + three or four elaborated points</td><td>Name the approach and its proponent; close with use or limitation.</td></tr>
+        <tr><td class="tnum">6</td><td>Full treatment</td><td>Structure → components → example → evaluation, one heading per part.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout callout--sage"><div class="callout__t">The five questions this chapter keeps asking</div>
+    <p>1. Name the approach and its proponent. 2. Identify the trait or defence mechanism in a case. 3. Explain real vs ideal self. 4. Compare type and trait approaches. 5. Which assessment method suits this case, and why?</p>
+  </div>
+</section>
+
+<footer>
+  <p><b>Source.</b> Notes follow the NCERT Class XII Psychology textbook, Chapter 2 (<i>Self and Personality</i>), the common syllabus for CBSE, UP Board and ISC.</p>
+  <p><b>How to use.</b> Read one mirror, close it, and say the twelve revision lines aloud. If you can do that, you can answer any 1, 2, 3, 4 or 6-mark question from this chapter.</p>
+</footer>
+
+</main>
+</div>
+
+<script>
+(function(){
+  var prog = document.getElementById('prog');
+  function onScroll(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    prog.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
+  }
+  addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  var items = document.querySelectorAll('.rv');
+  if ('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, {rootMargin:'0px 0px -8% 0px', threshold:0.08});
+    items.forEach(function(el){ io.observe(el); });
+  } else {
+    items.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  var links = Array.prototype.slice.call(document.querySelectorAll('#nav a'));
+  var sections = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  function active(){
+    var y = scrollY + 140, best = 0;
+    sections.forEach(function(s, i){ if (s && s.offsetTop <= y) best = i; });
+    links.forEach(function(a, i){ a.classList.toggle('active', i === best); });
+  }
+  addEventListener('scroll', active, {passive:true});
+  active();
+})();
+</script>
+</body>
+</html>

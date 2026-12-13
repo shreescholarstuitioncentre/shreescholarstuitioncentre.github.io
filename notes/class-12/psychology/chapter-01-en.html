@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 1 · Variations in Psychological Attributes — Animated Notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#faf7f3;
+  --surface:#ffffff;
+  --surface-2:#f4efe8;
+  --ink:#231d18;
+  --ink-dim:#6f665c;
+  --line:rgba(35,29,24,.10);
+  --line-strong:rgba(35,29,24,.20);
+  --terra:#c2410c;
+  --terra-dim:rgba(194,65,12,.10);
+  --sage:#4d7c0f;
+  --sage-dim:rgba(77,124,15,.12);
+  --amber:#b45309;
+  --amber-dim:rgba(180,83,9,.12);
+  --blue:#1e3a5f;
+  --blue-dim:rgba(30,58,95,.10);
+  --serif:'Instrument Serif',Georgia,'Times New Roman',serif;
+  --sans:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,'SF Mono',Consolas,monospace;
+  --shadow:0 1px 2px rgba(35,29,24,.05),0 8px 24px -12px rgba(35,29,24,.18);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);
+  font-size:16.5px;line-height:1.65;overflow-wrap:break-word;
+  background-image:
+    radial-gradient(ellipse 900px 500px at 12% -6%,rgba(194,65,12,.07),transparent 60%),
+    radial-gradient(ellipse 800px 520px at 92% 4%,rgba(77,124,15,.07),transparent 62%);
+  background-attachment:fixed;
+}
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--terra),var(--amber),var(--sage));z-index:200;transition:width .12s linear}
+
+/* ---------- layout ---------- */
+.shell{display:grid;grid-template-columns:236px minmax(0,1fr);gap:0;max-width:1240px;margin:0 auto}
+.side{position:sticky;top:0;height:100vh;padding:34px 18px 34px 26px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:18px}
+.side__brand{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-dim)}
+.side__title{font-family:var(--serif);font-size:20px;line-height:1.2;margin:0}
+.side nav{display:flex;flex-direction:column;gap:2px;overflow:auto}
+.side nav a{font-size:13px;color:var(--ink-dim);text-decoration:none;padding:6px 9px;border-radius:6px;border-left:2px solid transparent;transition:background .15s,color .15s,border-color .15s}
+.side nav a:hover{background:var(--surface-2);color:var(--ink)}
+.side nav a.active{background:var(--terra-dim);color:var(--terra);border-left-color:var(--terra);font-weight:500}
+.side__foot{margin-top:auto;font-size:11.5px;color:var(--ink-dim);line-height:1.5}
+main{min-width:0;padding:0 40px 90px}
+@media(max-width:980px){
+  .shell{grid-template-columns:1fr}
+  .side{position:static;height:auto;border-right:none;border-bottom:1px solid var(--line);padding:18px 18px 10px}
+  .side nav{flex-direction:row;overflow-x:auto;gap:6px;padding-bottom:8px}
+  .side nav a{white-space:nowrap;border-left:none;border-bottom:2px solid transparent}
+  .side nav a.active{border-left:none;border-bottom-color:var(--terra)}
+  .side__foot{display:none}
+  main{padding:0 18px 70px}
+}
+
+/* ---------- hero ---------- */
+.hero{padding:64px 0 40px;border-bottom:1px solid var(--line)}
+.kicker{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--terra);display:flex;align-items:center;gap:10px}
+.kicker::before{content:'';width:26px;height:1px;background:var(--terra)}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(38px,6vw,68px);line-height:1.02;letter-spacing:-.5px;margin:16px 0 10px}
+h1 em{font-style:italic;color:var(--terra)}
+.hero__sub{font-size:18px;color:var(--ink-dim);max-width:56ch;margin:0 0 22px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;padding:4px 9px;border-radius:4px;background:var(--surface);border:1px solid var(--line-strong);color:var(--ink-dim)}
+.chip--hot{background:var(--terra-dim);border-color:rgba(194,65,12,.3);color:var(--terra)}
+.scroll-cue{margin-top:34px;font-family:var(--mono);font-size:10.5px;color:var(--ink-dim);letter-spacing:.14em;text-transform:uppercase;display:flex;align-items:center;gap:8px}
+.scroll-cue span{display:inline-block;animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+
+/* ---------- story ---------- */
+.story{margin:44px 0;padding:26px 28px;background:linear-gradient(180deg,#fffdf9,#fbf4ea);border:1px solid rgba(194,65,12,.18);border-radius:14px;box-shadow:var(--shadow)}
+.story__label{font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--terra);margin-bottom:14px}
+.story h3{font-family:var(--serif);font-size:26px;font-weight:400;margin:0 0 12px}
+.beat{display:grid;grid-template-columns:38px minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px dashed rgba(194,65,12,.18)}
+.beat:first-of-type{border-top:none}
+.beat__n{font-family:var(--mono);font-size:11px;color:var(--terra);padding-top:3px}
+.beat p{margin:0;font-size:15.5px}
+.beat q{font-family:var(--serif);font-style:italic;font-size:18px;color:var(--blue);quotes:'“' '”'}
+
+/* ---------- sections ---------- */
+section.gal{padding:52px 0 10px;border-bottom:1px solid var(--line)}
+section.gal:last-of-type{border-bottom:none}
+.gal__head{display:flex;align-items:baseline;gap:14px;margin-bottom:6px}
+.gal__num{font-family:var(--mono);font-size:11px;color:var(--surface);background:var(--ink);padding:3px 7px;border-radius:3px;letter-spacing:.1em}
+.gal__label{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--sage)}
+h2{font-family:var(--serif);font-weight:400;font-size:clamp(28px,3.6vw,40px);line-height:1.1;margin:8px 0 14px;letter-spacing:-.3px}
+.lede{font-size:17.5px;color:var(--ink-dim);max-width:66ch;margin:0 0 26px}
+h3.sub{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-dim);margin:34px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+
+/* ---------- cards ---------- */
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 20px;min-width:0;position:relative}
+.card--accent{border-left:3px solid var(--terra)}
+.card--sage{border-left:3px solid var(--sage)}
+.card--blue{border-left:3px solid var(--blue)}
+.card__label{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-dim);margin-bottom:8px;display:flex;align-items:center;gap:7px}
+.card__label::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}
+.card h4{margin:0 0 8px;font-size:16.5px;font-weight:700;line-height:1.3}
+.card p{margin:0 0 8px;font-size:14.5px;color:var(--ink-dim)}
+.card p:last-child{margin-bottom:0}
+.card ul{margin:6px 0 0;padding-left:18px;font-size:14.5px;color:var(--ink-dim)}
+.card li{margin-bottom:5px}
+.card strong{color:var(--ink)}
+
+/* ---------- IQ / formula ---------- */
+.formula{background:var(--blue);color:#f6f1e8;border-radius:14px;padding:26px 28px;margin:22px 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center}
+.formula__eq{font-family:var(--mono);font-size:clamp(16px,2.4vw,24px);line-height:1.7;letter-spacing:.02em}
+.formula__eq b{color:#f5c26b}
+.formula__note{font-size:14px;color:rgba(246,241,232,.78);line-height:1.6}
+.formula__note strong{color:#fff}
+@media(max-width:760px){.formula{grid-template-columns:1fr}}
+
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:22px 0}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.kpi__v{font-family:var(--serif);font-size:36px;line-height:1;color:var(--terra)}
+.kpi__v small{font-size:16px;font-family:var(--sans);color:var(--ink-dim);font-weight:500}
+.kpi__l{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-dim);margin-top:7px}
+
+/* ---------- table ---------- */
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface);margin:18px 0}
+table{width:100%;border-collapse:collapse;font-size:14px}
+thead th{background:var(--surface-2);font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-dim);text-align:left;padding:10px 14px;border-bottom:1px solid var(--line-strong);white-space:nowrap}
+td{padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:nth-child(even){background:rgba(35,29,24,.022)}
+td strong{color:var(--ink)}
+.tnum{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* ---------- theory details ---------- */
+details.th{border:1px solid var(--line);border-radius:10px;background:var(--surface);margin-bottom:10px;overflow:hidden}
+details.th summary{list-style:none;cursor:pointer;padding:15px 18px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;transition:background .15s}
+details.th summary::-webkit-details-marker{display:none}
+details.th summary:hover{background:var(--surface-2)}
+details.th .th__n{font-family:var(--mono);font-size:11px;color:var(--terra);background:var(--terra-dim);padding:3px 7px;border-radius:3px}
+details.th .th__t{font-weight:700;font-size:15.5px}
+details.th .th__t small{display:block;font-weight:400;font-size:12.5px;color:var(--ink-dim);margin-top:2px}
+details.th .th__x{font-family:var(--mono);font-size:14px;color:var(--ink-dim);transition:transform .2s}
+details.th[open] .th__x{transform:rotate(45deg)}
+details.th .th__b{padding:0 18px 18px;font-size:14.5px;color:var(--ink-dim);border-top:1px solid var(--line)}
+details.th .th__b p{margin:12px 0 0}
+details.th .th__b ul{margin:8px 0 0;padding-left:18px}
+details.th .th__b li{margin-bottom:5px}
+.exam{margin-top:12px;font-size:13px;padding:9px 12px;border-radius:7px;background:var(--sage-dim);color:#33520a;border-left:2px solid var(--sage)}
+
+/* ---------- curve ---------- */
+.curve{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 20px 8px;margin:20px 0}
+.curve svg{width:100%;height:auto;display:block}
+.curve path.line{stroke-dasharray:1200;stroke-dashoffset:1200;animation:draw 1.6s ease-out .3s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.curve text{font-family:'JetBrains Mono',monospace;font-size:11px;fill:#6f665c}
+.curve text.big{font-size:12px;fill:#231d18;font-weight:600}
+
+/* ---------- timeline ---------- */
+.tl{position:relative;margin:24px 0 8px;padding-left:26px}
+.tl::before{content:'';position:absolute;left:7px;top:6px;bottom:6px;width:1px;background:var(--line-strong)}
+.tl__i{position:relative;padding:0 0 20px}
+.tl__i::before{content:'';position:absolute;left:-24px;top:7px;width:9px;height:9px;border-radius:50%;background:var(--bg);border:2px solid var(--terra)}
+.tl__d{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--terra);margin-bottom:3px}
+.tl__t{font-weight:700;font-size:15px;margin-bottom:3px}
+.tl__p{font-size:14.5px;color:var(--ink-dim);margin:0}
+
+/* ---------- callouts ---------- */
+.callout{border-left:3px solid var(--amber);background:var(--amber-dim);border-radius:0 8px 8px 0;padding:14px 18px;margin:20px 0;font-size:14.5px}
+.callout--sage{border-color:var(--sage);background:var(--sage-dim)}
+.callout--blue{border-color:var(--blue);background:var(--blue-dim)}
+.callout__t{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:6px;font-weight:600}
+.callout p{margin:0 0 6px}
+.callout p:last-child{margin:0}
+
+/* ---------- mnemonic ---------- */
+.mn{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.mn__x{background:var(--surface);border:1px solid var(--line-strong);border-radius:8px;padding:10px 14px;font-size:14px;flex:1 1 150px;min-width:0}
+.mn__x b{display:block;font-family:var(--mono);font-size:16px;color:var(--terra);letter-spacing:.06em;margin-bottom:2px}
+
+/* ---------- revision list ---------- */
+.rev{counter-reset:r;list-style:none;padding:0;margin:18px 0}
+.rev li{counter-increment:r;position:relative;padding:10px 0 10px 44px;border-bottom:1px solid var(--line);font-size:15px}
+.rev li:last-child{border-bottom:none}
+.rev li::before{content:counter(r,decimal-leading-zero);position:absolute;left:0;top:10px;font-family:var(--mono);font-size:11px;color:var(--terra);background:var(--terra-dim);padding:2px 6px;border-radius:3px}
+
+/* ---------- reveal ---------- */
+.rv{opacity:0;transform:translateY(16px);transition:opacity .6s cubic-bezier(.2,.7,.2,1),transform .6s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .rv{opacity:1;transform:none}
+}
+
+/* ---------- footer ---------- */
+footer{padding:40px 0 0;font-size:13px;color:var(--ink-dim);border-top:1px solid var(--line);margin-top:20px}
+footer p{margin:0 0 8px}
+footer b{color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="progress" id="prog"></div>
+
+<div class="shell">
+<aside class="side">
+  <div>
+    <div class="side__brand">Class 12 · Psychology</div>
+    <h2 class="side__title">Chapter 1<br>Variations in<br>Psychological Attributes</h2>
+  </div>
+  <nav id="nav">
+    <a href="#story">The story</a>
+    <a href="#g1">1 · Individual differences</a>
+    <a href="#g2">2 · Intelligence &amp; IQ</a>
+    <a href="#g3">3 · Theories of intelligence</a>
+    <a href="#g4">4 · Emotional intelligence</a>
+    <a href="#g5">5 · Abilities &amp; creativity</a>
+    <a href="#g6">6 · Assessment</a>
+    <a href="#g7">7 · Extremes &amp; culture</a>
+    <a href="#rev">Revision &amp; tips</a>
+  </nav>
+  <div class="side__foot">NCERT Class XII · Psychology (037)<br>Notes written for board answers</div>
+</aside>
+
+<main>
+
+<header class="hero">
+  <div class="kicker">Chapter 01 · Animated notes</div>
+  <h1>Why does one mind<br>differ from <em>another?</em></h1>
+  <p class="hero__sub">A complete, story-led walk through <b>Variations in Psychological Attributes</b> — intelligence, its theories, emotional intelligence, creativity, assessment, and the two extremes of ability.</p>
+  <div class="chips">
+    <span class="chip chip--hot">Board weightage ≈ 10 marks</span>
+    <span class="chip">9 theories</span>
+    <span class="chip">IQ &amp; normal curve</span>
+    <span class="chip">Assessment in India</span>
+    <span class="chip">6-mark ready</span>
+  </div>
+  <div class="scroll-cue"><span>↓</span> scroll to begin</div>
+</header>
+
+<section class="story rv" id="story">
+  <div class="story__label">The story that holds this chapter together</div>
+  <h3>Aarav walks into the Museum of Mind</h3>
+  <div class="beat"><div class="beat__n">01</div><p>Aarav studies for six hours a day. His friend Nisha studies for three — and still scores more. <q>Am I less intelligent, or just different?</q> he asks his teacher.</p></div>
+  <div class="beat"><div class="beat__n">02</div><p>The teacher sends him to Dr. Meera, a psychologist, who takes him to a museum with seven galleries. <q>Every gallery answers one part of your question,</q> she says.</p></div>
+  <div class="beat"><div class="beat__n">03</div><p>By the last gallery Aarav stops asking <em>who is smarter</em>. He starts asking <em>smart at what, measured how, and in which culture</em> — and that is exactly what this chapter teaches.</p></div>
+</section>
+
+<section class="gal rv" id="g1">
+  <div class="gal__head"><span class="gal__num">GALLERY 01</span><span class="gal__label">The first room</span></div>
+  <h2>No two minds are the same</h2>
+  <p class="lede">The moment you enter a classroom you can see it: some children solve puzzles in seconds, some write beautifully, some lead a group without effort. Psychology begins with this simple fact — <b>individual differences</b>.</p>
+
+  <div class="grid g2">
+    <div class="card card--accent rv">
+      <div class="card__label">Definition</div>
+      <h4>Individual differences</h4>
+      <p>The variations among people in their psychological characteristics — intelligence, aptitude, interest, personality, attitude and values. Psychology studies both <b>what</b> differs and <b>why</b> it differs.</p>
+    </div>
+    <div class="card card--sage rv">
+      <div class="card__label">Two sources</div>
+      <h4>Heredity × Environment</h4>
+      <p><b>Heredity</b> gives the range — the potential you are born with. <b>Environment</b> decides where inside that range you actually land: nutrition, schooling, family, culture, opportunity. Most differences are an interaction, not a choice between the two.</p>
+    </div>
+  </div>
+
+  <h3 class="sub">The five psychological attributes you must be able to name</h3>
+  <div class="grid g3">
+    <div class="card rv"><div class="card__label">1</div><h4>Intelligence</h4><p>The global capacity to understand the world, think rationally and use resources effectively when faced with challenges.</p></div>
+    <div class="card rv"><div class="card__label">2</div><h4>Aptitude</h4><p>The <b>potential</b> to acquire a skill with training — a promise of future achievement, not proof of it.</p></div>
+    <div class="card rv"><div class="card__label">3</div><h4>Interest</h4><p>Preference for one activity over another; measured by interest inventories and used in career guidance.</p></div>
+    <div class="card rv"><div class="card__label">4</div><h4>Attitude</h4><p>A learned tendency to evaluate a person, object or issue favourably or unfavourably.</p></div>
+    <div class="card rv"><div class="card__label">5</div><h4>Values</h4><p>Enduring beliefs about what is desirable and good — honesty, justice, achievement — that guide many attitudes.</p></div>
+  </div>
+</section>
+
+<section class="gal rv" id="g2">
+  <div class="gal__head"><span class="gal__num">GALLERY 02</span><span class="gal__label">The measuring room</span></div>
+  <h2>Intelligence, and the number we give it</h2>
+  <p class="lede">The <b>psychometric approach</b> treats intelligence as a measurable set of abilities and asks: what are its parts, and how do we score them? The score is IQ — and it is only as good as the test that produces it.</p>
+
+  <div class="formula rv">
+    <div class="formula__eq">
+      IQ = <b>MA</b> ÷ <b>CA</b> × 100
+    </div>
+    <div class="formula__note">
+      <strong>MA</strong> = mental age (the age level at which you solve problems)<br>
+      <strong>CA</strong> = chronological age (your actual age)<br><br>
+      Aarav is 12 and solves problems at the level of a 15-year-old:<br>
+      IQ = 15 ÷ 12 × 100 = <strong>125</strong>
+    </div>
+  </div>
+
+  <h3 class="sub">Where an IQ falls on the normal curve</h3>
+  <div class="curve rv">
+    <svg viewBox="0 0 640 210" role="img" aria-label="Normal distribution of IQ scores with mean 100">
+      <line x1="30" y1="175" x2="610" y2="175" stroke="#d9d2c7" stroke-width="1"/>
+      <path class="line" d="M40 172 C 130 172, 175 168, 210 140 C 250 105, 275 40, 320 40 C 365 40, 390 105, 430 140 C 465 168, 510 172, 600 172"
+            fill="none" stroke="#c2410c" stroke-width="2.4" stroke-linecap="round"/>
+      <line x1="320" y1="40" x2="320" y2="175" stroke="#c2410c" stroke-width="1" stroke-dasharray="3 4" opacity=".5"/>
+      <text x="300" y="30" class="big">100</text>
+      <text x="205" y="192">70</text>
+      <text x="258" y="192">85</text>
+      <text x="373" y="192">115</text>
+      <text x="425" y="192">130</text>
+      <text x="42" y="192">55</text>
+      <text x="560" y="192">145</text>
+      <text x="30" y="205" style="font-size:10px">Intellectually disabled ←</text>
+      <text x="455" y="205" style="font-size:10px">→ Gifted</text>
+    </svg>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi rv"><div class="kpi__v">100</div><div class="kpi__l">Mean IQ</div></div>
+    <div class="kpi rv"><div class="kpi__v">130<small>+</small></div><div class="kpi__l">Gifted</div></div>
+    <div class="kpi rv"><div class="kpi__v">70<small>−</small></div><div class="kpi__l">Intellectual disability</div></div>
+    <div class="kpi rv"><div class="kpi__v">68<small>%</small></div><div class="kpi__l">Score between 85 and 115</div></div>
+  </div>
+
+  <h3 class="sub">Classification used in the NCERT table</h3>
+  <div class="tw rv">
+    <table>
+      <thead><tr><th>IQ range</th><th>Classification</th><th>What it means in a classroom</th></tr></thead>
+      <tbody>
+        <tr><td class="tnum">130 and above</td><td><strong>Gifted</strong></td><td>Learns faster, needs enrichment rather than repetition</td></tr>
+        <tr><td class="tnum">90 – 109</td><td>Average</td><td>Most students in any class</td></tr>
+        <tr><td class="tnum">80 – 89</td><td>Below average / dull</td><td>Needs more practice and structure</td></tr>
+        <tr><td class="tnum">70 – 79</td><td>Borderline</td><td>Support prevents failure</td></tr>
+        <tr><td class="tnum">55 – 70</td><td>Mild disability</td><td>Educable with special help</td></tr>
+        <tr><td class="tnum">40 – 55</td><td>Moderate</td><td>Trainable for self-care and simple work</td></tr>
+        <tr><td class="tnum">25 – 40</td><td>Severe</td><td>Continuous supervision needed</td></tr>
+        <tr><td class="tnum">Below 25</td><td>Profound</td><td>Total care; very limited self-help</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout callout--sage rv"><div class="callout__t">Exam line</div><p>IQ is a <b>score on a test</b>, not a fixed label on a person. The same child can score differently on two tests, in two languages, on two days — which is why reliability, validity and norms matter so much.</p></div>
+</section>
+
+<section class="gal rv" id="g3">
+  <div class="gal__head"><span class="gal__num">GALLERY 03</span><span class="gal__label">The nine doors</span></div>
+  <h2>Nine theories, one question: what is intelligence made of?</h2>
+  <p class="lede">Each door in this gallery is a theory. Open them one by one — the examiner wants the <b>name, the proponent, the core idea and one example</b>, in that order.</p>
+
+  <details class="th rv"><summary><span class="th__n">01</span><span class="th__t">Two-factor theory <small>Charles Spearman · 1927</small></span><span class="th__x">+</span></summary>
+    <div class="th__b">
+      <p>Every task involves two factors: a general factor <b>g</b> that runs through all tasks, and a specific factor <b>s</b> unique to that task. People who do well on one mental task tend to do well on others because of <b>g</b>.</p>
+      <ul><li><b>g</b> — general mental energy, common to all abilities</li><li><b>s</b> — specific to a particular task, e.g. music or arithmetic</li></ul>
+      <p><b>Example:</b> a student good at reasoning is usually also good at comprehension — the shared <b>g</b> at work.</p>
+      <div class="exam">Board answer opener: “Spearman proposed that intelligence consists of a general factor <i>g</i> and specific factors <i>s</i>…”</div>
+    </div>
+  </details>
+
+  <details class="th rv"><summary><span class="th__n">02</span><span class="th__t">Primary mental abilities <small>L. L. Thurstone · 1938</small></span><span class="th__x">+</span></summary>
+    <div class="th__b">
+      <p>Intelligence is not one ability but <b>seven independent primary mental abilities</b>:</p>
+      <ul><li>Verbal comprehension</li><li>Verbal fluency</li><li>Numerical ability</li><li>Spatial relations</li><li>Perceptual speed</li><li>Memory</li><li>Reasoning (inductive &amp; deductive)</li></ul>
+      <p><b>Exam point:</b> Thurstone denied a single <i>g</i>; later research showed the seven are correlated, so a second-order general factor was accepted.</p>
+    </div>
+  </details>
+
+  <details class="th rv"><summary><span class="th__n">03</span><span class="th__t">Structure of Intellect <small>J. P. Guilford · 1967</small></span><span class="th__x">+</span></summary>
+    <div class="th__b">
+      <p>Intelligence is a three-dimensional structure — <b>operations × contents × products</b> — giving 180 possible factors.</p>
+      <ul><li><b>Operations (6):</b> cognition, memory recording, memory retention, divergent thinking, convergent thinking, evaluation</li><li><b>Contents (5):</b> visual, auditory, symbolic, semantic, behavioural</li><li><b>Products (6):</b> units, classes, relations, systems, transformations, implications</li></ul>
+      <p><b>Why it matters:</b> Guilford gave psychology the idea of <b>divergent thinking</b>, which became the basis of creativity testing.</p>
+    </div>
+  </details>
+
+  <details class="th rv"><summary><span class="th__n">04</span><span class="th__t">Multiple intelligences <small>Howard Gardner · 1983</small></span><span class="th__x">+</span></summary>
+    <div class="th__b">
+      <p>Intelligence is <b>not a single entity</b>; there are relatively independent intelligences, each with its own brain basis and its own path of development:</p>
+      <ul><li><b>Linguistic</b> — words, writing, argument</li><li><b>Logical-mathematical</b> — numbers, reasoning, science</li><li><b>Spatial</b> — maps, design, mental rotation</li><li><b>Musical</b> — rhythm, pitch, composition</li><li><b>Bodily-kinaesthetic</b> — sport, dance, surgery</li><li><b>Interpersonal</b> — understanding others</li><li><b>Intrapersonal</b> — understanding oneself</li><li><b>Naturalistic</b> — classifying plants, animals, patterns in nature</li></ul>
+      <p><b>Educational use:</b> a child weak in maths may be strong in music or interpersonal skill, so schools should offer multiple routes to success. Gardner also argued intelligences can <b>work together</b> — a dancer uses bodily-kinaesthetic plus musical plus spatial.</p>
+      <div class="exam">Frequent 3-mark question: “A student is good at… identify the intelligence and justify.”</div>
+    </div>
+  </details>
+
+  <details class="th rv"><summary><span class="th__n">05</span><span class="th__t">Triarchic theory <small>Robert Sternberg · 1985</small></span><span class="th__x">+</span></summary>
+    <div class="th__b">
+      <p>Intelligence has three aspects:</p>
+      <ul><li><b>Componential</b> (analytical) — how information is processed: encoding, combining, comparing. School “book smarts”.</li><li><b>Experiential</b> (creative) — dealing with <b>novelty</b> and then automatising the new skill.</li><li><b>Contextual</b> (practical) — adapting to, shaping and selecting real environments. “Street smarts”.</li></ul>
+      <p><b>Example:</b> a student who solves unseen problems (experiential), explains the method (componential) and negotiates a deadline with a teacher (contextual).</p>
+    </div>
+  </details>
+
+  <details class="th rv"><summary><span class="th__n">06</span><span class="th__t">PASS model <small>J. P. Das, Naglieri &amp; Kirby · 1994</small></span><span class="th__x">+</span></summary>
+    <div class="th__b">
+      <p>Based on Luria's brain research, intelligence is the functioning of four cognitive processes:</p>
+      <ul><li><b>P</b>lanning — deciding, monitoring, self-correction</li><li><b>A</b>ttention–Arousal — focused attention and alertness</li><li><b>S</b>imultaneous — integrating separate pieces into a whole (e.g. seeing a pattern)</li><li><b>S</b>uccessive — arranging information in a sequence (e.g. following steps)</li></ul>
+      <p><b>Exam line:</b> PASS describes the <i>processes</i> behind intelligence, not a score — an information-processing view.</p>
+    </div>
+  </details>
+
+  <details class="th rv"><summary><span class="th__n">07</span><span class="th__t">Hierarchical model <small>Philip Vernon · 1961</small></span><span class="th__x">+</span></summary>
+    <div class="th__b">
+      <p>Intelligence is arranged in a hierarchy: a general factor at the top, then <b>major group factors</b> — verbal-educational (<i>v:ed</i>) and spatial-mechanical (<i>k:m</i>) — then <b>minor group factors</b>, then specific factors at the bottom.</p>
+      <p><b>Use:</b> explains why abilities are neither fully separate (Thurstone) nor fully unified (Spearman) — they are nested.</p>
+    </div>
+  </details>
+
+  <details class="th rv"><summary><span class="th__n">08</span><span class="th__t">Fluid and crystallised intelligence <small>Cattell &amp; Horn</small></span><span class="th__x">+</span></summary>
+    <div class="th__b">
+      <ul><li><b>Fluid (Gf)</b> — biologically based, the capacity to reason in novel situations; relatively culture-free; <b>declines with age</b>.</li><li><b>Crystallised (Gc)</b> — knowledge and skills acquired through education and experience; culture-bound; <b>grows or stays stable</b> with age.</li></ul>
+      <p><b>Example:</b> solving a new type of puzzle = Gf; knowing the capitals of states = Gc.</p>
+    </div>
+  </details>
+
+  <details class="th rv"><summary><span class="th__n">09</span><span class="th__t">Level I and Level II <small>Arthur Jensen</small></span><span class="th__x">+</span></summary>
+    <div class="th__b">
+      <ul><li><b>Level I — associative learning:</b> rote memory, recall of facts, simple associations. Everyone has it.</li><li><b>Level II — cognitive competence:</b> abstract reasoning, problem solving, seeing relations. This is what IQ tests mainly tap.</li></ul>
+      <p><b>Classroom link:</b> a child may recall every date (Level I) but struggle to analyse causes (Level II) — the two are not the same ability.</p>
+    </div>
+  </details>
+
+  <div class="callout rv"><div class="callout__t">Memory hook for the nine</div><p><b>S-T-G-G-S-P-V-C-J</b> → <b>S</b>pearman, <b>T</b>hurstone, <b>G</b>uilford, <b>G</b>ardner, <b>S</b>ternberg, <b>P</b>ASS, <b>V</b>ernon, <b>C</b>attell, <b>J</b>ensen. Say it five times and the list is yours.</p></div>
+</section>
+
+<section class="gal rv" id="g4">
+  <div class="gal__head"><span class="gal__num">GALLERY 04</span><span class="gal__label">The heart room</span></div>
+  <h2>Emotional intelligence — the ability to read feelings</h2>
+  <p class="lede">Two students get the same marks. One panics before every exam, the other stays calm and helps friends. Same IQ, very different <b>emotional intelligence</b> — the ability to monitor one's own and others' emotions, discriminate among them and use the information to guide thought and action.</p>
+
+  <div class="grid g3">
+    <div class="card card--accent rv"><div class="card__label">1</div><h4>Self-awareness</h4><p>Recognising your own emotions as they happen — knowing “I am anxious right now, and why”.</p></div>
+    <div class="card card--accent rv"><div class="card__label">2</div><h4>Self-regulation</h4><p>Managing those emotions: calming yourself, delaying gratification, not acting on every impulse.</p></div>
+    <div class="card card--accent rv"><div class="card__label">3</div><h4>Motivation</h4><p>Directing emotions towards a goal — persistence after failure, optimism before a challenge.</p></div>
+    <div class="card card--accent rv"><div class="card__label">4</div><h4>Empathy</h4><p>Reading others' feelings accurately and responding to them — the base of helping behaviour.</p></div>
+    <div class="card card--accent rv"><div class="card__label">5</div><h4>Social skills</h4><p>Handling relationships: listening, resolving conflict, persuading without dominating.</p></div>
+  </div>
+  <div class="callout callout--blue rv"><div class="callout__t">Names to quote</div><p><b>Salovey &amp; Mayer</b> defined emotional intelligence; <b>Daniel Goleman</b> popularised the five components above. Emotional intelligence predicts success in relationships and work <b>over and above IQ</b> — but it does not replace it.</p></div>
+</section>
+
+<section class="gal rv" id="g5">
+  <div class="gal__head"><span class="gal__num">GALLERY 05</span><span class="gal__label">The workshop</span></div>
+  <h2>Special abilities — and creativity</h2>
+  <p class="lede">Intelligence is the umbrella. Under it sit narrower abilities that predict particular kinds of success — and one quality that no IQ test captures: creativity.</p>
+
+  <div class="tw rv">
+    <table>
+      <thead><tr><th>Ability</th><th>What it is</th><th>How it is measured</th><th>Key example</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Aptitude</strong></td><td>Potential to acquire a skill with training</td><td>Differential Aptitude Test (DAT)</td><td>Good spatial sense → engineering drawing</td></tr>
+        <tr><td><strong>Achievement</strong></td><td>What has already been learnt</td><td>Achievement tests, board exams</td><td>Marks in mathematics</td></tr>
+        <tr><td><strong>Interest</strong></td><td>Preference for an activity</td><td>Interest inventories</td><td>Choosing biology over accounts</td></tr>
+        <tr><td><strong>Attitude</strong></td><td>Evaluation of an object or issue</td><td>Attitude scales</td><td>Favourable view of recycling</td></tr>
+        <tr><td><strong>Values</strong></td><td>Enduring beliefs about what is good</td><td>Value inventories</td><td>Putting honesty above marks</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="sub">Creativity is not the same as intelligence</h3>
+  <div class="grid g2">
+    <div class="card card--sage rv">
+      <div class="card__label">Core idea</div>
+      <h4>Novelty + usefulness</h4>
+      <p>Creativity is the ability to produce something <b>new and original</b> that is also <b>useful or appropriate</b>. It shows in <b>divergent thinking</b> — generating many possible answers to an open problem, instead of one correct answer (convergent thinking).</p>
+      <p>Guilford identified its components: <b>fluency</b> (many ideas), <b>flexibility</b> (different categories), <b>originality</b> (uncommon ideas) and <b>elaboration</b> (adding detail).</p>
+    </div>
+    <div class="card card--blue rv">
+      <div class="card__label">The classic finding</div>
+      <h4>Intelligence by itself does not ensure creativity</h4>
+      <p>Terman's study of gifted children found that high IQ did not guarantee creative achievement in adulthood. The correlation between intelligence and creativity is <b>positive but modest</b>: above a threshold IQ, creativity depends more on openness, persistence, motivation and the freedom to think differently.</p>
+      <p>Creativity tests are therefore <b>open-ended</b> — “How many uses can you think of for a brick?” — and have no single correct answer.</p>
+    </div>
+  </div>
+</section>
+
+<section class="gal rv" id="g6">
+  <div class="gal__head"><span class="gal__num">GALLERY 06</span><span class="gal__label">The clinic</span></div>
+  <h2>How do we actually assess a person?</h2>
+  <p class="lede">A psychological test is a structured, standardised tool for sampling behaviour. Before you trust any score, three properties must hold — and there are four methods to choose from.</p>
+
+  <div class="grid g3">
+    <div class="card rv"><div class="card__label">Property 1</div><h4>Reliability</h4><p>Consistency: the same person should get a similar score on repeating the test, or on two equivalent forms. A reliable test is free of random error.</p></div>
+    <div class="card rv"><div class="card__label">Property 2</div><h4>Validity</h4><p>Does it measure what it claims to measure? A test of “intelligence” that only measures vocabulary is reliable but not valid.</p></div>
+    <div class="card rv"><div class="card__label">Property 3</div><h4>Norms</h4><p>The scores of a representative comparison group. Your raw score means nothing until it is placed against the norm — which is how “IQ 100” gets its meaning.</p></div>
+  </div>
+
+  <h3 class="sub">Four methods of assessment</h3>
+  <div class="tw rv">
+    <table>
+      <thead><tr><th>Method</th><th>What happens</th><th>Strength</th><th>Limitation</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Interview</strong></td><td>Face-to-face conversation, structured or unstructured</td><td>Rich detail, flexible, builds rapport</td><td>Time-consuming; subjective; social desirability</td></tr>
+        <tr><td><strong>Observation</strong></td><td>Recording behaviour in a natural or controlled setting</td><td>Real behaviour, not self-report</td><td>Observer bias; reactivity; sampling problems</td></tr>
+        <tr><td><strong>Rating scale</strong></td><td>Judging a person on a graded scale (e.g. 1–5)</td><td>Quick, comparable, easy to score</td><td>Halo effect; central tendency; leniency</td></tr>
+        <tr><td><strong>Psychological test</strong></td><td>Standardised items with fixed scoring</td><td>Objective, reliable, normed</td><td>Needs trained use; may be culture-bound</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="sub">Assessment in India — names worth one line each</h3>
+  <div class="grid g3">
+    <div class="card rv"><div class="card__label">Projective</div><h4>Rorschach &amp; TAT</h4><p>Inkblots (Rorschach) and picture-story cards (Thematic Apperception Test) reveal needs and conflicts the person cannot report directly.</p></div>
+    <div class="card rv"><div class="card__label">Self-report</div><h4>MMPI &amp; JMPI</h4><p>MMPI is a widely used personality inventory; the <b>JMPI</b> is its Indian adaptation used in Indian settings.</p></div>
+    <div class="card rv"><div class="card__label">Intelligence</div><h4>WISC-R &amp; MISIC</h4><p>Wechsler's scale for children and <b>MISIC</b> (Malin's Intelligence Scale for Indian Children), adapted for Indian samples.</p></div>
+    <div class="card rv"><div class="card__label">Indian</div><h4>Bhatia's battery</h4><p>A battery of <b>performance</b> tests developed in India — useful where language or schooling would distort a verbal test.</p></div>
+    <div class="card rv"><div class="card__label">Aptitude</div><h4>DAT</h4><p>Differential Aptitude Test measures separate aptitudes — clerical, mechanical, numerical, verbal — for educational and career guidance.</p></div>
+    <div class="card rv"><div class="card__label">Personality</div><h4>16 PF</h4><p>Cattell's 16 Personality Factors questionnaire, widely adapted and used in India.</p></div>
+  </div>
+</section>
+
+<section class="gal rv" id="g7">
+  <div class="gal__head"><span class="gal__num">GALLERY 07</span><span class="gal__label">The last room</span></div>
+  <h2>Two extremes — and the culture question</h2>
+  <p class="lede">Every distribution has tails. At one end are children who need enrichment; at the other, children who need support. And beyond both sits the question the museum saved for last: <b>is intelligence the same in every culture?</b></p>
+
+  <div class="grid g2">
+    <div class="card card--accent rv">
+      <div class="card__label">Upper tail</div>
+      <h4>The gifted child — IQ 130+</h4>
+      <ul><li>Learns rapidly, remembers easily, generalises early</li><li>Asks unusual, probing questions; strong curiosity</li><li>Shows originality and a long attention span on chosen tasks</li><li>May become bored, restless or a discipline problem in an unchallenging class</li></ul>
+      <p><b>Educational response:</b> enrichment, acceleration, independent projects, mentoring — not more of the same worksheet.</p>
+    </div>
+    <div class="card card--blue rv">
+      <div class="card__label">Lower tail</div>
+      <h4>Intellectual disability — IQ below 70</h4>
+      <p>Deficits in <b>adaptive behaviour</b> as well as in intellectual functioning, appearing during the developmental period. Levels: mild (55–70), moderate (40–55), severe (25–40), profound (below 25).</p>
+      <p><b>Educational response:</b> early identification, individualised education plan, functional academics, vocational training, family involvement and, above all, dignity.</p>
+    </div>
+  </div>
+
+  <h3 class="sub">Technological vs integral intelligence</h3>
+  <div class="grid g2">
+    <div class="card rv"><div class="card__label">Western view</div><h4>Technological intelligence</h4>
+      <ul><li>Emphasises <b>speed</b> of response and <b>complexity</b> of problem</li><li>Values technological sophistication and individual performance</li><li>Measured by timed, standardised tests</li></ul>
+    </div>
+    <div class="card card--sage rv"><div class="card__label">Indian view</div><h4>Integral intelligence</h4>
+      <p>Intelligence is embedded in social and cultural life. It has four competencies:</p>
+      <ul><li><b>Cognitive</b> — competence in understanding the world</li><li><b>Social</b> — competence in social interaction and relationships</li><li><b>Emotional</b> — competence in managing one's own and others' emotions</li><li><b>Entrepreneurial</b> — competence in taking initiative and managing resources</li></ul>
+    </div>
+  </div>
+  <div class="callout rv"><div class="callout__t">The point Aarav finally understood</div><p>A test measures <b>performance on that test</b>, in that language, at that moment. It does not measure how much a child can grow, how well she understands people, or what her community considers intelligent. That is why culture-fair tests, norms for the local population, and multiple sources of information all matter.</p></div>
+</section>
+
+<section class="gal rv" id="rev">
+  <div class="gal__head"><span class="gal__num">REVISION</span><span class="gal__label">Before you close the museum</span></div>
+  <h2>Twelve lines that hold the chapter</h2>
+  <ol class="rev">
+    <li>Psychology begins with <b>individual differences</b> in psychological attributes.</li>
+    <li>The five attributes: <b>intelligence, aptitude, interest, attitude, values</b>.</li>
+    <li>Heredity sets the range; environment decides where inside the range you land.</li>
+    <li><b>IQ = MA/CA × 100</b>; mean 100, gifted ≥130, disability &lt;70.</li>
+    <li><b>Spearman</b> — g + s; <b>Thurstone</b> — seven primary mental abilities.</li>
+    <li><b>Guilford</b> — operations × contents × products = 180 factors; gave us divergent thinking.</li>
+    <li><b>Gardner</b> — eight relatively independent intelligences; <b>Sternberg</b> — componential, experiential, contextual.</li>
+    <li><b>PASS</b> — planning, attention-arousal, simultaneous, successive; <b>Vernon</b> — hierarchical.</li>
+    <li><b>Cattell</b> — fluid (declines) vs crystallised (grows); <b>Jensen</b> — Level I vs Level II.</li>
+    <li><b>Emotional intelligence</b> — self-awareness, self-regulation, motivation, empathy, social skills.</li>
+    <li>Creativity is <b>novelty + usefulness</b>, shown in divergent thinking; intelligence alone does not ensure it.</li>
+    <li>A good test needs <b>reliability, validity and norms</b>; culture shapes what counts as intelligent.</li>
+  </ol>
+
+  <h3 class="sub">Mnemonics you can write in the margin</h3>
+  <div class="mn">
+    <div class="mn__x"><b>S-T-G-G-S-P-V-C-J</b>Nine theories, in order</div>
+    <div class="mn__x"><b>SRMEs</b>Self-awareness, Regulation, Motivation, Empathy, Social skills</div>
+    <div class="mn__x"><b>FFOE</b>Fluency, Flexibility, Originality, Elaboration</div>
+    <div class="mn__x"><b>RVN</b>Reliability, Validity, Norms</div>
+  </div>
+
+  <h3 class="sub">How to answer, by marks</h3>
+  <div class="tw">
+    <table>
+      <thead><tr><th>Marks</th><th>What the examiner wants</th><th>Shape of the answer</th></tr></thead>
+      <tbody>
+        <tr><td class="tnum">1</td><td>One term or one example</td><td>Name it and stop. Do not explain.</td></tr>
+        <tr><td class="tnum">2</td><td>Definition + one example</td><td>Two sentences, one of them concrete.</td></tr>
+        <tr><td class="tnum">3</td><td>Concept + two or three points</td><td>Definition, then numbered points, then a one-line example.</td></tr>
+        <tr><td class="tnum">4</td><td>Concept + three or four elaborated points</td><td>Open with the theory's name and proponent; close with its use or limitation.</td></tr>
+        <tr><td class="tnum">6</td><td>Full treatment</td><td>Definition → components/sub-types → example → evaluation. One heading per component.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout callout--sage"><div class="callout__t">The five questions this chapter keeps asking</div>
+    <p>1. Name the theory and its proponent. 2. Identify the intelligence/ability in a case. 3. Compute or interpret an IQ. 4. Explain reliability vs validity. 5. Why is intelligence culture-bound?</p>
+  </div>
+</section>
+
+<footer>
+  <p><b>Source.</b> Notes follow the NCERT Class XII Psychology textbook, Chapter 1 (<i>Variations in Psychological Attributes</i>), the common syllabus for CBSE, UP Board and ISC. Names, dates and IQ bands are as given in the textbook.</p>
+  <p><b>How to use.</b> Read a gallery, close it, and say the twelve revision lines out loud. If you can do that, you can answer any 1, 2, 3, 4 or 6-mark question from this chapter.</p>
+</footer>
+
+</main>
+</div>
+
+<script>
+(function(){
+  var prog = document.getElementById('prog');
+  function onScroll(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    prog.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
+  }
+  addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  var items = document.querySelectorAll('.rv');
+  if ('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, {rootMargin:'0px 0px -8% 0px', threshold:0.08});
+    items.forEach(function(el){ io.observe(el); });
+  } else {
+    items.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  var links = Array.prototype.slice.call(document.querySelectorAll('#nav a'));
+  var sections = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  function active(){
+    var y = scrollY + 140, best = 0;
+    sections.forEach(function(s, i){ if (s && s.offsetTop <= y) best = i; });
+    links.forEach(function(a, i){ a.classList.toggle('active', i === best); });
+  }
+  addEventListener('scroll', active, {passive:true});
+  active();
+})();
+</script>
+</body>
+</html>
