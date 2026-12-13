@@ -2170,6 +2170,23 @@ const SSTC_EBOOKS = {
         ]
     },
 
+       "Physical Education": {
+        "description": "Class 12 Physical Education E-Book Library",
+        "image": "subject-images/class-12/physical-education.png",
+        "chapters": [
+            { "number": 1, "title": "Chapter 1: Management of Sporting Events / अध्याय 1: खेल आयोजनों का प्रबंधन", "pdf": "ebooks/class-12/physical-education/chapter-01.pdf" },
+            { "number": 2, "title": "Chapter 2: Children and Women in Sports / अध्याय 2: खेलों में बच्चे और महिलाएँ", "pdf": "ebooks/class-12/physical-education/chapter-02.pdf" },
+            { "number": 3, "title": "Chapter 3: Yoga as a Preventive Measure for Lifestyle Disease / अध्याय 3: जीवनशैली से जुड़ी बीमारियों के निवारक उपाय के रूप में योग", "pdf": "ebooks/class-12/physical-education/chapter-03.pdf" },
+            { "number": 4, "title": "Chapter 4: Physical Education and Sports for CWSN / अध्याय 4: दिव्यांग बच्चों (CWSN) के लिए शारीरिक शिक्षा एवं खेल", "pdf": "ebooks/class-12/physical-education/chapter-04.pdf" },
+            { "number": 5, "title": "Chapter 5: Sports and Nutrition / अध्याय 5: खेल एवं पोषण", "pdf": "ebooks/class-12/physical-education/chapter-05.pdf" },
+            { "number": 6, "title": "Chapter 6: Test and Measurement in Sports / अध्याय 6: खेलों में परीक्षण एवं मापन", "pdf": "ebooks/class-12/physical-education/chapter-06.pdf" },
+            { "number": 7, "title": "Chapter 7: Physiology and Injuries in Sport / अध्याय 7: शरीर क्रिया विज्ञान एवं खेल चोटें", "pdf": "ebooks/class-12/physical-education/chapter-07.pdf" },
+            { "number": 8, "title": "Chapter 8: Biomechanics and Sports / अध्याय 8: जैव यांत्रिकी एवं खेल", "pdf": "ebooks/class-12/physical-education/chapter-08.pdf" },
+            { "number": 9, "title": "Chapter 9: Psychology and Sports / अध्याय 9: मनोविज्ञान एवं खेल", "pdf": "ebooks/class-12/physical-education/chapter-09.pdf" },
+            { "number": 10, "title": "Chapter 10: Training in Sports / अध्याय 10: खेलों में प्रशिक्षण", "pdf": "ebooks/class-12/physical-education/chapter-10.pdf" }
+        ]
+    },
+
     "Psychology": {
         "description": "Class 12 Psychology E-Book Library",
         "image": "subject-images/class-12/psychology.png",
