@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>अध्याय 18 — सीखना · एनिमेटेड नोट्स</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:ital@0;1&family=Mukta:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --font-display:'Tiro Devanagari Hindi',Georgia,serif;
+  --font-body:'Mukta','Noto Sans Devanagari',system-ui,sans-serif;
+  --font-mono:'IBM Plex Mono','SF Mono',monospace;
+
+  --bg:#f5f2ec;
+  --surface:#fffdf8;
+  --surface-2:#eee9e0;
+  --ink:#1f2430;
+  --ink-soft:#4e5566;
+  --ink-dim:#8b90a0;
+  --line:rgba(31,36,48,.13);
+  --line-strong:rgba(31,36,48,.24);
+
+  --plum:#7a4a8a;
+  --plum-soft:rgba(122,74,138,.10);
+  --mint:#2e7a6b;
+  --mint-soft:rgba(46,122,107,.10);
+  --copper:#c2703a;
+  --copper-soft:rgba(194,112,58,.12);
+  --inkblue:#3a4a7a;
+  --inkblue-soft:rgba(58,74,122,.10);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#14131a;--surface:#1c1b24;--surface-2:#23222d;
+    --ink:#eeeaf4;--ink-soft:#b6b1c4;--ink-dim:#847f92;
+    --line:rgba(238,234,244,.12);--line-strong:rgba(238,234,244,.22);
+    --plum:#c3a4d4;--plum-soft:rgba(195,164,212,.14);
+    --mint:#8ec8bb;--mint-soft:rgba(142,200,187,.14);
+    --copper:#e8a97a;--copper-soft:rgba(232,169,122,.14);
+    --inkblue:#9db4d8;--inkblue-soft:rgba(157,180,216,.14);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--font-body);background:var(--bg);color:var(--ink);font-size:17px;line-height:1.85;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background-image:radial-gradient(circle at 50% -12%, var(--plum-soft), transparent 58%)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px;position:relative;z-index:1}
+
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--plum),var(--copper));z-index:60;transition:width .1s linear}
+
+.chips{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%, transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);margin-bottom:6px}
+.chips__in{display:flex;gap:8px;overflow-x:auto;padding:10px 22px;max-width:1080px;margin:0 auto;scrollbar-width:none}
+.chips__in::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;font-family:var(--font-body);font-weight:500;font-size:13px;color:var(--ink-soft);text-decoration:none;border:1px solid var(--line-strong);border-radius:999px;padding:5px 14px;transition:.2s;white-space:nowrap}
+.chip:hover{color:var(--plum);border-color:var(--plum);background:var(--plum-soft)}
+
+.hero{padding:56px 0 8px}
+.kicker{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--plum);margin-bottom:16px}
+h1{font-family:var(--font-display);font-weight:400;font-size:clamp(34px,5.6vw,56px);line-height:1.26;margin:0 0 18px}
+h1 em{font-style:italic;color:var(--plum)}
+.lede{font-size:clamp(17px,1.6vw,19.5px);color:var(--ink-soft);max-width:62ch;margin:0 0 8px}
+.hero__meta{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 4px}
+.pill{font-family:var(--font-body);font-size:12.5px;font-weight:500;border-radius:6px;padding:4px 11px;background:var(--mint-soft);color:var(--mint)}
+
+.scene{margin:26px 0 8px;border:1px solid var(--line-strong);border-radius:16px;overflow:hidden;background:linear-gradient(180deg,#f7f1f6 0%,#f1f0ea 55%,#eaeae3 100%);position:relative;box-shadow:0 18px 40px -28px rgba(31,36,48,.5)}
+@media (prefers-color-scheme: dark){.scene{background:linear-gradient(180deg,#1d1a26 0%,#1e1c22 55%,#20201f 100%)}}
+.scene svg{display:block;width:100%;height:auto}
+.scene__cap{position:absolute;left:16px;bottom:12px;font-family:var(--font-body);font-size:12px;color:var(--ink-dim);background:color-mix(in srgb,var(--bg) 70%,transparent);padding:3px 10px;border-radius:5px}
+
+.story{padding:46px 0 10px}
+.story__head{font-family:var(--font-body);font-weight:600;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--copper);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.story__head::before{content:'';width:8px;height:8px;border-radius:50%;background:currentColor}
+h2{font-family:var(--font-display);font-weight:400;font-size:clamp(25px,3.4vw,36px);line-height:1.3;margin:0 0 10px}
+h3{font-family:var(--font-display);font-weight:400;font-size:21px;margin:0 0 4px;line-height:1.42}
+
+.scene-card{display:grid;grid-template-columns:64px 1fr;gap:18px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:14px 0;position:relative;box-shadow:0 1px 2px rgba(31,36,48,.05)}
+.scene-card__num{font-family:var(--font-mono);font-size:12px;font-weight:600;color:var(--plum);border:1px solid var(--line-strong);border-radius:10px;height:52px;display:flex;align-items:center;justify-content:center;background:var(--plum-soft)}
+.scene-card p{margin:6px 0 0;color:var(--ink-soft);font-size:16px}
+.scene-card p:first-of-type{margin-top:0}
+.scene-card .term{color:var(--plum);font-weight:600}
+@media (max-width:640px){.scene-card{grid-template-columns:1fr;gap:10px}.scene-card__num{width:52px}}
+
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(258px,1fr))}
+.grid>*{min-width:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px;transition:transform .25s ease,box-shadow .25s ease}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 26px -18px rgba(31,36,48,.5)}
+.card--plum{border-left:3px solid var(--plum)}
+.card--mint{border-left:3px solid var(--mint)}
+.card--copper{border-left:3px solid var(--copper)}
+.card--ink{border-left:3px solid var(--inkblue)}
+.label{font-family:var(--font-body);font-weight:600;font-size:11.5px;letter-spacing:.1em;color:var(--ink-dim);display:flex;align-items:center;gap:7px;margin-bottom:6px}
+.label::before{content:'';width:7px;height:7px;border-radius:50%;background:currentColor}
+.card--plum .label{color:var(--plum)}
+.card--mint .label{color:var(--mint)}
+.card--copper .label{color:var(--copper)}
+.card--ink .label{color:var(--inkblue)}
+.card ul{margin:8px 0 0;padding-left:1.2em}
+.card li{margin:4px 0;color:var(--ink-soft);font-size:15.5px}
+.card li::marker{color:var(--ink-dim)}
+
+section{padding:44px 0}
+.section-head{margin-bottom:22px}
+.section-head p{color:var(--ink-soft);max-width:62ch;margin:8px 0 0}
+
+.table-wrap{border:1px solid var(--line-strong);border-radius:14px;overflow:hidden;background:var(--surface)}
+.table-scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+thead{position:sticky;top:0;z-index:2}
+th{background:var(--surface-2);font-family:var(--font-body);font-weight:600;font-size:12px;color:var(--ink-dim);text-align:left;padding:12px 16px;border-bottom:2px solid var(--line-strong);white-space:nowrap}
+td{padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink-soft)}
+tbody tr:nth-child(even){background:var(--plum-soft)}
+tbody tr:hover{background:var(--copper-soft)}
+tbody tr:last-child td{border-bottom:none}
+td strong{color:var(--ink);font-weight:600}
+
+.tl{position:relative;padding-left:26px;margin-top:8px}
+.tl::before{content:'';position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:linear-gradient(180deg,var(--plum),var(--copper),var(--mint))}
+.tl__item{position:relative;padding:0 0 20px 8px}
+.tl__item::before{content:'';position:absolute;left:-24px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2.5px solid var(--plum)}
+.tl__item:nth-child(2)::before{border-color:var(--copper)}
+.tl__item:nth-child(3)::before{border-color:var(--mint)}
+.tl__item:nth-child(4)::before{border-color:var(--inkblue)}
+.tl__when{font-family:var(--font-body);font-weight:600;font-size:12px;color:var(--ink-dim);display:block;margin-bottom:2px}
+
+.pullquote{margin:34px 0;padding:6px 0 6px 22px;border-left:3px solid var(--plum)}
+.pullquote p{font-family:var(--font-display);font-size:clamp(18px,2vw,22px);line-height:1.7;margin:0;color:var(--ink)}
+.pullquote cite{display:block;margin-top:8px;font-family:var(--font-body);font-size:13px;color:var(--ink-dim);font-style:normal}
+
+.callout{padding:16px 20px;border-radius:12px;border-left:4px solid var(--copper);background:var(--copper-soft);margin:22px 0}
+.callout__t{font-weight:700;color:var(--copper);margin-bottom:6px;font-size:13px;letter-spacing:.06em}
+.callout p{margin:0;color:var(--ink-soft);font-size:15.5px}
+
+.quiz{background:var(--surface);border:1px solid var(--line-strong);border-radius:14px;overflow:hidden}
+.quiz details{border-bottom:1px solid var(--line)}
+.quiz details:last-child{border-bottom:none}
+.quiz summary{cursor:pointer;list-style:none;padding:14px 20px;display:flex;gap:12px;align-items:flex-start;font-weight:500;transition:background .15s;font-size:16px}
+.quiz summary::-webkit-details-marker{display:none}
+.quiz summary:hover{background:var(--surface-2)}
+.quiz summary::before{content:'?';font-family:var(--font-mono);font-size:12px;color:var(--plum);border:1px solid var(--plum);border-radius:50%;width:22px;height:22px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;margin-top:4px}
+.quiz details[open] summary::before{content:'✓';background:var(--plum);color:#fff;border-color:var(--plum)}
+.quiz .ans{padding:0 20px 16px 54px;color:var(--ink-soft);font-size:15.5px}
+
+footer{padding:50px 0 70px;border-top:1px solid var(--line);margin-top:30px;color:var(--ink-dim);font-size:14.5px}
+footer p{margin:6px 0}
+
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.2,.7,.3,1),transform .7s cubic-bezier(.2,.7,.3,1)}
+.rv.in{opacity:1;transform:none}
+.rv-d1{transition-delay:.07s}.rv-d2{transition-delay:.14s}.rv-d3{transition-delay:.21s}.rv-d4{transition-delay:.28s}
+
+@keyframes rise{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+@keyframes paw{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-4px) rotate(-6deg)}}
+@keyframes lever{0%,60%,100%{transform:translateY(0)}70%{transform:translateY(4px)}}
+@keyframes glow{0%,100%{opacity:.4;transform:scale(1)}50%{opacity:1;transform:scale(1.15)}}
+@keyframes bell{0%,100%{transform:rotate(0)}25%{transform:rotate(8deg)}75%{transform:rotate(-8deg)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+.paw{animation:paw 1.6s ease-in-out infinite;transform-origin:center}
+.lever{animation:lever 3.4s ease-in-out infinite}
+.bulb{animation:glow 2.6s ease-in-out infinite;transform-origin:center}
+.bell{animation:bell 2.8s ease-in-out infinite;transform-origin:top center}
+.pupil{animation:bob 3s ease-in-out infinite}
+.bldg{animation:rise 1.2s .25s cubic-bezier(.2,.7,.3,1) both}
+.ground{animation:rise 1.4s .1s cubic-bezier(.2,.7,.3,1) both}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .rv{opacity:1;transform:none}
+}
+@media (max-width:768px){section{padding:32px 0}.hero{padding:34px 0 4px}body{font-size:16.5px}}
+</style>
+</head>
+<body>
+<div class="progress" id="prog"></div>
+
+<nav class="chips">
+  <div class="chips__in">
+    <a class="chip" href="#story">कहानी</a>
+    <a class="chip" href="#meaning">अर्थ</a>
+    <a class="chip" href="#laws">थॉर्नडाइक</a>
+    <a class="chip" href="#conditioning">अनुबन्धन</a>
+    <a class="chip" href="#insight">अन्तर्दृष्टि</a>
+    <a class="chip" href="#transfer">स्थानान्तरण</a>
+    <a class="chip" href="#exam">परीक्षा किट</a>
+    <a class="chip" href="#quiz">स्व-परीक्षण</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <header class="hero">
+    <div class="kicker">कक्षा 12 शिक्षाशास्त्र · अध्याय 18</div>
+    <h1>सीखना<br><em>— वह बिल्ली जिसने चौबीस बार कोशिश की</em></h1>
+    <p class="lede">1898 में एक भूखी बिल्ली को कुण्डी वाले संदूक में रखा गया। पहली बार निकलने में तीन मिनट लगे। चौबीसवीं बार में छह सेकण्ड। कुछ पढ़ाया नहीं गया था — और सब कुछ सीख लिया गया था।</p>
+    <div class="hero__meta">
+      <span class="pill">थॉर्नडाइक, 1898</span>
+      <span class="pill">पावलोव</span>
+      <span class="pill">कोहलर</span>
+    </div>
+
+    <div class="scene">
+      <svg viewBox="0 0 900 320" role="img" aria-label="संदूक में कुण्डी दबाती बिल्ली, बाहर भोजन का कटोरा और ऊपर चमकता बल्ब">
+        <defs>
+          <linearGradient id="sky18" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#f8f2f7"/><stop offset="100%" stop-color="#f4f3ec"/>
+          </linearGradient>
+          <radialGradient id="bulbG" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#f8e0a8" stop-opacity=".95"/>
+            <stop offset="60%" stop-color="#eecd86" stop-opacity=".35"/>
+            <stop offset="100%" stop-color="#eecd86" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+
+        <rect width="900" height="320" fill="url(#sky18)"/>
+        <rect x="0" y="252" width="900" height="68" fill="#e8e4d8"/>
+
+        <g class="bldg" style="animation-delay:.5s">
+          <circle class="bulb" cx="700" cy="72" r="46" fill="url(#bulbG)"/>
+          <circle cx="700" cy="72" r="14" fill="#f6e2b0"/>
+          <rect x="695" y="86" width="10" height="10" rx="2" fill="#b8a06a"/>
+        </g>
+
+        <g class="bldg">
+          <rect x="150" y="150" width="230" height="104" fill="none" stroke="#6b5a44" stroke-width="5"/>
+          <path d="M188 150 v104 M226 150 v104 M264 150 v104 M302 150 v104 M340 150 v104" stroke="#6b5a44" stroke-width="2.6" opacity=".75"/>
+          <path d="M150 186 h230 M150 222 h230" stroke="#6b5a44" stroke-width="2.6" opacity=".75"/>
+        </g>
+
+        <g class="lever" style="transform-origin:372px 176px">
+          <rect x="366" y="166" width="12" height="26" rx="3" fill="#c2703a"/>
+          <circle cx="372" cy="166" r="6" fill="#c2703a"/>
+        </g>
+
+        <g class="bldg" style="animation-delay:.3s">
+          <ellipse cx="238" cy="232" rx="46" ry="24" fill="#4a4450"/>
+          <circle cx="196" cy="206" r="20" fill="#4a4450"/>
+          <path d="M182 192 l-6 -14 l14 6 z" fill="#4a4450"/>
+          <path d="M210 192 l6 -14 l-14 6 z" fill="#4a4450"/>
+          <circle cx="190" cy="204" r="2.6" fill="#f2ece2"/>
+          <circle cx="203" cy="204" r="2.6" fill="#f2ece2"/>
+          <path d="M280 232 q22 -8 18 -26" stroke="#4a4450" stroke-width="7" fill="none" stroke-linecap="round"/>
+        </g>
+        <g class="paw" style="transform-origin:340px 218px">
+          <path d="M300 226 q24 6 44 -8" stroke="#4a4450" stroke-width="8" stroke-linecap="round" fill="none"/>
+        </g>
+
+        <g class="bldg" style="animation-delay:.6s">
+          <path d="M470 248 q0 -18 34 -18 q34 0 34 18 z" fill="#b8a888"/>
+          <ellipse cx="504" cy="232" rx="26" ry="6" fill="#d8c8a4"/>
+        </g>
+
+        <g class="bldg" style="animation-delay:.8s" opacity=".85">
+          <ellipse cx="540" cy="234" rx="30" ry="16" fill="#6b6472"/>
+          <circle cx="512" cy="216" r="13" fill="#6b6472"/>
+          <path d="M504 206 l-4 -9 l9 4 z" fill="#6b6472"/>
+          <path d="M520 206 l4 -9 l-9 4 z" fill="#6b6472"/>
+        </g>
+
+        <g opacity=".7">
+          <path d="M620 200 v-18 M620 200 h10" stroke="#8b90a0" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M660 200 v-14 M660 200 h8" stroke="#8b90a0" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M700 200 v-10 M700 200 h7" stroke="#8b90a0" stroke-width="2.4" stroke-linecap="round"/>
+        </g>
+      </svg>
+      <span class="scene__cap">प्रयास 1: 180 सेकण्ड · प्रयास 24: 6 सेकण्ड</span>
+    </div>
+  </header>
+
+  <section id="story">
+    <div class="section-head rv">
+      <div class="story__head">कहानी</div>
+      <h2>प्रयोगशाला के छह दृश्य</h2>
+      <p>इस अध्याय का प्रत्येक सिद्धांत एक पशु और एक संदूक से आरम्भ हुआ।</p>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">01</div>
+      <div>
+        <h3>संदूक में बिल्ली</h3>
+        <p>थॉर्नडाइक एक भूखी बिल्ली को खपच्चियों वाले संदूक में रखते हैं। बाहर मछली है। बिल्ली खरोंचती है, काटती है, दबती है और संयोग से कुण्डी दबा देती है। दरवाज़ा खुल जाता है। दोबारा भीतर रखने पर समय घटता जाता है। चौबीसवें प्रयास में वह तुरन्त कुण्डी दबा देती है।</p>
+        <p><strong>क्यों महत्वपूर्ण:</strong> यही <span class="term">प्रयोग एवं त्रुटि</span> है — करके सीखना, गलतियाँ करना और धीरे-धीरे गलत प्रतिक्रियाएँ हटाना।</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">02</div>
+      <div>
+        <h3>तीन नियम इन्हीं से निकले</h3>
+        <p>इन प्रयासों से थॉर्नडाइक अपने नियम निकालते हैं: <strong>तत्परता</strong> (बिल्ली भूखी होनी चाहिए), <strong>अभ्यास</strong> (पुनरावृत्ति सम्बन्ध सुदृढ़ करती है), और <strong>प्रभाव</strong> (संतोषजनक परिणाम उसे सुदृढ़ करता है)।</p>
+        <p><strong>क्यों महत्वपूर्ण:</strong> प्रभाव का नियम कक्षा की प्रत्येक पुरस्कार-व्यवस्था का पूर्वज है।</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">03</div>
+      <div>
+        <h3>कुत्ता और घण्टी</h3>
+        <p>पावलोव देखते हैं कि कुत्ते भोजन से पहले आने वाले कदमों की आवाज़ पर ही लार टपकाने लगते हैं। वे घण्टी को भोजन के साथ बार-बार जोड़ते हैं। शीघ्र ही अकेली घण्टी भी लार लाती है। एक उदासीन उद्दीपक संकेत बन गया।</p>
+        <p><strong>क्यों महत्वपूर्ण:</strong> यही <span class="term">शास्त्रीय अनुबन्धन</span> है — साहचर्य से अधिगम, परिणाम से नहीं।</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">04</div>
+      <div>
+        <h3>वह कबूतर जो मुड़ता है</h3>
+        <p>स्किनर एक कबूतर को लीवर वाले बक्से में रखते हैं। संयोग से जब वह लीवर पर चोंच मारता है, भोजन आ जाता है। शीघ्र ही वह जानबूझकर चोंच मारता है। क्रम बदलिए — हर बार, हर दसवीं बार, अनियमित — और व्यवहार का आकार बदल जाता है।</p>
+        <p><strong>क्यों महत्वपूर्ण:</strong> यही <span class="term">क्रियाप्रसूत अनुबन्धन</span> है — व्यवहार वह बनता है जो उसके बाद आता है।</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">05</div>
+      <div>
+        <h3>सुल्तान और छड़ी</h3>
+        <p>कोहलर का चिम्पैंज़ी छोटी छड़ी से केला नहीं पहुँचा पाता। वह रुकता है, छड़ियों को देखता है, और अचानक दो छड़ियाँ जोड़कर फल तक पहुँच जाता है। न कोई प्रयास-श्रृंखला, न पुरस्कार-निर्माण — पूरा समाधान एक साथ प्रकट होता है।</p>
+        <p><strong>क्यों महत्वपूर्ण:</strong> यही <span class="term">अन्तर्दृष्टि अधिगम</span> है — पूरी स्थिति का अचानक पुनर्गठन।</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">06</div>
+      <div>
+        <h3>कक्षा</h3>
+        <p>इसमें से कुछ भी प्रयोगशाला में नहीं रुकता। जिस बालक की अच्छे उत्तर पर प्रशंसा होती है (प्रभाव), वह फिर उत्तर देता है। जिसे गलत उत्तर पर दण्ड मिलता है, वह उत्तर देना बन्द कर देता है — उन उत्तरों सहित जो सही थे। जो तैयार है वह सीखता है; जो नहीं, नहीं।</p>
+        <p><strong>क्यों महत्वपूर्ण:</strong> इस अध्याय का प्रत्येक नियम वह निर्णय है जो शिक्षक प्रतिदिन लेता है — चाहे उसने थॉर्नडाइक का नाम सुना हो या नहीं।</p>
+      </div>
+    </div>
+
+    <div class="pullquote rv">
+      <p>“अधिगम व्यवहार में अथवा व्यवहार की क्षमता में सापेक्षतः स्थायी परिवर्तन है, जो अनुभव अथवा अभ्यास से उत्पन्न होता है।”</p>
+      <cite>मानक परिभाषा, किम्बल के आधार पर</cite>
+    </div>
+  </section>
+
+  <section id="meaning">
+    <div class="section-head rv">
+      <div class="story__head">अवधारणा 1</div>
+      <h2>अर्थ एवं विशेषताएँ</h2>
+      <p>छह कसौटियाँ तय करती हैं कि परिवर्तन वास्तव में अधिगम है या नहीं।</p>
+    </div>
+    <div class="grid">
+      <div class="card card--plum rv">
+        <div class="label">परिभाषा</div>
+        <h3>यह क्या है</h3>
+        <p>व्यवहार में अथवा व्यवहार की क्षमता में सापेक्षतः स्थायी परिवर्तन, जो अनुभव अथवा अभ्यास से उत्पन्न होता है।</p>
+      </div>
+      <div class="card card--mint rv rv-d1">
+        <div class="label">विशेषताएँ</div>
+        <h3>छह कसौटियाँ</h3>
+        <ul>
+          <li>व्यवहार में परिवर्तन</li>
+          <li>सापेक्षतः स्थायी</li>
+          <li>अनुभव अथवा अभ्यास से</li>
+          <li>केवल परिपक्वता से नहीं</li>
+          <li>थकान, रोग अथवा औषधि से नहीं</li>
+          <li>क्षमता भी सम्मिलित — केवल दृश्य कर्म नहीं</li>
+        </ul>
+      </div>
+      <div class="card card--copper rv rv-d2">
+        <div class="label">अधिगम नहीं</div>
+        <h3>क्या नहीं गिना जाता</h3>
+        <ul>
+          <li>वृद्धि एवं परिपक्वता</li>
+          <li>थकान से अस्थायी परिवर्तन</li>
+          <li>चोट अथवा औषधि से परिवर्तन</li>
+          <li>अनैच्छिक क्रिया</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="laws">
+    <div class="section-head rv">
+      <div class="story__head">अवधारणा 2</div>
+      <h2>थॉर्नडाइक के नियम</h2>
+      <p>तीन प्रमुख नियम, पाँच सहायक। तीनों हर उत्तर में अनिवार्य हैं।</p>
+    </div>
+    <div class="table-wrap rv">
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>नियम</th><th>अर्थ</th><th>कक्षा में प्रयोग</th></tr></thead>
+          <tbody>
+            <tr><td><strong>तत्परता</strong></td><td>अधिगम तब होता है जब अधिगमकर्ता शारीरिक एवं मानसिक रूप से तैयार हो</td><td>भूखे, थके अथवा डरे बालक को न पढ़ाएँ; पहले प्रेरणा बनाएँ</td></tr>
+            <tr><td><strong>अभ्यास</strong></td><td>पुनरावृत्ति सम्बन्ध सुदृढ़ करती है; अनभ्यास उसे दुर्बल करता है</td><td>अभ्यास, पुनरावृत्ति और ड्रिल — पर अर्थपूर्ण, अंधी पुनरावृत्ति नहीं</td></tr>
+            <tr><td><strong>प्रभाव</strong></td><td>संतोषजनक परिणाम प्रतिक्रिया सुदृढ़ करते हैं; अप्रिय परिणाम दुर्बल करते हैं</td><td>प्रशंसा, सफलता, पुरस्कार; दण्ड प्रतिक्रिया दुर्बल करता है, त्रुटि नहीं</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="callout rv">
+      <div class="callout__t">पाँच सहायक नियम — एक-एक पंक्ति</div>
+      <p><strong>बहु-प्रतिक्रिया</strong> (अनेक प्रतिक्रियाएँ आज़माना), <strong>मनोवृत्ति</strong> (अधिगमकर्ता की मानसिक दशा), <strong>तत्वों की प्रधानता</strong> (सर्वाधिक प्रासंगिक अंश पर प्रतिक्रिया), <strong>साहचर्य-स्थानान्तरण</strong> (प्रतिक्रिया नए उद्दीपक पर स्थानान्तरित हो सकती है), <strong>सादृश्य द्वारा प्रतिक्रिया</strong> (नई स्थिति पर पुरानी समान स्थिति जैसा व्यवहार)।</p>
+    </div>
+  </section>
+
+  <section id="conditioning">
+    <div class="section-head rv">
+      <div class="story__head">अवधारणा 3</div>
+      <h2>शास्त्रीय एवं क्रियाप्रसूत अनुबन्धन</h2>
+      <p>दो प्रकार के अनुबन्धन — और इनका अन्तर एक मानक तीन-अंकीय प्रश्न है।</p>
+    </div>
+    <div class="table-wrap rv">
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th></th><th>शास्त्रीय (पावलोव)</th><th>क्रियाप्रसूत (स्किनर)</th></tr></thead>
+          <tbody>
+            <tr><td><strong>अधिगमकर्ता</strong></td><td>निष्क्रिय</td><td>सक्रिय</td></tr>
+            <tr><td><strong>क्रम</strong></td><td>उद्दीपक पहले, प्रतिक्रिया बाद</td><td>प्रतिक्रिया पहले, परिणाम बाद</td></tr>
+            <tr><td><strong>आधार</strong></td><td>साहचर्य</td><td>परिणाम</td></tr>
+            <tr><td><strong>उदाहरण</strong></td><td>घण्टी से लार</td><td>लीवर से भोजन</td></tr>
+            <tr><td><strong>विद्यालय में</strong></td><td>अवकाश की घण्टी; गलती का लाल निशान</td><td>परिश्रम पर प्रशंसा; अंक पुनर्बलन के रूप में</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="grid" style="margin-top:16px">
+      <div class="card card--mint rv"><div class="label">पुनर्बलन</div><h3>दो प्रकार</h3><p><strong>धनात्मक</strong> — प्रिय चीज़ जोड़ना। <strong>ऋणात्मक</strong> — अप्रिय चीज़ हटाना। दोनों व्यवहार बढ़ाते हैं। <strong>दण्ड</strong> उसे घटाता है।</p></div>
+      <div class="card card--plum rv rv-d1"><div class="label">सामान्य भूल</div><h3>ऋणात्मक ≠ दण्ड</h3><p>ऋणात्मक पुनर्बलन बोझ हटाकर व्यवहार बढ़ाता है; दण्ड व्यवहार घटाता है। विद्यार्थी हर वर्ष यही अंक खोते हैं।</p></div>
+    </div>
+  </section>
+
+  <section id="insight">
+    <div class="section-head rv">
+      <div class="story__head">अवधारणा 4</div>
+      <h2>अन्तर्दृष्टि एवं सामाजिक अधिगम</h2>
+      <p>दो सिद्धांत जो संदूक से आगे जाते हैं।</p>
+    </div>
+    <div class="grid">
+      <div class="card card--copper rv">
+        <div class="label">कोहलर</div>
+        <h3>अन्तर्दृष्टि अधिगम</h3>
+        <ul>
+          <li>पूरी स्थिति एक साथ पुनर्गठित होती है</li>
+          <li>अचानक, क्रमिक नहीं</li>
+          <li>एक बार दिखे तो समान समस्याओं पर स्थानान्तरित</li>
+          <li>समझ चाहिए, रटंत नहीं</li>
+          <li>कक्षा: खोज, पहेली, खुले प्रश्न</li>
+        </ul>
+      </div>
+      <div class="card card--ink rv rv-d1">
+        <div class="label">बान्डुरा</div>
+        <h3>प्रेक्षणात्मक अधिगम</h3>
+        <ul>
+          <li>आदर्शों को देखकर सीखना</li>
+          <li>चार चरण: अवधान, धारण, पुनरुत्पादन, प्रेरणा</li>
+          <li>बोबो-गुड़िया प्रयोग</li>
+          <li>शिक्षक आदर्श है — चाहे वह चाहे या न चाहे</li>
+        </ul>
+      </div>
+      <div class="card card--plum rv rv-d2">
+        <div class="label">वाइगोत्स्की</div>
+        <h3>समीपस्थ विकास क्षेत्र</h3>
+        <ul>
+          <li>जो बालक अकेले कर सकता है</li>
+          <li>जो सहायता से कर सकता है</li>
+          <li>इनके बीच का अन्तर ही ZPD है</li>
+          <li>शिक्षण इस अन्तर पर लक्ष्य हो, <em>सहारा</em> के साथ</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="transfer">
+    <div class="section-head rv">
+      <div class="story__head">अवधारणा 5</div>
+      <h2>अधिगम का स्थानान्तरण एवं विधियाँ</h2>
+      <p>एक चीज़ सीखने से दूसरी सीखने में सहायता कब होती है — और कब बाधा।</p>
+    </div>
+    <div class="grid">
+      <div class="card card--mint rv"><div class="label">स्थानान्तरण</div><h3>तीन प्रकार</h3><ul><li><strong>धनात्मक</strong> — सहायक</li><li><strong>ऋणात्मक</strong> — बाधक</li><li><strong>शून्य</strong> — कोई प्रभाव नहीं</li></ul></div>
+      <div class="card card--plum rv rv-d1"><div class="label">सिद्धांत</div><h3>समान तत्व</h3><p>थॉर्नडाइक: स्थानान्तरण तब होता है जब दो स्थितियों में समान तत्व हों। जितना अधिक अतिव्यापन, उतना अधिक स्थानान्तरण।</p></div>
+      <div class="card card--copper rv rv-d2"><div class="label">विधियाँ</div><h3>शिक्षक क्या प्रयोग करते हैं</h3><ul><li>अभ्यास एवं ड्रिल</li><li>चर्चा एवं प्रश्नोत्तर</li><li>परियोजना एवं समस्या-समाधान</li><li>खोज एवं गतिविधि</li><li>प्रदर्शन एवं आदर्श-प्रस्तुति</li></ul></div>
+    </div>
+    <div class="callout rv">
+      <div class="callout__t">पूरे अंक दिलाने वाली कारक-सूची</div>
+      <p>अधिगम निर्भर है <strong>अधिगमकर्ता</strong> (प्रेरणा, तत्परता, बुद्धि, स्वास्थ्य), <strong>शिक्षक</strong> (स्पष्टता, पृष्ठपोषण, आत्मीयता), <strong>विधि एवं सामग्री</strong>, तथा <strong>वातावरण</strong> (घर, कक्षा, साथी) पर। चारों शीर्षक लिखिए।</p>
+    </div>
+  </section>
+
+  <section id="exam">
+    <div class="section-head rv">
+      <div class="story__head">परीक्षा किट</div>
+      <h2>परीक्षा-कक्ष में छह चीज़ें</h2>
+    </div>
+    <div class="grid">
+      <div class="card card--plum rv"><div class="label">परिभाषा</div><h3>सापेक्षतः स्थायी परिवर्तन</h3><p>अनुभव अथवा अभ्यास से।</p></div>
+      <div class="card card--mint rv rv-d1"><div class="label">नियम</div><h3>तत्परता · अभ्यास · प्रभाव</h3><p>थॉर्नडाइक, इसी क्रम में।</p></div>
+      <div class="card card--copper rv rv-d2"><div class="label">जोड़ी</div><h3>पावलोव = घण्टी · स्किनर = लीवर</h3><p>साहचर्य बनाम परिणाम।</p></div>
+      <div class="card card--ink rv rv-d3"><div class="label">नाम</div><h3>कोहलर · बान्डुरा · वाइगोत्स्की</h3><p>अन्तर्दृष्टि, प्रेक्षण, ZPD।</p></div>
+      <div class="card card--plum rv rv-d4"><div class="label">जाल</div><h3>ऋणात्मक पुनर्बलन ≠ दण्ड</h3><p>एक व्यवहार बढ़ाता है, दूसरा घटाता है।</p></div>
+      <div class="card card--mint rv rv-d4"><div class="label">ढाँचा</div><h3>परिभाषा → 5 बिन्दु → उदाहरण → निष्कर्ष</h3><p>परिभाषा, शीर्षकित बिन्दु, एक ठोस उदाहरण, एक पंक्ति का निष्कर्ष।</p></div>
+    </div>
+
+    <div class="tl rv" style="margin-top:26px">
+      <div class="tl__item"><span class="tl__when">1898–1913</span><h3>व्यवहारवाद का आरम्भ</h3><p>थॉर्नडाइक का प्रयोग-त्रुटि तथा अधिगम के नियम; वॉटसन का घोषणापत्र।</p></div>
+      <div class="tl__item"><span class="tl__when">1900 का दशक–1938</span><h3>अनुबन्धन</h3><p>पावलोव का शास्त्रीय अनुबन्धन; स्किनर का क्रियाप्रसूत अनुबन्धन एवं क्रमादेशित अनुदेशन।</p></div>
+      <div class="tl__item"><span class="tl__when">1917–1961</span><h3>संज्ञानात्मक मोड़</h3><p>कोहलर के अन्तर्दृष्टि प्रयोग; बान्डुरा का प्रेक्षणात्मक अधिगम एवं स्व-प्रभावकारिता।</p></div>
+      <div class="tl__item"><span class="tl__when">1934–2005</span><h3>रचनावाद</h3><p>वाइगोत्स्की का ZPD एवं सहारा; एनसीएफ 2005 भारतीय कक्षा-व्यवहार को इसी पर खड़ा करता है।</p></div>
+    </div>
+  </section>
+
+  <section id="quiz">
+    <div class="section-head rv">
+      <div class="story__head">स्व-परीक्षण</div>
+      <h2>दस प्रश्न, दस उत्तर</h2>
+      <p>पहले स्वयं उत्तर दें, फिर खोलकर जाँचें। आठ या अधिक — अध्याय आपका।</p>
+    </div>
+    <div class="quiz rv">
+      <details><summary>अधिगम को परिभाषित कीजिए।</summary><div class="ans">व्यवहार में अथवा व्यवहार की क्षमता में सापेक्षतः स्थायी परिवर्तन, जो अनुभव अथवा अभ्यास से उत्पन्न होता है।</div></details>
+      <details><summary>अधिगम क्या नहीं है?</summary><div class="ans">वृद्धि एवं परिपक्वता से होने वाले परिवर्तन, थकान से होने वाले अस्थायी परिवर्तन, चोट अथवा औषधि से होने वाले परिवर्तन, तथा अनैच्छिक क्रियाएँ — इनमें से कोई अधिगम नहीं, क्योंकि कोई अनुभव अथवा अभ्यास से नहीं होता।</div></details>
+      <details><summary>थॉर्नडाइक के तीन प्रमुख नियम बताइए।</summary><div class="ans">तत्परता का नियम, अभ्यास का नियम तथा प्रभाव का नियम।</div></details>
+      <details><summary>प्रभाव का नियम लिखिए और कक्षा का उदाहरण दीजिए।</summary><div class="ans">जिन प्रतिक्रियाओं के बाद संतोषजनक परिणाम आता है वे सुदृढ़ होती हैं, और जिनके बाद अप्रिय परिणाम आता है वे दुर्बल होती हैं। उदाहरण: अच्छे उत्तर पर प्रशंसा पाने वाला बालक फिर उत्तर देने की अधिक सम्भावना रखता है।</div></details>
+      <details><summary>थॉर्नडाइक का प्रयोग क्या था?</summary><div class="ans">उन्होंने एक भूखी बिल्ली को कुण्डी वाले पहेली-संदूक में रखा और बाहर भोजन रखा। बिल्ली प्रयोग एवं त्रुटि से निकलती रही, और लिया गया समय पहले प्रयास के लगभग तीन मिनट से घटकर चौबीसवें प्रयास में कुछ सेकण्ड रह गया।</div></details>
+      <details><summary>शास्त्रीय और क्रियाप्रसूत अनुबन्धन में अन्तर बताइए।</summary><div class="ans">शास्त्रीय अनुबन्धन (पावलोव) में उदासीन उद्दीपक साहचर्य से प्रतिक्रिया उत्पन्न करने लगता है और अधिगमकर्ता निष्क्रिय होता है। क्रियाप्रसूत अनुबन्धन (स्किनर) में व्यवहार उन परिणामों से बनता है जो उसके बाद आते हैं, और अधिगमकर्ता सक्रिय होता है।</div></details>
+      <details><summary>ऋणात्मक पुनर्बलन क्या है और दण्ड से कैसे भिन्न है?</summary><div class="ans">ऋणात्मक पुनर्बलन अप्रिय उद्दीपक हटाता है और इसलिए व्यवहार बढ़ाता है। दण्ड अप्रिय परिणाम जोड़ता है और व्यवहार घटाता है। एक सुदृढ़ करता है, दूसरा दुर्बल।</div></details>
+      <details><summary>अन्तर्दृष्टि अधिगम क्या है?</summary><div class="ans">कोहलर का शब्द पूरी स्थिति की अचानक समझ के लिए — जैसे उनके चिम्पैंज़ी सुल्तान ने केला पाने हेतु दो छड़ियाँ जोड़ लीं। यह क्रमिक नहीं, अचानक होता है और समान समस्याओं पर स्थानान्तरित हो सकता है।</div></details>
+      <details><summary>अधिगम के स्थानान्तरण के तीन प्रकार बताइए।</summary><div class="ans">धनात्मक स्थानान्तरण, जिसमें पूर्व अधिगम सहायक होता है; ऋणात्मक स्थानान्तरण, जिसमें वह बाधा डालता है; तथा शून्य स्थानान्तरण, जिसमें कोई प्रभाव नहीं होता।</div></details>
+      <details><summary>वाइगोत्स्की का समीपस्थ विकास क्षेत्र क्या है?</summary><div class="ans">बालक जो अकेले कर सकता है और जो अधिक सक्षम व्यक्ति की सहायता से कर सकता है — इन दोनों के बीच का अन्तर। शिक्षण इसी अन्तर पर लक्ष्य होना चाहिए, अस्थायी सहारा देते हुए जो बालक के स्वतन्त्र होने पर हटा लिया जाए।</div></details>
+    </div>
+  </section>
+
+  <footer>
+    <p><strong>कक्षा 12 शिक्षाशास्त्र · अध्याय 18 — सीखना।</strong> एनिमेटेड अध्ययन नोट्स।</p>
+    <p>इस अध्याय की हल की हुई प्रश्न-पुस्तिका का साथी दस्तावेज़। यहाँ का प्रत्येक तथ्य उस PDF में अंग्रेज़ी अनुवाद सहित भी उपलब्ध है।</p>
+  </footer>
+</div>
+
+<script>
+const prog = document.getElementById('prog');
+addEventListener('scroll', () => {
+  const h = document.documentElement;
+  prog.style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%';
+}, {passive:true});
+
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  });
+}, {threshold: 0.12, rootMargin: '0px 0px -8% 0px'});
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+</script>
+</body>
+</html>

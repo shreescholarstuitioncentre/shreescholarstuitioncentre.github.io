@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 17 — Population Education · Animated Notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,700;1,400&family=Barlow:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --font-display:'Crimson Pro',Georgia,serif;
+  --font-body:'Barlow',system-ui,sans-serif;
+  --font-mono:'IBM Plex Mono','SF Mono',monospace;
+
+  --bg:#f6f4f7;
+  --surface:#fffdfe;
+  --surface-2:#efeaf2;
+  --ink:#241f2e;
+  --ink-soft:#544d63;
+  --ink-dim:#8d8798;
+  --line:rgba(36,31,46,.13);
+  --line-strong:rgba(36,31,46,.24);
+
+  --violet:#5a4a8a;
+  --violet-soft:rgba(90,74,138,.10);
+  --burnt:#c26a2e;
+  --burnt-soft:rgba(194,106,46,.12);
+  --teal:#2e6b63;
+  --teal-soft:rgba(46,107,99,.10);
+  --olive:#8a7a1a;
+  --olive-soft:rgba(138,122,26,.12);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#131119;--surface:#1a1722;--surface-2:#211d2a;
+    --ink:#ece8f2;--ink-soft:#b5aec2;--ink-dim:#847d92;
+    --line:rgba(236,232,242,.12);--line-strong:rgba(236,232,242,.22);
+    --violet:#b3a4e0;--violet-soft:rgba(179,164,224,.14);
+    --burnt:#e8a97a;--burnt-soft:rgba(232,169,122,.14);
+    --teal:#8ec8bd;--teal-soft:rgba(142,200,189,.14);
+    --olive:#d4c46a;--olive-soft:rgba(212,196,106,.14);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--font-body);background:var(--bg);color:var(--ink);font-size:16.5px;line-height:1.74;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background-image:radial-gradient(circle at 50% -12%, var(--violet-soft), transparent 58%)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px;position:relative;z-index:1}
+
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--violet),var(--burnt));z-index:60;transition:width .1s linear}
+
+.chips{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%, transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);margin-bottom:6px}
+.chips__in{display:flex;gap:8px;overflow-x:auto;padding:10px 22px;max-width:1080px;margin:0 auto;scrollbar-width:none}
+.chips__in::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);text-decoration:none;border:1px solid var(--line-strong);border-radius:999px;padding:6px 13px;transition:.2s;white-space:nowrap}
+.chip:hover{color:var(--violet);border-color:var(--violet);background:var(--violet-soft)}
+
+.hero{padding:56px 0 8px}
+.kicker{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--violet);margin-bottom:16px}
+h1{font-family:var(--font-display);font-weight:700;font-size:clamp(34px,5.8vw,60px);line-height:1.08;letter-spacing:-.015em;margin:0 0 18px}
+h1 em{font-style:italic;font-weight:400;color:var(--violet)}
+.lede{font-size:clamp(17px,1.6vw,19.5px);color:var(--ink-soft);max-width:60ch;margin:0 0 8px}
+.hero__meta{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 4px}
+.pill{font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;border-radius:6px;padding:5px 10px;background:var(--teal-soft);color:var(--teal)}
+
+.scene{margin:26px 0 8px;border:1px solid var(--line-strong);border-radius:16px;overflow:hidden;background:linear-gradient(180deg,#f3eef6 0%,#efeef2 55%,#e9ecef 100%);position:relative;box-shadow:0 18px 40px -28px rgba(36,31,46,.5)}
+@media (prefers-color-scheme: dark){.scene{background:linear-gradient(180deg,#1c1828 0%,#1d1a26 55%,#1f1d24 100%)}}
+.scene svg{display:block;width:100%;height:auto}
+.scene__cap{position:absolute;left:16px;bottom:12px;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-dim);background:color-mix(in srgb,var(--bg) 70%,transparent);padding:4px 9px;border-radius:5px}
+
+.story{padding:46px 0 10px}
+.story__head{font-family:var(--font-mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--burnt);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.story__head::before{content:'';width:8px;height:8px;border-radius:50%;background:currentColor}
+h2{font-family:var(--font-display);font-weight:700;font-size:clamp(25px,3.4vw,36px);line-height:1.16;margin:0 0 12px}
+h3{font-family:var(--font-display);font-weight:700;font-size:20px;margin:0 0 6px;line-height:1.28}
+
+.scene-card{display:grid;grid-template-columns:64px 1fr;gap:18px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:14px 0;position:relative;box-shadow:0 1px 2px rgba(36,31,46,.05)}
+.scene-card__num{font-family:var(--font-mono);font-size:12px;font-weight:600;color:var(--violet);border:1px solid var(--line-strong);border-radius:10px;height:52px;display:flex;align-items:center;justify-content:center;background:var(--violet-soft)}
+.scene-card p{margin:6px 0 0;color:var(--ink-soft);font-size:15.5px}
+.scene-card p:first-of-type{margin-top:0}
+.scene-card .term{color:var(--violet);font-weight:600}
+@media (max-width:640px){.scene-card{grid-template-columns:1fr;gap:10px}.scene-card__num{width:52px}}
+
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(258px,1fr))}
+.grid>*{min-width:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px;transition:transform .25s ease,box-shadow .25s ease}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 26px -18px rgba(36,31,46,.5)}
+.card--violet{border-left:3px solid var(--violet)}
+.card--burnt{border-left:3px solid var(--burnt)}
+.card--teal{border-left:3px solid var(--teal)}
+.card--olive{border-left:3px solid var(--olive)}
+.label{font-family:var(--font-mono);font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-dim);display:flex;align-items:center;gap:7px;margin-bottom:8px}
+.label::before{content:'';width:7px;height:7px;border-radius:50%;background:currentColor}
+.card--violet .label{color:var(--violet)}
+.card--burnt .label{color:var(--burnt)}
+.card--teal .label{color:var(--teal)}
+.card--olive .label{color:var(--olive)}
+.card ul{margin:8px 0 0;padding-left:1.15em}
+.card li{margin:4px 0;color:var(--ink-soft);font-size:15px}
+.card li::marker{color:var(--ink-dim)}
+
+section{padding:44px 0}
+.section-head{margin-bottom:22px}
+.section-head p{color:var(--ink-soft);max-width:62ch;margin:8px 0 0}
+
+.table-wrap{border:1px solid var(--line-strong);border-radius:14px;overflow:hidden;background:var(--surface)}
+.table-scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+thead{position:sticky;top:0;z-index:2}
+th{background:var(--surface-2);font-family:var(--font-mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-dim);text-align:left;padding:12px 16px;border-bottom:2px solid var(--line-strong);white-space:nowrap}
+td{padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink-soft)}
+tbody tr:nth-child(even){background:var(--violet-soft)}
+tbody tr:hover{background:var(--burnt-soft)}
+tbody tr:last-child td{border-bottom:none}
+td strong{color:var(--ink);font-weight:600}
+
+.tl{position:relative;padding-left:26px;margin-top:8px}
+.tl::before{content:'';position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:linear-gradient(180deg,var(--violet),var(--burnt),var(--teal))}
+.tl__item{position:relative;padding:0 0 20px 8px}
+.tl__item::before{content:'';position:absolute;left:-24px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2.5px solid var(--violet)}
+.tl__item:nth-child(2)::before{border-color:var(--burnt)}
+.tl__item:nth-child(3)::before{border-color:var(--teal)}
+.tl__item:nth-child(4)::before{border-color:var(--olive)}
+.tl__when{font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-dim);display:block;margin-bottom:2px}
+
+.pullquote{margin:34px 0;padding:6px 0 6px 22px;border-left:3px solid var(--violet)}
+.pullquote p{font-family:var(--font-display);font-style:italic;font-size:clamp(19px,2.2vw,24px);line-height:1.4;margin:0;color:var(--ink)}
+.pullquote cite{display:block;margin-top:8px;font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-dim);font-style:normal}
+
+.callout{padding:16px 20px;border-radius:12px;border-left:4px solid var(--burnt);background:var(--burnt-soft);margin:22px 0}
+.callout__t{font-weight:700;color:var(--burnt);margin-bottom:6px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.callout p{margin:0;color:var(--ink-soft);font-size:15px}
+
+.quiz{background:var(--surface);border:1px solid var(--line-strong);border-radius:14px;overflow:hidden}
+.quiz details{border-bottom:1px solid var(--line)}
+.quiz details:last-child{border-bottom:none}
+.quiz summary{cursor:pointer;list-style:none;padding:14px 20px;display:flex;gap:12px;align-items:flex-start;font-weight:500;transition:background .15s}
+.quiz summary::-webkit-details-marker{display:none}
+.quiz summary:hover{background:var(--surface-2)}
+.quiz summary::before{content:'?';font-family:var(--font-mono);font-size:11px;color:var(--violet);border:1px solid var(--violet);border-radius:50%;width:20px;height:20px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.quiz details[open] summary::before{content:'✓';background:var(--violet);color:#fff;border-color:var(--violet)}
+.quiz .ans{padding:0 20px 16px 52px;color:var(--ink-soft);font-size:15px}
+
+footer{padding:50px 0 70px;border-top:1px solid var(--line);margin-top:30px;color:var(--ink-dim);font-size:14px}
+footer p{margin:6px 0}
+
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.2,.7,.3,1),transform .7s cubic-bezier(.2,.7,.3,1)}
+.rv.in{opacity:1;transform:none}
+.rv-d1{transition-delay:.07s}.rv-d2{transition-delay:.14s}.rv-d3{transition-delay:.21s}.rv-d4{transition-delay:.28s}
+
+@keyframes rise{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+@keyframes grow{from{transform:scaleY(.05);opacity:0}to{transform:scaleY(1);opacity:1}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+@keyframes fly{0%{transform:translate(0,0)}50%{transform:translate(14px,-7px)}100%{transform:translate(0,0)}}
+.sun{transform-origin:center;animation:rise 1.6s cubic-bezier(.2,.7,.3,1) both}
+.bar{transform-origin:bottom center;animation:grow .9s cubic-bezier(.2,.7,.3,1) both}
+.bar2{transform-origin:bottom center;animation:grow .9s .25s cubic-bezier(.2,.7,.3,1) both}
+.bar3{transform-origin:bottom center;animation:grow .9s .5s cubic-bezier(.2,.7,.3,1) both}
+.person{animation:bob 3s ease-in-out infinite}
+.person2{animation:bob 3s ease-in-out infinite .5s}
+.person3{animation:bob 3s ease-in-out infinite 1s}
+.bird{animation:fly 7s ease-in-out infinite}
+.bldg{animation:rise 1.2s .25s cubic-bezier(.2,.7,.3,1) both}
+.ground{animation:rise 1.4s .1s cubic-bezier(.2,.7,.3,1) both}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .rv{opacity:1;transform:none}
+}
+@media (max-width:768px){section{padding:32px 0}.hero{padding:34px 0 4px}}
+</style>
+</head>
+<body>
+<div class="progress" id="prog"></div>
+
+<nav class="chips">
+  <div class="chips__in">
+    <a class="chip" href="#story">The Story</a>
+    <a class="chip" href="#meaning">Meaning</a>
+    <a class="chip" href="#indicators">Indicators</a>
+    <a class="chip" href="#causes">Causes</a>
+    <a class="chip" href="#policy">Policy</a>
+    <a class="chip" href="#dividend">Dividend</a>
+    <a class="chip" href="#exam">Exam Kit</a>
+    <a class="chip" href="#quiz">Self-Test</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <header class="hero">
+    <div class="kicker">Class 12 Pedagogy · Chapter 17</div>
+    <h1>Population Education<br><em>— three generations, one house</em></h1>
+    <p class="lede">The grandmother bore eight children and buried three. The mother bore four and buried none. The daughter has two and is still deciding. India's whole population story is inside that one house.</p>
+    <div class="hero__meta">
+      <span class="pill">1952</span>
+      <span class="pill">TFR 2.0</span>
+      <span class="pill">NPP 2000</span>
+    </div>
+
+    <div class="scene">
+      <svg viewBox="0 0 900 320" role="img" aria-label="A village house with three generations of family figures and a rising bar chart of population">
+        <defs>
+          <linearGradient id="sky17" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#f4eff7"/><stop offset="100%" stop-color="#f1f2ef"/>
+          </linearGradient>
+          <linearGradient id="hillS" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#d8d3e0"/><stop offset="100%" stop-color="#c6c1d0"/>
+          </linearGradient>
+          <linearGradient id="hillT" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#b8b2c6"/><stop offset="100%" stop-color="#a49eb4"/>
+          </linearGradient>
+          <radialGradient id="sunG17" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#f6dcc0"/><stop offset="70%" stop-color="#eec9a4"/><stop offset="100%" stop-color="#e6bc90" stop-opacity=".3"/>
+          </radialGradient>
+        </defs>
+
+        <rect width="900" height="320" fill="url(#sky17)"/>
+        <circle class="sun" cx="140" cy="66" r="30" fill="url(#sunG17)"/>
+
+        <g class="bird" opacity=".4">
+          <path d="M760 58 q9 -7 18 0" fill="none" stroke="#8a82a0" stroke-width="2" stroke-linecap="round"/>
+          <path d="M788 50 q8 -6 16 0" fill="none" stroke="#8a82a0" stroke-width="2" stroke-linecap="round"/>
+        </g>
+
+        <path class="ground" d="M0 238 Q230 210 460 230 T900 222 L900 320 L0 320 Z" fill="url(#hillS)"/>
+        <path class="ground" d="M0 264 Q270 238 530 256 T900 250 L900 320 L0 320 Z" fill="url(#hillT)"/>
+
+        <!-- chart in the sky -->
+        <g class="bldg" opacity=".9">
+          <rect class="bar" x="600" y="180" width="26" height="52" fill="#5a4a8a" opacity=".75"/>
+          <rect class="bar2" x="640" y="152" width="26" height="80" fill="#c26a2e" opacity=".75"/>
+          <rect class="bar3" x="680" y="112" width="26" height="120" fill="#2e6b63" opacity=".75"/>
+          <path d="M594 232 h120" stroke="#6b6480" stroke-width="1.6"/>
+        </g>
+
+        <!-- house -->
+        <g class="bldg" style="animation-delay:.35s">
+          <rect x="180" y="196" width="150" height="56" fill="#f7efe4"/>
+          <path d="M180 196 L255 162 L330 196 Z" fill="#c26a2e"/>
+          <rect x="238" y="214" width="34" height="38" fill="#7b5230"/>
+          <rect x="196" y="208" width="24" height="17" fill="#cfe0d4"/>
+          <rect x="292" y="208" width="24" height="17" fill="#cfe0d4"/>
+        </g>
+
+        <!-- tree -->
+        <g opacity=".9">
+          <rect x="392" y="206" width="7" height="46" fill="#6f5c3e"/>
+          <circle cx="396" cy="194" r="27" fill="#7e9a6c"/>
+          <circle cx="374" cy="208" r="17" fill="#8aa877"/>
+          <circle cx="418" cy="208" r="17" fill="#5f7a50"/>
+        </g>
+
+        <!-- three generations -->
+        <g class="person" style="transform-origin:120px 288px">
+          <circle cx="120" cy="256" r="7" fill="#8a6a4a"/>
+          <path d="M120 264 L120 282 L112 300 M120 282 L128 300" stroke="#8a6a4a" stroke-width="3.6" stroke-linecap="round" fill="none"/>
+        </g>
+        <g class="person2" style="transform-origin:74px 290px">
+          <circle cx="74" cy="262" r="6" fill="#8a6a4a"/>
+          <path d="M74 268 L74 284 L67 302 M74 284 L81 302" stroke="#8a6a4a" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+        </g>
+        <g class="person3" style="transform-origin:468px 292px">
+          <circle cx="468" cy="268" r="5.4" fill="#8a6a4a"/>
+          <path d="M468 274 L468 288 L463 302 M468 288 L473 302" stroke="#8a6a4a" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+        </g>
+        <g class="person" style="transform-origin:498px 292px">
+          <circle cx="498" cy="272" r="4.6" fill="#8a6a4a"/>
+          <path d="M498 277 L498 288 L494 302 M498 288 L502 302" stroke="#8a6a4a" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+        </g>
+      </svg>
+      <span class="scene__cap">8 → 4 → 2 — one house, three censuses</span>
+    </div>
+  </header>
+
+  <section id="story">
+    <div class="section-head rv">
+      <div class="story__head">The story</div>
+      <h2>Six scenes from one family</h2>
+      <p>Every indicator in this chapter is a number about this house.</p>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">01</div>
+      <div>
+        <h3>1951: eight born, three buried</h3>
+        <p>The grandmother bears eight children. Three die before their fifth birthday — of fever, of diarrhoea, of a delivery that had no doctor within thirty kilometres. Five survive. Her <span class="term">infant mortality rate</span> is not a statistic to her; it is three names.</p>
+        <p><strong>Why it matters:</strong> in 1951 the death rate was high, so a large family was rational — you bore many because you expected to lose some.</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">02</div>
+      <div>
+        <h3>1981: four born, four survived</h3>
+        <p>The mother bears four children. All four live, because there is now a primary health centre, a vaccine, oral rehydration salts and a midwife. But she still has four, because her mother had eight and because a large family is still insurance for old age.</p>
+        <p><strong>Why it matters:</strong> this is the exact mechanism of the <span class="term">population explosion</span> — deaths fell first, births fell later.</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">03</div>
+      <div>
+        <h3>Why the numbers exploded</h3>
+        <p>Between 1951 and 1981 the death rate fell sharply while the birth rate stayed high. The gap between the two lines is the explosion. It was not caused by people having more children — it was caused by more children living.</p>
+        <p><strong>Why it matters:</strong> the standard exam answer, and the one most students get backwards.</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">04</div>
+      <div>
+        <h3>2000: the policy sets targets</h3>
+        <p>The National Population Policy 2000 sets measurable goals — infant mortality below 30, maternal mortality below 100, universal immunisation, 80 per cent institutional deliveries, universal access to contraception, and free and compulsory education up to fourteen.</p>
+        <p><strong>Why it matters:</strong> it treats population as a <span class="term">health and education</span> problem, not a numbers problem — the shift that made the difference.</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">05</div>
+      <div>
+        <h3>2023: two, and still deciding</h3>
+        <p>The daughter is a graduate, married at twenty-six, working. She has two children and says that is enough. India's <span class="term">total fertility rate</span> has fallen to about 2.0 — below the replacement level of 2.1.</p>
+        <p><strong>Why it matters:</strong> her education, her age at marriage and her paid work did more than fifty years of campaigns.</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">06</div>
+      <div>
+        <h3>The window that is closing</h3>
+        <p>For a few decades India has more working-age people than dependents. That is the <span class="term">demographic dividend</span> — but it is only a dividend if those people are educated, skilled and employed. Otherwise it is simply a large crowd.</p>
+        <p><strong>Why it matters:</strong> this is where population education meets the rest of the syllabus.</p>
+      </div>
+    </div>
+
+    <div class="pullquote rv">
+      <p>“Population is not a numbers problem. It is a health problem, an education problem and a woman's-choice problem — and it is solved in that order.”</p>
+      <cite>The lesson of India's fertility transition</cite>
+    </div>
+  </section>
+
+  <section id="meaning">
+    <div class="section-head rv">
+      <div class="story__head">Concept 1</div>
+      <h2>Meaning and aims</h2>
+      <p>Population education is not population control — the distinction is the first thing an examiner looks for.</p>
+    </div>
+    <div class="grid">
+      <div class="card card--violet rv">
+        <div class="label">Definition</div>
+        <h3>What it is</h3>
+        <p>Education about the population situation of the family, community, nation and world, aimed at developing rational and responsible attitudes and behaviour towards family size, health and resources.</p>
+      </div>
+      <div class="card card--burnt rv rv-d1">
+        <div class="label">Aims</div>
+        <h3>Six objectives</h3>
+        <ul>
+          <li>Knowledge of population dynamics</li>
+          <li>Small family norm — by choice</li>
+          <li>Health, nutrition and reproductive health</li>
+          <li>Delayed marriage and spacing</li>
+          <li>Gender equality</li>
+          <li>Population, resources and environment</li>
+        </ul>
+      </div>
+      <div class="card card--teal rv rv-d2">
+        <div class="label">Not this</div>
+        <h3>What it is not</h3>
+        <ul>
+          <li>Not a coercive sterilisation drive</li>
+          <li>Not sex education alone</li>
+          <li>Not only for the poor</li>
+          <li>Not a one-time campaign</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout rv">
+      <div class="callout__t">The sentence that separates a good answer</div>
+      <p>"Population education is <strong>education about population</strong>, not <strong>control of population</strong>: its method is knowledge and choice, not targets and coercion."</p>
+    </div>
+  </section>
+
+  <section id="indicators">
+    <div class="section-head rv">
+      <div class="story__head">Concept 2</div>
+      <h2>The six indicators</h2>
+      <p>Learn these six; almost every question uses at least two.</p>
+    </div>
+    <div class="table-wrap rv">
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Indicator</th><th>Meaning</th><th>Why it matters</th></tr></thead>
+          <tbody>
+            <tr><td><strong>CBR</strong></td><td>Births per 1,000 people per year</td><td>Shows how fast births are adding to the population</td></tr>
+            <tr><td><strong>CDR</strong></td><td>Deaths per 1,000 people per year</td><td>Fell first — the cause of the explosion</td></tr>
+            <tr><td><strong>TFR</strong></td><td>Average children per woman</td><td>Replacement level is 2.1; India is now about 2.0</td></tr>
+            <tr><td><strong>IMR</strong></td><td>Deaths under one year per 1,000 live births</td><td>The best single measure of a health system</td></tr>
+            <tr><td><strong>MMR</strong></td><td>Maternal deaths per 100,000 live births</td><td>Reflects delivery care and women's status</td></tr>
+            <tr><td><strong>Sex ratio</strong></td><td>Females per 1,000 males</td><td>943 in 2011 — a measure of social bias</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="callout rv">
+      <div class="callout__t">The key relationship</div>
+      <p><strong>Growth rate = birth rate − death rate</strong> (ignoring migration). When deaths fall and births stay high, the gap widens — which is exactly what happened in India between 1951 and 1981.</p>
+    </div>
+  </section>
+
+  <section id="causes">
+    <div class="section-head rv">
+      <div class="story__head">Concept 3</div>
+      <h2>Causes and consequences</h2>
+      <p>Four causes, five consequences — then the remedies that actually worked.</p>
+    </div>
+    <div class="grid">
+      <div class="card card--burnt rv"><div class="label">Cause 1</div><h3>Falling death rate</h3><p>Vaccines, antibiotics, safe water, food security and maternal care — the success that created the problem.</p></div>
+      <div class="card card--violet rv rv-d1"><div class="label">Cause 2</div><h3>Early marriage</h3><p>A girl married at sixteen has a longer reproductive span and less education — both raise fertility.</p></div>
+      <div class="card card--teal rv rv-d2"><div class="label">Cause 3</div><h3>Illiteracy, especially female</h3><p>Female education is the strongest single predictor of small family size.</p></div>
+      <div class="card card--olive rv rv-d3"><div class="label">Cause 4</div><h3>Son preference and insecurity</h3><p>Families continue until a son is born, and children remain old-age insurance where pensions do not reach.</p></div>
+    </div>
+    <div class="table-wrap rv" style="margin-top:16px">
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Consequence</th><th>How it shows up</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Pressure on resources</strong></td><td>Land, water, forests and energy per person fall</td></tr>
+            <tr><td><strong>Unemployment</strong></td><td>More workers than jobs in the organised sector</td></tr>
+            <tr><td><strong>Strain on services</strong></td><td>Overcrowded classrooms, hospitals and transport</td></tr>
+            <tr><td><strong>Urbanisation and slums</strong></td><td>Migration to cities faster than housing</td></tr>
+            <tr><td><strong>Environmental damage</strong></td><td>Pollution, deforestation and waste rise with numbers</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="policy">
+    <div class="section-head rv">
+      <div class="story__head">Concept 4</div>
+      <h2>Policy — and what actually worked</h2>
+      <p>India was the first country in the world to have a national family planning programme. The history matters.</p>
+    </div>
+    <div class="tl rv">
+      <div class="tl__item"><span class="tl__when">1952</span><h3>The first programme</h3><p>India launches the world's first national family planning programme — clinic-based, voluntary, small in reach.</p></div>
+      <div class="tl__item"><span class="tl__when">1976–77</span><h3>The wrong turn</h3><p>During the Emergency, coercive sterilisation targets produce a backlash that damages the programme for a generation — the classic lesson in why coercion fails.</p></div>
+      <div class="tl__item"><span class="tl__when">2000</span><h3>NPP 2000</h3><p>A health-and-education approach: IMR below 30, MMR below 100, universal immunisation, contraception access, and education up to fourteen.</p></div>
+      <div class="tl__item"><span class="tl__when">2005–2023</span><h3>The quiet success</h3><p>NRHM, Mission Parivar Vikas, girls' education and rising age at marriage bring TFR to about 2.0 — below replacement.</p></div>
+    </div>
+    <div class="callout rv">
+      <div class="callout__t">What worked, in one line</div>
+      <p>Not targets and camps, but <strong>girls in school, women in work, children surviving, and contraception available by choice</strong> — Kerala and Tamil Nadu proved it decades before the national numbers caught up.</p>
+    </div>
+  </section>
+
+  <section id="dividend">
+    <div class="section-head rv">
+      <div class="story__head">Concept 5</div>
+      <h2>The demographic dividend — and the honest evaluation</h2>
+      <p>The opportunity, its conditions, and both sides of the ledger.</p>
+    </div>
+    <div class="grid">
+      <div class="card card--teal rv">
+        <div class="label">The window</div>
+        <h3>What it is</h3>
+        <p>A period when the working-age population is large relative to children and the elderly, so the dependency ratio is low and savings and growth can rise. India's window runs roughly to the 2040s.</p>
+      </div>
+      <div class="card card--violet rv rv-d1">
+        <div class="label">The condition</div>
+        <h3>Why it can fail</h3>
+        <ul>
+          <li>Needs education and skills, not just numbers</li>
+          <li>Needs jobs — otherwise it is unemployment</li>
+          <li>Needs women in the workforce</li>
+          <li>Needs health and nutrition</li>
+        </ul>
+      </div>
+      <div class="card card--burnt rv rv-d2">
+        <div class="label">Evaluation</div>
+        <h3>Both sides</h3>
+        <ul>
+          <li><strong>Achieved:</strong> TFR near 2.0, IMR and MMR down sharply, literacy up</li>
+          <li><strong>Pending:</strong> wide state gaps, son preference, unmet need for contraception, ageing in the south</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout rv">
+      <div class="callout__t">The balanced sentence</div>
+      <p>"India's fertility transition is a genuine success — TFR has fallen to about 2.0 — but it was achieved through education, health and choice, and its benefit will be realised only if the same generation is educated, skilled and employed."</p>
+    </div>
+  </section>
+
+  <section id="exam">
+    <div class="section-head rv">
+      <div class="story__head">Exam kit</div>
+      <h2>Six things to carry into the hall</h2>
+    </div>
+    <div class="grid">
+      <div class="card card--violet rv"><div class="label">Definition</div><h3>Education about population</h3><p>Not control of population.</p></div>
+      <div class="card card--burnt rv rv-d1"><div class="label">Dates</div><h3>1952 · 1976 · 2000</h3><p>First programme, Emergency, NPP.</p></div>
+      <div class="card card--teal rv rv-d2"><div class="label">Numbers</div><h3>2.1 replacement · TFR 2.0</h3><p>Replacement level and India today.</p></div>
+      <div class="card card--olive rv rv-d3"><div class="label">Formula</div><h3>Growth = Births − Deaths</h3><p>The one line that explains the explosion.</p></div>
+      <div class="card card--violet rv rv-d4"><div class="label">Indicators</div><h3>CBR · CDR · TFR · IMR · MMR</h3><p>Five abbreviations, one table.</p></div>
+      <div class="card card--burnt rv rv-d4"><div class="label">Structure</div><h3>Def → 5 points → Example → Conclusion</h3><p>Definition, headed points, one concrete example, one-line close.</p></div>
+    </div>
+
+    <div class="tl rv" style="margin-top:26px">
+      <div class="tl__item"><span class="tl__when">1951–1981</span><h3>The explosion</h3><p>Deaths fall sharply, births stay high; the population grows faster than at any time in Indian history.</p></div>
+      <div class="tl__item"><span class="tl__when">1981–2001</span><h3>The slowdown begins</h3><p>Literacy rises, family planning spreads, the growth rate starts to decline.</p></div>
+      <div class="tl__item"><span class="tl__when">2001–2015</span><h3>The dividend window</h3><p>Working-age share peaks; Mission Parivar Vikas and NRHM expand access.</p></div>
+      <div class="tl__item"><span class="tl__when">2023 onwards</span><h3>Below replacement</h3><p>TFR about 2.0; the policy question shifts from growth to ageing and skills.</p></div>
+    </div>
+  </section>
+
+  <section id="quiz">
+    <div class="section-head rv">
+      <div class="story__head">Self-test</div>
+      <h2>Ten questions, ten answers</h2>
+      <p>Answer first, then tap to check. Eight or more and the chapter is yours.</p>
+    </div>
+    <div class="quiz rv">
+      <details><summary>Define population education.</summary><div class="ans">Education about the population situation of the family, community, nation and world, aimed at developing rational and responsible attitudes and behaviour towards family size, health and resources.</div></details>
+      <details><summary>How is population education different from population control?</summary><div class="ans">Population education works through knowledge and voluntary choice; population control works through targets, incentives and sometimes coercion. Education aims at informed decisions, not at achieving a number.</div></details>
+      <details><summary>Give the formula for population growth.</summary><div class="ans">Growth rate equals the birth rate minus the death rate, ignoring migration.</div></details>
+      <details><summary>Why did India's population grow so fast between 1951 and 1981?</summary><div class="ans">Because the death rate fell sharply with vaccines, antibiotics, safe water and food security while the birth rate remained high. The explosion was caused by more children surviving, not by more children being born.</div></details>
+      <details><summary>What is TFR, and what is replacement level?</summary><div class="ans">TFR is the average number of children a woman would have in her lifetime. Replacement level is about 2.1 children per woman; India's TFR is now about 2.0.</div></details>
+      <details><summary>When was India's first family planning programme launched?</summary><div class="ans">In 1952 — the first national family planning programme in the world.</div></details>
+      <details><summary>Name four targets of the National Population Policy 2000.</summary><div class="ans">Infant mortality below 30 per 1,000 live births; maternal mortality below 100 per 100,000; universal immunisation and access to contraception; and free and compulsory education up to fourteen.</div></details>
+      <details><summary>What is the demographic dividend, and what is its condition?</summary><div class="ans">A period when the working-age population is large relative to dependents, so savings and growth can rise. Its condition is that this population must be educated, skilled, healthy and employed — otherwise the advantage is lost.</div></details>
+      <details><summary>Name four causes of high fertility.</summary><div class="ans">Early marriage, illiteracy — especially female illiteracy — son preference, and the lack of social security that makes children old-age insurance. A high death rate also historically encouraged large families.</div></details>
+      <details><summary>What did the Emergency sterilisation drive teach?</summary><div class="ans">That coercion fails. The 1976–77 drive produced a public backlash that damaged the family planning programme for years, which is why later policy moved to health, education and voluntary choice.</div></details>
+    </div>
+  </section>
+
+  <footer>
+    <p><strong>Class 12 Pedagogy · Chapter 17 — Population Education.</strong> Animated study notes.</p>
+    <p>Companion to the solved question bank for this chapter. Every fact here also appears, with Hindi translation, in the question bank PDF.</p>
+  </footer>
+</div>
+
+<script>
+const prog = document.getElementById('prog');
+addEventListener('scroll', () => {
+  const h = document.documentElement;
+  prog.style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%';
+}, {passive:true});
+
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  });
+}, {threshold: 0.12, rootMargin: '0px 0px -8% 0px'});
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+</script>
+</body>
+</html>

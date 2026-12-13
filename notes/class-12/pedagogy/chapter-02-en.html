@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 2 — Buddhist Education · Animated Notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Karla:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --font-display:'Instrument Serif',Georgia,serif;
+  --font-body:'Karla',system-ui,sans-serif;
+  --font-mono:'JetBrains Mono','SF Mono',monospace;
+
+  --bg:#faf6ec;
+  --surface:#fffdf7;
+  --surface-2:#f6efe0;
+  --ink:#1d2b2a;
+  --ink-soft:#4c5c58;
+  --ink-dim:#83908a;
+  --line:rgba(29,43,42,.13);
+  --line-strong:rgba(29,43,42,.24);
+
+  --saffron:#c05621;
+  --saffron-soft:rgba(192,86,33,.10);
+  --plum:#6b2d4f;
+  --plum-soft:rgba(107,45,79,.10);
+  --jade:#2f6b5c;
+  --jade-soft:rgba(47,107,92,.10);
+  --gold:#a67c1a;
+  --gold-soft:rgba(166,124,26,.12);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#111614;
+    --surface:#181f1d;
+    --surface-2:#1e2724;
+    --ink:#ece6d8;
+    --ink-soft:#bfc4b9;
+    --ink-dim:#8b968f;
+    --line:rgba(236,230,216,.12);
+    --line-strong:rgba(236,230,216,.22);
+    --saffron:#e08a4e;
+    --saffron-soft:rgba(224,138,78,.14);
+    --plum:#c07fa4;
+    --plum-soft:rgba(192,127,164,.14);
+    --jade:#7fb9a6;
+    --jade-soft:rgba(127,185,166,.14);
+    --gold:#d9b154;
+    --gold-soft:rgba(217,177,84,.14);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;font-family:var(--font-body);background:var(--bg);color:var(--ink);
+  font-size:16.5px;line-height:1.72;overflow-wrap:break-word;-webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:radial-gradient(circle at 50% -12%, var(--saffron-soft), transparent 58%);
+}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px;position:relative;z-index:1}
+
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--saffron),var(--gold));z-index:60;transition:width .1s linear}
+
+.chips{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%, transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);margin-bottom:6px}
+.chips__in{display:flex;gap:8px;overflow-x:auto;padding:10px 22px;max-width:1080px;margin:0 auto;scrollbar-width:none}
+.chips__in::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);text-decoration:none;border:1px solid var(--line-strong);border-radius:999px;padding:6px 13px;transition:.2s;white-space:nowrap}
+.chip:hover{color:var(--saffron);border-color:var(--saffron);background:var(--saffron-soft)}
+
+.hero{padding:56px 0 8px}
+.kicker{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--saffron);margin-bottom:16px}
+h1{font-family:var(--font-display);font-weight:400;font-size:clamp(38px,6.2vw,66px);line-height:1.04;letter-spacing:-.015em;margin:0 0 18px}
+h1 em{font-style:italic;color:var(--saffron)}
+.lede{font-size:clamp(17px,1.6vw,20px);color:var(--ink-soft);max-width:60ch;margin:0 0 8px}
+.hero__meta{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 4px}
+.pill{font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;border-radius:6px;padding:5px 10px;background:var(--jade-soft);color:var(--jade)}
+
+.scene{margin:26px 0 8px;border:1px solid var(--line-strong);border-radius:16px;overflow:hidden;background:linear-gradient(180deg,#fdf3dd 0%,#f8e8c9 55%,#efd9b4 100%);position:relative;box-shadow:0 18px 40px -28px rgba(29,43,42,.5)}
+@media (prefers-color-scheme: dark){.scene{background:linear-gradient(180deg,#1a2430 0%,#1f2119 55%,#272115 100%)}}
+.scene svg{display:block;width:100%;height:auto}
+.scene__cap{position:absolute;left:16px;bottom:12px;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-dim);background:color-mix(in srgb,var(--bg) 70%,transparent);padding:4px 9px;border-radius:5px}
+
+.story{padding:46px 0 10px}
+.story__head{font-family:var(--font-mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--jade);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.story__head::before{content:'';width:8px;height:8px;border-radius:50%;background:currentColor}
+h2{font-family:var(--font-display);font-weight:400;font-size:clamp(26px,3.6vw,38px);line-height:1.12;letter-spacing:-.01em;margin:0 0 12px}
+h3{font-family:var(--font-display);font-weight:400;font-size:21px;margin:0 0 6px;line-height:1.28}
+
+.scene-card{display:grid;grid-template-columns:64px 1fr;gap:18px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:14px 0;position:relative;box-shadow:0 1px 2px rgba(29,43,42,.04)}
+.scene-card__num{font-family:var(--font-mono);font-size:12px;font-weight:600;color:var(--saffron);border:1px solid var(--line-strong);border-radius:10px;height:52px;display:flex;align-items:center;justify-content:center;background:var(--saffron-soft)}
+.scene-card p{margin:6px 0 0;color:var(--ink-soft);font-size:15.5px}
+.scene-card p:first-of-type{margin-top:0}
+.scene-card .term{color:var(--saffron);font-weight:600}
+@media (max-width:640px){.scene-card{grid-template-columns:1fr;gap:10px}.scene-card__num{width:52px}}
+
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(258px,1fr))}
+.grid>*{min-width:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px;transition:transform .25s ease,box-shadow .25s ease}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 26px -18px rgba(29,43,42,.5)}
+.card--saffron{border-left:3px solid var(--saffron)}
+.card--jade{border-left:3px solid var(--jade)}
+.card--plum{border-left:3px solid var(--plum)}
+.card--gold{border-left:3px solid var(--gold)}
+.label{font-family:var(--font-mono);font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-dim);display:flex;align-items:center;gap:7px;margin-bottom:8px}
+.label::before{content:'';width:7px;height:7px;border-radius:50%;background:currentColor}
+.card--saffron .label{color:var(--saffron)}
+.card--jade .label{color:var(--jade)}
+.card--plum .label{color:var(--plum)}
+.card--gold .label{color:var(--gold)}
+.card ul{margin:8px 0 0;padding-left:1.15em}
+.card li{margin:4px 0;color:var(--ink-soft);font-size:15px}
+.card li::marker{color:var(--ink-dim)}
+
+section{padding:44px 0}
+.section-head{margin-bottom:22px}
+.section-head p{color:var(--ink-soft);max-width:62ch;margin:8px 0 0}
+
+.table-wrap{border:1px solid var(--line-strong);border-radius:14px;overflow:hidden;background:var(--surface)}
+.table-scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+thead{position:sticky;top:0;z-index:2}
+th{background:var(--surface-2);font-family:var(--font-mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-dim);text-align:left;padding:12px 16px;border-bottom:2px solid var(--line-strong);white-space:nowrap}
+td{padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink-soft)}
+tbody tr:nth-child(even){background:var(--jade-soft)}
+tbody tr:hover{background:var(--saffron-soft)}
+tbody tr:last-child td{border-bottom:none}
+td strong{color:var(--ink);font-weight:600}
+
+.tl{position:relative;padding-left:26px;margin-top:8px}
+.tl::before{content:'';position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:linear-gradient(180deg,var(--saffron),var(--gold),var(--jade))}
+.tl__item{position:relative;padding:0 0 20px 8px}
+.tl__item::before{content:'';position:absolute;left:-24px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2.5px solid var(--saffron)}
+.tl__item:nth-child(2)::before{border-color:var(--gold)}
+.tl__item:nth-child(3)::before{border-color:var(--jade)}
+.tl__item:nth-child(4)::before{border-color:var(--plum)}
+.tl__when{font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-dim);display:block;margin-bottom:2px}
+
+.pullquote{margin:34px 0;padding:6px 0 6px 22px;border-left:3px solid var(--saffron)}
+.pullquote p{font-family:var(--font-display);font-style:italic;font-size:clamp(19px,2.2vw,24px);line-height:1.42;margin:0;color:var(--ink)}
+.pullquote cite{display:block;margin-top:8px;font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-dim);font-style:normal}
+
+.callout{padding:16px 20px;border-radius:12px;border-left:4px solid var(--gold);background:var(--gold-soft);margin:22px 0}
+.callout__t{font-weight:700;color:var(--gold);margin-bottom:6px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.callout p{margin:0;color:var(--ink-soft);font-size:15px}
+
+.quiz{background:var(--surface);border:1px solid var(--line-strong);border-radius:14px;overflow:hidden}
+.quiz details{border-bottom:1px solid var(--line)}
+.quiz details:last-child{border-bottom:none}
+.quiz summary{cursor:pointer;list-style:none;padding:14px 20px;display:flex;gap:12px;align-items:flex-start;font-weight:500;transition:background .15s}
+.quiz summary::-webkit-details-marker{display:none}
+.quiz summary:hover{background:var(--surface-2)}
+.quiz summary::before{content:'?';font-family:var(--font-mono);font-size:11px;color:var(--saffron);border:1px solid var(--saffron);border-radius:50%;width:20px;height:20px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.quiz details[open] summary::before{content:'✓';background:var(--saffron);color:#fff;border-color:var(--saffron)}
+.quiz .ans{padding:0 20px 16px 52px;color:var(--ink-soft);font-size:15px}
+
+footer{padding:50px 0 70px;border-top:1px solid var(--line);margin-top:30px;color:var(--ink-dim);font-size:14px}
+footer p{margin:6px 0}
+
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.2,.7,.3,1),transform .7s cubic-bezier(.2,.7,.3,1)}
+.rv.in{opacity:1;transform:none}
+.rv-d1{transition-delay:.07s}.rv-d2{transition-delay:.14s}.rv-d3{transition-delay:.21s}.rv-d4{transition-delay:.28s}
+
+@keyframes rise{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+@keyframes sway{0%,100%{transform:rotate(-1deg)}50%{transform:rotate(1deg)}}
+@keyframes drift{0%{transform:translate(0,0);opacity:0}12%{opacity:.85}100%{transform:translate(34px,78px);opacity:0}}
+@keyframes flame{0%,100%{transform:scaleY(1) translateY(0);opacity:.9}50%{transform:scaleY(1.18) translateY(-1px);opacity:1}}
+@keyframes walk{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+@keyframes flag{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@keyframes ripple{0%{transform:scale(.6);opacity:.5}100%{transform:scale(1.5);opacity:0}}
+.sun{transform-origin:center;animation:rise 1.6s cubic-bezier(.2,.7,.3,1) both}
+.tree{transform-origin:bottom center;animation:sway 8s ease-in-out infinite}
+.leaf{animation:drift 9s linear infinite}
+.leaf2{animation:drift 11s linear infinite 1.2s}
+.flame{transform-origin:center bottom;animation:flame 1.6s ease-in-out infinite}
+.monk{animation:walk 1.5s ease-in-out infinite}
+.monk2{animation:walk 1.5s ease-in-out infinite .4s}
+.flag{transform-origin:left center;animation:flag 4s ease-in-out infinite}
+.ripple{animation:ripple 4s ease-out infinite}
+.hut{animation:rise 1.2s .25s cubic-bezier(.2,.7,.3,1) both}
+.ground{animation:rise 1.4s .1s cubic-bezier(.2,.7,.3,1) both}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .rv{opacity:1;transform:none}
+}
+@media (max-width:768px){section{padding:32px 0}.hero{padding:34px 0 4px}}
+</style>
+</head>
+<body>
+<div class="progress" id="prog"></div>
+
+<nav class="chips">
+  <div class="chips__in">
+    <a class="chip" href="#story">The Story</a>
+    <a class="chip" href="#aims">Aims</a>
+    <a class="chip" href="#sangha">Sangha</a>
+    <a class="chip" href="#curriculum">Curriculum</a>
+    <a class="chip" href="#methods">Methods</a>
+    <a class="chip" href="#women">Women</a>
+    <a class="chip" href="#universities">Universities</a>
+    <a class="chip" href="#balance">Merits &amp; Limits</a>
+    <a class="chip" href="#exam">Exam Kit</a>
+    <a class="chip" href="#quiz">Self-Test</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <header class="hero">
+    <div class="kicker">Class 12 Pedagogy · Chapter 2</div>
+    <h1>Buddhist Education<br><em>— a story of one boy</em></h1>
+    <p class="lede">In the 6th century BCE a prince left a palace and found no answer in luxury. What he found instead became a system of education that would travel from Bihar to China, and would open its doors to people the older system had shut out.</p>
+    <div class="hero__meta">
+      <span class="pill">Pabbajja · Upasampada</span>
+      <span class="pill">Tripitaka</span>
+      <span class="pill">Nalanda · Vikramshila</span>
+    </div>
+
+    <div class="scene">
+      <svg viewBox="0 0 900 320" role="img" aria-label="A Buddhist monastery at dawn with monks walking, a bodhi tree, prayer flags and oil lamps">
+        <defs>
+          <linearGradient id="sky2" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#fbe4c0"/><stop offset="100%" stop-color="#f6d6ab"/>
+          </linearGradient>
+          <linearGradient id="hillA" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#cfc39c"/><stop offset="100%" stop-color="#b8ab84"/>
+          </linearGradient>
+          <linearGradient id="hillB" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#a89471"/><stop offset="100%" stop-color="#8d7b5c"/>
+          </linearGradient>
+          <radialGradient id="sunG2" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#f8cf7a"/><stop offset="70%" stop-color="#f0b95c"/><stop offset="100%" stop-color="#e8a94a" stop-opacity=".3"/>
+          </radialGradient>
+        </defs>
+
+        <rect width="900" height="320" fill="url(#sky2)"/>
+        <circle class="sun" cx="170" cy="84" r="44" fill="url(#sunG2)"/>
+
+        <!-- prayer flags -->
+        <g class="flag" style="transform-origin:640px 60px">
+          <path d="M600 60 Q700 74 800 56" fill="none" stroke="#8d7b5c" stroke-width="1.6"/>
+          <path d="M620 64 l10 0 l0 12 z" fill="#c05621"/>
+          <path d="M650 66 l10 0 l0 12 z" fill="#2f6b5c"/>
+          <path d="M680 68 l10 0 l0 12 z" fill="#a67c1a"/>
+          <path d="M710 68 l10 0 l0 12 z" fill="#6b2d4f"/>
+          <path d="M740 66 l10 0 l0 12 z" fill="#c05621"/>
+          <path d="M770 63 l10 0 l0 12 z" fill="#2f6b5c"/>
+        </g>
+
+        <path class="ground" d="M0 238 Q230 200 460 226 T900 214 L900 320 L0 320 Z" fill="url(#hillA)"/>
+        <path class="ground" d="M0 264 Q270 230 530 254 T900 244 L900 320 L0 320 Z" fill="url(#hillB)"/>
+
+        <!-- bodhi tree -->
+        <g class="tree" style="transform-origin:230px 252px">
+          <path d="M226 252 L226 196 M226 214 L210 202 M226 220 L244 206" stroke="#6f5533" stroke-width="6" stroke-linecap="round" fill="none"/>
+          <circle cx="226" cy="176" r="34" fill="#4e7a52"/>
+          <circle cx="200" cy="196" r="24" fill="#5d8a5f"/>
+          <circle cx="252" cy="196" r="24" fill="#456e49"/>
+          <circle cx="226" cy="150" r="20" fill="#5d8a5f"/>
+        </g>
+
+        <!-- vihara -->
+        <g class="hut">
+          <path d="M430 240 L500 190 L570 240 Z" fill="#b8703a"/>
+          <rect x="446" y="240" width="108" height="50" fill="#e8d3ac"/>
+          <rect x="482" y="258" width="36" height="32" fill="#7b4a2a"/>
+          <rect x="454" y="250" width="18" height="15" fill="#f6ead0"/>
+          <rect x="528" y="250" width="18" height="15" fill="#f6ead0"/>
+          <circle cx="500" cy="212" r="9" fill="#d9a441" opacity=".85"/>
+        </g>
+
+        <!-- lamps -->
+        <g class="flame"><ellipse cx="330" cy="262" rx="4" ry="7" fill="#f0a94a"/></g>
+        <g class="flame" style="animation-delay:.5s"><ellipse cx="700" cy="256" rx="4" ry="7" fill="#f0a94a"/></g>
+
+        <!-- monks walking -->
+        <g class="monk" style="transform-origin:380px 300px">
+          <circle cx="380" cy="278" r="6.5" fill="#a8703f"/>
+          <path d="M380 285 L380 302 M380 302 L374 316 M380 302 L386 316" stroke="#b3541e" stroke-width="4.2" stroke-linecap="round" fill="none"/>
+          <path d="M380 290 Q371 294 369 302 L391 302 Q389 294 380 290 Z" fill="#c05621"/>
+        </g>
+        <g class="monk2" style="transform-origin:348px 302px">
+          <circle cx="348" cy="282" r="6" fill="#a8703f"/>
+          <path d="M348 289 L348 305 M348 305 L343 318 M348 305 L353 318" stroke="#b3541e" stroke-width="3.8" stroke-linecap="round" fill="none"/>
+          <path d="M348 293 Q340 297 338 305 L358 305 Q356 297 348 293 Z" fill="#b3541e"/>
+        </g>
+
+        <!-- lotus pond -->
+        <ellipse cx="760" cy="300" rx="72" ry="14" fill="#7fa9a0" opacity=".55"/>
+        <circle class="ripple" cx="760" cy="300" r="16" fill="none" stroke="#cfe3dc" stroke-width="1.4"/>
+        <ellipse cx="742" cy="296" rx="9" ry="4" fill="#f3e3d0"/>
+        <ellipse cx="782" cy="302" rx="7" ry="3.2" fill="#f3e3d0"/>
+
+        <!-- falling leaves -->
+        <ellipse class="leaf" cx="470" cy="80" rx="4.4" ry="2.5" fill="#5d8a5f"/>
+        <ellipse class="leaf2" cx="520" cy="60" rx="3.8" ry="2.2" fill="#8d7b5c"/>
+        <ellipse class="leaf" style="animation-delay:4s" cx="430" cy="96" rx="3.4" ry="2" fill="#4e7a52"/>
+      </svg>
+      <span class="scene__cap">A vihara at dawn — lamps, robes and the bodhi tree</span>
+    </div>
+  </header>
+
+  <section id="story">
+    <div class="section-head rv">
+      <div class="story__head">The story</div>
+      <h2>Mitta joins the order</h2>
+      <p>Every rule of Buddhist education is easier to hold in mind as a scene. Follow one boy from the gate of a monastery to the day he is allowed to teach.</p>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">01</div>
+      <div>
+        <h3>Why this system existed at all</h3>
+        <p>Six centuries before the common era, a prince saw an old man, a sick man and a corpse — and then a wandering monk who seemed at peace. He left the palace, sat under a tree until he understood, and preached his first sermon at Sarnath. That sermon is the syllabus of Buddhist education.</p>
+        <p><strong>Why it matters:</strong> the aim of learning was not to recite the Vedas but to end suffering — a psychological goal, not a ritual one.</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">02</div>
+      <div>
+        <h3>The gate: Pabbajja</h3>
+        <p>Mitta is eight. He shaves his head, takes the robe, and repeats the Three Refuges — <span class="term">Buddham, Dhammam, Sangham</span>. This is <span class="term">pabbajja</span>, the going forth: he is now a novice, a <em>shramanera</em>, and the Ten Precepts are his rule book.</p>
+        <p><strong>Why it matters:</strong> entry was by ordination, not by birth. A farmer's son and a prince's son wore the same robe.</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">03</div>
+      <div>
+        <h3>Life in the vihara</h3>
+        <p>Mitta lives in a <span class="term">vihara</span> — a monastery, not a school building. He sweeps, fetches water, begs for his food before noon, and studies. The rules are not invented by the teacher: they are read out from the <span class="term">Vinaya Pitaka</span>, and everyone, including the senior monks, is bound by them.</p>
+        <p><strong>Why it matters:</strong> discipline was written and public, not personal and arbitrary — a real advance over the older system.</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">04</div>
+      <div>
+        <h3>What he learns</h3>
+        <p>First Pali — the language of the people, not of the priests. Then the <span class="term">Tripitaka</span>: the Vinaya (discipline), the Sutta (discourses) and the Abhidhamma (philosophy). Then logic, medicine, and the arts of debate. And every day, meditation — the one subject that cannot be learnt from a book.</p>
+        <p><strong>Why it matters:</strong> the curriculum combined scripture, reasoning and practice — head, tongue and body together.</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">05</div>
+      <div>
+        <h3>The day of the debate</h3>
+        <p>Outside the gate, a rival teacher is arguing that the world is eternal. Mitta's teacher sends him to answer. He must state his position, defend it with reasons, and accept defeat gracefully if he is beaten. <span class="term">Vada</span> — debate — is a public examination.</p>
+        <p><strong>Why it matters:</strong> Buddhist education produced one of the world's strongest traditions of formal logic — because arguments had to be won in public.</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">06</div>
+      <div>
+        <h3>At twenty: Upasampada</h3>
+        <p>Mitta is now twenty. He is ordained as a full monk — <span class="term">upasampada</span> — and takes his place in the <span class="term">Sangha</span>, bound by 227 rules of the <em>Patimokkha</em>. Only now may he teach. There is no degree, but there is a community that recognises him.</p>
+        <p><strong>Why it matters:</strong> the two-stage ordination was the world's first graded system of professional certification.</p>
+      </div>
+    </div>
+
+    <div class="pullquote rv">
+      <p>“Do not accept a teaching because it is written, or because it is old, or because your teacher said it — test it, as a goldsmith tests gold.”</p>
+      <cite>Kalama Sutta — the Buddhist idea of critical inquiry</cite>
+    </div>
+  </section>
+
+  <section id="aims">
+    <div class="section-head rv">
+      <div class="story__head">Concept 1</div>
+      <h2>Aims of Buddhist education</h2>
+      <p>Where Vedic education aimed at preserving a tradition, Buddhist education aimed at transforming a person.</p>
+    </div>
+    <div class="grid">
+      <div class="card card--saffron rv"><div class="label">Ultimate</div><h3>Nirvana</h3><p>Freedom from craving and suffering. Every other aim serves this one.</p></div>
+      <div class="card card--jade rv rv-d1"><div class="label">Moral</div><h3>Sila</h3><p>Right conduct — the Ten Precepts, honesty, non-violence and restraint.</p></div>
+      <div class="card card--plum rv rv-d2"><div class="label">Mental</div><h3>Samadhi</h3><p>Concentration and mental discipline through meditation.</p></div>
+      <div class="card card--gold rv rv-d3"><div class="label">Intellectual</div><h3>Prajna</h3><p>Insight and wisdom — understanding things as they are, not as we wish them.</p></div>
+      <div class="card card--jade rv rv-d4"><div class="label">Social</div><h3>Equality</h3><p>Education open to every caste, and a separate order for women.</p></div>
+      <div class="card card--saffron rv rv-d4"><div class="label">Vocational</div><h3>Useful skill</h3><p>Medicine, craft and administration taught alongside the scriptures.</p></div>
+    </div>
+    <div class="callout rv">
+      <div class="callout__t">Exam tip</div>
+      <p>Group the aims as <strong>Nirvana (ultimate) · Sila (moral) · Samadhi (mental) · Prajna (intellectual) · social equality · vocational skill</strong>. The three-word chain <em>sila–samadhi–prajna</em> is the answer examiners look for.</p>
+    </div>
+  </section>
+
+  <section id="sangha">
+    <div class="section-head rv">
+      <div class="story__head">Concept 2</div>
+      <h2>The Sangha as an institution</h2>
+      <p>Buddhism did not build schools. It built a community — and the community became the school.</p>
+    </div>
+    <div class="table-wrap rv">
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Element</th><th>Meaning</th><th>Educational significance</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Sangha</strong></td><td>The order of monks and nuns</td><td>Learning inside a self-governing community</td></tr>
+            <tr><td><strong>Vihara</strong></td><td>Monastery, residence</td><td>The institution: residence, teaching hall, library</td></tr>
+            <tr><td><strong>Pabbajja</strong></td><td>Novice ordination, from about 8</td><td>Primary stage of education</td></tr>
+            <tr><td><strong>Upasampada</strong></td><td>Full ordination, from about 20</td><td>Higher stage; licence to teach</td></tr>
+            <tr><td><strong>Vinaya / Patimokkha</strong></td><td>227 rules for monks, 311 for nuns</td><td>A written, public code of conduct</td></tr>
+            <tr><td><strong>Uposatha</strong></td><td>Fortnightly assembly and recitation</td><td>Collective review — a form of accountability</td></tr>
+            <tr><td><strong>Vassavasa</strong></td><td>Three-month rain retreat</td><td>An intensive study term each year</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="callout rv">
+      <div class="callout__t">One-line answer</div>
+      <p>Buddhist education was <strong>monastic education</strong>: the monastery was the school, the Sangha was the faculty, and the Vinaya was the rule book.</p>
+    </div>
+  </section>
+
+  <section id="curriculum">
+    <div class="section-head rv">
+      <div class="story__head">Concept 3</div>
+      <h2>What was taught</h2>
+      <p>Scripture, reasoning and practice — three columns, and none of them optional.</p>
+    </div>
+    <div class="grid">
+      <div class="card card--saffron rv">
+        <div class="label">Scripture</div>
+        <h3>The Tripitaka</h3>
+        <ul>
+          <li><strong>Vinaya Pitaka</strong> — monastic discipline, 227 rules</li>
+          <li><strong>Sutta Pitaka</strong> — the Buddha's discourses</li>
+          <li><strong>Abhidhamma Pitaka</strong> — systematic philosophy</li>
+          <li>All in Pali, the language of ordinary people</li>
+        </ul>
+      </div>
+      <div class="card card--jade rv rv-d1">
+        <div class="label">Reasoning</div>
+        <h3>The sciences</h3>
+        <ul>
+          <li>Logic (hetuvidya) and debate</li>
+          <li>Grammar and language</li>
+          <li>Medicine (chikitsavidya)</li>
+          <li>Arithmetic, astronomy, arts and crafts</li>
+        </ul>
+      </div>
+      <div class="card card--plum rv rv-d2">
+        <div class="label">Practice</div>
+        <h3>Meditation</h3>
+        <ul>
+          <li>Samatha — calming the mind</li>
+          <li>Vipassana — seeing clearly</li>
+          <li>Daily chanting and recitation</li>
+          <li>Manual work and alms round</li>
+        </ul>
+      </div>
+    </div>
+    <div class="table-wrap rv" style="margin-top:18px">
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Stage</th><th>Age</th><th>Content</th><th>Ceremony</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Novice</strong></td><td>From about 8</td><td>Reading, writing, Pali, Ten Precepts, basic meditation</td><td>Pabbajja</td></tr>
+            <tr><td><strong>Full monk</strong></td><td>From about 20</td><td>Tripitaka, logic, medicine, debate, advanced meditation</td><td>Upasampada</td></tr>
+            <tr><td><strong>Teacher</strong></td><td>After years of study</td><td>Permission to interpret and to teach others</td><td>Recognised by the Sangha</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="methods">
+    <div class="section-head rv">
+      <div class="story__head">Concept 4</div>
+      <h2>How it was taught</h2>
+      <p>Six methods, and every one of them survives in a modern classroom under a different name.</p>
+    </div>
+    <div class="grid">
+      <div class="card card--saffron rv"><div class="label">Method 1</div><h3>Sermon</h3><p><em>Desana</em> — the teacher explains, the students listen and question. The origin of the lecture.</p></div>
+      <div class="card card--jade rv rv-d1"><div class="label">Method 2</div><h3>Question &amp; answer</h3><p>Dialogue was the Buddha's own style — almost every discourse begins with a question.</p></div>
+      <div class="card card--plum rv rv-d2"><div class="label">Method 3</div><h3>Debate</h3><p><em>Vada</em> — public argument before the community. Logic became a school subject because of it.</p></div>
+      <div class="card card--gold rv rv-d3"><div class="label">Method 4</div><h3>Repetition &amp; chanting</h3><p>Group recitation fixed the texts in memory before writing was common.</p></div>
+      <div class="card card--jade rv rv-d4"><div class="label">Method 5</div><h3>Storytelling</h3><p>The <em>Jataka</em> tales taught morality through narrative — the ancestor of the moral story.</p></div>
+      <div class="card card--saffron rv rv-d4"><div class="label">Method 6</div><h3>Meditation</h3><p>Learning by direct experience — the one method that cannot be delegated to a book.</p></div>
+    </div>
+    <div class="callout rv">
+      <div class="callout__t">Remember this</div>
+      <p>Buddhist education added two things the earlier system lacked: <strong>a written rule book</strong> and <strong>public reasoning</strong>. Both are still the basis of any fair school.</p>
+    </div>
+  </section>
+
+  <section id="women">
+    <div class="section-head rv">
+      <div class="story__head">Concept 5</div>
+      <h2>Women in Buddhist education</h2>
+      <p>For the first time in India, there was an organised order of women teachers — with rules, and with restrictions.</p>
+    </div>
+    <div class="grid">
+      <div class="card card--jade rv">
+        <div class="label">The opening</div>
+        <h3>Bhikkhuni Sangha</h3>
+        <ul>
+          <li><strong>Mahaprajapati Gautami</strong> — the Buddha's aunt, first bhikkhuni</li>
+          <li>Women could ordain, study and teach</li>
+          <li><strong>Sanghamitta</strong> carried the order to Sri Lanka</li>
+          <li><strong>Therigatha</strong> — 73 poems by elder nuns, the world's oldest women's literature</li>
+          <li>Khema, Uppalavanna, Patachara became famous teachers</li>
+        </ul>
+      </div>
+      <div class="card card--plum rv rv-d1">
+        <div class="label">The limits</div>
+        <h3>Conditions and hierarchy</h3>
+        <ul>
+          <li>Eight <em>garudhammas</em> placed nuns under monks' authority</li>
+          <li>311 rules for nuns against 227 for monks</li>
+          <li>Ordination required monks as well as nuns</li>
+          <li>Lay women received moral teaching but not full scholarship</li>
+          <li>Later decline of the order in India</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout rv">
+      <div class="callout__t">How to answer</div>
+      <p>Write both halves: <strong>Buddhism created the first organised order of women in Indian education (Mahaprajapati, Therigatha), but placed it under the authority of monks.</strong> One sentence, balanced, complete.</p>
+    </div>
+  </section>
+
+  <section id="universities">
+    <div class="section-head rv">
+      <div class="story__head">Concept 6</div>
+      <h2>The great viharas</h2>
+      <p>The monastery grew into the university — with hostels, libraries, entrance tests and students from across Asia.</p>
+    </div>
+    <div class="table-wrap rv">
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Centre</th><th>Founded</th><th>Known for</th><th>One fact to remember</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Nalanda</strong></td><td>Kumaragupta I, 5th century CE</td><td>Buddhist philosophy, logic, medicine</td><td>About 10,000 students, 2,000 teachers; library <em>Dharmaganja</em></td></tr>
+            <tr><td><strong>Vikramshila</strong></td><td>Dharmapala, 8th century</td><td>Tantra, logic</td><td>Atisha studied and later taught here</td></tr>
+            <tr><td><strong>Valabhi</strong></td><td>6th century, Gujarat</td><td>Hinayana; also secular subjects</td><td>I-tsing rated it equal to Nalanda</td></tr>
+            <tr><td><strong>Odantapuri</strong></td><td>Gopala, 8th century</td><td>Buddhist learning</td><td>About 12,000 students</td></tr>
+            <tr><td><strong>Somapura</strong></td><td>Dharmapala</td><td>Monastic university</td><td>Largest monastery south of the Himalayas</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="tl rv" style="margin-top:26px">
+      <div class="tl__item"><span class="tl__when">c. 563–483 BCE</span><h3>The Buddha's life</h3><p>Birth at Lumbini, enlightenment at Bodh Gaya, first sermon at Sarnath, death at Kushinagar.</p></div>
+      <div class="tl__item"><span class="tl__when">483 BCE</span><h3>First council, Rajgir</h3><p>The teachings are recited and fixed orally — the beginning of the canon.</p></div>
+      <div class="tl__item"><span class="tl__when">c. 250 BCE</span><h3>Third council, under Ashoka</h3><p>Royal patronage, missions abroad, monasteries across India.</p></div>
+      <div class="tl__item"><span class="tl__when">5th–12th century CE</span><h3>The university age</h3><p>Nalanda, Vikramshila, Valabhi, Odantapuri — until the destruction of Nalanda in 1193.</p></div>
+    </div>
+  </section>
+
+  <section id="balance">
+    <div class="section-head rv">
+      <div class="story__head">Concept 7</div>
+      <h2>Merits and limits — honestly</h2>
+      <p>The strongest answers give both columns. Neither alone is a full answer.</p>
+    </div>
+    <div class="grid">
+      <div class="card card--jade rv">
+        <div class="label">Strengths</div>
+        <h3>What we can still learn</h3>
+        <ul>
+          <li>Open to all castes — education was not birth-based</li>
+          <li>An organised order for women</li>
+          <li>Written, public discipline</li>
+          <li>Local language (Pali) instead of Sanskrit alone</li>
+          <li>Moral education joined to reasoning</li>
+          <li>Residential institutions, libraries, international students</li>
+        </ul>
+      </div>
+      <div class="card card--plum rv rv-d1">
+        <div class="label">Weaknesses</div>
+        <h3>What we must not repeat</h3>
+        <ul>
+          <li>Other-worldly: education for monks, not for all citizens</li>
+          <li>No mass schooling; the laity received little</li>
+          <li>Renunciation valued above productive work</li>
+          <li>Nuns placed under monks' authority</li>
+          <li>Later corruption, luxury and decline of scholarship</li>
+          <li>Dependent on royal patronage — vulnerable when it ended</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout rv">
+      <div class="callout__t">Modern echo</div>
+      <p>Debate-based learning, written codes of conduct, residential campuses, libraries and international students all began here — as did the idea that a teacher's authority must be justified by argument.</p>
+    </div>
+  </section>
+
+  <section id="exam">
+    <div class="section-head rv">
+      <div class="story__head">Exam kit</div>
+      <h2>Six things to carry into the hall</h2>
+    </div>
+    <div class="grid">
+      <div class="card card--saffron rv"><div class="label">Chain</div><h3>Sila → Samadhi → Prajna</h3><p>Conduct, concentration, insight — the threefold training.</p></div>
+      <div class="card card--jade rv rv-d1"><div class="label">Three baskets</div><h3>Vinaya · Sutta · Abhidhamma</h3><p>Discipline, discourses, philosophy — the Tripitaka.</p></div>
+      <div class="card card--plum rv rv-d2"><div class="label">Two ordinations</div><h3>Pabbajja (8) → Upasampada (20)</h3><p>Novice then full monk; the first graded certification.</p></div>
+      <div class="card card--gold rv rv-d3"><div class="label">Numbers</div><h3>227 · 311 · 8</h3><p>Rules for monks, rules for nuns, garudhammas.</p></div>
+      <div class="card card--saffron rv rv-d4"><div class="label">Names</div><h3>Mahaprajapati · Sanghamitta · Ashoka</h3><p>First bhikkhuni; mission to Sri Lanka; royal patron.</p></div>
+      <div class="card card--jade rv rv-d4"><div class="label">Structure</div><h3>Def → 5 points → Example → Conclusion</h3><p>Definition, headed points, one concrete example, one-line close.</p></div>
+    </div>
+  </section>
+
+  <section id="quiz">
+    <div class="section-head rv">
+      <div class="story__head">Self-test</div>
+      <h2>Ten questions, ten answers</h2>
+      <p>Answer first, then tap to check. Eight or more and the chapter is yours.</p>
+    </div>
+    <div class="quiz rv">
+      <details><summary>What are the Three Refuges recited at ordination?</summary><div class="ans">Buddham saranam gacchami, Dhammam saranam gacchami, Sangham saranam gacchami — I take refuge in the Buddha, the Dhamma and the Sangha.</div></details>
+      <details><summary>Distinguish Pabbajja from Upasampada.</summary><div class="ans">Pabbajja is novice ordination, from about eight years, with the Ten Precepts. Upasampada is full ordination at about twenty, with 227 rules — and only then may one teach.</div></details>
+      <details><summary>Name the three Pitakas and what each contains.</summary><div class="ans">Vinaya Pitaka — monastic discipline; Sutta Pitaka — the Buddha's discourses; Abhidhamma Pitaka — systematic philosophy. Together, the Tripitaka.</div></details>
+      <details><summary>Why was Pali used instead of Sanskrit?</summary><div class="ans">Pali was the language of ordinary people. Using it made the teaching accessible to all castes rather than only to those who had learnt Sanskrit.</div></details>
+      <details><summary>Who was the first bhikkhuni, and why does it matter?</summary><div class="ans">Mahaprajapati Gautami, the Buddha's aunt. It matters because it created the first organised order of women in Indian education.</div></details>
+      <details><summary>What is the Therigatha?</summary><div class="ans">A collection of about 73 poems by elder nuns — the world's oldest surviving literature written by women about their own experience.</div></details>
+      <details><summary>Name two methods of teaching in Buddhist education.</summary><div class="ans">Sermon (desana) and debate (vada); also question and answer, chanting, Jataka stories and meditation.</div></details>
+      <details><summary>Who founded Nalanda, and what was its library called?</summary><div class="ans">Kumaragupta I, in the 5th century CE. The library complex was called Dharmaganja.</div></details>
+      <details><summary>Give two merits and two demerits of Buddhist education.</summary><div class="ans">Merits: open to all castes and an organised order for women; written public discipline and local-language teaching. Demerits: other-worldly and monastic rather than for all citizens; no mass schooling, and nuns under monks' authority.</div></details>
+      <details><summary>What does the Kalama Sutta teach about authority?</summary><div class="ans">Do not accept a teaching merely because it is traditional, scriptural or spoken by a teacher — test it, as a goldsmith tests gold. It is the earliest clear statement of critical inquiry in education.</div></details>
+    </div>
+  </section>
+
+  <footer>
+    <p><strong>Class 12 Pedagogy · Chapter 2 — Buddhist Education.</strong> Animated study notes.</p>
+    <p>Companion to the solved question bank for this chapter. Every fact here also appears, with Hindi translation, in the question bank PDF.</p>
+  </footer>
+</div>
+
+<script>
+const prog = document.getElementById('prog');
+addEventListener('scroll', () => {
+  const h = document.documentElement;
+  prog.style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%';
+}, {passive:true});
+
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  });
+}, {threshold: 0.12, rootMargin: '0px 0px -8% 0px'});
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+</script>
+</body>
+</html>

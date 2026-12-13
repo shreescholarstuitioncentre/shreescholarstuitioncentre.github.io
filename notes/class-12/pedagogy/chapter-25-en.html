@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 25 — Personality · Animated Notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Infant:ital,wght@0,400;0,600;1,400&family=Rubik:wght@300;400;500&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --font-display:'Cormorant Infant',Georgia,serif;
+  --font-body:'Rubik',system-ui,sans-serif;
+  --font-mono:'IBM Plex Mono','SF Mono',monospace;
+
+  --bg:#f6f4f0;
+  --surface:#fffdfa;
+  --surface-2:#eee9e1;
+  --ink:#24211d;
+  --ink-soft:#57504a;
+  --ink-dim:#948c83;
+  --line:rgba(36,33,29,.13);
+  --line-strong:rgba(36,33,29,.24);
+
+  --bronze:#6b5b3e;
+  --bronze-soft:rgba(107,91,62,.11);
+  --choler:#a8402e;
+  --choler-soft:rgba(168,64,46,.10);
+  --sang:#b8860b;
+  --sang-soft:rgba(184,134,11,.12);
+  --phlegm:#33608a;
+  --phlegm-soft:rgba(51,96,138,.10);
+  --melan:#4a6b52;
+  --melan-soft:rgba(74,107,82,.10);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#14120f;--surface:#1c1a16;--surface-2:#24211c;
+    --ink:#f2ece1;--ink-soft:#c0b7ab;--ink-dim:#8b8277;
+    --line:rgba(242,236,225,.12);--line-strong:rgba(242,236,225,.22);
+    --bronze:#d0b98a;--bronze-soft:rgba(208,185,138,.14);
+    --choler:#e89b88;--choler-soft:rgba(232,155,136,.14);
+    --sang:#e0bb5e;--sang-soft:rgba(224,187,94,.14);
+    --phlegm:#93b6da;--phlegm-soft:rgba(147,182,218,.14);
+    --melan:#9ec4a8;--melan-soft:rgba(158,196,168,.14);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--font-body);background:var(--bg);color:var(--ink);font-size:16.5px;line-height:1.76;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background-image:radial-gradient(circle at 50% -12%, var(--bronze-soft), transparent 58%)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px;position:relative;z-index:1}
+
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--choler),var(--sang),var(--phlegm));z-index:60;transition:width .1s linear}
+
+.chips{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%, transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);margin-bottom:6px}
+.chips__in{display:flex;gap:8px;overflow-x:auto;padding:10px 22px;max-width:1080px;margin:0 auto;scrollbar-width:none}
+.chips__in::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);text-decoration:none;border:1px solid var(--line-strong);border-radius:999px;padding:6px 13px;transition:.2s;white-space:nowrap}
+.chip:hover{color:var(--bronze);border-color:var(--bronze);background:var(--bronze-soft)}
+
+.hero{padding:56px 0 8px}
+.kicker{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--bronze);margin-bottom:16px}
+h1{font-family:var(--font-display);font-weight:600;font-size:clamp(34px,5.8vw,58px);line-height:1.1;letter-spacing:-.01em;margin:0 0 18px}
+h1 em{font-style:italic;font-weight:400;color:var(--choler)}
+.lede{font-size:clamp(17px,1.6vw,19.5px);color:var(--ink-soft);max-width:60ch;margin:0 0 8px}
+.hero__meta{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 4px}
+.pill{font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;border-radius:6px;padding:5px 10px;background:var(--phlegm-soft);color:var(--phlegm)}
+
+.scene{margin:26px 0 8px;border:1px solid var(--line-strong);border-radius:16px;overflow:hidden;background:linear-gradient(180deg,#fbf3ea 0%,#f5efe6 55%,#f0ece4 100%);position:relative;box-shadow:0 18px 40px -28px rgba(36,33,29,.5)}
+@media (prefers-color-scheme: dark){.scene{background:linear-gradient(180deg,#231d17 0%,#221d18 55%,#211e19 100%)}}
+.scene svg{display:block;width:100%;height:auto}
+.scene__cap{position:absolute;left:16px;bottom:12px;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-dim);background:color-mix(in srgb,var(--bg) 70%,transparent);padding:4px 9px;border-radius:5px}
+
+.story{padding:46px 0 10px}
+.story__head{font-family:var(--font-mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--choler);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.story__head::before{content:'';width:8px;height:8px;border-radius:50%;background:currentColor}
+h2{font-family:var(--font-display);font-weight:600;font-size:clamp(25px,3.4vw,36px);line-height:1.2;margin:0 0 12px}
+h3{font-family:var(--font-display);font-weight:600;font-size:21px;margin:0 0 6px;line-height:1.3}
+
+.scene-card{display:grid;grid-template-columns:64px 1fr;gap:18px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:14px 0;position:relative;box-shadow:0 1px 2px rgba(36,33,29,.05)}
+.scene-card__num{font-family:var(--font-mono);font-size:12px;font-weight:600;color:var(--bronze);border:1px solid var(--line-strong);border-radius:10px;height:52px;display:flex;align-items:center;justify-content:center;background:var(--bronze-soft)}
+.scene-card p{margin:6px 0 0;color:var(--ink-soft);font-size:15.5px}
+.scene-card p:first-of-type{margin-top:0}
+.scene-card .term{color:var(--bronze);font-weight:600}
+@media (max-width:640px){.scene-card{grid-template-columns:1fr;gap:10px}.scene-card__num{width:52px}}
+
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(258px,1fr))}
+.grid>*{min-width:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px;transition:transform .25s ease,box-shadow .25s ease}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 26px -18px rgba(36,33,29,.5)}
+.card--bronze{border-left:3px solid var(--bronze)}
+.card--choler{border-left:3px solid var(--choler)}
+.card--sang{border-left:3px solid var(--sang)}
+.card--phlegm{border-left:3px solid var(--phlegm)}
+.card--melan{border-left:3px solid var(--melan)}
+.label{font-family:var(--font-mono);font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-dim);display:flex;align-items:center;gap:7px;margin-bottom:8px}
+.label::before{content:'';width:7px;height:7px;border-radius:50%;background:currentColor}
+.card--bronze .label{color:var(--bronze)}
+.card--choler .label{color:var(--choler)}
+.card--sang .label{color:var(--sang)}
+.card--phlegm .label{color:var(--phlegm)}
+.card--melan .label{color:var(--melan)}
+.card ul{margin:8px 0 0;padding-left:1.15em}
+.card li{margin:4px 0;color:var(--ink-soft);font-size:15px}
+.card li::marker{color:var(--ink-dim)}
+
+section{padding:44px 0}
+.section-head{margin-bottom:22px}
+.section-head p{color:var(--ink-soft);max-width:62ch;margin:8px 0 0}
+
+.table-wrap{border:1px solid var(--line-strong);border-radius:14px;overflow:hidden;background:var(--surface)}
+.table-scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+thead{position:sticky;top:0;z-index:2}
+th{background:var(--surface-2);font-family:var(--font-mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-dim);text-align:left;padding:12px 16px;border-bottom:2px solid var(--line-strong);white-space:nowrap}
+td{padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink-soft)}
+tbody tr:nth-child(even){background:var(--bronze-soft)}
+tbody tr:hover{background:var(--sang-soft)}
+tbody tr:last-child td{border-bottom:none}
+td strong{color:var(--ink);font-weight:600}
+
+.tl{position:relative;padding-left:26px;margin-top:8px}
+.tl::before{content:'';position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:linear-gradient(180deg,var(--choler),var(--sang),var(--melan))}
+.tl__item{position:relative;padding:0 0 20px 8px}
+.tl__item::before{content:'';position:absolute;left:-24px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2.5px solid var(--choler)}
+.tl__item:nth-child(2)::before{border-color:var(--sang)}
+.tl__item:nth-child(3)::before{border-color:var(--melan)}
+.tl__item:nth-child(4)::before{border-color:var(--phlegm)}
+.tl__when{font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-dim);display:block;margin-bottom:2px}
+
+.pullquote{margin:34px 0;padding:6px 0 6px 22px;border-left:3px solid var(--bronze)}
+.pullquote p{font-family:var(--font-display);font-style:italic;font-size:clamp(20px,2.3vw,25px);line-height:1.4;margin:0;color:var(--ink)}
+.pullquote cite{display:block;margin-top:8px;font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-dim);font-style:normal}
+
+.callout{padding:16px 20px;border-radius:12px;border-left:4px solid var(--sang);background:var(--sang-soft);margin:22px 0}
+.callout__t{font-weight:700;color:var(--sang);margin-bottom:6px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.callout p{margin:0;color:var(--ink-soft);font-size:15px}
+
+.quiz{background:var(--surface);border:1px solid var(--line-strong);border-radius:14px;overflow:hidden}
+.quiz details{border-bottom:1px solid var(--line)}
+.quiz details:last-child{border-bottom:none}
+.quiz summary{cursor:pointer;list-style:none;padding:14px 20px;display:flex;gap:12px;align-items:flex-start;font-weight:500;transition:background .15s}
+.quiz summary::-webkit-details-marker{display:none}
+.quiz summary:hover{background:var(--surface-2)}
+.quiz summary::before{content:'?';font-family:var(--font-mono);font-size:11px;color:var(--bronze);border:1px solid var(--bronze);border-radius:50%;width:20px;height:20px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.quiz details[open] summary::before{content:'✓';background:var(--bronze);color:#fff;border-color:var(--bronze)}
+.quiz .ans{padding:0 20px 16px 52px;color:var(--ink-soft);font-size:15px}
+
+footer{padding:50px 0 70px;border-top:1px solid var(--line);margin-top:30px;color:var(--ink-dim);font-size:14px}
+footer p{margin:6px 0}
+
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.2,.7,.3,1),transform .7s cubic-bezier(.2,.7,.3,1)}
+.rv.in{opacity:1;transform:none}
+.rv-d1{transition-delay:.07s}.rv-d2{transition-delay:.14s}.rv-d3{transition-delay:.21s}.rv-d4{transition-delay:.28s}
+
+@keyframes rise{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+@keyframes sway{0%,100%{transform:rotate(-2.2deg)}50%{transform:rotate(2.2deg)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes tip{0%,55%,100%{transform:rotate(0)}70%{transform:rotate(64deg)}}
+@keyframes drop{0%,60%{opacity:0;transform:translateY(0)}72%{opacity:.9}100%{opacity:0;transform:translateY(26px)}}
+.mask{animation:sway 6s ease-in-out infinite;transform-origin:top center}
+.mask2{animation:sway 6s ease-in-out infinite 1.2s;transform-origin:top center}
+.mask3{animation:sway 6s ease-in-out infinite 2.4s;transform-origin:top center}
+.mask4{animation:sway 6s ease-in-out infinite 3.6s;transform-origin:top center}
+.fig{animation:bob 3.4s ease-in-out infinite}
+.fig2{animation:bob 3.4s ease-in-out infinite .7s}
+.glass{animation:tip 7s ease-in-out infinite;transform-origin:right bottom}
+.drip{animation:drop 7s ease-in-out infinite}
+.bldg{animation:rise 1.2s .25s cubic-bezier(.2,.7,.3,1) both}
+.ground{animation:rise 1.4s .1s cubic-bezier(.2,.7,.3,1) both}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .rv{opacity:1;transform:none}
+}
+@media (max-width:768px){section{padding:32px 0}.hero{padding:34px 0 4px}}
+</style>
+</head>
+<body>
+<div class="progress" id="prog"></div>
+
+<nav class="chips">
+  <div class="chips__in">
+    <a class="chip" href="#story">The Story</a>
+    <a class="chip" href="#meaning">Meaning</a>
+    <a class="chip" href="#determinants">Determinants</a>
+    <a class="chip" href="#types">Types</a>
+    <a class="chip" href="#theories">Theories</a>
+    <a class="chip" href="#assessment">Assessment</a>
+    <a class="chip" href="#exam">Exam Kit</a>
+    <a class="chip" href="#quiz">Self-Test</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <header class="hero">
+    <div class="kicker">Class 12 Pedagogy · Chapter 25</div>
+    <h1>Personality<br><em>— four children, one spilled glass</em></h1>
+    <p class="lede">A glass of water falls at a birthday party. One child laughs, one cries, one fetches a cloth, one goes quiet in the corner. Same event, four answers — and that difference is what this chapter tries to name.</p>
+    <div class="hero__meta">
+      <span class="pill">Allport</span>
+      <span class="pill">Cattell 16PF</span>
+      <span class="pill">Eysenck</span>
+    </div>
+
+    <div class="scene">
+      <svg viewBox="0 0 900 320" role="img" aria-label="Four masks hanging on a wall above four children, with a tipped glass spilling water">
+        <defs>
+          <linearGradient id="sky25" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#fcf4ec"/><stop offset="100%" stop-color="#f5efe7"/>
+          </linearGradient>
+        </defs>
+
+        <rect width="900" height="320" fill="url(#sky25)"/>
+
+        <!-- wall line -->
+        <path d="M0 196 h900" stroke="#ddd2c4" stroke-width="3"/>
+
+        <!-- four masks -->
+        <g class="mask" style="transform-origin:150px 60px">
+          <path d="M120 60 q30 -18 60 0 q4 40 -30 56 q-34 -16 -30 -56 z" fill="#a8402e" opacity=".85"/>
+          <circle cx="138" cy="82" r="3.4" fill="#fff8f0"/>
+          <circle cx="162" cy="82" r="3.4" fill="#fff8f0"/>
+          <path d="M140 100 q10 8 20 0" stroke="#fff8f0" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+        </g>
+        <g class="mask2" style="transform-origin:330px 60px">
+          <path d="M300 60 q30 -18 60 0 q4 40 -30 56 q-34 -16 -30 -56 z" fill="#b8860b" opacity=".85"/>
+          <circle cx="318" cy="82" r="3.4" fill="#fff8f0"/>
+          <circle cx="342" cy="82" r="3.4" fill="#fff8f0"/>
+          <path d="M320 98 q10 12 20 0" stroke="#fff8f0" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+        </g>
+        <g class="mask3" style="transform-origin:510px 60px">
+          <path d="M480 60 q30 -18 60 0 q4 40 -30 56 q-34 -16 -30 -56 z" fill="#33608a" opacity=".85"/>
+          <circle cx="498" cy="82" r="3.4" fill="#fff8f0"/>
+          <circle cx="522" cy="82" r="3.4" fill="#fff8f0"/>
+          <path d="M500 102 h20" stroke="#fff8f0" stroke-width="2.6" stroke-linecap="round"/>
+        </g>
+        <g class="mask4" style="transform-origin:690px 60px">
+          <path d="M660 60 q30 -18 60 0 q4 40 -30 56 q-34 -16 -30 -56 z" fill="#4a6b52" opacity=".85"/>
+          <circle cx="678" cy="82" r="3.4" fill="#fff8f0"/>
+          <circle cx="702" cy="82" r="3.4" fill="#fff8f0"/>
+          <path d="M680 104 q10 -8 20 0" stroke="#fff8f0" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+        </g>
+
+        <!-- table -->
+        <g class="bldg">
+          <rect x="300" y="232" width="300" height="9" rx="3" fill="#a8834e"/>
+          <rect x="316" y="241" width="8" height="34" fill="#8a6a3a"/>
+          <rect x="576" y="241" width="8" height="34" fill="#8a6a3a"/>
+        </g>
+
+        <!-- glass -->
+        <g class="glass" style="transform-origin:400px 232px">
+          <path d="M378 204 h34 l-4 28 h-26 z" fill="#d6ecf2" opacity=".9" stroke="#8aa8b4" stroke-width="1.6"/>
+          <path d="M382 216 h26" stroke="#8aa8b4" stroke-width="1.4"/>
+        </g>
+        <circle class="drip" cx="420" cy="228" r="3.4" fill="#8aa8b4" opacity="0"/>
+
+        <!-- four children -->
+        <g class="fig" style="transform-origin:150px 286px">
+          <circle cx="150" cy="248" r="10" fill="#8a5f3c"/>
+          <path d="M150 258 q-14 9 -16 28 l32 0 q-2 -19 -16 -28 z" fill="#a8402e"/>
+        </g>
+        <g class="fig2" style="transform-origin:330px 286px">
+          <circle cx="330" cy="248" r="10" fill="#8a5f3c"/>
+          <path d="M330 258 q-14 9 -16 28 l32 0 q-2 -19 -16 -28 z" fill="#b8860b"/>
+        </g>
+        <g class="fig" style="transform-origin:510px 286px">
+          <circle cx="510" cy="248" r="10" fill="#8a5f3c"/>
+          <path d="M510 258 q-14 9 -16 28 l32 0 q-2 -19 -16 -28 z" fill="#33608a"/>
+        </g>
+        <g class="fig2" style="transform-origin:690px 286px">
+          <circle cx="690" cy="248" r="10" fill="#8a5f3c"/>
+          <path d="M690 258 q-14 9 -16 28 l32 0 q-2 -19 -16 -28 z" fill="#4a6b52"/>
+        </g>
+
+        <rect x="0" y="286" width="900" height="34" fill="#e6dccb"/>
+      </svg>
+      <span class="scene__cap">Same event · four responses · one personality each</span>
+    </div>
+  </header>
+
+  <section id="story">
+    <div class="section-head rv">
+      <div class="story__head">The story</div>
+      <h2>Six scenes from one party</h2>
+      <p>Every theory in this chapter is an attempt to explain the four different reactions in that room.</p>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">01</div>
+      <div>
+        <h3>The glass falls</h3>
+        <p>Water spreads across the table. Four children of the same age, in the same house, at the same moment, do four different things — and none of them decided to do it.</p>
+        <p><strong>Why it matters:</strong> <span class="term">Personality</span> is the relatively stable pattern of behaviour that makes each child recognisably himself across situations.</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">02</div>
+      <div>
+        <h3>The oldest answer</h3>
+        <p>Hippocrates would have said the four children differ in their <em>humours</em> — blood, yellow bile, black bile and phlegm. Choleric, sanguine, melancholic, phlegmatic. The biology is wrong; the observation that people come in recognisable kinds is not.</p>
+        <p><strong>Why it matters:</strong> the four temperaments are still the easiest vocabulary for describing a classroom.</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">03</div>
+      <div>
+        <h3>Freud's answer</h3>
+        <p>One child laughs because the <em>id</em> wants the pleasure of the moment; one goes quiet because the <em>superego</em> says he has done something wrong; the one who fetches a cloth has an <em>ego</em> that can negotiate between the two.</p>
+        <p><strong>Why it matters:</strong> Freud's contribution is not the three parts but the claim that most of this is <span class="term">unconscious</span>.</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">04</div>
+      <div>
+        <h3>The trait answer</h3>
+        <p>Allport counted the traits a person actually shows; Cattell reduced them by factor analysis to sixteen; Eysenck reduced them further to three dimensions — extraversion, neuroticism and psychoticism.</p>
+        <p><strong>Why it matters:</strong> traits are the modern working language: shy, outgoing, anxious, agreeable — each is a <span class="term">dimension</span>, not a category.</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">05</div>
+      <div>
+        <h3>The humanistic answer</h3>
+        <p>Rogers would ask a different question: not "what type is this child?" but "does this child's idea of himself match what he actually is?" A child who believes he is worthless behaves defensively whatever his traits.</p>
+        <p><strong>Why it matters:</strong> the <span class="term">self-concept</span> explains why the same trait looks different in two children.</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">06</div>
+      <div>
+        <h3>The teacher's answer</h3>
+        <p>She cannot change temperament and should not try. What she can change is the <em>fit</em> — the quiet child given a small group, the aggressive child given responsibility, the anxious child given a predictable routine.</p>
+        <p><strong>Why it matters:</strong> personality is not a verdict; it is a set of conditions a teacher can work with.</p>
+      </div>
+    </div>
+
+    <div class="pullquote rv">
+      <p>“Personality is the dynamic organisation within the individual of those psychophysical systems that determine his characteristic behaviour and thought.”</p>
+      <cite>Gordon Allport</cite>
+    </div>
+  </section>
+
+  <section id="meaning">
+    <div class="section-head rv">
+      <div class="story__head">Concept 1</div>
+      <h2>Meaning and nature</h2>
+      <p>Four characteristics that separate personality from mood or habit.</p>
+    </div>
+    <div class="grid">
+      <div class="card card--bronze rv">
+        <div class="label">Definition</div>
+        <h3>What it is</h3>
+        <p>The dynamic organisation within the individual of those psychophysical systems that determine his characteristic behaviour and thought (Allport) — the stable pattern that makes a person recognisably himself.</p>
+      </div>
+      <div class="card card--phlegm rv rv-d1">
+        <div class="label">Nature</div>
+        <h3>Four features</h3>
+        <ul>
+          <li><strong>Unique</strong> — no two are identical</li>
+          <li><strong>Stable</strong> — but not fixed</li>
+          <li><strong>Dynamic</strong> — it organises behaviour</li>
+          <li><strong>Whole</strong> — more than the sum of traits</li>
+        </ul>
+      </div>
+      <div class="card card--melan rv rv-d2">
+        <div class="label">Not this</div>
+        <h3>What it is not</h3>
+        <ul>
+          <li>Not character — that is the moral evaluation</li>
+          <li>Not temperament — that is the inborn base</li>
+          <li>Not mood — that changes by the hour</li>
+          <li>Not a single trait</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="determinants">
+    <div class="section-head rv">
+      <div class="story__head">Concept 2</div>
+      <h2>Determinants of personality</h2>
+      <p>Five factors — and the one a school controls most directly.</p>
+    </div>
+    <div class="table-wrap rv">
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Determinant</th><th>How it works</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Heredity</strong></td><td>Provides the biological base — temperament, energy level, reactivity</td></tr>
+            <tr><td><strong>Environment</strong></td><td>Family, neighbourhood, culture and school shape which tendencies are expressed</td></tr>
+            <tr><td><strong>Family</strong></td><td>Parenting style — authoritative, authoritarian, permissive, neglectful — has measurable effects</td></tr>
+            <tr><td><strong>School and peers</strong></td><td>Teacher behaviour, classroom climate and the peer group are the strongest influences outside home</td></tr>
+            <tr><td><strong>Situations</strong></td><td>The same person behaves differently at a funeral and a wedding — behaviour is person × situation</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="callout rv">
+      <div class="callout__t">The sentence that earns marks</div>
+      <p>"Personality is the product of <strong>heredity and environment interacting</strong>: heredity sets the limits, environment decides where within those limits the person develops."</p>
+    </div>
+  </section>
+
+  <section id="types">
+    <div class="section-head rv">
+      <div class="story__head">Concept 3</div>
+      <h2>Type approaches</h2>
+      <p>Four classifications. The first two are the ones asked.</p>
+    </div>
+    <div class="table-wrap rv">
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Approach</th><th>Classification</th><th>Note</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Hippocrates / Galen</strong></td><td>Choleric, sanguine, melancholic, phlegmatic</td><td>Based on four humours; the vocabulary survives</td></tr>
+            <tr><td><strong>Kretschmer</strong></td><td>Pyknic, leptosomatic, athletic, dysplastic</td><td>Body build linked to temperament — weak evidence</td></tr>
+            <tr><td><strong>Sheldon</strong></td><td>Endomorph, mesomorph, ectomorph</td><td>Body type linked to personality — also weak</td></tr>
+            <tr><td><strong>Jung</strong></td><td>Introvert and extravert</td><td>The basis of Eysenck's dimension and of the MBTI</td></tr>
+            <tr><td><strong>Friedman</strong></td><td>Type A and Type B</td><td>Type A: competitive, hurried, hostile — higher cardiac risk</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="callout rv">
+      <div class="callout__t">The limitation to state</div>
+      <p>Type approaches are <strong>convenient and unfair</strong>: they put a whole person into one box and ignore the fact that most people are a mixture. Modern psychology therefore uses <em>traits</em> — dimensions along which everyone has a position.</p>
+    </div>
+  </section>
+
+  <section id="theories">
+    <div class="section-head rv">
+      <div class="story__head">Concept 4</div>
+      <h2>Theories of personality</h2>
+      <p>Five families. Know one key term for each.</p>
+    </div>
+    <div class="grid">
+      <div class="card card--choler rv"><div class="label">Psychoanalytic</div><h3>Freud</h3><ul><li>Id — pleasure principle</li><li>Ego — reality principle</li><li>Superego — conscience</li><li>Psychosexual stages: oral, anal, phallic, latency, genital</li><li>Defence mechanisms: repression, projection, rationalisation</li></ul></div>
+      <div class="card card--bronze rv rv-d1"><div class="label">Trait</div><h3>Allport · Cattell · Eysenck</h3><ul><li>Allport — cardinal, central and secondary traits</li><li>Cattell — 16 personality factors (16PF)</li><li>Eysenck — extraversion, neuroticism, psychoticism</li></ul></div>
+      <div class="card card--sang rv rv-d2"><div class="label">Humanistic</div><h3>Rogers · Maslow</h3><ul><li>Self-concept and the real versus ideal self</li><li>Unconditional positive regard</li><li>Self-actualisation as the goal</li></ul></div>
+      <div class="card card--phlegm rv rv-d3"><div class="label">Social learning</div><h3>Bandura</h3><ul><li>Behaviour is learnt by observation</li><li>Reciprocal determinism: person ↔ behaviour ↔ environment</li><li>Self-efficacy</li></ul></div>
+      <div class="card card--melan rv rv-d4"><div class="label">Biological</div><h3>Eysenck's physiology</h3><ul><li>Extraversion linked to cortical arousal</li><li>Neuroticism linked to autonomic reactivity</li><li>Heritability of temperament</li></ul></div>
+    </div>
+  </section>
+
+  <section id="assessment">
+    <div class="section-head rv">
+      <div class="story__head">Concept 5</div>
+      <h2>Assessment of personality</h2>
+      <p>Four methods — and the caution that belongs with each.</p>
+    </div>
+    <div class="table-wrap rv">
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Method</th><th>How it works</th><th>Limitation</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Interview</strong></td><td>Structured or unstructured conversation</td><td>Time-consuming; interviewer bias</td></tr>
+            <tr><td><strong>Rating scale</strong></td><td>An observer rates the child on set traits</td><td>Halo effect; rater subjectivity</td></tr>
+            <tr><td><strong>Questionnaire / inventory</strong></td><td>Self-report — MMPI, 16PF, Eysenck's EPI</td><td>Can be faked; depends on self-knowledge</td></tr>
+            <tr><td><strong>Projective test</strong></td><td>Ambiguous material — Rorschach inkblots, TAT, word association, sentence completion</td><td>Low reliability; needs trained scoring</td></tr>
+            <tr><td><strong>Observation</strong></td><td>Behaviour recorded in natural settings</td><td>Slow; observer presence changes behaviour</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="callout rv">
+      <div class="callout__t">The balanced sentence</div>
+      <p>"Personality assessment is useful for understanding a child and for counselling, but no single method is sufficient — interviews and rating scales are open to bias, inventories can be faked and projective tests are hard to score — so a teacher should use it to <strong>understand, never to label</strong>."</p>
+    </div>
+  </section>
+
+  <section id="exam">
+    <div class="section-head rv">
+      <div class="story__head">Exam kit</div>
+      <h2>Six things to carry into the hall</h2>
+    </div>
+    <div class="grid">
+      <div class="card card--bronze rv"><div class="label">Definition</div><h3>Dynamic organisation of psychophysical systems</h3><p>Allport's definition scores.</p></div>
+      <div class="card card--choler rv rv-d1"><div class="label">Determinants</div><h3>Heredity · Environment · Family · School · Situation</h3><p>Five, in that order.</p></div>
+      <div class="card card--sang rv rv-d2"><div class="label">Types</div><h3>Choleric · Sanguine · Melancholic · Phlegmatic</h3><p>Plus introvert/extravert.</p></div>
+      <div class="card card--phlegm rv rv-d3"><div class="label">Theories</div><h3>Freud · Allport · Cattell · Eysenck · Rogers</h3><p>Id-ego-superego, traits, 16PF, three dimensions, self-concept.</p></div>
+      <div class="card card--melan rv rv-d4"><div class="label">Tests</div><h3>MMPI · 16PF · Rorschach · TAT</h3><p>Two inventories, two projective.</p></div>
+      <div class="card card--bronze rv rv-d4"><div class="label">Structure</div><h3>Def → 5 points → Example → Conclusion</h3><p>Definition, headed points, one concrete example, one-line close.</p></div>
+    </div>
+
+    <div class="tl rv" style="margin-top:26px">
+      <div class="tl__item"><span class="tl__when">400 BCE – 1900</span><h3>The four humours</h3><p>Hippocrates and Galen give the oldest personality classification.</p></div>
+      <div class="tl__item"><span class="tl__when">1900–1939</span><h3>Psychoanalysis and traits</h3><p>Freud's structural model; Jung's introversion–extraversion; Allport begins trait psychology.</p></div>
+      <div class="tl__item"><span class="tl__when">1946–1965</span><h3>Factor analysis</h3><p>Cattell's 16PF; Eysenck's dimensions; Sheldon's body types.</p></div>
+      <div class="tl__item"><span class="tl__when">1961–1990s</span><h3>Humanistic and social</h3><p>Rogers' self-concept; Bandura's social learning; the Big Five emerges as the working consensus.</p></div>
+    </div>
+  </section>
+
+  <section id="quiz">
+    <div class="section-head rv">
+      <div class="story__head">Self-test</div>
+      <h2>Ten questions, ten answers</h2>
+      <p>Answer first, then tap to check. Eight or more and the chapter is yours.</p>
+    </div>
+    <div class="quiz rv">
+      <details><summary>Define personality.</summary><div class="ans">The dynamic organisation within the individual of those psychophysical systems that determine his characteristic behaviour and thought (Allport) — the relatively stable pattern that makes a person recognisably himself across situations.</div></details>
+      <details><summary>Distinguish personality, character and temperament.</summary><div class="ans">Personality is the whole organised pattern of behaviour; character is the moral evaluation of that behaviour; temperament is the inborn, biological base of emotional reactivity on which personality is built.</div></details>
+      <details><summary>Name the four determinants of personality.</summary><div class="ans">Heredity, environment, family and the school and peer group — with the particular situation also influencing how behaviour is expressed at any moment.</div></details>
+      <details><summary>Name the four temperaments and their source.</summary><div class="ans">Choleric, sanguine, melancholic and phlegmatic — from Hippocrates and Galen, who explained them by the balance of four bodily humours.</div></details>
+      <details><summary>Explain Freud's three parts of personality.</summary><div class="ans">The id works on the pleasure principle and seeks immediate satisfaction; the ego works on the reality principle and negotiates between the id and the world; the superego is the internalised conscience and moral ideal.</div></details>
+      <details><summary>What did Allport contribute?</summary><div class="ans">He defined personality and organised traits into cardinal traits (which dominate a life), central traits (the few that describe a person) and secondary traits (which appear only in particular situations).</div></details>
+      <details><summary>What is Cattell's contribution?</summary><div class="ans">Using factor analysis, he reduced the many surface traits to sixteen underlying source traits and built the 16PF questionnaire to measure them.</div></details>
+      <details><summary>Name Eysenck's three dimensions.</summary><div class="ans">Extraversion–introversion, neuroticism–stability and psychoticism–superego strength.</div></details>
+      <details><summary>What is Rogers' contribution to personality?</summary><div class="ans">The self-concept — the person's view of himself — and the idea that psychological health depends on congruence between the real self and the ideal self, which grows in an atmosphere of unconditional positive regard.</div></details>
+      <details><summary>Name four methods of assessing personality.</summary><div class="ans">The interview, the rating scale, the self-report questionnaire or inventory, projective tests and direct observation — any four of these.</div></details>
+    </div>
+  </section>
+
+  <footer>
+    <p><strong>Class 12 Pedagogy · Chapter 25 — Personality.</strong> Animated study notes.</p>
+    <p>Companion to the solved question bank for this chapter. Every fact here also appears, with Hindi translation, in the question bank PDF.</p>
+  </footer>
+</div>
+
+<script>
+const prog = document.getElementById('prog');
+addEventListener('scroll', () => {
+  const h = document.documentElement;
+  prog.style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%';
+}, {passive:true});
+
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  });
+}, {threshold: 0.12, rootMargin: '0px 0px -8% 0px'});
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+</script>
+</body>
+</html>

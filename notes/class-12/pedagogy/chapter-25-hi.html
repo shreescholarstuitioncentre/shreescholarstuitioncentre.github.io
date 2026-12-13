@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>अध्याय 25 — व्यक्तित्व · एनिमेटेड नोट्स</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:ital@0;1&family=Mukta:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --font-display:'Tiro Devanagari Hindi',Georgia,serif;
+  --font-body:'Mukta','Noto Sans Devanagari',system-ui,sans-serif;
+  --font-mono:'IBM Plex Mono','SF Mono',monospace;
+
+  --bg:#f6f4f0;
+  --surface:#fffdfa;
+  --surface-2:#eee9e1;
+  --ink:#24211d;
+  --ink-soft:#57504a;
+  --ink-dim:#948c83;
+  --line:rgba(36,33,29,.13);
+  --line-strong:rgba(36,33,29,.24);
+
+  --bronze:#6b5b3e;
+  --bronze-soft:rgba(107,91,62,.11);
+  --choler:#a8402e;
+  --choler-soft:rgba(168,64,46,.10);
+  --sang:#b8860b;
+  --sang-soft:rgba(184,134,11,.12);
+  --phlegm:#33608a;
+  --phlegm-soft:rgba(51,96,138,.10);
+  --melan:#4a6b52;
+  --melan-soft:rgba(74,107,82,.10);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#14120f;--surface:#1c1a16;--surface-2:#24211c;
+    --ink:#f2ece1;--ink-soft:#c0b7ab;--ink-dim:#8b8277;
+    --line:rgba(242,236,225,.12);--line-strong:rgba(242,236,225,.22);
+    --bronze:#d0b98a;--bronze-soft:rgba(208,185,138,.14);
+    --choler:#e89b88;--choler-soft:rgba(232,155,136,.14);
+    --sang:#e0bb5e;--sang-soft:rgba(224,187,94,.14);
+    --phlegm:#93b6da;--phlegm-soft:rgba(147,182,218,.14);
+    --melan:#9ec4a8;--melan-soft:rgba(158,196,168,.14);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--font-body);background:var(--bg);color:var(--ink);font-size:17px;line-height:1.85;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background-image:radial-gradient(circle at 50% -12%, var(--bronze-soft), transparent 58%)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px;position:relative;z-index:1}
+
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--choler),var(--sang),var(--phlegm));z-index:60;transition:width .1s linear}
+
+.chips{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%, transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);margin-bottom:6px}
+.chips__in{display:flex;gap:8px;overflow-x:auto;padding:10px 22px;max-width:1080px;margin:0 auto;scrollbar-width:none}
+.chips__in::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;font-family:var(--font-body);font-weight:500;font-size:13px;color:var(--ink-soft);text-decoration:none;border:1px solid var(--line-strong);border-radius:999px;padding:5px 14px;transition:.2s;white-space:nowrap}
+.chip:hover{color:var(--bronze);border-color:var(--bronze);background:var(--bronze-soft)}
+
+.hero{padding:56px 0 8px}
+.kicker{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--bronze);margin-bottom:16px}
+h1{font-family:var(--font-display);font-weight:400;font-size:clamp(34px,5.6vw,56px);line-height:1.26;margin:0 0 18px}
+h1 em{font-style:italic;color:var(--choler)}
+.lede{font-size:clamp(17px,1.6vw,19.5px);color:var(--ink-soft);max-width:62ch;margin:0 0 8px}
+.hero__meta{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 4px}
+.pill{font-family:var(--font-body);font-size:12.5px;font-weight:500;border-radius:6px;padding:4px 11px;background:var(--phlegm-soft);color:var(--phlegm)}
+
+.scene{margin:26px 0 8px;border:1px solid var(--line-strong);border-radius:16px;overflow:hidden;background:linear-gradient(180deg,#fbf3ea 0%,#f5efe6 55%,#f0ece4 100%);position:relative;box-shadow:0 18px 40px -28px rgba(36,33,29,.5)}
+@media (prefers-color-scheme: dark){.scene{background:linear-gradient(180deg,#231d17 0%,#221d18 55%,#211e19 100%)}}
+.scene svg{display:block;width:100%;height:auto}
+.scene__cap{position:absolute;left:16px;bottom:12px;font-family:var(--font-body);font-size:12px;color:var(--ink-dim);background:color-mix(in srgb,var(--bg) 70%,transparent);padding:3px 10px;border-radius:5px}
+
+.story{padding:46px 0 10px}
+.story__head{font-family:var(--font-body);font-weight:600;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--choler);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.story__head::before{content:'';width:8px;height:8px;border-radius:50%;background:currentColor}
+h2{font-family:var(--font-display);font-weight:400;font-size:clamp(25px,3.4vw,36px);line-height:1.3;margin:0 0 10px}
+h3{font-family:var(--font-display);font-weight:400;font-size:21px;margin:0 0 4px;line-height:1.42}
+
+.scene-card{display:grid;grid-template-columns:64px 1fr;gap:18px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:14px 0;position:relative;box-shadow:0 1px 2px rgba(36,33,29,.05)}
+.scene-card__num{font-family:var(--font-mono);font-size:12px;font-weight:600;color:var(--bronze);border:1px solid var(--line-strong);border-radius:10px;height:52px;display:flex;align-items:center;justify-content:center;background:var(--bronze-soft)}
+.scene-card p{margin:6px 0 0;color:var(--ink-soft);font-size:16px}
+.scene-card p:first-of-type{margin-top:0}
+.scene-card .term{color:var(--bronze);font-weight:600}
+@media (max-width:640px){.scene-card{grid-template-columns:1fr;gap:10px}.scene-card__num{width:52px}}
+
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(258px,1fr))}
+.grid>*{min-width:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px;transition:transform .25s ease,box-shadow .25s ease}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 26px -18px rgba(36,33,29,.5)}
+.card--bronze{border-left:3px solid var(--bronze)}
+.card--choler{border-left:3px solid var(--choler)}
+.card--sang{border-left:3px solid var(--sang)}
+.card--phlegm{border-left:3px solid var(--phlegm)}
+.card--melan{border-left:3px solid var(--melan)}
+.label{font-family:var(--font-body);font-weight:600;font-size:11.5px;letter-spacing:.1em;color:var(--ink-dim);display:flex;align-items:center;gap:7px;margin-bottom:6px}
+.label::before{content:'';width:7px;height:7px;border-radius:50%;background:currentColor}
+.card--bronze .label{color:var(--bronze)}
+.card--choler .label{color:var(--choler)}
+.card--sang .label{color:var(--sang)}
+.card--phlegm .label{color:var(--phlegm)}
+.card--melan .label{color:var(--melan)}
+.card ul{margin:8px 0 0;padding-left:1.2em}
+.card li{margin:4px 0;color:var(--ink-soft);font-size:15.5px}
+.card li::marker{color:var(--ink-dim)}
+
+section{padding:44px 0}
+.section-head{margin-bottom:22px}
+.section-head p{color:var(--ink-soft);max-width:62ch;margin:8px 0 0}
+
+.table-wrap{border:1px solid var(--line-strong);border-radius:14px;overflow:hidden;background:var(--surface)}
+.table-scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+thead{position:sticky;top:0;z-index:2}
+th{background:var(--surface-2);font-family:var(--font-body);font-weight:600;font-size:12px;color:var(--ink-dim);text-align:left;padding:12px 16px;border-bottom:2px solid var(--line-strong);white-space:nowrap}
+td{padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink-soft)}
+tbody tr:nth-child(even){background:var(--bronze-soft)}
+tbody tr:hover{background:var(--sang-soft)}
+tbody tr:last-child td{border-bottom:none}
+td strong{color:var(--ink);font-weight:600}
+
+.tl{position:relative;padding-left:26px;margin-top:8px}
+.tl::before{content:'';position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:linear-gradient(180deg,var(--choler),var(--sang),var(--melan))}
+.tl__item{position:relative;padding:0 0 20px 8px}
+.tl__item::before{content:'';position:absolute;left:-24px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2.5px solid var(--choler)}
+.tl__item:nth-child(2)::before{border-color:var(--sang)}
+.tl__item:nth-child(3)::before{border-color:var(--melan)}
+.tl__item:nth-child(4)::before{border-color:var(--phlegm)}
+.tl__when{font-family:var(--font-body);font-weight:600;font-size:12px;color:var(--ink-dim);display:block;margin-bottom:2px}
+
+.pullquote{margin:34px 0;padding:6px 0 6px 22px;border-left:3px solid var(--bronze)}
+.pullquote p{font-family:var(--font-display);font-size:clamp(18px,2vw,22px);line-height:1.7;margin:0;color:var(--ink)}
+.pullquote cite{display:block;margin-top:8px;font-family:var(--font-body);font-size:13px;color:var(--ink-dim);font-style:normal}
+
+.callout{padding:16px 20px;border-radius:12px;border-left:4px solid var(--sang);background:var(--sang-soft);margin:22px 0}
+.callout__t{font-weight:700;color:var(--sang);margin-bottom:6px;font-size:13px;letter-spacing:.06em}
+.callout p{margin:0;color:var(--ink-soft);font-size:15.5px}
+
+.quiz{background:var(--surface);border:1px solid var(--line-strong);border-radius:14px;overflow:hidden}
+.quiz details{border-bottom:1px solid var(--line)}
+.quiz details:last-child{border-bottom:none}
+.quiz summary{cursor:pointer;list-style:none;padding:14px 20px;display:flex;gap:12px;align-items:flex-start;font-weight:500;transition:background .15s;font-size:16px}
+.quiz summary::-webkit-details-marker{display:none}
+.quiz summary:hover{background:var(--surface-2)}
+.quiz summary::before{content:'?';font-family:var(--font-mono);font-size:12px;color:var(--bronze);border:1px solid var(--bronze);border-radius:50%;width:22px;height:22px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;margin-top:4px}
+.quiz details[open] summary::before{content:'✓';background:var(--bronze);color:#fff;border-color:var(--bronze)}
+.quiz .ans{padding:0 20px 16px 54px;color:var(--ink-soft);font-size:15.5px}
+
+footer{padding:50px 0 70px;border-top:1px solid var(--line);margin-top:30px;color:var(--ink-dim);font-size:14.5px}
+footer p{margin:6px 0}
+
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.2,.7,.3,1),transform .7s cubic-bezier(.2,.7,.3,1)}
+.rv.in{opacity:1;transform:none}
+.rv-d1{transition-delay:.07s}.rv-d2{transition-delay:.14s}.rv-d3{transition-delay:.21s}.rv-d4{transition-delay:.28s}
+
+@keyframes rise{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+@keyframes sway{0%,100%{transform:rotate(-2.2deg)}50%{transform:rotate(2.2deg)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes tip{0%,55%,100%{transform:rotate(0)}70%{transform:rotate(64deg)}}
+@keyframes drop{0%,60%{opacity:0;transform:translateY(0)}72%{opacity:.9}100%{opacity:0;transform:translateY(26px)}}
+.mask{animation:sway 6s ease-in-out infinite;transform-origin:top center}
+.mask2{animation:sway 6s ease-in-out infinite 1.2s;transform-origin:top center}
+.mask3{animation:sway 6s ease-in-out infinite 2.4s;transform-origin:top center}
+.mask4{animation:sway 6s ease-in-out infinite 3.6s;transform-origin:top center}
+.fig{animation:bob 3.4s ease-in-out infinite}
+.fig2{animation:bob 3.4s ease-in-out infinite .7s}
+.glass{animation:tip 7s ease-in-out infinite;transform-origin:right bottom}
+.drip{animation:drop 7s ease-in-out infinite}
+.bldg{animation:rise 1.2s .25s cubic-bezier(.2,.7,.3,1) both}
+.ground{animation:rise 1.4s .1s cubic-bezier(.2,.7,.3,1) both}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .rv{opacity:1;transform:none}
+}
+@media (max-width:768px){section{padding:32px 0}.hero{padding:34px 0 4px}body{font-size:16.5px}}
+</style>
+</head>
+<body>
+<div class="progress" id="prog"></div>
+
+<nav class="chips">
+  <div class="chips__in">
+    <a class="chip" href="#story">कहानी</a>
+    <a class="chip" href="#meaning">अर्थ</a>
+    <a class="chip" href="#determinants">निर्धारक</a>
+    <a class="chip" href="#types">प्रकार</a>
+    <a class="chip" href="#theories">सिद्धांत</a>
+    <a class="chip" href="#assessment">मापन</a>
+    <a class="chip" href="#exam">परीक्षा किट</a>
+    <a class="chip" href="#quiz">स्व-परीक्षण</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <header class="hero">
+    <div class="kicker">कक्षा 12 शिक्षाशास्त्र · अध्याय 25</div>
+    <h1>व्यक्तित्व<br><em>— चार बालक, एक गिरा हुआ गिलास</em></h1>
+    <p class="lede">जन्मदिन की पार्टी में पानी का गिलास गिर जाता है। एक बालक हँसता है, एक रोता है, एक कपड़ा लेने दौड़ता है, एक कोने में चुप हो जाता है। एक ही घटना, चार उत्तर — और यही अन्तर वह चीज़ है जिसे यह अध्याय नाम देना चाहता है।</p>
+    <div class="hero__meta">
+      <span class="pill">ऑलपोर्ट</span>
+      <span class="pill">कैटेल 16PF</span>
+      <span class="pill">आइज़ेंक</span>
+    </div>
+
+    <div class="scene">
+      <svg viewBox="0 0 900 320" role="img" aria-label="दीवार पर चार मुखौटे, नीचे चार बालक और गिरता हुआ गिलास">
+        <defs>
+          <linearGradient id="sky25" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#fcf4ec"/><stop offset="100%" stop-color="#f5efe7"/>
+          </linearGradient>
+        </defs>
+
+        <rect width="900" height="320" fill="url(#sky25)"/>
+
+        <path d="M0 196 h900" stroke="#ddd2c4" stroke-width="3"/>
+
+        <g class="mask" style="transform-origin:150px 60px">
+          <path d="M120 60 q30 -18 60 0 q4 40 -30 56 q-34 -16 -30 -56 z" fill="#a8402e" opacity=".85"/>
+          <circle cx="138" cy="82" r="3.4" fill="#fff8f0"/>
+          <circle cx="162" cy="82" r="3.4" fill="#fff8f0"/>
+          <path d="M140 100 q10 8 20 0" stroke="#fff8f0" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+        </g>
+        <g class="mask2" style="transform-origin:330px 60px">
+          <path d="M300 60 q30 -18 60 0 q4 40 -30 56 q-34 -16 -30 -56 z" fill="#b8860b" opacity=".85"/>
+          <circle cx="318" cy="82" r="3.4" fill="#fff8f0"/>
+          <circle cx="342" cy="82" r="3.4" fill="#fff8f0"/>
+          <path d="M320 98 q10 12 20 0" stroke="#fff8f0" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+        </g>
+        <g class="mask3" style="transform-origin:510px 60px">
+          <path d="M480 60 q30 -18 60 0 q4 40 -30 56 q-34 -16 -30 -56 z" fill="#33608a" opacity=".85"/>
+          <circle cx="498" cy="82" r="3.4" fill="#fff8f0"/>
+          <circle cx="522" cy="82" r="3.4" fill="#fff8f0"/>
+          <path d="M500 102 h20" stroke="#fff8f0" stroke-width="2.6" stroke-linecap="round"/>
+        </g>
+        <g class="mask4" style="transform-origin:690px 60px">
+          <path d="M660 60 q30 -18 60 0 q4 40 -30 56 q-34 -16 -30 -56 z" fill="#4a6b52" opacity=".85"/>
+          <circle cx="678" cy="82" r="3.4" fill="#fff8f0"/>
+          <circle cx="702" cy="82" r="3.4" fill="#fff8f0"/>
+          <path d="M680 104 q10 -8 20 0" stroke="#fff8f0" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+        </g>
+
+        <g class="bldg">
+          <rect x="300" y="232" width="300" height="9" rx="3" fill="#a8834e"/>
+          <rect x="316" y="241" width="8" height="34" fill="#8a6a3a"/>
+          <rect x="576" y="241" width="8" height="34" fill="#8a6a3a"/>
+        </g>
+
+        <g class="glass" style="transform-origin:400px 232px">
+          <path d="M378 204 h34 l-4 28 h-26 z" fill="#d6ecf2" opacity=".9" stroke="#8aa8b4" stroke-width="1.6"/>
+          <path d="M382 216 h26" stroke="#8aa8b4" stroke-width="1.4"/>
+        </g>
+        <circle class="drip" cx="420" cy="228" r="3.4" fill="#8aa8b4" opacity="0"/>
+
+        <g class="fig" style="transform-origin:150px 286px">
+          <circle cx="150" cy="248" r="10" fill="#8a5f3c"/>
+          <path d="M150 258 q-14 9 -16 28 l32 0 q-2 -19 -16 -28 z" fill="#a8402e"/>
+        </g>
+        <g class="fig2" style="transform-origin:330px 286px">
+          <circle cx="330" cy="248" r="10" fill="#8a5f3c"/>
+          <path d="M330 258 q-14 9 -16 28 l32 0 q-2 -19 -16 -28 z" fill="#b8860b"/>
+        </g>
+        <g class="fig" style="transform-origin:510px 286px">
+          <circle cx="510" cy="248" r="10" fill="#8a5f3c"/>
+          <path d="M510 258 q-14 9 -16 28 l32 0 q-2 -19 -16 -28 z" fill="#33608a"/>
+        </g>
+        <g class="fig2" style="transform-origin:690px 286px">
+          <circle cx="690" cy="248" r="10" fill="#8a5f3c"/>
+          <path d="M690 258 q-14 9 -16 28 l32 0 q-2 -19 -16 -28 z" fill="#4a6b52"/>
+        </g>
+
+        <rect x="0" y="286" width="900" height="34" fill="#e6dccb"/>
+      </svg>
+      <span class="scene__cap">एक घटना · चार प्रतिक्रियाएँ · प्रत्येक का अपना व्यक्तित्व</span>
+    </div>
+  </header>
+
+  <section id="story">
+    <div class="section-head rv">
+      <div class="story__head">कहानी</div>
+      <h2>एक पार्टी के छह दृश्य</h2>
+      <p>इस अध्याय का प्रत्येक सिद्धांत उस कमरे की चार भिन्न प्रतिक्रियाओं को समझाने का प्रयास है।</p>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">01</div>
+      <div>
+        <h3>गिलास गिरता है</h3>
+        <p>मेज़ पर पानी फैल जाता है। एक ही घर में, एक ही समय पर, समान आयु के चार बालक चार भिन्न काम करते हैं — और उनमें से किसी ने यह तय नहीं किया था।</p>
+        <p><strong>क्यों महत्वपूर्ण:</strong> <span class="term">व्यक्तित्व</span> व्यवहार का वह सापेक्षतः स्थिर प्रतिरूप है जिससे प्रत्येक बालक परिस्थितियों में भी पहचाना जाता है।</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">02</div>
+      <div>
+        <h3>सबसे पुराना उत्तर</h3>
+        <p>हिप्पोक्रेट्स कहते कि चारों बालक अपने <em>दोषों</em> में भिन्न हैं — रक्त, पित्त, कफ और श्याम पित्त। कफ-प्रधान, रक्त-प्रधान, श्याम-प्रधान, पित्त-प्रधान। जीव-विज्ञान गलत है; पर यह अवलोकन सही है कि लोग पहचानने योग्य प्रकारों में आते हैं।</p>
+        <p><strong>क्यों महत्वपूर्ण:</strong> चार स्वभाव आज भी कक्षा का वर्णन करने की सबसे सरल शब्दावली हैं।</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">03</div>
+      <div>
+        <h3>फ्रायड का उत्तर</h3>
+        <p>एक बालक इसलिए हँसता है कि <em>इदम्</em> उस क्षण का आनन्द चाहता है; एक चुप हो जाता है क्योंकि <em>पराहम्</em> कहता है कि उसने कुछ गलत किया; जो कपड़ा लाता है उसका <em>अहम्</em> दोनों के बीच समझौता कर सकता है।</p>
+        <p><strong>क्यों महत्वपूर्ण:</strong> फ्रायड का योगदान तीन भाग नहीं, बल्कि यह दावा है कि इसमें से अधिकांश <span class="term">अचेतन</span> है।</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">04</div>
+      <div>
+        <h3>विशेषक-विशेषकों का उत्तर</h3>
+        <p>ऑलपोर्ट ने उन विशेषकों को गिना जो व्यक्ति वास्तव में दिखाता है; कैटेल ने कारक-विश्लेषण से उन्हें सोलह तक घटाया; आइज़ेंक ने तीन आयामों तक — बहिर्मुखता, न्यूरोसिसिज़्म और साइकोटिसिज़्म।</p>
+        <p><strong>क्यों महत्वपूर्ण:</strong> विशेषक आधुनिक कार्य-भाषा हैं: संकोची, मिलनसार, चिन्तित, सहयोगी — प्रत्येक एक <span class="term">आयाम</span> है, श्रेणी नहीं।</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">05</div>
+      <div>
+        <h3>मानवतावादी उत्तर</h3>
+        <p>रोजर्स दूसरा प्रश्न पूछते: "यह बालक किस प्रकार का है?" नहीं, बल्कि "क्या इस बालक की अपने बारे में धारणा उसके वास्तविक रूप से मेल खाती है?" जो बालक स्वयं को निकम्मा मानता है, वह अपने गुणों से भिन्न ही रक्षात्मक व्यवहार करेगा।</p>
+        <p><strong>क्यों महत्वपूर्ण:</strong> <span class="term">आत्म-धारणा</span> बताती है कि एक ही विशेषक दो बालकों में भिन्न क्यों दिखता है।</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">06</div>
+      <div>
+        <h3>शिक्षक का उत्तर</h3>
+        <p>वे स्वभाव नहीं बदल सकतीं और बदलने का प्रयास भी नहीं करना चाहिए। जो बदल सकती हैं वह है <em>अनुकूलता</em> — चुप बालक को छोटा समूह, आक्रामक बालक को उत्तरदायित्व, चिन्तित बालक को नियमित दिनचर्या।</p>
+        <p><strong>क्यों महत्वपूर्ण:</strong> व्यक्तित्व कोई निर्णय नहीं; वह परिस्थितियों का समूह है जिनके साथ शिक्षक काम कर सकता है।</p>
+      </div>
+    </div>
+
+    <div class="pullquote rv">
+      <p>“व्यक्तित्व व्यक्ति के भीतर उन मनो-शारीरिक तन्त्रों का गतिशील संगठन है जो उसके विशिष्ट व्यवहार एवं चिन्तन का निर्धारण करते हैं।”</p>
+      <cite>गॉर्डन ऑलपोर्ट</cite>
+    </div>
+  </section>
+
+  <section id="meaning">
+    <div class="section-head rv">
+      <div class="story__head">अवधारणा 1</div>
+      <h2>अर्थ एवं प्रकृति</h2>
+      <p>चार विशेषताएँ जो व्यक्तित्व को मनोदशा अथवा आदत से अलग करती हैं।</p>
+    </div>
+    <div class="grid">
+      <div class="card card--bronze rv">
+        <div class="label">परिभाषा</div>
+        <h3>यह क्या है</h3>
+        <p>व्यक्ति के भीतर उन मनो-शारीरिक तन्त्रों का गतिशील संगठन जो उसके विशिष्ट व्यवहार एवं चिन्तन का निर्धारण करते हैं (ऑलपोर्ट) — वह स्थिर प्रतिरूप जिससे व्यक्ति पहचाना जाता है।</p>
+      </div>
+      <div class="card card--phlegm rv rv-d1">
+        <div class="label">प्रकृति</div>
+        <h3>चार लक्षण</h3>
+        <ul>
+          <li><strong>अद्वितीय</strong> — दो एक जैसे नहीं</li>
+          <li><strong>स्थिर</strong> — पर जड़ नहीं</li>
+          <li><strong>गतिशील</strong> — यह व्यवहार को संगठित करता है</li>
+          <li><strong>समग्र</strong> — विशेषकों के योग से अधिक</li>
+        </ul>
+      </div>
+      <div class="card card--melan rv rv-d2">
+        <div class="label">यह नहीं है</div>
+        <h3>क्या नहीं</h3>
+        <ul>
+          <li>चरित्र नहीं — वह नैतिक मूल्यांकन है</li>
+          <li>स्वभाव नहीं — वह जन्मजात आधार है</li>
+          <li>मनोदशा नहीं — वह घण्टे-घण्टे बदलती है</li>
+          <li>कोई एक विशेषक नहीं</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="determinants">
+    <div class="section-head rv">
+      <div class="story__head">अवधारणा 2</div>
+      <h2>व्यक्तित्व के निर्धारक</h2>
+      <p>पाँच कारक — और वह एक जिसे विद्यालय सबसे सीधे नियन्त्रित करता है।</p>
+    </div>
+    <div class="table-wrap rv">
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>निर्धारक</th><th>यह कैसे काम करता है</th></tr></thead>
+          <tbody>
+            <tr><td><strong>वंशानुक्रम</strong></td><td>जैविक आधार देता है — स्वभाव, ऊर्जा-स्तर, प्रतिक्रियाशीलता</td></tr>
+            <tr><td><strong>वातावरण</strong></td><td>परिवार, पड़ोस, संस्कृति एवं विद्यालय तय करते हैं कौन-सी प्रवृत्तियाँ व्यक्त होंगी</td></tr>
+            <tr><td><strong>परिवार</strong></td><td>पालन-शैली — लोकतान्त्रिक, सत्तावादी, स्वच्छन्द, उपेक्षक — के मापनीय प्रभाव हैं</td></tr>
+            <tr><td><strong>विद्यालय एवं साथी</strong></td><td>शिक्षक का व्यवहार, कक्षा-वातावरण तथा साथी-समूह घर के बाहर सबसे प्रबल प्रभाव</td></tr>
+            <tr><td><strong>परिस्थितियाँ</strong></td><td>वही व्यक्ति शोक-सभा और विवाह में भिन्न व्यवहार करता है — व्यवहार = व्यक्ति × परिस्थिति</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="callout rv">
+      <div class="callout__t">अंक दिलाने वाला वाक्य</div>
+      <p>"व्यक्तित्व <strong>वंशानुक्रम एवं वातावरण की परस्पर क्रिया</strong> का उत्पाद है: वंशानुक्रम सीमाएँ तय करता है, वातावरण तय करता है कि उन सीमाओं के भीतर व्यक्ति कहाँ तक विकसित होगा।"</p>
+    </div>
+  </section>
+
+  <section id="types">
+    <div class="section-head rv">
+      <div class="story__head">अवधारणा 3</div>
+      <h2>प्रकार-उपागम</h2>
+      <p>चार वर्गीकरण। पहले दो सबसे अधिक पूछे जाते हैं।</p>
+    </div>
+    <div class="table-wrap rv">
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>उपागम</th><th>वर्गीकरण</th><th>टिप्पणी</th></tr></thead>
+          <tbody>
+            <tr><td><strong>हिप्पोक्रेट्स / गैलेन</strong></td><td>पित्त-प्रधान, रक्त-प्रधान, श्याम-प्रधान, कफ-प्रधान</td><td>चार दोषों पर आधारित; शब्दावली आज भी जीवित</td></tr>
+            <tr><td><strong>क्रेचमर</strong></td><td>स्थूलकाय, लम्बकाय, पेशीय, विकृतकाय</td><td>शरीर-गठन से स्वभाव जोड़ा — प्रमाण दुर्बल</td></tr>
+            <tr><td><strong>शेल्डन</strong></td><td>अन्तःस्नायविक, मध्यस्नायविक, बहिःस्नायविक</td><td>शरीर-प्रकार से व्यक्तित्व — यह भी दुर्बल</td></tr>
+            <tr><td><strong>युंग</strong></td><td>अन्तर्मुखी एवं बहिर्मुखी</td><td>आइज़ेंक के आयाम तथा MBTI का आधार</td></tr>
+            <tr><td><strong>फ्रीडमैन</strong></td><td>टाइप A एवं टाइप B</td><td>टाइप A: प्रतिस्पर्धी, शीघ्रता में, शत्रुतापूर्ण — हृदय-जोखिम अधिक</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="callout rv">
+      <div class="callout__t">जो सीमा लिखनी चाहिए</div>
+      <p>प्रकार-उपागम <strong>सुविधाजनक और अन्यायपूर्ण</strong> हैं: वे पूरे व्यक्ति को एक बक्से में रख देते हैं और यह भुला देते हैं कि अधिकांश लोग मिश्रण हैं। इसीलिए आधुनिक मनोविज्ञान <em>विशेषकों</em> का प्रयोग करता है — वे आयाम जिन पर प्रत्येक व्यक्ति की एक स्थिति होती है।</p>
+    </div>
+  </section>
+
+  <section id="theories">
+    <div class="section-head rv">
+      <div class="story__head">अवधारणा 4</div>
+      <h2>व्यक्तित्व के सिद्धांत</h2>
+      <p>पाँच परिवार। प्रत्येक के लिए एक मुख्य शब्द याद रखिए।</p>
+    </div>
+    <div class="grid">
+      <div class="card card--choler rv"><div class="label">मनोविश्लेषणात्मक</div><h3>फ्रायड</h3><ul><li>इदम् — सुख सिद्धांत</li><li>अहम् — यथार्थ सिद्धांत</li><li>पराहम् — अन्तःकरण</li><li>मनोलैंगिक चरण: मुख, गुद, लिंग, सुप्त, जननेन्द्रिय</li><li>रक्षा-युक्तियाँ: दमन, प्रक्षेपण, तर्कीकरण</li></ul></div>
+      <div class="card card--bronze rv rv-d1"><div class="label">विशेषक</div><h3>ऑलपोर्ट · कैटेल · आइज़ेंक</h3><ul><li>ऑलपोर्ट — प्रमुख, केन्द्रीय एवं गौण विशेषक</li><li>कैटेल — सोलह व्यक्तित्व कारक (16PF)</li><li>आइज़ेंक — बहिर्मुखता, न्यूरोसिसिज़्म, साइकोटिसिज़्म</li></ul></div>
+      <div class="card card--sang rv rv-d2"><div class="label">मानवतावादी</div><h3>रोजर्स · मास्लो</h3><ul><li>आत्म-धारणा तथा वास्तविक बनाम आदर्श स्व</li><li>अशर्त सकारात्मक स्वीकृति</li><li>लक्ष्य के रूप में आत्म-सिद्धि</li></ul></div>
+      <div class="card card--phlegm rv rv-d3"><div class="label">सामाजिक अधिगम</div><h3>बान्डुरा</h3><ul><li>व्यवहार अवलोकन से सीखा जाता है</li><li>पारस्परिक निर्धारण: व्यक्ति ↔ व्यवहार ↔ वातावरण</li><li>स्व-प्रभावकारिता</li></ul></div>
+      <div class="card card--melan rv rv-d4"><div class="label">जैविक</div><h3>आइज़ेंक का शरीर-विज्ञान</h3><ul><li>बहिर्मुखता वल्कुटीय उद्दीपन से जुड़ी</li><li>न्यूरोसिसिज़्म स्वायत्त प्रतिक्रियाशीलता से</li><li>स्वभाव की वंशानुगति</li></ul></div>
+    </div>
+  </section>
+
+  <section id="assessment">
+    <div class="section-head rv">
+      <div class="story__head">अवधारणा 5</div>
+      <h2>व्यक्तित्व का मापन</h2>
+      <p>चार विधियाँ — और प्रत्येक के साथ जो सावधानी आवश्यक है।</p>
+    </div>
+    <div class="table-wrap rv">
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>विधि</th><th>कैसे काम करती है</th><th>सीमा</th></tr></thead>
+          <tbody>
+            <tr><td><strong>साक्षात्कार</strong></td><td>संरचित अथवा असंरचित बातचीत</td><td>समय लेने वाला; साक्षात्कारकर्ता का पूर्वाग्रह</td></tr>
+            <tr><td><strong>निर्धारण मान</strong></td><td>अवलोकनकर्ता बालक को निश्चित विशेषकों पर अंक देता है</td><td>प्रभामण्डल प्रभाव; अंकदाता की व्यक्तिनिष्ठता</td></tr>
+            <tr><td><strong>प्रश्नावली / सूची</strong></td><td>स्व-प्रतिवेदन — MMPI, 16PF, आइज़ेंक का EPI</td><td>बनावटी उत्तर सम्भव; आत्म-ज्ञान पर निर्भर</td></tr>
+            <tr><td><strong>प्रक्षेपणात्मक परीक्षण</strong></td><td>अस्पष्ट सामग्री — रोर्शा का स्याही-धब्बा, TAT, शब्द-साहचर्य, वाक्य-पूर्ति</td><td>विश्वसनीयता कम; प्रशिक्षित अंकन आवश्यक</td></tr>
+            <tr><td><strong>अवलोकन</strong></td><td>प्राकृतिक परिस्थिति में व्यवहार दर्ज करना</td><td>धीमा; अवलोकनकर्ता की उपस्थिति व्यवहार बदल देती है</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="callout rv">
+      <div class="callout__t">सन्तुलित वाक्य</div>
+      <p>"व्यक्तित्व का मापन बालक को समझने तथा निर्देशन देने के लिए उपयोगी है, पर कोई एक विधि पर्याप्त नहीं — साक्षात्कार एवं निर्धारण मान पूर्वाग्रह से ग्रस्त हैं, सूचियों में बनावटी उत्तर सम्भव हैं और प्रक्षेपणात्मक परीक्षण कठिनाई से अंकित होते हैं — इसलिए शिक्षक इसका प्रयोग <strong>समझने के लिए करे, लेबल देने के लिए कभी नहीं</strong>।"</p>
+    </div>
+  </section>
+
+  <section id="exam">
+    <div class="section-head rv">
+      <div class="story__head">परीक्षा किट</div>
+      <h2>परीक्षा-कक्ष में छह चीज़ें</h2>
+    </div>
+    <div class="grid">
+      <div class="card card--bronze rv"><div class="label">परिभाषा</div><h3>मनो-शारीरिक तन्त्रों का गतिशील संगठन</h3><p>ऑलपोर्ट की परिभाषा अंक दिलाती है।</p></div>
+      <div class="card card--choler rv rv-d1"><div class="label">निर्धारक</div><h3>वंशानुक्रम · वातावरण · परिवार · विद्यालय · परिस्थिति</h3><p>पाँच, इसी क्रम में।</p></div>
+      <div class="card card--sang rv rv-d2"><div class="label">प्रकार</div><h3>पित्त · रक्त · श्याम · कफ</h3><p>साथ में अन्तर्मुखी/बहिर्मुखी।</p></div>
+      <div class="card card--phlegm rv rv-d3"><div class="label">सिद्धांत</div><h3>फ्रायड · ऑलपोर्ट · कैटेल · आइज़ेंक · रोजर्स</h3><p>इदम्-अहम्-पराहम्, विशेषक, 16PF, तीन आयाम, आत्म-धारणा।</p></div>
+      <div class="card card--melan rv rv-d4"><div class="label">परीक्षण</div><h3>MMPI · 16PF · रोर्शा · TAT</h3><p>दो सूचियाँ, दो प्रक्षेपणात्मक।</p></div>
+      <div class="card card--bronze rv rv-d4"><div class="label">ढाँचा</div><h3>परिभाषा → 5 बिन्दु → उदाहरण → निष्कर्ष</h3><p>परिभाषा, शीर्षकित बिन्दु, एक ठोस उदाहरण, एक पंक्ति का निष्कर्ष।</p></div>
+    </div>
+
+    <div class="tl rv" style="margin-top:26px">
+      <div class="tl__item"><span class="tl__when">400 ई.पू. – 1900</span><h3>चार दोष</h3><p>हिप्पोक्रेट्स एवं गैलेन सबसे पुराना व्यक्तित्व-वर्गीकरण देते हैं।</p></div>
+      <div class="tl__item"><span class="tl__when">1900–1939</span><h3>मनोविश्लेषण एवं विशेषक</h3><p>फ्रायड का संरचनात्मक प्रतिरूप; युंग का अन्तर्मुखता–बहिर्मुखता; ऑलपोर्ट विशेषक-मनोविज्ञान आरम्भ करते हैं।</p></div>
+      <div class="tl__item"><span class="tl__when">1946–1965</span><h3>कारक-विश्लेषण</h3><p>कैटेल का 16PF; आइज़ेंक के आयाम; शेल्डन के शरीर-प्रकार।</p></div>
+      <div class="tl__item"><span class="tl__when">1961–1990 का दशक</span><h3>मानवतावादी एवं सामाजिक</h3><p>रोजर्स की आत्म-धारणा; बान्डुरा का सामाजिक अधिगम; बिग फाइव कार्य-सहमति के रूप में उभरता है।</p></div>
+    </div>
+  </section>
+
+  <section id="quiz">
+    <div class="section-head rv">
+      <div class="story__head">स्व-परीक्षण</div>
+      <h2>दस प्रश्न, दस उत्तर</h2>
+      <p>पहले स्वयं उत्तर दें, फिर खोलकर जाँचें। आठ या अधिक — अध्याय आपका।</p>
+    </div>
+    <div class="quiz rv">
+      <details><summary>व्यक्तित्व को परिभाषित कीजिए।</summary><div class="ans">व्यक्ति के भीतर उन मनो-शारीरिक तन्त्रों का गतिशील संगठन जो उसके विशिष्ट व्यवहार एवं चिन्तन का निर्धारण करते हैं (ऑलपोर्ट) — वह सापेक्षतः स्थिर प्रतिरूप जिससे व्यक्ति परिस्थितियों में भी पहचाना जाता है।</div></details>
+      <details><summary>व्यक्तित्व, चरित्र और स्वभाव में अन्तर बताइए।</summary><div class="ans">व्यक्तित्व व्यवहार का समग्र संगठित प्रतिरूप है; चरित्र उस व्यवहार का नैतिक मूल्यांकन है; स्वभाव वह जन्मजात जैविक आधार है जिस पर व्यक्तित्व बनता है।</div></details>
+      <details><summary>व्यक्तित्व के चार निर्धारक बताइए।</summary><div class="ans">वंशानुक्रम, वातावरण, परिवार तथा विद्यालय एवं साथी-समूह — साथ ही विशेष परिस्थिति भी प्रभावित करती है कि किसी क्षण व्यवहार कैसे व्यक्त होगा।</div></details>
+      <details><summary>चार स्वभावों के नाम और उनका स्रोत बताइए।</summary><div class="ans">पित्त-प्रधान, रक्त-प्रधान, श्याम-प्रधान तथा कफ-प्रधान — हिप्पोक्रेट्स एवं गैलेन से, जिन्होंने इन्हें चार शारीरिक दोषों के सन्तुलन से समझाया।</div></details>
+      <details><summary>फ्रायड के व्यक्तित्व के तीन भाग समझाइए।</summary><div class="ans">इदम् सुख सिद्धांत पर काम करता है और तत्काल सन्तुष्टि चाहता है; अहम् यथार्थ सिद्धांत पर काम करता है और इदम् तथा बाहरी संसार के बीच समझौता करता है; पराहम् अन्तर्निहित अन्तःकरण एवं नैतिक आदर्श है।</div></details>
+      <details><summary>ऑलपोर्ट का योगदान क्या था?</summary><div class="ans">उन्होंने व्यक्तित्व को परिभाषित किया तथा विशेषकों को तीन श्रेणियों में बाँटा — प्रमुख विशेषक (जो पूरे जीवन पर छा जाते हैं), केन्द्रीय विशेषक (जो व्यक्ति का वर्णन करते हैं) तथा गौण विशेषक (जो केवल विशेष परिस्थितियों में प्रकट होते हैं)।</div></details>
+      <details><summary>कैटेल का योगदान क्या है?</summary><div class="ans">कारक-विश्लेषण के माध्यम से उन्होंने अनेक पृष्ठ विशेषकों को सोलह मूल विशेषकों तक घटाया और उन्हें मापने के लिए 16PF प्रश्नावली बनाई।</div></details>
+      <details><summary>आइज़ेंक के तीन आयामों के नाम बताइए।</summary><div class="ans">बहिर्मुखता–अन्तर्मुखता, न्यूरोसिसिज़्म–स्थिरता तथा साइकोटिसिज़्म–पराहम् शक्ति।</div></details>
+      <details><summary>व्यक्तित्व में रोजर्स का योगदान क्या है?</summary><div class="ans">आत्म-धारणा — व्यक्ति का अपने बारे में दृष्टिकोण — तथा यह विचार कि मनोवैज्ञानिक स्वास्थ्य वास्तविक स्व और आदर्श स्व के बीच सामंजस्य पर निर्भर है, जो अशर्त सकारात्मक स्वीकृति के वातावरण में विकसित होता है।</div></details>
+      <details><summary>व्यक्तित्व मापन की चार विधियाँ बताइए।</summary><div class="ans">साक्षात्कार, निर्धारण मान, स्व-प्रतिवेदन प्रश्नावली अथवा सूची, प्रक्षेपणात्मक परीक्षण तथा प्रत्यक्ष अवलोकन — इनमें से कोई चार।</div></details>
+    </div>
+  </section>
+
+  <footer>
+    <p><strong>कक्षा 12 शिक्षाशास्त्र · अध्याय 25 — व्यक्तित्व।</strong> एनिमेटेड अध्ययन नोट्स।</p>
+    <p>इस अध्याय की हल की हुई प्रश्न-पुस्तिका का साथी दस्तावेज़। यहाँ का प्रत्येक तथ्य उस PDF में अंग्रेज़ी अनुवाद सहित भी उपलब्ध है।</p>
+  </footer>
+</div>
+
+<script>
+const prog = document.getElementById('prog');
+addEventListener('scroll', () => {
+  const h = document.documentElement;
+  prog.style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%';
+}, {passive:true});
+
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  });
+}, {threshold: 0.12, rootMargin: '0px 0px -8% 0px'});
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+</script>
+</body>
+</html>

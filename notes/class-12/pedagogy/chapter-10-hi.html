@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>अध्याय 10 — पर्यावरण शिक्षा · एनिमेटेड नोट्स</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:ital@0;1&family=Mukta:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --font-display:'Tiro Devanagari Hindi',Georgia,serif;
+  --font-body:'Mukta','Noto Sans Devanagari',system-ui,sans-serif;
+  --font-mono:'IBM Plex Mono','SF Mono',monospace;
+
+  --bg:#f6f5ee;
+  --surface:#fffef8;
+  --surface-2:#eef1e6;
+  --ink:#17262a;
+  --ink-soft:#46595a;
+  --ink-dim:#84938c;
+  --line:rgba(23,38,42,.13);
+  --line-strong:rgba(23,38,42,.24);
+
+  --river:#17607a;
+  --river-soft:rgba(23,96,122,.10);
+  --leaf:#5c7a2f;
+  --leaf-soft:rgba(92,122,47,.12);
+  --earth:#a8691f;
+  --earth-soft:rgba(168,105,31,.12);
+  --sky:#2f6b8a;
+  --sky-soft:rgba(47,107,138,.10);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0d1512;--surface:#141e1a;--surface-2:#1a2521;
+    --ink:#e6efe6;--ink-soft:#aabcb2;--ink-dim:#7d8f85;
+    --line:rgba(230,239,230,.12);--line-strong:rgba(230,239,230,.22);
+    --river:#7fc0d4;--river-soft:rgba(127,192,212,.14);
+    --leaf:#b6c97a;--leaf-soft:rgba(182,201,122,.14);
+    --earth:#e0aa5e;--earth-soft:rgba(224,170,94,.14);
+    --sky:#8fb6dc;--sky-soft:rgba(143,182,220,.14);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--font-body);background:var(--bg);color:var(--ink);font-size:17px;line-height:1.85;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background-image:radial-gradient(circle at 50% -12%, var(--river-soft), transparent 58%)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px;position:relative;z-index:1}
+
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--river),var(--leaf),var(--earth));z-index:60;transition:width .1s linear}
+
+.chips{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%, transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);margin-bottom:6px}
+.chips__in{display:flex;gap:8px;overflow-x:auto;padding:10px 22px;max-width:1080px;margin:0 auto;scrollbar-width:none}
+.chips__in::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;font-family:var(--font-body);font-weight:500;font-size:13px;color:var(--ink-soft);text-decoration:none;border:1px solid var(--line-strong);border-radius:999px;padding:5px 14px;transition:.2s;white-space:nowrap}
+.chip:hover{color:var(--river);border-color:var(--river);background:var(--river-soft)}
+
+.hero{padding:56px 0 8px}
+.kicker{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--river);margin-bottom:16px}
+h1{font-family:var(--font-display);font-weight:400;font-size:clamp(34px,5.6vw,56px);line-height:1.26;margin:0 0 18px}
+h1 em{font-style:italic;color:var(--river)}
+.lede{font-size:clamp(17px,1.6vw,19.5px);color:var(--ink-soft);max-width:62ch;margin:0 0 8px}
+.hero__meta{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 4px}
+.pill{font-family:var(--font-body);font-size:12.5px;font-weight:500;border-radius:6px;padding:4px 11px;background:var(--leaf-soft);color:var(--leaf)}
+
+.scene{margin:26px 0 8px;border:1px solid var(--line-strong);border-radius:16px;overflow:hidden;background:linear-gradient(180deg,#eaf3f6 0%,#e6f0e4 55%,#dce9d8 100%);position:relative;box-shadow:0 18px 40px -28px rgba(23,38,42,.5)}
+@media (prefers-color-scheme: dark){.scene{background:linear-gradient(180deg,#132329 0%,#152219 55%,#192618 100%)}}
+.scene svg{display:block;width:100%;height:auto}
+.scene__cap{position:absolute;left:16px;bottom:12px;font-family:var(--font-body);font-size:12px;color:var(--ink-dim);background:color-mix(in srgb,var(--bg) 70%,transparent);padding:3px 10px;border-radius:5px}
+
+.story{padding:46px 0 10px}
+.story__head{font-family:var(--font-body);font-weight:600;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--earth);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.story__head::before{content:'';width:8px;height:8px;border-radius:50%;background:currentColor}
+h2{font-family:var(--font-display);font-weight:400;font-size:clamp(25px,3.4vw,36px);line-height:1.3;margin:0 0 10px}
+h3{font-family:var(--font-display);font-weight:400;font-size:21px;margin:0 0 4px;line-height:1.42}
+
+.scene-card{display:grid;grid-template-columns:64px 1fr;gap:18px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:14px 0;position:relative;box-shadow:0 1px 2px rgba(23,38,42,.05)}
+.scene-card__num{font-family:var(--font-mono);font-size:12px;font-weight:600;color:var(--river);border:1px solid var(--line-strong);border-radius:10px;height:52px;display:flex;align-items:center;justify-content:center;background:var(--river-soft)}
+.scene-card p{margin:6px 0 0;color:var(--ink-soft);font-size:16px}
+.scene-card p:first-of-type{margin-top:0}
+.scene-card .term{color:var(--river);font-weight:600}
+@media (max-width:640px){.scene-card{grid-template-columns:1fr;gap:10px}.scene-card__num{width:52px}}
+
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(258px,1fr))}
+.grid>*{min-width:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px;transition:transform .25s ease,box-shadow .25s ease}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 26px -18px rgba(23,38,42,.5)}
+.card--river{border-left:3px solid var(--river)}
+.card--leaf{border-left:3px solid var(--leaf)}
+.card--earth{border-left:3px solid var(--earth)}
+.card--sky{border-left:3px solid var(--sky)}
+.label{font-family:var(--font-body);font-weight:600;font-size:11.5px;letter-spacing:.1em;color:var(--ink-dim);display:flex;align-items:center;gap:7px;margin-bottom:6px}
+.label::before{content:'';width:7px;height:7px;border-radius:50%;background:currentColor}
+.card--river .label{color:var(--river)}
+.card--leaf .label{color:var(--leaf)}
+.card--earth .label{color:var(--earth)}
+.card--sky .label{color:var(--sky)}
+.card ul{margin:8px 0 0;padding-left:1.2em}
+.card li{margin:4px 0;color:var(--ink-soft);font-size:15.5px}
+.card li::marker{color:var(--ink-dim)}
+
+section{padding:44px 0}
+.section-head{margin-bottom:22px}
+.section-head p{color:var(--ink-soft);max-width:62ch;margin:8px 0 0}
+
+.table-wrap{border:1px solid var(--line-strong);border-radius:14px;overflow:hidden;background:var(--surface)}
+.table-scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+thead{position:sticky;top:0;z-index:2}
+th{background:var(--surface-2);font-family:var(--font-body);font-weight:600;font-size:12px;color:var(--ink-dim);text-align:left;padding:12px 16px;border-bottom:2px solid var(--line-strong);white-space:nowrap}
+td{padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink-soft)}
+tbody tr:nth-child(even){background:var(--leaf-soft)}
+tbody tr:hover{background:var(--river-soft)}
+tbody tr:last-child td{border-bottom:none}
+td strong{color:var(--ink);font-weight:600}
+
+.tl{position:relative;padding-left:26px;margin-top:8px}
+.tl::before{content:'';position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:linear-gradient(180deg,var(--river),var(--leaf),var(--earth))}
+.tl__item{position:relative;padding:0 0 20px 8px}
+.tl__item::before{content:'';position:absolute;left:-24px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2.5px solid var(--river)}
+.tl__item:nth-child(2)::before{border-color:var(--leaf)}
+.tl__item:nth-child(3)::before{border-color:var(--earth)}
+.tl__item:nth-child(4)::before{border-color:var(--sky)}
+.tl__when{font-family:var(--font-body);font-weight:600;font-size:12px;color:var(--ink-dim);display:block;margin-bottom:2px}
+
+.pullquote{margin:34px 0;padding:6px 0 6px 22px;border-left:3px solid var(--river)}
+.pullquote p{font-family:var(--font-display);font-size:clamp(18px,2vw,22px);line-height:1.7;margin:0;color:var(--ink)}
+.pullquote cite{display:block;margin-top:8px;font-family:var(--font-body);font-size:13px;color:var(--ink-dim);font-style:normal}
+
+.callout{padding:16px 20px;border-radius:12px;border-left:4px solid var(--earth);background:var(--earth-soft);margin:22px 0}
+.callout__t{font-weight:700;color:var(--earth);margin-bottom:6px;font-size:13px;letter-spacing:.06em}
+.callout p{margin:0;color:var(--ink-soft);font-size:15.5px}
+
+.quiz{background:var(--surface);border:1px solid var(--line-strong);border-radius:14px;overflow:hidden}
+.quiz details{border-bottom:1px solid var(--line)}
+.quiz details:last-child{border-bottom:none}
+.quiz summary{cursor:pointer;list-style:none;padding:14px 20px;display:flex;gap:12px;align-items:flex-start;font-weight:500;transition:background .15s;font-size:16px}
+.quiz summary::-webkit-details-marker{display:none}
+.quiz summary:hover{background:var(--surface-2)}
+.quiz summary::before{content:'?';font-family:var(--font-mono);font-size:12px;color:var(--river);border:1px solid var(--river);border-radius:50%;width:22px;height:22px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;margin-top:4px}
+.quiz details[open] summary::before{content:'✓';background:var(--river);color:#fff;border-color:var(--river)}
+.quiz .ans{padding:0 20px 16px 54px;color:var(--ink-soft);font-size:15.5px}
+
+footer{padding:50px 0 70px;border-top:1px solid var(--line);margin-top:30px;color:var(--ink-dim);font-size:14.5px}
+footer p{margin:6px 0}
+
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.2,.7,.3,1),transform .7s cubic-bezier(.2,.7,.3,1)}
+.rv.in{opacity:1;transform:none}
+.rv-d1{transition-delay:.07s}.rv-d2{transition-delay:.14s}.rv-d3{transition-delay:.21s}.rv-d4{transition-delay:.28s}
+
+@keyframes rise{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+@keyframes sway{0%,100%{transform:rotate(-1.2deg)}50%{transform:rotate(1.2deg)}}
+@keyframes drift{0%{transform:translate(0,0);opacity:0}12%{opacity:.8}100%{transform:translate(26px,74px);opacity:0}}
+@keyframes fly{0%{transform:translate(0,0)}50%{transform:translate(16px,-8px)}100%{transform:translate(0,0)}}
+@keyframes flow{to{stroke-dashoffset:-60}}
+@keyframes jump{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-8px) rotate(-6deg)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+.sun{transform-origin:center;animation:rise 1.6s cubic-bezier(.2,.7,.3,1) both}
+.tree{transform-origin:bottom center;animation:sway 9s ease-in-out infinite}
+.flow{animation:flow 3s linear infinite}
+.fish{animation:jump 4s ease-in-out infinite}
+.bird{animation:fly 7s ease-in-out infinite}
+.leaf{animation:drift 9s linear infinite}
+.leaf2{animation:drift 11s linear infinite 1.5s}
+.child{animation:bob 3s ease-in-out infinite}
+.child2{animation:bob 3s ease-in-out infinite .7s}
+.bldg{animation:rise 1.2s .25s cubic-bezier(.2,.7,.3,1) both}
+.ground{animation:rise 1.4s .1s cubic-bezier(.2,.7,.3,1) both}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .rv{opacity:1;transform:none}
+}
+@media (max-width:768px){section{padding:32px 0}.hero{padding:34px 0 4px}body{font-size:16.5px}}
+</style>
+</head>
+<body>
+<div class="progress" id="prog"></div>
+
+<nav class="chips">
+  <div class="chips__in">
+    <a class="chip" href="#story">कहानी</a>
+    <a class="chip" href="#meaning">अर्थ</a>
+    <a class="chip" href="#aims">उद्देश्य</a>
+    <a class="chip" href="#law">कानून</a>
+    <a class="chip" href="#world">विश्व</a>
+    <a class="chip" href="#methods">विधियाँ</a>
+    <a class="chip" href="#balance">मूल्यांकन</a>
+    <a class="chip" href="#exam">परीक्षा किट</a>
+    <a class="chip" href="#quiz">स्व-परीक्षण</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <header class="hero">
+    <div class="kicker">कक्षा 12 शिक्षाशास्त्र · अध्याय 10</div>
+    <h1>पर्यावरण शिक्षा<br><em>— वह नदी जो लौटकर आई</em></h1>
+    <p class="lede">गाँव की नदी काली पड़ गई थी। एक विद्यालय ने उसे नापा, उसके बारे में लिखा, और उसे स्वीकार करने से मना कर दिया। बीस वर्ष बाद मछलियाँ लौट आईं। यह अध्याय वही विधि है जिसने यह सम्भव किया।</p>
+    <div class="hero__meta">
+      <span class="pill">स्टॉकहोम, 1972</span>
+      <span class="pill">त्बिलिसी, 1977</span>
+      <span class="pill">अनुच्छेद 51A(छ)</span>
+    </div>
+
+    <div class="scene">
+      <svg viewBox="0 0 900 320" role="img" aria-label="हरी पहाड़ियों के बीच बहती नदी, किनारे छोटा विद्यालय, जल नापते बालक, मछलियाँ और पक्षी">
+        <defs>
+          <linearGradient id="sky10" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#e9f4f8"/><stop offset="100%" stop-color="#eef7ef"/>
+          </linearGradient>
+          <linearGradient id="hillM" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#cbe0c6"/><stop offset="100%" stop-color="#b2cea9"/>
+          </linearGradient>
+          <linearGradient id="hillN" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#9cc094"/><stop offset="100%" stop-color="#84ac7c"/>
+          </linearGradient>
+          <linearGradient id="riverG" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#8fc4d6"/><stop offset="100%" stop-color="#6aa9bf"/>
+          </linearGradient>
+          <radialGradient id="sunG10" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#fbe6b0"/><stop offset="70%" stop-color="#f3d490"/><stop offset="100%" stop-color="#ecc47a" stop-opacity=".3"/>
+          </radialGradient>
+        </defs>
+
+        <rect width="900" height="320" fill="url(#sky10)"/>
+        <circle class="sun" cx="740" cy="66" r="32" fill="url(#sunG10)"/>
+
+        <g class="bird" opacity=".5">
+          <path d="M180 58 q9 -7 18 0" fill="none" stroke="#6b8f7a" stroke-width="2" stroke-linecap="round"/>
+          <path d="M208 50 q8 -6 16 0" fill="none" stroke="#6b8f7a" stroke-width="2" stroke-linecap="round"/>
+        </g>
+
+        <path class="ground" d="M0 226 Q230 196 460 218 T900 208 L900 320 L0 320 Z" fill="url(#hillM)"/>
+        <path class="ground" d="M0 252 Q270 226 530 246 T900 238 L900 320 L0 320 Z" fill="url(#hillN)"/>
+
+        <path d="M0 300 Q140 268 260 288 T520 282 T900 296 L900 320 L0 320 Z" fill="url(#riverG)"/>
+        <path class="flow" d="M20 302 Q150 280 280 296 T540 292 T880 304" fill="none" stroke="#d6ecf2" stroke-width="2" stroke-dasharray="10 14" stroke-linecap="round" opacity=".8"/>
+        <path class="flow" style="animation-delay:1.2s" d="M40 312 Q170 292 300 306 T560 302 T890 312" fill="none" stroke="#d6ecf2" stroke-width="1.6" stroke-dasharray="8 16" stroke-linecap="round" opacity=".6"/>
+
+        <g class="fish" style="transform-origin:620px 296px">
+          <ellipse cx="620" cy="296" rx="9" ry="4" fill="#f6b26b"/>
+          <path d="M629 296 l7 -4 v8 z" fill="#f6b26b"/>
+        </g>
+
+        <g class="bldg">
+          <rect x="150" y="212" width="120" height="40" fill="#f2ead6"/>
+          <path d="M150 212 L210 180 L270 212 Z" fill="#a8691f"/>
+          <rect x="196" y="226" width="26" height="26" fill="#7b5230"/>
+          <rect x="162" y="222" width="18" height="13" fill="#cfe0d4"/>
+          <rect x="240" y="222" width="18" height="13" fill="#cfe0d4"/>
+        </g>
+
+        <g class="tree" style="transform-origin:80px 246px">
+          <rect x="76" y="204" width="7" height="42" fill="#6f5c3e"/>
+          <circle cx="80" cy="194" r="24" fill="#5d8a52"/>
+          <circle cx="64" cy="206" r="17" fill="#6b9a5f"/>
+          <circle cx="96" cy="206" r="17" fill="#4f7a47"/>
+        </g>
+        <g class="tree" style="transform-origin:340px 250px">
+          <rect x="336" y="212" width="6" height="38" fill="#6f5c3e"/>
+          <circle cx="339" cy="202" r="20" fill="#5d8a52"/>
+          <circle cx="325" cy="212" r="14" fill="#6b9a5f"/>
+        </g>
+
+        <g class="child" style="transform-origin:470px 288px">
+          <circle cx="470" cy="266" r="6" fill="#8a5a34"/>
+          <path d="M470 273 L470 288 M470 288 L464 300 M470 288 L476 300" stroke="#8a5a34" stroke-width="3" stroke-linecap="round" fill="none"/>
+          <path d="M470 276 l14 -10" stroke="#7a5236" stroke-width="2" stroke-linecap="round"/>
+        </g>
+        <g class="child2" style="transform-origin:510px 290px">
+          <circle cx="510" cy="270" r="5.6" fill="#8a5a34"/>
+          <path d="M510 276 L510 290 M510 290 L505 302 M510 290 L515 302" stroke="#8a5a34" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+          <rect x="504" y="278" width="11" height="8" rx="1" fill="#17607a"/>
+        </g>
+
+        <ellipse class="leaf" cx="380" cy="70" rx="4" ry="2.3" fill="#6b9a5f"/>
+        <ellipse class="leaf2" cx="320" cy="54" rx="3.4" ry="2" fill="#b2cea9"/>
+      </svg>
+      <span class="scene__cap">वह कक्षा जो नदी तक गई — और लौटती रही</span>
+    </div>
+  </header>
+
+  <section id="story">
+    <div class="section-head rv">
+      <div class="story__head">कहानी</div>
+      <h2>गाँव की नदी के छह दृश्य</h2>
+      <p>पर्यावरण शिक्षा कोई विषय नहीं। वह देखने की आदत है — और इस विद्यालय ने वह आदत ऐसे बनाई।</p>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">01</div>
+      <div>
+        <h3>वह नदी जो दादी को याद है</h3>
+        <p>बालकों की दादी ऐसी नदी का वर्णन करती हैं जिसका जल पिया जा सकता था, जिसमें मछलियाँ, कछुए और घाट थे। बालक जो देखते हैं वह काली नाली है, किनारों पर प्लास्टिक और कोई मछली नहीं। दोनों वर्णन एक ही नदी के हैं — चालीस वर्ष के अन्तर से।</p>
+        <p><strong>क्यों महत्वपूर्ण:</strong> पर्यावरण शिक्षा की शुरुआत इस तुलना से होती है — जो है और जो था।</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">02</div>
+      <div>
+        <h3>पहला पाठ: अंदाज़ा नहीं, माप</h3>
+        <p>शिक्षक कक्षा को बाल्टी, थर्मामीटर और कॉपी लेकर नदी पर ले जाते हैं। वे रंग, गन्ध, तापमान और ऊपर तैरती चीज़ें दर्ज करते हैं। वे उन नालों का नक्शा बनाते हैं जो नदी में गिरते हैं।</p>
+        <p><strong>क्यों महत्वपूर्ण:</strong> यही <span class="term">क्षेत्र-अध्ययन</span> है — पर्यावरण शिक्षा की मूल विधि। पहले तथ्य, बाद में राय।</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">03</div>
+      <div>
+        <h3>निष्कर्ष</h3>
+        <p>तीन नाले बिना शोधित मलजल नदी में डालते हैं। एक छोटी कारखाने की रंगाई का पानी लाता है। कक्षा नक्शे और फोटो के साथ एक पृष्ठ की रिपोर्ट लिखती है और उसकी प्रतियाँ पंचायत तथा विद्यालय प्रबन्धन समिति को भेजती है।</p>
+        <p><strong>क्यों महत्वपूर्ण:</strong> पर्यावरण शिक्षा <span class="term">कर्म</span> पर समाप्त होती है, परिभाषा पर नहीं। यही "पर्यावरण के लिए" घटक है।</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">04</div>
+      <div>
+        <h3>इको-क्लब</h3>
+        <p>वे इको-क्लब शुरू करते हैं: कम्पोस्ट गड्ढा, पौधशाला, प्लास्टिक संग्रह अभियान, विद्यालय का जल-लेखा, और दीवाली पर "पटाखा नहीं" अभियान। हर गतिविधि दर्ज होती है, क्योंकि दर्ज करना ही गतिविधि को अधिगम बनाता है।</p>
+        <p><strong>क्यों महत्वपूर्ण:</strong> भरे हुए समय-सारिणी में पर्यावरण शिक्षा सह-पाठ्यक्रमीय मार्ग से ही बचती है।</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">05</div>
+      <div>
+        <h3>उनके पीछे का कानून</h3>
+        <p>उन्हें पता चलता है कि संविधान पहले से उन्हें कर्तव्य देता है — अनुच्छेद 51A(छ), प्राकृतिक पर्यावरण की रक्षा और सुधार — तथा अनुच्छेद 48A में राज्य को निदेश। वे जल अधिनियम 1974, पर्यावरण संरक्षण अधिनियम 1986 और राष्ट्रीय हरित अधिकरण के बारे में भी सीखते हैं।</p>
+        <p><strong>क्यों महत्वपूर्ण:</strong> अधिकार और कर्तव्य विद्यालय परियोजना को नागरिकता में बदल देते हैं।</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">06</div>
+      <div>
+        <h3>बीस वर्ष बाद</h3>
+        <p>नालों को रोका जाता है, शोधन तालाब बनता है, और मछलियाँ लौट आती हैं। जिन बालकों ने नदी नापी थी, वे अब मतदान करने वाले वयस्क हैं, और उनमें से कुछ पंचायत में बैठते हैं।</p>
+        <p><strong>क्यों महत्वपूर्ण:</strong> पर्यावरण शिक्षा का वास्तविक उत्पाद अंक नहीं — वह पीढ़ी है जो काली नदी स्वीकार नहीं करेगी।</p>
+      </div>
+    </div>
+
+    <div class="pullquote rv">
+      <p>“पर्यावरण हमें अपने माता-पिता से विरासत में नहीं मिलता; वह हमारे बालकों से उधार लिया जाता है।”</p>
+      <cite>भारतीय पर्यावरण शिक्षा सामग्री में प्रयुक्त सूत्र</cite>
+    </div>
+  </section>
+
+  <section id="meaning">
+    <div class="section-head rv">
+      <div class="story__head">अवधारणा 1</div>
+      <h2>अर्थ एवं परिभाषा</h2>
+      <p>एक अनुच्छेद जो इस अध्याय के लगभग किसी भी उत्तर की शुरुआत बन सकता है।</p>
+    </div>
+    <div class="grid">
+      <div class="card card--river rv">
+        <div class="label">परिभाषा</div>
+        <h3>यह क्या है</h3>
+        <p>पर्यावरण शिक्षा वह शिक्षा है जो व्यक्ति को प्राकृतिक एवं सामाजिक पर्यावरण समझने में सहायता देती है, उसके प्रति चिन्ता विकसित करती है, और उसकी रक्षा एवं सुधार हेतु ज्ञान, कौशल, दृष्टिकोण तथा प्रतिबद्धता प्रदान करती है।</p>
+      </div>
+      <div class="card card--leaf rv rv-d1">
+        <div class="label">तीन घटक</div>
+        <h3>के बारे में · में · के लिए</h3>
+        <ul>
+          <li><strong>पर्यावरण के बारे में</strong> — पारितन्त्र एवं समस्याओं का ज्ञान</li>
+          <li><strong>पर्यावरण में</strong> — बाहर जाकर, सम्पर्क से सीखना</li>
+          <li><strong>पर्यावरण के लिए</strong> — कर्म एवं प्रतिबद्धता</li>
+        </ul>
+      </div>
+      <div class="card card--earth rv rv-d2">
+        <div class="label">स्वरूप</div>
+        <h3>यह भिन्न क्यों है</h3>
+        <ul>
+          <li>अन्तरविषयक — एक विषय नहीं</li>
+          <li>आजीवन — पूर्व-प्राथमिक से प्रौढ़ शिक्षा तक</li>
+          <li>कर्म-उन्मुख — व्यवहार परिवर्तन पर समाप्त</li>
+          <li>स्थानीय से वैश्विक — तालाब और जलवायु</li>
+          <li>मूल्य-आधारित — केवल तथ्य नहीं, नैतिकता</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="aims">
+    <div class="section-head rv">
+      <div class="story__head">अवधारणा 2</div>
+      <h2>उद्देश्य — त्बिलिसी की श्रेणियाँ</h2>
+      <p>1977 के त्बिलिसी सम्मेलन के पाँच उद्देश्य। इसी क्रम में याद रखिए; परीक्षक क्रम पर अंक देते हैं।</p>
+    </div>
+    <div class="table-wrap rv">
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>#</th><th>उद्देश्य</th><th>कक्षा में इसका अर्थ</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td><strong>जागरूकता</strong></td><td>समस्या दिखे — नदी का रंग, नाले की गन्ध</td></tr>
+            <tr><td>2</td><td><strong>ज्ञान</strong></td><td>क्यों होता है — मलजल, बीओडी, यूट्रोफिकेशन</td></tr>
+            <tr><td>3</td><td><strong>दृष्टिकोण</strong></td><td>कर्म करने योग्य चिन्ता — संवेदना, उत्तरदायित्व, मूल्य</td></tr>
+            <tr><td>4</td><td><strong>कौशल</strong></td><td>नापना, नक्शा बनाना, रिपोर्ट लिखना, अभियान, वृक्षारोपण</td></tr>
+            <tr><td>5</td><td><strong>सहभागिता</strong></td><td>वास्तव में करना — पंचायत, विद्यालय, समुदाय के साथ</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="callout rv">
+      <div class="callout__t">परीक्षा सुझाव</div>
+      <p>छठी पंक्ति जोड़ें: <strong>मूल्यांकन</strong> — यह जाँचने की क्षमता कि किया गया कर्म सफल हुआ या नहीं। बहुत से उत्तर सहभागिता पर रुक जाते हैं और अन्तिम अंक खो देते हैं।</p>
+    </div>
+  </section>
+
+  <section id="law">
+    <div class="section-head rv">
+      <div class="story__head">अवधारणा 3</div>
+      <h2>भारत में संविधान एवं कानून</h2>
+      <p>दो अनुच्छेद और छह कानून — यही भाग विद्यार्थी सबसे अधिक भूलते हैं।</p>
+    </div>
+    <div class="table-wrap rv">
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>प्रावधान</th><th>वर्ष</th><th>क्या करता है</th></tr></thead>
+          <tbody>
+            <tr><td><strong>अनुच्छेद 48A</strong></td><td>1976 (42वाँ संशोधन)</td><td>नीति-निदेशक तत्व: राज्य पर्यावरण की रक्षा एवं सुधार करे</td></tr>
+            <tr><td><strong>अनुच्छेद 51A(छ)</strong></td><td>1976 (42वाँ संशोधन)</td><td>मूल कर्तव्य: प्रत्येक नागरिक प्राकृतिक पर्यावरण की रक्षा करे</td></tr>
+            <tr><td><strong>जल अधिनियम</strong></td><td>1974</td><td>जल प्रदूषण की रोकथाम एवं नियन्त्रण</td></tr>
+            <tr><td><strong>वायु अधिनियम</strong></td><td>1981</td><td>वायु प्रदूषण की रोकथाम एवं नियन्त्रण</td></tr>
+            <tr><td><strong>पर्यावरण संरक्षण अधिनियम</strong></td><td>1986</td><td>भोपाल के बाद छत्र कानून; मानक निर्धारण की शक्ति</td></tr>
+            <tr><td><strong>राष्ट्रीय हरित अधिकरण</strong></td><td>2010</td><td>पर्यावरणीय मामलों हेतु विशेष न्यायालय</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="callout rv">
+      <div class="callout__t">सबसे अधिक पूछा जाने वाला</div>
+      <p><strong>अनुच्छेद 51A(छ)</strong> — पर्यावरण की रक्षा का मूल कर्तव्य। इसे <strong>48A</strong> (राज्य का कर्तव्य) के साथ लिखें, और दो पंक्तियों में पूरा उत्तर तैयार है।</p>
+    </div>
+  </section>
+
+  <section id="world">
+    <div class="section-head rv">
+      <div class="story__head">अवधारणा 4</div>
+      <h2>अन्तर्राष्ट्रीय पड़ाव</h2>
+      <p>पाँच तिथियाँ जिन्होंने यह विषय बनाया — और एक विचार, संधारणीय विकास, जो इन्हीं से निकला।</p>
+    </div>
+    <div class="tl rv">
+      <div class="tl__item"><span class="tl__when">1972</span><h3>स्टॉकहोम</h3><p>मानव पर्यावरण पर संयुक्त राष्ट्र सम्मेलन — पर्यावरण पर पहली वैश्विक बैठक; यूएनईपी की स्थापना; विश्व पर्यावरण दिवस (5 जून) का आरम्भ।</p></div>
+      <div class="tl__item"><span class="tl__when">1977</span><h3>त्बिलिसी</h3><p>वह अन्तर-सरकारी सम्मेलन जिसने पर्यावरण शिक्षा के उद्देश्य एवं सिद्धांत निर्धारित किए — ऊपर के पाँच उद्देश्यों का स्रोत।</p></div>
+      <div class="tl__item"><span class="tl__when">1987</span><h3>ब्रुंटलैण्ड रिपोर्ट</h3><p>संधारणीय विकास की परिभाषा: "वह विकास जो वर्तमान की आवश्यकताएँ पूरी करे, पर भावी पीढ़ियों की अपनी आवश्यकताएँ पूरी करने की क्षमता से समझौता न करे।"</p></div>
+      <div class="tl__item"><span class="tl__when">1992 · 2015</span><h3>रियो और पेरिस</h3><p>पृथ्वी सम्मेलन और एजेण्डा 21; फिर जलवायु पर पेरिस समझौता, और 17 संधारणीय विकास लक्ष्य — एसडीजी 4 शिक्षा, जिसमें संधारणीय विकास हेतु शिक्षा सम्मिलित है।</p></div>
+    </div>
+    <div class="grid" style="margin-top:16px">
+      <div class="card card--river rv"><div class="label">तीन स्तम्भ</div><h3>संधारणीय विकास</h3><p>आर्थिक, सामाजिक और पर्यावरणीय — तीनों चाहिए। तीन में से दो विकास नहीं है।</p></div>
+      <div class="card card--leaf rv rv-d1"><div class="label">परीक्षा पंक्ति</div><h3>ब्रुंटलैण्ड उद्धृत करें</h3><p>वह एक वाक्य अपने आप में अंक दिलाता है; संधारणीय विकास के किसी भी प्रश्न में प्रयोग करें।</p></div>
+    </div>
+  </section>
+
+  <section id="methods">
+    <div class="section-head rv">
+      <div class="story__head">अवधारणा 5</div>
+      <h2>विधियाँ और शिक्षक की भूमिका</h2>
+      <p>पर्यावरण शिक्षा वर्णन से नहीं, करने से पढ़ाई जाती है।</p>
+    </div>
+    <div class="grid">
+      <div class="card card--leaf rv"><div class="label">विधि 1</div><h3>क्षेत्र-अध्ययन</h3><p>तालाब, नाला, बाज़ार, कूड़ाघर — कक्षा वहीं है जहाँ समस्या है।</p></div>
+      <div class="card card--river rv rv-d1"><div class="label">विधि 2</div><h3>परियोजना कार्य</h3><p>जल-लेखा, कचरा-लेखा, वृक्ष-गणना, ऊर्जा सर्वेक्षण — लिखित रिपोर्ट के साथ।</p></div>
+      <div class="card card--earth rv rv-d2"><div class="label">विधि 3</div><h3>प्रयोग</h3><p>मिट्टी का पीएच जाँचें, फोन ऐप से ध्वनि नापें, कम्पोस्ट की तुलना करें।</p></div>
+      <div class="card card--sky rv rv-d3"><div class="label">विधि 4</div><h3>चर्चा एवं वाद-विवाद</h3><p>"क्या इस कारखाने को अनुमति मिलनी चाहिए?" — प्रमाण के साथ तर्क।</p></div>
+      <div class="card card--leaf rv rv-d4"><div class="label">विधि 5</div><h3>दिवस एवं उत्सव</h3><p>5 जून, 22 अप्रैल, 16 सितम्बर, वन्यजीव सप्ताह — तिथि विद्यालय को कर्म का कारण देती है।</p></div>
+      <div class="card card--river rv rv-d4"><div class="label">शिक्षक की भूमिका</div><h3>आदर्श, व्याख्याता नहीं</h3><p>पंखा बन्द करें, कचरा अलग करें, पैदल स्थल तक जाएँ। बालक नारे नहीं, व्यवहार की नकल करते हैं।</p></div>
+    </div>
+    <div class="callout rv">
+      <div class="callout__t">भारत में पर्यावरण शिक्षा अनिवार्य क्यों है</div>
+      <p>एनपीई 1986 ने इसकी सिफारिश की; एनसीईआरटी ने प्रारम्भिक स्तर पर ईवीएस आरम्भ किया; और सर्वोच्च न्यायालय के <em>एम. सी. मेहता</em> मामले के निदेश के बाद पर्यावरण शिक्षा विद्यालयी स्तरों पर अनिवार्य घटक बनी।</p>
+    </div>
+  </section>
+
+  <section id="balance">
+    <div class="section-head rv">
+      <div class="story__head">अवधारणा 6</div>
+      <h2>मूल्यांकन — दोनों पक्ष</h2>
+      <p>विषय की सर्वत्र प्रशंसा होती है और अभ्यास बहुत कम। दोनों भाग उत्तर में चाहिए।</p>
+    </div>
+    <div class="grid">
+      <div class="card card--leaf rv">
+        <div class="label">शक्तियाँ</div>
+        <h3>क्या काम करता है</h3>
+        <ul>
+          <li>अवलोकन और वैज्ञानिक आदतें बनाता है</li>
+          <li>विद्यालय को स्थानीय समुदाय से जोड़ता है</li>
+          <li>कर्म के माध्यम से नागरिकता सिखाता है</li>
+          <li>अन्तरविषयक — विज्ञान, सामाजिक विज्ञान, भाषा</li>
+          <li>वास्तविक समस्याओं पर काम, पाठ्यपुस्तक की नहीं</li>
+          <li>दीर्घकालिक लाभ: वह पीढ़ी जो हानि अस्वीकार करे</li>
+        </ul>
+      </div>
+      <div class="card card--earth rv rv-d1">
+        <div class="label">सीमाएँ</div>
+        <h3>क्या विफल होता है</h3>
+        <ul>
+          <li>परीक्षा के लिए रटने योग्य तथ्यों की तरह पढ़ाया जाता है</li>
+          <li>भरे समय-सारिणी में समय नहीं</li>
+          <li>शिक्षक क्षेत्र-विधियों में प्रशिक्षित नहीं</li>
+          <li>भ्रमण एवं उपकरण हेतु बजट नहीं</li>
+          <li>इको-क्लब केवल कागज़ पर</li>
+          <li>अनुवर्तन नहीं, इसलिए कर्म गतिविधि के साथ समाप्त</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout rv">
+      <div class="callout__t">ईमानदार वाक्य</div>
+      <p>"भारत में पर्यावरण शिक्षा कागज़ पर अनिवार्य और व्यवहार में वैकल्पिक है: उसे सूचना की तरह परखा जाता है, जबकि उसका वास्तविक प्रयोजन — बदला हुआ व्यवहार — उतना समय, प्रशिक्षण और स्वतन्त्रता माँगता है जो विद्यालयों के पास प्रायः नहीं है।"</p>
+    </div>
+  </section>
+
+  <section id="exam">
+    <div class="section-head rv">
+      <div class="story__head">परीक्षा किट</div>
+      <h2>परीक्षा-कक्ष में छह चीज़ें</h2>
+    </div>
+    <div class="grid">
+      <div class="card card--river rv"><div class="label">तिथियाँ</div><h3>1972 · 1977 · 1987 · 1992</h3><p>स्टॉकहोम, त्बिलिसी, ब्रुंटलैण्ड, रियो।</p></div>
+      <div class="card card--leaf rv rv-d1"><div class="label">अनुच्छेद</div><h3>48A और 51A(छ)</h3><p>राज्य का कर्तव्य और नागरिक का कर्तव्य — दोनों 1976 से।</p></div>
+      <div class="card card--earth rv rv-d2"><div class="label">पाँच उद्देश्य</div><h3>जागरूकता → ज्ञान → दृष्टिकोण → कौशल → सहभागिता</h3><p>साथ में मूल्यांकन।</p></div>
+      <div class="card card--sky rv rv-d3"><div class="label">उद्धरण</div><h3>ब्रुंटलैण्ड परिभाषा</h3><p>शब्दशः याद कीजिए।</p></div>
+      <div class="card card--river rv rv-d4"><div class="label">दिवस</div><h3>5 जून · 22 अप्रैल · 16 सितम्बर</h3><p>पर्यावरण, पृथ्वी, ओज़ोन।</p></div>
+      <div class="card card--leaf rv rv-d4"><div class="label">ढाँचा</div><h3>परिभाषा → 5 बिन्दु → उदाहरण → निष्कर्ष</h3><p>परिभाषा, शीर्षकित बिन्दु, एक ठोस उदाहरण, एक पंक्ति का निष्कर्ष।</p></div>
+    </div>
+  </section>
+
+  <section id="quiz">
+    <div class="section-head rv">
+      <div class="story__head">स्व-परीक्षण</div>
+      <h2>दस प्रश्न, दस उत्तर</h2>
+      <p>पहले स्वयं उत्तर दें, फिर खोलकर जाँचें। आठ या अधिक — अध्याय आपका।</p>
+    </div>
+    <div class="quiz rv">
+      <details><summary>पर्यावरण शिक्षा को परिभाषित कीजिए।</summary><div class="ans">वह शिक्षा जो व्यक्ति को प्राकृतिक एवं सामाजिक पर्यावरण समझने में सहायता देती है, उसके प्रति चिन्ता विकसित करती है, और उसकी रक्षा एवं सुधार हेतु ज्ञान, कौशल, दृष्टिकोण तथा प्रतिबद्धता प्रदान करती है।</div></details>
+      <details><summary>पर्यावरण शिक्षा के तीन घटक बताइए।</summary><div class="ans">पर्यावरण के बारे में (ज्ञान), पर्यावरण में (क्षेत्र-अध्ययन द्वारा सम्पर्क से अधिगम), और पर्यावरण के लिए (कर्म एवं प्रतिबद्धता)।</div></details>
+      <details><summary>त्बिलिसी के पाँच उद्देश्य बताइए।</summary><div class="ans">जागरूकता, ज्ञान, दृष्टिकोण, कौशल तथा सहभागिता — साथ में मूल्यांकन को छठा माना जाता है।</div></details>
+      <details><summary>पर्यावरण शिक्षा के उद्देश्य किस सम्मेलन ने निर्धारित किए?</summary><div class="ans">1977 के त्बिलिसी अन्तर-सरकारी सम्मेलन ने, 1972 के स्टॉकहोम सम्मेलन के बाद।</div></details>
+      <details><summary>अनुच्छेद 51A(छ) क्या है?</summary><div class="ans">42वें संशोधन, 1976 द्वारा जोड़ा गया मूल कर्तव्य, जिसके अनुसार प्रत्येक नागरिक प्राकृतिक पर्यावरण — वन, झील, नदी, वन्यजीव — की रक्षा एवं सुधार करे तथा जीवों के प्रति करुणा रखे।</div></details>
+      <details><summary>संधारणीय विकास की परिभाषा तथा स्रोत बताइए।</summary><div class="ans">"वह विकास जो वर्तमान की आवश्यकताएँ पूरी करे, पर भावी पीढ़ियों की अपनी आवश्यकताएँ पूरी करने की क्षमता से समझौता न करे" — ब्रुंटलैण्ड रिपोर्ट, 1987। यह आर्थिक, सामाजिक एवं पर्यावरणीय तीन स्तम्भों पर टिका है।</div></details>
+      <details><summary>पर्यावरण शिक्षा अन्तरविषयक क्यों है?</summary><div class="ans">क्योंकि पर्यावरणीय समस्याओं में विज्ञान (प्रदूषण, पारिस्थितिकी), सामाजिक विज्ञान (कानून, अर्थशास्त्र, नागरिकता), भाषा (रिपोर्ट, अभियान) और नैतिकता सब सम्मिलित हैं — कोई एक विषय इन्हें समेट नहीं सकता।</div></details>
+      <details><summary>पर्यावरण शिक्षा की तीन विधियाँ बताइए।</summary><div class="ans">क्षेत्र-अध्ययन एवं प्रकृति-भ्रमण; परियोजना कार्य जैसे जल, कचरा अथवा ऊर्जा का लेखा; तथा प्रयोग जैसे मिट्टी का पीएच जाँचना या ध्वनि नापना। चर्चा, वाद-विवाद और दिवस-आयोजन भी प्रयुक्त होते हैं।</div></details>
+      <details><summary>भारत में पर्यावरण शिक्षा के दो गुण और दो दोष बताइए।</summary><div class="ans">गुण: यह अवलोकन एवं वैज्ञानिक आदतें बनाती है और वास्तविक कर्म के माध्यम से विद्यालय को समुदाय से जोड़ती है। दोष: इसे प्रायः परीक्षा के लिए रटने योग्य तथ्यों की तरह पढ़ाया जाता है, और विद्यालयों के पास वास्तविक क्षेत्र-कार्य हेतु समय, प्रशिक्षण एवं बजट नहीं होता।</div></details>
+      <details><summary>भारतीय विद्यालयों में पर्यावरण शिक्षा अनिवार्य क्यों हुई?</summary><div class="ans">एनपीई 1986 ने सिफारिश की, एनसीईआरटी ने प्रारम्भिक स्तर पर ईवीएस आरम्भ किया, और सर्वोच्च न्यायालय के एम. सी. मेहता मामले के निदेश के बाद यह विद्यालयी स्तरों पर अनिवार्य घटक बनी।</div></details>
+    </div>
+  </section>
+
+  <footer>
+    <p><strong>कक्षा 12 शिक्षाशास्त्र · अध्याय 10 — पर्यावरण शिक्षा।</strong> एनिमेटेड अध्ययन नोट्स।</p>
+    <p>इस अध्याय की हल की हुई प्रश्न-पुस्तिका का साथी दस्तावेज़। यहाँ का प्रत्येक तथ्य उस PDF में अंग्रेज़ी अनुवाद सहित भी उपलब्ध है।</p>
+  </footer>
+</div>
+
+<script>
+const prog = document.getElementById('prog');
+addEventListener('scroll', () => {
+  const h = document.documentElement;
+  prog.style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%';
+}, {passive:true});
+
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  });
+}, {threshold: 0.12, rootMargin: '0px 0px -8% 0px'});
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+</script>
+</body>
+</html>

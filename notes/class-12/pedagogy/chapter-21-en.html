@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 21 — Reward and Punishment · Animated Notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gelasio:ital,wght@0,400;0,600;1,400&family=Cabin:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --font-display:'Gelasio',Georgia,serif;
+  --font-body:'Cabin',system-ui,sans-serif;
+  --font-mono:'IBM Plex Mono','SF Mono',monospace;
+
+  --bg:#f4f6f5;
+  --surface:#fffefd;
+  --surface-2:#eaeeec;
+  --ink:#1b2a2a;
+  --ink-soft:#4c5c5b;
+  --ink-dim:#899594;
+  --line:rgba(27,42,42,.13);
+  --line-strong:rgba(27,42,42,.24);
+
+  --teal:#1f5f5b;
+  --teal-soft:rgba(31,95,91,.10);
+  --sienna:#a8552e;
+  --sienna-soft:rgba(168,85,46,.11);
+  --mauve:#8a5a8a;
+  --mauve-soft:rgba(138,90,138,.10);
+  --olive:#6b6b2e;
+  --olive-soft:rgba(107,107,46,.11);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#101716;--surface:#17201f;--surface-2:#1d2726;
+    --ink:#e8f0ee;--ink-soft:#aab9b7;--ink-dim:#7d8b8a;
+    --line:rgba(232,240,238,.12);--line-strong:rgba(232,240,238,.22);
+    --teal:#8ec9c1;--teal-soft:rgba(142,201,193,.14);
+    --sienna:#e8a184;--sienna-soft:rgba(232,161,132,.14);
+    --mauve:#c8a4c8;--mauve-soft:rgba(200,164,200,.14);
+    --olive:#c8c87a;--olive-soft:rgba(200,200,122,.14);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--font-body);background:var(--bg);color:var(--ink);font-size:16.5px;line-height:1.74;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background-image:radial-gradient(circle at 50% -12%, var(--teal-soft), transparent 58%)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px;position:relative;z-index:1}
+
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--teal),var(--sienna));z-index:60;transition:width .1s linear}
+
+.chips{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%, transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);margin-bottom:6px}
+.chips__in{display:flex;gap:8px;overflow-x:auto;padding:10px 22px;max-width:1080px;margin:0 auto;scrollbar-width:none}
+.chips__in::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);text-decoration:none;border:1px solid var(--line-strong);border-radius:999px;padding:6px 13px;transition:.2s;white-space:nowrap}
+.chip:hover{color:var(--teal);border-color:var(--teal);background:var(--teal-soft)}
+
+.hero{padding:56px 0 8px}
+.kicker{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--teal);margin-bottom:16px}
+h1{font-family:var(--font-display);font-weight:600;font-size:clamp(34px,5.8vw,58px);line-height:1.1;letter-spacing:-.01em;margin:0 0 18px}
+h1 em{font-style:italic;font-weight:400;color:var(--sienna)}
+.lede{font-size:clamp(17px,1.6vw,19.5px);color:var(--ink-soft);max-width:60ch;margin:0 0 8px}
+.hero__meta{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 4px}
+.pill{font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;border-radius:6px;padding:5px 10px;background:var(--sienna-soft);color:var(--sienna)}
+
+.scene{margin:26px 0 8px;border:1px solid var(--line-strong);border-radius:16px;overflow:hidden;background:linear-gradient(180deg,#f3f6f4 0%,#eef2f0 55%,#e9eeec 100%);position:relative;box-shadow:0 18px 40px -28px rgba(27,42,42,.5)}
+@media (prefers-color-scheme: dark){.scene{background:linear-gradient(180deg,#182120 0%,#1a2322 55%,#1c2524 100%)}}
+.scene svg{display:block;width:100%;height:auto}
+.scene__cap{position:absolute;left:16px;bottom:12px;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-dim);background:color-mix(in srgb,var(--bg) 70%,transparent);padding:4px 9px;border-radius:5px}
+
+.story{padding:46px 0 10px}
+.story__head{font-family:var(--font-mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mauve);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.story__head::before{content:'';width:8px;height:8px;border-radius:50%;background:currentColor}
+h2{font-family:var(--font-display);font-weight:600;font-size:clamp(25px,3.4vw,36px);line-height:1.18;margin:0 0 12px}
+h3{font-family:var(--font-display);font-weight:600;font-size:20px;margin:0 0 6px;line-height:1.3}
+
+.scene-card{display:grid;grid-template-columns:64px 1fr;gap:18px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:14px 0;position:relative;box-shadow:0 1px 2px rgba(27,42,42,.05)}
+.scene-card__num{font-family:var(--font-mono);font-size:12px;font-weight:600;color:var(--sienna);border:1px solid var(--line-strong);border-radius:10px;height:52px;display:flex;align-items:center;justify-content:center;background:var(--sienna-soft)}
+.scene-card p{margin:6px 0 0;color:var(--ink-soft);font-size:15.5px}
+.scene-card p:first-of-type{margin-top:0}
+.scene-card .term{color:var(--sienna);font-weight:600}
+@media (max-width:640px){.scene-card{grid-template-columns:1fr;gap:10px}.scene-card__num{width:52px}}
+
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(258px,1fr))}
+.grid>*{min-width:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px;transition:transform .25s ease,box-shadow .25s ease}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 26px -18px rgba(27,42,42,.5)}
+.card--teal{border-left:3px solid var(--teal)}
+.card--sienna{border-left:3px solid var(--sienna)}
+.card--mauve{border-left:3px solid var(--mauve)}
+.card--olive{border-left:3px solid var(--olive)}
+.label{font-family:var(--font-mono);font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-dim);display:flex;align-items:center;gap:7px;margin-bottom:8px}
+.label::before{content:'';width:7px;height:7px;border-radius:50%;background:currentColor}
+.card--teal .label{color:var(--teal)}
+.card--sienna .label{color:var(--sienna)}
+.card--mauve .label{color:var(--mauve)}
+.card--olive .label{color:var(--olive)}
+.card ul{margin:8px 0 0;padding-left:1.15em}
+.card li{margin:4px 0;color:var(--ink-soft);font-size:15px}
+.card li::marker{color:var(--ink-dim)}
+
+section{padding:44px 0}
+.section-head{margin-bottom:22px}
+.section-head p{color:var(--ink-soft);max-width:62ch;margin:8px 0 0}
+
+.table-wrap{border:1px solid var(--line-strong);border-radius:14px;overflow:hidden;background:var(--surface)}
+.table-scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+thead{position:sticky;top:0;z-index:2}
+th{background:var(--surface-2);font-family:var(--font-mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-dim);text-align:left;padding:12px 16px;border-bottom:2px solid var(--line-strong);white-space:nowrap}
+td{padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink-soft)}
+tbody tr:nth-child(even){background:var(--teal-soft)}
+tbody tr:hover{background:var(--sienna-soft)}
+tbody tr:last-child td{border-bottom:none}
+td strong{color:var(--ink);font-weight:600}
+
+.tl{position:relative;padding-left:26px;margin-top:8px}
+.tl::before{content:'';position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:linear-gradient(180deg,var(--teal),var(--sienna),var(--mauve))}
+.tl__item{position:relative;padding:0 0 20px 8px}
+.tl__item::before{content:'';position:absolute;left:-24px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2.5px solid var(--teal)}
+.tl__item:nth-child(2)::before{border-color:var(--sienna)}
+.tl__item:nth-child(3)::before{border-color:var(--mauve)}
+.tl__item:nth-child(4)::before{border-color:var(--olive)}
+.tl__when{font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-dim);display:block;margin-bottom:2px}
+
+.pullquote{margin:34px 0;padding:6px 0 6px 22px;border-left:3px solid var(--teal)}
+.pullquote p{font-family:var(--font-display);font-style:italic;font-size:clamp(19px,2.2vw,24px);line-height:1.42;margin:0;color:var(--ink)}
+.pullquote cite{display:block;margin-top:8px;font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-dim);font-style:normal}
+
+.callout{padding:16px 20px;border-radius:12px;border-left:4px solid var(--sienna);background:var(--sienna-soft);margin:22px 0}
+.callout__t{font-weight:700;color:var(--sienna);margin-bottom:6px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.callout p{margin:0;color:var(--ink-soft);font-size:15px}
+
+.quiz{background:var(--surface);border:1px solid var(--line-strong);border-radius:14px;overflow:hidden}
+.quiz details{border-bottom:1px solid var(--line)}
+.quiz details:last-child{border-bottom:none}
+.quiz summary{cursor:pointer;list-style:none;padding:14px 20px;display:flex;gap:12px;align-items:flex-start;font-weight:500;transition:background .15s}
+.quiz summary::-webkit-details-marker{display:none}
+.quiz summary:hover{background:var(--surface-2)}
+.quiz summary::before{content:'?';font-family:var(--font-mono);font-size:11px;color:var(--teal);border:1px solid var(--teal);border-radius:50%;width:20px;height:20px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.quiz details[open] summary::before{content:'✓';background:var(--teal);color:#fff;border-color:var(--teal)}
+.quiz .ans{padding:0 20px 16px 52px;color:var(--ink-soft);font-size:15px}
+
+footer{padding:50px 0 70px;border-top:1px solid var(--line);margin-top:30px;color:var(--ink-dim);font-size:14px}
+footer p{margin:6px 0}
+
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.2,.7,.3,1),transform .7s cubic-bezier(.2,.7,.3,1)}
+.rv.in{opacity:1;transform:none}
+.rv-d1{transition-delay:.07s}.rv-d2{transition-delay:.14s}.rv-d3{transition-delay:.21s}.rv-d4{transition-delay:.28s}
+
+@keyframes rise{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+@keyframes draw{from{stroke-dashoffset:60}to{stroke-dashoffset:0}}
+@keyframes tick{0%,40%{opacity:0;transform:scale(.6)}60%,100%{opacity:1;transform:scale(1)}}
+@keyframes sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+@keyframes lift{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.chalk{stroke-dasharray:60;animation:draw 2.8s ease-out infinite alternate}
+.mark{animation:tick 4s ease-in-out infinite;transform-origin:center}
+.cane{animation:sway 5s ease-in-out infinite;transform-origin:bottom center}
+.handraise{animation:lift 3s ease-in-out infinite;transform-origin:bottom center}
+.bldg{animation:rise 1.2s .25s cubic-bezier(.2,.7,.3,1) both}
+.ground{animation:rise 1.4s .1s cubic-bezier(.2,.7,.3,1) both}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .rv{opacity:1;transform:none}
+}
+@media (max-width:768px){section{padding:32px 0}.hero{padding:34px 0 4px}}
+</style>
+</head>
+<body>
+<div class="progress" id="prog"></div>
+
+<nav class="chips">
+  <div class="chips__in">
+    <a class="chip" href="#story">The Story</a>
+    <a class="chip" href="#meaning">Meaning</a>
+    <a class="chip" href="#types">Types</a>
+    <a class="chip" href="#principles">Principles</a>
+    <a class="chip" href="#law">The Law</a>
+    <a class="chip" href="#alternatives">Alternatives</a>
+    <a class="chip" href="#exam">Exam Kit</a>
+    <a class="chip" href="#quiz">Self-Test</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <header class="hero">
+    <div class="kicker">Class 12 Pedagogy · Chapter 21</div>
+    <h1>Reward and Punishment<br><em>— two brothers, one wrong sum</em></h1>
+    <p class="lede">Ravi and Sunil made the same mistake on the same day. One was caned on the palm in front of the class. The other was sent back to the board to try again. Ten years later, one of them still cannot look at a maths book.</p>
+    <div class="hero__meta">
+      <span class="pill">Thorndike</span>
+      <span class="pill">RTE s.17</span>
+      <span class="pill">NCPCR 2019</span>
+    </div>
+
+    <div class="scene">
+      <svg viewBox="0 0 900 320" role="img" aria-label="A blackboard with a sum, a red cross and a red tick, a child at the board and a cane leaning against the wall">
+        <defs>
+          <linearGradient id="sky21" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#f4f7f5"/><stop offset="100%" stop-color="#edf2f0"/>
+          </linearGradient>
+        </defs>
+
+        <rect width="900" height="320" fill="url(#sky21)"/>
+
+        <!-- blackboard -->
+        <g class="bldg">
+          <rect x="90" y="52" width="380" height="190" rx="5" fill="#8a6f4e"/>
+          <rect x="100" y="62" width="360" height="170" fill="#2f3d3a"/>
+          <rect x="100" y="62" width="360" height="170" fill="none" stroke="#243230" stroke-width="3"/>
+        </g>
+
+        <!-- sum on board -->
+        <g class="bldg" style="animation-delay:.25s">
+          <path class="chalk" d="M130 104 h70" stroke="#e4eae4" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+          <path class="chalk" style="animation-delay:.5s" d="M130 130 h50" stroke="#e4eae4" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+          <path class="chalk" style="animation-delay:.9s" d="M130 156 h84" stroke="#e4eae4" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+        </g>
+
+        <!-- red cross -->
+        <g class="mark" style="transform-origin:290px 120px">
+          <path d="M262 96 l56 56 M318 96 l-56 56" stroke="#c85a3a" stroke-width="6" stroke-linecap="round"/>
+        </g>
+
+        <!-- red tick -->
+        <g class="mark" style="animation-delay:2s;transform-origin:390px 170px">
+          <path d="M358 172 l18 20 l38 -44" stroke="#4a9a6a" stroke-width="6" stroke-linecap="round" fill="none"/>
+        </g>
+
+        <!-- child at board -->
+        <g class="bldg" style="animation-delay:.4s">
+          <circle cx="500" cy="150" r="13" fill="#8a5f3c"/>
+          <path d="M500 163 q-20 11 -22 40 l44 0 q-2 -29 -22 -40 z" fill="#1f5f5b"/>
+          <path d="M500 172 l-18 16 M500 172 l18 16" stroke="#1f5f5b" stroke-width="5" stroke-linecap="round"/>
+        </g>
+
+        <!-- raised hand -->
+        <g class="handraise" style="transform-origin:530px 176px">
+          <path d="M518 176 l22 -26" stroke="#8a5f3c" stroke-width="6" stroke-linecap="round"/>
+          <circle cx="542" cy="148" r="5" fill="#8a5f3c"/>
+        </g>
+
+        <!-- cane leaning -->
+        <g class="cane" style="transform-origin:660px 250px">
+          <rect x="656" y="110" width="7" height="140" rx="3" fill="#a8834e"/>
+          <path d="M659 110 q14 -12 4 -22" stroke="#a8834e" stroke-width="7" fill="none" stroke-linecap="round"/>
+        </g>
+
+        <!-- second child sitting, head down -->
+        <g class="bldg" style="animation-delay:.65s">
+          <rect x="740" y="222" width="110" height="8" rx="2" fill="#8a7250"/>
+          <circle cx="770" cy="196" r="12" fill="#8a5f3c"/>
+          <path d="M770 208 q-16 9 -18 26 l36 0 q-2 -17 -18 -26 z" fill="#a8552e"/>
+        </g>
+
+        <rect x="0" y="242" width="900" height="78" fill="#dfe6e2"/>
+        <rect x="0" y="242" width="900" height="4" fill="#ccd6d1"/>
+      </svg>
+      <span class="scene__cap">Same mistake · two different consequences</span>
+    </div>
+  </header>
+
+  <section id="story">
+    <div class="section-head rv">
+      <div class="story__head">The story</div>
+      <h2>Six scenes from one arithmetic lesson</h2>
+      <p>Everything in this chapter is a rule about what should have happened at that blackboard.</p>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">01</div>
+      <div>
+        <h3>The sum</h3>
+        <p>Both boys are called to the board. Both get the same sum wrong in the same way — they forgot to carry over. It is a careless error, not a failure to understand.</p>
+        <p><strong>Why it matters:</strong> before choosing a consequence, a teacher must decide what kind of error it is. <span class="term">Careless errors and conceptual errors need different responses.</span></p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">02</div>
+      <div>
+        <h3>The cane</h3>
+        <p>Ravi is caned twice on the palm in front of forty children. He does not cry. He also does not raise his hand in mathematics again — not that week, not that year.</p>
+        <p><strong>Why it matters:</strong> punishment suppresses the behaviour, and it does not distinguish between the wrong answer and the hand that gives it.</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">03</div>
+      <div>
+        <h3>The correction</h3>
+        <p>Sunil is asked to look at his own work, find the mistake and try again. He finds it in forty seconds. He is praised for finding it — not for the answer, but for the correction.</p>
+        <p><strong>Why it matters:</strong> <span class="term">Reward the process, not only the product</span> — this is the single most useful principle in the chapter.</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">04</div>
+      <div>
+        <h3>1978 to 2009: the law changes</h3>
+        <p>The cane was normal when this story began. In 2009 the Right to Education Act, section 17, prohibited physical punishment and mental harassment. In 2019 the NCPCR issued detailed guidelines on eliminating corporal punishment.</p>
+        <p><strong>Why it matters:</strong> what was a matter of teacher temperament is now a matter of law and service rules.</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">05</div>
+      <div>
+        <h3>Ten years later</h3>
+        <p>Sunil teaches mathematics in a government school and corrects his students the way he was corrected. Ravi runs a shop and says, without bitterness, "I was never a maths person."</p>
+        <p><strong>Why it matters:</strong> the sentence a child says about himself at thirty was written by a teacher at twelve.</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">06</div>
+      <div>
+        <h3>What the teacher learned</h3>
+        <p>Punishment is quick, and its cost is paid by someone else, years later. Reward is slower, and its benefit is paid to the same child. The third option — <span class="term">correction without humiliation</span> — is the one that actually teaches.</p>
+        <p><strong>Why it matters:</strong> discipline is not the opposite of kindness; it is the form kindness takes when it has to be consistent.</p>
+      </div>
+    </div>
+
+    <div class="pullquote rv">
+      <p>“A reward tells the child what to do again. A punishment tells the child what to avoid — and usually also tells him to avoid the subject.”</p>
+      <cite>The practical difference between the two</cite>
+    </div>
+  </section>
+
+  <section id="meaning">
+    <div class="section-head rv">
+      <div class="story__head">Concept 1</div>
+      <h2>Meaning and place in learning</h2>
+      <p>Both are reinforcement tools. Only one of them builds the subject.</p>
+    </div>
+    <div class="grid">
+      <div class="card card--teal rv">
+        <div class="label">Reward</div>
+        <h3>What it does</h3>
+        <ul>
+          <li>Strengthens the behaviour that earned it</li>
+          <li>Builds confidence and self-efficacy</li>
+          <li>Creates a positive attitude to the subject</li>
+          <li>Works as positive reinforcement</li>
+        </ul>
+      </div>
+      <div class="card card--sienna rv rv-d1">
+        <div class="label">Punishment</div>
+        <h3>What it does</h3>
+        <ul>
+          <li>Suppresses the behaviour temporarily</li>
+          <li>Does not teach the correct response</li>
+          <li>Creates fear, avoidance and truancy</li>
+          <li>Models aggression as a solution</li>
+        </ul>
+      </div>
+      <div class="card card--mauve rv rv-d2">
+        <div class="label">The theory behind it</div>
+        <h3>Thorndike's law of effect</h3>
+        <p>Responses followed by a satisfying state are strengthened; those followed by an annoying state are weakened. This is why both work — and why punishment weakens the wrong thing.</p>
+      </div>
+    </div>
+    <div class="callout rv">
+      <div class="callout__t">The one-line answer</div>
+      <p>"A reward <strong>increases</strong> the probability of a behaviour and a punishment <strong>decreases</strong> it — but only the reward also teaches what should replace it."</p>
+    </div>
+  </section>
+
+  <section id="types">
+    <div class="section-head rv">
+      <div class="story__head">Concept 2</div>
+      <h2>Types of reward and punishment</h2>
+      <p>Know both lists — and know which items are now prohibited.</p>
+    </div>
+    <div class="table-wrap rv">
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Rewards</th><th>Punishments</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Praise</strong> — specific, public or private</td><td><strong>Corporal</strong> — caning, slapping (prohibited)</td></tr>
+            <tr><td><strong>Recognition</strong> — stars, badges, display of work</td><td><strong>Mental harassment</strong> — sarcasm, ridicule, shaming (prohibited)</td></tr>
+            <tr><td><strong>Responsibility</strong> — monitor, group leader</td><td><strong>Detention</strong> — extra work, loss of free time</td></tr>
+            <tr><td><strong>Privilege</strong> — library period, games choice</td><td><strong>Withdrawal of privilege</strong> — loss of a responsibility</td></tr>
+            <tr><td><strong>Marks and certificates</strong></td><td><strong>Verbal warning</strong> — private, specific, brief</td></tr>
+            <tr><td><strong>Intrinsic satisfaction</strong> — the best of all</td><td><strong>Parent contact</strong> — as support, not as threat</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="callout rv">
+      <div class="callout__t">The distinction examiners look for</div>
+      <p><strong>Natural consequence</strong> — the result follows from the act itself (you broke the window, you help repair it). <strong>Punishment</strong> — an unrelated penalty added by an authority. Natural consequences teach; unrelated punishments only frighten.</p>
+    </div>
+  </section>
+
+  <section id="principles">
+    <div class="section-head rv">
+      <div class="story__head">Concept 3</div>
+      <h2>Principles of effective use</h2>
+      <p>Seven rules. Any answer with five of them scores well.</p>
+    </div>
+    <div class="table-wrap rv">
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Principle</th><th>What it means in practice</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Be specific</strong></td><td>"Your diagram is clear" beats "good boy"; name the behaviour so it can be repeated</td></tr>
+            <tr><td><strong>Be immediate</strong></td><td>Delayed consequences connect to nothing</td></tr>
+            <tr><td><strong>Be consistent</strong></td><td>The same act must have the same consequence every day</td></tr>
+            <tr><td><strong>Be proportionate</strong></td><td>The response must match the seriousness of the act</td></tr>
+            <tr><td><strong>Be private when punishing</strong></td><td>Public punishment attacks esteem; private correction protects it</td></tr>
+            <tr><td><strong>Reward effort as well as achievement</strong></td><td>Otherwise only the already-able are rewarded</td></tr>
+            <tr><td><strong>Never punish the whole class for one child</strong></td><td>It produces resentment and collective injustice</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="law">
+    <div class="section-head rv">
+      <div class="story__head">Concept 4</div>
+      <h2>The legal position in India</h2>
+      <p>This is the part that most answers miss, and it carries marks.</p>
+    </div>
+    <div class="grid">
+      <div class="card card--sienna rv"><div class="label">RTE, 2009</div><h3>Section 17</h3><p>Prohibits physical punishment and mental harassment of children, and makes such punishment a matter for disciplinary action against the teacher.</p></div>
+      <div class="card card--teal rv rv-d1"><div class="label">NCPCR, 2019</div><h3>Guidelines</h3><p>Detailed guidelines on eliminating corporal punishment — including a definition of what counts as physical and mental harassment, and the duty of schools to constitute complaint mechanisms.</p></div>
+      <div class="card card--mauve rv rv-d2"><div class="label">Constitution</div><h3>Article 21A and 39(e)</h3><p>The right to education and the duty to protect children against abuse — the constitutional basis for the prohibition.</p></div>
+      <div class="card card--olive rv rv-d3"><div class="label">Also relevant</div><h3>JJ Act, 2015</h3><p>Corporal punishment is recognised as a form of child abuse, and the Act provides for the protection of children in institutions.</p></div>
+    </div>
+    <div class="callout rv">
+      <div class="callout__t">Write this sentence</div>
+      <p>"Corporal punishment is not a permissible disciplinary option in India: <strong>Section 17 of the RTE Act, 2009 prohibits physical punishment and mental harassment</strong>, and the NCPCR guidelines of 2019 lay down the procedure for eliminating it."</p>
+    </div>
+  </section>
+
+  <section id="alternatives">
+    <div class="section-head rv">
+      <div class="story__head">Concept 5</div>
+      <h2>Alternatives and honest evaluation</h2>
+      <p>What to do instead — and the balanced sentence.</p>
+    </div>
+    <div class="grid">
+      <div class="card card--teal rv"><div class="label">Alternative 1</div><h3>Correct, don't punish</h3><p>Show the correct method on the same sum; let the child redo it. The error is the teaching material.</p></div>
+      <div class="card card--mauve rv rv-d1"><div class="label">Alternative 2</div><h3>Natural consequences</h3><p>Let the result follow from the act — the untidy work is redone in the child's own time, not as a penalty but as a completion.</p></div>
+      <div class="card card--sienna rv rv-d2"><div class="label">Alternative 3</div><h3>Private, specific talk</h3><p>Two sentences after class, naming the behaviour and the expected one — no audience, no sarcasm.</p></div>
+      <div class="card card--olive rv rv-d3"><div class="label">Alternative 4</div><h3>Change the task</h3><p>Most disruption is a task that is too easy, too hard or too long. Fix the task before punishing the child.</p></div>
+      <div class="card card--teal rv rv-d4"><div class="label">Alternative 5</div><h3>Reward the process</h3><p>Praise effort, method and correction — not only the right answer.</p></div>
+    </div>
+    <div class="callout rv">
+      <div class="callout__t">The balanced sentence</div>
+      <p>"Reward and punishment are both legitimate tools, but they are not equal: reward builds the subject and the self, while punishment only suppresses the symptom — and corporal punishment is now legally prohibited, so the teacher's skill lies in correction without humiliation."</p>
+    </div>
+  </section>
+
+  <section id="exam">
+    <div class="section-head rv">
+      <div class="story__head">Exam kit</div>
+      <h2>Six things to carry into the hall</h2>
+    </div>
+    <div class="grid">
+      <div class="card card--teal rv"><div class="label">Theory</div><h3>Thorndike's law of effect</h3><p>The basis of both reward and punishment.</p></div>
+      <div class="card card--sienna rv rv-d1"><div class="label">Law</div><h3>RTE s.17, 2009</h3><p>Corporal punishment and mental harassment prohibited.</p></div>
+      <div class="card card--mauve rv rv-d2"><div class="label">Guidelines</div><h3>NCPCR, 2019</h3><p>Procedure for eliminating corporal punishment.</p></div>
+      <div class="card card--olive rv rv-d3"><div class="label">Distinction</div><h3>Natural consequence vs punishment</h3><p>One teaches, the other frightens.</p></div>
+      <div class="card card--teal rv rv-d4"><div class="label">Rule</div><h3>Praise specifically, punish privately</h3><p>The two halves of the same principle.</p></div>
+      <div class="card card--sienna rv rv-d4"><div class="label">Structure</div><h3>Def → 5 points → Example → Conclusion</h3><p>Definition, headed points, one concrete example, one-line close.</p></div>
+    </div>
+
+    <div class="tl rv" style="margin-top:26px">
+      <div class="tl__item"><span class="tl__when">1913</span><h3>Thorndike</h3><p>The law of effect states the principle that reward and punishment both rest on.</p></div>
+      <div class="tl__item"><span class="tl__when">1964–1966</span><h3>Kothari Commission</h3><p>Recommends that corporal punishment be discouraged and that discipline rest on participation.</p></div>
+      <div class="tl__item"><span class="tl__when">2009</span><h3>RTE Act</h3><p>Section 17 prohibits physical punishment and mental harassment.</p></div>
+      <div class="tl__item"><span class="tl__when">2019</span><h3>NCPCR guidelines</h3><p>A national framework for eliminating corporal punishment in schools.</p></div>
+    </div>
+  </section>
+
+  <section id="quiz">
+    <div class="section-head rv">
+      <div class="story__head">Self-test</div>
+      <h2>Ten questions, ten answers</h2>
+      <p>Answer first, then tap to check. Eight or more and the chapter is yours.</p>
+    </div>
+    <div class="quiz rv">
+      <details><summary>What does a reward do to behaviour?</summary><div class="ans">It strengthens the behaviour that earned it, increases the probability that the behaviour will recur, and builds confidence and a positive attitude towards the subject.</div></details>
+      <details><summary>Why is punishment a weaker teaching tool than reward?</summary><div class="ans">Because it only suppresses the behaviour temporarily and does not teach the correct response; it also produces fear, avoidance and truancy, and it teaches the child that aggression is a way of solving problems.</div></details>
+      <details><summary>State Thorndike's law of effect.</summary><div class="ans">Responses followed by a satisfying state of affairs are strengthened, and responses followed by an annoying state of affairs are weakened.</div></details>
+      <details><summary>Name four kinds of reward a teacher can use.</summary><div class="ans">Specific praise, recognition such as stars or display of work, responsibility such as being a monitor, and privileges such as a library period — along with marks, certificates and the intrinsic satisfaction of the work itself.</div></details>
+      <details><summary>Distinguish a natural consequence from a punishment.</summary><div class="ans">A natural consequence follows from the act itself — a child who breaks a window helps repair it. A punishment is an unrelated penalty added by an authority. Natural consequences teach; unrelated punishments only frighten.</div></details>
+      <details><summary>Give five principles for using reward and punishment well.</summary><div class="ans">Be specific, naming the behaviour; be immediate; be consistent; be proportionate; punish privately and never humiliate; and reward effort as well as achievement.</div></details>
+      <details><summary>What does Section 17 of the RTE Act, 2009 provide?</summary><div class="ans">It prohibits physical punishment and mental harassment of children, and provides that such punishment shall be a matter for disciplinary action against the person responsible.</div></details>
+      <details><summary>What are the NCPCR guidelines of 2019?</summary><div class="ans">Detailed guidelines issued to eliminate corporal punishment in schools — defining physical punishment and mental harassment, and requiring schools to constitute mechanisms for complaints and for the protection of children.</div></details>
+      <details><summary>Why should punishment never be given in public?</summary><div class="ans">Because public punishment attacks the child's self-esteem in front of peers, produces humiliation and resentment rather than learning, and often makes the class sympathise with the offender and resist the teacher.</div></details>
+      <details><summary>Suggest three alternatives to punishment.</summary><div class="ans">Correct the error on the same task and let the child redo it; allow a natural consequence to follow from the act; and hold a brief, private and specific conversation naming the behaviour and the expected one.</div></details>
+    </div>
+  </section>
+
+  <footer>
+    <p><strong>Class 12 Pedagogy · Chapter 21 — Reward and Punishment.</strong> Animated study notes.</p>
+    <p>Companion to the solved question bank for this chapter. Every fact here also appears, with Hindi translation, in the question bank PDF.</p>
+  </footer>
+</div>
+
+<script>
+const prog = document.getElementById('prog');
+addEventListener('scroll', () => {
+  const h = document.documentElement;
+  prog.style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%';
+}, {passive:true});
+
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  });
+}, {threshold: 0.12, rootMargin: '0px 0px -8% 0px'});
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+</script>
+</body>
+</html>

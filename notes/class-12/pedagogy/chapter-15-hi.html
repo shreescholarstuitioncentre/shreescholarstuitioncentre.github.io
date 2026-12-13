@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>अध्याय 15 — स्त्री शिक्षा · एनिमेटेड नोट्स</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:ital@0;1&family=Mukta:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --font-display:'Tiro Devanagari Hindi',Georgia,serif;
+  --font-body:'Mukta','Noto Sans Devanagari',system-ui,sans-serif;
+  --font-mono:'IBM Plex Mono','SF Mono',monospace;
+
+  --bg:#fbf5f3;
+  --surface:#fffdfb;
+  --surface-2:#f4ebe6;
+  --ink:#2a1d22;
+  --ink-soft:#5d4a50;
+  --ink-dim:#97828a;
+  --line:rgba(42,29,34,.13);
+  --line-strong:rgba(42,29,34,.24);
+
+  --rose:#9c3352;
+  --rose-soft:rgba(156,51,82,.10);
+  --teal:#2f6b63;
+  --teal-soft:rgba(47,107,99,.10);
+  --gold:#a8801a;
+  --gold-soft:rgba(168,128,26,.13);
+  --indigo:#3a4a6b;
+  --indigo-soft:rgba(58,74,107,.10);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#150f11;--surface:#1d1518;--surface-2:#251b1e;
+    --ink:#f2e6e2;--ink-soft:#c6b2ad;--ink-dim:#957f7a;
+    --line:rgba(242,230,226,.12);--line-strong:rgba(242,230,226,.22);
+    --rose:#e59cb4;--rose-soft:rgba(229,156,180,.14);
+    --teal:#8ec8bd;--teal-soft:rgba(142,200,189,.14);
+    --gold:#e0bb5e;--gold-soft:rgba(224,187,94,.14);
+    --indigo:#9db4d8;--indigo-soft:rgba(157,180,216,.14);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--font-body);background:var(--bg);color:var(--ink);font-size:17px;line-height:1.85;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background-image:radial-gradient(circle at 50% -12%, var(--rose-soft), transparent 58%)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px;position:relative;z-index:1}
+
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--rose),var(--gold));z-index:60;transition:width .1s linear}
+
+.chips{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%, transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);margin-bottom:6px}
+.chips__in{display:flex;gap:8px;overflow-x:auto;padding:10px 22px;max-width:1080px;margin:0 auto;scrollbar-width:none}
+.chips__in::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;font-family:var(--font-body);font-weight:500;font-size:13px;color:var(--ink-soft);text-decoration:none;border:1px solid var(--line-strong);border-radius:999px;padding:5px 14px;transition:.2s;white-space:nowrap}
+.chip:hover{color:var(--rose);border-color:var(--rose);background:var(--rose-soft)}
+
+.hero{padding:56px 0 8px}
+.kicker{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--rose);margin-bottom:16px}
+h1{font-family:var(--font-display);font-weight:400;font-size:clamp(34px,5.6vw,56px);line-height:1.26;margin:0 0 18px}
+h1 em{font-style:italic;color:var(--rose)}
+.lede{font-size:clamp(17px,1.6vw,19.5px);color:var(--ink-soft);max-width:62ch;margin:0 0 8px}
+.hero__meta{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 4px}
+.pill{font-family:var(--font-body);font-size:12.5px;font-weight:500;border-radius:6px;padding:4px 11px;background:var(--teal-soft);color:var(--teal)}
+
+.scene{margin:26px 0 8px;border:1px solid var(--line-strong);border-radius:16px;overflow:hidden;background:linear-gradient(180deg,#fdf1e8 0%,#f8e9e2 55%,#f0e2dc 100%);position:relative;box-shadow:0 18px 40px -28px rgba(42,29,34,.5)}
+@media (prefers-color-scheme: dark){.scene{background:linear-gradient(180deg,#241a1c 0%,#241a1b 55%,#281d1d 100%)}}
+.scene svg{display:block;width:100%;height:auto}
+.scene__cap{position:absolute;left:16px;bottom:12px;font-family:var(--font-body);font-size:12px;color:var(--ink-dim);background:color-mix(in srgb,var(--bg) 70%,transparent);padding:3px 10px;border-radius:5px}
+
+.story{padding:46px 0 10px}
+.story__head{font-family:var(--font-body);font-weight:600;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--teal);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.story__head::before{content:'';width:8px;height:8px;border-radius:50%;background:currentColor}
+h2{font-family:var(--font-display);font-weight:400;font-size:clamp(25px,3.4vw,36px);line-height:1.3;margin:0 0 10px}
+h3{font-family:var(--font-display);font-weight:400;font-size:21px;margin:0 0 4px;line-height:1.42}
+
+.scene-card{display:grid;grid-template-columns:64px 1fr;gap:18px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:14px 0;position:relative;box-shadow:0 1px 2px rgba(42,29,34,.05)}
+.scene-card__num{font-family:var(--font-mono);font-size:12px;font-weight:600;color:var(--rose);border:1px solid var(--line-strong);border-radius:10px;height:52px;display:flex;align-items:center;justify-content:center;background:var(--rose-soft)}
+.scene-card p{margin:6px 0 0;color:var(--ink-soft);font-size:16px}
+.scene-card p:first-of-type{margin-top:0}
+.scene-card .term{color:var(--rose);font-weight:600}
+@media (max-width:640px){.scene-card{grid-template-columns:1fr;gap:10px}.scene-card__num{width:52px}}
+
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(258px,1fr))}
+.grid>*{min-width:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px;transition:transform .25s ease,box-shadow .25s ease}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 26px -18px rgba(42,29,34,.5)}
+.card--rose{border-left:3px solid var(--rose)}
+.card--teal{border-left:3px solid var(--teal)}
+.card--gold{border-left:3px solid var(--gold)}
+.card--indigo{border-left:3px solid var(--indigo)}
+.label{font-family:var(--font-body);font-weight:600;font-size:11.5px;letter-spacing:.1em;color:var(--ink-dim);display:flex;align-items:center;gap:7px;margin-bottom:6px}
+.label::before{content:'';width:7px;height:7px;border-radius:50%;background:currentColor}
+.card--rose .label{color:var(--rose)}
+.card--teal .label{color:var(--teal)}
+.card--gold .label{color:var(--gold)}
+.card--indigo .label{color:var(--indigo)}
+.card ul{margin:8px 0 0;padding-left:1.2em}
+.card li{margin:4px 0;color:var(--ink-soft);font-size:15.5px}
+.card li::marker{color:var(--ink-dim)}
+
+section{padding:44px 0}
+.section-head{margin-bottom:22px}
+.section-head p{color:var(--ink-soft);max-width:62ch;margin:8px 0 0}
+
+.table-wrap{border:1px solid var(--line-strong);border-radius:14px;overflow:hidden;background:var(--surface)}
+.table-scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+thead{position:sticky;top:0;z-index:2}
+th{background:var(--surface-2);font-family:var(--font-body);font-weight:600;font-size:12px;color:var(--ink-dim);text-align:left;padding:12px 16px;border-bottom:2px solid var(--line-strong);white-space:nowrap}
+td{padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink-soft)}
+tbody tr:nth-child(even){background:var(--teal-soft)}
+tbody tr:hover{background:var(--rose-soft)}
+tbody tr:last-child td{border-bottom:none}
+td strong{color:var(--ink);font-weight:600}
+
+.tl{position:relative;padding-left:26px;margin-top:8px}
+.tl::before{content:'';position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:linear-gradient(180deg,var(--rose),var(--gold),var(--teal))}
+.tl__item{position:relative;padding:0 0 20px 8px}
+.tl__item::before{content:'';position:absolute;left:-24px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2.5px solid var(--rose)}
+.tl__item:nth-child(2)::before{border-color:var(--gold)}
+.tl__item:nth-child(3)::before{border-color:var(--teal)}
+.tl__item:nth-child(4)::before{border-color:var(--indigo)}
+.tl__when{font-family:var(--font-body);font-weight:600;font-size:12px;color:var(--ink-dim);display:block;margin-bottom:2px}
+
+.pullquote{margin:34px 0;padding:6px 0 6px 22px;border-left:3px solid var(--rose)}
+.pullquote p{font-family:var(--font-display);font-size:clamp(18px,2vw,22px);line-height:1.7;margin:0;color:var(--ink)}
+.pullquote cite{display:block;margin-top:8px;font-family:var(--font-body);font-size:13px;color:var(--ink-dim);font-style:normal}
+
+.callout{padding:16px 20px;border-radius:12px;border-left:4px solid var(--gold);background:var(--gold-soft);margin:22px 0}
+.callout__t{font-weight:700;color:var(--gold);margin-bottom:6px;font-size:13px;letter-spacing:.06em}
+.callout p{margin:0;color:var(--ink-soft);font-size:15.5px}
+
+.quiz{background:var(--surface);border:1px solid var(--line-strong);border-radius:14px;overflow:hidden}
+.quiz details{border-bottom:1px solid var(--line)}
+.quiz details:last-child{border-bottom:none}
+.quiz summary{cursor:pointer;list-style:none;padding:14px 20px;display:flex;gap:12px;align-items:flex-start;font-weight:500;transition:background .15s;font-size:16px}
+.quiz summary::-webkit-details-marker{display:none}
+.quiz summary:hover{background:var(--surface-2)}
+.quiz summary::before{content:'?';font-family:var(--font-mono);font-size:12px;color:var(--rose);border:1px solid var(--rose);border-radius:50%;width:22px;height:22px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;margin-top:4px}
+.quiz details[open] summary::before{content:'✓';background:var(--rose);color:#fff;border-color:var(--rose)}
+.quiz .ans{padding:0 20px 16px 54px;color:var(--ink-soft);font-size:15.5px}
+
+footer{padding:50px 0 70px;border-top:1px solid var(--line);margin-top:30px;color:var(--ink-dim);font-size:14.5px}
+footer p{margin:6px 0}
+
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.2,.7,.3,1),transform .7s cubic-bezier(.2,.7,.3,1)}
+.rv.in{opacity:1;transform:none}
+.rv-d1{transition-delay:.07s}.rv-d2{transition-delay:.14s}.rv-d3{transition-delay:.21s}.rv-d4{transition-delay:.28s}
+
+@keyframes rise{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+@keyframes sway{0%,100%{transform:rotate(-1.2deg)}50%{transform:rotate(1.2deg)}}
+@keyframes walk{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.2px)}}
+@keyframes fly{0%{transform:translate(0,0)}50%{transform:translate(14px,-7px)}100%{transform:translate(0,0)}}
+@keyframes drift{0%{transform:translate(0,0);opacity:0}12%{opacity:.8}100%{transform:translate(24px,70px);opacity:0}}
+@keyframes glow{0%,100%{opacity:.55;transform:scale(1)}50%{opacity:1;transform:scale(1.12)}}
+.sun{transform-origin:center;animation:rise 1.6s cubic-bezier(.2,.7,.3,1) both}
+.tree{transform-origin:bottom center;animation:sway 9s ease-in-out infinite}
+.girl{animation:walk 1.2s ease-in-out infinite}
+.bird{animation:fly 7s ease-in-out infinite}
+.leaf{animation:drift 9s linear infinite}
+.leaf2{animation:drift 11s linear infinite 1.5s}
+.lamp{animation:glow 2.6s ease-in-out infinite}
+.bldg{animation:rise 1.2s .25s cubic-bezier(.2,.7,.3,1) both}
+.ground{animation:rise 1.4s .1s cubic-bezier(.2,.7,.3,1) both}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .rv{opacity:1;transform:none}
+}
+@media (max-width:768px){section{padding:32px 0}.hero{padding:34px 0 4px}body{font-size:16.5px}}
+</style>
+</head>
+<body>
+<div class="progress" id="prog"></div>
+
+<nav class="chips">
+  <div class="chips__in">
+    <a class="chip" href="#story">कहानी</a>
+    <a class="chip" href="#meaning">महत्व</a>
+    <a class="chip" href="#history">इतिहास</a>
+    <a class="chip" href="#law">संविधान</a>
+    <a class="chip" href="#schemes">योजनाएँ</a>
+    <a class="chip" href="#barriers">बाधाएँ</a>
+    <a class="chip" href="#exam">परीक्षा किट</a>
+    <a class="chip" href="#quiz">स्व-परीक्षण</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <header class="hero">
+    <div class="kicker">कक्षा 12 शिक्षाशास्त्र · अध्याय 15</div>
+    <h1>स्त्री शिक्षा<br><em>— वह प्रश्न जिसमें दो हज़ार वर्ष लगे</em></h1>
+    <p class="lede">गार्गी ने खुली सभा में याज्ञवल्क्य से शास्त्रार्थ किया। तेईस शताब्दी बाद सावित्रीबाई फुले को बालिकाओं को पढ़ाने जाते समय पत्थर मारे गए। यह अध्याय उन दो चलने के बीच की दूरी है।</p>
+    <div class="hero__meta">
+      <span class="pill">1848</span>
+      <span class="pill">8.9% → 65.46%</span>
+      <span class="pill">अनुच्छेद 15(3)</span>
+    </div>
+
+    <div class="scene">
+      <svg viewBox="0 0 900 320" role="img" aria-label="पुस्तक लेकर विद्यालय जाती बालिका, विद्यालय भवन, वृक्ष और जलता दीपक">
+        <defs>
+          <linearGradient id="sky15" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#fdf0e4"/><stop offset="100%" stop-color="#faeade"/>
+          </linearGradient>
+          <linearGradient id="hillQ" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#e2cfc6"/><stop offset="100%" stop-color="#cfb8ae"/>
+          </linearGradient>
+          <linearGradient id="hillR" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#c2a89e"/><stop offset="100%" stop-color="#ad9288"/>
+          </linearGradient>
+          <radialGradient id="sunG15" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#fbd9b0"/><stop offset="70%" stop-color="#f0c294"/><stop offset="100%" stop-color="#e8b483" stop-opacity=".3"/>
+          </radialGradient>
+        </defs>
+
+        <rect width="900" height="320" fill="url(#sky15)"/>
+        <circle class="sun" cx="160" cy="72" r="34" fill="url(#sunG15)"/>
+
+        <g class="bird" opacity=".45">
+          <path d="M700 60 q9 -7 18 0" fill="none" stroke="#8a7466" stroke-width="2" stroke-linecap="round"/>
+          <path d="M728 52 q8 -6 16 0" fill="none" stroke="#8a7466" stroke-width="2" stroke-linecap="round"/>
+        </g>
+
+        <path class="ground" d="M0 236 Q230 208 460 228 T900 220 L900 320 L0 320 Z" fill="url(#hillQ)"/>
+        <path class="ground" d="M0 262 Q270 234 530 252 T900 246 L900 320 L0 320 Z" fill="url(#hillR)"/>
+
+        <g class="bldg">
+          <rect x="580" y="200" width="190" height="48" fill="#f7ece2"/>
+          <path d="M580 200 L675 168 L770 200 Z" fill="#9c3352"/>
+          <rect x="652" y="214" width="32" height="34" fill="#7b5230"/>
+          <rect x="596" y="212" width="22" height="15" fill="#cfe0d4"/>
+          <rect x="732" y="212" width="22" height="15" fill="#cfe0d4"/>
+        </g>
+
+        <g class="bldg" style="animation-delay:.5s">
+          <rect x="806" y="222" width="20" height="24" rx="3" fill="#a8801a"/>
+          <circle class="lamp" cx="816" cy="216" r="7" fill="#f6c96a"/>
+          <path d="M816 204 v-8" stroke="#a8801a" stroke-width="2"/>
+        </g>
+
+        <g class="tree" style="transform-origin:120px 252px">
+          <rect x="116" y="206" width="7" height="46" fill="#6f5c3e"/>
+          <circle cx="120" cy="194" r="27" fill="#6f8a5e"/>
+          <circle cx="98" cy="208" r="18" fill="#7e9a6c"/>
+          <circle cx="142" cy="208" r="18" fill="#5f7a50"/>
+        </g>
+
+        <path d="M60 320 Q260 292 470 264" fill="none" stroke="#ecdccf" stroke-width="22" stroke-linecap="round" opacity=".85"/>
+        <path d="M60 320 Q260 292 470 264" fill="none" stroke="#d4bfae" stroke-width="2" stroke-dasharray="7 9" stroke-linecap="round"/>
+
+        <g class="girl" style="transform-origin:330px 300px">
+          <circle cx="330" cy="266" r="7" fill="#7a5236"/>
+          <path d="M330 274 L330 292 L323 312 M330 292 L338 312" stroke="#9c3352" stroke-width="4" stroke-linecap="round" fill="none"/>
+          <path d="M330 274 q-10 6 -12 22 l24 0 q-2 -16 -12 -22 z" fill="#9c3352"/>
+          <rect x="340" y="278" width="14" height="10" rx="1.5" fill="#fffdf6" stroke="#a8801a" stroke-width="1.2"/>
+        </g>
+
+        <ellipse class="leaf" cx="520" cy="80" rx="4" ry="2.3" fill="#7e9a6c"/>
+        <ellipse class="leaf2" cx="580" cy="62" rx="3.4" ry="2" fill="#cfb8ae"/>
+      </svg>
+      <span class="scene__cap">विद्यालय तक का रास्ता — 1848 और आज</span>
+    </div>
+  </header>
+
+  <section id="story">
+    <div class="section-head rv">
+      <div class="story__head">कहानी</div>
+      <h2>एक लम्बे प्रश्न के छह दृश्य</h2>
+      <p>इस अध्याय की प्रत्येक योजना उस प्रश्न का उत्तर है जो सदियों तक पूछा गया और टाला गया।</p>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">01</div>
+      <div>
+        <h3>मिथिला की सभा</h3>
+        <p><span class="term">गार्गी वाचक्नवी</span> विद्वानों की खुली सभा में दार्शनिक याज्ञवल्क्य से प्रश्न करती हैं। वे कौतूहल नहीं, सहभागी हैं। बृहदारण्यक उपनिषद उस शास्त्रार्थ को बिना संकोच दर्ज करता है।</p>
+        <p><strong>क्यों महत्वपूर्ण:</strong> स्त्री शिक्षा का प्राचीनतम भारतीय प्रमाण कोई रियायत नहीं — एक तर्क है।</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">02</div>
+      <div>
+        <h3>1848: पहला पत्थर</h3>
+        <p><span class="term">सावित्रीबाई फुले</span> अपने पति ज्योतिबा के साथ पुणे के भिडे वाडा में बालिकाओं का विद्यालय खोलती हैं। पढ़ाने जाते समय उन पर पत्थर और गोबर फेंके जाते हैं। वे थैले में अतिरिक्त साड़ी रखती हैं और पहुँचकर बदल लेती हैं। नौ बालिकाएँ नामांकित होती हैं।</p>
+        <p><strong>क्यों महत्वपूर्ण:</strong> यहीं स्त्री शिक्षा पाठ से भवन बन जाती है — जिसका एक दरवाज़ा है।</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">03</div>
+      <div>
+        <h3>1882: आयोग पूछता है</h3>
+        <p>हन्टर आयोग पहला आयोग है जो स्त्री शिक्षा को दान नहीं, नीति का विषय मानता है। यह अधिक बालिका विद्यालय, महिला शिक्षक तथा बालिकाओं के अनुकूल पाठ्यक्रम की सिफारिश करता है — यद्यपि यह मान लेता है कि उनकी शिक्षा घरेलू होगी।</p>
+        <p><strong>क्यों महत्वपूर्ण:</strong> उस सिफारिश के भीतर की यह मान्यता एक शताब्दी तक जीवित रहती है।</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">04</div>
+      <div>
+        <h3>1951: 8.9 प्रतिशत</h3>
+        <p>स्वतन्त्रता के समय ग्यारह में से एक से भी कम स्त्री पढ़ सकती है। संविधान समता का वचन दे चुका है, और अनुच्छेद 15(3) स्त्रियों हेतु विशेष प्रावधान की अनुमति दे चुका है। वचन और रजिस्टर के बीच का अन्तर बहुत बड़ा है।</p>
+        <p><strong>क्यों महत्वपूर्ण:</strong> अध्याय इस संख्या से आरम्भ होता है, संवैधानिक पाठ से नहीं।</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">05</div>
+      <div>
+        <h3>1986 से 2004: व्यवस्था</h3>
+        <p>एनपीई 1986 स्त्री शिक्षा को पृथक केन्द्र बनाती है; महिला समाख्या ग्रामीण स्त्रियों को संगठित करती है; केवीजीबी पिछड़े खण्डों में बालिकाओं हेतु आवासीय विद्यालय खोलती है; मध्याह्न भोजन और निःशुल्क साइकिल दो विशिष्ट बाधाएँ हटाते हैं।</p>
+        <p><strong>क्यों महत्वपूर्ण:</strong> प्रत्येक योजना एक पहचानी गई बाधा पर प्रहार करती है, सामान्य "जागरूकता" पर नहीं।</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">06</div>
+      <div>
+        <h3>2011: 65.46 प्रतिशत — और एक बालिका</h3>
+        <p>महिला साक्षरता 65.46 प्रतिशत तक पहुँचती है। उसी गाँव में जहाँ 1951 में विद्यालय खुला था, एक बालिका अब कक्षा बारह में है और शिक्षिका बनना चाहती है। अन्तर 8.9 से 65.46 तक सिकुड़ा है — पर बन्द नहीं हुआ।</p>
+        <p><strong>क्यों महत्वपूर्ण:</strong> उपलब्धि वास्तविक है और कार्य अधूरा; दोनों उत्तर में चाहिए।</p>
+      </div>
+    </div>
+
+    <div class="pullquote rv">
+      <p>“एक बालक को पढ़ाओ तो एक व्यक्ति पढ़ता है। एक बालिका को पढ़ाओ तो एक पीढ़ी पढ़ती है।”</p>
+      <cite>भारत की प्रत्येक बालिका-शिक्षा योजना के पीछे यही तर्क है</cite>
+    </div>
+  </section>
+
+  <section id="meaning">
+    <div class="section-head rv">
+      <div class="story__head">अवधारणा 1</div>
+      <h2>स्त्री शिक्षा भिन्न क्यों है</h2>
+      <p>चार कारण — और चौथा ही इसे राष्ट्रीय प्राथमिकता बनाता है।</p>
+    </div>
+    <div class="grid">
+      <div class="card card--rose rv"><div class="label">कारण 1</div><h3>यह अधिकार है</h3><p>अनुच्छेद 14, 15 और 21A प्रत्येक बालक हेतु शिक्षा का अधिकार देते हैं। बालिकाओं को वंचित रखना परम्परा नहीं, अधिकार-भंग है।</p></div>
+      <div class="card card--teal rv rv-d1"><div class="label">कारण 2</div><h3>यह गुणक है</h3><p>शिक्षित स्त्री के बालक स्वस्थ, पोषित और विद्यालय में अधिक होते हैं। एक शिक्षा से अनेक लाभ निकलते हैं।</p></div>
+      <div class="card card--gold rv rv-d2"><div class="label">कारण 3</div><h3>यह अर्थव्यवस्था बदलती है</h3><p>काम में स्त्रियों की अधिक भागीदारी घरेलू आय और राष्ट्रीय वृद्धि बढ़ाती है; स्त्री शिक्षा इसका सबसे प्रबल पूर्वसूचक है।</p></div>
+      <div class="card card--indigo rv rv-d3"><div class="label">कारण 4</div><h3>यह अगली पीढ़ी बदलती है</h3><p>माता की शिक्षा बालक के जीवन, पोषण और विद्यालयीकरण का सबसे प्रबल पूर्वसूचक है — आय से भी अधिक।</p></div>
+    </div>
+    <div class="callout rv">
+      <div class="callout__t">याद रखने योग्य पंक्ति</div>
+      <p>"स्त्री शिक्षा को <strong>गुणक</strong> कहा जाता है क्योंकि उसके लाभ स्त्री पर समाप्त नहीं होते — वे उसके बालकों, उसके घर और अगली पीढ़ी तक पहुँचते हैं।"</p>
+    </div>
+  </section>
+
+  <section id="history">
+    <div class="section-head rv">
+      <div class="story__head">अवधारणा 2</div>
+      <h2>चार काल, चार स्थितियाँ</h2>
+      <p>स्त्री शिक्षा की स्थिति उठती और गिरती है। गिरावट जानना उतना ही आवश्यक है जितना उत्थान।</p>
+    </div>
+    <div class="table-wrap rv">
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>काल</th><th>स्थिति</th><th>प्रमाण</th></tr></thead>
+          <tbody>
+            <tr><td><strong>वैदिक</strong></td><td>अपेक्षाकृत खुला, फिर सँकरा</td><td>घोषा एवं अपाला मन्त्र रचती हैं; बालिकाओं का विद्या में प्रवेश</td></tr>
+            <tr><td><strong>उपनिषदिक</strong></td><td>उच्चतम बिन्दु</td><td>गार्गी याज्ञवल्क्य से शास्त्रार्थ करती हैं; मैत्रेयी धन के स्थान पर ज्ञान चुनती हैं</td></tr>
+            <tr><td><strong>बौद्ध</strong></td><td>स्त्रियों की संघ</td><td>महाप्रजापति गौतमी भिक्षुणी संघ स्थापित करती हैं; थेरीगाथा में भिक्षुणियों के पद्य</td></tr>
+            <tr><td><strong>मध्यकाल</strong></td><td>सीमित</td><td>पर्दा एवं बाल-विवाह; मीराबाई तथा ज़ेब-उन-निसा जैसे अपवाद</td></tr>
+            <tr><td><strong>औपनिवेशिक</strong></td><td>सुधार से पुनर्जीवन</td><td>सावित्रीबाई फुले 1848; विद्यासागर एवं विधवा पुनर्विवाह; एसएनडीटी विश्वविद्यालय 1916</td></tr>
+            <tr><td><strong>स्वतन्त्र भारत</strong></td><td>संवैधानिक अधिकार</td><td>अनुच्छेद 14, 15(3), 21A; केवीजीबी; 2011 में 65.46% साक्षरता</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="law">
+    <div class="section-head rv">
+      <div class="story__head">अवधारणा 3</div>
+      <h2>संवैधानिक प्रावधान</h2>
+      <p>छह अनुच्छेद। अनुच्छेद 15(3) वही है जो विशेष प्रावधान की अनुमति देता है — और सबसे अधिक छूट जाता है।</p>
+    </div>
+    <div class="table-wrap rv">
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>अनुच्छेद</th><th>क्या प्रदान करता है</th></tr></thead>
+          <tbody>
+            <tr><td><strong>अनुच्छेद 14</strong></td><td>विधि के समक्ष समता तथा विधियों का समान संरक्षण</td></tr>
+            <tr><td><strong>अनुच्छेद 15(1)</strong></td><td>धर्म, मूलवंश, जाति, लिंग अथवा जन्मस्थान के आधार पर विभेद नहीं</td></tr>
+            <tr><td><strong>अनुच्छेद 15(3)</strong></td><td>राज्य <strong>स्त्रियों एवं बालकों हेतु विशेष प्रावधान</strong> कर सकता है — प्रत्येक बालिका-योजना का आधार</td></tr>
+            <tr><td><strong>अनुच्छेद 21A</strong></td><td>6–14 वर्ष के सभी बालकों हेतु निःशुल्क एवं अनिवार्य शिक्षा</td></tr>
+            <tr><td><strong>अनुच्छेद 39(d)</strong></td><td>पुरुष एवं स्त्री हेतु समान कार्य का समान वेतन</td></tr>
+            <tr><td><strong>अनुच्छेद 51A(ङ)</strong></td><td>स्त्रियों की गरिमा के विरुद्ध प्रथाओं का त्याग करने का मूल कर्तव्य</td></tr>
+            <tr><td><strong>73वाँ एवं 106वाँ संशोधन</strong></td><td>पंचायतों में, तथा लोकसभा एवं विधानसभाओं में स्त्रियों हेतु आरक्षण</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="callout rv">
+      <div class="callout__t">15(3) क्यों महत्वपूर्ण है</div>
+      <p>क्योंकि यह मानक आपत्ति का उत्तर देता है — "क्या बालिकाओं हेतु छात्रवृत्ति विभेद नहीं?" <strong>नहीं: अनुच्छेद 15(3) स्त्रियों हेतु विशेष प्रावधान की स्पष्ट अनुमति देता है</strong>, क्योंकि सदियों के बहिष्कार के बाद केवल औपचारिक समता पर्याप्त नहीं।</p>
+    </div>
+  </section>
+
+  <section id="schemes">
+    <div class="section-head rv">
+      <div class="story__head">अवधारणा 4</div>
+      <h2>योजनाएँ और प्रत्येक किस बाधा पर प्रहार करती है</h2>
+      <p>योजना को बाधा से जोड़िए — यही सूची को उत्तर बना देता है।</p>
+    </div>
+    <div class="table-wrap rv">
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>योजना</th><th>वर्ष</th><th>किस बाधा पर प्रहार</th></tr></thead>
+          <tbody>
+            <tr><td><strong>केवीजीबी</strong></td><td>2004</td><td>पास में माध्यमिक विद्यालय नहीं — बालिकाओं हेतु आवासीय विद्यालय</td></tr>
+            <tr><td><strong>महिला समाख्या</strong></td><td>1988</td><td>स्त्रियों में आत्मविश्वास एवं संगठन की कमी</td></tr>
+            <tr><td><strong>बेटी बचाओ बेटी पढ़ाओ</strong></td><td>2015</td><td>पुत्र-पक्षपात तथा बालिकाओं का कम नामांकन</td></tr>
+            <tr><td><strong>निःशुल्क साइकिल</strong></td><td>2000 का दशक</td><td>माध्यमिक विद्यालय तक की दूरी</td></tr>
+            <tr><td><strong>पृथक शौचालय</strong></td><td>एसएसए/आरटीई</td><td>यौवनारम्भ पर विद्यालय-त्याग</td></tr>
+            <tr><td><strong>मध्याह्न भोजन</strong></td><td>1995</td><td>पोषण तथा बालिका को विद्यालय भेजने की लागत</td></tr>
+            <tr><td><strong>आरटीई 25% कोटा</strong></td><td>2009</td><td>निर्धनता, जो गरीब बालिकाओं को निजी विद्यालयों से बाहर रखती है</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="barriers">
+    <div class="section-head rv">
+      <div class="story__head">अवधारणा 5</div>
+      <h2>बाधाएँ — और ईमानदार मूल्यांकन</h2>
+      <p>छह बाधाएँ, फिर बही-खाते के दोनों पक्ष।</p>
+    </div>
+    <div class="grid">
+      <div class="card card--rose rv"><div class="label">बाधा 1</div><h3>दूरी एवं सुरक्षा</h3><p>आठ किलोमीटर दूर माध्यमिक विद्यालय, सुरक्षित साधन के बिना, बालिका की शिक्षा बालक से अधिक बार समाप्त कर देता है।</p></div>
+      <div class="card card--teal rv rv-d1"><div class="label">बाधा 2</div><h3>बाल-विवाह</h3><p>बाल-विवाह प्रतिषेध अधिनियम 2006 है; पर प्रवर्तन और सामाजिक दबाव सदैव साथ नहीं चलते।</p></div>
+      <div class="card card--gold rv rv-d2"><div class="label">बाधा 3</div><h3>घरेलू कार्य</h3><p>पानी, भाई-बहन, रसोई और देखभाल का भार बालिकाओं पर अधिक पड़ता है, और विद्यालय को सबसे पहले समय चाहिए।</p></div>
+      <div class="card card--indigo rv rv-d3"><div class="label">बाधा 4</div><h3>निर्धनता एवं पुत्र-पक्षपात</h3><p>जब एक ही बालक भेजा जा सकता है, बालक चुना जाता है — सबसे प्रबल बाधा।</p></div>
+      <div class="card card--rose rv rv-d4"><div class="label">बाधा 5</div><h3>विद्यालय का वातावरण</h3><p>शौचालय नहीं, महिला शिक्षक नहीं, पाठ्यपुस्तकों में लैंगिक पूर्वाग्रह, और रास्ते में उत्पीड़न।</p></div>
+      <div class="card card--teal rv rv-d4"><div class="label">बाधा 6</div><h3>यौवनारम्भ पर त्याग</h3><p>उच्च प्राथमिक में संक्रमण पर उपस्थिति तेज़ी से गिरती है — वही बिन्दु जहाँ शौचालय और स्वच्छता सर्वाधिक मायने रखते हैं।</p></div>
+    </div>
+    <div class="callout rv">
+      <div class="callout__t">सन्तुलित वाक्य</div>
+      <p>"महिला साक्षरता 1951 के 8.9 प्रतिशत से 2011 में 65.46 प्रतिशत हुई — यह वास्तविक उपलब्धि है — पर लैंगिक अन्तर, माध्यमिक स्तर पर विद्यालय-त्याग तथा नेतृत्व में स्त्रियों की कमी दिखाती है कि पहुँच समता से तेज़ बढ़ी।"</p>
+    </div>
+  </section>
+
+  <section id="exam">
+    <div class="section-head rv">
+      <div class="story__head">परीक्षा किट</div>
+      <h2>परीक्षा-कक्ष में छह चीज़ें</h2>
+    </div>
+    <div class="grid">
+      <div class="card card--rose rv"><div class="label">संख्याएँ</div><h3>8.9% → 65.46%</h3><p>महिला साक्षरता, 1951 से 2011।</p></div>
+      <div class="card card--teal rv rv-d1"><div class="label">तिथियाँ</div><h3>1848 · 1882 · 1916 · 2004</h3><p>प्रथम बालिका विद्यालय, हन्टर, एसएनडीटी, केवीजीबी।</p></div>
+      <div class="card card--gold rv rv-d2"><div class="label">अनुच्छेद</div><h3>15(3)</h3><p>स्त्रियों हेतु विशेष प्रावधान — मुख्य अनुच्छेद।</p></div>
+      <div class="card card--indigo rv rv-d3"><div class="label">नाम</div><h3>गार्गी · मैत्रेयी · सावित्रीबाई · कर्वे</h3><p>एक प्राचीन, एक उपनिषदिक, एक आधुनिक, एक संस्थागत।</p></div>
+      <div class="card card--rose rv rv-d4"><div class="label">शब्द</div><h3>गुणक</h3><p>स्त्री शिक्षा को पृथक क्यों माना जाता है।</p></div>
+      <div class="card card--teal rv rv-d4"><div class="label">ढाँचा</div><h3>परिभाषा → 5 बिन्दु → उदाहरण → निष्कर्ष</h3><p>परिभाषा, शीर्षकित बिन्दु, एक ठोस उदाहरण, एक पंक्ति का निष्कर्ष।</p></div>
+    </div>
+
+    <div class="tl rv" style="margin-top:26px">
+      <div class="tl__item"><span class="tl__when">1848–1916</span><h3>द्वार खुलता है</h3><p>सावित्रीबाई फुले का विद्यालय; हन्टर आयोग 1882; एसएनडीटी महिला विश्वविद्यालय 1916।</p></div>
+      <div class="tl__item"><span class="tl__when">1950–1966</span><h3>अधिकार एवं अभिकल्प</h3><p>संवैधानिक समता; कोठारी आयोग बालिका शिक्षा को राष्ट्रीय विकास का सर्वाधिक महत्वपूर्ण कारक कहता है।</p></div>
+      <div class="tl__item"><span class="tl__when">1986–2004</span><h3>लक्षित योजनाएँ</h3><p>एनपीई 1986 का केन्द्र; महिला समाख्या 1988; मध्याह्न भोजन 1995; केवीजीबी 2004।</p></div>
+      <div class="tl__item"><span class="tl__when">2009–2023</span><h3>अधिकार एवं प्रतिनिधित्व</h3><p>आरटीई 2009; बेटी बचाओ बेटी पढ़ाओ 2015; संसद में महिला आरक्षण, 2023।</p></div>
+    </div>
+  </section>
+
+  <section id="quiz">
+    <div class="section-head rv">
+      <div class="story__head">स्व-परीक्षण</div>
+      <h2>दस प्रश्न, दस उत्तर</h2>
+      <p>पहले स्वयं उत्तर दें, फिर खोलकर जाँचें। आठ या अधिक — अध्याय आपका।</p>
+    </div>
+    <div class="quiz rv">
+      <details><summary>स्त्री शिक्षा को गुणक क्यों कहा जाता है?</summary><div class="ans">क्योंकि उसके लाभ स्त्री से आगे — उसके बालकों के स्वास्थ्य एवं विद्यालयीकरण, घर की आय तथा अगली पीढ़ी तक पहुँचते हैं। एक शिक्षित स्त्री अनेक जीवन सुधारती है।</div></details>
+      <details><summary>भारत में बालिकाओं का प्रथम विद्यालय किसने और कब खोला?</summary><div class="ans">सावित्रीबाई फुले ने, अपने पति ज्योतिबा फुले के साथ, 1848 में पुणे के भिडे वाडा में।</div></details>
+      <details><summary>उपनिषदिक काल की दो विदुषियों के नाम बताइए।</summary><div class="ans">गार्गी वाचक्नवी, जिन्होंने याज्ञवल्क्य से शास्त्रार्थ किया, तथा मैत्रेयी, जिन्होंने धन के स्थान पर ज्ञान चुना।</div></details>
+      <details><summary>बौद्ध काल में स्त्री शिक्षा की स्थिति क्या थी?</summary><div class="ans">भिक्षुणी संघ बना — महाप्रजापति गौतमी ने भिक्षुणी संघ की स्थापना की — और थेरीगाथा में वृद्ध भिक्षुणियों के पद्य सुरक्षित हैं, यद्यपि भिक्षुणियों पर भिक्षुओं से अधिक नियम थे।</div></details>
+      <details><summary>अनुच्छेद 15(3) क्या प्रदान करता है और यह महत्वपूर्ण क्यों है?</summary><div class="ans">यह राज्य को स्त्रियों एवं बालकों हेतु विशेष प्रावधान करने की अनुमति देता है। यह इसलिए महत्वपूर्ण है कि बालिकाओं हेतु विशेष प्रावधान विभेद नहीं, बल्कि भूतकाल के बहिष्कार को सुधारने का संविधान-स्वीकृत मार्ग है।</div></details>
+      <details><summary>1951 और 2011 की महिला साक्षरता बताइए।</summary><div class="ans">1951 में 8.9 प्रतिशत तथा 2011 में 65.46 प्रतिशत, जबकि पुरुष साक्षरता 82.14 प्रतिशत थी।</div></details>
+      <details><summary>केवीजीबी क्या है?</summary><div class="ans">कस्तूरबा गांधी बालिका विद्यालय, 2004 में आरम्भ — शैक्षिक रूप से पिछड़े खण्डों में बालिकाओं हेतु आवासीय विद्यालय, मुख्यतः अनुसूचित जाति, जनजाति, अन्य पिछड़ा वर्ग तथा अल्पसंख्यक समुदाय की बालिकाओं हेतु।</div></details>
+      <details><summary>बालिका शिक्षा की चार बाधाएँ बताइए।</summary><div class="ans">दूरी एवं असुरक्षित यात्रा; बाल-विवाह; घरेलू कार्य का भार; तथा निर्धनता के साथ पुत्र-पक्षपात — साथ ही शौचालय अथवा महिला शिक्षक जैसी सुविधाओं का अभाव।</div></details>
+      <details><summary>1947 के बाद स्त्री शिक्षा की दो उपलब्धियाँ और दो सीमाएँ बताइए।</summary><div class="ans">उपलब्धियाँ: महिला साक्षरता 8.9 से 65.46 प्रतिशत हुई, तथा प्राथमिक स्तर पर बालिकाओं का नामांकन अब बालकों के लगभग बराबर है। सीमाएँ: माध्यमिक स्तर पर बालिकाओं का विद्यालय-त्याग अधिक बना हुआ है, और विद्यालय नेतृत्व तथा उच्च शिक्षा में स्त्रियाँ कम प्रतिनिधित्व रखती हैं।</div></details>
+      <details><summary>कोठारी आयोग ने बालिका शिक्षा के बारे में क्या कहा?</summary><div class="ans">इसने बालिका शिक्षा को राष्ट्रीय विकास का सर्वाधिक महत्वपूर्ण एकल कारक कहा, क्योंकि उसका प्रभाव अगली पीढ़ी के स्वास्थ्य, पोषण एवं विद्यालयीकरण पर पड़ता है।</div></details>
+    </div>
+  </section>
+
+  <footer>
+    <p><strong>कक्षा 12 शिक्षाशास्त्र · अध्याय 15 — स्त्री शिक्षा।</strong> एनिमेटेड अध्ययन नोट्स।</p>
+    <p>इस अध्याय की हल की हुई प्रश्न-पुस्तिका का साथी दस्तावेज़। यहाँ का प्रत्येक तथ्य उस PDF में अंग्रेज़ी अनुवाद सहित भी उपलब्ध है।</p>
+  </footer>
+</div>
+
+<script>
+const prog = document.getElementById('prog');
+addEventListener('scroll', () => {
+  const h = document.documentElement;
+  prog.style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%';
+}, {passive:true});
+
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  });
+}, {threshold: 0.12, rootMargin: '0px 0px -8% 0px'});
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+</script>
+</body>
+</html>

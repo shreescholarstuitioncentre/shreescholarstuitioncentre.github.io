@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 19 — Motivation · Animated Notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&family=Heebo:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --font-display:'IBM Plex Serif',Georgia,serif;
+  --font-body:'Heebo',system-ui,sans-serif;
+  --font-mono:'IBM Plex Mono','SF Mono',monospace;
+
+  --bg:#f7f6f1;
+  --surface:#fffefb;
+  --surface-2:#eeeee4;
+  --ink:#232a2e;
+  --ink-soft:#4e5a60;
+  --ink-dim:#8a949a;
+  --line:rgba(35,42,46,.13);
+  --line-strong:rgba(35,42,46,.24);
+
+  --rust:#b04a2e;
+  --rust-soft:rgba(176,74,46,.11);
+  --sky:#2f6b8a;
+  --sky-soft:rgba(47,107,138,.10);
+  --mustard:#a8821a;
+  --mustard-soft:rgba(168,130,26,.13);
+  --moss:#4a6b3f;
+  --moss-soft:rgba(74,107,63,.10);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#11161a;--surface:#181f23;--surface-2:#1e262b;
+    --ink:#e9eef1;--ink-soft:#aab8bf;--ink-dim:#7c8a91;
+    --line:rgba(233,238,241,.12);--line-strong:rgba(233,238,241,.22);
+    --rust:#e89b7e;--rust-soft:rgba(232,155,126,.14);
+    --sky:#8fbcd4;--sky-soft:rgba(143,188,212,.14);
+    --mustard:#e0bb5e;--mustard-soft:rgba(224,187,94,.14);
+    --moss:#a8c48f;--moss-soft:rgba(168,196,143,.14);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--font-body);background:var(--bg);color:var(--ink);font-size:16.5px;line-height:1.74;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background-image:radial-gradient(circle at 50% -12%, var(--rust-soft), transparent 58%)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px;position:relative;z-index:1}
+
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--rust),var(--mustard));z-index:60;transition:width .1s linear}
+
+.chips{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%, transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);margin-bottom:6px}
+.chips__in{display:flex;gap:8px;overflow-x:auto;padding:10px 22px;max-width:1080px;margin:0 auto;scrollbar-width:none}
+.chips__in::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);text-decoration:none;border:1px solid var(--line-strong);border-radius:999px;padding:6px 13px;transition:.2s;white-space:nowrap}
+.chip:hover{color:var(--rust);border-color:var(--rust);background:var(--rust-soft)}
+
+.hero{padding:56px 0 8px}
+.kicker{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--rust);margin-bottom:16px}
+h1{font-family:var(--font-display);font-weight:600;font-size:clamp(34px,5.8vw,58px);line-height:1.1;letter-spacing:-.015em;margin:0 0 18px}
+h1 em{font-style:italic;font-weight:400;color:var(--rust)}
+.lede{font-size:clamp(17px,1.6vw,19.5px);color:var(--ink-soft);max-width:60ch;margin:0 0 8px}
+.hero__meta{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 4px}
+.pill{font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;border-radius:6px;padding:5px 10px;background:var(--sky-soft);color:var(--sky)}
+
+.scene{margin:26px 0 8px;border:1px solid var(--line-strong);border-radius:16px;overflow:hidden;background:linear-gradient(180deg,#fdf0e4 0%,#f6efe2 55%,#eef0e4 100%);position:relative;box-shadow:0 18px 40px -28px rgba(35,42,46,.5)}
+@media (prefers-color-scheme: dark){.scene{background:linear-gradient(180deg,#241c17 0%,#211d18 55%,#1c231a 100%)}}
+.scene svg{display:block;width:100%;height:auto}
+.scene__cap{position:absolute;left:16px;bottom:12px;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-dim);background:color-mix(in srgb,var(--bg) 70%,transparent);padding:4px 9px;border-radius:5px}
+
+.story{padding:46px 0 10px}
+.story__head{font-family:var(--font-mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mustard);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.story__head::before{content:'';width:8px;height:8px;border-radius:50%;background:currentColor}
+h2{font-family:var(--font-display);font-weight:600;font-size:clamp(25px,3.4vw,36px);line-height:1.18;margin:0 0 12px}
+h3{font-family:var(--font-display);font-weight:600;font-size:20px;margin:0 0 6px;line-height:1.3}
+
+.scene-card{display:grid;grid-template-columns:64px 1fr;gap:18px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:14px 0;position:relative;box-shadow:0 1px 2px rgba(35,42,46,.05)}
+.scene-card__num{font-family:var(--font-mono);font-size:12px;font-weight:600;color:var(--rust);border:1px solid var(--line-strong);border-radius:10px;height:52px;display:flex;align-items:center;justify-content:center;background:var(--rust-soft)}
+.scene-card p{margin:6px 0 0;color:var(--ink-soft);font-size:15.5px}
+.scene-card p:first-of-type{margin-top:0}
+.scene-card .term{color:var(--rust);font-weight:600}
+@media (max-width:640px){.scene-card{grid-template-columns:1fr;gap:10px}.scene-card__num{width:52px}}
+
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(258px,1fr))}
+.grid>*{min-width:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px;transition:transform .25s ease,box-shadow .25s ease}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 26px -18px rgba(35,42,46,.5)}
+.card--rust{border-left:3px solid var(--rust)}
+.card--sky{border-left:3px solid var(--sky)}
+.card--mustard{border-left:3px solid var(--mustard)}
+.card--moss{border-left:3px solid var(--moss)}
+.label{font-family:var(--font-mono);font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-dim);display:flex;align-items:center;gap:7px;margin-bottom:8px}
+.label::before{content:'';width:7px;height:7px;border-radius:50%;background:currentColor}
+.card--rust .label{color:var(--rust)}
+.card--sky .label{color:var(--sky)}
+.card--mustard .label{color:var(--mustard)}
+.card--moss .label{color:var(--moss)}
+.card ul{margin:8px 0 0;padding-left:1.15em}
+.card li{margin:4px 0;color:var(--ink-soft);font-size:15px}
+.card li::marker{color:var(--ink-dim)}
+
+section{padding:44px 0}
+.section-head{margin-bottom:22px}
+.section-head p{color:var(--ink-soft);max-width:62ch;margin:8px 0 0}
+
+.table-wrap{border:1px solid var(--line-strong);border-radius:14px;overflow:hidden;background:var(--surface)}
+.table-scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+thead{position:sticky;top:0;z-index:2}
+th{background:var(--surface-2);font-family:var(--font-mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-dim);text-align:left;padding:12px 16px;border-bottom:2px solid var(--line-strong);white-space:nowrap}
+td{padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink-soft)}
+tbody tr:nth-child(even){background:var(--sky-soft)}
+tbody tr:hover{background:var(--rust-soft)}
+tbody tr:last-child td{border-bottom:none}
+td strong{color:var(--ink);font-weight:600}
+
+.tl{position:relative;padding-left:26px;margin-top:8px}
+.tl::before{content:'';position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:linear-gradient(180deg,var(--rust),var(--mustard),var(--moss))}
+.tl__item{position:relative;padding:0 0 20px 8px}
+.tl__item::before{content:'';position:absolute;left:-24px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2.5px solid var(--rust)}
+.tl__item:nth-child(2)::before{border-color:var(--mustard)}
+.tl__item:nth-child(3)::before{border-color:var(--moss)}
+.tl__item:nth-child(4)::before{border-color:var(--sky)}
+.tl__when{font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-dim);display:block;margin-bottom:2px}
+
+.pullquote{margin:34px 0;padding:6px 0 6px 22px;border-left:3px solid var(--rust)}
+.pullquote p{font-family:var(--font-display);font-style:italic;font-size:clamp(19px,2.2vw,24px);line-height:1.42;margin:0;color:var(--ink)}
+.pullquote cite{display:block;margin-top:8px;font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-dim);font-style:normal}
+
+.callout{padding:16px 20px;border-radius:12px;border-left:4px solid var(--mustard);background:var(--mustard-soft);margin:22px 0}
+.callout__t{font-weight:700;color:var(--mustard);margin-bottom:6px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.callout p{margin:0;color:var(--ink-soft);font-size:15px}
+
+.quiz{background:var(--surface);border:1px solid var(--line-strong);border-radius:14px;overflow:hidden}
+.quiz details{border-bottom:1px solid var(--line)}
+.quiz details:last-child{border-bottom:none}
+.quiz summary{cursor:pointer;list-style:none;padding:14px 20px;display:flex;gap:12px;align-items:flex-start;font-weight:500;transition:background .15s}
+.quiz summary::-webkit-details-marker{display:none}
+.quiz summary:hover{background:var(--surface-2)}
+.quiz summary::before{content:'?';font-family:var(--font-mono);font-size:11px;color:var(--rust);border:1px solid var(--rust);border-radius:50%;width:20px;height:20px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.quiz details[open] summary::before{content:'✓';background:var(--rust);color:#fff;border-color:var(--rust)}
+.quiz .ans{padding:0 20px 16px 52px;color:var(--ink-soft);font-size:15px}
+
+footer{padding:50px 0 70px;border-top:1px solid var(--line);margin-top:30px;color:var(--ink-dim);font-size:14px}
+footer p{margin:6px 0}
+
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.2,.7,.3,1),transform .7s cubic-bezier(.2,.7,.3,1)}
+.rv.in{opacity:1;transform:none}
+.rv-d1{transition-delay:.07s}.rv-d2{transition-delay:.14s}.rv-d3{transition-delay:.21s}.rv-d4{transition-delay:.28s}
+
+@keyframes rise{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+@keyframes climb{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes glow{0%,100%{opacity:.45;transform:scale(1)}50%{opacity:1;transform:scale(1.12)}}
+@keyframes fly{0%{transform:translate(0,0)}50%{transform:translate(14px,-7px)}100%{transform:translate(0,0)}}
+@keyframes step{0%,100%{opacity:.5}50%{opacity:1}}
+.sun{transform-origin:center;animation:rise 1.6s cubic-bezier(.2,.7,.3,1) both}
+.climber{animation:climb 3.4s ease-in-out infinite;transform-origin:center}
+.star{animation:glow 2.8s ease-in-out infinite;transform-origin:center}
+.star2{animation:glow 2.8s ease-in-out infinite .7s;transform-origin:center}
+.star3{animation:glow 2.8s ease-in-out infinite 1.4s;transform-origin:center}
+.bird{animation:fly 7s ease-in-out infinite}
+.stair{animation:step 3.4s ease-in-out infinite}
+.bldg{animation:rise 1.2s .25s cubic-bezier(.2,.7,.3,1) both}
+.ground{animation:rise 1.4s .1s cubic-bezier(.2,.7,.3,1) both}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .rv{opacity:1;transform:none}
+}
+@media (max-width:768px){section{padding:32px 0}.hero{padding:34px 0 4px}}
+</style>
+</head>
+<body>
+<div class="progress" id="prog"></div>
+
+<nav class="chips">
+  <div class="chips__in">
+    <a class="chip" href="#story">The Story</a>
+    <a class="chip" href="#meaning">Meaning</a>
+    <a class="chip" href="#maslow">Maslow</a>
+    <a class="chip" href="#types">Types</a>
+    <a class="chip" href="#techniques">Techniques</a>
+    <a class="chip" href="#demotivation">Demotivation</a>
+    <a class="chip" href="#exam">Exam Kit</a>
+    <a class="chip" href="#quiz">Self-Test</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <header class="hero">
+    <div class="kicker">Class 12 Pedagogy · Chapter 19</div>
+    <h1>Motivation<br><em>— one day, five reasons</em></h1>
+    <p class="lede">She was the best student in class six. In class nine she stopped answering. The teacher thought it was laziness. It was hunger at eight, fear at ten, loneliness at noon and one sentence at two.</p>
+    <div class="hero__meta">
+      <span class="pill">Maslow</span>
+      <span class="pill">McClelland</span>
+      <span class="pill">Yerkes–Dodson</span>
+    </div>
+
+    <div class="scene">
+      <svg viewBox="0 0 900 320" role="img" aria-label="A five-step staircase with a figure climbing toward a glowing star">
+        <defs>
+          <linearGradient id="sky19" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#fdf1e6"/><stop offset="100%" stop-color="#f4f2e6"/>
+          </linearGradient>
+          <radialGradient id="starG" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#f8e3ae" stop-opacity=".95"/>
+            <stop offset="60%" stop-color="#eecd86" stop-opacity=".35"/>
+            <stop offset="100%" stop-color="#eecd86" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+
+        <rect width="900" height="320" fill="url(#sky19)"/>
+
+        <circle class="sun" cx="130" cy="66" r="28" fill="#f6d9a8"/>
+
+        <g class="bird" opacity=".45">
+          <path d="M760 60 q9 -7 18 0" fill="none" stroke="#9a8a70" stroke-width="2" stroke-linecap="round"/>
+          <path d="M788 52 q8 -6 16 0" fill="none" stroke="#9a8a70" stroke-width="2" stroke-linecap="round"/>
+        </g>
+
+        <!-- star at the top -->
+        <g class="bldg" style="animation-delay:.6s">
+          <circle class="star" cx="740" cy="74" r="46" fill="url(#starG)"/>
+          <path class="star2" d="M740 56 l6 14 l15 1 l-11 10 l4 15 l-14 -8 l-14 8 l4 -15 l-11 -10 l15 -1 z" fill="#e8b64a"/>
+        </g>
+
+        <!-- staircase -->
+        <g class="bldg">
+          <rect x="120" y="240" width="110" height="40" fill="#d8c9a8"/>
+          <rect x="230" y="206" width="110" height="74" fill="#cbb99a"/>
+          <rect x="340" y="172" width="110" height="108" fill="#bda98a"/>
+          <rect x="450" y="138" width="110" height="142" fill="#ae9a7c"/>
+          <rect x="560" y="104" width="110" height="176" fill="#9e8a6e"/>
+        </g>
+
+        <!-- step labels -->
+        <g font-family="'IBM Plex Mono',monospace" font-size="10" fill="#5c5245" opacity=".85">
+          <text x="140" y="234">1</text>
+          <text x="250" y="200">2</text>
+          <text x="360" y="166">3</text>
+          <text x="470" y="132">4</text>
+          <text x="580" y="98">5</text>
+        </g>
+
+        <!-- climber -->
+        <g class="climber" style="transform-origin:400px 200px">
+          <circle cx="400" cy="140" r="10" fill="#7a5236"/>
+          <path d="M400 150 L400 178 L390 204 M400 178 L412 200" stroke="#b04a2e" stroke-width="5" stroke-linecap="round" fill="none"/>
+          <path d="M400 156 l-14 12 M400 156 l14 12" stroke="#b04a2e" stroke-width="4" stroke-linecap="round"/>
+        </g>
+
+        <g class="stair">
+          <circle cx="700" cy="96" r="3" fill="#e8b64a"/>
+          <circle cx="716" cy="110" r="2.4" fill="#e8b64a"/>
+          <circle cx="686" cy="112" r="2" fill="#e8b64a"/>
+        </g>
+
+        <rect x="0" y="280" width="900" height="40" fill="#e6ddc9"/>
+      </svg>
+      <span class="scene__cap">Five steps — and you cannot skip one</span>
+    </div>
+  </header>
+
+  <section id="story">
+    <div class="section-head rv">
+      <div class="story__head">The story</div>
+      <h2>Six scenes from one school day</h2>
+      <p>Maslow's hierarchy is not a diagram. It is a timetable.</p>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">01</div>
+      <div>
+        <h3>8 am — she has not eaten</h3>
+        <p>Anjali reaches school after a two-kilometre walk. There was no breakfast; the meal at home was finished the night before. By the second period she is not thinking about fractions. She is thinking about food.</p>
+        <p><strong>Why it matters:</strong> the lowest level of <span class="term">Maslow's hierarchy</span> — physiological needs — is not a theory in this classroom; it is the reason the lesson fails.</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">02</div>
+      <div>
+        <h3>10 am — the corridor</h3>
+        <p>She avoids the corridor where three older girls wait. She takes the long way to the toilet and misses the last ten minutes of the lesson. She is not being defiant; she is protecting herself.</p>
+        <p><strong>Why it matters:</strong> the second level — <span class="term">safety</span> — includes psychological safety. A child who is afraid cannot attend.</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">03</div>
+      <div>
+        <h3>Noon — nobody picks her</h3>
+        <p>Group work. The teams are chosen and she is left last, then added to a group that does not want her. She says nothing for the rest of the period.</p>
+        <p><strong>Why it matters:</strong> the third level — <span class="term">belonging</span> — is met or broken in thirty seconds of choosing teams.</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">04</div>
+      <div>
+        <h3>2 pm — one sentence</h3>
+        <p>The teacher, tired, says in front of the class: "You will never manage this subject." It takes four seconds. She stops raising her hand for the rest of the year.</p>
+        <p><strong>Why it matters:</strong> the fourth level — <span class="term">esteem</span> — is the cheapest thing to damage and the most expensive to repair.</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">05</div>
+      <div>
+        <h3>3 pm — the poem</h3>
+        <p>At the back of her notebook, in a free period, she writes a poem nobody asked for. It is good. No one sees it. This is the fifth level: <span class="term">self-actualisation</span> — the need to become what one is capable of becoming.</p>
+        <p><strong>Why it matters:</strong> the highest level appears even in a child whose lower levels are unmet — which is exactly why the model is a description, not a law.</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">06</div>
+      <div>
+        <h3>The teacher's realisation</h3>
+        <p>Two years later a different teacher asks one question — "have you eaten?" — and gives her the last ten minutes of a free period to write. Her marks do not change in a week, but her hand goes up again in three.</p>
+        <p><strong>Why it matters:</strong> motivation is not a pep talk. It is removing the obstacle that is standing in front of the need.</p>
+      </div>
+    </div>
+
+    <div class="pullquote rv">
+      <p>“Motivation is the force that arouses, directs and sustains behaviour towards a goal — from the Latin <em>movere</em>, to move.”</p>
+      <cite>The definition to open any answer with</cite>
+    </div>
+  </section>
+
+  <section id="meaning">
+    <div class="section-head rv">
+      <div class="story__head">Concept 1</div>
+      <h2>Meaning, characteristics and functions</h2>
+      <p>Three functions, and the difference between a motive and an incentive.</p>
+    </div>
+    <div class="grid">
+      <div class="card card--rust rv">
+        <div class="label">Definition</div>
+        <h3>What it is</h3>
+        <p>The force that arouses, directs and sustains behaviour towards a goal. The word comes from the Latin <em>movere</em>, to move.</p>
+      </div>
+      <div class="card card--sky rv rv-d1">
+        <div class="label">Three functions</div>
+        <h3>What it does</h3>
+        <ul>
+          <li><strong>Arouses</strong> — starts the behaviour</li>
+          <li><strong>Directs</strong> — points it at a goal</li>
+          <li><strong>Sustains</strong> — keeps it going</li>
+        </ul>
+      </div>
+      <div class="card card--moss rv rv-d2">
+        <div class="label">Characteristics</div>
+        <h3>What it looks like</h3>
+        <ul>
+          <li>Goal-directed</li>
+          <li>Dynamic — rises and falls</li>
+          <li>Cyclical — need, drive, response, goal, new need</li>
+          <li>Differs from person to person</li>
+          <li>Can be conscious or unconscious</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout rv">
+      <div class="callout__t">Two words examiners test</div>
+      <p><strong>Motive</strong> is the internal state that drives behaviour; <strong>incentive</strong> is the external object that pulls it. A motive is inside; an incentive is outside — and a good classroom supplies both.</p>
+    </div>
+  </section>
+
+  <section id="maslow">
+    <div class="section-head rv">
+      <div class="story__head">Concept 2</div>
+      <h2>Maslow's hierarchy of needs</h2>
+      <p>Five levels, in order, from the bottom up. This is the diagram every answer needs.</p>
+    </div>
+    <div class="table-wrap rv">
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Level</th><th>Need</th><th>In a classroom</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td><strong>Physiological</strong></td><td>Food, water, sleep, clean toilets, rest — mid-day meal, drinking water</td></tr>
+            <tr><td>2</td><td><strong>Safety</strong></td><td>No bullying or corporal punishment; a predictable routine; safe travel</td></tr>
+            <tr><td>3</td><td><strong>Love and belonging</strong></td><td>Friendship, being chosen, a teacher who knows the name</td></tr>
+            <tr><td>4</td><td><strong>Esteem</strong></td><td>Recognition, praise, success at the right difficulty, responsibility</td></tr>
+            <tr><td>5</td><td><strong>Self-actualisation</strong></td><td>Creative work, choice, independent projects, becoming what one can be</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="callout rv">
+      <div class="callout__t">The two halves</div>
+      <p>Levels 1–4 are <strong>deficiency needs</strong> (they end when satisfied); level 5 is a <strong>growth need</strong> (it does not). This distinction, and the word <em>prepotency</em> — lower needs dominate until met — earns the higher marks.</p>
+    </div>
+  </section>
+
+  <section id="types">
+    <div class="section-head rv">
+      <div class="story__head">Concept 3</div>
+      <h2>Types of motivation</h2>
+      <p>Four pairs. The first pair is compulsory in every answer.</p>
+    </div>
+    <div class="grid">
+      <div class="card card--rust rv"><div class="label">Pair 1</div><h3>Intrinsic vs extrinsic</h3><p><strong>Intrinsic</strong> — the activity is its own reward (curiosity, mastery). <strong>Extrinsic</strong> — done for marks, prizes, praise or fear. Intrinsic lasts; extrinsic stops when the reward stops.</p></div>
+      <div class="card card--sky rv rv-d1"><div class="label">Pair 2</div><h3>Primary vs secondary</h3><p><strong>Primary</strong> — inborn: hunger, thirst, sleep. <strong>Secondary</strong> — learnt: achievement, affiliation, power, approval.</p></div>
+      <div class="card card--mustard rv rv-d2"><div class="label">Pair 3</div><h3>Positive vs negative</h3><p><strong>Positive</strong> — approach a reward. <strong>Negative</strong> — avoid a punishment. Negative works fast and damages the subject.</p></div>
+      <div class="card card--moss rv rv-d3"><div class="label">Pair 4</div><h3>Individual vs group</h3><p>Some children work for themselves, some for the team. Group motivation needs individual accountability or it becomes free-riding.</p></div>
+    </div>
+    <div class="callout rv">
+      <div class="callout__t">The over-justification effect</div>
+      <p>Paying children for what they already enjoy can <strong>reduce</strong> intrinsic motivation: the reward becomes the reason, and when it stops, so does the reading. Use rewards for effort and for tasks that are not intrinsically interesting.</p>
+    </div>
+  </section>
+
+  <section id="techniques">
+    <div class="section-head rv">
+      <div class="story__head">Concept 4</div>
+      <h2>Theories and classroom techniques</h2>
+      <p>Three more theories, then what a teacher actually does on Monday.</p>
+    </div>
+    <div class="grid">
+      <div class="card card--sky rv"><div class="label">McClelland</div><h3>Achievement motivation</h3><p>Need for achievement (nAch), affiliation and power. High-nAch students choose <strong>moderately difficult</strong> tasks, want feedback and take personal responsibility. Measured by the TAT.</p></div>
+      <div class="card card--mustard rv rv-d1"><div class="label">Yerkes–Dodson</div><h3>The inverted U</h3><p>Performance rises with arousal up to an optimum, then falls. Too little anxiety and the child does not work; too much and the child cannot. Simple tasks tolerate more arousal than complex ones.</p></div>
+      <div class="card card--moss rv rv-d2"><div class="label">Bandura</div><h3>Self-efficacy</h3><p>The belief that "I can do this". Built by mastery experiences, models, encouragement and managing anxiety — the single best predictor of persistence after failure.</p></div>
+    </div>
+    <div class="table-wrap rv" style="margin-top:16px">
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Technique</th><th>Why it works</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Specific praise</strong></td><td>Names the behaviour, so it can be repeated — "your diagram is clear" beats "good"</td></tr>
+            <tr><td><strong>Success at the right level</strong></td><td>Tasks slightly above current ability build efficacy; too easy bores, too hard breaks</td></tr>
+            <tr><td><strong>Clear goals and feedback</strong></td><td>Children work harder when they know what "finished" looks like</td></tr>
+            <tr><td><strong>Choice and relevance</strong></td><td>Autonomy and real-life connection raise intrinsic motivation</td></tr>
+            <tr><td><strong>Cooperative learning</strong></td><td>Belonging and peer teaching meet levels 3 and 4 together</td></tr>
+            <tr><td><strong>Modelling enthusiasm</strong></td><td>Bandura: children copy what they see, not what they are told</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="demotivation">
+    <div class="section-head rv">
+      <div class="story__head">Concept 5</div>
+      <h2>Why children stop trying</h2>
+      <p>Five causes — and the honest evaluation.</p>
+    </div>
+    <div class="grid">
+      <div class="card card--rust rv"><div class="label">Cause 1</div><h3>Repeated failure</h3><p>After enough failure the child stops trying in order to protect self-esteem — <span class="term">learned helplessness</span>.</p></div>
+      <div class="card card--sky rv rv-d1"><div class="label">Cause 2</div><h3>Unmet lower needs</h3><p>Hunger, fear, bullying, an unsafe journey — Maslow's first two levels block everything above.</p></div>
+      <div class="card card--mustard rv rv-d2"><div class="label">Cause 3</div><h3>Humiliation</h3><p>Public scolding, comparison with a sibling, sarcasm — all attack esteem directly.</p></div>
+      <div class="card card--moss rv rv-d3"><div class="label">Cause 4</div><h3>Irrelevance</h3><p>A syllabus with no visible connection to the child's life reads as pointless, and pointless work is not done.</p></div>
+      <div class="card card--rust rv rv-d4"><div class="label">Cause 5</div><h3>No autonomy</h3><p>Every choice made by someone else produces compliance at best, and withdrawal at worst.</p></div>
+    </div>
+    <div class="callout rv">
+      <div class="callout__t">The balanced sentence</div>
+      <p>"Motivation cannot be injected; it can only be released. The teacher's task is not to make the child want to learn, but to remove the obstacles — hunger, fear, humiliation, irrelevance — that are preventing a naturally curious child from learning."</p>
+    </div>
+  </section>
+
+  <section id="exam">
+    <div class="section-head rv">
+      <div class="story__head">Exam kit</div>
+      <h2>Six things to carry into the hall</h2>
+    </div>
+    <div class="grid">
+      <div class="card card--rust rv"><div class="label">Definition</div><h3>Arouse · Direct · Sustain</h3><p>The three functions, in one line.</p></div>
+      <div class="card card--sky rv rv-d1"><div class="label">Maslow</div><h3>Physiological → Safety → Belonging → Esteem → Self-actualisation</h3><p>Bottom to top, always in order.</p></div>
+      <div class="card card--mustard rv rv-d2"><div class="label">Names</div><h3>McClelland · Yerkes–Dodson · Bandura</h3><p>nAch, inverted U, self-efficacy.</p></div>
+      <div class="card card--moss rv rv-d3"><div class="label">Distinction</div><h3>Intrinsic vs extrinsic</h3><p>The first pair in any answer.</p></div>
+      <div class="card card--rust rv rv-d4"><div class="label">Trap</div><h3>Over-justification effect</h3><p>Rewards can kill interest.</p></div>
+      <div class="card card--sky rv rv-d4"><div class="label">Structure</div><h3>Def → 5 points → Example → Conclusion</h3><p>Definition, headed points, one concrete example, one-line close.</p></div>
+    </div>
+
+    <div class="tl rv" style="margin-top:26px">
+      <div class="tl__item"><span class="tl__when">1908</span><h3>Yerkes–Dodson</h3><p>The law relating arousal to performance — the inverted U.</p></div>
+      <div class="tl__item"><span class="tl__when">1938–1943</span><h3>Murray and Maslow</h3><p>The TAT and the hierarchy of needs.</p></div>
+      <div class="tl__item"><span class="tl__when">1961–1977</span><h3>Achievement and efficacy</h3><p>McClelland's nAch; Bandura's self-efficacy.</p></div>
+      <div class="tl__item"><span class="tl__when">1985–2000</span><h3>Self-determination</h3><p>Deci and Ryan: autonomy, competence and relatedness — the modern synthesis.</p></div>
+    </div>
+  </section>
+
+  <section id="quiz">
+    <div class="section-head rv">
+      <div class="story__head">Self-test</div>
+      <h2>Ten questions, ten answers</h2>
+      <p>Answer first, then tap to check. Eight or more and the chapter is yours.</p>
+    </div>
+    <div class="quiz rv">
+      <details><summary>Define motivation.</summary><div class="ans">The force that arouses, directs and sustains behaviour towards a goal; the word comes from the Latin "movere", to move.</div></details>
+      <details><summary>Name the three functions of motivation.</summary><div class="ans">It arouses behaviour, directs it towards a goal, and sustains it until the goal is reached.</div></details>
+      <details><summary>List Maslow's five needs from the bottom up.</summary><div class="ans">Physiological needs, safety needs, love and belonging, esteem, and self-actualisation.</div></details>
+      <details><summary>What is meant by prepotency in Maslow's theory?</summary><div class="ans">Lower needs dominate behaviour until they are reasonably satisfied; only then does the next higher need become a motive.</div></details>
+      <details><summary>Distinguish intrinsic from extrinsic motivation.</summary><div class="ans">Intrinsic motivation comes from within — curiosity, interest, mastery — and the activity is its own reward. Extrinsic motivation comes from outside — marks, prizes, praise or fear — and stops when the external reward stops.</div></details>
+      <details><summary>What is the over-justification effect?</summary><div class="ans">When children are rewarded for an activity they already enjoy, the reward becomes the reason for doing it; if the reward is withdrawn, interest falls below its original level.</div></details>
+      <details><summary>What did McClelland find about achievement motivation?</summary><div class="ans">People high in need for achievement prefer moderately difficult tasks, want clear feedback, take personal responsibility for outcomes and are less motivated by money alone. He measured it with the Thematic Apperception Test.</div></details>
+      <details><summary>State the Yerkes–Dodson law.</summary><div class="ans">Performance improves as arousal increases up to an optimum point and then declines — an inverted U. Simple tasks tolerate higher arousal than complex ones.</div></details>
+      <details><summary>What is self-efficacy, and how is it built?</summary><div class="ans">Bandura's term for the belief that one can succeed at a specific task. It is built through mastery experiences, watching similar others succeed, encouragement, and learning to manage anxiety.</div></details>
+      <details><summary>Give four ways a teacher can raise motivation.</summary><div class="ans">Specific praise that names the behaviour; tasks at the right level of difficulty so that success is likely; clear goals with regular feedback; and giving children some choice so that the work feels their own.</div></details>
+    </div>
+  </section>
+
+  <footer>
+    <p><strong>Class 12 Pedagogy · Chapter 19 — Motivation.</strong> Animated study notes.</p>
+    <p>Companion to the solved question bank for this chapter. Every fact here also appears, with Hindi translation, in the question bank PDF.</p>
+  </footer>
+</div>
+
+<script>
+const prog = document.getElementById('prog');
+addEventListener('scroll', () => {
+  const h = document.documentElement;
+  prog.style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%';
+}, {passive:true});
+
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  });
+}, {threshold: 0.12, rootMargin: '0px 0px -8% 0px'});
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+</script>
+</body>
+</html>

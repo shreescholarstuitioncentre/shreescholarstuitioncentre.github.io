@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>अध्याय 9 — रवीन्द्रनाथ टैगोर · एनिमेटेड नोट्स</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:ital@0;1&family=Mukta:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --font-display:'Tiro Devanagari Hindi',Georgia,serif;
+  --font-body:'Mukta','Noto Sans Devanagari',system-ui,sans-serif;
+  --font-mono:'IBM Plex Mono','SF Mono',monospace;
+
+  --bg:#f3f7f5;
+  --surface:#ffffff;
+  --surface-2:#e9f1ee;
+  --ink:#1c2a2c;
+  --ink-soft:#46595a;
+  --ink-dim:#82948f;
+  --line:rgba(28,42,44,.13);
+  --line-strong:rgba(28,42,44,.24);
+
+  --teal:#2b7a6b;
+  --teal-soft:rgba(43,122,107,.10);
+  --marigold:#c47f2a;
+  --marigold-soft:rgba(196,127,42,.12);
+  --plum:#7a4a6b;
+  --plum-soft:rgba(122,74,107,.10);
+  --sky:#2f5f8a;
+  --sky-soft:rgba(47,95,138,.10);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0e1614;--surface:#151f1d;--surface-2:#1b2624;
+    --ink:#e6efea;--ink-soft:#aabcb6;--ink-dim:#7d8f8a;
+    --line:rgba(230,239,234,.12);--line-strong:rgba(230,239,234,.22);
+    --teal:#7fc4b3;--teal-soft:rgba(127,196,179,.14);
+    --marigold:#e0aa5e;--marigold-soft:rgba(224,170,94,.14);
+    --plum:#c99bbd;--plum-soft:rgba(201,155,189,.14);
+    --sky:#8fb6dc;--sky-soft:rgba(143,182,220,.14);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--font-body);background:var(--bg);color:var(--ink);font-size:17px;line-height:1.85;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background-image:radial-gradient(circle at 50% -12%, var(--teal-soft), transparent 58%)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px;position:relative;z-index:1}
+
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--teal),var(--marigold));z-index:60;transition:width .1s linear}
+
+.chips{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%, transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);margin-bottom:6px}
+.chips__in{display:flex;gap:8px;overflow-x:auto;padding:10px 22px;max-width:1080px;margin:0 auto;scrollbar-width:none}
+.chips__in::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;font-family:var(--font-body);font-weight:500;font-size:13px;color:var(--ink-soft);text-decoration:none;border:1px solid var(--line-strong);border-radius:999px;padding:5px 14px;transition:.2s;white-space:nowrap}
+.chip:hover{color:var(--teal);border-color:var(--teal);background:var(--teal-soft)}
+
+.hero{padding:56px 0 8px}
+.kicker{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--teal);margin-bottom:16px}
+h1{font-family:var(--font-display);font-weight:400;font-size:clamp(34px,5.6vw,56px);line-height:1.26;margin:0 0 18px}
+h1 em{font-style:italic;color:var(--teal)}
+.lede{font-size:clamp(17px,1.6vw,19.5px);color:var(--ink-soft);max-width:62ch;margin:0 0 8px}
+.hero__meta{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 4px}
+.pill{font-family:var(--font-body);font-size:12.5px;font-weight:500;border-radius:6px;padding:4px 11px;background:var(--marigold-soft);color:var(--marigold)}
+
+.scene{margin:26px 0 8px;border:1px solid var(--line-strong);border-radius:16px;overflow:hidden;background:linear-gradient(180deg,#eaf4f6 0%,#e3efe4 55%,#dcebdd 100%);position:relative;box-shadow:0 18px 40px -28px rgba(28,42,44,.5)}
+@media (prefers-color-scheme: dark){.scene{background:linear-gradient(180deg,#152428 0%,#172420 55%,#1b2822 100%)}}
+.scene svg{display:block;width:100%;height:auto}
+.scene__cap{position:absolute;left:16px;bottom:12px;font-family:var(--font-body);font-size:12px;color:var(--ink-dim);background:color-mix(in srgb,var(--bg) 70%,transparent);padding:3px 10px;border-radius:5px}
+
+.story{padding:46px 0 10px}
+.story__head{font-family:var(--font-body);font-weight:600;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--marigold);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.story__head::before{content:'';width:8px;height:8px;border-radius:50%;background:currentColor}
+h2{font-family:var(--font-display);font-weight:400;font-size:clamp(25px,3.4vw,36px);line-height:1.3;margin:0 0 10px}
+h3{font-family:var(--font-display);font-weight:400;font-size:21px;margin:0 0 4px;line-height:1.42}
+
+.scene-card{display:grid;grid-template-columns:64px 1fr;gap:18px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:14px 0;position:relative;box-shadow:0 1px 2px rgba(28,42,44,.05)}
+.scene-card__num{font-family:var(--font-mono);font-size:12px;font-weight:600;color:var(--teal);border:1px solid var(--line-strong);border-radius:10px;height:52px;display:flex;align-items:center;justify-content:center;background:var(--teal-soft)}
+.scene-card p{margin:6px 0 0;color:var(--ink-soft);font-size:16px}
+.scene-card p:first-of-type{margin-top:0}
+.scene-card .term{color:var(--teal);font-weight:600}
+@media (max-width:640px){.scene-card{grid-template-columns:1fr;gap:10px}.scene-card__num{width:52px}}
+
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(258px,1fr))}
+.grid>*{min-width:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px;transition:transform .25s ease,box-shadow .25s ease}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 26px -18px rgba(28,42,44,.5)}
+.card--teal{border-left:3px solid var(--teal)}
+.card--marigold{border-left:3px solid var(--marigold)}
+.card--plum{border-left:3px solid var(--plum)}
+.card--sky{border-left:3px solid var(--sky)}
+.label{font-family:var(--font-body);font-weight:600;font-size:11.5px;letter-spacing:.1em;color:var(--ink-dim);display:flex;align-items:center;gap:7px;margin-bottom:6px}
+.label::before{content:'';width:7px;height:7px;border-radius:50%;background:currentColor}
+.card--teal .label{color:var(--teal)}
+.card--marigold .label{color:var(--marigold)}
+.card--plum .label{color:var(--plum)}
+.card--sky .label{color:var(--sky)}
+.card ul{margin:8px 0 0;padding-left:1.2em}
+.card li{margin:4px 0;color:var(--ink-soft);font-size:15.5px}
+.card li::marker{color:var(--ink-dim)}
+
+section{padding:44px 0}
+.section-head{margin-bottom:22px}
+.section-head p{color:var(--ink-soft);max-width:62ch;margin:8px 0 0}
+
+.table-wrap{border:1px solid var(--line-strong);border-radius:14px;overflow:hidden;background:var(--surface)}
+.table-scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+thead{position:sticky;top:0;z-index:2}
+th{background:var(--surface-2);font-family:var(--font-body);font-weight:600;font-size:12px;color:var(--ink-dim);text-align:left;padding:12px 16px;border-bottom:2px solid var(--line-strong);white-space:nowrap}
+td{padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink-soft)}
+tbody tr:nth-child(even){background:var(--teal-soft)}
+tbody tr:hover{background:var(--marigold-soft)}
+tbody tr:last-child td{border-bottom:none}
+td strong{color:var(--ink);font-weight:600}
+
+.tl{position:relative;padding-left:26px;margin-top:8px}
+.tl::before{content:'';position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:linear-gradient(180deg,var(--teal),var(--marigold),var(--plum))}
+.tl__item{position:relative;padding:0 0 20px 8px}
+.tl__item::before{content:'';position:absolute;left:-24px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2.5px solid var(--teal)}
+.tl__item:nth-child(2)::before{border-color:var(--marigold)}
+.tl__item:nth-child(3)::before{border-color:var(--plum)}
+.tl__item:nth-child(4)::before{border-color:var(--sky)}
+.tl__when{font-family:var(--font-body);font-weight:600;font-size:12px;color:var(--ink-dim);display:block;margin-bottom:2px}
+
+.pullquote{margin:34px 0;padding:6px 0 6px 22px;border-left:3px solid var(--teal)}
+.pullquote p{font-family:var(--font-display);font-size:clamp(18px,2vw,22px);line-height:1.7;margin:0;color:var(--ink)}
+.pullquote cite{display:block;margin-top:8px;font-family:var(--font-body);font-size:13px;color:var(--ink-dim);font-style:normal}
+
+.callout{padding:16px 20px;border-radius:12px;border-left:4px solid var(--marigold);background:var(--marigold-soft);margin:22px 0}
+.callout__t{font-weight:700;color:var(--marigold);margin-bottom:6px;font-size:13px;letter-spacing:.06em}
+.callout p{margin:0;color:var(--ink-soft);font-size:15.5px}
+
+.quiz{background:var(--surface);border:1px solid var(--line-strong);border-radius:14px;overflow:hidden}
+.quiz details{border-bottom:1px solid var(--line)}
+.quiz details:last-child{border-bottom:none}
+.quiz summary{cursor:pointer;list-style:none;padding:14px 20px;display:flex;gap:12px;align-items:flex-start;font-weight:500;transition:background .15s;font-size:16px}
+.quiz summary::-webkit-details-marker{display:none}
+.quiz summary:hover{background:var(--surface-2)}
+.quiz summary::before{content:'?';font-family:var(--font-mono);font-size:12px;color:var(--teal);border:1px solid var(--teal);border-radius:50%;width:22px;height:22px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;margin-top:4px}
+.quiz details[open] summary::before{content:'✓';background:var(--teal);color:#fff;border-color:var(--teal)}
+.quiz .ans{padding:0 20px 16px 54px;color:var(--ink-soft);font-size:15.5px}
+
+footer{padding:50px 0 70px;border-top:1px solid var(--line);margin-top:30px;color:var(--ink-dim);font-size:14.5px}
+footer p{margin:6px 0}
+
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.2,.7,.3,1),transform .7s cubic-bezier(.2,.7,.3,1)}
+.rv.in{opacity:1;transform:none}
+.rv-d1{transition-delay:.07s}.rv-d2{transition-delay:.14s}.rv-d3{transition-delay:.21s}.rv-d4{transition-delay:.28s}
+
+@keyframes rise{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+@keyframes sway{0%,100%{transform:rotate(-1.2deg)}50%{transform:rotate(1.2deg)}}
+@keyframes drift{0%{transform:translate(0,0);opacity:0}12%{opacity:.8}100%{transform:translate(26px,74px);opacity:0}}
+@keyframes walk{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+@keyframes fly{0%{transform:translate(0,0)}50%{transform:translate(16px,-8px)}100%{transform:translate(0,0)}}
+@keyframes cloud{0%{transform:translateX(0)}100%{transform:translateX(40px)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.6px)}}
+.sun{transform-origin:center;animation:rise 1.6s cubic-bezier(.2,.7,.3,1) both}
+.tree{transform-origin:bottom center;animation:sway 9s ease-in-out infinite}
+.cloud{animation:cloud 22s ease-in-out infinite alternate}
+.leaf{animation:drift 9s linear infinite}
+.leaf2{animation:drift 11s linear infinite 1.5s}
+.bird{animation:fly 7s ease-in-out infinite}
+.walker{animation:walk 1.2s ease-in-out infinite}
+.child{animation:bob 3s ease-in-out infinite}
+.child2{animation:bob 3s ease-in-out infinite .6s}
+.child3{animation:bob 3s ease-in-out infinite 1.2s}
+.bldg{animation:rise 1.2s .25s cubic-bezier(.2,.7,.3,1) both}
+.ground{animation:rise 1.4s .1s cubic-bezier(.2,.7,.3,1) both}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .rv{opacity:1;transform:none}
+}
+@media (max-width:768px){section{padding:32px 0}.hero{padding:34px 0 4px}body{font-size:16.5px}}
+</style>
+</head>
+<body>
+<div class="progress" id="prog"></div>
+
+<nav class="chips">
+  <div class="chips__in">
+    <a class="chip" href="#story">कहानी</a>
+    <a class="chip" href="#aims">उद्देश्य</a>
+    <a class="chip" href="#santiniketan">शान्तिनिकेतन</a>
+    <a class="chip" href="#curriculum">पाठ्यक्रम</a>
+    <a class="chip" href="#methods">विधियाँ</a>
+    <a class="chip" href="#visva">विश्वभारती</a>
+    <a class="chip" href="#balance">मूल्यांकन</a>
+    <a class="chip" href="#exam">परीक्षा किट</a>
+    <a class="chip" href="#quiz">स्व-परीक्षण</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <header class="hero">
+    <div class="kicker">कक्षा 12 शिक्षाशास्त्र · अध्याय 9</div>
+    <h1>रवीन्द्रनाथ टैगोर<br><em>— वह बालक जो विद्यालय से भाग गया</em></h1>
+    <p class="lede">उन्होंने हर उस विद्यालय से घृणा की जिसमें वे पढ़े। इसलिए उन्होंने बिना दीवार, बिना घण्टी और बिना परीक्षा का विद्यालय बनाया — वृक्ष के नीचे, खुले आकाश में, जहाँ गुरु बालकों के साथ भूमि पर बैठते थे।</p>
+    <div class="hero__meta">
+      <span class="pill">1861–1941</span>
+      <span class="pill">शान्तिनिकेतन, 1901</span>
+      <span class="pill">नोबेल, 1913</span>
+    </div>
+
+    <div class="scene">
+      <svg viewBox="0 0 900 320" role="img" aria-label="खुले मैदान में बड़े वृक्ष के नीचे वृत्त में बैठे बालक, पक्षी और बादल">
+        <defs>
+          <linearGradient id="sky9" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#e8f4f7"/><stop offset="100%" stop-color="#eef7ef"/>
+          </linearGradient>
+          <linearGradient id="hillK" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#cfe3cd"/><stop offset="100%" stop-color="#b9d3b7"/>
+          </linearGradient>
+          <linearGradient id="hillL" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#a8c9a4"/><stop offset="100%" stop-color="#8fb78c"/>
+          </linearGradient>
+          <radialGradient id="sunG9" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#fbe1a8"/><stop offset="70%" stop-color="#f3cf8a"/><stop offset="100%" stop-color="#ecc276" stop-opacity=".3"/>
+          </radialGradient>
+        </defs>
+
+        <rect width="900" height="320" fill="url(#sky9)"/>
+        <circle class="sun" cx="720" cy="72" r="34" fill="url(#sunG9)"/>
+
+        <g class="cloud" opacity=".55">
+          <ellipse cx="180" cy="70" rx="34" ry="12" fill="#ffffff"/>
+          <ellipse cx="205" cy="64" rx="24" ry="10" fill="#ffffff"/>
+          <ellipse cx="156" cy="64" rx="20" ry="9" fill="#ffffff"/>
+        </g>
+        <g class="cloud" style="animation-delay:4s" opacity=".45">
+          <ellipse cx="520" cy="52" rx="28" ry="10" fill="#ffffff"/>
+          <ellipse cx="542" cy="47" rx="19" ry="8" fill="#ffffff"/>
+        </g>
+
+        <g class="bird" opacity=".5">
+          <path d="M620 96 q9 -7 18 0" fill="none" stroke="#6b8f7a" stroke-width="2" stroke-linecap="round"/>
+          <path d="M648 88 q8 -6 16 0" fill="none" stroke="#6b8f7a" stroke-width="2" stroke-linecap="round"/>
+        </g>
+
+        <path class="ground" d="M0 236 Q230 204 460 226 T900 216 L900 320 L0 320 Z" fill="url(#hillK)"/>
+        <path class="ground" d="M0 262 Q270 234 530 254 T900 246 L900 320 L0 320 Z" fill="url(#hillL)"/>
+
+        <g class="tree" style="transform-origin:440px 250px">
+          <path d="M436 250 L436 186 M436 206 L410 190 M436 216 L466 194" stroke="#7a5c3a" stroke-width="8" stroke-linecap="round" fill="none"/>
+          <circle cx="436" cy="160" r="46" fill="#5d8a5f"/>
+          <circle cx="396" cy="188" r="30" fill="#6b9a6c"/>
+          <circle cx="476" cy="188" r="30" fill="#4f7a52"/>
+          <circle cx="436" cy="128" r="26" fill="#6b9a6c"/>
+        </g>
+
+        <g class="child" style="transform-origin:340px 268px">
+          <circle cx="340" cy="252" r="6" fill="#8a5a34"/>
+          <path d="M340 259 L340 272 M340 272 L334 284 M340 272 L346 284" stroke="#8a5a34" stroke-width="3" stroke-linecap="round" fill="none"/>
+        </g>
+        <g class="child2" style="transform-origin:388px 274px">
+          <circle cx="388" cy="258" r="6" fill="#8a5a34"/>
+          <path d="M388 265 L388 278 M388 278 L382 290 M388 278 L394 290" stroke="#8a5a34" stroke-width="3" stroke-linecap="round" fill="none"/>
+        </g>
+        <g class="child3" style="transform-origin:436px 278px">
+          <circle cx="436" cy="262" r="6" fill="#8a5a34"/>
+          <path d="M436 269 L436 282 M436 282 L430 294 M436 282 L442 294" stroke="#8a5a34" stroke-width="3" stroke-linecap="round" fill="none"/>
+        </g>
+        <g class="child2" style="transform-origin:484px 274px">
+          <circle cx="484" cy="258" r="6" fill="#8a5a34"/>
+          <path d="M484 265 L484 278 M484 278 L478 290 M484 278 L490 290" stroke="#8a5a34" stroke-width="3" stroke-linecap="round" fill="none"/>
+        </g>
+        <g class="child" style="transform-origin:532px 268px">
+          <circle cx="532" cy="252" r="6" fill="#8a5a34"/>
+          <path d="M532 259 L532 272 M532 272 L526 284 M532 272 L538 284" stroke="#8a5a34" stroke-width="3" stroke-linecap="round" fill="none"/>
+        </g>
+
+        <g class="bldg" style="animation-delay:.4s">
+          <circle cx="588" cy="248" r="7" fill="#7a5236"/>
+          <path d="M588 256 q-12 8 -14 26 l28 0 q-2 -18 -14 -26 z" fill="#fdfaf0"/>
+          <path d="M588 262 L574 270 M588 262 L602 270" stroke="#fdfaf0" stroke-width="3.4" stroke-linecap="round"/>
+        </g>
+
+        <g class="bldg" style="animation-delay:.6s">
+          <path d="M660 250 L706 220 L752 250 Z" fill="#b8703a"/>
+          <rect x="672" y="250" width="68" height="28" fill="#f0e6cc"/>
+          <rect x="696" y="260" width="20" height="18" fill="#7b4a2a"/>
+        </g>
+
+        <circle cx="270" cy="286" r="3.4" fill="#e7b7c8"/>
+        <circle cx="286" cy="292" r="2.8" fill="#f3d27a"/>
+        <circle cx="790" cy="282" r="3.2" fill="#e7b7c8"/>
+        <circle cx="812" cy="288" r="2.6" fill="#f3d27a"/>
+
+        <ellipse class="leaf" cx="360" cy="70" rx="4" ry="2.3" fill="#6b9a6c"/>
+        <ellipse class="leaf2" cx="300" cy="54" rx="3.4" ry="2" fill="#b9d3b7"/>
+      </svg>
+      <span class="scene__cap">शान्तिनिकेतन — वृक्ष के नीचे कक्षा, 1901</span>
+    </div>
+  </header>
+
+  <section id="story">
+    <div class="section-head rv">
+      <div class="story__head">कहानी</div>
+      <h2>एक बेचैन जीवन के छह दृश्य</h2>
+      <p>टैगोर का विद्यालय उनकी अपनी पढ़ाई का उल्टा अभिकल्प था। हर विशेषता किसी स्मृति का सुधार है।</p>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">01</div>
+      <div>
+        <h3>1861: संगीत से भरा घर</h3>
+        <p>7 मई 1861 को जोड़ासाँको, कलकत्ता में रवीन्द्रनाथ का जन्म होता है — देवेन्द्रनाथ टैगोर के सबसे छोटे पुत्र, कवियों, संगीतकारों और सुधारकों के परिवार में। घर में संगीत है, बहस है, स्वतन्त्रता है। विद्यालय में इनमें से कुछ भी नहीं।</p>
+        <p><strong>क्यों महत्वपूर्ण:</strong> घर और विद्यालय का यही अन्तर उनके पूरे शैक्षिक दर्शन का उद्गम है।</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">02</div>
+      <div>
+        <h3>पलायन</h3>
+        <p>उन्हें कई विद्यालयों में भेजा जाता है। वे सबसे घृणा करते हैं — कतारें, छड़ी, निरर्थक पुनरावृत्ति, भय। वे छोड़ देते हैं। जो सीखते हैं, घर पर शिक्षकों से, सेवकों से, आकाश से और अपनी चुनी पुस्तकों से सीखते हैं।</p>
+        <p><strong>क्यों महत्वपूर्ण:</strong> बाद में उन्होंने लिखा कि विद्यालय "स्वतन्त्रता का स्थान" होना चाहिए — क्योंकि उनका अपना विद्यालय भय का स्थान था।</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">03</div>
+      <div>
+        <h3>1901: वृक्ष के नीचे पाँच बालक</h3>
+        <p>वे शान्तिनिकेतन में पाँच विद्यार्थियों के साथ विद्यालय खोलते हैं — खुले आकाश में, वृक्षों के नीचे। कक्षाएँ बाहर होती हैं। न घण्टी, न निश्चित डेस्क, न परीक्षा। संगीत, नृत्य, बागवानी, प्रकृति-अध्ययन और कथावाचन दिन का भाग हैं।</p>
+        <p><strong>क्यों महत्वपूर्ण:</strong> यही <span class="term">ब्रह्मचर्याश्रम</span> है — विश्वभारती का बीज।</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">04</div>
+      <div>
+        <h3>1913: संसार का ध्यान</h3>
+        <p>अंग्रेज़ी <span class="term">गीतांजलि</span>, जिसकी भूमिका डब्ल्यू. बी. येट्स ने लिखी, को साहित्य का नोबेल पुरस्कार मिलता है — किसी एशियाई को पहला। पुरस्कार की राशि और ख्याति विद्यालय में लग जाती है।</p>
+        <p><strong>क्यों महत्वपूर्ण:</strong> बंगाल के एक गाँव का शैक्षिक प्रयोग अचानक अन्तर्राष्ट्रीय प्रतिष्ठा पा जाता है।</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">05</div>
+      <div>
+        <h3>1919: नाइटहुड लौटाया</h3>
+        <p>जलियाँवाला बाग हत्याकाण्ड के बाद वे वायसराय को पत्र लिखकर अपना नाइटहुड त्याग देते हैं। जिस कवि को साम्राज्य ने सम्मान दिया था, वही सार्वजनिक रूप से वह सम्मान लौटा देता है।</p>
+        <p><strong>क्यों महत्वपूर्ण:</strong> यह दिखाता है कि उनका अन्तर्राष्ट्रीयतावाद शासकों के प्रति निष्ठा नहीं, सिद्धांत के प्रति निष्ठा था।</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">06</div>
+      <div>
+        <h3>1921: संसार के लिए विश्वविद्यालय</h3>
+        <p>वे <span class="term">विश्वभारती</span> की स्थापना करते हैं — "जहाँ संसार एक ही नीड़ में घर बनाता है"। चीन, जापान, तिब्बत और यूरोप के विद्वान आमन्त्रित होते हैं। 1922 में वे <span class="term">श्रीनिकेतन</span> जोड़ते हैं — ग्रामीण पुनर्निर्माण का संस्थान।</p>
+        <p><strong>क्यों महत्वपूर्ण:</strong> उन्होंने ऐसा विश्वविद्यालय बनाया जो गहराई से स्थानीय भी था और जानबूझकर अन्तर्राष्ट्रीय भी — यह संयोजन किसी और ने नहीं किया।</p>
+      </div>
+    </div>
+
+    <div class="pullquote rv">
+      <p>“सर्वोच्च शिक्षा वह है जो केवल सूचना नहीं देती, बल्कि हमारे जीवन को सम्पूर्ण अस्तित्व के साथ सामंजस्य में ले आती है।”</p>
+      <cite>रवीन्द्रनाथ टैगोर</cite>
+    </div>
+  </section>
+
+  <section id="aims">
+    <div class="section-head rv">
+      <div class="story__head">अवधारणा 1</div>
+      <h2>टैगोर की शिक्षा के उद्देश्य</h2>
+      <p>छह उद्देश्य — और हर एक उस किसी चीज़ का निषेध है जो उन्होंने बालक के रूप में सही।</p>
+    </div>
+    <div class="grid">
+      <div class="card card--teal rv"><div class="label">शारीरिक</div><h3>शारीरिक विकास</h3><p>खेल, तैराकी, बागवानी और खुली हवा — शरीर अधिगम की बाधा नहीं।</p></div>
+      <div class="card card--marigold rv rv-d1"><div class="label">बौद्धिक</div><h3>जिज्ञासा</h3><p>समझ, रटना नहीं। प्रश्न स्वागत-योग्य; भय नहीं।</p></div>
+      <div class="card card--plum rv rv-d2"><div class="label">नैतिक</div><h3>स्वतन्त्रता</h3><p>विश्वास से आत्म-अनुशासन, दण्ड से नहीं। "स्वतन्त्रता विकास की पहली शर्त है।"</p></div>
+      <div class="card card--sky rv rv-d3"><div class="label">सौन्दर्यात्मक</div><h3>सौन्दर्य</h3><p>संगीत, कला, नृत्य और कविता मुख्य विषय, सजावट नहीं।</p></div>
+      <div class="card card--teal rv rv-d4"><div class="label">सामाजिक</div><h3>सेवा</h3><p>श्रीनिकेतन का ग्राम-कार्य — शिक्षा जो समाज को कुछ लौटाए।</p></div>
+      <div class="card card--marigold rv rv-d4"><div class="label">आध्यात्मिक</div><h3>सामंजस्य</h3><p>प्रकृति और सम्पूर्ण अस्तित्व से एकता — उपनिषदिक आदर्श, कला के माध्यम से।</p></div>
+    </div>
+    <div class="callout rv">
+      <div class="callout__t">परीक्षा सुझाव</div>
+      <p>सदैव जोड़ें: <strong>टैगोर बालक को स्वतन्त्र चाहते थे — भय से, समय-सारिणी से और परीक्षा से।</strong> यही एक विचार शान्तिनिकेतन को किसी सूची से बेहतर समझाता है।</p>
+    </div>
+  </section>
+
+  <section id="santiniketan">
+    <div class="section-head rv">
+      <div class="story__head">अवधारणा 2</div>
+      <h2>शान्तिनिकेतन, 1901</h2>
+      <p>वह विद्यालय जो विश्वविद्यालय बना — और इस अध्याय की सर्वाधिक पूछी जाने वाली संस्था।</p>
+    </div>
+    <div class="grid">
+      <div class="card card--teal rv">
+        <div class="label">विशेषताएँ</div>
+        <h3>क्या भिन्न था</h3>
+        <ul>
+          <li>कक्षाएँ खुले आकाश में, वृक्षों के नीचे</li>
+          <li>न घण्टी, न निश्चित समय-सारिणी, न परीक्षा</li>
+          <li>गुरुओं के साथ आवासीय सामुदायिक जीवन</li>
+          <li>संगीत, नृत्य, कला और शिल्प दैनिक दिनचर्या में</li>
+          <li>उत्सव — वसन्तोत्सव और पौष मेला — शिक्षा का भाग</li>
+          <li>विद्यार्थी और शिक्षक साथ खाते और रहते</li>
+        </ul>
+      </div>
+      <div class="card card--marigold rv rv-d1">
+        <div class="label">अर्थ</div>
+        <h3>नाम क्या कहता है</h3>
+        <ul>
+          <li><em>शान्तिनिकेतन</em> — "शान्ति का निवास"</li>
+          <li>1901 में ब्रह्मचर्याश्रम के रूप में स्थापित</li>
+          <li>1921 में विश्वभारती बना</li>
+          <li>1951 से भारत का केन्द्रीय विश्वविद्यालय</li>
+        </ul>
+      </div>
+      <div class="card card--plum rv rv-d2">
+        <div class="label">भवन</div>
+        <h3>भीतर की संस्थाएँ</h3>
+        <ul>
+          <li><strong>पाठ भवन</strong> — विद्यालय</li>
+          <li><strong>शिक्षा भवन</strong> — विज्ञान एवं शोध</li>
+          <li><strong>कला भवन</strong> — ललित कला</li>
+          <li><strong>संगीत भवन</strong> — संगीत एवं नृत्य</li>
+          <li><strong>विनय भवन</strong> — शिक्षक-प्रशिक्षण</li>
+          <li><strong>चीना भवन</strong> — चीनी अध्ययन</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="curriculum">
+    <div class="section-head rv">
+      <div class="story__head">अवधारणा 3</div>
+      <h2>पाठ्यक्रम और विधियाँ</h2>
+      <p>प्रकृति, कला और भाषा केन्द्र में — और अन्त में कोई परीक्षा नहीं।</p>
+    </div>
+    <div class="table-wrap rv">
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>क्षेत्र</th><th>क्या पढ़ाया जाता</th><th>क्यों</th></tr></thead>
+          <tbody>
+            <tr><td><strong>प्रकृति-अध्ययन</strong></td><td>पौधे, ऋतुएँ, पक्षी, कृषि</td><td>संसार से सीधे सीखना, पाठ्यपुस्तक से नहीं</td></tr>
+            <tr><td><strong>भाषा एवं साहित्य</strong></td><td>बांग्ला, संस्कृत, अंग्रेज़ी, कविता, नाटक</td><td>पहले मातृभाषा; लक्ष्य अभिव्यक्ति</td></tr>
+            <tr><td><strong>कलाएँ</strong></td><td>संगीत, नृत्य, चित्रकला, शिल्प</td><td>भावना भी उतनी ही शिक्षित हो जितना विचार</td></tr>
+            <tr><td><strong>विज्ञान एवं गणित</strong></td><td>अवलोकन एवं प्रयोग से</td><td>रटने के स्थान पर समझ</td></tr>
+            <tr><td><strong>कार्य एवं शिल्प</strong></td><td>बागवानी, बढ़ईगीरी, बुनाई, ग्राम-कार्य</td><td>श्रम की गरिमा; समुदाय से जुड़ाव</td></tr>
+            <tr><td><strong>उत्सव</strong></td><td>वसन्तोत्सव, पौष मेला, ऋतु-उत्सव</td><td>संस्कृति सहभागिता से सीखी जाती है</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="grid" style="margin-top:16px">
+      <div class="card card--teal rv"><div class="label">विधि 1</div><h3>प्रकृति में अधिगम</h3><p>खुला आकाश ही कक्षा था। मौसम, ऋतुएँ और वृक्ष पाठ का भाग थे।</p></div>
+      <div class="card card--marigold rv rv-d1"><div class="label">विधि 2</div><h3>स्वतन्त्रता एवं आत्म-अनुशासन</h3><p>कोई दण्ड नहीं; बालक स्वयं को शासित करना सीखता है।</p></div>
+      <div class="card card--plum rv rv-d2"><div class="label">विधि 3</div><h3>गतिविधि एवं अभिव्यक्ति</h3><p>गाना, अभिनय, चित्र बनाना, निर्माण — बालक व्याख्या से पहले अभिव्यक्त करता है।</p></div>
+      <div class="card card--sky rv rv-d3"><div class="label">विधि 4</div><h3>गुरु सहचर के रूप में</h3><p>"एक दीपक जो दूसरा दीपक जलाता है" — व्याख्याता नहीं, साथी अधिगमकर्ता।</p></div>
+    </div>
+  </section>
+
+  <section id="visva">
+    <div class="section-head rv">
+      <div class="story__head">अवधारणा 4</div>
+      <h2>विश्वभारती और अन्तर्राष्ट्रीयतावाद</h2>
+      <p>"जहाँ सम्पूर्ण संसार एक ही नीड़ में मिलता है" — इस अध्याय का सबसे विशिष्ट विचार।</p>
+    </div>
+    <div class="grid">
+      <div class="card card--sky rv">
+        <div class="label">1921</div>
+        <h3>विश्वभारती</h3>
+        <ul>
+          <li>अन्तर्राष्ट्रीय विश्वविद्यालय के रूप में स्थापित</li>
+          <li>चीन, जापान, तिब्बत, यूरोप से विद्वान आमन्त्रित</li>
+          <li>चीना भवन (1937) चीनी अध्ययन हेतु</li>
+          <li>हिन्दी भवन भारतीय भाषाओं हेतु</li>
+          <li>1951 में केन्द्रीय विश्वविद्यालय का दर्जा</li>
+        </ul>
+      </div>
+      <div class="card card--teal rv rv-d1">
+        <div class="label">1922</div>
+        <h3>श्रीनिकेतन</h3>
+        <ul>
+          <li>ग्रामीण पुनर्निर्माण संस्थान</li>
+          <li>कृषि, ग्राम उद्योग, स्वास्थ्य</li>
+          <li>सहकारी समितियाँ और प्रौढ़ शिक्षा</li>
+          <li>शिक्षा जो पड़ोस की सेवा करे</li>
+        </ul>
+      </div>
+      <div class="card card--marigold rv rv-d2">
+        <div class="label">विचार</div>
+        <h3>अन्तर्राष्ट्रीयतावाद क्यों?</h3>
+        <ul>
+          <li>केवल राष्ट्रवाद मन को सँकरा करता है</li>
+          <li>भारत को लेना भी चाहिए, देना भी</li>
+          <li>संस्कृति आदान-प्रदान से बढ़ती है, अलगाव से नहीं</li>
+          <li>वे विदेशी ज्ञान के बहिष्कार पर गांधी से सहमत नहीं थे</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="balance">
+    <div class="section-head rv">
+      <div class="story__head">अवधारणा 5</div>
+      <h2>मूल्यांकन — दोनों पक्ष</h2>
+      <p>सुन्दर विचार, और चलाने में कठिन। दोनों स्तम्भ आवश्यक हैं।</p>
+    </div>
+    <div class="grid">
+      <div class="card card--teal rv">
+        <div class="label">शक्तियाँ</div>
+        <h3>जो उन्होंने सही किया</h3>
+        <ul>
+          <li>भय से मुक्ति — आज बाल-केन्द्रित शिक्षा का केन्द्र</li>
+          <li>कला और प्रकृति को वास्तविक पाठ्यक्रमीय स्थान</li>
+          <li>मातृभाषा माध्यम</li>
+          <li>अन्तर्राष्ट्रीय आदान-प्रदान शैक्षिक लक्ष्य के रूप में</li>
+          <li>श्रीनिकेतन के माध्यम से ग्रामीण पुनर्निर्माण</li>
+          <li>परीक्षा के लिए नहीं, सामंजस्य के लिए शिक्षा का प्रतिरूप</li>
+        </ul>
+      </div>
+      <div class="card card--marigold rv rv-d1">
+        <div class="label">सीमाएँ</div>
+        <h3>जहाँ वे कम पड़े</h3>
+        <ul>
+          <li>एक व्यक्ति की प्रतिभा और धन पर निर्भर</li>
+          <li>परीक्षा न होने से कोई बाह्य मानदण्ड नहीं</li>
+          <li>महँगा; बड़े पैमाने पर दोहराना असम्भव</li>
+          <li>व्यावसायिक एवं तकनीकी प्रशिक्षण की उपेक्षा</li>
+          <li>छोटे, सुरक्षित समुदाय के लिए उपयुक्त</li>
+          <li>नगर अथवा सरकारी व्यवस्था में चलाना कठिन</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout rv">
+      <div class="callout__t">आधुनिक प्रतिध्वनि</div>
+      <p>एनईपी 2020 का <strong>आनन्दमय अधिगम, कला-समेकित शिक्षा, परीक्षा का भय नहीं, समग्र प्रगति-पत्र तथा मातृभाषा</strong> टैगोर के शान्तिनिकेतन के निकट है — अन्तर यह है कि एनईपी को 25 करोड़ बालकों के लिए काम करना है।</p>
+    </div>
+  </section>
+
+  <section id="exam">
+    <div class="section-head rv">
+      <div class="story__head">परीक्षा किट</div>
+      <h2>परीक्षा-कक्ष में छह चीज़ें</h2>
+    </div>
+    <div class="grid">
+      <div class="card card--teal rv"><div class="label">तिथियाँ</div><h3>1861 · 1901 · 1913 · 1921</h3><p>जन्म, शान्तिनिकेतन, नोबेल, विश्वभारती।</p></div>
+      <div class="card card--marigold rv rv-d1"><div class="label">अर्थ</div><h3>शान्तिनिकेतन = शान्ति का निवास</h3><p>नाम का अर्थ जानिए — यह पूछा जाता है।</p></div>
+      <div class="card card--plum rv rv-d2"><div class="label">तीन स्वतन्त्रताएँ</div><h3>भय से · समय-सारिणी से · परीक्षा से</h3><p>उनकी विधि का सार।</p></div>
+      <div class="card card--sky rv rv-d3"><div class="label">सूक्ति</div><h3>"सम्पूर्ण अस्तित्व के साथ सामंजस्य"</h3><p>उद्देश्य और मूल्यांकन दोनों में प्रयोग करें।</p></div>
+      <div class="card card--teal rv rv-d4"><div class="label">संस्थाएँ</div><h3>पाठ भवन · कला भवन · श्रीनिकेतन</h3><p>एक विद्यालय, एक कला संकाय, एक ग्राम संस्थान।</p></div>
+      <div class="card card--marigold rv rv-d4"><div class="label">ढाँचा</div><h3>परिभाषा → 5 बिन्दु → उदाहरण → निष्कर्ष</h3><p>परिभाषा, शीर्षकित बिन्दु, एक ठोस उदाहरण, एक पंक्ति का निष्कर्ष।</p></div>
+    </div>
+
+    <div class="tl rv" style="margin-top:26px">
+      <div class="tl__item"><span class="tl__when">1861–1880</span><h3>जोड़ासाँको और पलायन</h3><p>7 मई 1861 को जन्म; कई विद्यालय, सब छोड़े; घर पर अध्ययन; इंग्लैण्ड में संक्षिप्त पढ़ाई।</p></div>
+      <div class="tl__item"><span class="tl__when">1901–1912</span><h3>शान्तिनिकेतन</h3><p>पाँच विद्यार्थियों के साथ ब्रह्मचर्याश्रम; खुले आकाश की कक्षाएँ; संगीत, प्रकृति और स्वतन्त्रता।</p></div>
+      <div class="tl__item"><span class="tl__when">1913–1919</span><h3>नोबेल और विरोध</h3><p>गीतांजलि पर नोबेल; जलियाँवाला बाग के बाद नाइटहुड त्याग।</p></div>
+      <div class="tl__item"><span class="tl__when">1921–1941</span><h3>विश्वभारती</h3><p>अन्तर्राष्ट्रीय विश्वविद्यालय; श्रीनिकेतन; 7 अगस्त 1941 को शान्तिनिकेतन में देहान्त।</p></div>
+    </div>
+  </section>
+
+  <section id="quiz">
+    <div class="section-head rv">
+      <div class="story__head">स्व-परीक्षण</div>
+      <h2>दस प्रश्न, दस उत्तर</h2>
+      <p>पहले स्वयं उत्तर दें, फिर खोलकर जाँचें। आठ या अधिक — अध्याय आपका।</p>
+    </div>
+    <div class="quiz rv">
+      <details><summary>टैगोर का जन्म कब और कहाँ हुआ?</summary><div class="ans">7 मई 1861 को जोड़ासाँको, कलकत्ता में, देवेन्द्रनाथ टैगोर के सबसे छोटे पुत्र के रूप में। देहान्त 7 अगस्त 1941 को शान्तिनिकेतन में।</div></details>
+      <details><summary>वे विद्यालय से घृणा क्यों करते थे?</summary><div class="ans">कतारबद्ध डेस्क, छड़ी, निरर्थक पुनरावृत्ति और भय के कारण। उन्होंने कई विद्यालय छोड़े और घर पर शिक्षकों, अपनी चुनी पुस्तकों तथा प्रकृति से सीखा।</div></details>
+      <details><summary>शान्तिनिकेतन की स्थापना कब और कितने विद्यार्थियों से हुई?</summary><div class="ans">1901 में, ब्रह्मचर्याश्रम के रूप में, पाँच विद्यार्थियों के साथ, वृक्षों के नीचे खुले आकाश में।</div></details>
+      <details><summary>"शान्तिनिकेतन" का अर्थ क्या है?</summary><div class="ans">"शान्ति का निवास।"</div></details>
+      <details><summary>शान्तिनिकेतन की तीन विशिष्टताएँ बताइए।</summary><div class="ans">वृक्षों के नीचे खुले आकाश में कक्षाएँ; न घण्टी, न निश्चित समय-सारिणी, न परीक्षा; तथा संगीत, नृत्य, कला, शिल्प और उत्सव दैनिक दिनचर्या का भाग।</div></details>
+      <details><summary>उन्हें नोबेल पुरस्कार कब और किसलिए मिला?</summary><div class="ans">1913 में, अंग्रेज़ी गीतांजलि पर, जिसकी भूमिका डब्ल्यू. बी. येट्स ने लिखी — किसी एशियाई को पहला नोबेल।</div></details>
+      <details><summary>विश्वभारती क्या है?</summary><div class="ans">1921 में शान्तिनिकेतन में उनके द्वारा स्थापित अन्तर्राष्ट्रीय विश्वविद्यालय — "जहाँ संसार एक ही नीड़ में घर बनाता है" — जहाँ चीन, जापान, तिब्बत और यूरोप के विद्वान आमन्त्रित हुए। 1951 में यह केन्द्रीय विश्वविद्यालय बना।</div></details>
+      <details><summary>श्रीनिकेतन क्या था?</summary><div class="ans">1922 में स्थापित ग्रामीण पुनर्निर्माण संस्थान, जो कृषि, ग्राम उद्योग, स्वास्थ्य और सहकारी समितियों पर काम करता — शिक्षा जो पड़ोस की सेवा करे।</div></details>
+      <details><summary>उनकी योजना के दो गुण और दो दोष बताइए।</summary><div class="ans">गुण: भय से मुक्ति, तथा कला एवं प्रकृति को वास्तविक पाठ्यक्रमीय स्थान; साथ ही सच्चा अन्तर्राष्ट्रीय विश्वविद्यालय और ग्रामीण पुनर्निर्माण। दोष: विद्यालय एक व्यक्ति की प्रतिभा और धन पर निर्भर था, तथा परीक्षा न होने से कोई बाह्य मानदण्ड नहीं रहा और बड़े पैमाने पर दोहराना कठिन था।</div></details>
+      <details><summary>उन्होंने नाइटहुड क्यों त्यागा?</summary><div class="ans">1919 में, जलियाँवाला बाग हत्याकाण्ड के विरोध में — यह दिखाते हुए कि उनका अन्तर्राष्ट्रीयतावाद साम्राज्य के प्रति नहीं, सिद्धांत के प्रति निष्ठा था।</div></details>
+    </div>
+  </section>
+
+  <footer>
+    <p><strong>कक्षा 12 शिक्षाशास्त्र · अध्याय 9 — रवीन्द्रनाथ टैगोर।</strong> एनिमेटेड अध्ययन नोट्स।</p>
+    <p>इस अध्याय की हल की हुई प्रश्न-पुस्तिका का साथी दस्तावेज़। यहाँ का प्रत्येक तथ्य उस PDF में अंग्रेज़ी अनुवाद सहित भी उपलब्ध है।</p>
+  </footer>
+</div>
+
+<script>
+const prog = document.getElementById('prog');
+addEventListener('scroll', () => {
+  const h = document.documentElement;
+  prog.style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%';
+}, {passive:true});
+
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  });
+}, {threshold: 0.12, rootMargin: '0px 0px -8% 0px'});
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+</script>
+</body>
+</html>

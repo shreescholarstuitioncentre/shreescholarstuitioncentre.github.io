@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>अध्याय 20 — रुचि तथा अवधान · एनिमेटेड नोट्स</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:ital@0;1&family=Mukta:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --font-display:'Tiro Devanagari Hindi',Georgia,serif;
+  --font-body:'Mukta','Noto Sans Devanagari',system-ui,sans-serif;
+  --font-mono:'IBM Plex Mono','SF Mono',monospace;
+
+  --bg:#faf7f0;
+  --surface:#fffdf8;
+  --surface-2:#f1ece0;
+  --ink:#2a2622;
+  --ink-soft:#574f45;
+  --ink-dim:#948a7b;
+  --line:rgba(42,38,34,.13);
+  --line-strong:rgba(42,38,34,.24);
+
+  --margin:#b3423a;
+  --margin-soft:rgba(179,66,58,.10);
+  --inkblue:#2f4f7a;
+  --inkblue-soft:rgba(47,79,122,.10);
+  --leaf:#5c7a3f;
+  --leaf-soft:rgba(92,122,63,.11);
+  --gold:#a8801a;
+  --gold-soft:rgba(168,128,26,.13);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#14120f;--surface:#1c1916;--surface-2:#241f1a;
+    --ink:#f2ece1;--ink-soft:#c0b6a6;--ink-dim:#8b8172;
+    --line:rgba(242,236,225,.12);--line-strong:rgba(242,236,225,.22);
+    --margin:#e88b83;--margin-soft:rgba(232,139,131,.14);
+    --inkblue:#9db4d8;--inkblue-soft:rgba(157,180,216,.14);
+    --leaf:#b6c47a;--leaf-soft:rgba(182,196,122,.14);
+    --gold:#e0bb5e;--gold-soft:rgba(224,187,94,.14);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--font-body);background:var(--bg);color:var(--ink);font-size:17px;line-height:1.85;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background-image:radial-gradient(circle at 50% -12%, var(--margin-soft), transparent 58%)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px;position:relative;z-index:1}
+
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--margin),var(--gold));z-index:60;transition:width .1s linear}
+
+.chips{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%, transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);margin-bottom:6px}
+.chips__in{display:flex;gap:8px;overflow-x:auto;padding:10px 22px;max-width:1080px;margin:0 auto;scrollbar-width:none}
+.chips__in::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;font-family:var(--font-body);font-weight:500;font-size:13px;color:var(--ink-soft);text-decoration:none;border:1px solid var(--line-strong);border-radius:999px;padding:5px 14px;transition:.2s;white-space:nowrap}
+.chip:hover{color:var(--margin);border-color:var(--margin);background:var(--margin-soft)}
+
+.hero{padding:56px 0 8px}
+.kicker{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--margin);margin-bottom:16px}
+h1{font-family:var(--font-display);font-weight:400;font-size:clamp(34px,5.6vw,56px);line-height:1.26;margin:0 0 18px}
+h1 em{font-style:italic;color:var(--margin)}
+.lede{font-size:clamp(17px,1.6vw,19.5px);color:var(--ink-soft);max-width:62ch;margin:0 0 8px}
+.hero__meta{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 4px}
+.pill{font-family:var(--font-body);font-size:12.5px;font-weight:500;border-radius:6px;padding:4px 11px;background:var(--inkblue-soft);color:var(--inkblue)}
+
+.scene{margin:26px 0 8px;border:1px solid var(--line-strong);border-radius:16px;overflow:hidden;background:linear-gradient(180deg,#fdf4e8 0%,#f4efe2 55%,#eaeee0 100%);position:relative;box-shadow:0 18px 40px -28px rgba(42,38,34,.5)}
+@media (prefers-color-scheme: dark){.scene{background:linear-gradient(180deg,#231d18 0%,#211d19 55%,#1c221a 100%)}}
+.scene svg{display:block;width:100%;height:auto}
+.scene__cap{position:absolute;left:16px;bottom:12px;font-family:var(--font-body);font-size:12px;color:var(--ink-dim);background:color-mix(in srgb,var(--bg) 70%,transparent);padding:3px 10px;border-radius:5px}
+
+.story{padding:46px 0 10px}
+.story__head{font-family:var(--font-body);font-weight:600;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--inkblue);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.story__head::before{content:'';width:8px;height:8px;border-radius:50%;background:currentColor}
+h2{font-family:var(--font-display);font-weight:400;font-size:clamp(25px,3.4vw,36px);line-height:1.3;margin:0 0 10px}
+h3{font-family:var(--font-display);font-weight:400;font-size:21px;margin:0 0 4px;line-height:1.42}
+
+.scene-card{display:grid;grid-template-columns:64px 1fr;gap:18px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:14px 0;position:relative;box-shadow:0 1px 2px rgba(42,38,34,.05)}
+.scene-card__num{font-family:var(--font-mono);font-size:12px;font-weight:600;color:var(--margin);border:1px solid var(--line-strong);border-radius:10px;height:52px;display:flex;align-items:center;justify-content:center;background:var(--margin-soft)}
+.scene-card p{margin:6px 0 0;color:var(--ink-soft);font-size:16px}
+.scene-card p:first-of-type{margin-top:0}
+.scene-card .term{color:var(--margin);font-weight:600}
+@media (max-width:640px){.scene-card{grid-template-columns:1fr;gap:10px}.scene-card__num{width:52px}}
+
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(258px,1fr))}
+.grid>*{min-width:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px;transition:transform .25s ease,box-shadow .25s ease}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 26px -18px rgba(42,38,34,.5)}
+.card--margin{border-left:3px solid var(--margin)}
+.card--blue{border-left:3px solid var(--inkblue)}
+.card--leaf{border-left:3px solid var(--leaf)}
+.card--gold{border-left:3px solid var(--gold)}
+.label{font-family:var(--font-body);font-weight:600;font-size:11.5px;letter-spacing:.1em;color:var(--ink-dim);display:flex;align-items:center;gap:7px;margin-bottom:6px}
+.label::before{content:'';width:7px;height:7px;border-radius:50%;background:currentColor}
+.card--margin .label{color:var(--margin)}
+.card--blue .label{color:var(--inkblue)}
+.card--leaf .label{color:var(--leaf)}
+.card--gold .label{color:var(--gold)}
+.card ul{margin:8px 0 0;padding-left:1.2em}
+.card li{margin:4px 0;color:var(--ink-soft);font-size:15.5px}
+.card li::marker{color:var(--ink-dim)}
+
+section{padding:44px 0}
+.section-head{margin-bottom:22px}
+.section-head p{color:var(--ink-soft);max-width:62ch;margin:8px 0 0}
+
+.table-wrap{border:1px solid var(--line-strong);border-radius:14px;overflow:hidden;background:var(--surface)}
+.table-scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+thead{position:sticky;top:0;z-index:2}
+th{background:var(--surface-2);font-family:var(--font-body);font-weight:600;font-size:12px;color:var(--ink-dim);text-align:left;padding:12px 16px;border-bottom:2px solid var(--line-strong);white-space:nowrap}
+td{padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink-soft)}
+tbody tr:nth-child(even){background:var(--inkblue-soft)}
+tbody tr:hover{background:var(--margin-soft)}
+tbody tr:last-child td{border-bottom:none}
+td strong{color:var(--ink);font-weight:600}
+
+.tl{position:relative;padding-left:26px;margin-top:8px}
+.tl::before{content:'';position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:linear-gradient(180deg,var(--margin),var(--gold),var(--leaf))}
+.tl__item{position:relative;padding:0 0 20px 8px}
+.tl__item::before{content:'';position:absolute;left:-24px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2.5px solid var(--margin)}
+.tl__item:nth-child(2)::before{border-color:var(--gold)}
+.tl__item:nth-child(3)::before{border-color:var(--leaf)}
+.tl__item:nth-child(4)::before{border-color:var(--inkblue)}
+.tl__when{font-family:var(--font-body);font-weight:600;font-size:12px;color:var(--ink-dim);display:block;margin-bottom:2px}
+
+.pullquote{margin:34px 0;padding:6px 0 6px 22px;border-left:3px solid var(--margin)}
+.pullquote p{font-family:var(--font-display);font-size:clamp(18px,2vw,22px);line-height:1.7;margin:0;color:var(--ink)}
+.pullquote cite{display:block;margin-top:8px;font-family:var(--font-body);font-size:13px;color:var(--ink-dim);font-style:normal}
+
+.callout{padding:16px 20px;border-radius:12px;border-left:4px solid var(--gold);background:var(--gold-soft);margin:22px 0}
+.callout__t{font-weight:700;color:var(--gold);margin-bottom:6px;font-size:13px;letter-spacing:.06em}
+.callout p{margin:0;color:var(--ink-soft);font-size:15.5px}
+
+.quiz{background:var(--surface);border:1px solid var(--line-strong);border-radius:14px;overflow:hidden}
+.quiz details{border-bottom:1px solid var(--line)}
+.quiz details:last-child{border-bottom:none}
+.quiz summary{cursor:pointer;list-style:none;padding:14px 20px;display:flex;gap:12px;align-items:flex-start;font-weight:500;transition:background .15s;font-size:16px}
+.quiz summary::-webkit-details-marker{display:none}
+.quiz summary:hover{background:var(--surface-2)}
+.quiz summary::before{content:'?';font-family:var(--font-mono);font-size:12px;color:var(--margin);border:1px solid var(--margin);border-radius:50%;width:22px;height:22px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;margin-top:4px}
+.quiz details[open] summary::before{content:'✓';background:var(--margin);color:#fff;border-color:var(--margin)}
+.quiz .ans{padding:0 20px 16px 54px;color:var(--ink-soft);font-size:15.5px}
+
+footer{padding:50px 0 70px;border-top:1px solid var(--line);margin-top:30px;color:var(--ink-dim);font-size:14.5px}
+footer p{margin:6px 0}
+
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.2,.7,.3,1),transform .7s cubic-bezier(.2,.7,.3,1)}
+.rv.in{opacity:1;transform:none}
+.rv-d1{transition-delay:.07s}.rv-d2{transition-delay:.14s}.rv-d3{transition-delay:.21s}.rv-d4{transition-delay:.28s}
+
+@keyframes rise{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+@keyframes flypast{0%{transform:translate(-20px,0);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translate(90px,-14px);opacity:0}}
+@keyframes spot{0%,100%{opacity:.30}50%{opacity:.62}}
+@keyframes turn{0%,60%,100%{transform:rotate(0)}70%,85%{transform:rotate(-14deg)}}
+@keyframes write{from{stroke-dashoffset:70}to{stroke-dashoffset:0}}
+.sun{transform-origin:center;animation:rise 1.6s cubic-bezier(.2,.7,.3,1) both}
+.bird{animation:flypast 9s ease-in-out infinite}
+.spot{animation:spot 3.6s ease-in-out infinite}
+.head{animation:turn 5s ease-in-out infinite;transform-origin:center}
+.chalk{stroke-dasharray:70;animation:write 3.4s ease-out infinite alternate}
+.bldg{animation:rise 1.2s .25s cubic-bezier(.2,.7,.3,1) both}
+.ground{animation:rise 1.4s .1s cubic-bezier(.2,.7,.3,1) both}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .rv{opacity:1;transform:none}
+}
+@media (max-width:768px){section{padding:32px 0}.hero{padding:34px 0 4px}body{font-size:16.5px}}
+</style>
+</head>
+<body>
+<div class="progress" id="prog"></div>
+
+<nav class="chips">
+  <div class="chips__in">
+    <a class="chip" href="#story">कहानी</a>
+    <a class="chip" href="#attention">अवधान</a>
+    <a class="chip" href="#types">प्रकार</a>
+    <a class="chip" href="#determinants">निर्धारक</a>
+    <a class="chip" href="#interest">रुचि</a>
+    <a class="chip" href="#problems">विस्तार एवं व्याकुलता</a>
+    <a class="chip" href="#exam">परीक्षा किट</a>
+    <a class="chip" href="#quiz">स्व-परीक्षण</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <header class="hero">
+    <div class="kicker">कक्षा 12 शिक्षाशास्त्र · अध्याय 20</div>
+    <h1>रुचि तथा अवधान<br><em>— चालीस मिनट, एक चिड़िया</em></h1>
+    <p class="lede">पाठ सही था। नोट्स पूरे थे। और सातवें मिनट तक अट्ठाईस बालक खिड़की पर बैठी एक चिड़िया को देख रहे थे। विषय में कोई कमी नहीं थी; अवधान में सब कुछ गड़बड़ था।</p>
+    <div class="hero__meta">
+      <span class="pill">विलियम जेम्स</span>
+      <span class="pill">विस्तार: 7 ± 2</span>
+      <span class="pill">चयनात्मक अवधान</span>
+    </div>
+
+    <div class="scene">
+      <svg viewBox="0 0 900 320" role="img" aria-label="कक्षा, ब्लैकबोर्ड, डेस्क पर बालक, खिड़की के बाहर उड़ती चिड़िया और अवधान का शंकु">
+        <defs>
+          <linearGradient id="sky20" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#fdf5ea"/><stop offset="100%" stop-color="#f6f2e6"/>
+          </linearGradient>
+          <linearGradient id="spotG" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#f6d79a" stop-opacity=".75"/>
+            <stop offset="100%" stop-color="#f6d79a" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+
+        <rect width="900" height="320" fill="url(#sky20)"/>
+
+        <g class="bldg">
+          <rect x="600" y="60" width="230" height="150" rx="6" fill="#cfe6ee"/>
+          <rect x="600" y="60" width="230" height="150" rx="6" fill="none" stroke="#8a7a62" stroke-width="6"/>
+          <path d="M715 60 v150 M600 135 h230" stroke="#8a7a62" stroke-width="5"/>
+        </g>
+
+        <g class="bird">
+          <path d="M640 120 q10 -8 20 0" fill="none" stroke="#5c6b3f" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M664 112 q9 -7 18 0" fill="none" stroke="#5c6b3f" stroke-width="2.4" stroke-linecap="round"/>
+        </g>
+
+        <path class="spot" d="M300 96 L120 250 L480 250 Z" fill="url(#spotG)"/>
+
+        <g class="bldg" style="animation-delay:.2s">
+          <rect x="180" y="70" width="250" height="110" rx="4" fill="#3d4a42"/>
+          <rect x="188" y="78" width="234" height="94" fill="#34403a"/>
+          <path class="chalk" d="M206 104 h120" stroke="#e2e8de" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+          <path class="chalk" style="animation-delay:.8s" d="M206 124 h86" stroke="#e2e8de" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+          <path class="chalk" style="animation-delay:1.4s" d="M206 144 h140" stroke="#e2e8de" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+        </g>
+
+        <g class="bldg" style="animation-delay:.35s">
+          <circle cx="470" cy="118" r="11" fill="#8a5f3c"/>
+          <path d="M470 130 q-18 10 -20 38 l40 0 q-2 -28 -20 -38 z" fill="#2f4f7a"/>
+          <path d="M470 138 l-16 14 M470 138 l16 14" stroke="#2f4f7a" stroke-width="4.4" stroke-linecap="round"/>
+        </g>
+
+        <g class="bldg" style="animation-delay:.5s">
+          <rect x="120" y="236" width="120" height="8" rx="2" fill="#8a7250"/>
+          <circle class="head" cx="150" cy="216" r="9" fill="#8a5a34"/>
+          <circle cx="196" cy="216" r="9" fill="#8a5a34"/>
+        </g>
+        <g class="bldg" style="animation-delay:.65s">
+          <rect x="270" y="236" width="120" height="8" rx="2" fill="#8a7250"/>
+          <circle cx="300" cy="216" r="9" fill="#8a5a34"/>
+          <circle class="head" cx="346" cy="216" r="9" fill="#8a5a34"/>
+        </g>
+        <g class="bldg" style="animation-delay:.8s">
+          <rect x="420" y="236" width="120" height="8" rx="2" fill="#8a7250"/>
+          <circle cx="450" cy="216" r="9" fill="#8a5a34"/>
+          <circle cx="496" cy="216" r="9" fill="#8a5a34"/>
+        </g>
+
+        <rect x="0" y="258" width="900" height="62" fill="#e8ddc6"/>
+        <rect x="0" y="258" width="900" height="4" fill="#d6c9ae"/>
+      </svg>
+      <span class="scene__cap">प्रातः 9:07 — अट्ठाईस सिर खिड़की की ओर</span>
+    </div>
+  </header>
+
+  <section id="story">
+    <div class="section-head rv">
+      <div class="story__head">कहानी</div>
+      <h2>एक पीरियड के छह दृश्य</h2>
+      <p>अवधान के सभी निर्धारक इन चालीस मिनटों में आ जाते हैं — उसी क्रम में जिस क्रम में कक्षा ने इसे खोया।</p>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">01</div>
+      <div>
+        <h3>9:00 — सही पाठ</h3>
+        <p>शिक्षिका पाठ्यपुस्तक से अनुच्छेद-दर-अनुच्छेद, एक ही स्वर में पढ़ती हैं। विषय सही है और नोट्स पूरे हैं। छह बालक साथ चलते हैं। शेष उपस्थित हैं।</p>
+        <p><strong>क्यों महत्वपूर्ण:</strong> उपस्थिति <span class="term">अवधान</span> नहीं है। अवधान अनेक सम्भावित वस्तुओं में से एक पर मन का स्पष्ट केन्द्रण है।</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">02</div>
+      <div>
+        <h3>9:07 — चिड़िया</h3>
+        <p>एक चिड़िया खिड़की की कगार पर आती है और हिलती है। अट्ठाईस सिर एक साथ मुड़ जाते हैं। किसी ने देखने का निर्णय नहीं लिया; हलचल ने निर्णय ले लिया।</p>
+        <p><strong>क्यों महत्वपूर्ण:</strong> गति, नवीनता और वैषम्य <span class="term">बाह्य निर्धारक</span> हैं — वे बिना अनुमति अवधान खींच लेते हैं।</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">03</div>
+      <div>
+        <h3>9:15 — वह प्रश्न</h3>
+        <p>वे पढ़ना रोककर पूछती हैं: "किसने घोंसला बनाते पक्षी को देखा है?" ग्यारह हाथ। फिर: "इस शहर में चिड़िया को कीचड़ कहाँ मिलता है?" कक्षा लौट आती है — क्योंकि प्रश्न ने उनकी जानी-पहचानी चीज़ छुई।</p>
+        <p><strong>क्यों महत्वपूर्ण:</strong> <span class="term">रुचि</span> अवधान का सबसे प्रबल आन्तरिक निर्धारक है। वह चिड़िया से होड़ नहीं करती; उसका उपयोग करती है।</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">04</div>
+      <div>
+        <h3>9:22 — वे चलती हैं</h3>
+        <p>वे कक्षा के पीछे जाती हैं, स्वर बदलती हैं, बोर्ड पर एक शब्द लिखती हैं और मुड़ती हैं। जो अवधान ढीला पड़ रहा था वह छह मिनट के लिए लौट आता है।</p>
+        <p><strong>क्यों महत्वपूर्ण:</strong> <span class="term">परिवर्तन</span> — स्थान, स्वर अथवा गतिविधि का — अवधान को फिर से ताज़ा करता है। जो शिक्षक कभी नहीं हिलता, वह ऐसा उद्दीपक है जिस पर ध्यान देना बन्द हो गया है।</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">05</div>
+      <div>
+        <h3>9:30 — कहानी</h3>
+        <p>वे दो मिनट की कहानी सुनाती हैं — एक घोंसला गिरा और फिर बना। हर बालक उनके साथ है। कहानी में अनुशासन की समस्या नहीं होती।</p>
+        <p><strong>क्यों महत्वपूर्ण:</strong> कथा व्याख्या से अधिक देर तक अवधान थामती है, क्योंकि वह एक प्रश्न बनाती है जिसका उत्तर श्रोता चाहता है।</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">06</div>
+      <div>
+        <h3>9:40 — घण्टी</h3>
+        <p>घण्टी बजती है। दो बालक पीछे रुककर पूछते हैं कि घोंसले का क्या हुआ। वही विषय, अवधान के साथ पढ़ाया गया, पाठ के बाद भी प्रश्न पैदा करता है — और यही एकमात्र वास्तविक माप है कि पढ़ाया गया या नहीं।</p>
+        <p><strong>क्यों महत्वपूर्ण:</strong> अवधान अधिगम का द्वार है; उसके बिना कुछ भी भीतर नहीं जाता।</p>
+      </div>
+    </div>
+
+    <div class="pullquote rv">
+      <p>“अवधान अनेक सम्भावित वस्तुओं में से एक पर मन का स्पष्ट एवं सजीव अधिकार है।”</p>
+      <cite>विलियम जेम्स, 1890</cite>
+    </div>
+  </section>
+
+  <section id="attention">
+    <div class="section-head rv">
+      <div class="story__head">अवधारणा 1</div>
+      <h2>अवधान — अर्थ एवं विशेषताएँ</h2>
+      <p>पाँच विशेषताएँ। चौथी ही इसे प्रतिक्रिया से कौशल बनाती है।</p>
+    </div>
+    <div class="grid">
+      <div class="card card--margin rv">
+        <div class="label">परिभाषा</div>
+        <h3>यह क्या है</h3>
+        <p>किसी क्षण उपलब्ध अनेक वस्तुओं अथवा विचारों में से एक पर मन का स्पष्ट एवं सजीव केन्द्रण (विलियम जेम्स)। यही वह द्वार है जिससे सारा अधिगम गुजरता है।</p>
+      </div>
+      <div class="card card--blue rv rv-d1">
+        <div class="label">विशेषताएँ</div>
+        <h3>पाँच लक्षण</h3>
+        <ul>
+          <li><strong>चयनात्मक</strong> — एक चुनता, शेष दबा देता है</li>
+          <li><strong>केन्द्रित</strong> — स्पष्ट एवं सजीव</li>
+          <li><strong>परिवर्तनशील</strong> — हिलता रहता है, जमता नहीं</li>
+          <li><strong>सीमित</strong> — एक बार में थोड़ा विस्तार</li>
+          <li><strong>शारीरिक समायोजन के साथ</strong> — शरीर उसी ओर मुड़ता है</li>
+        </ul>
+      </div>
+      <div class="card card--leaf rv rv-d2">
+        <div class="label">महत्व</div>
+        <h3>यह क्यों ज़रूरी है</h3>
+        <ul>
+          <li>इसके बिना कुछ भी गृहीत नहीं होता</li>
+          <li>यह तय करता है स्मृति में क्या जाएगा</li>
+          <li>यह अनुशासन की पहली शर्त है</li>
+          <li>इसे प्रशिक्षित एवं निर्देशित किया जा सकता है</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="types">
+    <div class="section-head rv">
+      <div class="story__head">अवधारणा 2</div>
+      <h2>अवधान के तीन प्रकार</h2>
+      <p>तीन-अंकीय प्रश्न। ध्यान दीजिए छोटा बालक कौन-सा प्रयोग करता है और विद्यालय कौन-सा माँगता है।</p>
+    </div>
+    <div class="table-wrap rv">
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>प्रकार</th><th>किससे चलता है</th><th>उदाहरण</th><th>बालक पर भार</th></tr></thead>
+          <tbody>
+            <tr><td><strong>अनैच्छिक</strong></td><td>बाहरी उद्दीपक — चमकीला, ऊँचा, हिलता, नया</td><td>चिड़िया की ओर मुड़ना</td><td>कोई नहीं; यह आपके साथ होता है</td></tr>
+            <tr><td><strong>ऐच्छिक</strong></td><td>बालक का अपना प्रयास एवं उद्देश्य</td><td>परीक्षा के लिए नीरस अध्याय पढ़ना</td><td>अधिक; थकाता है और देर तक नहीं चलता</td></tr>
+            <tr><td><strong>अनैच्छिक-स्वाभाविक (अभ्यस्त)</strong></td><td>रुचि इतनी प्रबल कि प्रयास अनुभव ही नहीं होता</td><td>पुस्तक में खोया पाठक</td><td>कोई नहीं — और यह सबसे देर तक चलता है</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="callout rv">
+      <div class="callout__t">शिक्षण-निहितार्थ — पूरे अंक का</div>
+      <p>छोटे बालक <strong>अनैच्छिक</strong> अवधान पर जीते हैं; विद्यालय <strong>ऐच्छिक</strong> अवधान माँगता है, जो महँगा है। शिक्षक का कार्य रुचि बनाकर ऐच्छिक अवधान को <strong>अनैच्छिक-स्वाभाविक</strong> अवधान में बदलना है — ताकि बालक बिना थके काम करे।</p>
+    </div>
+  </section>
+
+  <section id="determinants">
+    <div class="section-head rv">
+      <div class="story__head">अवधारणा 3</div>
+      <h2>अवधान के निर्धारक</h2>
+      <p>दो स्तम्भ। दाहिना स्तम्भ वह है जिसे शिक्षक वास्तव में बना सकता है।</p>
+    </div>
+    <div class="table-wrap rv">
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>बाह्य (उद्दीपक में)</th><th>आन्तरिक (अधिगमकर्ता में)</th></tr></thead>
+          <tbody>
+            <tr><td><strong>तीव्रता</strong> — ऊँचा, चमकीला, बड़ा</td><td><strong>रुचि</strong> — जो बालक पहले से चाहता है</td></tr>
+            <tr><td><strong>आकार</strong> — दीवार पर बड़ा चार्ट</td><td><strong>अभिप्रेरक एवं आवश्यकता</strong> — भूख, महत्वाकांक्षा, भय</td></tr>
+            <tr><td><strong>वैषम्य</strong> — काली पंक्ति में लाल शब्द</td><td><strong>मनोवृत्ति</strong> — "ध्यान से देखो, मैं पूछूँगी"</td></tr>
+            <tr><td><strong>नवीनता</strong> — कभी न देखी वस्तु</td><td><strong>मनोदशा</strong> — चिन्तित बालक चिन्ता पर ध्यान देता है</td></tr>
+            <tr><td><strong>गति</strong> — चिड़िया, चलती शिक्षिका</td><td><strong>आदत एवं प्रशिक्षण</strong> — अभ्यस्त श्रोता</td></tr>
+            <tr><td><strong>परिवर्तन एवं पुनरावृत्ति</strong> — नया स्वर, दोहराया पाठ</td><td><strong>पूर्व अनुभव</strong> — "यह जानता हूँ, यह जुड़ता है"</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="callout rv">
+      <div class="callout__t">जाल</div>
+      <p>बाह्य निर्धारक सस्ते और अस्थायी हैं; आन्तरिक धीमे और स्थायी। जो शिक्षक केवल स्वर बदलता है उसे छह मिनट मिलते हैं। जो रुचि बनाता है उसे पूरा वर्ष मिलता है।</p>
+    </div>
+  </section>
+
+  <section id="interest">
+    <div class="section-head rv">
+      <div class="story__head">अवधारणा 4</div>
+      <h2>रुचि — आन्तरिक इंजन</h2>
+      <p>चार प्रकार, और रुचि तथा अवधान का वह सम्बन्ध जिसके नाम पर यह अध्याय है।</p>
+    </div>
+    <div class="grid">
+      <div class="card card--gold rv"><div class="label">प्रकार 1</div><h3>आन्तरिक रुचि</h3><p>गतिविधि स्वयं में आनन्ददायक है — पढ़ना, हल करना, चित्र बनाना। इसे बाहरी पुरस्कार नहीं चाहिए और यह टिकती है।</p></div>
+      <div class="card card--leaf rv rv-d1"><div class="label">प्रकार 2</div><h3>बाह्य रुचि</h3><p>गतिविधि किसी और चीज़ का साधन है — अंक, पुरस्कार, अभिभावक की स्वीकृति। पुरस्कार रुकते ही यह रुक जाती है।</p></div>
+      <div class="card card--blue rv rv-d2"><div class="label">प्रकार 3</div><h3>प्रत्यक्ष रुचि</h3><p>वस्तु में ही रुचि, यहीं और अभी — कहानी, प्रदर्शन, पहेली।</p></div>
+      <div class="card card--margin rv rv-d3"><div class="label">प्रकार 4</div><h3>अप्रत्यक्ष रुचि</h3><p>जिस ओर यह ले जाती है उसमें रुचि — करियर, परीक्षा, वह कौशल जो बालक चाहता है।</p></div>
+    </div>
+    <div class="callout rv">
+      <div class="callout__t">सम्बन्ध — एक वाक्य, पूरे अंक</div>
+      <p><strong>रुचि और अवधान एक ही सिक्के के दो पहलू हैं:</strong> रुचि भावना है, अवधान केन्द्रण। बालक उसी पर ध्यान देता है जिसमें रुचि है, और जिस पर बार-बार ध्यान देता है वह रोचक बन जाता है। इसीलिए शिक्षक किसी भी छोर से शुरू कर सकता है।</p>
+    </div>
+  </section>
+
+  <section id="problems">
+    <div class="section-head rv">
+      <div class="story__head">अवधारणा 5</div>
+      <h2>विस्तार, दोलन, व्याकुलता</h2>
+      <p>तीन तकनीकी शब्द, और प्रत्येक का व्यावहारिक उत्तर।</p>
+    </div>
+    <div class="grid">
+      <div class="card card--blue rv"><div class="label">विस्तार</div><h3>एक बार में कितना</h3><p>एक बार में लगभग <strong>7 ± 2</strong> वस्तुएँ (मिलर)। इसे <em>खण्डन</em> से बढ़ाइए — वस्तुओं को अर्थपूर्ण इकाइयों में समूहित करके — तेज़ बोलकर नहीं।</p></div>
+      <div class="card card--gold rv rv-d1"><div class="label">दोलन</div><h3>यह स्थिर नहीं रह सकता</h3><p>एक ही कार्य पर भी अवधान हर कुछ सेकण्ड में उठता-गिरता है। यह सामान्य है — इसीलिए चालीस मिनट का एकालाप अभिकल्प की त्रुटि है।</p></div>
+      <div class="card card--margin rv rv-d2"><div class="label">व्याकुलता</div><h3>क्या खींच ले जाता है</h3><p>बाहरी: शोर, हलचल, दरवाज़ा। आन्तरिक: चिन्ता, भूख, दिवास्वप्न। पहले को नियन्त्रित कीजिए; दूसरे का समाधान कीजिए।</p></div>
+      <div class="card card--leaf rv rv-d3"><div class="label">विभाजित अवधान</div><h3>एक साथ दो काम</h3><p>यह तभी सम्भव है जब एक कार्य स्वचालित हो — चलना और बोलना, न कि सूत्र सीखना और बातें करना।</p></div>
+    </div>
+    <div class="table-wrap rv" style="margin-top:16px">
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>तकनीक</th><th>कौन-सा निर्धारक प्रयोग करती है</th></tr></thead>
+          <tbody>
+            <tr><td><strong>हर कुछ मिनट में स्वर, स्थान, गतिविधि बदलें</strong></td><td>परिवर्तन एवं गति</td></tr>
+            <tr><td><strong>समझाने से पहले प्रश्न पूछें</strong></td><td>मनोवृत्ति एवं अपेक्षा</td></tr>
+            <tr><td><strong>बालक जो जानते हैं उससे जोड़ें</strong></td><td>पूर्व अनुभव एवं रुचि</td></tr>
+            <tr><td><strong>कहानी, वस्तु, चित्र का प्रयोग करें</strong></td><td>नवीनता एवं वैषम्य</td></tr>
+            <tr><td><strong>आसानी से भटकने वाले बालक को आगे बैठाएँ</strong></td><td>बाहरी व्याकुलता कम करना</td></tr>
+            <tr><td><strong>व्याख्यान नहीं, कार्य दें</strong></td><td>गतिविधि सुनने से अधिक देर अवधान टिकाती है</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="exam">
+    <div class="section-head rv">
+      <div class="story__head">परीक्षा किट</div>
+      <h2>परीक्षा-कक्ष में छह चीज़ें</h2>
+    </div>
+    <div class="grid">
+      <div class="card card--margin rv"><div class="label">परिभाषा</div><h3>एक वस्तु पर स्पष्ट एवं सजीव केन्द्रण</h3><p>विलियम जेम्स, 1890।</p></div>
+      <div class="card card--blue rv rv-d1"><div class="label">प्रकार</div><h3>अनैच्छिक · ऐच्छिक · अनैच्छिक-स्वाभाविक</h3><p>इसी क्रम में, प्रत्येक का उदाहरण।</p></div>
+      <div class="card card--gold rv rv-d2"><div class="label">संख्या</div><h3>7 ± 2</h3><p>अवधान का विस्तार, और खण्डन।</p></div>
+      <div class="card card--leaf rv rv-d3"><div class="label">निर्धारक</div><h3>बाह्य एवं आन्तरिक</h3><p>दो स्तम्भ, प्रत्येक में छह।</p></div>
+      <div class="card card--margin rv rv-d4"><div class="label">सम्बन्ध</div><h3>रुचि → अवधान</h3><p>एक ही सिक्के के दो पहलू।</p></div>
+      <div class="card card--blue rv rv-d4"><div class="label">ढाँचा</div><h3>परिभाषा → 5 बिन्दु → उदाहरण → निष्कर्ष</h3><p>परिभाषा, शीर्षकित बिन्दु, एक ठोस उदाहरण, एक पंक्ति का निष्कर्ष।</p></div>
+    </div>
+
+    <div class="tl rv" style="margin-top:26px">
+      <div class="tl__item"><span class="tl__when">1890</span><h3>विलियम जेम्स</h3><p>"द प्रिंसिपल्स ऑफ साइकोलॉजी" में अवधान की उत्कृष्ट परिभाषा।</p></div>
+      <div class="tl__item"><span class="tl__when">1898–1913</span><h3>रुचि एवं प्रयास</h3><p>थॉर्नडाइक का तत्परता नियम रुचि को अधिगम से जोड़ता है।</p></div>
+      <div class="tl__item"><span class="tl__when">1956–1958</span><h3>विस्तार एवं फिल्टर</h3><p>मिलर का "सात का जादुई अंक"; ब्रॉडबेंट का चयनात्मक अवधान का फिल्टर सिद्धांत।</p></div>
+      <div class="tl__item"><span class="tl__when">1970 से आगे</span><h3>कक्षा-शोध</h3><p>टाइम-ऑन-टास्क अध्ययन दिखाते हैं कि अधिगम अवधान से तय होता है, कक्षा में बिताए समय से नहीं।</p></div>
+    </div>
+  </section>
+
+  <section id="quiz">
+    <div class="section-head rv">
+      <div class="story__head">स्व-परीक्षण</div>
+      <h2>दस प्रश्न, दस उत्तर</h2>
+      <p>पहले स्वयं उत्तर दें, फिर खोलकर जाँचें। आठ या अधिक — अध्याय आपका।</p>
+    </div>
+    <div class="quiz rv">
+      <details><summary>अवधान को परिभाषित कीजिए।</summary><div class="ans">किसी क्षण उपलब्ध अनेक वस्तुओं अथवा विचारों में से एक पर मन का स्पष्ट एवं सजीव केन्द्रण (विलियम जेम्स)। यही वह द्वार है जिससे सारा अधिगम गुजरता है।</div></details>
+      <details><summary>अवधान के तीन प्रकार उदाहरण सहित बताइए।</summary><div class="ans">अनैच्छिक अवधान — बाहरी उद्दीपक से खिंचता है, जैसे खिड़की पर चिड़िया की ओर मुड़ना। ऐच्छिक अवधान — बालक के अपने प्रयास से, जैसे परीक्षा के लिए नीरस अध्याय पढ़ना। अनैच्छिक-स्वाभाविक अवधान — जहाँ रुचि इतनी प्रबल हो कि प्रयास अनुभव न हो, जैसे पुस्तक में खोया पाठक।</div></details>
+      <details><summary>ऐच्छिक अवधान महँगा क्यों है?</summary><div class="ans">क्योंकि यह सचेत प्रयास से बना रहता है, इसलिए शीघ्र थकाता है और देर तक नहीं टिकता। इसीलिए केवल ऐच्छिक अवधान माँगने वाला पाठ कुछ ही मिनटों में विफल हो जाता है।</div></details>
+      <details><summary>अवधान के चार बाह्य निर्धारक बताइए।</summary><div class="ans">तीव्रता, आकार, वैषम्य, नवीनता, गति तथा परिवर्तन एवं पुनरावृत्ति — इनमें से कोई चार।</div></details>
+      <details><summary>अवधान के चार आन्तरिक निर्धारक बताइए।</summary><div class="ans">रुचि, अभिप्रेरक अथवा आवश्यकता, मनोवृत्ति एवं अपेक्षा, मनोदशा, आदत तथा पूर्व अनुभव — इनमें से कोई चार।</div></details>
+      <details><summary>अवधान का विस्तार क्या है और इसे कैसे बढ़ाया जाता है?</summary><div class="ans">एक बार में जितनी वस्तुओं पर ध्यान दिया जा सकता है — लगभग सात, दो कम या अधिक। इसे खण्डन से बढ़ाया जाता है, अर्थात् अलग-अलग वस्तुओं को अर्थपूर्ण इकाइयों में समूहित करके।</div></details>
+      <details><summary>अवधान का दोलन क्या है?</summary><div class="ans">एक ही कार्य पर काम करते हुए भी अवधान का हर कुछ सेकण्ड में स्वाभाविक रूप से उठना-गिरना। यह सामान्य है, इसीलिए लम्बा एकालाप शिक्षण का दुर्बल अभिकल्प है।</div></details>
+      <details><summary>बाह्य और आन्तरिक व्याकुलता में अन्तर बताइए।</summary><div class="ans">बाह्य व्याकुलता वातावरण से आती है — शोर, हलचल, खुलता दरवाज़ा। आन्तरिक व्याकुलता बालक के भीतर से आती है — चिन्ता, भूख, दिवास्वप्न। पहली को शिक्षक नियन्त्रित कर सकता है; दूसरी का समाधान करना पड़ता है।</div></details>
+      <details><summary>रुचि और अवधान का सम्बन्ध बताइए।</summary><div class="ans">ये एक ही सिक्के के दो पहलू हैं: रुचि आकर्षण की भावना है और अवधान मन का केन्द्रण। बालक उसी पर ध्यान देता है जिसमें रुचि है, और जिस पर बार-बार ध्यान देता है वह रोचक बन जाता है — इसलिए शिक्षक किसी भी छोर से शुरू कर सकता है।</div></details>
+      <details><summary>शिक्षक कक्षा में अवधान सुनिश्चित करने के चार उपाय बताइए।</summary><div class="ans">हर कुछ मिनट में स्वर, स्थान अथवा गतिविधि बदलना; समझाने से पहले प्रश्न पूछना ताकि बालक उद्देश्य के साथ सुनें; नई सामग्री को बालकों के पूर्व ज्ञान से जोड़ना; तथा नवीनता और वैषम्य के लिए कहानी, वस्तु अथवा चित्र का प्रयोग करना।</div></details>
+    </div>
+  </section>
+
+  <footer>
+    <p><strong>कक्षा 12 शिक्षाशास्त्र · अध्याय 20 — रुचि तथा अवधान।</strong> एनिमेटेड अध्ययन नोट्स।</p>
+    <p>इस अध्याय की हल की हुई प्रश्न-पुस्तिका का साथी दस्तावेज़। यहाँ का प्रत्येक तथ्य उस PDF में अंग्रेज़ी अनुवाद सहित भी उपलब्ध है।</p>
+  </footer>
+</div>
+
+<script>
+const prog = document.getElementById('prog');
+addEventListener('scroll', () => {
+  const h = document.documentElement;
+  prog.style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%';
+}, {passive:true});
+
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  });
+}, {threshold: 0.12, rootMargin: '0px 0px -8% 0px'});
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+</script>
+</body>
+</html>

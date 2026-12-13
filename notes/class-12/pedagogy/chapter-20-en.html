@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 20 — Interest and Attention · Animated Notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Lato:wght@300;400;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --font-display:'Young Serif',Georgia,serif;
+  --font-body:'Lato',system-ui,sans-serif;
+  --font-mono:'IBM Plex Mono','SF Mono',monospace;
+
+  --bg:#faf7f0;
+  --surface:#fffdf8;
+  --surface-2:#f1ece0;
+  --ink:#2a2622;
+  --ink-soft:#574f45;
+  --ink-dim:#948a7b;
+  --line:rgba(42,38,34,.13);
+  --line-strong:rgba(42,38,34,.24);
+
+  --margin:#b3423a;
+  --margin-soft:rgba(179,66,58,.10);
+  --inkblue:#2f4f7a;
+  --inkblue-soft:rgba(47,79,122,.10);
+  --leaf:#5c7a3f;
+  --leaf-soft:rgba(92,122,63,.11);
+  --gold:#a8801a;
+  --gold-soft:rgba(168,128,26,.13);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#14120f;--surface:#1c1916;--surface-2:#241f1a;
+    --ink:#f2ece1;--ink-soft:#c0b6a6;--ink-dim:#8b8172;
+    --line:rgba(242,236,225,.12);--line-strong:rgba(242,236,225,.22);
+    --margin:#e88b83;--margin-soft:rgba(232,139,131,.14);
+    --inkblue:#9db4d8;--inkblue-soft:rgba(157,180,216,.14);
+    --leaf:#b6c47a;--leaf-soft:rgba(182,196,122,.14);
+    --gold:#e0bb5e;--gold-soft:rgba(224,187,94,.14);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--font-body);background:var(--bg);color:var(--ink);font-size:16.5px;line-height:1.74;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background-image:radial-gradient(circle at 50% -12%, var(--margin-soft), transparent 58%)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px;position:relative;z-index:1}
+
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--margin),var(--gold));z-index:60;transition:width .1s linear}
+
+.chips{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%, transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);margin-bottom:6px}
+.chips__in{display:flex;gap:8px;overflow-x:auto;padding:10px 22px;max-width:1080px;margin:0 auto;scrollbar-width:none}
+.chips__in::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);text-decoration:none;border:1px solid var(--line-strong);border-radius:999px;padding:6px 13px;transition:.2s;white-space:nowrap}
+.chip:hover{color:var(--margin);border-color:var(--margin);background:var(--margin-soft)}
+
+.hero{padding:56px 0 8px}
+.kicker{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--margin);margin-bottom:16px}
+h1{font-family:var(--font-display);font-weight:400;font-size:clamp(34px,5.8vw,58px);line-height:1.1;letter-spacing:-.01em;margin:0 0 18px}
+h1 em{font-style:italic;color:var(--margin)}
+.lede{font-size:clamp(17px,1.6vw,19.5px);color:var(--ink-soft);max-width:60ch;margin:0 0 8px}
+.hero__meta{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 4px}
+.pill{font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;border-radius:6px;padding:5px 10px;background:var(--inkblue-soft);color:var(--inkblue)}
+
+.scene{margin:26px 0 8px;border:1px solid var(--line-strong);border-radius:16px;overflow:hidden;background:linear-gradient(180deg,#fdf4e8 0%,#f4efe2 55%,#eaeee0 100%);position:relative;box-shadow:0 18px 40px -28px rgba(42,38,34,.5)}
+@media (prefers-color-scheme: dark){.scene{background:linear-gradient(180deg,#231d18 0%,#211d19 55%,#1c221a 100%)}}
+.scene svg{display:block;width:100%;height:auto}
+.scene__cap{position:absolute;left:16px;bottom:12px;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-dim);background:color-mix(in srgb,var(--bg) 70%,transparent);padding:4px 9px;border-radius:5px}
+
+.story{padding:46px 0 10px}
+.story__head{font-family:var(--font-mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--inkblue);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.story__head::before{content:'';width:8px;height:8px;border-radius:50%;background:currentColor}
+h2{font-family:var(--font-display);font-weight:400;font-size:clamp(25px,3.4vw,36px);line-height:1.18;margin:0 0 12px}
+h3{font-family:var(--font-display);font-weight:400;font-size:20px;margin:0 0 6px;line-height:1.3}
+
+.scene-card{display:grid;grid-template-columns:64px 1fr;gap:18px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:14px 0;position:relative;box-shadow:0 1px 2px rgba(42,38,34,.05)}
+.scene-card__num{font-family:var(--font-mono);font-size:12px;font-weight:600;color:var(--margin);border:1px solid var(--line-strong);border-radius:10px;height:52px;display:flex;align-items:center;justify-content:center;background:var(--margin-soft)}
+.scene-card p{margin:6px 0 0;color:var(--ink-soft);font-size:15.5px}
+.scene-card p:first-of-type{margin-top:0}
+.scene-card .term{color:var(--margin);font-weight:600}
+@media (max-width:640px){.scene-card{grid-template-columns:1fr;gap:10px}.scene-card__num{width:52px}}
+
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(258px,1fr))}
+.grid>*{min-width:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px;transition:transform .25s ease,box-shadow .25s ease}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 26px -18px rgba(42,38,34,.5)}
+.card--margin{border-left:3px solid var(--margin)}
+.card--blue{border-left:3px solid var(--inkblue)}
+.card--leaf{border-left:3px solid var(--leaf)}
+.card--gold{border-left:3px solid var(--gold)}
+.label{font-family:var(--font-mono);font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-dim);display:flex;align-items:center;gap:7px;margin-bottom:8px}
+.label::before{content:'';width:7px;height:7px;border-radius:50%;background:currentColor}
+.card--margin .label{color:var(--margin)}
+.card--blue .label{color:var(--inkblue)}
+.card--leaf .label{color:var(--leaf)}
+.card--gold .label{color:var(--gold)}
+.card ul{margin:8px 0 0;padding-left:1.15em}
+.card li{margin:4px 0;color:var(--ink-soft);font-size:15px}
+.card li::marker{color:var(--ink-dim)}
+
+section{padding:44px 0}
+.section-head{margin-bottom:22px}
+.section-head p{color:var(--ink-soft);max-width:62ch;margin:8px 0 0}
+
+.table-wrap{border:1px solid var(--line-strong);border-radius:14px;overflow:hidden;background:var(--surface)}
+.table-scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+thead{position:sticky;top:0;z-index:2}
+th{background:var(--surface-2);font-family:var(--font-mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-dim);text-align:left;padding:12px 16px;border-bottom:2px solid var(--line-strong);white-space:nowrap}
+td{padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink-soft)}
+tbody tr:nth-child(even){background:var(--inkblue-soft)}
+tbody tr:hover{background:var(--margin-soft)}
+tbody tr:last-child td{border-bottom:none}
+td strong{color:var(--ink);font-weight:600}
+
+.tl{position:relative;padding-left:26px;margin-top:8px}
+.tl::before{content:'';position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:linear-gradient(180deg,var(--margin),var(--gold),var(--leaf))}
+.tl__item{position:relative;padding:0 0 20px 8px}
+.tl__item::before{content:'';position:absolute;left:-24px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2.5px solid var(--margin)}
+.tl__item:nth-child(2)::before{border-color:var(--gold)}
+.tl__item:nth-child(3)::before{border-color:var(--leaf)}
+.tl__item:nth-child(4)::before{border-color:var(--inkblue)}
+.tl__when{font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-dim);display:block;margin-bottom:2px}
+
+.pullquote{margin:34px 0;padding:6px 0 6px 22px;border-left:3px solid var(--margin)}
+.pullquote p{font-family:var(--font-display);font-style:italic;font-size:clamp(19px,2.2vw,24px);line-height:1.42;margin:0;color:var(--ink)}
+.pullquote cite{display:block;margin-top:8px;font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-dim);font-style:normal}
+
+.callout{padding:16px 20px;border-radius:12px;border-left:4px solid var(--gold);background:var(--gold-soft);margin:22px 0}
+.callout__t{font-weight:700;color:var(--gold);margin-bottom:6px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.callout p{margin:0;color:var(--ink-soft);font-size:15px}
+
+.quiz{background:var(--surface);border:1px solid var(--line-strong);border-radius:14px;overflow:hidden}
+.quiz details{border-bottom:1px solid var(--line)}
+.quiz details:last-child{border-bottom:none}
+.quiz summary{cursor:pointer;list-style:none;padding:14px 20px;display:flex;gap:12px;align-items:flex-start;font-weight:500;transition:background .15s}
+.quiz summary::-webkit-details-marker{display:none}
+.quiz summary:hover{background:var(--surface-2)}
+.quiz summary::before{content:'?';font-family:var(--font-mono);font-size:11px;color:var(--margin);border:1px solid var(--margin);border-radius:50%;width:20px;height:20px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.quiz details[open] summary::before{content:'✓';background:var(--margin);color:#fff;border-color:var(--margin)}
+.quiz .ans{padding:0 20px 16px 52px;color:var(--ink-soft);font-size:15px}
+
+footer{padding:50px 0 70px;border-top:1px solid var(--line);margin-top:30px;color:var(--ink-dim);font-size:14px}
+footer p{margin:6px 0}
+
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.2,.7,.3,1),transform .7s cubic-bezier(.2,.7,.3,1)}
+.rv.in{opacity:1;transform:none}
+.rv-d1{transition-delay:.07s}.rv-d2{transition-delay:.14s}.rv-d3{transition-delay:.21s}.rv-d4{transition-delay:.28s}
+
+@keyframes rise{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+@keyframes flypast{0%{transform:translate(-20px,0);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translate(90px,-14px);opacity:0}}
+@keyframes spot{0%,100%{opacity:.30}50%{opacity:.62}}
+@keyframes turn{0%,60%,100%{transform:rotate(0)}70%,85%{transform:rotate(-14deg)}}
+@keyframes write{from{stroke-dashoffset:70}to{stroke-dashoffset:0}}
+.sun{transform-origin:center;animation:rise 1.6s cubic-bezier(.2,.7,.3,1) both}
+.bird{animation:flypast 9s ease-in-out infinite}
+.spot{animation:spot 3.6s ease-in-out infinite}
+.head{animation:turn 5s ease-in-out infinite;transform-origin:center}
+.chalk{stroke-dasharray:70;animation:write 3.4s ease-out infinite alternate}
+.bldg{animation:rise 1.2s .25s cubic-bezier(.2,.7,.3,1) both}
+.ground{animation:rise 1.4s .1s cubic-bezier(.2,.7,.3,1) both}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .rv{opacity:1;transform:none}
+}
+@media (max-width:768px){section{padding:32px 0}.hero{padding:34px 0 4px}}
+</style>
+</head>
+<body>
+<div class="progress" id="prog"></div>
+
+<nav class="chips">
+  <div class="chips__in">
+    <a class="chip" href="#story">The Story</a>
+    <a class="chip" href="#attention">Attention</a>
+    <a class="chip" href="#types">Types</a>
+    <a class="chip" href="#determinants">Determinants</a>
+    <a class="chip" href="#interest">Interest</a>
+    <a class="chip" href="#problems">Span &amp; Distraction</a>
+    <a class="chip" href="#exam">Exam Kit</a>
+    <a class="chip" href="#quiz">Self-Test</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <header class="hero">
+    <div class="kicker">Class 12 Pedagogy · Chapter 20</div>
+    <h1>Interest and Attention<br><em>— forty minutes, one bird</em></h1>
+    <p class="lede">The lesson was correct. The notes were complete. And by the seventh minute, twenty-eight children were looking at a bird on the window ledge. Nothing was wrong with the content; everything was wrong with the attention.</p>
+    <div class="hero__meta">
+      <span class="pill">William James</span>
+      <span class="pill">Span: 7 ± 2</span>
+      <span class="pill">Selective attention</span>
+    </div>
+
+    <div class="scene">
+      <svg viewBox="0 0 900 320" role="img" aria-label="A classroom with a blackboard, children at desks, a bird passing the window and a cone of attention">
+        <defs>
+          <linearGradient id="sky20" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#fdf5ea"/><stop offset="100%" stop-color="#f6f2e6"/>
+          </linearGradient>
+          <linearGradient id="spotG" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#f6d79a" stop-opacity=".75"/>
+            <stop offset="100%" stop-color="#f6d79a" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+
+        <rect width="900" height="320" fill="url(#sky20)"/>
+
+        <!-- window -->
+        <g class="bldg">
+          <rect x="600" y="60" width="230" height="150" rx="6" fill="#cfe6ee"/>
+          <rect x="600" y="60" width="230" height="150" rx="6" fill="none" stroke="#8a7a62" stroke-width="6"/>
+          <path d="M715 60 v150 M600 135 h230" stroke="#8a7a62" stroke-width="5"/>
+        </g>
+
+        <!-- bird outside window -->
+        <g class="bird">
+          <path d="M640 120 q10 -8 20 0" fill="none" stroke="#5c6b3f" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M664 112 q9 -7 18 0" fill="none" stroke="#5c6b3f" stroke-width="2.4" stroke-linecap="round"/>
+        </g>
+
+        <!-- attention cone -->
+        <path class="spot" d="M300 96 L120 250 L480 250 Z" fill="url(#spotG)"/>
+
+        <!-- blackboard -->
+        <g class="bldg" style="animation-delay:.2s">
+          <rect x="180" y="70" width="250" height="110" rx="4" fill="#3d4a42"/>
+          <rect x="188" y="78" width="234" height="94" fill="#34403a"/>
+          <path class="chalk" d="M206 104 h120" stroke="#e2e8de" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+          <path class="chalk" style="animation-delay:.8s" d="M206 124 h86" stroke="#e2e8de" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+          <path class="chalk" style="animation-delay:1.4s" d="M206 144 h140" stroke="#e2e8de" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+        </g>
+
+        <!-- teacher -->
+        <g class="bldg" style="animation-delay:.35s">
+          <circle cx="470" cy="118" r="11" fill="#8a5f3c"/>
+          <path d="M470 130 q-18 10 -20 38 l40 0 q-2 -28 -20 -38 z" fill="#2f4f7a"/>
+          <path d="M470 138 l-16 14 M470 138 l16 14" stroke="#2f4f7a" stroke-width="4.4" stroke-linecap="round"/>
+        </g>
+
+        <!-- desks and heads -->
+        <g class="bldg" style="animation-delay:.5s">
+          <rect x="120" y="236" width="120" height="8" rx="2" fill="#8a7250"/>
+          <circle class="head" cx="150" cy="216" r="9" fill="#8a5a34"/>
+          <circle cx="196" cy="216" r="9" fill="#8a5a34"/>
+        </g>
+        <g class="bldg" style="animation-delay:.65s">
+          <rect x="270" y="236" width="120" height="8" rx="2" fill="#8a7250"/>
+          <circle cx="300" cy="216" r="9" fill="#8a5a34"/>
+          <circle class="head" cx="346" cy="216" r="9" fill="#8a5a34"/>
+        </g>
+        <g class="bldg" style="animation-delay:.8s">
+          <rect x="420" y="236" width="120" height="8" rx="2" fill="#8a7250"/>
+          <circle cx="450" cy="216" r="9" fill="#8a5a34"/>
+          <circle cx="496" cy="216" r="9" fill="#8a5a34"/>
+        </g>
+
+        <rect x="0" y="258" width="900" height="62" fill="#e8ddc6"/>
+        <rect x="0" y="258" width="900" height="4" fill="#d6c9ae"/>
+      </svg>
+      <span class="scene__cap">9:07 am — twenty-eight heads turn to the window</span>
+    </div>
+  </header>
+
+  <section id="story">
+    <div class="section-head rv">
+      <div class="story__head">The story</div>
+      <h2>Six scenes from one period</h2>
+      <p>Every determinant of attention appears in these forty minutes — in the order the class lost it.</p>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">01</div>
+      <div>
+        <h3>9:00 — the correct lesson</h3>
+        <p>The teacher reads from the textbook, paragraph by paragraph, in the same voice. The content is accurate and the notes are complete. Six children follow. The rest are present.</p>
+        <p><strong>Why it matters:</strong> presence is not <span class="term">attention</span>. Attention is the mind's clear focus on one object out of many possible ones.</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">02</div>
+      <div>
+        <h3>9:07 — the bird</h3>
+        <p>A bird lands on the window ledge and moves. Twenty-eight heads turn at once. No one decided to look; the movement decided for them.</p>
+        <p><strong>Why it matters:</strong> movement, novelty and contrast are <span class="term">external determinants</span> — they pull attention without permission.</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">03</div>
+      <div>
+        <h3>9:15 — the question</h3>
+        <p>She stops reading and asks: "Who has seen a bird build a nest?" Eleven hands. Then: "Where does the bird get mud in this city?" The class is back — because the question touched something they knew.</p>
+        <p><strong>Why it matters:</strong> <span class="term">interest</span> is the strongest internal determinant of attention. It does not compete with the bird; it uses it.</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">04</div>
+      <div>
+        <h3>9:22 — she moves</h3>
+        <p>She walks to the back of the room, changes her voice, writes a word on the board and turns. The attention that was fading returns for six minutes.</p>
+        <p><strong>Why it matters:</strong> <span class="term">change</span> — of position, voice or activity — resets attention. A teacher who never moves is a stimulus that has stopped being noticed.</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">05</div>
+      <div>
+        <h3>9:30 — the story</h3>
+        <p>She tells a two-minute story about a nest that fell and was rebuilt. Every child is with her. There is no discipline problem in a story.</p>
+        <p><strong>Why it matters:</strong> narrative holds attention longer than exposition because it creates a question the listener wants answered.</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">06</div>
+      <div>
+        <h3>9:40 — the bell</h3>
+        <p>The bell rings. Two children stay behind to ask what happened to the nest. The same content, delivered with attention, produced a question after the lesson — which is the only real measure of whether it was taught.</p>
+        <p><strong>Why it matters:</strong> attention is the gateway of learning; nothing passes through without it.</p>
+      </div>
+    </div>
+
+    <div class="pullquote rv">
+      <p>“Attention is the taking possession by the mind, in clear and vivid form, of one out of what seem several simultaneously possible objects.”</p>
+      <cite>William James, 1890</cite>
+    </div>
+  </section>
+
+  <section id="attention">
+    <div class="section-head rv">
+      <div class="story__head">Concept 1</div>
+      <h2>Attention — meaning and characteristics</h2>
+      <p>Five characteristics. The fourth is the one that makes it a skill rather than a reflex.</p>
+    </div>
+    <div class="grid">
+      <div class="card card--margin rv">
+        <div class="label">Definition</div>
+        <h3>What it is</h3>
+        <p>The mind's clear and vivid focus on one object or thought out of the many possible at a given moment (William James). It is the gateway through which all learning passes.</p>
+      </div>
+      <div class="card card--blue rv rv-d1">
+        <div class="label">Characteristics</div>
+        <h3>Five features</h3>
+        <ul>
+          <li><strong>Selective</strong> — chooses one, suppresses the rest</li>
+          <li><strong>Focused</strong> — clear and vivid</li>
+          <li><strong>Shifting</strong> — moves, it cannot stay frozen</li>
+          <li><strong>Limited</strong> — a small span at a time</li>
+          <li><strong>Accompanied by motor adjustment</strong> — the body turns towards it</li>
+        </ul>
+      </div>
+      <div class="card card--leaf rv rv-d2">
+        <div class="label">Importance</div>
+        <h3>Why it matters</h3>
+        <ul>
+          <li>Without it, nothing is perceived</li>
+          <li>It decides what enters memory</li>
+          <li>It is the first condition of discipline</li>
+          <li>It can be trained and directed</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="types">
+    <div class="section-head rv">
+      <div class="story__head">Concept 2</div>
+      <h2>Three types of attention</h2>
+      <p>The three-mark question. Note which one a young child uses and which one school demands.</p>
+    </div>
+    <div class="table-wrap rv">
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Type</th><th>What drives it</th><th>Example</th><th>Cost to the child</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Involuntary</strong></td><td>An external stimulus — bright, loud, moving, new</td><td>Turning to the bird</td><td>None; it happens to you</td></tr>
+            <tr><td><strong>Voluntary</strong></td><td>The child's own effort and purpose</td><td>Studying a dull chapter for an exam</td><td>High; it tires and cannot last long</td></tr>
+            <tr><td><strong>Non-voluntary (habitual)</strong></td><td>Interest so strong that effort is not felt</td><td>A reader lost in a book</td><td>None — and it lasts the longest</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="callout rv">
+      <div class="callout__t">The teaching implication — worth a full mark</div>
+      <p>Young children live on <strong>involuntary</strong> attention; school demands <strong>voluntary</strong> attention, which is expensive. The teacher's task is to convert voluntary attention into <strong>non-voluntary</strong> attention by building interest — so that the child works without feeling the strain.</p>
+    </div>
+  </section>
+
+  <section id="determinants">
+    <div class="section-head rv">
+      <div class="story__head">Concept 3</div>
+      <h2>Determinants of attention</h2>
+      <p>Two columns. The right column is the one a teacher can actually build.</p>
+    </div>
+    <div class="table-wrap rv">
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>External (in the stimulus)</th><th>Internal (in the learner)</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Intensity</strong> — loud, bright, large</td><td><strong>Interest</strong> — what the child already cares about</td></tr>
+            <tr><td><strong>Size</strong> — a big chart on the wall</td><td><strong>Motive and need</strong> — hunger, ambition, fear</td></tr>
+            <tr><td><strong>Contrast</strong> — a red word among black</td><td><strong>Set or expectancy</strong> — "watch carefully, I will ask"</td></tr>
+            <tr><td><strong>Novelty</strong> — something never seen before</td><td><strong>Mood</strong> — a worried child attends to the worry</td></tr>
+            <tr><td><strong>Movement</strong> — the bird, the teacher walking</td><td><strong>Habit and training</strong> — the practised listener</td></tr>
+            <tr><td><strong>Change and repetition</strong> — a new voice, a repeated chant</td><td><strong>Past experience</strong> — "I know this, it connects"</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="callout rv">
+      <div class="callout__t">The trap</div>
+      <p>External determinants are easy and temporary; internal determinants are slow and permanent. A teacher who only changes her voice gets six minutes. A teacher who builds interest gets the year.</p>
+    </div>
+  </section>
+
+  <section id="interest">
+    <div class="section-head rv">
+      <div class="story__head">Concept 4</div>
+      <h2>Interest — the internal engine</h2>
+      <p>Four types, and the link between interest and attention that the chapter is named for.</p>
+    </div>
+    <div class="grid">
+      <div class="card card--gold rv"><div class="label">Type 1</div><h3>Intrinsic interest</h3><p>The activity is enjoyable in itself — reading, solving, drawing. It needs no external reward and it lasts.</p></div>
+      <div class="card card--leaf rv rv-d1"><div class="label">Type 2</div><h3>Extrinsic interest</h3><p>The activity is a means to something else — marks, a prize, a parent's approval. It ends when the reward ends.</p></div>
+      <div class="card card--blue rv rv-d2"><div class="label">Type 3</div><h3>Direct interest</h3><p>Interest in the thing itself, here and now — a story, a demonstration, a puzzle.</p></div>
+      <div class="card card--margin rv rv-d3"><div class="label">Type 4</div><h3>Indirect interest</h3><p>Interest in what it leads to — a career, an examination, a skill the child wants.</p></div>
+    </div>
+    <div class="callout rv">
+      <div class="callout__t">The relationship — one sentence, full marks</div>
+      <p><strong>Interest and attention are two sides of one coin:</strong> interest is the feeling, attention is the focusing. A child attends to what interests her, and whatever she attends to repeatedly becomes interesting. That is why the teacher can begin from either end.</p>
+    </div>
+  </section>
+
+  <section id="problems">
+    <div class="section-head rv">
+      <div class="story__head">Concept 5</div>
+      <h2>Span, fluctuation, distraction</h2>
+      <p>Three technical terms, and the practical answer to each.</p>
+    </div>
+    <div class="grid">
+      <div class="card card--blue rv"><div class="label">Span</div><h3>How much at once</h3><p>About <strong>7 ± 2</strong> items at a time (Miller). Increase it by <em>chunking</em> — grouping items into meaningful units — not by talking faster.</p></div>
+      <div class="card card--gold rv rv-d1"><div class="label">Fluctuation</div><h3>It cannot stay still</h3><p>Attention rises and falls every few seconds even on a single task. This is normal — which is why a forty-minute monologue is a design fault.</p></div>
+      <div class="card card--margin rv rv-d2"><div class="label">Distraction</div><h3>What pulls it away</h3><p>External: noise, movement, a door. Internal: worry, hunger, daydreaming. Control the first; address the second.</p></div>
+      <div class="card card--leaf rv rv-d3"><div class="label">Divided attention</div><h3>Two things at once</h3><p>Possible only when one task is automatic — walking and talking, not learning a formula and chatting.</p></div>
+    </div>
+    <div class="table-wrap rv" style="margin-top:16px">
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Technique</th><th>Which determinant it uses</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Change voice, position, activity every few minutes</strong></td><td>Change and movement</td></tr>
+            <tr><td><strong>Ask a question before explaining</strong></td><td>Set and expectancy</td></tr>
+            <tr><td><strong>Link to what children already know</strong></td><td>Past experience and interest</td></tr>
+            <tr><td><strong>Use a story, an object, a picture</strong></td><td>Novelty and contrast</td></tr>
+            <tr><td><strong>Seat the easily distracted child near the front</strong></td><td>Reducing external distraction</td></tr>
+            <tr><td><strong>Give a task, not a lecture</strong></td><td>Activity sustains attention longer than listening</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="exam">
+    <div class="section-head rv">
+      <div class="story__head">Exam kit</div>
+      <h2>Six things to carry into the hall</h2>
+    </div>
+    <div class="grid">
+      <div class="card card--margin rv"><div class="label">Definition</div><h3>Clear and vivid focus on one object</h3><p>William James, 1890.</p></div>
+      <div class="card card--blue rv rv-d1"><div class="label">Types</div><h3>Involuntary · Voluntary · Non-voluntary</h3><p>In that order, with an example each.</p></div>
+      <div class="card card--gold rv rv-d2"><div class="label">Number</div><h3>7 ± 2</h3><p>Span of attention, and chunking.</p></div>
+      <div class="card card--leaf rv rv-d3"><div class="label">Determinants</div><h3>External and internal</h3><p>Two columns, six each.</p></div>
+      <div class="card card--margin rv rv-d4"><div class="label">Link</div><h3>Interest → Attention</h3><p>Two sides of one coin.</p></div>
+      <div class="card card--blue rv rv-d4"><div class="label">Structure</div><h3>Def → 5 points → Example → Conclusion</h3><p>Definition, headed points, one concrete example, one-line close.</p></div>
+    </div>
+
+    <div class="tl rv" style="margin-top:26px">
+      <div class="tl__item"><span class="tl__when">1890</span><h3>William James</h3><p>The classic definition of attention in "The Principles of Psychology".</p></div>
+      <div class="tl__item"><span class="tl__when">1898–1913</span><h3>Interest and effort</h3><p>Thorndike's law of readiness links readiness and interest to learning.</p></div>
+      <div class="tl__item"><span class="tl__when">1956–1958</span><h3>Span and filter</h3><p>Miller's "magical number seven"; Broadbent's filter theory of selective attention.</p></div>
+      <div class="tl__item"><span class="tl__when">1970s onwards</span><h3>Classroom research</h3><p>Time-on-task studies show attention, not time in class, predicts learning.</p></div>
+    </div>
+  </section>
+
+  <section id="quiz">
+    <div class="section-head rv">
+      <div class="story__head">Self-test</div>
+      <h2>Ten questions, ten answers</h2>
+      <p>Answer first, then tap to check. Eight or more and the chapter is yours.</p>
+    </div>
+    <div class="quiz rv">
+      <details><summary>Define attention.</summary><div class="ans">The mind's clear and vivid focus on one object or thought out of the many possible at a given moment (William James). It is the gateway through which all learning passes.</div></details>
+      <details><summary>Name the three types of attention with one example each.</summary><div class="ans">Involuntary attention, drawn by an external stimulus — turning to a bird at the window. Voluntary attention, driven by the child's own effort — studying a dull chapter for an examination. Non-voluntary attention, where interest is so strong that effort is not felt — a reader lost in a book.</div></details>
+      <details><summary>Why is voluntary attention expensive?</summary><div class="ans">Because it is maintained by deliberate effort, so it tires quickly and cannot be sustained for long. This is why a lesson that demands only voluntary attention fails after a few minutes.</div></details>
+      <details><summary>Give four external determinants of attention.</summary><div class="ans">Intensity, size, contrast, novelty, movement, and change or repetition — any four of these.</div></details>
+      <details><summary>Give four internal determinants of attention.</summary><div class="ans">Interest, motive or need, set or expectancy, mood, habit and past experience — any four of these.</div></details>
+      <details><summary>What is the span of attention, and how is it increased?</summary><div class="ans">The number of items that can be attended to at one time — about seven plus or minus two. It is increased by chunking, that is, by grouping separate items into meaningful units.</div></details>
+      <details><summary>What is fluctuation of attention?</summary><div class="ans">The natural rise and fall of attention every few seconds even while working on a single task. It is normal, which is why a long monologue is poor teaching design.</div></details>
+      <details><summary>Distinguish external from internal distraction.</summary><div class="ans">External distraction comes from the environment — noise, movement, a door opening. Internal distraction comes from within the child — worry, hunger, daydreaming. The first can be controlled by the teacher; the second must be addressed.</div></details>
+      <details><summary>State the relationship between interest and attention.</summary><div class="ans">They are two sides of one coin: interest is the feeling of attraction and attention is the focusing of the mind. A child attends to what interests her, and what she attends to repeatedly becomes interesting — so a teacher can begin from either end.</div></details>
+      <details><summary>Give four ways a teacher can secure attention in class.</summary><div class="ans">Change voice, position or activity every few minutes; ask a question before explaining so that children listen with a purpose; link new content to what children already know; and use a story, an object or a picture to create novelty and contrast.</div></details>
+    </div>
+  </section>
+
+  <footer>
+    <p><strong>Class 12 Pedagogy · Chapter 20 — Interest and Attention.</strong> Animated study notes.</p>
+    <p>Companion to the solved question bank for this chapter. Every fact here also appears, with Hindi translation, in the question bank PDF.</p>
+  </footer>
+</div>
+
+<script>
+const prog = document.getElementById('prog');
+addEventListener('scroll', () => {
+  const h = document.documentElement;
+  prog.style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%';
+}, {passive:true});
+
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  });
+}, {threshold: 0.12, rootMargin: '0px 0px -8% 0px'});
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+</script>
+</body>
+</html>

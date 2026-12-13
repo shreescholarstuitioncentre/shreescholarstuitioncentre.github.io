@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 10 — Environmental Education · Animated Notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --font-display:'DM Serif Display',Georgia,serif;
+  --font-body:'DM Sans',system-ui,sans-serif;
+  --font-mono:'IBM Plex Mono','SF Mono',monospace;
+
+  --bg:#f6f5ee;
+  --surface:#fffef8;
+  --surface-2:#eef1e6;
+  --ink:#17262a;
+  --ink-soft:#46595a;
+  --ink-dim:#84938c;
+  --line:rgba(23,38,42,.13);
+  --line-strong:rgba(23,38,42,.24);
+
+  --river:#17607a;
+  --river-soft:rgba(23,96,122,.10);
+  --leaf:#5c7a2f;
+  --leaf-soft:rgba(92,122,47,.12);
+  --earth:#a8691f;
+  --earth-soft:rgba(168,105,31,.12);
+  --sky:#2f6b8a;
+  --sky-soft:rgba(47,107,138,.10);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0d1512;--surface:#141e1a;--surface-2:#1a2521;
+    --ink:#e6efe6;--ink-soft:#aabcb2;--ink-dim:#7d8f85;
+    --line:rgba(230,239,230,.12);--line-strong:rgba(230,239,230,.22);
+    --river:#7fc0d4;--river-soft:rgba(127,192,212,.14);
+    --leaf:#b6c97a;--leaf-soft:rgba(182,201,122,.14);
+    --earth:#e0aa5e;--earth-soft:rgba(224,170,94,.14);
+    --sky:#8fb6dc;--sky-soft:rgba(143,182,220,.14);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--font-body);background:var(--bg);color:var(--ink);font-size:16.5px;line-height:1.74;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background-image:radial-gradient(circle at 50% -12%, var(--river-soft), transparent 58%)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px;position:relative;z-index:1}
+
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--river),var(--leaf),var(--earth));z-index:60;transition:width .1s linear}
+
+.chips{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%, transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);margin-bottom:6px}
+.chips__in{display:flex;gap:8px;overflow-x:auto;padding:10px 22px;max-width:1080px;margin:0 auto;scrollbar-width:none}
+.chips__in::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);text-decoration:none;border:1px solid var(--line-strong);border-radius:999px;padding:6px 13px;transition:.2s;white-space:nowrap}
+.chip:hover{color:var(--river);border-color:var(--river);background:var(--river-soft)}
+
+.hero{padding:56px 0 8px}
+.kicker{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--river);margin-bottom:16px}
+h1{font-family:var(--font-display);font-weight:400;font-size:clamp(34px,5.8vw,60px);line-height:1.08;letter-spacing:-.01em;margin:0 0 18px}
+h1 em{font-style:italic;color:var(--river)}
+.lede{font-size:clamp(17px,1.6vw,19.5px);color:var(--ink-soft);max-width:60ch;margin:0 0 8px}
+.hero__meta{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 4px}
+.pill{font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;border-radius:6px;padding:5px 10px;background:var(--leaf-soft);color:var(--leaf)}
+
+.scene{margin:26px 0 8px;border:1px solid var(--line-strong);border-radius:16px;overflow:hidden;background:linear-gradient(180deg,#eaf3f6 0%,#e6f0e4 55%,#dce9d8 100%);position:relative;box-shadow:0 18px 40px -28px rgba(23,38,42,.5)}
+@media (prefers-color-scheme: dark){.scene{background:linear-gradient(180deg,#132329 0%,#152219 55%,#192618 100%)}}
+.scene svg{display:block;width:100%;height:auto}
+.scene__cap{position:absolute;left:16px;bottom:12px;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-dim);background:color-mix(in srgb,var(--bg) 70%,transparent);padding:4px 9px;border-radius:5px}
+
+.story{padding:46px 0 10px}
+.story__head{font-family:var(--font-mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--earth);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.story__head::before{content:'';width:8px;height:8px;border-radius:50%;background:currentColor}
+h2{font-family:var(--font-display);font-weight:400;font-size:clamp(25px,3.4vw,36px);line-height:1.16;margin:0 0 12px}
+h3{font-family:var(--font-display);font-weight:400;font-size:21px;margin:0 0 6px;line-height:1.3}
+
+.scene-card{display:grid;grid-template-columns:64px 1fr;gap:18px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:14px 0;position:relative;box-shadow:0 1px 2px rgba(23,38,42,.05)}
+.scene-card__num{font-family:var(--font-mono);font-size:12px;font-weight:600;color:var(--river);border:1px solid var(--line-strong);border-radius:10px;height:52px;display:flex;align-items:center;justify-content:center;background:var(--river-soft)}
+.scene-card p{margin:6px 0 0;color:var(--ink-soft);font-size:15.5px}
+.scene-card p:first-of-type{margin-top:0}
+.scene-card .term{color:var(--river);font-weight:600}
+@media (max-width:640px){.scene-card{grid-template-columns:1fr;gap:10px}.scene-card__num{width:52px}}
+
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(258px,1fr))}
+.grid>*{min-width:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px;transition:transform .25s ease,box-shadow .25s ease}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 26px -18px rgba(23,38,42,.5)}
+.card--river{border-left:3px solid var(--river)}
+.card--leaf{border-left:3px solid var(--leaf)}
+.card--earth{border-left:3px solid var(--earth)}
+.card--sky{border-left:3px solid var(--sky)}
+.label{font-family:var(--font-mono);font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-dim);display:flex;align-items:center;gap:7px;margin-bottom:8px}
+.label::before{content:'';width:7px;height:7px;border-radius:50%;background:currentColor}
+.card--river .label{color:var(--river)}
+.card--leaf .label{color:var(--leaf)}
+.card--earth .label{color:var(--earth)}
+.card--sky .label{color:var(--sky)}
+.card ul{margin:8px 0 0;padding-left:1.15em}
+.card li{margin:4px 0;color:var(--ink-soft);font-size:15px}
+.card li::marker{color:var(--ink-dim)}
+
+section{padding:44px 0}
+.section-head{margin-bottom:22px}
+.section-head p{color:var(--ink-soft);max-width:62ch;margin:8px 0 0}
+
+.table-wrap{border:1px solid var(--line-strong);border-radius:14px;overflow:hidden;background:var(--surface)}
+.table-scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+thead{position:sticky;top:0;z-index:2}
+th{background:var(--surface-2);font-family:var(--font-mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-dim);text-align:left;padding:12px 16px;border-bottom:2px solid var(--line-strong);white-space:nowrap}
+td{padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink-soft)}
+tbody tr:nth-child(even){background:var(--leaf-soft)}
+tbody tr:hover{background:var(--river-soft)}
+tbody tr:last-child td{border-bottom:none}
+td strong{color:var(--ink);font-weight:600}
+
+.tl{position:relative;padding-left:26px;margin-top:8px}
+.tl::before{content:'';position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:linear-gradient(180deg,var(--river),var(--leaf),var(--earth))}
+.tl__item{position:relative;padding:0 0 20px 8px}
+.tl__item::before{content:'';position:absolute;left:-24px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2.5px solid var(--river)}
+.tl__item:nth-child(2)::before{border-color:var(--leaf)}
+.tl__item:nth-child(3)::before{border-color:var(--earth)}
+.tl__item:nth-child(4)::before{border-color:var(--sky)}
+.tl__when{font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-dim);display:block;margin-bottom:2px}
+
+.pullquote{margin:34px 0;padding:6px 0 6px 22px;border-left:3px solid var(--river)}
+.pullquote p{font-family:var(--font-display);font-style:italic;font-size:clamp(19px,2.2vw,24px);line-height:1.44;margin:0;color:var(--ink)}
+.pullquote cite{display:block;margin-top:8px;font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-dim);font-style:normal}
+
+.callout{padding:16px 20px;border-radius:12px;border-left:4px solid var(--earth);background:var(--earth-soft);margin:22px 0}
+.callout__t{font-weight:700;color:var(--earth);margin-bottom:6px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.callout p{margin:0;color:var(--ink-soft);font-size:15px}
+
+.quiz{background:var(--surface);border:1px solid var(--line-strong);border-radius:14px;overflow:hidden}
+.quiz details{border-bottom:1px solid var(--line)}
+.quiz details:last-child{border-bottom:none}
+.quiz summary{cursor:pointer;list-style:none;padding:14px 20px;display:flex;gap:12px;align-items:flex-start;font-weight:500;transition:background .15s}
+.quiz summary::-webkit-details-marker{display:none}
+.quiz summary:hover{background:var(--surface-2)}
+.quiz summary::before{content:'?';font-family:var(--font-mono);font-size:11px;color:var(--river);border:1px solid var(--river);border-radius:50%;width:20px;height:20px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.quiz details[open] summary::before{content:'✓';background:var(--river);color:#fff;border-color:var(--river)}
+.quiz .ans{padding:0 20px 16px 52px;color:var(--ink-soft);font-size:15px}
+
+footer{padding:50px 0 70px;border-top:1px solid var(--line);margin-top:30px;color:var(--ink-dim);font-size:14px}
+footer p{margin:6px 0}
+
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.2,.7,.3,1),transform .7s cubic-bezier(.2,.7,.3,1)}
+.rv.in{opacity:1;transform:none}
+.rv-d1{transition-delay:.07s}.rv-d2{transition-delay:.14s}.rv-d3{transition-delay:.21s}.rv-d4{transition-delay:.28s}
+
+@keyframes rise{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+@keyframes sway{0%,100%{transform:rotate(-1.2deg)}50%{transform:rotate(1.2deg)}}
+@keyframes drift{0%{transform:translate(0,0);opacity:0}12%{opacity:.8}100%{transform:translate(26px,74px);opacity:0}}
+@keyframes fly{0%{transform:translate(0,0)}50%{transform:translate(16px,-8px)}100%{transform:translate(0,0)}}
+@keyframes flow{to{stroke-dashoffset:-60}}
+@keyframes jump{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-8px) rotate(-6deg)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+.sun{transform-origin:center;animation:rise 1.6s cubic-bezier(.2,.7,.3,1) both}
+.tree{transform-origin:bottom center;animation:sway 9s ease-in-out infinite}
+.flow{animation:flow 3s linear infinite}
+.fish{animation:jump 4s ease-in-out infinite}
+.bird{animation:fly 7s ease-in-out infinite}
+.leaf{animation:drift 9s linear infinite}
+.leaf2{animation:drift 11s linear infinite 1.5s}
+.child{animation:bob 3s ease-in-out infinite}
+.child2{animation:bob 3s ease-in-out infinite .7s}
+.bldg{animation:rise 1.2s .25s cubic-bezier(.2,.7,.3,1) both}
+.ground{animation:rise 1.4s .1s cubic-bezier(.2,.7,.3,1) both}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .rv{opacity:1;transform:none}
+}
+@media (max-width:768px){section{padding:32px 0}.hero{padding:34px 0 4px}}
+</style>
+</head>
+<body>
+<div class="progress" id="prog"></div>
+
+<nav class="chips">
+  <div class="chips__in">
+    <a class="chip" href="#story">The Story</a>
+    <a class="chip" href="#meaning">Meaning</a>
+    <a class="chip" href="#aims">Objectives</a>
+    <a class="chip" href="#law">Law</a>
+    <a class="chip" href="#world">World</a>
+    <a class="chip" href="#methods">Methods</a>
+    <a class="chip" href="#balance">Evaluation</a>
+    <a class="chip" href="#exam">Exam Kit</a>
+    <a class="chip" href="#quiz">Self-Test</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <header class="hero">
+    <div class="kicker">Class 12 Pedagogy · Chapter 10</div>
+    <h1>Environmental Education<br><em>— the river that came back</em></h1>
+    <p class="lede">A village river turned black. A school measured it, wrote about it, and refused to accept it. Twenty years later the fish returned. This chapter is the method that made that possible.</p>
+    <div class="hero__meta">
+      <span class="pill">Stockholm, 1972</span>
+      <span class="pill">Tbilisi, 1977</span>
+      <span class="pill">Article 51A(g)</span>
+    </div>
+
+    <div class="scene">
+      <svg viewBox="0 0 900 320" role="img" aria-label="A river winding through green hills with a small school on the bank, children measuring the water, fish and birds">
+        <defs>
+          <linearGradient id="sky10" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#e9f4f8"/><stop offset="100%" stop-color="#eef7ef"/>
+          </linearGradient>
+          <linearGradient id="hillM" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#cbe0c6"/><stop offset="100%" stop-color="#b2cea9"/>
+          </linearGradient>
+          <linearGradient id="hillN" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#9cc094"/><stop offset="100%" stop-color="#84ac7c"/>
+          </linearGradient>
+          <linearGradient id="riverG" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#8fc4d6"/><stop offset="100%" stop-color="#6aa9bf"/>
+          </linearGradient>
+          <radialGradient id="sunG10" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#fbe6b0"/><stop offset="70%" stop-color="#f3d490"/><stop offset="100%" stop-color="#ecc47a" stop-opacity=".3"/>
+          </radialGradient>
+        </defs>
+
+        <rect width="900" height="320" fill="url(#sky10)"/>
+        <circle class="sun" cx="740" cy="66" r="32" fill="url(#sunG10)"/>
+
+        <g class="bird" opacity=".5">
+          <path d="M180 58 q9 -7 18 0" fill="none" stroke="#6b8f7a" stroke-width="2" stroke-linecap="round"/>
+          <path d="M208 50 q8 -6 16 0" fill="none" stroke="#6b8f7a" stroke-width="2" stroke-linecap="round"/>
+        </g>
+
+        <path class="ground" d="M0 226 Q230 196 460 218 T900 208 L900 320 L0 320 Z" fill="url(#hillM)"/>
+        <path class="ground" d="M0 252 Q270 226 530 246 T900 238 L900 320 L0 320 Z" fill="url(#hillN)"/>
+
+        <!-- river -->
+        <path d="M0 300 Q140 268 260 288 T520 282 T900 296 L900 320 L0 320 Z" fill="url(#riverG)"/>
+        <path class="flow" d="M20 302 Q150 280 280 296 T540 292 T880 304" fill="none" stroke="#d6ecf2" stroke-width="2" stroke-dasharray="10 14" stroke-linecap="round" opacity=".8"/>
+        <path class="flow" style="animation-delay:1.2s" d="M40 312 Q170 292 300 306 T560 302 T890 312" fill="none" stroke="#d6ecf2" stroke-width="1.6" stroke-dasharray="8 16" stroke-linecap="round" opacity=".6"/>
+
+        <!-- fish -->
+        <g class="fish" style="transform-origin:620px 296px">
+          <ellipse cx="620" cy="296" rx="9" ry="4" fill="#f6b26b"/>
+          <path d="M629 296 l7 -4 v8 z" fill="#f6b26b"/>
+        </g>
+
+        <!-- school -->
+        <g class="bldg">
+          <rect x="150" y="212" width="120" height="40" fill="#f2ead6"/>
+          <path d="M150 212 L210 180 L270 212 Z" fill="#a8691f"/>
+          <rect x="196" y="226" width="26" height="26" fill="#7b5230"/>
+          <rect x="162" y="222" width="18" height="13" fill="#cfe0d4"/>
+          <rect x="240" y="222" width="18" height="13" fill="#cfe0d4"/>
+        </g>
+
+        <!-- trees -->
+        <g class="tree" style="transform-origin:80px 246px">
+          <rect x="76" y="204" width="7" height="42" fill="#6f5c3e"/>
+          <circle cx="80" cy="194" r="24" fill="#5d8a52"/>
+          <circle cx="64" cy="206" r="17" fill="#6b9a5f"/>
+          <circle cx="96" cy="206" r="17" fill="#4f7a47"/>
+        </g>
+        <g class="tree" style="transform-origin:340px 250px">
+          <rect x="336" y="212" width="6" height="38" fill="#6f5c3e"/>
+          <circle cx="339" cy="202" r="20" fill="#5d8a52"/>
+          <circle cx="325" cy="212" r="14" fill="#6b9a5f"/>
+        </g>
+
+        <!-- children measuring -->
+        <g class="child" style="transform-origin:470px 288px">
+          <circle cx="470" cy="266" r="6" fill="#8a5a34"/>
+          <path d="M470 273 L470 288 M470 288 L464 300 M470 288 L476 300" stroke="#8a5a34" stroke-width="3" stroke-linecap="round" fill="none"/>
+          <path d="M470 276 l14 -10" stroke="#7a5236" stroke-width="2" stroke-linecap="round"/>
+        </g>
+        <g class="child2" style="transform-origin:510px 290px">
+          <circle cx="510" cy="270" r="5.6" fill="#8a5a34"/>
+          <path d="M510 276 L510 290 M510 290 L505 302 M510 290 L515 302" stroke="#8a5a34" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+          <rect x="504" y="278" width="11" height="8" rx="1" fill="#17607a"/>
+        </g>
+
+        <ellipse class="leaf" cx="380" cy="70" rx="4" ry="2.3" fill="#6b9a5f"/>
+        <ellipse class="leaf2" cx="320" cy="54" rx="3.4" ry="2" fill="#b2cea9"/>
+      </svg>
+      <span class="scene__cap">The class that went to the river — and kept going back</span>
+    </div>
+  </header>
+
+  <section id="story">
+    <div class="section-head rv">
+      <div class="story__head">The story</div>
+      <h2>Six scenes from a village river</h2>
+      <p>Environmental education is not a subject. It is a habit of noticing — and this is how a school acquired it.</p>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">01</div>
+      <div>
+        <h3>The river the grandmother remembers</h3>
+        <p>The children's grandmother describes a river you could drink from, with fish, turtles and washing ghats. What the children see is a black channel with plastic on the banks and no fish at all. Both descriptions are of the same river, forty years apart.</p>
+        <p><strong>Why it matters:</strong> environmental education begins with a comparison between what is and what was.</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">02</div>
+      <div>
+        <h3>The first lesson: measure, don't guess</h3>
+        <p>The teacher takes the class to the river with a bucket, a thermometer and a notebook. They record colour, smell, temperature, and what floats. They draw a map of the drains that enter the river.</p>
+        <p><strong>Why it matters:</strong> this is <span class="term">field study</span> — the core method of environmental education. Data first, opinion later.</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">03</div>
+      <div>
+        <h3>The finding</h3>
+        <p>Three drains carry untreated sewage into the river. One carries dye from a small workshop. The class writes a one-page report with a map and photographs, and sends copies to the panchayat and the school's management committee.</p>
+        <p><strong>Why it matters:</strong> environmental education ends in <span class="term">action</span>, not in a definition. This is the "for the environment" component.</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">04</div>
+      <div>
+        <h3>The eco-club</h3>
+        <p>They start an eco-club: a compost pit, a tree nursery, a plastic collection drive, a water audit of the school, and a "no firecracker" campaign at Diwali. Every activity is recorded, because a record is what turns an activity into learning.</p>
+        <p><strong>Why it matters:</strong> the co-curricular route is how environmental education survives a crowded timetable.</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">05</div>
+      <div>
+        <h3>The law behind them</h3>
+        <p>They discover that the Constitution already gives them a duty — Article 51A(g), to protect and improve the natural environment — and a directive to the State in Article 48A. They also learn about the Water Act of 1974, the Environment Protection Act of 1986 and the National Green Tribunal.</p>
+        <p><strong>Why it matters:</strong> rights and duties turn a school project into citizenship.</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">06</div>
+      <div>
+        <h3>Twenty years later</h3>
+        <p>The drains are intercepted, a treatment pond is built, and the fish return. The children who measured the river are now adults who vote, and some of them sit on the panchayat.</p>
+        <p><strong>Why it matters:</strong> the real output of environmental education is not a mark — it is a generation that will not accept a black river.</p>
+      </div>
+    </div>
+
+    <div class="pullquote rv">
+      <p>“The environment is not something we inherit from our parents; it is something we borrow from our children.”</p>
+      <cite>A formulation used in Indian environmental education material</cite>
+    </div>
+  </section>
+
+  <section id="meaning">
+    <div class="section-head rv">
+      <div class="story__head">Concept 1</div>
+      <h2>Meaning and definition</h2>
+      <p>One paragraph that opens almost any answer on this chapter.</p>
+    </div>
+    <div class="grid">
+      <div class="card card--river rv">
+        <div class="label">Definition</div>
+        <h3>What it is</h3>
+        <p>Environmental education is education that helps a person understand the natural and social environment, develop concern for it, and acquire the knowledge, skills, attitudes and commitment to act for its protection and improvement.</p>
+      </div>
+      <div class="card card--leaf rv rv-d1">
+        <div class="label">Three components</div>
+        <h3>About · In · For</h3>
+        <ul>
+          <li><strong>About</strong> the environment — knowledge of ecosystems and problems</li>
+          <li><strong>In</strong> the environment — learning outdoors, by contact</li>
+          <li><strong>For</strong> the environment — action and commitment</li>
+        </ul>
+      </div>
+      <div class="card card--earth rv rv-d2">
+        <div class="label">Nature</div>
+        <h3>Why it is different</h3>
+        <ul>
+          <li>Interdisciplinary — not one subject</li>
+          <li>Lifelong — from pre-school to adult education</li>
+          <li>Action-oriented — ends in behaviour change</li>
+          <li>Local to global — the pond and the climate</li>
+          <li>Values-based — ethics, not only facts</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="aims">
+    <div class="section-head rv">
+      <div class="story__head">Concept 2</div>
+      <h2>Objectives — the Tbilisi categories</h2>
+      <p>Five objectives from the 1977 Tbilisi conference. Learn them in this order; examiners mark the sequence.</p>
+    </div>
+    <div class="table-wrap rv">
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>#</th><th>Objective</th><th>What it means in a classroom</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td><strong>Awareness</strong></td><td>Notice the problem — the colour of the river, the smell of the drain</td></tr>
+            <tr><td>2</td><td><strong>Knowledge</strong></td><td>Understand why it happens — sewage, BOD, eutrophication</td></tr>
+            <tr><td>3</td><td><strong>Attitudes</strong></td><td>Care enough to act — concern, responsibility, values</td></tr>
+            <tr><td>4</td><td><strong>Skills</strong></td><td>Measure, map, report, campaign, plant, compost</td></tr>
+            <tr><td>5</td><td><strong>Participation</strong></td><td>Actually do it — with the panchayat, the school, the community</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="callout rv">
+      <div class="callout__t">Exam tip</div>
+      <p>Add a sixth line: <strong>evaluation</strong> — the ability to judge whether an action worked. Many answers stop at participation and lose the last mark.</p>
+    </div>
+  </section>
+
+  <section id="law">
+    <div class="section-head rv">
+      <div class="story__head">Concept 3</div>
+      <h2>Constitution and law in India</h2>
+      <p>Two articles and six laws — the part students most often forget.</p>
+    </div>
+    <div class="table-wrap rv">
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Provision</th><th>Year</th><th>What it does</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Article 48A</strong></td><td>1976 (42nd Amendment)</td><td>Directive Principle: the State shall protect and improve the environment</td></tr>
+            <tr><td><strong>Article 51A(g)</strong></td><td>1976 (42nd Amendment)</td><td>Fundamental Duty: every citizen shall protect the natural environment</td></tr>
+            <tr><td><strong>Water Act</strong></td><td>1974</td><td>Prevention and control of water pollution</td></tr>
+            <tr><td><strong>Air Act</strong></td><td>1981</td><td>Prevention and control of air pollution</td></tr>
+            <tr><td><strong>Environment Protection Act</strong></td><td>1986</td><td>Umbrella law after Bhopal; power to set standards</td></tr>
+            <tr><td><strong>National Green Tribunal</strong></td><td>2010</td><td>Special court for environmental cases</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="callout rv">
+      <div class="callout__t">The one that is asked most</div>
+      <p><strong>Article 51A(g)</strong> — the fundamental duty to protect the environment. Pair it with <strong>48A</strong> (the State's duty) and you have a complete answer in two lines.</p>
+    </div>
+  </section>
+
+  <section id="world">
+    <div class="section-head rv">
+      <div class="story__head">Concept 4</div>
+      <h2>International milestones</h2>
+      <p>Five dates that built the subject — and one idea, sustainable development, that came out of them.</p>
+    </div>
+    <div class="tl rv">
+      <div class="tl__item"><span class="tl__when">1972</span><h3>Stockholm</h3><p>The UN Conference on the Human Environment — the first global meeting on the environment; UNEP is created; World Environment Day (5 June) begins.</p></div>
+      <div class="tl__item"><span class="tl__when">1977</span><h3>Tbilisi</h3><p>The intergovernmental conference that defined the objectives and principles of environmental education — the source of the five objectives above.</p></div>
+      <div class="tl__item"><span class="tl__when">1987</span><h3>Brundtland Report</h3><p>Defines sustainable development: "development that meets the needs of the present without compromising the ability of future generations to meet their own needs."</p></div>
+      <div class="tl__item"><span class="tl__when">1992 · 2015</span><h3>Rio and Paris</h3><p>The Earth Summit and Agenda 21; then the Paris Agreement on climate, and the 17 Sustainable Development Goals — SDG 4 covers education, including education for sustainable development.</p></div>
+    </div>
+    <div class="grid" style="margin-top:16px">
+      <div class="card card--river rv"><div class="label">Three pillars</div><h3>Sustainable development</h3><p>Economic, social and environmental — all three must hold. Two out of three is not development.</p></div>
+      <div class="card card--leaf rv rv-d1"><div class="label">Exam line</div><h3>Quote Brundtland</h3><p>That one sentence earns a mark on its own; use it for any question on sustainable development.</p></div>
+    </div>
+  </section>
+
+  <section id="methods">
+    <div class="section-head rv">
+      <div class="story__head">Concept 5</div>
+      <h2>Methods and the teacher's role</h2>
+      <p>Environmental education is taught by doing, not by describing.</p>
+    </div>
+    <div class="grid">
+      <div class="card card--leaf rv"><div class="label">Method 1</div><h3>Field study</h3><p>The pond, the drain, the market, the dump — the classroom is wherever the problem is.</p></div>
+      <div class="card card--river rv rv-d1"><div class="label">Method 2</div><h3>Project work</h3><p>Water audit, waste audit, tree census, energy survey — with a written report.</p></div>
+      <div class="card card--earth rv rv-d2"><div class="label">Method 3</div><h3>Experiments</h3><p>Test soil pH, measure noise with a phone app, compare compost with and without.</p></div>
+      <div class="card card--sky rv rv-d3"><div class="label">Method 4</div><h3>Discussion and debate</h3><p>"Should this factory be allowed?" — argument with evidence.</p></div>
+      <div class="card card--leaf rv rv-d4"><div class="label">Method 5</div><h3>Celebrations</h3><p>5 June, 22 April, 16 September, Wildlife Week — a date gives the school a reason to act.</p></div>
+      <div class="card card--river rv rv-d4"><div class="label">Teacher's role</div><h3>Model, not lecturer</h3><p>Switch off the fan, segregate the waste, walk to the site. Children copy behaviour, not slogans.</p></div>
+    </div>
+    <div class="callout rv">
+      <div class="callout__t">Why environmental education is compulsory in India</div>
+      <p>NPE 1986 recommended it; NCERT introduced EVS at the primary stage; and following the Supreme Court's direction in the <em>M. C. Mehta</em> case, environmental education was made a compulsory component across school stages.</p>
+    </div>
+  </section>
+
+  <section id="balance">
+    <div class="section-head rv">
+      <div class="story__head">Concept 6</div>
+      <h2>Evaluation — both sides</h2>
+      <p>The subject is universally praised and poorly practised. Both halves belong in the answer.</p>
+    </div>
+    <div class="grid">
+      <div class="card card--leaf rv">
+        <div class="label">Strengths</div>
+        <h3>What works</h3>
+        <ul>
+          <li>Builds observation and scientific habits</li>
+          <li>Connects school to the local community</li>
+          <li>Teaches citizenship through action</li>
+          <li>Interdisciplinary — links science, social science, language</li>
+          <li>Addresses real problems, not textbook ones</li>
+          <li>Long-term payoff: a generation that refuses damage</li>
+        </ul>
+      </div>
+      <div class="card card--earth rv rv-d1">
+        <div class="label">Limitations</div>
+        <h3>What fails</h3>
+        <ul>
+          <li>Taught as facts to memorise for the examination</li>
+          <li>No time in an overloaded timetable</li>
+          <li>Teachers untrained in field methods</li>
+          <li>No budget for visits or equipment</li>
+          <li>Eco-clubs exist on paper only</li>
+          <li>Little follow-up, so action ends with the activity</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout rv">
+      <div class="callout__t">The honest sentence</div>
+      <p>"Environmental education in India is compulsory on paper and optional in practice: it is examined as information while its real purpose — changed behaviour — needs time, training and freedom that schools rarely have."</p>
+    </div>
+  </section>
+
+  <section id="exam">
+    <div class="section-head rv">
+      <div class="story__head">Exam kit</div>
+      <h2>Six things to carry into the hall</h2>
+    </div>
+    <div class="grid">
+      <div class="card card--river rv"><div class="label">Dates</div><h3>1972 · 1977 · 1987 · 1992</h3><p>Stockholm, Tbilisi, Brundtland, Rio.</p></div>
+      <div class="card card--leaf rv rv-d1"><div class="label">Articles</div><h3>48A and 51A(g)</h3><p>State's duty and citizen's duty — both from 1976.</p></div>
+      <div class="card card--earth rv rv-d2"><div class="label">Five objectives</div><h3>Awareness → Knowledge → Attitudes → Skills → Participation</h3><p>Plus evaluation.</p></div>
+      <div class="card card--sky rv rv-d3"><div class="label">Quote</div><h3>Brundtland definition</h3><p>Learn it word for word.</p></div>
+      <div class="card card--river rv rv-d4"><div class="label">Days</div><h3>5 June · 22 April · 16 September</h3><p>Environment, Earth, Ozone.</p></div>
+      <div class="card card--leaf rv rv-d4"><div class="label">Structure</div><h3>Def → 5 points → Example → Conclusion</h3><p>Definition, headed points, one concrete example, one-line close.</p></div>
+    </div>
+  </section>
+
+  <section id="quiz">
+    <div class="section-head rv">
+      <div class="story__head">Self-test</div>
+      <h2>Ten questions, ten answers</h2>
+      <p>Answer first, then tap to check. Eight or more and the chapter is yours.</p>
+    </div>
+    <div class="quiz rv">
+      <details><summary>Define environmental education.</summary><div class="ans">Education that helps a person understand the natural and social environment, develop concern for it, and acquire the knowledge, skills, attitudes and commitment to act for its protection and improvement.</div></details>
+      <details><summary>Name the three components of environmental education.</summary><div class="ans">Education about the environment (knowledge), in the environment (learning by contact and field study), and for the environment (action and commitment).</div></details>
+      <details><summary>List the five Tbilisi objectives.</summary><div class="ans">Awareness, knowledge, attitudes, skills and participation — with evaluation often added as a sixth.</div></details>
+      <details><summary>Which conference defined the objectives of environmental education?</summary><div class="ans">The intergovernmental conference at Tbilisi in 1977, following the Stockholm Conference of 1972.</div></details>
+      <details><summary>What is Article 51A(g)?</summary><div class="ans">A Fundamental Duty, inserted by the 42nd Amendment in 1976, requiring every citizen to protect and improve the natural environment, including forests, lakes, rivers and wildlife, and to have compassion for living creatures.</div></details>
+      <details><summary>Define sustainable development and give its source.</summary><div class="ans">"Development that meets the needs of the present without compromising the ability of future generations to meet their own needs" — the Brundtland Report, 1987. It rests on economic, social and environmental pillars.</div></details>
+      <details><summary>Why is environmental education interdisciplinary?</summary><div class="ans">Because environmental problems involve science (pollution, ecology), social science (law, economics, citizenship), language (reporting, campaigning) and ethics — no single subject can contain them.</div></details>
+      <details><summary>Name three methods used in environmental education.</summary><div class="ans">Field study and nature walks; project work such as water, waste or energy audits; and experiments such as testing soil pH or measuring noise. Discussion, debate and celebration days are also used.</div></details>
+      <details><summary>Give two strengths and two limitations of environmental education in India.</summary><div class="ans">Strengths: it builds observation and scientific habits and links the school to its community through real action. Limitations: it is often taught as facts to memorise for examinations, and schools lack the time, training and budget for genuine field work.</div></details>
+      <details><summary>Why was environmental education made compulsory in Indian schools?</summary><div class="ans">NPE 1986 recommended it, NCERT introduced EVS at the primary stage, and following the Supreme Court's direction in the M. C. Mehta case it became a compulsory component across school stages.</div></details>
+    </div>
+  </section>
+
+  <footer>
+    <p><strong>Class 12 Pedagogy · Chapter 10 — Environmental Education.</strong> Animated study notes.</p>
+    <p>Companion to the solved question bank for this chapter. Every fact here also appears, with Hindi translation, in the question bank PDF.</p>
+  </footer>
+</div>
+
+<script>
+const prog = document.getElementById('prog');
+addEventListener('scroll', () => {
+  const h = document.documentElement;
+  prog.style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%';
+}, {passive:true});
+
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  });
+}, {threshold: 0.12, rootMargin: '0px 0px -8% 0px'});
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+</script>
+</body>
+</html>

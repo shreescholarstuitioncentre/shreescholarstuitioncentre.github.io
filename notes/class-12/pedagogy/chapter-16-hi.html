@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>अध्याय 16 — प्रौढ़ शिक्षा · एनिमेटेड नोट्स</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:ital@0;1&family=Mukta:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --font-display:'Tiro Devanagari Hindi',Georgia,serif;
+  --font-body:'Mukta','Noto Sans Devanagari',system-ui,sans-serif;
+  --font-mono:'IBM Plex Mono','SF Mono',monospace;
+
+  --bg:#f7f4ee;
+  --surface:#fffdf7;
+  --surface-2:#efeae0;
+  --ink:#23202c;
+  --ink-soft:#544e60;
+  --ink-dim:#8e8896;
+  --line:rgba(35,32,44,.13);
+  --line-strong:rgba(35,32,44,.24);
+
+  --indigo:#3b3a6b;
+  --indigo-soft:rgba(59,58,107,.10);
+  --lamp:#b8860b;
+  --lamp-soft:rgba(184,134,11,.14);
+  --brown:#6b5b3e;
+  --brown-soft:rgba(107,91,62,.11);
+  --teal:#2f6b63;
+  --teal-soft:rgba(47,107,99,.10);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#14121a;--surface:#1c1a24;--surface-2:#23212c;
+    --ink:#efeaf5;--ink-soft:#b6b0c2;--ink-dim:#847e90;
+    --line:rgba(239,234,245,.12);--line-strong:rgba(239,234,245,.22);
+    --indigo:#a9a6dc;--indigo-soft:rgba(169,166,220,.14);
+    --lamp:#e8c46a;--lamp-soft:rgba(232,196,106,.14);
+    --brown:#c2ab84;--brown-soft:rgba(194,171,132,.14);
+    --teal:#8ec8bd;--teal-soft:rgba(142,200,189,.14);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--font-body);background:var(--bg);color:var(--ink);font-size:17px;line-height:1.85;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background-image:radial-gradient(circle at 50% -12%, var(--indigo-soft), transparent 58%)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px;position:relative;z-index:1}
+
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--indigo),var(--lamp));z-index:60;transition:width .1s linear}
+
+.chips{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%, transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);margin-bottom:6px}
+.chips__in{display:flex;gap:8px;overflow-x:auto;padding:10px 22px;max-width:1080px;margin:0 auto;scrollbar-width:none}
+.chips__in::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;font-family:var(--font-body);font-weight:500;font-size:13px;color:var(--ink-soft);text-decoration:none;border:1px solid var(--line-strong);border-radius:999px;padding:5px 14px;transition:.2s;white-space:nowrap}
+.chip:hover{color:var(--indigo);border-color:var(--indigo);background:var(--indigo-soft)}
+
+.hero{padding:56px 0 8px}
+.kicker{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--indigo);margin-bottom:16px}
+h1{font-family:var(--font-display);font-weight:400;font-size:clamp(34px,5.6vw,56px);line-height:1.26;margin:0 0 18px}
+h1 em{font-style:italic;color:var(--indigo)}
+.lede{font-size:clamp(17px,1.6vw,19.5px);color:var(--ink-soft);max-width:62ch;margin:0 0 8px}
+.hero__meta{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 4px}
+.pill{font-family:var(--font-body);font-size:12.5px;font-weight:500;border-radius:6px;padding:4px 11px;background:var(--lamp-soft);color:var(--lamp)}
+
+.scene{margin:26px 0 8px;border:1px solid var(--line-strong);border-radius:16px;overflow:hidden;background:linear-gradient(180deg,#1e1c2e 0%,#262238 55%,#2e2840 100%);position:relative;box-shadow:0 18px 40px -28px rgba(35,32,44,.6)}
+.scene svg{display:block;width:100%;height:auto}
+.scene__cap{position:absolute;left:16px;bottom:12px;font-family:var(--font-body);font-size:12px;color:#c9c2d8;background:rgba(20,18,26,.6);padding:3px 10px;border-radius:5px}
+
+.story{padding:46px 0 10px}
+.story__head{font-family:var(--font-body);font-weight:600;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--brown);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.story__head::before{content:'';width:8px;height:8px;border-radius:50%;background:currentColor}
+h2{font-family:var(--font-display);font-weight:400;font-size:clamp(25px,3.4vw,36px);line-height:1.3;margin:0 0 10px}
+h3{font-family:var(--font-display);font-weight:400;font-size:21px;margin:0 0 4px;line-height:1.42}
+
+.scene-card{display:grid;grid-template-columns:64px 1fr;gap:18px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:14px 0;position:relative;box-shadow:0 1px 2px rgba(35,32,44,.05)}
+.scene-card__num{font-family:var(--font-mono);font-size:12px;font-weight:600;color:var(--indigo);border:1px solid var(--line-strong);border-radius:10px;height:52px;display:flex;align-items:center;justify-content:center;background:var(--indigo-soft)}
+.scene-card p{margin:6px 0 0;color:var(--ink-soft);font-size:16px}
+.scene-card p:first-of-type{margin-top:0}
+.scene-card .term{color:var(--indigo);font-weight:600}
+@media (max-width:640px){.scene-card{grid-template-columns:1fr;gap:10px}.scene-card__num{width:52px}}
+
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(258px,1fr))}
+.grid>*{min-width:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px;transition:transform .25s ease,box-shadow .25s ease}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 26px -18px rgba(35,32,44,.5)}
+.card--indigo{border-left:3px solid var(--indigo)}
+.card--lamp{border-left:3px solid var(--lamp)}
+.card--brown{border-left:3px solid var(--brown)}
+.card--teal{border-left:3px solid var(--teal)}
+.label{font-family:var(--font-body);font-weight:600;font-size:11.5px;letter-spacing:.1em;color:var(--ink-dim);display:flex;align-items:center;gap:7px;margin-bottom:6px}
+.label::before{content:'';width:7px;height:7px;border-radius:50%;background:currentColor}
+.card--indigo .label{color:var(--indigo)}
+.card--lamp .label{color:var(--lamp)}
+.card--brown .label{color:var(--brown)}
+.card--teal .label{color:var(--teal)}
+.card ul{margin:8px 0 0;padding-left:1.2em}
+.card li{margin:4px 0;color:var(--ink-soft);font-size:15.5px}
+.card li::marker{color:var(--ink-dim)}
+
+section{padding:44px 0}
+.section-head{margin-bottom:22px}
+.section-head p{color:var(--ink-soft);max-width:62ch;margin:8px 0 0}
+
+.table-wrap{border:1px solid var(--line-strong);border-radius:14px;overflow:hidden;background:var(--surface)}
+.table-scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+thead{position:sticky;top:0;z-index:2}
+th{background:var(--surface-2);font-family:var(--font-body);font-weight:600;font-size:12px;color:var(--ink-dim);text-align:left;padding:12px 16px;border-bottom:2px solid var(--line-strong);white-space:nowrap}
+td{padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink-soft)}
+tbody tr:nth-child(even){background:var(--indigo-soft)}
+tbody tr:hover{background:var(--lamp-soft)}
+tbody tr:last-child td{border-bottom:none}
+td strong{color:var(--ink);font-weight:600}
+
+.tl{position:relative;padding-left:26px;margin-top:8px}
+.tl::before{content:'';position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:linear-gradient(180deg,var(--indigo),var(--lamp),var(--brown))}
+.tl__item{position:relative;padding:0 0 20px 8px}
+.tl__item::before{content:'';position:absolute;left:-24px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2.5px solid var(--indigo)}
+.tl__item:nth-child(2)::before{border-color:var(--lamp)}
+.tl__item:nth-child(3)::before{border-color:var(--brown)}
+.tl__item:nth-child(4)::before{border-color:var(--teal)}
+.tl__when{font-family:var(--font-body);font-weight:600;font-size:12px;color:var(--ink-dim);display:block;margin-bottom:2px}
+
+.pullquote{margin:34px 0;padding:6px 0 6px 22px;border-left:3px solid var(--indigo)}
+.pullquote p{font-family:var(--font-display);font-size:clamp(18px,2vw,22px);line-height:1.7;margin:0;color:var(--ink)}
+.pullquote cite{display:block;margin-top:8px;font-family:var(--font-body);font-size:13px;color:var(--ink-dim);font-style:normal}
+
+.callout{padding:16px 20px;border-radius:12px;border-left:4px solid var(--lamp);background:var(--lamp-soft);margin:22px 0}
+.callout__t{font-weight:700;color:var(--lamp);margin-bottom:6px;font-size:13px;letter-spacing:.06em}
+.callout p{margin:0;color:var(--ink-soft);font-size:15.5px}
+
+.quiz{background:var(--surface);border:1px solid var(--line-strong);border-radius:14px;overflow:hidden}
+.quiz details{border-bottom:1px solid var(--line)}
+.quiz details:last-child{border-bottom:none}
+.quiz summary{cursor:pointer;list-style:none;padding:14px 20px;display:flex;gap:12px;align-items:flex-start;font-weight:500;transition:background .15s;font-size:16px}
+.quiz summary::-webkit-details-marker{display:none}
+.quiz summary:hover{background:var(--surface-2)}
+.quiz summary::before{content:'?';font-family:var(--font-mono);font-size:12px;color:var(--indigo);border:1px solid var(--indigo);border-radius:50%;width:22px;height:22px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;margin-top:4px}
+.quiz details[open] summary::before{content:'✓';background:var(--indigo);color:#fff;border-color:var(--indigo)}
+.quiz .ans{padding:0 20px 16px 54px;color:var(--ink-soft);font-size:15.5px}
+
+footer{padding:50px 0 70px;border-top:1px solid var(--line);margin-top:30px;color:var(--ink-dim);font-size:14.5px}
+footer p{margin:6px 0}
+
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.2,.7,.3,1),transform .7s cubic-bezier(.2,.7,.3,1)}
+.rv.in{opacity:1;transform:none}
+.rv-d1{transition-delay:.07s}.rv-d2{transition-delay:.14s}.rv-d3{transition-delay:.21s}.rv-d4{transition-delay:.28s}
+
+@keyframes rise{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+@keyframes flicker{0%,100%{opacity:.85;transform:scale(1)}45%{opacity:1;transform:scale(1.06)}70%{opacity:.75;transform:scale(.97)}}
+@keyframes twinkle{0%,100%{opacity:.35}50%{opacity:1}}
+@keyframes write{from{stroke-dashoffset:40}to{stroke-dashoffset:0}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+.flame{animation:flicker 2.2s ease-in-out infinite;transform-origin:center}
+.star{animation:twinkle 3.4s ease-in-out infinite}
+.star2{animation:twinkle 4.2s ease-in-out infinite 1s}
+.hand{animation:bob 2.8s ease-in-out infinite}
+.writing{stroke-dasharray:40;animation:write 3s ease-in-out infinite alternate}
+.bldg{animation:rise 1.2s .25s cubic-bezier(.2,.7,.3,1) both}
+.ground{animation:rise 1.4s .1s cubic-bezier(.2,.7,.3,1) both}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .rv{opacity:1;transform:none}
+}
+@media (max-width:768px){section{padding:32px 0}.hero{padding:34px 0 4px}body{font-size:16.5px}}
+</style>
+</head>
+<body>
+<div class="progress" id="prog"></div>
+
+<nav class="chips">
+  <div class="chips__in">
+    <a class="chip" href="#story">कहानी</a>
+    <a class="chip" href="#meaning">अर्थ</a>
+    <a class="chip" href="#programmes">कार्यक्रम</a>
+    <a class="chip" href="#methods">विधियाँ</a>
+    <a class="chip" href="#problems">समस्याएँ</a>
+    <a class="chip" href="#exam">परीक्षा किट</a>
+    <a class="chip" href="#quiz">स्व-परीक्षण</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <header class="hero">
+    <div class="kicker">कक्षा 12 शिक्षाशास्त्र · अध्याय 16</div>
+    <h1>प्रौढ़ शिक्षा<br><em>— पहला हस्ताक्षर</em></h1>
+    <p class="lede">बावन वर्ष तक कमला बाई अँगूठे की छाप लगाती रहीं। एक भूमि-विवाद, दो किलोमीटर दूर एक रात्रि-कक्षा, और ग्यारह महीने बाद उन्होंने पहली बार अपना नाम लिखा। यह अध्याय उस व्यवस्था के बारे में है जिसने यह सम्भव किया — और उन कारणों के बारे में जिनसे यह प्रायः नहीं होता।</p>
+    <div class="hero__meta">
+      <span class="pill">राष्ट्रीय प्रौढ़ शिक्षा कार्यक्रम, 1978</span>
+      <span class="pill">राष्ट्रीय साक्षरता मिशन, 1988</span>
+      <span class="pill">उल्लास, 2022</span>
+    </div>
+
+    <div class="scene">
+      <svg viewBox="0 0 900 320" role="img" aria-label="रात का दृश्य, दीप से प्रकाशित कमरा, तख्ती पर लिखती स्त्री, तारे और गाँव की झोपड़ियाँ">
+        <defs>
+          <linearGradient id="night" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#1c1a2b"/><stop offset="100%" stop-color="#2b2640"/>
+          </linearGradient>
+          <radialGradient id="lampG" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#f6d27a" stop-opacity=".85"/>
+            <stop offset="55%" stop-color="#e0b45e" stop-opacity=".30"/>
+            <stop offset="100%" stop-color="#e0b45e" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+
+        <rect width="900" height="320" fill="url(#night)"/>
+
+        <circle class="star" cx="120" cy="52" r="2" fill="#e9e3f5"/>
+        <circle class="star2" cx="220" cy="34" r="1.6" fill="#e9e3f5"/>
+        <circle class="star" cx="330" cy="60" r="1.8" fill="#e9e3f5"/>
+        <circle class="star2" cx="470" cy="40" r="1.5" fill="#e9e3f5"/>
+        <circle class="star" cx="600" cy="56" r="2.2" fill="#e9e3f5"/>
+        <circle class="star2" cx="720" cy="36" r="1.7" fill="#e9e3f5"/>
+        <circle class="star" cx="810" cy="66" r="1.9" fill="#e9e3f5"/>
+
+        <circle cx="780" cy="72" r="22" fill="#f2ecd8" opacity=".9"/>
+        <circle cx="770" cy="66" r="20" fill="#2b2640" opacity=".85"/>
+
+        <g opacity=".55">
+          <path d="M40 250 L80 222 L120 250 Z" fill="#151327"/>
+          <rect x="52" y="250" width="56" height="30" fill="#151327"/>
+          <path d="M140 254 L172 232 L204 254 Z" fill="#151327"/>
+          <rect x="150" y="254" width="44" height="26" fill="#151327"/>
+          <path d="M860 252 L890 230 L900 240 L900 278 L860 278 Z" fill="#151327"/>
+        </g>
+
+        <rect x="0" y="278" width="900" height="42" fill="#221f33"/>
+
+        <circle cx="430" cy="200" r="120" fill="url(#lampG)"/>
+
+        <g class="bldg">
+          <rect x="360" y="238" width="180" height="8" rx="2" fill="#6b5b3e"/>
+          <rect x="372" y="246" width="7" height="34" fill="#584a32"/>
+          <rect x="522" y="246" width="7" height="34" fill="#584a32"/>
+        </g>
+
+        <g class="bldg" style="animation-delay:.35s">
+          <circle cx="404" cy="188" r="13" fill="#c99a72"/>
+          <path d="M404 202 q-22 12 -24 38 l48 0 q-2 -26 -24 -38 z" fill="#8f6a9e"/>
+          <path d="M392 182 q12 -10 24 0" stroke="#4a3a52" stroke-width="5" fill="none" stroke-linecap="round"/>
+        </g>
+
+        <g class="bldg" style="animation-delay:.5s">
+          <rect x="452" y="204" width="70" height="34" rx="3" fill="#2f2b3a" stroke="#8b8272" stroke-width="2"/>
+          <path class="writing" d="M462 218 h22 M462 226 h34" stroke="#e8e2d0" stroke-width="2" stroke-linecap="round" fill="none"/>
+        </g>
+
+        <g class="hand" style="transform-origin:462px 220px">
+          <path d="M424 210 q22 -6 38 8" stroke="#c99a72" stroke-width="6" stroke-linecap="round" fill="none"/>
+          <circle cx="464" cy="219" r="3.4" fill="#f4efdd"/>
+        </g>
+
+        <g class="bldg" style="animation-delay:.65s">
+          <rect x="546" y="212" width="16" height="26" rx="2" fill="#b8860b"/>
+          <path class="flame" d="M554 196 q7 8 0 16 q-7 -8 0 -16 z" fill="#f6d27a"/>
+          <circle cx="554" cy="204" r="12" fill="url(#lampG)"/>
+        </g>
+      </svg>
+      <span class="scene__cap">रात्रि-कक्षा — दो किलोमीटर दूर, रात आठ बजे</span>
+    </div>
+  </header>
+
+  <section id="story">
+    <div class="section-head rv">
+      <div class="story__head">कहानी</div>
+      <h2>एक अँगूठे की छाप से छह दृश्य</h2>
+      <p>इस अध्याय का प्रत्येक कार्यक्रम इस कहानी की किसी विशिष्ट बाधा के कारण बना है।</p>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">01</div>
+      <div>
+        <h3>अँगूठे की छाप</h3>
+        <p>कमला बाई बावन वर्ष की हैं। जीवन के प्रत्येक दस्तावेज़ पर — भूमि के दस्तावेज़, ऋण, बालकों के विद्यालय के फॉर्म — उन्होंने अँगूठे की छाप लगाई है, क्योंकि वे विद्यालय कभी नहीं गईं। वे अपने काम में अशिक्षित नहीं हैं: बीज, भाव और मौसम वे जानती हैं। वे केवल उस एक कौशल में अशिक्षित हैं जो राज्य माँगता है।</p>
+        <p><strong>क्यों महत्वपूर्ण:</strong> प्रौढ़ निरक्षरता अज्ञान नहीं; एक विशिष्ट उपकरण का अभाव है।</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">02</div>
+      <div>
+        <h3>भूमि-विवाद</h3>
+        <p>सीमा का विवाद पंचायत में जाता है। कागज़ उनके नाम हैं और वे उन्हें पढ़ नहीं सकतीं। उनका पुत्र पढ़कर सुनाता है, और उन्हें पता चलता है कि दस्तावेज़ में जो संख्या है वह वह नहीं जिस पर वे सहमत हुई थीं। वे सीखने का निश्चय करती हैं।</p>
+        <p><strong>क्यों महत्वपूर्ण:</strong> प्रौढ़ तब सीखते हैं जब आवश्यकता तात्कालिक और व्यक्तिगत हो — यही <span class="term">एण्ड्रागोजी</span> का केन्द्र है।</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">03</div>
+      <div>
+        <h3>1978: पहला राष्ट्रीय कार्यक्रम</h3>
+        <p>राष्ट्रीय प्रौढ़ शिक्षा कार्यक्रम आरम्भ होता है, 15–35 आयु वर्ग के लिए, जिसके तीन घटक हैं — साक्षरता, कार्यकुशलता और जागरूकता। यह लाखों तक पहुँचता है, पर विद्यालय-त्याग अधिक और अनुवर्तन दुर्बल रहता है।</p>
+        <p><strong>क्यों महत्वपूर्ण:</strong> इसी ने वह त्रिभागी सूत्र स्थापित किया जो आज भी हर कार्यक्रम में है।</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">04</div>
+      <div>
+        <h3>1989: एरणाकुलम</h3>
+        <p>केरल का एरणाकुलम ज़िला सम्पूर्ण साक्षरता अभियान के माध्यम से भारत का पहला पूर्ण साक्षर ज़िला बनता है — जन-आधारित, स्वयंसेवक-संचालित, समयबद्ध अभियान, सांस्कृतिक कार्यक्रमों, रैलियों और घर-घर सर्वेक्षण के साथ। उसी दशक में कमला बाई का गाँव भी सर्वेक्षित होता है।</p>
+        <p><strong>क्यों महत्वपूर्ण:</strong> अभियान-प्रतिरूप इसलिए काम करता है कि वह साक्षरता को निजी कमी नहीं, सामाजिक आयोजन बना देता है।</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">05</div>
+      <div>
+        <h3>2009 और 2022: लक्ष्य बदलता है</h3>
+        <p>साक्षर भारत का केन्द्र स्त्रियों, अनुसूचित जाति, जनजाति, अल्पसंख्यकों तथा 15+ आयु वर्ग पर जाता है। 2022 में उल्लास इसे आगे बढ़ाता है — सबके लिए आजीवन अधिगम, डिजिटल ऐप और स्वयंसेवक "स्मार्ट शिक्षक" के साथ।</p>
+        <p><strong>क्यों महत्वपूर्ण:</strong> लक्ष्य-समूह "वयस्क" से "जो वयस्क छूट गए" तक पहुँचा — अर्थात् ठीक कमला बाई।</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">06</div>
+      <div>
+        <h3>हस्ताक्षर</h3>
+        <p>ग्यारह महीने बाद वे बैंक के फॉर्म पर अपना नाम लिखती हैं। लिपिक आश्चर्य से देखता है। वे कुछ नहीं कहतीं, पर वह कार्बन प्रति सँभालकर रख लेती हैं।</p>
+        <p><strong>क्यों महत्वपूर्ण:</strong> प्रौढ़ शिक्षा का परिणाम प्रमाणपत्र नहीं। परिणाम वह व्यक्ति है जिसे अब चुपचाप ठगा नहीं जा सकता।</p>
+      </div>
+    </div>
+
+    <div class="pullquote rv">
+      <p>“साक्षरता एक वाक्य पढ़ लेना नहीं है। साक्षरता वह दस्तावेज़ पढ़ लेना है जो आपका जीवन तय करता है।”</p>
+      <cite>भारतीय प्रौढ़ शिक्षा कार्यक्रमों के पीछे यही कार्यकुशल परिभाषा है</cite>
+    </div>
+  </section>
+
+  <section id="meaning">
+    <div class="section-head rv">
+      <div class="story__head">अवधारणा 1</div>
+      <h2>अर्थ, उद्देश्य एवं एण्ड्रागोजी</h2>
+      <p>प्रौढ़ बालकों की तरह नहीं सीखते — और प्रौढ़ शिक्षा की प्रत्येक विफलता इसी को न देखने की विफलता है।</p>
+    </div>
+    <div class="grid">
+      <div class="card card--indigo rv">
+        <div class="label">परिभाषा</div>
+        <h3>यह क्या है</h3>
+        <p>विद्यालयी आयु से अधिक के लोगों हेतु संगठित एवं सोद्देश्य शिक्षा — साक्षरता, सतत शिक्षा, व्यावसायिक कौशल तथा नागरिकता शिक्षा — जिससे अधिगम जीवन भर चलता रहे।</p>
+      </div>
+      <div class="card card--lamp rv rv-d1">
+        <div class="label">उद्देश्य</div>
+        <h3>पाँच लक्ष्य</h3>
+        <ul>
+          <li>साक्षरता — तीन आर</li>
+          <li>कार्यकुशलता — काम एवं दैनिक जीवन के कौशल</li>
+          <li>जागरूकता — अधिकार, कानून, स्वास्थ्य, नागरिकता</li>
+          <li>सतत शिक्षा — साक्षरता के आगे</li>
+          <li>आजीवन अधिगम — आधुनिक लक्ष्य</li>
+        </ul>
+      </div>
+      <div class="card card--brown rv rv-d2">
+        <div class="label">एण्ड्रागोजी</div>
+        <h3>प्रौढ़ कैसे सीखते हैं</h3>
+        <ul>
+          <li>स्व-निर्देशित, शिक्षक-संचालित नहीं</li>
+          <li>अनुभव लाते हैं — उसी पर आधार बनाइए</li>
+          <li>समस्या-केन्द्रित, विषय-केन्द्रित नहीं</li>
+          <li>तात्कालिक प्रासंगिकता चाहिए</li>
+          <li>भीतर से प्रेरित</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout rv">
+      <div class="callout__t">अंक दिलाने वाला अन्तर</div>
+      <p><strong>पेडागोजी</strong> बालकों को पढ़ाने की कला है; <strong>एण्ड्रागोजी</strong> प्रौढ़ों को पढ़ाने की। कक्षा में बालक जैसा व्यवहार पाने वाला प्रौढ़ वहाँ से चला जाता है — और विद्यालय-त्याग के आँकड़े ठीक यही दिखाते हैं।</p>
+    </div>
+  </section>
+
+  <section id="programmes">
+    <div class="section-head rv">
+      <div class="story__head">अवधारणा 2</div>
+      <h2>कार्यक्रम, क्रम से</h2>
+      <p>सात कार्यक्रम — वर्ष और एक पंक्ति का प्रयोजन ही अंक दिलाता है।</p>
+    </div>
+    <div class="table-wrap rv">
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>कार्यक्रम</th><th>वर्ष</th><th>मुख्य विशेषता</th></tr></thead>
+          <tbody>
+            <tr><td><strong>एनएईपी</strong></td><td>1978</td><td>पहला राष्ट्रीय कार्यक्रम; आयु 15–35; साक्षरता, कार्यकुशलता, जागरूकता</td></tr>
+            <tr><td><strong>एनएलएम</strong></td><td>1988</td><td>राष्ट्रीय साक्षरता मिशन; लक्ष्य आठ करोड़ अधिगमकर्ता</td></tr>
+            <tr><td><strong>टीएलसी</strong></td><td>1989</td><td>जन-स्वयंसेवक अभियान; एरणाकुलम प्रथम पूर्ण साक्षर ज़िला</td></tr>
+            <tr><td><strong>पीएलपी एवं सीईपी</strong></td><td>1990 का दशक</td><td>साक्षरोत्तर एवं सतत शिक्षा — प्राइमर के बाद का चरण</td></tr>
+            <tr><td><strong>साक्षर भारत</strong></td><td>2009</td><td>स्त्रियों, अनुसूचित जाति, जनजाति, अल्पसंख्यकों पर केन्द्र; 15+</td></tr>
+            <tr><td><strong>पढ़ना लिखना अभियान</strong></td><td>2020</td><td>महामारी के दौरान और बाद का साक्षरता अभियान</td></tr>
+            <tr><td><strong>उल्लास</strong></td><td>2022</td><td>सबके लिए आजीवन अधिगम; डिजिटल ऐप; स्वयंसेवक शिक्षक</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="methods">
+    <div class="section-head rv">
+      <div class="story__head">अवधारणा 3</div>
+      <h2>विधियाँ एवं संस्थाएँ</h2>
+      <p>प्रौढ़ों के साथ वास्तव में क्या काम करता है — और कौन चलाता है।</p>
+    </div>
+    <div class="grid">
+      <div class="card card--lamp rv"><div class="label">विधि 1</div><h3>जन-अभियान</h3><p>समयबद्ध, स्वयंसेवक-संचालित, रैलियों, गीतों और दीवार-लेखन के साथ — वही टीएलसी प्रतिरूप जिसने एरणाकुलम को प्रसिद्ध किया।</p></div>
+      <div class="card card--indigo rv rv-d1"><div class="label">विधि 2</div><h3>एक पढ़ा, एक को पढ़ाए</h3><p>एक साक्षर व्यक्ति एक निरक्षर को पढ़ाए — सबसे सस्ती पहुँच-व्यवस्था।</p></div>
+      <div class="card card--teal rv rv-d2"><div class="label">विधि 3</div><h3>प्राइमर एवं अभ्यास</h3><p>क्रमबद्ध प्राइमर, फिर वास्तविक सामग्री: बस टिकट, बैंक पर्ची, राशन कार्ड, दवा के लेबल।</p></div>
+      <div class="card card--brown rv rv-d3"><div class="label">विधि 4</div><h3>लोक-माध्यम</h3><p>नुक्कड़ नाटक, कीर्तन, कठपुतली और स्थानीय गीत — क्योंकि संदेश परिचित रूप में ही यात्रा करता है।</p></div>
+      <div class="card card--indigo rv rv-d4"><div class="label">विधि 5</div><h3>आईसीटी एवं ऐप</h3><p>रेडियो, टीवी, और अब स्मार्टफोन ऐप — वहाँ प्रभावी जहाँ डिजिटल विभाजन बाधा न हो।</p></div>
+      <div class="card card--lamp rv rv-d4"><div class="label">संस्थाएँ</div><h3>कौन चलाता है</h3><p>एनसीईआरटी, राज्य संसाधन केन्द्र, जन शिक्षण संस्थान, विश्वविद्यालयों के प्रौढ़ शिक्षा विभाग, स्वयंसेवी संस्थाएँ, पंचायतें तथा एनएलएम/उल्लास की व्यवस्था।</p></div>
+    </div>
+  </section>
+
+  <section id="problems">
+    <div class="section-head rv">
+      <div class="story__head">अवधारणा 4</div>
+      <h2>समस्याएँ — और ईमानदार मूल्यांकन</h2>
+      <p>पाँच समस्याएँ, फिर बही-खाते के दोनों पक्ष।</p>
+    </div>
+    <div class="grid">
+      <div class="card card--brown rv"><div class="label">समस्या 1</div><h3>त्याग एवं पुनः-निरक्षरता</h3><p>प्रौढ़ तब छोड़ देते हैं जब फसल, मज़दूरी अथवा बालक की ज़रूरत पड़े — और अभ्यास के बिना साक्षरता एक वर्ष में फीकी पड़ जाती है।</p></div>
+      <div class="card card--indigo rv rv-d1"><div class="label">समस्या 2</div><h3>अनुवर्तन नहीं</h3><p>प्राइमर, परीक्षा, प्रमाणपत्र, समाप्त। पुस्तकालय अथवा सतत कक्षा के बिना कौशल को रहने की जगह नहीं मिलती।</p></div>
+      <div class="card card--lamp rv rv-d2"><div class="label">समस्या 3</div><h3>स्वयंसेवक थकान</h3><p>अवैतनिक स्वयंसेवक एक मौसम पढ़ाकर रुक जाते हैं; अधिगमकर्ता प्राइमर के बीच में छूट जाता है।</p></div>
+      <div class="card card--teal rv rv-d3"><div class="label">समस्या 4</div><h3>अप्रासंगिक सामग्री</h3><p>नगर-जीवन पर आधारित प्राइमर उस स्त्री को कुछ नहीं सिखाता जिसे भूमि का अभिलेख और दवा का लेबल चाहिए।</p></div>
+      <div class="card card--brown rv rv-d4"><div class="label">समस्या 5</div><h3>स्त्रियों का समय-अभाव</h3><p>पानी, ईंधन, बालक और देखभाल का काम कुछ ही स्त्रियों को कुछ ही मौसमों में एक शाम खाली छोड़ता है।</p></div>
+    </div>
+    <div class="callout rv">
+      <div class="callout__t">सन्तुलित वाक्य</div>
+      <p>"भारत में प्रौढ़ शिक्षा ने साक्षरता 1951 के 18 प्रतिशत से 2011 में 74 प्रतिशत तक पहुँचाई — यह वास्तविक उपलब्धि है — पर पुनः-निरक्षरता की निरन्तरता, सतत शिक्षा की कमी तथा अब भी लगभग सवा दो करोड़ से अधिक निरक्षर प्रौढ़ दिखाते हैं कि अभियान साक्षरता बनाते हैं, उसे टिकाते नहीं।"</p>
+    </div>
+  </section>
+
+  <section id="exam">
+    <div class="section-head rv">
+      <div class="story__head">परीक्षा किट</div>
+      <h2>परीक्षा-कक्ष में छह चीज़ें</h2>
+    </div>
+    <div class="grid">
+      <div class="card card--indigo rv"><div class="label">परिभाषा</div><h3>विद्यालयी आयु से आगे की संगठित शिक्षा</h3><p>साक्षरता, सतत शिक्षा, कौशल, नागरिकता।</p></div>
+      <div class="card card--lamp rv rv-d1"><div class="label">तिथियाँ</div><h3>1978 · 1988 · 1989 · 2009</h3><p>एनएईपी, एनएलएम, एरणाकुलम, साक्षर भारत।</p></div>
+      <div class="card card--brown rv rv-d2"><div class="label">नवीनतम</div><h3>उल्लास, 2022</h3><p>सबके लिए आजीवन अधिगम।</p></div>
+      <div class="card card--teal rv rv-d3"><div class="label">शब्द</div><h3>एण्ड्रागोजी</h3><p>प्रौढ़ों का शिक्षण, बालकों का नहीं।</p></div>
+      <div class="card card--indigo rv rv-d4"><div class="label">तीन भाग</div><h3>साक्षरता · कार्यकुशलता · जागरूकता</h3><p>एनएईपी का सूत्र, आज भी प्रयुक्त।</p></div>
+      <div class="card card--lamp rv rv-d4"><div class="label">ढाँचा</div><h3>परिभाषा → 5 बिन्दु → उदाहरण → निष्कर्ष</h3><p>परिभाषा, शीर्षकित बिन्दु, एक ठोस उदाहरण, एक पंक्ति का निष्कर्ष।</p></div>
+    </div>
+
+    <div class="tl rv" style="margin-top:26px">
+      <div class="tl__item"><span class="tl__when">1938–1949</span><h3>विचार</h3><p>प्रौढ़ शिक्षा समिति 1938; भारतीय प्रौढ़ शिक्षा संघ 1939; राधाकृष्णन आयोग इसे सम्मिलित करता है।</p></div>
+      <div class="tl__item"><span class="tl__when">1978–1989</span><h3>अभियान</h3><p>एनएईपी 1978; एनएलएम 1988; एरणाकुलम 1989 — सम्पूर्ण साक्षरता अभियान का प्रतिरूप।</p></div>
+      <div class="tl__item"><span class="tl__when">2009–2020</span><h3>लक्षित साक्षरता</h3><p>साक्षर भारत 2009; पढ़ना लिखना अभियान 2020।</p></div>
+      <div class="tl__item"><span class="tl__when">2022 से</span><h3>आजीवन अधिगम</h3><p>उल्लास, तथा एनईपी 2020 के आजीवन अधिगम ढाँचे में प्रौढ़ शिक्षा।</p></div>
+    </div>
+  </section>
+
+  <section id="quiz">
+    <div class="section-head rv">
+      <div class="story__head">स्व-परीक्षण</div>
+      <h2>दस प्रश्न, दस उत्तर</h2>
+      <p>पहले स्वयं उत्तर दें, फिर खोलकर जाँचें। आठ या अधिक — अध्याय आपका।</p>
+    </div>
+    <div class="quiz rv">
+      <details><summary>प्रौढ़ शिक्षा को परिभाषित कीजिए।</summary><div class="ans">विद्यालयी आयु से अधिक के लोगों हेतु संगठित एवं सोद्देश्य शिक्षा — साक्षरता, सतत शिक्षा, व्यावसायिक कौशल तथा नागरिकता शिक्षा — जिससे अधिगम जीवन भर चलता रहे।</div></details>
+      <details><summary>एण्ड्रागोजी क्या है और पेडागोजी से कैसे भिन्न है?</summary><div class="ans">एण्ड्रागोजी प्रौढ़ों को पढ़ाने की कला एवं विज्ञान है, जबकि पेडागोजी बालकों का शिक्षण है। प्रौढ़ स्व-निर्देशित होते हैं, अनुभव लाते हैं, समस्या केन्द्रित सीखते हैं और तात्कालिक प्रासंगिकता चाहते हैं; बालकों को अधिक संरचना एवं निर्देश चाहिए।</div></details>
+      <details><summary>एनएईपी, 1978 के तीन घटक बताइए।</summary><div class="ans">साक्षरता, कार्यकुशलता और जागरूकता — यही सूत्र आगे के कार्यक्रमों ने भी अपनाया।</div></details>
+      <details><summary>राष्ट्रीय साक्षरता मिशन कब आरम्भ हुआ?</summary><div class="ans">1988 में, लगभग आठ करोड़ प्रौढ़ों को साक्षर बनाने के लक्ष्य के साथ।</div></details>
+      <details><summary>भारत का पहला पूर्ण साक्षर ज़िला कौन था और कैसे?</summary><div class="ans">केरल का एरणाकुलम, 1989 में, सम्पूर्ण साक्षरता अभियान के माध्यम से — जन-आधारित, स्वयंसेवक-संचालित, समयबद्ध अभियान, सांस्कृतिक कार्यक्रमों तथा घर-घर सर्वेक्षण के साथ।</div></details>
+      <details><summary>साक्षर भारत में नया क्या था?</summary><div class="ans">2009 में आरम्भ, इसने केन्द्र सामान्य वयस्कों से हटाकर स्त्रियों, अनुसूचित जाति, जनजाति तथा अल्पसंख्यकों पर, 15+ आयु वर्ग में, स्थानान्तरित किया।</div></details>
+      <details><summary>उल्लास क्या है?</summary><div class="ans">2022 का सबके लिए आजीवन अधिगम कार्यक्रम, जो डिजिटल ऐप तथा स्वयंसेवक शिक्षकों के माध्यम से उन प्रौढ़ों तक पहुँचता है जो विद्यालयी शिक्षा से चूक गए।</div></details>
+      <details><summary>प्रौढ़ साक्षरता कक्षाएँ क्यों छोड़ देते हैं?</summary><div class="ans">काम एवं फसल के मौसम, घरेलू उत्तरदायित्व, कक्षा की दूरी एवं समय, अप्रासंगिक प्राइमर तथा अनुवर्तन के अभाव के कारण — और इसलिए भी कि अवैतनिक स्वयंसेवक पाठ्यक्रम के बीच में पढ़ाना बन्द कर देते हैं।</div></details>
+      <details><summary>पुनः-निरक्षरता से क्या तात्पर्य है?</summary><div class="ans">पाठ्यक्रम समाप्त होने के बाद पठन-लेखन कौशल का फीका पड़ जाना, क्योंकि उसका अभ्यास कभी नहीं होता — इसीलिए साक्षरोत्तर एवं सतत शिक्षा कार्यक्रम आवश्यक हैं।</div></details>
+      <details><summary>भारत में प्रौढ़ शिक्षा की दो उपलब्धियाँ और दो सीमाएँ बताइए।</summary><div class="ans">उपलब्धियाँ: साक्षरता 1951 के 18.33 प्रतिशत से 2011 में 74.04 प्रतिशत हुई, तथा जन-अभियानों ने दिखाया कि साक्षरता कम लागत पर शीघ्र बनाई जा सकती है। सीमाएँ: सतत शिक्षा के अभाव में पुनः-निरक्षरता सामान्य है, और अब भी बहुत बड़ी संख्या में प्रौढ़ निरक्षर हैं।</div></details>
+    </div>
+  </section>
+
+  <footer>
+    <p><strong>कक्षा 12 शिक्षाशास्त्र · अध्याय 16 — प्रौढ़ शिक्षा।</strong> एनिमेटेड अध्ययन नोट्स।</p>
+    <p>इस अध्याय की हल की हुई प्रश्न-पुस्तिका का साथी दस्तावेज़। यहाँ का प्रत्येक तथ्य उस PDF में अंग्रेज़ी अनुवाद सहित भी उपलब्ध है।</p>
+  </footer>
+</div>
+
+<script>
+const prog = document.getElementById('prog');
+addEventListener('scroll', () => {
+  const h = document.documentElement;
+  prog.style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%';
+}, {passive:true});
+
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  });
+}, {threshold: 0.12, rootMargin: '0px 0px -8% 0px'});
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+</script>
+</body>
+</html>

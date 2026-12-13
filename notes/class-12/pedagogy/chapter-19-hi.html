@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>अध्याय 19 — प्रेरणा · एनिमेटेड नोट्स</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:ital@0;1&family=Mukta:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --font-display:'Tiro Devanagari Hindi',Georgia,serif;
+  --font-body:'Mukta','Noto Sans Devanagari',system-ui,sans-serif;
+  --font-mono:'IBM Plex Mono','SF Mono',monospace;
+
+  --bg:#f7f6f1;
+  --surface:#fffefb;
+  --surface-2:#eeeee4;
+  --ink:#232a2e;
+  --ink-soft:#4e5a60;
+  --ink-dim:#8a949a;
+  --line:rgba(35,42,46,.13);
+  --line-strong:rgba(35,42,46,.24);
+
+  --rust:#b04a2e;
+  --rust-soft:rgba(176,74,46,.11);
+  --sky:#2f6b8a;
+  --sky-soft:rgba(47,107,138,.10);
+  --mustard:#a8821a;
+  --mustard-soft:rgba(168,130,26,.13);
+  --moss:#4a6b3f;
+  --moss-soft:rgba(74,107,63,.10);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#11161a;--surface:#181f23;--surface-2:#1e262b;
+    --ink:#e9eef1;--ink-soft:#aab8bf;--ink-dim:#7c8a91;
+    --line:rgba(233,238,241,.12);--line-strong:rgba(233,238,241,.22);
+    --rust:#e89b7e;--rust-soft:rgba(232,155,126,.14);
+    --sky:#8fbcd4;--sky-soft:rgba(143,188,212,.14);
+    --mustard:#e0bb5e;--mustard-soft:rgba(224,187,94,.14);
+    --moss:#a8c48f;--moss-soft:rgba(168,196,143,.14);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--font-body);background:var(--bg);color:var(--ink);font-size:17px;line-height:1.85;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background-image:radial-gradient(circle at 50% -12%, var(--rust-soft), transparent 58%)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px;position:relative;z-index:1}
+
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--rust),var(--mustard));z-index:60;transition:width .1s linear}
+
+.chips{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%, transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);margin-bottom:6px}
+.chips__in{display:flex;gap:8px;overflow-x:auto;padding:10px 22px;max-width:1080px;margin:0 auto;scrollbar-width:none}
+.chips__in::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;font-family:var(--font-body);font-weight:500;font-size:13px;color:var(--ink-soft);text-decoration:none;border:1px solid var(--line-strong);border-radius:999px;padding:5px 14px;transition:.2s;white-space:nowrap}
+.chip:hover{color:var(--rust);border-color:var(--rust);background:var(--rust-soft)}
+
+.hero{padding:56px 0 8px}
+.kicker{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--rust);margin-bottom:16px}
+h1{font-family:var(--font-display);font-weight:400;font-size:clamp(34px,5.6vw,56px);line-height:1.26;margin:0 0 18px}
+h1 em{font-style:italic;color:var(--rust)}
+.lede{font-size:clamp(17px,1.6vw,19.5px);color:var(--ink-soft);max-width:62ch;margin:0 0 8px}
+.hero__meta{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 4px}
+.pill{font-family:var(--font-body);font-size:12.5px;font-weight:500;border-radius:6px;padding:4px 11px;background:var(--sky-soft);color:var(--sky)}
+
+.scene{margin:26px 0 8px;border:1px solid var(--line-strong);border-radius:16px;overflow:hidden;background:linear-gradient(180deg,#fdf0e4 0%,#f6efe2 55%,#eef0e4 100%);position:relative;box-shadow:0 18px 40px -28px rgba(35,42,46,.5)}
+@media (prefers-color-scheme: dark){.scene{background:linear-gradient(180deg,#241c17 0%,#211d18 55%,#1c231a 100%)}}
+.scene svg{display:block;width:100%;height:auto}
+.scene__cap{position:absolute;left:16px;bottom:12px;font-family:var(--font-body);font-size:12px;color:var(--ink-dim);background:color-mix(in srgb,var(--bg) 70%,transparent);padding:3px 10px;border-radius:5px}
+
+.story{padding:46px 0 10px}
+.story__head{font-family:var(--font-body);font-weight:600;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--mustard);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.story__head::before{content:'';width:8px;height:8px;border-radius:50%;background:currentColor}
+h2{font-family:var(--font-display);font-weight:400;font-size:clamp(25px,3.4vw,36px);line-height:1.3;margin:0 0 10px}
+h3{font-family:var(--font-display);font-weight:400;font-size:21px;margin:0 0 4px;line-height:1.42}
+
+.scene-card{display:grid;grid-template-columns:64px 1fr;gap:18px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:14px 0;position:relative;box-shadow:0 1px 2px rgba(35,42,46,.05)}
+.scene-card__num{font-family:var(--font-mono);font-size:12px;font-weight:600;color:var(--rust);border:1px solid var(--line-strong);border-radius:10px;height:52px;display:flex;align-items:center;justify-content:center;background:var(--rust-soft)}
+.scene-card p{margin:6px 0 0;color:var(--ink-soft);font-size:16px}
+.scene-card p:first-of-type{margin-top:0}
+.scene-card .term{color:var(--rust);font-weight:600}
+@media (max-width:640px){.scene-card{grid-template-columns:1fr;gap:10px}.scene-card__num{width:52px}}
+
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(258px,1fr))}
+.grid>*{min-width:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px;transition:transform .25s ease,box-shadow .25s ease}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 26px -18px rgba(35,42,46,.5)}
+.card--rust{border-left:3px solid var(--rust)}
+.card--sky{border-left:3px solid var(--sky)}
+.card--mustard{border-left:3px solid var(--mustard)}
+.card--moss{border-left:3px solid var(--moss)}
+.label{font-family:var(--font-body);font-weight:600;font-size:11.5px;letter-spacing:.1em;color:var(--ink-dim);display:flex;align-items:center;gap:7px;margin-bottom:6px}
+.label::before{content:'';width:7px;height:7px;border-radius:50%;background:currentColor}
+.card--rust .label{color:var(--rust)}
+.card--sky .label{color:var(--sky)}
+.card--mustard .label{color:var(--mustard)}
+.card--moss .label{color:var(--moss)}
+.card ul{margin:8px 0 0;padding-left:1.2em}
+.card li{margin:4px 0;color:var(--ink-soft);font-size:15.5px}
+.card li::marker{color:var(--ink-dim)}
+
+section{padding:44px 0}
+.section-head{margin-bottom:22px}
+.section-head p{color:var(--ink-soft);max-width:62ch;margin:8px 0 0}
+
+.table-wrap{border:1px solid var(--line-strong);border-radius:14px;overflow:hidden;background:var(--surface)}
+.table-scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+thead{position:sticky;top:0;z-index:2}
+th{background:var(--surface-2);font-family:var(--font-body);font-weight:600;font-size:12px;color:var(--ink-dim);text-align:left;padding:12px 16px;border-bottom:2px solid var(--line-strong);white-space:nowrap}
+td{padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink-soft)}
+tbody tr:nth-child(even){background:var(--sky-soft)}
+tbody tr:hover{background:var(--rust-soft)}
+tbody tr:last-child td{border-bottom:none}
+td strong{color:var(--ink);font-weight:600}
+
+.tl{position:relative;padding-left:26px;margin-top:8px}
+.tl::before{content:'';position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:linear-gradient(180deg,var(--rust),var(--mustard),var(--moss))}
+.tl__item{position:relative;padding:0 0 20px 8px}
+.tl__item::before{content:'';position:absolute;left:-24px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2.5px solid var(--rust)}
+.tl__item:nth-child(2)::before{border-color:var(--mustard)}
+.tl__item:nth-child(3)::before{border-color:var(--moss)}
+.tl__item:nth-child(4)::before{border-color:var(--sky)}
+.tl__when{font-family:var(--font-body);font-weight:600;font-size:12px;color:var(--ink-dim);display:block;margin-bottom:2px}
+
+.pullquote{margin:34px 0;padding:6px 0 6px 22px;border-left:3px solid var(--rust)}
+.pullquote p{font-family:var(--font-display);font-size:clamp(18px,2vw,22px);line-height:1.7;margin:0;color:var(--ink)}
+.pullquote cite{display:block;margin-top:8px;font-family:var(--font-body);font-size:13px;color:var(--ink-dim);font-style:normal}
+
+.callout{padding:16px 20px;border-radius:12px;border-left:4px solid var(--mustard);background:var(--mustard-soft);margin:22px 0}
+.callout__t{font-weight:700;color:var(--mustard);margin-bottom:6px;font-size:13px;letter-spacing:.06em}
+.callout p{margin:0;color:var(--ink-soft);font-size:15.5px}
+
+.quiz{background:var(--surface);border:1px solid var(--line-strong);border-radius:14px;overflow:hidden}
+.quiz details{border-bottom:1px solid var(--line)}
+.quiz details:last-child{border-bottom:none}
+.quiz summary{cursor:pointer;list-style:none;padding:14px 20px;display:flex;gap:12px;align-items:flex-start;font-weight:500;transition:background .15s;font-size:16px}
+.quiz summary::-webkit-details-marker{display:none}
+.quiz summary:hover{background:var(--surface-2)}
+.quiz summary::before{content:'?';font-family:var(--font-mono);font-size:12px;color:var(--rust);border:1px solid var(--rust);border-radius:50%;width:22px;height:22px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;margin-top:4px}
+.quiz details[open] summary::before{content:'✓';background:var(--rust);color:#fff;border-color:var(--rust)}
+.quiz .ans{padding:0 20px 16px 54px;color:var(--ink-soft);font-size:15.5px}
+
+footer{padding:50px 0 70px;border-top:1px solid var(--line);margin-top:30px;color:var(--ink-dim);font-size:14.5px}
+footer p{margin:6px 0}
+
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.2,.7,.3,1),transform .7s cubic-bezier(.2,.7,.3,1)}
+.rv.in{opacity:1;transform:none}
+.rv-d1{transition-delay:.07s}.rv-d2{transition-delay:.14s}.rv-d3{transition-delay:.21s}.rv-d4{transition-delay:.28s}
+
+@keyframes rise{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+@keyframes climb{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes glow{0%,100%{opacity:.45;transform:scale(1)}50%{opacity:1;transform:scale(1.12)}}
+@keyframes fly{0%{transform:translate(0,0)}50%{transform:translate(14px,-7px)}100%{transform:translate(0,0)}}
+@keyframes step{0%,100%{opacity:.5}50%{opacity:1}}
+.sun{transform-origin:center;animation:rise 1.6s cubic-bezier(.2,.7,.3,1) both}
+.climber{animation:climb 3.4s ease-in-out infinite;transform-origin:center}
+.star{animation:glow 2.8s ease-in-out infinite;transform-origin:center}
+.star2{animation:glow 2.8s ease-in-out infinite .7s;transform-origin:center}
+.star3{animation:glow 2.8s ease-in-out infinite 1.4s;transform-origin:center}
+.bird{animation:fly 7s ease-in-out infinite}
+.stair{animation:step 3.4s ease-in-out infinite}
+.bldg{animation:rise 1.2s .25s cubic-bezier(.2,.7,.3,1) both}
+.ground{animation:rise 1.4s .1s cubic-bezier(.2,.7,.3,1) both}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .rv{opacity:1;transform:none}
+}
+@media (max-width:768px){section{padding:32px 0}.hero{padding:34px 0 4px}body{font-size:16.5px}}
+</style>
+</head>
+<body>
+<div class="progress" id="prog"></div>
+
+<nav class="chips">
+  <div class="chips__in">
+    <a class="chip" href="#story">कहानी</a>
+    <a class="chip" href="#meaning">अर्थ</a>
+    <a class="chip" href="#maslow">मास्लो</a>
+    <a class="chip" href="#types">प्रकार</a>
+    <a class="chip" href="#techniques">तकनीकें</a>
+    <a class="chip" href="#demotivation">हतोत्साहन</a>
+    <a class="chip" href="#exam">परीक्षा किट</a>
+    <a class="chip" href="#quiz">स्व-परीक्षण</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <header class="hero">
+    <div class="kicker">कक्षा 12 शिक्षाशास्त्र · अध्याय 19</div>
+    <h1>प्रेरणा<br><em>— एक दिन, पाँच कारण</em></h1>
+    <p class="lede">वह छठी कक्षा की सबसे अच्छी छात्रा थी। नौवीं में उसने उत्तर देना बन्द कर दिया। शिक्षक ने आलस्य समझा। वह आठ बजे भूख थी, दस बजे भय, दोपहर में अकेलापन, और दो बजे एक वाक्य।</p>
+    <div class="hero__meta">
+      <span class="pill">मास्लो</span>
+      <span class="pill">मैक्लेलैंड</span>
+      <span class="pill">यर्क्स–डॉडसन</span>
+    </div>
+
+    <div class="scene">
+      <svg viewBox="0 0 900 320" role="img" aria-label="पाँच सीढ़ियाँ, चढ़ता हुआ बालक और ऊपर चमकता तारा">
+        <defs>
+          <linearGradient id="sky19" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#fdf1e6"/><stop offset="100%" stop-color="#f4f2e6"/>
+          </linearGradient>
+          <radialGradient id="starG" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#f8e3ae" stop-opacity=".95"/>
+            <stop offset="60%" stop-color="#eecd86" stop-opacity=".35"/>
+            <stop offset="100%" stop-color="#eecd86" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+
+        <rect width="900" height="320" fill="url(#sky19)"/>
+
+        <circle class="sun" cx="130" cy="66" r="28" fill="#f6d9a8"/>
+
+        <g class="bird" opacity=".45">
+          <path d="M760 60 q9 -7 18 0" fill="none" stroke="#9a8a70" stroke-width="2" stroke-linecap="round"/>
+          <path d="M788 52 q8 -6 16 0" fill="none" stroke="#9a8a70" stroke-width="2" stroke-linecap="round"/>
+        </g>
+
+        <g class="bldg" style="animation-delay:.6s">
+          <circle class="star" cx="740" cy="74" r="46" fill="url(#starG)"/>
+          <path class="star2" d="M740 56 l6 14 l15 1 l-11 10 l4 15 l-14 -8 l-14 8 l4 -15 l-11 -10 l15 -1 z" fill="#e8b64a"/>
+        </g>
+
+        <g class="bldg">
+          <rect x="120" y="240" width="110" height="40" fill="#d8c9a8"/>
+          <rect x="230" y="206" width="110" height="74" fill="#cbb99a"/>
+          <rect x="340" y="172" width="110" height="108" fill="#bda98a"/>
+          <rect x="450" y="138" width="110" height="142" fill="#ae9a7c"/>
+          <rect x="560" y="104" width="110" height="176" fill="#9e8a6e"/>
+        </g>
+
+        <g font-family="'IBM Plex Mono',monospace" font-size="10" fill="#5c5245" opacity=".85">
+          <text x="140" y="234">1</text>
+          <text x="250" y="200">2</text>
+          <text x="360" y="166">3</text>
+          <text x="470" y="132">4</text>
+          <text x="580" y="98">5</text>
+        </g>
+
+        <g class="climber" style="transform-origin:400px 200px">
+          <circle cx="400" cy="140" r="10" fill="#7a5236"/>
+          <path d="M400 150 L400 178 L390 204 M400 178 L412 200" stroke="#b04a2e" stroke-width="5" stroke-linecap="round" fill="none"/>
+          <path d="M400 156 l-14 12 M400 156 l14 12" stroke="#b04a2e" stroke-width="4" stroke-linecap="round"/>
+        </g>
+
+        <g class="stair">
+          <circle cx="700" cy="96" r="3" fill="#e8b64a"/>
+          <circle cx="716" cy="110" r="2.4" fill="#e8b64a"/>
+          <circle cx="686" cy="112" r="2" fill="#e8b64a"/>
+        </g>
+
+        <rect x="0" y="280" width="900" height="40" fill="#e6ddc9"/>
+      </svg>
+      <span class="scene__cap">पाँच सीढ़ियाँ — और कोई एक भी छोड़ नहीं सकता</span>
+    </div>
+  </header>
+
+  <section id="story">
+    <div class="section-head rv">
+      <div class="story__head">कहानी</div>
+      <h2>एक विद्यालय-दिवस के छह दृश्य</h2>
+      <p>मास्लो का पदानुक्रम कोई चित्र नहीं। वह एक समय-सारिणी है।</p>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">01</div>
+      <div>
+        <h3>प्रातः 8 — उसने कुछ नहीं खाया</h3>
+        <p>अंजलि दो किलोमीटर पैदल चलकर विद्यालय पहुँचती है। नाश्ता नहीं हुआ; घर का भोजन पिछली रात ही समाप्त हो गया था। दूसरे पीरियड तक वह भिन्नों के बारे में नहीं सोच रही। वह भोजन के बारे में सोच रही है।</p>
+        <p><strong>क्यों महत्वपूर्ण:</strong> <span class="term">मास्लो के पदानुक्रम</span> का सबसे निचला स्तर — शारीरिक आवश्यकताएँ — इस कक्षा में सिद्धांत नहीं; वह कारण है जिससे पाठ विफल होता है।</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">02</div>
+      <div>
+        <h3>प्रातः 10 — वह गलियारा</h3>
+        <p>वह उस गलियारे से बचती है जहाँ तीन बड़ी लड़कियाँ खड़ी रहती हैं। वह शौचालय के लिए लम्बा रास्ता लेती है और पाठ के अन्तिम दस मिनट खो देती है। वह विद्रोह नहीं कर रही; वह अपनी रक्षा कर रही है।</p>
+        <p><strong>क्यों महत्वपूर्ण:</strong> दूसरा स्तर — <span class="term">सुरक्षा</span> — मानसिक सुरक्षा भी सम्मिलित करता है। जो बालक डरा है वह ध्यान नहीं दे सकता।</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">03</div>
+      <div>
+        <h3>दोपहर — कोई उसे नहीं चुनता</h3>
+        <p>समूह-कार्य। टीमें चुनी जाती हैं और वह अन्त में बचती है, फिर उस समूह में डाल दी जाती है जो उसे नहीं चाहता। शेष पीरियड में वह कुछ नहीं कहती।</p>
+        <p><strong>क्यों महत्वपूर्ण:</strong> तीसरा स्तर — <span class="term">अपनापन</span> — टीम चुनने के तीस सेकण्ड में बनता अथवा टूटता है।</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">04</div>
+      <div>
+        <h3>दोपहर 2 — एक वाक्य</h3>
+        <p>थका शिक्षक पूरी कक्षा के सामने कहता है: "तुम यह विषय कभी नहीं सँभाल पाओगी।" चार सेकण्ड लगे। उसने पूरे वर्ष हाथ उठाना बन्द कर दिया।</p>
+        <p><strong>क्यों महत्वपूर्ण:</strong> चौथा स्तर — <span class="term">आत्म-सम्मान</span> — हानि पहुँचाना सबसे सस्ता और सुधारना सबसे महँगा है।</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">05</div>
+      <div>
+        <h3>दोपहर 3 — कविता</h3>
+        <p>अपनी कॉपी के पिछले पन्ने पर, खाली पीरियड में, वह एक कविता लिखती है जो किसी ने नहीं माँगी। वह अच्छी है। किसी ने नहीं देखी। यह पाँचवाँ स्तर है: <span class="term">आत्म-सिद्धि</span> — वह बनने की आवश्यकता जो वह बन सकती है।</p>
+        <p><strong>क्यों महत्वपूर्ण:</strong> सर्वोच्च स्तर उस बालक में भी प्रकट होता है जिसके निचले स्तर अपूर्ण हैं — इसीलिए यह प्रतिरूप वर्णन है, नियम नहीं।</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">06</div>
+      <div>
+        <h3>शिक्षक का बोध</h3>
+        <p>दो वर्ष बाद एक दूसरा शिक्षक एक प्रश्न पूछता है — "क्या तुमने खाया है?" — और खाली पीरियड के अन्तिम दस मिनट उसे लिखने देता है। अंक एक सप्ताह में नहीं बदलते, पर तीन में उसका हाथ फिर उठने लगता है।</p>
+        <p><strong>क्यों महत्वपूर्ण:</strong> प्रेरणा कोई भाषण नहीं। वह उस बाधा को हटाना है जो आवश्यकता के सामने खड़ी है।</p>
+      </div>
+    </div>
+
+    <div class="pullquote rv">
+      <p>“प्रेरणा वह शक्ति है जो व्यवहार को जगाती, दिशा देती और लक्ष्य की ओर बनाए रखती है — लैटिन <em>मोवेरे</em> से, जिसका अर्थ है गति देना।”</p>
+      <cite>किसी भी उत्तर की शुरुआत में लिखने योग्य परिभाषा</cite>
+    </div>
+  </section>
+
+  <section id="meaning">
+    <div class="section-head rv">
+      <div class="story__head">अवधारणा 1</div>
+      <h2>अर्थ, विशेषताएँ एवं कार्य</h2>
+      <p>तीन कार्य, और अभिप्रेरक तथा प्रोत्साहक का अन्तर।</p>
+    </div>
+    <div class="grid">
+      <div class="card card--rust rv">
+        <div class="label">परिभाषा</div>
+        <h3>यह क्या है</h3>
+        <p>वह शक्ति जो व्यवहार को जगाती, दिशा देती तथा लक्ष्य की ओर बनाए रखती है। शब्द लैटिन <em>मोवेरे</em> से आया है, जिसका अर्थ है गति देना।</p>
+      </div>
+      <div class="card card--sky rv rv-d1">
+        <div class="label">तीन कार्य</div>
+        <h3>यह क्या करती है</h3>
+        <ul>
+          <li><strong>जगाती</strong> — व्यवहार आरम्भ करती है</li>
+          <li><strong>दिशा देती</strong> — लक्ष्य की ओर मोड़ती है</li>
+          <li><strong>बनाए रखती</strong> — चलाती रहती है</li>
+        </ul>
+      </div>
+      <div class="card card--moss rv rv-d2">
+        <div class="label">विशेषताएँ</div>
+        <h3>यह कैसी दिखती है</h3>
+        <ul>
+          <li>लक्ष्य-निर्देशित</li>
+          <li>गतिशील — उठती और गिरती है</li>
+          <li>चक्रीय — आवश्यकता, प्रणोद, प्रतिक्रिया, लक्ष्य, नई आवश्यकता</li>
+          <li>व्यक्ति-दर-व्यक्ति भिन्न</li>
+          <li>सचेत अथवा अचेतन हो सकती है</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout rv">
+      <div class="callout__t">दो शब्द जिन पर परीक्षा होती है</div>
+      <p><strong>अभिप्रेरक</strong> वह आन्तरिक दशा है जो व्यवहार चलाती है; <strong>प्रोत्साहक</strong> वह बाह्य वस्तु है जो उसे खींचती है। अभिप्रेरक भीतर है; प्रोत्साहक बाहर — और अच्छी कक्षा दोनों देती है।</p>
+    </div>
+  </section>
+
+  <section id="maslow">
+    <div class="section-head rv">
+      <div class="story__head">अवधारणा 2</div>
+      <h2>मास्लो का आवश्यकता पदानुक्रम</h2>
+      <p>पाँच स्तर, क्रम में, नीचे से ऊपर। यही चित्र हर उत्तर में चाहिए।</p>
+    </div>
+    <div class="table-wrap rv">
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>स्तर</th><th>आवश्यकता</th><th>कक्षा में</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td><strong>शारीरिक</strong></td><td>भोजन, जल, नींद, स्वच्छ शौचालय, विश्राम — मध्याह्न भोजन, पेयजल</td></tr>
+            <tr><td>2</td><td><strong>सुरक्षा</strong></td><td>कोई धमकाना या शारीरिक दण्ड नहीं; नियमित दिनचर्या; सुरक्षित यात्रा</td></tr>
+            <tr><td>3</td><td><strong>प्रेम एवं अपनापन</strong></td><td>मित्रता, चुना जाना, वह शिक्षक जो नाम जानता है</td></tr>
+            <tr><td>4</td><td><strong>आत्म-सम्मान</strong></td><td>मान्यता, प्रशंसा, उपयुक्त कठिनाई पर सफलता, उत्तरदायित्व</td></tr>
+            <tr><td>5</td><td><strong>आत्म-सिद्धि</strong></td><td>सृजनात्मक कार्य, चुनाव, स्वतन्त्र परियोजनाएँ, वह बनना जो वह बन सकता है</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="callout rv">
+      <div class="callout__t">दो भाग</div>
+      <p>स्तर 1–4 <strong>अभाव-आवश्यकताएँ</strong> हैं (पूरी होने पर समाप्त हो जाती हैं); स्तर 5 <strong>विकास-आवश्यकता</strong> है (समाप्त नहीं होती)। यही अन्तर तथा शब्द <em>प्रधानता</em> — निचली आवश्यकता पूरी होने तक प्रभावी रहती है — उच्च अंक दिलाते हैं।</p>
+    </div>
+  </section>
+
+  <section id="types">
+    <div class="section-head rv">
+      <div class="story__head">अवधारणा 3</div>
+      <h2>प्रेरणा के प्रकार</h2>
+      <p>चार जोड़े। पहला जोड़ा हर उत्तर में अनिवार्य है।</p>
+    </div>
+    <div class="grid">
+      <div class="card card--rust rv"><div class="label">जोड़ा 1</div><h3>आन्तरिक बनाम बाह्य</h3><p><strong>आन्तरिक</strong> — कार्य स्वयं पुरस्कार है (जिज्ञासा, निपुणता)। <strong>बाह्य</strong> — अंक, पुरस्कार, प्रशंसा अथवा भय के लिए। आन्तरिक टिकती है; बाह्य पुरस्कार रुकते ही रुक जाती है।</p></div>
+      <div class="card card--sky rv rv-d1"><div class="label">जोड़ा 2</div><h3>प्राथमिक बनाम द्वितीयक</h3><p><strong>प्राथमिक</strong> — जन्मजात: भूख, प्यास, नींद। <strong>द्वितीयक</strong> — अर्जित: उपलब्धि, संबद्धता, शक्ति, स्वीकृति।</p></div>
+      <div class="card card--mustard rv rv-d2"><div class="label">जोड़ा 3</div><h3>धनात्मक बनाम ऋणात्मक</h3><p><strong>धनात्मक</strong> — पुरस्कार की ओर बढ़ना। <strong>ऋणात्मक</strong> — दण्ड से बचना। ऋणात्मक शीघ्र काम करती है और विषय को हानि पहुँचाती है।</p></div>
+      <div class="card card--moss rv rv-d3"><div class="label">जोड़ा 4</div><h3>व्यक्तिगत बनाम समूह</h3><p>कुछ बालक अपने लिए काम करते हैं, कुछ टीम के लिए। समूह-प्रेरणा में व्यक्तिगत जवाबदेही चाहिए, अन्यथा कुछ बालक मुफ्त में लाभ लेते हैं।</p></div>
+    </div>
+    <div class="callout rv">
+      <div class="callout__t">अति-औचित्य प्रभाव</div>
+      <p>जो काम बालक पहले से आनन्द से करता है, उसके लिए भुगतान करने पर <strong>आन्तरिक प्रेरणा घट सकती है</strong>: पुरस्कार ही कारण बन जाता है, और वह रुकते ही पढ़ना भी रुक जाता है। पुरस्कार परिश्रम पर और उन कार्यों पर दें जो स्वयं रोचक नहीं हैं।</p>
+    </div>
+  </section>
+
+  <section id="techniques">
+    <div class="section-head rv">
+      <div class="story__head">अवधारणा 4</div>
+      <h2>सिद्धांत एवं कक्षा की तकनीकें</h2>
+      <p>तीन और सिद्धांत, फिर वह जो शिक्षक सोमवार को वास्तव में करता है।</p>
+    </div>
+    <div class="grid">
+      <div class="card card--sky rv"><div class="label">मैक्लेलैंड</div><h3>उपलब्धि प्रेरणा</h3><p>उपलब्धि (nAch), संबद्धता तथा शक्ति की आवश्यकता। उच्च-nAch विद्यार्थी <strong>मध्यम कठिनाई</strong> के कार्य चुनते हैं, पृष्ठपोषण चाहते हैं और व्यक्तिगत उत्तरदायित्व लेते हैं। मापन TAT से।</p></div>
+      <div class="card card--mustard rv rv-d1"><div class="label">यर्क्स–डॉडसन</div><h3>उलटा U</h3><p>प्रदर्शन उद्दीपन के साथ एक अनुकूलतम बिन्दु तक बढ़ता है, फिर गिरता है। बहुत कम चिन्ता में बालक काम नहीं करता; बहुत अधिक में कर ही नहीं पाता। सरल कार्य अधिक उद्दीपन सहते हैं, जटिल कम।</p></div>
+      <div class="card card--moss rv rv-d2"><div class="label">बान्डुरा</div><h3>स्व-प्रभावकारिता</h3><p>"मैं यह कर सकता हूँ" की धारणा। यह निपुणता-अनुभव, आदर्श, प्रोत्साहन तथा चिन्ता-प्रबंधन से बनती है — विफलता के बाद दृढ़ता का सर्वोत्तम पूर्वसूचक।</p></div>
+    </div>
+    <div class="table-wrap rv" style="margin-top:16px">
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>तकनीक</th><th>क्यों काम करती है</th></tr></thead>
+          <tbody>
+            <tr><td><strong>विशिष्ट प्रशंसा</strong></td><td>व्यवहार का नाम लेती है, इसलिए दोहराया जा सकता है — "तुम्हारा चित्र स्पष्ट है" "अच्छा" से बेहतर</td></tr>
+            <tr><td><strong>उपयुक्त स्तर पर सफलता</strong></td><td>वर्तमान क्षमता से थोड़ा ऊपर का कार्य प्रभावकारिता बनाता है; बहुत आसान ऊबाता है, बहुत कठिन तोड़ता है</td></tr>
+            <tr><td><strong>स्पष्ट लक्ष्य एवं पृष्ठपोषण</strong></td><td>बालक अधिक मेहनत करते हैं जब उन्हें पता हो "पूरा" कैसा दिखता है</td></tr>
+            <tr><td><strong>चुनाव एवं प्रासंगिकता</strong></td><td>स्वायत्तता और वास्तविक जीवन से जुड़ाव आन्तरिक प्रेरणा बढ़ाते हैं</td></tr>
+            <tr><td><strong>सहयोगात्मक अधिगम</strong></td><td>अपनापन और साथी-शिक्षण एक साथ स्तर 3 और 4 पूरे करते हैं</td></tr>
+            <tr><td><strong>उत्साह का आदर्श</strong></td><td>बान्डुरा: बालक वही नकल करते हैं जो देखते हैं, जो सुनते हैं वह नहीं</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="demotivation">
+    <div class="section-head rv">
+      <div class="story__head">अवधारणा 5</div>
+      <h2>बालक प्रयास क्यों छोड़ देते हैं</h2>
+      <p>पाँच कारण — और ईमानदार मूल्यांकन।</p>
+    </div>
+    <div class="grid">
+      <div class="card card--rust rv"><div class="label">कारण 1</div><h3>बार-बार विफलता</h3><p>पर्याप्त विफलता के बाद बालक आत्म-सम्मान बचाने हेतु प्रयास छोड़ देता है — <span class="term">अर्जित असहायता</span>।</p></div>
+      <div class="card card--sky rv rv-d1"><div class="label">कारण 2</div><h3>निचली आवश्यकताएँ अपूर्ण</h3><p>भूख, भय, धमकाना, असुरक्षित यात्रा — मास्लो के पहले दो स्तर ऊपर के सब कुछ रोक देते हैं।</p></div>
+      <div class="card card--mustard rv rv-d2"><div class="label">कारण 3</div><h3>अपमान</h3><p>सार्वजनिक डाँट, भाई-बहन से तुलना, व्यंग्य — सब सीधे आत्म-सम्मान पर प्रहार करते हैं।</p></div>
+      <div class="card card--moss rv rv-d3"><div class="label">कारण 4</div><h3>अप्रासंगिकता</h3><p>जिस पाठ्यक्रम का बालक के जीवन से कोई दिखता सम्बन्ध न हो, वह निरर्थक लगता है — और निरर्थक काम नहीं होता।</p></div>
+      <div class="card card--rust rv rv-d4"><div class="label">कारण 5</div><h3>स्वायत्तता नहीं</h3><p>हर चुनाव किसी और का हो तो अधिकतम अनुपालन मिलता है, और सबसे बुरी स्थिति में वापसी।</p></div>
+    </div>
+    <div class="callout rv">
+      <div class="callout__t">सन्तुलित वाक्य</div>
+      <p>"प्रेरणा इंजेक्ट नहीं की जा सकती; केवल मुक्त की जा सकती है। शिक्षक का कार्य बालक को सीखने की इच्छा देना नहीं, बल्कि उन बाधाओं को हटाना है — भूख, भय, अपमान, अप्रासंगिकता — जो स्वाभाविक रूप से जिज्ञासु बालक को सीखने से रोक रही हैं।"</p>
+    </div>
+  </section>
+
+  <section id="exam">
+    <div class="section-head rv">
+      <div class="story__head">परीक्षा किट</div>
+      <h2>परीक्षा-कक्ष में छह चीज़ें</h2>
+    </div>
+    <div class="grid">
+      <div class="card card--rust rv"><div class="label">परिभाषा</div><h3>जगाना · दिशा · बनाए रखना</h3><p>तीन कार्य, एक पंक्ति में।</p></div>
+      <div class="card card--sky rv rv-d1"><div class="label">मास्लो</div><h3>शारीरिक → सुरक्षा → अपनापन → सम्मान → आत्म-सिद्धि</h3><p>नीचे से ऊपर, सदैव क्रम में।</p></div>
+      <div class="card card--mustard rv rv-d2"><div class="label">नाम</div><h3>मैक्लेलैंड · यर्क्स–डॉडसन · बान्डुरा</h3><p>nAch, उलटा U, स्व-प्रभावकारिता।</p></div>
+      <div class="card card--moss rv rv-d3"><div class="label">अन्तर</div><h3>आन्तरिक बनाम बाह्य</h3><p>किसी भी उत्तर का पहला जोड़ा।</p></div>
+      <div class="card card--rust rv rv-d4"><div class="label">जाल</div><h3>अति-औचित्य प्रभाव</h3><p>पुरस्कार रुचि मार सकते हैं।</p></div>
+      <div class="card card--sky rv rv-d4"><div class="label">ढाँचा</div><h3>परिभाषा → 5 बिन्दु → उदाहरण → निष्कर्ष</h3><p>परिभाषा, शीर्षकित बिन्दु, एक ठोस उदाहरण, एक पंक्ति का निष्कर्ष।</p></div>
+    </div>
+
+    <div class="tl rv" style="margin-top:26px">
+      <div class="tl__item"><span class="tl__when">1908</span><h3>यर्क्स–डॉडसन</h3><p>उद्दीपन और प्रदर्शन का सम्बन्ध — उलटा U।</p></div>
+      <div class="tl__item"><span class="tl__when">1938–1943</span><h3>मरे एवं मास्लो</h3><p>TAT तथा आवश्यकता पदानुक्रम।</p></div>
+      <div class="tl__item"><span class="tl__when">1961–1977</span><h3>उपलब्धि एवं प्रभावकारिता</h3><p>मैक्लेलैंड का nAch; बान्डुरा की स्व-प्रभावकारिता।</p></div>
+      <div class="tl__item"><span class="tl__when">1985–2000</span><h3>स्व-निर्धारण</h3><p>डेसी एवं रायन: स्वायत्तता, सक्षमता तथा संबद्धता — आधुनिक संश्लेषण।</p></div>
+    </div>
+  </section>
+
+  <section id="quiz">
+    <div class="section-head rv">
+      <div class="story__head">स्व-परीक्षण</div>
+      <h2>दस प्रश्न, दस उत्तर</h2>
+      <p>पहले स्वयं उत्तर दें, फिर खोलकर जाँचें। आठ या अधिक — अध्याय आपका।</p>
+    </div>
+    <div class="quiz rv">
+      <details><summary>प्रेरणा को परिभाषित कीजिए।</summary><div class="ans">वह शक्ति जो व्यवहार को जगाती, दिशा देती तथा लक्ष्य की ओर बनाए रखती है; शब्द लैटिन "मोवेरे" से आया है, जिसका अर्थ है गति देना।</div></details>
+      <details><summary>प्रेरणा के तीन कार्य बताइए।</summary><div class="ans">यह व्यवहार जगाती है, उसे लक्ष्य की ओर दिशा देती है, और लक्ष्य प्राप्त होने तक बनाए रखती है।</div></details>
+      <details><summary>मास्लो की पाँच आवश्यकताएँ नीचे से ऊपर बताइए।</summary><div class="ans">शारीरिक आवश्यकताएँ, सुरक्षा की आवश्यकता, प्रेम एवं अपनापन, आत्म-सम्मान, तथा आत्म-सिद्धि।</div></details>
+      <details><summary>मास्लो के सिद्धांत में प्रधानता से क्या तात्पर्य है?</summary><div class="ans">निचली आवश्यकताएँ तब तक व्यवहार पर प्रभावी रहती हैं जब तक वे यथोचित रूप से पूरी न हों; उसके बाद ही अगली ऊपरी आवश्यकता अभिप्रेरक बनती है।</div></details>
+      <details><summary>आन्तरिक और बाह्य प्रेरणा में अन्तर बताइए।</summary><div class="ans">आन्तरिक प्रेरणा भीतर से आती है — जिज्ञासा, रुचि, निपुणता — और कार्य स्वयं पुरस्कार होता है। बाह्य प्रेरणा बाहर से आती है — अंक, पुरस्कार, प्रशंसा अथवा भय — और बाहरी पुरस्कार रुकते ही रुक जाती है।</div></details>
+      <details><summary>अति-औचित्य प्रभाव क्या है?</summary><div class="ans">जब बालकों को उस कार्य के लिए पुरस्कार दिया जाता है जिसे वे पहले से आनन्द से करते हैं, तो पुरस्कार ही कारण बन जाता है; पुरस्कार हटने पर रुचि मूल स्तर से भी नीचे गिर जाती है।</div></details>
+      <details><summary>उपलब्धि प्रेरणा के बारे में मैक्लेलैंड के निष्कर्ष क्या थे?</summary><div class="ans">उच्च उपलब्धि-आवश्यकता वाले लोग मध्यम कठिनाई के कार्य पसन्द करते हैं, स्पष्ट पृष्ठपोषण चाहते हैं, परिणामों का व्यक्तिगत उत्तरदायित्व लेते हैं और केवल धन से कम प्रेरित होते हैं। उन्होंने इसका मापन थीमेटिक एपरसेप्शन टेस्ट से किया।</div></details>
+      <details><summary>यर्क्स–डॉडसन का नियम लिखिए।</summary><div class="ans">उद्दीपन बढ़ने के साथ प्रदर्शन एक अनुकूलतम बिन्दु तक सुधरता है और फिर घटता है — उलटा U। सरल कार्य अधिक उद्दीपन सहते हैं, जटिल कार्य कम।</div></details>
+      <details><summary>स्व-प्रभावकारिता क्या है और कैसे बनती है?</summary><div class="ans">बान्डुरा का शब्द — यह विश्वास कि व्यक्ति किसी विशिष्ट कार्य में सफल हो सकता है। यह निपुणता के अनुभवों, समान अन्य लोगों को सफल होते देखने, प्रोत्साहन तथा चिन्ता प्रबंधन से बनती है।</div></details>
+      <details><summary>शिक्षक प्रेरणा बढ़ाने के चार उपाय बताइए।</summary><div class="ans">व्यवहार का नाम लेने वाली विशिष्ट प्रशंसा; कठिनाई के उपयुक्त स्तर पर कार्य ताकि सफलता सम्भव हो; स्पष्ट लक्ष्य तथा नियमित पृष्ठपोषण; और बालकों को कुछ चुनाव देना जिससे कार्य अपना लगे।</div></details>
+    </div>
+  </section>
+
+  <footer>
+    <p><strong>कक्षा 12 शिक्षाशास्त्र · अध्याय 19 — प्रेरणा।</strong> एनिमेटेड अध्ययन नोट्स।</p>
+    <p>इस अध्याय की हल की हुई प्रश्न-पुस्तिका का साथी दस्तावेज़। यहाँ का प्रत्येक तथ्य उस PDF में अंग्रेज़ी अनुवाद सहित भी उपलब्ध है।</p>
+  </footer>
+</div>
+
+<script>
+const prog = document.getElementById('prog');
+addEventListener('scroll', () => {
+  const h = document.documentElement;
+  prog.style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%';
+}, {passive:true});
+
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  });
+}, {threshold: 0.12, rootMargin: '0px 0px -8% 0px'});
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+</script>
+</body>
+</html>

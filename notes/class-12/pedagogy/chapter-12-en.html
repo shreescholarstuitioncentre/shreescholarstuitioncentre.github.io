@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 12 — Disaster Management · Animated Notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,700;1,400&family=Asap:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --font-display:'Bitter',Georgia,serif;
+  --font-body:'Asap',system-ui,sans-serif;
+  --font-mono:'IBM Plex Mono','SF Mono',monospace;
+
+  --bg:#f6f3ee;
+  --surface:#fffdf9;
+  --surface-2:#efeae0;
+  --ink:#26221e;
+  --ink-soft:#574f47;
+  --ink-dim:#918778;
+  --line:rgba(38,34,30,.13);
+  --line-strong:rgba(38,34,30,.24);
+
+  --orange:#cc4b1f;
+  --orange-soft:rgba(204,75,31,.10);
+  --yellow:#a8801a;
+  --yellow-soft:rgba(168,128,26,.14);
+  --slate:#3a5a6b;
+  --slate-soft:rgba(58,90,107,.10);
+  --olive:#5f6f2f;
+  --olive-soft:rgba(95,111,47,.10);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#151210;--surface:#1d1916;--surface-2:#241f1b;
+    --ink:#f0e9dd;--ink-soft:#c3b8a8;--ink-dim:#8f8474;
+    --line:rgba(240,233,221,.12);--line-strong:rgba(240,233,221,.22);
+    --orange:#e88a5c;--orange-soft:rgba(232,138,92,.14);
+    --yellow:#e0bb5e;--yellow-soft:rgba(224,187,94,.14);
+    --slate:#93b6c6;--slate-soft:rgba(147,182,198,.14);
+    --olive:#b6c47a;--olive-soft:rgba(182,196,122,.14);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--font-body);background:var(--bg);color:var(--ink);font-size:16.5px;line-height:1.74;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background-image:radial-gradient(circle at 50% -12%, var(--orange-soft), transparent 58%)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px;position:relative;z-index:1}
+
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--orange),var(--yellow));z-index:60;transition:width .1s linear}
+
+.chips{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%, transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);margin-bottom:6px}
+.chips__in{display:flex;gap:8px;overflow-x:auto;padding:10px 22px;max-width:1080px;margin:0 auto;scrollbar-width:none}
+.chips__in::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);text-decoration:none;border:1px solid var(--line-strong);border-radius:999px;padding:6px 13px;transition:.2s;white-space:nowrap}
+.chip:hover{color:var(--orange);border-color:var(--orange);background:var(--orange-soft)}
+
+.hero{padding:56px 0 8px}
+.kicker{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--orange);margin-bottom:16px}
+h1{font-family:var(--font-display);font-weight:700;font-size:clamp(34px,5.8vw,60px);line-height:1.08;letter-spacing:-.015em;margin:0 0 18px}
+h1 em{font-style:italic;font-weight:400;color:var(--orange)}
+.lede{font-size:clamp(17px,1.6vw,19.5px);color:var(--ink-soft);max-width:60ch;margin:0 0 8px}
+.hero__meta{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 4px}
+.pill{font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;border-radius:6px;padding:5px 10px;background:var(--slate-soft);color:var(--slate)}
+
+.scene{margin:26px 0 8px;border:1px solid var(--line-strong);border-radius:16px;overflow:hidden;background:linear-gradient(180deg,#fdf1e2 0%,#f6e9d8 55%,#eee2cf 100%);position:relative;box-shadow:0 18px 40px -28px rgba(38,34,30,.5)}
+@media (prefers-color-scheme: dark){.scene{background:linear-gradient(180deg,#241c17 0%,#241d18 55%,#282019 100%)}}
+.scene svg{display:block;width:100%;height:auto}
+.scene__cap{position:absolute;left:16px;bottom:12px;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-dim);background:color-mix(in srgb,var(--bg) 70%,transparent);padding:4px 9px;border-radius:5px}
+
+.story{padding:46px 0 10px}
+.story__head{font-family:var(--font-mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--slate);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.story__head::before{content:'';width:8px;height:8px;border-radius:50%;background:currentColor}
+h2{font-family:var(--font-display);font-weight:700;font-size:clamp(25px,3.4vw,36px);line-height:1.16;margin:0 0 12px}
+h3{font-family:var(--font-display);font-weight:700;font-size:20px;margin:0 0 6px;line-height:1.28}
+
+.scene-card{display:grid;grid-template-columns:64px 1fr;gap:18px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:14px 0;position:relative;box-shadow:0 1px 2px rgba(38,34,30,.05)}
+.scene-card__num{font-family:var(--font-mono);font-size:12px;font-weight:600;color:var(--orange);border:1px solid var(--line-strong);border-radius:10px;height:52px;display:flex;align-items:center;justify-content:center;background:var(--orange-soft)}
+.scene-card p{margin:6px 0 0;color:var(--ink-soft);font-size:15.5px}
+.scene-card p:first-of-type{margin-top:0}
+.scene-card .term{color:var(--orange);font-weight:600}
+@media (max-width:640px){.scene-card{grid-template-columns:1fr;gap:10px}.scene-card__num{width:52px}}
+
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(258px,1fr))}
+.grid>*{min-width:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px;transition:transform .25s ease,box-shadow .25s ease}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 26px -18px rgba(38,34,30,.5)}
+.card--orange{border-left:3px solid var(--orange)}
+.card--yellow{border-left:3px solid var(--yellow)}
+.card--slate{border-left:3px solid var(--slate)}
+.card--olive{border-left:3px solid var(--olive)}
+.label{font-family:var(--font-mono);font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-dim);display:flex;align-items:center;gap:7px;margin-bottom:8px}
+.label::before{content:'';width:7px;height:7px;border-radius:50%;background:currentColor}
+.card--orange .label{color:var(--orange)}
+.card--yellow .label{color:var(--yellow)}
+.card--slate .label{color:var(--slate)}
+.card--olive .label{color:var(--olive)}
+.card ul{margin:8px 0 0;padding-left:1.15em}
+.card li{margin:4px 0;color:var(--ink-soft);font-size:15px}
+.card li::marker{color:var(--ink-dim)}
+
+section{padding:44px 0}
+.section-head{margin-bottom:22px}
+.section-head p{color:var(--ink-soft);max-width:62ch;margin:8px 0 0}
+
+.table-wrap{border:1px solid var(--line-strong);border-radius:14px;overflow:hidden;background:var(--surface)}
+.table-scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+thead{position:sticky;top:0;z-index:2}
+th{background:var(--surface-2);font-family:var(--font-mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-dim);text-align:left;padding:12px 16px;border-bottom:2px solid var(--line-strong);white-space:nowrap}
+td{padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink-soft)}
+tbody tr:nth-child(even){background:var(--slate-soft)}
+tbody tr:hover{background:var(--orange-soft)}
+tbody tr:last-child td{border-bottom:none}
+td strong{color:var(--ink);font-weight:600}
+
+.tl{position:relative;padding-left:26px;margin-top:8px}
+.tl::before{content:'';position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:linear-gradient(180deg,var(--orange),var(--yellow),var(--slate))}
+.tl__item{position:relative;padding:0 0 20px 8px}
+.tl__item::before{content:'';position:absolute;left:-24px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2.5px solid var(--orange)}
+.tl__item:nth-child(2)::before{border-color:var(--yellow)}
+.tl__item:nth-child(3)::before{border-color:var(--slate)}
+.tl__item:nth-child(4)::before{border-color:var(--olive)}
+.tl__when{font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-dim);display:block;margin-bottom:2px}
+
+.pullquote{margin:34px 0;padding:6px 0 6px 22px;border-left:3px solid var(--orange)}
+.pullquote p{font-family:var(--font-display);font-style:italic;font-size:clamp(19px,2.2vw,24px);line-height:1.4;margin:0;color:var(--ink)}
+.pullquote cite{display:block;margin-top:8px;font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-dim);font-style:normal}
+
+.callout{padding:16px 20px;border-radius:12px;border-left:4px solid var(--yellow);background:var(--yellow-soft);margin:22px 0}
+.callout__t{font-weight:700;color:var(--yellow);margin-bottom:6px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.callout p{margin:0;color:var(--ink-soft);font-size:15px}
+
+.quiz{background:var(--surface);border:1px solid var(--line-strong);border-radius:14px;overflow:hidden}
+.quiz details{border-bottom:1px solid var(--line)}
+.quiz details:last-child{border-bottom:none}
+.quiz summary{cursor:pointer;list-style:none;padding:14px 20px;display:flex;gap:12px;align-items:flex-start;font-weight:500;transition:background .15s}
+.quiz summary::-webkit-details-marker{display:none}
+.quiz summary:hover{background:var(--surface-2)}
+.quiz summary::before{content:'?';font-family:var(--font-mono);font-size:11px;color:var(--orange);border:1px solid var(--orange);border-radius:50%;width:20px;height:20px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.quiz details[open] summary::before{content:'✓';background:var(--orange);color:#fff;border-color:var(--orange)}
+.quiz .ans{padding:0 20px 16px 52px;color:var(--ink-soft);font-size:15px}
+
+footer{padding:50px 0 70px;border-top:1px solid var(--line);margin-top:30px;color:var(--ink-dim);font-size:14px}
+footer p{margin:6px 0}
+
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.2,.7,.3,1),transform .7s cubic-bezier(.2,.7,.3,1)}
+.rv.in{opacity:1;transform:none}
+.rv-d1{transition-delay:.07s}.rv-d2{transition-delay:.14s}.rv-d3{transition-delay:.21s}.rv-d4{transition-delay:.28s}
+
+@keyframes rise{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+@keyframes shake{0%,100%{transform:translate(0,0)}20%{transform:translate(1.5px,-1px)}40%{transform:translate(-1.5px,1px)}60%{transform:translate(1px,1.5px)}80%{transform:translate(-1px,-1.5px)}}
+@keyframes walk{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.4px)}}
+@keyframes pulse{0%,100%{opacity:.45;transform:scale(1)}50%{opacity:1;transform:scale(1.18)}}
+@keyframes fly{0%{transform:translate(0,0)}50%{transform:translate(14px,-7px)}100%{transform:translate(0,0)}}
+.sun{transform-origin:center;animation:rise 1.6s cubic-bezier(.2,.7,.3,1) both}
+.quake{animation:shake 5s ease-in-out infinite}
+.kid{animation:walk 1.1s ease-in-out infinite}
+.kid2{animation:walk 1.1s ease-in-out infinite .3s}
+.kid3{animation:walk 1.1s ease-in-out infinite .6s}
+.siren{animation:pulse 1.6s ease-in-out infinite}
+.bird{animation:fly 7s ease-in-out infinite}
+.bldg{animation:rise 1.2s .25s cubic-bezier(.2,.7,.3,1) both}
+.ground{animation:rise 1.4s .1s cubic-bezier(.2,.7,.3,1) both}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .rv{opacity:1;transform:none}
+}
+@media (max-width:768px){section{padding:32px 0}.hero{padding:34px 0 4px}}
+</style>
+</head>
+<body>
+<div class="progress" id="prog"></div>
+
+<nav class="chips">
+  <div class="chips__in">
+    <a class="chip" href="#story">The Story</a>
+    <a class="chip" href="#meaning">Meaning</a>
+    <a class="chip" href="#types">Types</a>
+    <a class="chip" href="#cycle">Cycle</a>
+    <a class="chip" href="#law">DM Act</a>
+    <a class="chip" href="#school">School Safety</a>
+    <a class="chip" href="#exam">Exam Kit</a>
+    <a class="chip" href="#quiz">Self-Test</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <header class="hero">
+    <div class="kicker">Class 12 Pedagogy · Chapter 12</div>
+    <h1>Disaster Management<br><em>— the drill that saved a school</em></h1>
+    <p class="lede">In 2001 an earthquake flattened a district in Gujarat. One school two hundred kilometres away had practised a drill for six minutes a year. This chapter is about those six minutes — and the law, the cycle and the science behind them.</p>
+    <div class="hero__meta">
+      <span class="pill">DM Act, 2005</span>
+      <span class="pill">Sendai, 2015</span>
+      <span class="pill">Drop · Cover · Hold</span>
+    </div>
+
+    <div class="scene">
+      <svg viewBox="0 0 900 320" role="img" aria-label="A school building with children evacuating in a line to an open ground, a crack in the earth and an alarm">
+        <defs>
+          <linearGradient id="sky12" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#fdf0e0"/><stop offset="100%" stop-color="#f7e8d6"/>
+          </linearGradient>
+          <linearGradient id="earthG" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#d8c9a8"/><stop offset="100%" stop-color="#c4b493"/>
+          </linearGradient>
+          <radialGradient id="sunG12" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#fbdca4"/><stop offset="70%" stop-color="#f0c98a"/><stop offset="100%" stop-color="#e8bd76" stop-opacity=".3"/>
+          </radialGradient>
+        </defs>
+
+        <rect width="900" height="320" fill="url(#sky12)"/>
+        <circle class="sun" cx="160" cy="70" r="32" fill="url(#sunG12)"/>
+
+        <g class="bird" opacity=".45">
+          <path d="M700 60 q9 -7 18 0" fill="none" stroke="#8a7a5e" stroke-width="2" stroke-linecap="round"/>
+          <path d="M728 52 q8 -6 16 0" fill="none" stroke="#8a7a5e" stroke-width="2" stroke-linecap="round"/>
+        </g>
+
+        <!-- ground with crack -->
+        <path class="ground" d="M0 236 Q230 214 460 232 T900 226 L900 320 L0 320 Z" fill="url(#earthG)"/>
+        <path class="quake" d="M120 260 L150 250 L170 262 L200 252 L230 264" fill="none" stroke="#8a7355" stroke-width="2.4" stroke-linecap="round"/>
+
+        <!-- school -->
+        <g class="bldg">
+          <rect x="560" y="200" width="210" height="52" fill="#f2e8d4"/>
+          <path d="M560 200 L665 166 L770 200 Z" fill="#cc4b1f"/>
+          <rect x="640" y="216" width="34" height="36" fill="#7b5230"/>
+          <rect x="578" y="212" width="22" height="16" fill="#cfe0d4"/>
+          <rect x="722" y="212" width="22" height="16" fill="#cfe0d4"/>
+          <rect x="661" y="142" width="8" height="24" fill="#7c6a52"/>
+        </g>
+
+        <!-- alarm -->
+        <g class="bldg" style="animation-delay:.4s">
+          <circle class="siren" cx="690" cy="136" r="9" fill="#cc4b1f"/>
+          <circle cx="690" cy="136" r="3.6" fill="#fbdca4"/>
+        </g>
+
+        <!-- trees -->
+        <g opacity=".9">
+          <rect x="516" y="206" width="6" height="30" fill="#6f5c3e"/>
+          <circle cx="519" cy="198" r="17" fill="#7e9a6c"/>
+          <rect x="806" y="210" width="5" height="26" fill="#6f5c3e"/>
+          <circle cx="808" cy="202" r="14" fill="#8aa877"/>
+        </g>
+
+        <!-- evacuation line -->
+        <g class="kid" style="transform-origin:470px 288px">
+          <circle cx="470" cy="266" r="6" fill="#8a5a34"/>
+          <path d="M470 273 L470 288 M470 288 L464 300 M470 288 L476 300" stroke="#8a5a34" stroke-width="3" stroke-linecap="round" fill="none"/>
+        </g>
+        <g class="kid2" style="transform-origin:424px 290px">
+          <circle cx="424" cy="270" r="5.6" fill="#8a5a34"/>
+          <path d="M424 276 L424 290 M424 290 L419 302 M424 290 L429 302" stroke="#8a5a34" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+        </g>
+        <g class="kid3" style="transform-origin:378px 292px">
+          <circle cx="378" cy="274" r="5.2" fill="#8a5a34"/>
+          <path d="M378 280 L378 292 M378 292 L374 304 M378 292 L382 304" stroke="#8a5a34" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+        </g>
+
+        <!-- assembly point -->
+        <g class="bldg" style="animation-delay:.6s">
+          <circle cx="230" cy="292" r="16" fill="none" stroke="#3a5a6b" stroke-width="2.4" stroke-dasharray="5 5"/>
+          <path d="M230 284 v16 M222 292 h16" stroke="#3a5a6b" stroke-width="2" stroke-linecap="round"/>
+        </g>
+
+        <!-- first aid -->
+        <g class="bldg" style="animation-delay:.8s">
+          <rect x="290" y="276" width="26" height="20" rx="3" fill="#fdfaf2" stroke="#cc4b1f" stroke-width="1.6"/>
+          <path d="M303 280 v12 M297 286 h12" stroke="#cc4b1f" stroke-width="2.6" stroke-linecap="round"/>
+        </g>
+      </svg>
+      <span class="scene__cap">The drill — 60 seconds to the assembly point</span>
+    </div>
+  </header>
+
+  <section id="story">
+    <div class="section-head rv">
+      <div class="story__head">The story</div>
+      <h2>Six minutes a year</h2>
+      <p>Every scene here is one line of a school disaster management plan — and one exam answer.</p>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">01</div>
+      <div>
+        <h3>The ordinary morning</h3>
+        <p>26 January 2001, 8.46 am. In Kutch, Gujarat, the ground moves for about 90 seconds. It is Republic Day, so many schools are empty — which is the only reason the child casualty figure was not far higher. Nearly 20,000 people die and a whole district is flattened.</p>
+        <p><strong>Why it matters:</strong> a <span class="term">hazard</span> is natural. Whether it becomes a <span class="term">disaster</span> depends on buildings, drills and decisions — that is, on people.</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">02</div>
+      <div>
+        <h3>What the drill had taught</h3>
+        <p>Two hundred kilometres away, a school had practised one drill a year for six years. When the shaking began, the children did not run to the stairs. They went under the desks, held the legs, and waited. Then they walked — not ran — to the open ground, in class order, and the teacher counted heads against the register.</p>
+        <p><strong>Why it matters:</strong> <span class="term">Drop, Cover, Hold</span> and a <span class="term">head count</span> are the two things that actually save children in an earthquake.</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">03</div>
+      <div>
+        <h3>The second hazard, the same plan</h3>
+        <p>Eight years later the same district floods. The same plan works: an alarm, a route, an assembly point, a register, and a named person for first aid. Only the hazard changed.</p>
+        <p><strong>Why it matters:</strong> a good school plan is <span class="term">all-hazard</span>, not earthquake-specific.</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">04</div>
+      <div>
+        <h3>What the school had fixed in between</h3>
+        <p>They had bolted the almirahs to the wall, removed the heavy cupboard above the door, repaired the parapet, cleared the stairwell, marked two exits, and put a torch, a rope and a first-aid box at the gate. None of this cost much.</p>
+        <p><strong>Why it matters:</strong> <span class="term">non-structural</span> safety — furniture, glass, shelves — causes most injuries, and it is the cheapest thing to fix.</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">05</div>
+      <div>
+        <h3>The law arrives</h3>
+        <p>After Bhuj and the 2004 tsunami, Parliament passes the <span class="term">Disaster Management Act, 2005</span>: NDMA under the Prime Minister, SDMA under the Chief Minister, DDMA under the District Magistrate, and the NDRF for response.</p>
+        <p><strong>Why it matters:</strong> India moved from relief to preparedness — from sending trucks to running drills.</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">06</div>
+      <div>
+        <h3>The lesson in one line</h3>
+        <p>There are no natural disasters — only natural hazards and human decisions. An earthquake of magnitude 7 in a well-built town is an event; in a badly built one it is a catastrophe.</p>
+        <p><strong>Why it matters:</strong> this sentence, written at the end of any answer, turns a description into an argument.</p>
+      </div>
+    </div>
+
+    <div class="pullquote rv">
+      <p>“Earthquakes don't kill people. Buildings do.”</p>
+      <cite>A standard formulation in disaster risk reduction</cite>
+    </div>
+  </section>
+
+  <section id="meaning">
+    <div class="section-head rv">
+      <div class="story__head">Concept 1</div>
+      <h2>Meaning — four words that carry the chapter</h2>
+      <p>Hazard, vulnerability, capacity, risk. Get these right and half the chapter is done.</p>
+    </div>
+    <div class="table-wrap rv">
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Term</th><th>Meaning</th><th>Example</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Hazard</strong></td><td>A natural or human-made event that can cause harm</td><td>An earthquake, a flood, a chemical leak</td></tr>
+            <tr><td><strong>Vulnerability</strong></td><td>How likely a person or place is to be harmed</td><td>A school with one narrow exit; a mud house</td></tr>
+            <tr><td><strong>Capacity</strong></td><td>The resources and skills available to cope</td><td>A drill, a trained teacher, a first-aid box</td></tr>
+            <tr><td><strong>Risk</strong></td><td>Hazard × Vulnerability ÷ Capacity</td><td>The chance of loss in a given place and time</td></tr>
+            <tr><td><strong>Disaster</strong></td><td>A serious disruption that exceeds the community's ability to cope with its own resources</td><td>When the event overwhelms local capacity</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="callout rv">
+      <div class="callout__t">The equation to remember</div>
+      <p><strong>Risk = Hazard × Vulnerability ÷ Capacity.</strong> You cannot remove the hazard, but you can reduce vulnerability and raise capacity — and that is exactly what a school plan does.</p>
+    </div>
+  </section>
+
+  <section id="types">
+    <div class="section-head rv">
+      <div class="story__head">Concept 2</div>
+      <h2>Types of disaster</h2>
+      <p>Two families, and a list of examples for each — examiners want both.</p>
+    </div>
+    <div class="grid">
+      <div class="card card--slate rv">
+        <div class="label">Natural — geological</div>
+        <h3>Earth and rock</h3>
+        <ul>
+          <li>Earthquake</li>
+          <li>Landslide</li>
+          <li>Tsunami</li>
+          <li>Volcanic eruption</li>
+          <li>Avalanche</li>
+        </ul>
+      </div>
+      <div class="card card--olive rv rv-d1">
+        <div class="label">Natural — climatic</div>
+        <h3>Water and weather</h3>
+        <ul>
+          <li>Flood and flash flood</li>
+          <li>Cyclone</li>
+          <li>Drought</li>
+          <li>Heat wave and cold wave</li>
+          <li>Cloudburst</li>
+        </ul>
+      </div>
+      <div class="card card--yellow rv rv-d2">
+        <div class="label">Natural — biological</div>
+        <h3>Life</h3>
+        <ul>
+          <li>Epidemic and pandemic</li>
+          <li>Crop pest attack</li>
+          <li>Cattle epidemic</li>
+        </ul>
+      </div>
+      <div class="card card--orange rv rv-d3">
+        <div class="label">Man-made</div>
+        <h3>Human causes</h3>
+        <ul>
+          <li>Industrial accident — Bhopal, 1984</li>
+          <li>Fire, building collapse</li>
+          <li>Transport accident</li>
+          <li>Dam failure, nuclear accident</li>
+          <li>Riots, terrorism, stampede</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="cycle">
+    <div class="section-head rv">
+      <div class="story__head">Concept 3</div>
+      <h2>The disaster management cycle</h2>
+      <p>Five phases, in order. The first two happen before the disaster — and they are the ones schools control.</p>
+    </div>
+    <div class="tl rv">
+      <div class="tl__item"><span class="tl__when">Phase 1</span><h3>Mitigation</h3><p>Reduce the risk permanently: earthquake-resistant construction, retrofitting, embankments, building codes, land-use planning.</p></div>
+      <div class="tl__item"><span class="tl__when">Phase 2</span><h3>Preparedness</h3><p>Get ready: early warning, drills, school plans, stockpiles, trained teams, mock exercises, evacuation maps.</p></div>
+      <div class="tl__item"><span class="tl__when">Phase 3</span><h3>Response</h3><p>Act during and immediately after: search and rescue, first aid, shelter, food, water, communication.</p></div>
+      <div class="tl__item"><span class="tl__when">Phase 4</span><h3>Recovery and rehabilitation</h3><p>Restore services and livelihoods; reopen schools quickly, because a school that reopens is a sign that life has resumed.</p></div>
+      <div class="tl__item"><span class="tl__when">Phase 5</span><h3>Reconstruction — build back better</h3><p>Rebuild safer than before, using the lesson of the event. This is the Sendai Framework's central phrase.</p></div>
+    </div>
+  </section>
+
+  <section id="law">
+    <div class="section-head rv">
+      <div class="story__head">Concept 4</div>
+      <h2>The DM Act, 2005 and its institutions</h2>
+      <p>Four bodies, one chain of command. Learn the chairperson of each — it is the most-asked factual question.</p>
+    </div>
+    <div class="table-wrap rv">
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Body</th><th>Level</th><th>Chaired by</th><th>Role</th></tr></thead>
+          <tbody>
+            <tr><td><strong>NDMA</strong></td><td>National</td><td>Prime Minister</td><td>Policy, guidelines, coordination</td></tr>
+            <tr><td><strong>SDMA</strong></td><td>State</td><td>Chief Minister</td><td>State plans and guidelines</td></tr>
+            <tr><td><strong>DDMA</strong></td><td>District</td><td>District Magistrate / Collector</td><td>District plan, response, coordination</td></tr>
+            <tr><td><strong>NDRF</strong></td><td>National</td><td>Director General</td><td>Specialised response force, 2006</td></tr>
+            <tr><td><strong>NIDM</strong></td><td>National</td><td>—</td><td>Training, research and capacity building</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="callout rv">
+      <div class="callout__t">Sendai Framework, 2015–2030</div>
+      <p>Four priorities: <strong>understanding risk; strengthening governance; investing in resilience; enhancing preparedness to "build back better"</strong>. It replaced the Hyogo Framework (2005–15).</p>
+    </div>
+  </section>
+
+  <section id="school">
+    <div class="section-head rv">
+      <div class="story__head">Concept 5</div>
+      <h2>School safety and the teacher's role</h2>
+      <p>What a school can actually do — the part that turns this chapter into practice.</p>
+    </div>
+    <div class="grid">
+      <div class="card card--orange rv">
+        <div class="label">Plan</div>
+        <h3>School DM plan</h3>
+        <ul>
+          <li>Hazard mapping of the school and neighbourhood</li>
+          <li>Two evacuation routes, clearly marked</li>
+          <li>A safe assembly point, away from walls and wires</li>
+          <li>Named duties: head count, first aid, search, communication</li>
+          <li>Contact list of parents, hospital, fire, police</li>
+          <li>Drill at least twice a year, recorded</li>
+        </ul>
+      </div>
+      <div class="card card--slate rv rv-d1">
+        <div class="label">Structure</div>
+        <h3>Non-structural safety</h3>
+        <ul>
+          <li>Bolt almirahs and shelves to the wall</li>
+          <li>Nothing heavy above a door or a child's head</li>
+          <li>Fix glass and mirrors; use film</li>
+          <li>Clear stairwells and corridors</li>
+          <li>Repair parapets, ceilings and wiring</li>
+          <li>Keep torch, rope, first-aid box at a known place</li>
+        </ul>
+      </div>
+      <div class="card card--yellow rv rv-d2">
+        <div class="label">Teacher</div>
+        <h3>What the teacher does</h3>
+        <ul>
+          <li>Teaches the do's and don'ts before the event</li>
+          <li>Runs the drill and records it</li>
+          <li>Stays calm and gives short, clear instructions</li>
+          <li>Counts heads against the register</li>
+          <li>Gives first aid and refers onward</li>
+          <li>Talks to children afterwards — fear needs a lesson too</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout rv">
+      <div class="callout__t">The four rules</div>
+      <p><strong>Earthquake:</strong> drop, cover, hold — then evacuate. <strong>Fire:</strong> stay low, cover the nose, never use the lift. <strong>Flood:</strong> move to higher ground, never cross a flowing stream. <strong>Cyclone:</strong> stay indoors, away from windows, until the official all-clear.</p>
+    </div>
+  </section>
+
+  <section id="exam">
+    <div class="section-head rv">
+      <div class="story__head">Exam kit</div>
+      <h2>Six things to carry into the hall</h2>
+    </div>
+    <div class="grid">
+      <div class="card card--orange rv"><div class="label">Equation</div><h3>Risk = H × V ÷ C</h3><p>The most useful line in the chapter.</p></div>
+      <div class="card card--slate rv rv-d1"><div class="label">Law</div><h3>DM Act, 2005</h3><p>NDMA, SDMA, DDMA, NDRF, NIDM.</p></div>
+      <div class="card card--yellow rv rv-d2"><div class="label">Chairs</div><h3>PM · CM · DM</h3><p>National, state, district.</p></div>
+      <div class="card card--olive rv rv-d3"><div class="label">Framework</div><h3>Sendai, 2015–2030</h3><p>Four priorities, one phrase: build back better.</p></div>
+      <div class="card card--orange rv rv-d4"><div class="label">Cycle</div><h3>Mitigation → Preparedness → Response → Recovery → Reconstruction</h3><p>Five phases in order.</p></div>
+      <div class="card card--slate rv rv-d4"><div class="label">Structure</div><h3>Def → 5 points → Example → Conclusion</h3><p>Definition, headed points, one concrete example, one-line close.</p></div>
+    </div>
+  </section>
+
+  <section id="quiz">
+    <div class="section-head rv">
+      <div class="story__head">Self-test</div>
+      <h2>Ten questions, ten answers</h2>
+      <p>Answer first, then tap to check. Eight or more and the chapter is yours.</p>
+    </div>
+    <div class="quiz rv">
+      <details><summary>Define disaster.</summary><div class="ans">A serious disruption of the functioning of a community causing widespread human, material, economic or environmental loss which exceeds the ability of the community to cope with its own resources.</div></details>
+      <details><summary>Distinguish hazard from disaster.</summary><div class="ans">A hazard is a natural or human-made event that can cause harm; a disaster is what happens when that event strikes a vulnerable community that cannot cope. The hazard is natural; the disaster is largely social.</div></details>
+      <details><summary>Give the disaster risk equation.</summary><div class="ans">Risk = Hazard × Vulnerability ÷ Capacity. We cannot remove the hazard, but we can reduce vulnerability and raise capacity.</div></details>
+      <details><summary>Name the phases of the disaster management cycle.</summary><div class="ans">Mitigation, preparedness, response, recovery and rehabilitation, and reconstruction — with "build back better" as the aim of the last phase.</div></details>
+      <details><summary>When was the Disaster Management Act passed, and who chairs the NDMA?</summary><div class="ans">In 2005. The National Disaster Management Authority is chaired by the Prime Minister; the SDMA by the Chief Minister and the DDMA by the District Magistrate.</div></details>
+      <details><summary>What is the NDRF?</summary><div class="ans">The National Disaster Response Force, constituted in 2006 as a specialised force for search, rescue and relief in disasters.</div></details>
+      <details><summary>Name the four priorities of the Sendai Framework.</summary><div class="ans">Understanding disaster risk; strengthening disaster risk governance; investing in disaster risk reduction for resilience; and enhancing preparedness for effective response — to "build back better".</div></details>
+      <details><summary>What are the three steps to take during an earthquake?</summary><div class="ans">Drop to the ground, take cover under a sturdy desk or table, and hold on to it until the shaking stops; then evacuate calmly to the open assembly point and take a head count.</div></details>
+      <details><summary>What is non-structural safety, and why does it matter?</summary><div class="ans">Safety of furniture, shelves, glass, fittings and equipment rather than the building itself. It matters because falling cupboards, glass and heavy objects cause most injuries — and fixing them is cheap.</div></details>
+      <details><summary>List six elements of a school disaster management plan.</summary><div class="ans">Hazard mapping of the school and neighbourhood; two marked evacuation routes; a safe assembly point; named duties for head count, first aid, search and communication; a contact list of parents, hospital, fire and police; and drills at least twice a year, recorded.</div></details>
+    </div>
+  </section>
+
+  <footer>
+    <p><strong>Class 12 Pedagogy · Chapter 12 — Disaster Management.</strong> Animated study notes.</p>
+    <p>Companion to the solved question bank for this chapter. Every fact here also appears, with Hindi translation, in the question bank PDF.</p>
+  </footer>
+</div>
+
+<script>
+const prog = document.getElementById('prog');
+addEventListener('scroll', () => {
+  const h = document.documentElement;
+  prog.style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%';
+}, {passive:true});
+
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  });
+}, {threshold: 0.12, rootMargin: '0px 0px -8% 0px'});
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+</script>
+</body>
+</html>

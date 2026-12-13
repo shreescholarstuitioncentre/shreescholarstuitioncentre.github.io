@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>अध्याय 14 — शिक्षा का स्तर · एनिमेटेड नोट्स</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:ital@0;1&family=Mukta:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --font-display:'Tiro Devanagari Hindi',Georgia,serif;
+  --font-body:'Mukta','Noto Sans Devanagari',system-ui,sans-serif;
+  --font-mono:'IBM Plex Mono','SF Mono',monospace;
+
+  --bg:#f4f5f8;
+  --surface:#ffffff;
+  --surface-2:#eaedf2;
+  --ink:#1c2230;
+  --ink-soft:#4b5568;
+  --ink-dim:#8892a3;
+  --line:rgba(28,34,48,.13);
+  --line-strong:rgba(28,34,48,.24);
+
+  --indigo:#2b4a7a;
+  --indigo-soft:rgba(43,74,122,.10);
+  --amber:#b0701a;
+  --amber-soft:rgba(176,112,26,.12);
+  --green:#3f6b55;
+  --green-soft:rgba(63,107,85,.10);
+  --rose:#8a3b52;
+  --rose-soft:rgba(138,59,82,.10);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0e1218;--surface:#161b23;--surface-2:#1c222b;
+    --ink:#e7eaf0;--ink-soft:#aeb7c5;--ink-dim:#7d8798;
+    --line:rgba(231,234,240,.12);--line-strong:rgba(231,234,240,.22);
+    --indigo:#9db4d8;--indigo-soft:rgba(157,180,216,.14);
+    --amber:#e0aa5e;--amber-soft:rgba(224,170,94,.14);
+    --green:#8ec0a5;--green-soft:rgba(142,192,165,.14);
+    --rose:#d99bb0;--rose-soft:rgba(217,155,176,.14);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--font-body);background:var(--bg);color:var(--ink);font-size:17px;line-height:1.85;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background-image:radial-gradient(circle at 50% -12%, var(--indigo-soft), transparent 58%)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px;position:relative;z-index:1}
+
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--indigo),var(--amber));z-index:60;transition:width .1s linear}
+
+.chips{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%, transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);margin-bottom:6px}
+.chips__in{display:flex;gap:8px;overflow-x:auto;padding:10px 22px;max-width:1080px;margin:0 auto;scrollbar-width:none}
+.chips__in::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;font-family:var(--font-body);font-weight:500;font-size:13px;color:var(--ink-soft);text-decoration:none;border:1px solid var(--line-strong);border-radius:999px;padding:5px 14px;transition:.2s;white-space:nowrap}
+.chip:hover{color:var(--indigo);border-color:var(--indigo);background:var(--indigo-soft)}
+
+.hero{padding:56px 0 8px}
+.kicker{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--indigo);margin-bottom:16px}
+h1{font-family:var(--font-display);font-weight:400;font-size:clamp(34px,5.6vw,56px);line-height:1.26;margin:0 0 18px}
+h1 em{font-style:italic;color:var(--indigo)}
+.lede{font-size:clamp(17px,1.6vw,19.5px);color:var(--ink-soft);max-width:62ch;margin:0 0 8px}
+.hero__meta{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 4px}
+.pill{font-family:var(--font-body);font-size:12.5px;font-weight:500;border-radius:6px;padding:4px 11px;background:var(--amber-soft);color:var(--amber)}
+
+.scene{margin:26px 0 8px;border:1px solid var(--line-strong);border-radius:16px;overflow:hidden;background:linear-gradient(180deg,#f2f4f8 0%,#eef1f3 55%,#e8ecef 100%);position:relative;box-shadow:0 18px 40px -28px rgba(28,34,48,.5)}
+@media (prefers-color-scheme: dark){.scene{background:linear-gradient(180deg,#18202a 0%,#1a2129 55%,#1e252c 100%)}}
+.scene svg{display:block;width:100%;height:auto}
+.scene__cap{position:absolute;left:16px;bottom:12px;font-family:var(--font-body);font-size:12px;color:var(--ink-dim);background:color-mix(in srgb,var(--bg) 70%,transparent);padding:3px 10px;border-radius:5px}
+
+.story{padding:46px 0 10px}
+.story__head{font-family:var(--font-body);font-weight:600;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--amber);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.story__head::before{content:'';width:8px;height:8px;border-radius:50%;background:currentColor}
+h2{font-family:var(--font-display);font-weight:400;font-size:clamp(25px,3.4vw,36px);line-height:1.3;margin:0 0 10px}
+h3{font-family:var(--font-display);font-weight:400;font-size:21px;margin:0 0 4px;line-height:1.42}
+
+.scene-card{display:grid;grid-template-columns:64px 1fr;gap:18px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:14px 0;position:relative;box-shadow:0 1px 2px rgba(28,34,48,.05)}
+.scene-card__num{font-family:var(--font-mono);font-size:12px;font-weight:600;color:var(--indigo);border:1px solid var(--line-strong);border-radius:10px;height:52px;display:flex;align-items:center;justify-content:center;background:var(--indigo-soft)}
+.scene-card p{margin:6px 0 0;color:var(--ink-soft);font-size:16px}
+.scene-card p:first-of-type{margin-top:0}
+.scene-card .term{color:var(--indigo);font-weight:600}
+@media (max-width:640px){.scene-card{grid-template-columns:1fr;gap:10px}.scene-card__num{width:52px}}
+
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(258px,1fr))}
+.grid>*{min-width:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px;transition:transform .25s ease,box-shadow .25s ease}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 26px -18px rgba(28,34,48,.5)}
+.card--indigo{border-left:3px solid var(--indigo)}
+.card--amber{border-left:3px solid var(--amber)}
+.card--green{border-left:3px solid var(--green)}
+.card--rose{border-left:3px solid var(--rose)}
+.label{font-family:var(--font-body);font-weight:600;font-size:11.5px;letter-spacing:.1em;color:var(--ink-dim);display:flex;align-items:center;gap:7px;margin-bottom:6px}
+.label::before{content:'';width:7px;height:7px;border-radius:50%;background:currentColor}
+.card--indigo .label{color:var(--indigo)}
+.card--amber .label{color:var(--amber)}
+.card--green .label{color:var(--green)}
+.card--rose .label{color:var(--rose)}
+.card ul{margin:8px 0 0;padding-left:1.2em}
+.card li{margin:4px 0;color:var(--ink-soft);font-size:15.5px}
+.card li::marker{color:var(--ink-dim)}
+
+section{padding:44px 0}
+.section-head{margin-bottom:22px}
+.section-head p{color:var(--ink-soft);max-width:62ch;margin:8px 0 0}
+
+.table-wrap{border:1px solid var(--line-strong);border-radius:14px;overflow:hidden;background:var(--surface)}
+.table-scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+thead{position:sticky;top:0;z-index:2}
+th{background:var(--surface-2);font-family:var(--font-body);font-weight:600;font-size:12px;color:var(--ink-dim);text-align:left;padding:12px 16px;border-bottom:2px solid var(--line-strong);white-space:nowrap}
+td{padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink-soft)}
+tbody tr:nth-child(even){background:var(--indigo-soft)}
+tbody tr:hover{background:var(--amber-soft)}
+tbody tr:last-child td{border-bottom:none}
+td strong{color:var(--ink);font-weight:600}
+
+.tl{position:relative;padding-left:26px;margin-top:8px}
+.tl::before{content:'';position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:linear-gradient(180deg,var(--indigo),var(--amber),var(--green))}
+.tl__item{position:relative;padding:0 0 20px 8px}
+.tl__item::before{content:'';position:absolute;left:-24px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2.5px solid var(--indigo)}
+.tl__item:nth-child(2)::before{border-color:var(--amber)}
+.tl__item:nth-child(3)::before{border-color:var(--green)}
+.tl__item:nth-child(4)::before{border-color:var(--rose)}
+.tl__when{font-family:var(--font-body);font-weight:600;font-size:12px;color:var(--ink-dim);display:block;margin-bottom:2px}
+
+.pullquote{margin:34px 0;padding:6px 0 6px 22px;border-left:3px solid var(--indigo)}
+.pullquote p{font-family:var(--font-display);font-size:clamp(18px,2vw,22px);line-height:1.7;margin:0;color:var(--ink)}
+.pullquote cite{display:block;margin-top:8px;font-family:var(--font-body);font-size:13px;color:var(--ink-dim);font-style:normal}
+
+.callout{padding:16px 20px;border-radius:12px;border-left:4px solid var(--amber);background:var(--amber-soft);margin:22px 0}
+.callout__t{font-weight:700;color:var(--amber);margin-bottom:6px;font-size:13px;letter-spacing:.06em}
+.callout p{margin:0;color:var(--ink-soft);font-size:15.5px}
+
+.quiz{background:var(--surface);border:1px solid var(--line-strong);border-radius:14px;overflow:hidden}
+.quiz details{border-bottom:1px solid var(--line)}
+.quiz details:last-child{border-bottom:none}
+.quiz summary{cursor:pointer;list-style:none;padding:14px 20px;display:flex;gap:12px;align-items:flex-start;font-weight:500;transition:background .15s;font-size:16px}
+.quiz summary::-webkit-details-marker{display:none}
+.quiz summary:hover{background:var(--surface-2)}
+.quiz summary::before{content:'?';font-family:var(--font-mono);font-size:12px;color:var(--indigo);border:1px solid var(--indigo);border-radius:50%;width:22px;height:22px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;margin-top:4px}
+.quiz details[open] summary::before{content:'✓';background:var(--indigo);color:#fff;border-color:var(--indigo)}
+.quiz .ans{padding:0 20px 16px 54px;color:var(--ink-soft);font-size:15.5px}
+
+footer{padding:50px 0 70px;border-top:1px solid var(--line);margin-top:30px;color:var(--ink-dim);font-size:14.5px}
+footer p{margin:6px 0}
+
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.2,.7,.3,1),transform .7s cubic-bezier(.2,.7,.3,1)}
+.rv.in{opacity:1;transform:none}
+.rv-d1{transition-delay:.07s}.rv-d2{transition-delay:.14s}.rv-d3{transition-delay:.21s}.rv-d4{transition-delay:.28s}
+
+@keyframes rise{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+@keyframes grow{from{transform:scaleY(.1);opacity:0}to{transform:scaleY(1);opacity:1}}
+@keyframes write{from{stroke-dashoffset:60}to{stroke-dashoffset:0}}
+@keyframes hand{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes fly{0%{transform:translate(0,0)}50%{transform:translate(14px,-7px)}100%{transform:translate(0,0)}}
+.sun{transform-origin:center;animation:rise 1.6s cubic-bezier(.2,.7,.3,1) both}
+.bar{transform-origin:bottom center;animation:grow .9s cubic-bezier(.2,.7,.3,1) both}
+.bar2{transform-origin:bottom center;animation:grow .9s .2s cubic-bezier(.2,.7,.3,1) both}
+.bar3{transform-origin:bottom center;animation:grow .9s .4s cubic-bezier(.2,.7,.3,1) both}
+.chalk{stroke-dasharray:60;animation:write 2.6s ease-out infinite alternate}
+.hand{animation:hand 2.4s ease-in-out infinite}
+.bird{animation:fly 7s ease-in-out infinite}
+.bldg{animation:rise 1.2s .25s cubic-bezier(.2,.7,.3,1) both}
+.ground{animation:rise 1.4s .1s cubic-bezier(.2,.7,.3,1) both}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .rv{opacity:1;transform:none}
+}
+@media (max-width:768px){section{padding:32px 0}.hero{padding:34px 0 4px}body{font-size:16.5px}}
+</style>
+</head>
+<body>
+<div class="progress" id="prog"></div>
+
+<nav class="chips">
+  <div class="chips__in">
+    <a class="chip" href="#story">कहानी</a>
+    <a class="chip" href="#meaning">अर्थ</a>
+    <a class="chip" href="#factors">कारक</a>
+    <a class="chip" href="#decline">गिरावट</a>
+    <a class="chip" href="#measures">उपाय</a>
+    <a class="chip" href="#exam">परीक्षा किट</a>
+    <a class="chip" href="#quiz">स्व-परीक्षण</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <header class="hero">
+    <div class="kicker">कक्षा 12 शिक्षाशास्त्र · अध्याय 14</div>
+    <h1>शिक्षा का स्तर<br><em>— रजिस्टर कह रहा था सब ठीक है</em></h1>
+    <p class="lede">नामांकन 100 प्रतिशत। उपस्थिति 92 प्रतिशत। नब्बे प्रतिशत बालक उत्तीर्ण। और कक्षा पाँच की एक बालिका कक्षा दो का अनुच्छेद नहीं पढ़ सकती। यह अध्याय उस अन्तर के बारे में है जो हम गिनते हैं और जो हमारा अर्थ है।</p>
+    <div class="hero__meta">
+      <span class="pill">असर (ASER)</span>
+      <span class="pill">पीजीआई</span>
+      <span class="pill">निपुण भारत</span>
+    </div>
+
+    <div class="scene">
+      <svg viewBox="0 0 900 320" role="img" aria-label="कक्षा, ब्लैकबोर्ड पर बढ़ता स्तम्भ-चित्र, डेस्क पर बालक और प्रगति-पत्र लिए शिक्षक">
+        <defs>
+          <linearGradient id="sky14" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#eef2f7"/><stop offset="100%" stop-color="#f0f3f6"/>
+          </linearGradient>
+          <radialGradient id="sunG14" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#f3e0b4"/><stop offset="70%" stop-color="#e9d49c"/><stop offset="100%" stop-color="#e0c88a" stop-opacity=".3"/>
+          </radialGradient>
+        </defs>
+
+        <rect width="900" height="320" fill="url(#sky14)"/>
+        <circle class="sun" cx="110" cy="62" r="26" fill="url(#sunG14)"/>
+
+        <g class="bird" opacity=".4">
+          <path d="M760 60 q9 -7 18 0" fill="none" stroke="#8494a8" stroke-width="2" stroke-linecap="round"/>
+          <path d="M788 52 q8 -6 16 0" fill="none" stroke="#8494a8" stroke-width="2" stroke-linecap="round"/>
+        </g>
+
+        <rect x="60" y="110" width="780" height="180" fill="#f7f8fa"/>
+        <rect x="60" y="110" width="780" height="6" fill="#dde3ea"/>
+
+        <g class="bldg">
+          <rect x="120" y="136" width="330" height="120" rx="4" fill="#3c4a42"/>
+          <rect x="128" y="144" width="314" height="104" fill="#33403a"/>
+          <path class="chalk" d="M150 168 h120" stroke="#dfe7e2" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+          <path class="chalk" style="animation-delay:.6s" d="M150 184 h86" stroke="#dfe7e2" stroke-width="2" stroke-linecap="round" fill="none"/>
+          <rect class="bar" x="272" y="206" width="20" height="30" fill="#b0701a" opacity=".85"/>
+          <rect class="bar2" x="300" y="190" width="20" height="46" fill="#3f6b55" opacity=".85"/>
+          <rect class="bar3" x="328" y="170" width="20" height="66" fill="#2b4a7a" opacity=".85"/>
+          <path d="M268 240 h88" stroke="#dfe7e2" stroke-width="1.6"/>
+        </g>
+
+        <g class="bldg" style="animation-delay:.4s">
+          <circle cx="560" cy="176" r="12" fill="#7a5236"/>
+          <path d="M560 190 q-20 12 -22 44 l44 0 q-2 -32 -22 -44 z" fill="#2b4a7a"/>
+          <path d="M560 200 l-16 16 M560 200 l16 16" stroke="#2b4a7a" stroke-width="5" stroke-linecap="round"/>
+          <rect x="574" y="212" width="26" height="34" rx="2" fill="#fffdf6" stroke="#b0701a" stroke-width="1.4"/>
+          <path d="M579 220 h16 M579 227 h16 M579 234 h10" stroke="#b0701a" stroke-width="1.4" stroke-linecap="round"/>
+        </g>
+
+        <g class="bldg" style="animation-delay:.6s">
+          <rect x="620" y="238" width="90" height="8" rx="2" fill="#8a7250"/>
+          <rect x="628" y="246" width="6" height="20" fill="#7a6444"/>
+          <rect x="696" y="246" width="6" height="20" fill="#7a6444"/>
+          <circle cx="646" cy="222" r="7" fill="#8a5a34"/>
+          <rect x="638" y="230" width="16" height="10" rx="2" fill="#3f6b55"/>
+        </g>
+        <g class="bldg" style="animation-delay:.75s">
+          <rect x="726" y="238" width="90" height="8" rx="2" fill="#8a7250"/>
+          <rect x="734" y="246" width="6" height="20" fill="#7a6444"/>
+          <rect x="802" y="246" width="6" height="20" fill="#7a6444"/>
+          <circle cx="752" cy="222" r="7" fill="#8a5a34"/>
+          <rect x="744" y="230" width="16" height="10" rx="2" fill="#8a3b52"/>
+        </g>
+
+        <g class="hand" style="transform-origin:790px 216px">
+          <path d="M790 232 v-22" stroke="#8a5a34" stroke-width="3.4" stroke-linecap="round"/>
+          <circle cx="790" cy="206" r="4" fill="#8a5a34"/>
+        </g>
+
+        <rect x="60" y="266" width="780" height="24" fill="#e6e9ee"/>
+      </svg>
+      <span class="scene__cap">नामांकन 100% · उपस्थिति 92% · अधिगम ?</span>
+    </div>
+  </header>
+
+  <section id="story">
+    <div class="section-head rv">
+      <div class="story__head">कहानी</div>
+      <h2>एक निरीक्षण के छह दृश्य</h2>
+      <p>इस अध्याय की प्रत्येक परिभाषा उस किसी चीज़ का सुधार है जिसे रजिस्टर गलत बता रहा था।</p>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">01</div>
+      <div>
+        <h3>रजिस्टर उत्तम दिखता है</h3>
+        <p>निरीक्षक रजिस्टर खोलता है: 412 बालक नामांकित, 380 उपस्थित, दो शिक्षक, चारदीवारी, शौचालय, रसोई, प्रत्येक कमरे में ब्लैकबोर्ड। हर <span class="term">आदान</span> मापदण्ड पर विद्यालय सफल है। निरीक्षण यहीं समाप्त हो सकता है।</p>
+        <p><strong>क्यों महत्वपूर्ण:</strong> हमारा अधिकांश आँकड़ा <span class="term">आदान</span> — जो दिया गया — मापता है, परिणाम नहीं।</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">02</div>
+      <div>
+        <h3>वह परीक्षा जिसने दौरा बदल दिया</h3>
+        <p>वह कक्षा पाँच की एक बालिका से कक्षा दो की पुस्तक का अनुच्छेद पढ़ने को कहता है। वह नहीं पढ़ पाती। वह 61 में से 34 घटाने को कहता है। वह उँगलियों पर गिनती करती है और छोड़ देती है। वह पाँच वर्ष विद्यालय गई है और "उत्तीर्ण" दर्ज है।</p>
+        <p><strong>क्यों महत्वपूर्ण:</strong> शिक्षा का स्तर वह नहीं जो विद्यालय के पास है; वह है <span class="term">जो बालक कर सकता है</span>।</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">03</div>
+      <div>
+        <h3>ऐसा क्यों हुआ</h3>
+        <p>190 बालकों पर एक शिक्षक। ऐसा पाठ्यक्रम जिसे मार्च तक "पूरा" करना है। ऐसी परीक्षा जो परिभाषाएँ पूछती है। कक्षा दो में जो छूट गया उसे लौटकर पढ़ाने का समय नहीं। और ऐसी उन्नति-नीति जो हर बालक को आगे बढ़ा देती है।</p>
+        <p><strong>क्यों महत्वपूर्ण:</strong> कारण संरचनात्मक हैं, व्यक्तिगत नहीं — इसीलिए उत्तर भी संरचनात्मक होने चाहिए।</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">04</div>
+      <div>
+        <h3>मापन आता है</h3>
+        <p>असर घरों में बालकों का परीक्षण शुरू करता है; एनएएस विद्यालयों में अधिगम जाँचता है; प्रदर्शन-श्रेणी सूचकांक 70 संकेतकों पर राज्यों को श्रेणी देता है; यूडीआईएसई+ प्रत्येक विद्यालय दर्ज करता है। पहली बार व्यवस्था वह अन्तर देख सकती है जिसे वह छिपा रही थी।</p>
+        <p><strong>क्यों महत्वपूर्ण:</strong> जिस स्तर को मापने से इनकार कर दिया जाए, उसे सुधारा नहीं जा सकता।</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">05</div>
+      <div>
+        <h3>वह उपाय जो काम आया</h3>
+        <p>विद्यालय पाठ्यक्रम "पूरा" करना छोड़कर उस स्तर पर पढ़ाने लगता है जहाँ बालक वास्तव में हैं — "सही स्तर पर शिक्षण"। दिन में दो घण्टे, कक्षा के बजाय क्षमता के अनुसार समूह। एक वर्ष में वह बालिका कक्षा दो का अनुच्छेद पढ़ लेती है।</p>
+        <p><strong>क्यों महत्वपूर्ण:</strong> सबसे सस्ता गुणवत्ता सुधार नया भवन अथवा नई योजना नहीं — <span class="term">जहाँ बालक है वहीं से पढ़ाना</span> है।</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">06</div>
+      <div>
+        <h3>ईमानदार वाक्य</h3>
+        <p>भारत ने पहुँच हल कर ली और अधिगम अभी नहीं। यह अन्तर शिक्षकों की विफलता नहीं, बल्कि उस व्यवस्था की विफलता है जिसने सत्तर वर्ष तक गलत चीज़ मापी।</p>
+        <p><strong>क्यों महत्वपूर्ण:</strong> यही निष्कर्ष कारणों की सूची को तर्क में बदल देता है।</p>
+      </div>
+    </div>
+
+    <div class="pullquote rv">
+      <p>“हमने कक्षा में बालकों को गिना और यह पूछना भूल गए कि उसके भीतर क्या हुआ।”</p>
+      <cite>भारत में शैक्षिक गुणवत्ता की केन्द्रीय समस्या</cite>
+    </div>
+  </section>
+
+  <section id="meaning">
+    <div class="section-head rv">
+      <div class="story__head">अवधारणा 1</div>
+      <h2>अर्थ एवं संकेतक</h2>
+      <p>दो सूचियाँ — आदान और परिणाम। इनके बीच का अन्तर ही पूरा अध्याय है।</p>
+    </div>
+    <div class="grid">
+      <div class="card card--amber rv">
+        <div class="label">आदान</div>
+        <h3>क्या दिया गया</h3>
+        <ul>
+          <li>विद्यालयों एवं शिक्षकों की संख्या</li>
+          <li>विद्यार्थी-शिक्षक अनुपात</li>
+          <li>कमरे, शौचालय, बिजली, पुस्तकालय</li>
+          <li>समय पर पहुँची पाठ्यपुस्तकें</li>
+          <li>शिक्षकों की योग्यता</li>
+          <li>प्रति-बालक व्यय</li>
+        </ul>
+      </div>
+      <div class="card card--indigo rv rv-d1">
+        <div class="label">परिणाम</div>
+        <h3>क्या प्राप्त हुआ</h3>
+        <ul>
+          <li>पठन एवं अंकगणित का स्तर</li>
+          <li>अवधारण एवं पूर्णता दर</li>
+          <li>अगले स्तर पर संक्रमण</li>
+          <li>बोर्ड परीक्षा परिणाम</li>
+          <li>रोजगार-योग्यता एवं उच्च अध्ययन</li>
+          <li>समता — कौन अभी बाहर है</li>
+        </ul>
+      </div>
+      <div class="card card--green rv rv-d2">
+        <div class="label">परिभाषा</div>
+        <h3>शिक्षा का स्तर</h3>
+        <p>शिक्षा की गुणवत्ता का स्तर — जो इससे मापा जाता है कि अधिगमकर्ता वास्तव में क्या जानते एवं कर सकते हैं, तथा शिक्षक, पाठ्यक्रम, आकलन एवं अधोसंरचना उस अधिगम को कितनी सहायता देते हैं।</p>
+      </div>
+    </div>
+    <div class="callout rv">
+      <div class="callout__t">एक पंक्ति जो अंक दिलाती है</div>
+      <p>"किसी विद्यालय के स्तर का सर्वोत्तम एकल संकेतक उसका नामांकन अथवा भवन नहीं, बल्कि <strong>उसके बालक वास्तव में क्या कर सकते हैं</strong> है।"</p>
+    </div>
+  </section>
+
+  <section id="factors">
+    <div class="section-head rv">
+      <div class="story__head">अवधारणा 2</div>
+      <h2>स्तर को प्रभावित करने वाले कारक</h2>
+      <p>छह कारक — कक्षा के भीतर से लेकर गेट के बाहर तक।</p>
+    </div>
+    <div class="table-wrap rv">
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>कारक</th><th>स्तर को कैसे बढ़ाता अथवा घटाता है</th></tr></thead>
+          <tbody>
+            <tr><td><strong>शिक्षक की गुणवत्ता</strong></td><td>प्रशिक्षण, विषय-ज्ञान, उपस्थिति, प्रेरणा, कक्षा-आकार — विद्यालय-स्तर का सबसे प्रबल कारक</td></tr>
+            <tr><td><strong>पाठ्यक्रम</strong></td><td>प्रासंगिकता, अधिभार, तथा यह कि वह समझ के लिए पढ़ाया जाता है या "पूरा करने" के लिए</td></tr>
+            <tr><td><strong>आकलन</strong></td><td>यह स्मृति पूछता है या सक्षमता; और क्या परिणाम शिक्षण में लौटता है</td></tr>
+            <tr><td><strong>अधोसंरचना</strong></td><td>कमरे, प्रकाश, शौचालय, पुस्तकालय, प्रयोगशाला, सुरक्षा — आवश्यक, पर पर्याप्त नहीं</td></tr>
+            <tr><td><strong>पारिवारिक पृष्ठभूमि</strong></td><td>अभिभावकों की शिक्षा, आय, पोषण, भाषा, गृहकार्य में सहायता — विद्यालय से बाहर का सबसे प्रबल कारक</td></tr>
+            <tr><td><strong>विद्यालय नेतृत्व</strong></td><td>प्रधानाध्यापक की देखरेख, तथा विद्यालय प्रबन्धन समिति सक्रिय है या नहीं</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="decline">
+    <div class="section-head rv">
+      <div class="story__head">अवधारणा 3</div>
+      <h2>स्तर क्यों गिरता है — और क्या करें</h2>
+      <p>छह कारण, छह उपाय। इन्हें जोड़े में लिखिए; परीक्षक सन्तुलन पसन्द करते हैं।</p>
+    </div>
+    <div class="grid">
+      <div class="card card--rose rv"><div class="label">कारण 1</div><h3>गुणवत्ता के बिना विस्तार</h3><p>नामांकन शिक्षकों और सामग्री से तेज़ बढ़ा। <strong>उपाय:</strong> नामांकन के साथ शिक्षक-आपूर्ति की योजना; नई कक्षाएँ खोलने से पहले रिक्त पद भरें।</p></div>
+      <div class="card card--rose rv rv-d1"><div class="label">कारण 2</div><h3>रटंत एवं परीक्षा-दबाव</h3><p>परीक्षा परिभाषाएँ पूछती है, इसलिए कक्षा परिभाषाएँ पढ़ाती है। <strong>उपाय:</strong> सक्षमता-आधारित प्रश्न तथा सतत आकलन।</p></div>
+      <div class="card card--rose rv rv-d2"><div class="label">कारण 3</div><h3>दुर्बल शिक्षक शिक्षा</h3><p>पूर्व-सेवा प्रशिक्षण सैद्धान्तिक; सेवाकालीन प्रशिक्षण दुर्लभ। <strong>उपाय:</strong> चार-वर्षीय समेकित बी.एड., निष्ठा, विद्यालय-आधारित मार्गदर्शन।</p></div>
+      <div class="card card--green rv rv-d3"><div class="label">कारण 4</div><h3>अधिगम का मापन नहीं</h3><p>आँकड़े बालक गिनते थे, सक्षमताएँ नहीं। <strong>उपाय:</strong> असर, एनएएस, पीजीआई, यूडीआईएसई+ तथा निपुण भारत।</p></div>
+      <div class="card card--green rv rv-d4"><div class="label">कारण 5</div><h3>असमानता</h3><p>निजी ट्यूशन और कोचिंग अन्तर बढ़ाते हैं। <strong>उपाय:</strong> विद्यालय-समय में सही स्तर पर शिक्षण; कोचिंग का नियमन; सरकारी विद्यालयों को सुदृढ़ करना।</p></div>
+      <div class="card card--green rv rv-d4"><div class="label">कारण 6</div><h3>दुर्बल जवाबदेही</h3><p>जो बालक पढ़ नहीं सकता, उसके लिए कोई उत्तरदायी नहीं। <strong>उपाय:</strong> सक्रिय विद्यालय प्रबन्धन समिति, विद्यालय रिपोर्ट कार्ड, और अधिगम देखने वाला निरीक्षण।</p></div>
+    </div>
+  </section>
+
+  <section id="measures">
+    <div class="section-head rv">
+      <div class="story__head">अवधारणा 4</div>
+      <h2>स्तर का मापन एवं सुधार</h2>
+      <p>चार उपकरण, एक नीति — जानिए प्रत्येक वास्तव में क्या मापता है।</p>
+    </div>
+    <div class="table-wrap rv">
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>उपकरण</th><th>कौन चलाता है</th><th>क्या मापता है</th></tr></thead>
+          <tbody>
+            <tr><td><strong>असर (ASER)</strong></td><td>प्रथम (स्वतन्त्र)</td><td>घरों में जाकर बालकों का आधारभूत पठन एवं अंकगणित</td></tr>
+            <tr><td><strong>एनएएस</strong></td><td>एनसीईआरटी</td><td>राज्यों में विद्यालयी बालकों की अधिगम उपलब्धि</td></tr>
+            <tr><td><strong>पीजीआई</strong></td><td>शिक्षा मंत्रालय</td><td>छह क्षेत्रों के 70 संकेतकों पर राज्यों को श्रेणी</td></tr>
+            <tr><td><strong>यूडीआईएसई+</strong></td><td>शिक्षा मंत्रालय</td><td>विद्यालय-स्तरीय आँकड़े: नामांकन, शिक्षक, अधोसंरचना</td></tr>
+            <tr><td><strong>निपुण भारत</strong></td><td>शिक्षा मंत्रालय</td><td>कक्षा तीन तक आधारभूत साक्षरता एवं संख्याज्ञान (2021)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="callout rv">
+      <div class="callout__t">एनईपी 2020 — चार गुणवत्ता प्रावधान</div>
+      <p>राष्ट्रीय आकलन केन्द्र के रूप में <strong>परख</strong>; कक्षा 3, 5 और 8 में बोर्ड परीक्षा; रैंक के स्थान पर <strong>समग्र प्रगति-पत्र</strong>; और आधारभूत अधिगम हेतु <strong>निपुण भारत</strong>। चारों एक ही समस्या पर प्रहार करते हैं: व्यवस्था गलत चीज़ माप रही थी।</p>
+    </div>
+  </section>
+
+  <section id="exam">
+    <div class="section-head rv">
+      <div class="story__head">परीक्षा किट</div>
+      <h2>परीक्षा-कक्ष में छह चीज़ें</h2>
+    </div>
+    <div class="grid">
+      <div class="card card--indigo rv"><div class="label">परिभाषा</div><h3>बालक क्या कर सकता है</h3><p>विद्यालय के पास क्या है, वह नहीं।</p></div>
+      <div class="card card--amber rv rv-d1"><div class="label">अन्तर</div><h3>आदान बनाम परिणाम</h3><p>यहाँ के हर उत्तर की रीढ़।</p></div>
+      <div class="card card--green rv rv-d2"><div class="label">उपकरण</div><h3>असर · एनएएस · पीजीआई · यूडीआईएसई+</h3><p>स्वतन्त्र, एनसीईआरटी, मंत्रालय, मंत्रालय।</p></div>
+      <div class="card card--rose rv rv-d3"><div class="label">नीति</div><h3>निपुण भारत, 2021</h3><p>कक्षा तीन तक आधारभूत साक्षरता।</p></div>
+      <div class="card card--indigo rv rv-d4"><div class="label">एनईपी 2020</div><h3>परख · कक्षा 3/5/8 · समग्र कार्ड</h3><p>तीन मदों में आकलन सुधार।</p></div>
+      <div class="card card--amber rv rv-d4"><div class="label">ढाँचा</div><h3>परिभाषा → 5 बिन्दु → उदाहरण → निष्कर्ष</h3><p>परिभाषा, शीर्षकित बिन्दु, एक ठोस उदाहरण, एक पंक्ति का निष्कर्ष।</p></div>
+    </div>
+
+    <div class="tl rv" style="margin-top:26px">
+      <div class="tl__item"><span class="tl__when">1964–66</span><h3>कोठारी</h3><p>विस्तार के साथ गुणवत्ता; शिक्षा हेतु राष्ट्रीय आय का छह प्रतिशत।</p></div>
+      <div class="tl__item"><span class="tl__when">1986</span><h3>एनपीई एवं ऑपरेशन ब्लैकबोर्ड</h3><p>पहली नीति जिसने प्राथमिक शिक्षा की गुणवत्ता को प्राथमिकता माना।</p></div>
+      <div class="tl__item"><span class="tl__when">1993–2005</span><h3>यशपाल, एनसीएफ</h3><p>"भार के बिना अधिगम" (1993) तथा रचनावादी एनसीएफ 2005।</p></div>
+      <div class="tl__item"><span class="tl__when">2017–2021</span><h3>पीजीआई, निपुण, एनईपी</h3><p>प्रदर्शन-श्रेणी सूचकांक, निपुण भारत तथा एनईपी 2020 के आकलन सुधार।</p></div>
+    </div>
+  </section>
+
+  <section id="quiz">
+    <div class="section-head rv">
+      <div class="story__head">स्व-परीक्षण</div>
+      <h2>दस प्रश्न, दस उत्तर</h2>
+      <p>पहले स्वयं उत्तर दें, फिर खोलकर जाँचें। आठ या अधिक — अध्याय आपका।</p>
+    </div>
+    <div class="quiz rv">
+      <details><summary>शिक्षा के स्तर से क्या तात्पर्य है?</summary><div class="ans">शिक्षा की गुणवत्ता का स्तर — जो इससे मापा जाता है कि अधिगमकर्ता वास्तव में क्या जानते एवं कर सकते हैं, तथा शिक्षक, पाठ्यक्रम, आकलन एवं अधोसंरचना उस अधिगम को कितनी सहायता देते हैं।</div></details>
+      <details><summary>आदान एवं परिणाम संकेतकों में अन्तर बताइए।</summary><div class="ans">आदान वह है जो दिया गया — विद्यालय, शिक्षक, कमरे, पाठ्यपुस्तकें, व्यय। परिणाम वह है जो प्राप्त हुआ — पठन एवं अंकगणित का स्तर, अवधारण, पूर्णता, परीक्षा परिणाम तथा समता। गुणवत्ता दूसरी सूची में है।</div></details>
+      <details><summary>किसी विद्यालय के स्तर का सर्वोत्तम एकल संकेतक क्या है?</summary><div class="ans">उसके बालक वास्तव में क्या कर सकते हैं — उनका अधिगम, न कि नामांकन, भवन अथवा उपस्थिति के आँकड़े।</div></details>
+      <details><summary>शिक्षा के स्तर को प्रभावित करने वाले चार कारक बताइए।</summary><div class="ans">शिक्षक की गुणवत्ता, पाठ्यक्रम एवं आकलन, अधोसंरचना तथा विद्यालय नेतृत्व, और पारिवारिक पृष्ठभूमि — जिसमें शिक्षक विद्यालय-स्तर का तथा परिवार विद्यालय से बाहर का सबसे प्रबल कारक है।</div></details>
+      <details><summary>विस्तार कभी-कभी स्तर क्यों गिरा देता है?</summary><div class="ans">क्योंकि नामांकन शिक्षकों, सामग्री एवं देखरेख से तेज़ बढ़ सकता है; पद भरने से पहले नई कक्षाएँ खुल जाती हैं, कक्षा-आकार बढ़ता है, और संख्या सुधरने पर भी गुणवत्ता गिर जाती है।</div></details>
+      <details><summary>असर (ASER) क्या है और कौन चलाता है?</summary><div class="ans">वार्षिक शिक्षा स्थिति रिपोर्ट, प्रथम द्वारा चलाया जाने वाला स्वतन्त्र घरेलू सर्वेक्षण, जो बालकों के आधारभूत पठन एवं अंकगणित का परीक्षण उनके घरों में करता है।</div></details>
+      <details><summary>प्रदर्शन-श्रेणी सूचकांक (पीजीआई) क्या है?</summary><div class="ans">शिक्षा मंत्रालय का सूचकांक, जो राज्यों एवं केन्द्रशासित प्रदेशों को छह क्षेत्रों के लगभग सत्तर संकेतकों पर श्रेणी देता है, ताकि यह दिखे कि प्रत्येक विद्यालयी शिक्षा में कहाँ खड़ा है।</div></details>
+      <details><summary>निपुण भारत क्या है?</summary><div class="ans">एनईपी 2020 के अन्तर्गत 2021 में आरम्भ अभियान, जिसका लक्ष्य है कि प्रत्येक बालक कक्षा तीन के अन्त तक आधारभूत साक्षरता एवं संख्याज्ञान प्राप्त कर ले।</div></details>
+      <details><summary>एनईपी 2020 के तीन आकलन सुधार बताइए।</summary><div class="ans">राष्ट्रीय आकलन केन्द्र के रूप में परख; कक्षा 3, 5 और 8 में बोर्ड परीक्षा; तथा रैंक-आधारित रिपोर्टिंग के स्थान पर समग्र प्रगति-पत्र।</div></details>
+      <details><summary>सरकारी विद्यालय का स्तर कम व्यय में बढ़ाने के दो उपाय बताइए।</summary><div class="ans">सही स्तर पर शिक्षण — बालकों को कक्षा के बजाय उनकी जानकारी के अनुसार समूहों में बाँटकर, जो छूट गया उस पर समय देना; तथा सतत आकलन का प्रयोग वर्ष के अन्त में परीक्षा देने के बजाय शिक्षण में पुनर्निवेश के रूप में करना।</div></details>
+    </div>
+  </section>
+
+  <footer>
+    <p><strong>कक्षा 12 शिक्षाशास्त्र · अध्याय 14 — शिक्षा का स्तर।</strong> एनिमेटेड अध्ययन नोट्स।</p>
+    <p>इस अध्याय की हल की हुई प्रश्न-पुस्तिका का साथी दस्तावेज़। यहाँ का प्रत्येक तथ्य उस PDF में अंग्रेज़ी अनुवाद सहित भी उपलब्ध है।</p>
+  </footer>
+</div>
+
+<script>
+const prog = document.getElementById('prog');
+addEventListener('scroll', () => {
+  const h = document.documentElement;
+  prog.style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%';
+}, {passive:true});
+
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  });
+}, {threshold: 0.12, rootMargin: '0px 0px -8% 0px'});
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+</script>
+</body>
+</html>

@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>अध्याय 23 — बुद्धि · एनिमेटेड नोट्स</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:ital@0;1&family=Mukta:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --font-display:'Tiro Devanagari Hindi',Georgia,serif;
+  --font-body:'Mukta','Noto Sans Devanagari',system-ui,sans-serif;
+  --font-mono:'IBM Plex Mono','SF Mono',monospace;
+
+  --bg:#f4f2f7;
+  --surface:#fffdfe;
+  --surface-2:#ebe7f1;
+  --ink:#221c2e;
+  --ink-soft:#544b63;
+  --ink-dim:#8d8499;
+  --line:rgba(34,28,46,.13);
+  --line-strong:rgba(34,28,46,.24);
+
+  --purple:#6b3f8a;
+  --purple-soft:rgba(107,63,138,.10);
+  --teal:#1f6b6b;
+  --teal-soft:rgba(31,107,107,.10);
+  --gold:#a8801a;
+  --gold-soft:rgba(168,128,26,.13);
+  --rose:#a04a5e;
+  --rose-soft:rgba(160,74,94,.10);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#131019;--surface:#1b1724;--surface-2:#221d2c;
+    --ink:#efeaf5;--ink-soft:#b7aec4;--ink-dim:#857c93;
+    --line:rgba(239,234,245,.12);--line-strong:rgba(239,234,245,.22);
+    --purple:#c3a4e0;--purple-soft:rgba(195,164,224,.14);
+    --teal:#8ec9c9;--teal-soft:rgba(142,201,201,.14);
+    --gold:#e0bb5e;--gold-soft:rgba(224,187,94,.14);
+    --rose:#e0a0b0;--rose-soft:rgba(224,160,176,.14);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--font-body);background:var(--bg);color:var(--ink);font-size:17px;line-height:1.85;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background-image:radial-gradient(circle at 50% -12%, var(--purple-soft), transparent 58%)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px;position:relative;z-index:1}
+
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--purple),var(--gold));z-index:60;transition:width .1s linear}
+
+.chips{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%, transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);margin-bottom:6px}
+.chips__in{display:flex;gap:8px;overflow-x:auto;padding:10px 22px;max-width:1080px;margin:0 auto;scrollbar-width:none}
+.chips__in::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;font-family:var(--font-body);font-weight:500;font-size:13px;color:var(--ink-soft);text-decoration:none;border:1px solid var(--line-strong);border-radius:999px;padding:5px 14px;transition:.2s;white-space:nowrap}
+.chip:hover{color:var(--purple);border-color:var(--purple);background:var(--purple-soft)}
+
+.hero{padding:56px 0 8px}
+.kicker{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--purple);margin-bottom:16px}
+h1{font-family:var(--font-display);font-weight:400;font-size:clamp(34px,5.6vw,56px);line-height:1.26;margin:0 0 18px}
+h1 em{font-style:italic;color:var(--gold)}
+.lede{font-size:clamp(17px,1.6vw,19.5px);color:var(--ink-soft);max-width:62ch;margin:0 0 8px}
+.hero__meta{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 4px}
+.pill{font-family:var(--font-body);font-size:12.5px;font-weight:500;border-radius:6px;padding:4px 11px;background:var(--teal-soft);color:var(--teal)}
+
+.scene{margin:26px 0 8px;border:1px solid var(--line-strong);border-radius:16px;overflow:hidden;background:linear-gradient(180deg,#f6f1f8 0%,#f1eef4 55%,#ecebf0 100%);position:relative;box-shadow:0 18px 40px -28px rgba(34,28,46,.5)}
+@media (prefers-color-scheme: dark){.scene{background:linear-gradient(180deg,#1e1828 0%,#1f1a26 55%,#211d24 100%)}}
+.scene svg{display:block;width:100%;height:auto}
+.scene__cap{position:absolute;left:16px;bottom:12px;font-family:var(--font-body);font-size:12px;color:var(--ink-dim);background:color-mix(in srgb,var(--bg) 70%,transparent);padding:3px 10px;border-radius:5px}
+
+.story{padding:46px 0 10px}
+.story__head{font-family:var(--font-body);font-weight:600;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--teal);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.story__head::before{content:'';width:8px;height:8px;border-radius:50%;background:currentColor}
+h2{font-family:var(--font-display);font-weight:400;font-size:clamp(25px,3.4vw,36px);line-height:1.3;margin:0 0 10px}
+h3{font-family:var(--font-display);font-weight:400;font-size:21px;margin:0 0 4px;line-height:1.42}
+
+.scene-card{display:grid;grid-template-columns:64px 1fr;gap:18px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:14px 0;position:relative;box-shadow:0 1px 2px rgba(34,28,46,.05)}
+.scene-card__num{font-family:var(--font-mono);font-size:12px;font-weight:600;color:var(--purple);border:1px solid var(--line-strong);border-radius:10px;height:52px;display:flex;align-items:center;justify-content:center;background:var(--purple-soft)}
+.scene-card p{margin:6px 0 0;color:var(--ink-soft);font-size:16px}
+.scene-card p:first-of-type{margin-top:0}
+.scene-card .term{color:var(--purple);font-weight:600}
+@media (max-width:640px){.scene-card{grid-template-columns:1fr;gap:10px}.scene-card__num{width:52px}}
+
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(258px,1fr))}
+.grid>*{min-width:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px;transition:transform .25s ease,box-shadow .25s ease}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 26px -18px rgba(34,28,46,.5)}
+.card--purple{border-left:3px solid var(--purple)}
+.card--teal{border-left:3px solid var(--teal)}
+.card--gold{border-left:3px solid var(--gold)}
+.card--rose{border-left:3px solid var(--rose)}
+.label{font-family:var(--font-body);font-weight:600;font-size:11.5px;letter-spacing:.1em;color:var(--ink-dim);display:flex;align-items:center;gap:7px;margin-bottom:6px}
+.label::before{content:'';width:7px;height:7px;border-radius:50%;background:currentColor}
+.card--purple .label{color:var(--purple)}
+.card--teal .label{color:var(--teal)}
+.card--gold .label{color:var(--gold)}
+.card--rose .label{color:var(--rose)}
+.card ul{margin:8px 0 0;padding-left:1.2em}
+.card li{margin:4px 0;color:var(--ink-soft);font-size:15.5px}
+.card li::marker{color:var(--ink-dim)}
+
+section{padding:44px 0}
+.section-head{margin-bottom:22px}
+.section-head p{color:var(--ink-soft);max-width:62ch;margin:8px 0 0}
+
+.table-wrap{border:1px solid var(--line-strong);border-radius:14px;overflow:hidden;background:var(--surface)}
+.table-scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+thead{position:sticky;top:0;z-index:2}
+th{background:var(--surface-2);font-family:var(--font-body);font-weight:600;font-size:12px;color:var(--ink-dim);text-align:left;padding:12px 16px;border-bottom:2px solid var(--line-strong);white-space:nowrap}
+td{padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink-soft)}
+tbody tr:nth-child(even){background:var(--purple-soft)}
+tbody tr:hover{background:var(--gold-soft)}
+tbody tr:last-child td{border-bottom:none}
+td strong{color:var(--ink);font-weight:600}
+
+.tl{position:relative;padding-left:26px;margin-top:8px}
+.tl::before{content:'';position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:linear-gradient(180deg,var(--purple),var(--gold),var(--teal))}
+.tl__item{position:relative;padding:0 0 20px 8px}
+.tl__item::before{content:'';position:absolute;left:-24px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2.5px solid var(--purple)}
+.tl__item:nth-child(2)::before{border-color:var(--gold)}
+.tl__item:nth-child(3)::before{border-color:var(--teal)}
+.tl__item:nth-child(4)::before{border-color:var(--rose)}
+.tl__when{font-family:var(--font-body);font-weight:600;font-size:12px;color:var(--ink-dim);display:block;margin-bottom:2px}
+
+.pullquote{margin:34px 0;padding:6px 0 6px 22px;border-left:3px solid var(--purple)}
+.pullquote p{font-family:var(--font-display);font-size:clamp(18px,2vw,22px);line-height:1.7;margin:0;color:var(--ink)}
+.pullquote cite{display:block;margin-top:8px;font-family:var(--font-body);font-size:13px;color:var(--ink-dim);font-style:normal}
+
+.callout{padding:16px 20px;border-radius:12px;border-left:4px solid var(--gold);background:var(--gold-soft);margin:22px 0}
+.callout__t{font-weight:700;color:var(--gold);margin-bottom:6px;font-size:13px;letter-spacing:.06em}
+.callout p{margin:0;color:var(--ink-soft);font-size:15.5px}
+
+.quiz{background:var(--surface);border:1px solid var(--line-strong);border-radius:14px;overflow:hidden}
+.quiz details{border-bottom:1px solid var(--line)}
+.quiz details:last-child{border-bottom:none}
+.quiz summary{cursor:pointer;list-style:none;padding:14px 20px;display:flex;gap:12px;align-items:flex-start;font-weight:500;transition:background .15s;font-size:16px}
+.quiz summary::-webkit-details-marker{display:none}
+.quiz summary:hover{background:var(--surface-2)}
+.quiz summary::before{content:'?';font-family:var(--font-mono);font-size:12px;color:var(--purple);border:1px solid var(--purple);border-radius:50%;width:22px;height:22px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;margin-top:4px}
+.quiz details[open] summary::before{content:'✓';background:var(--purple);color:#fff;border-color:var(--purple)}
+.quiz .ans{padding:0 20px 16px 54px;color:var(--ink-soft);font-size:15.5px}
+
+footer{padding:50px 0 70px;border-top:1px solid var(--line);margin-top:30px;color:var(--ink-dim);font-size:14.5px}
+footer p{margin:6px 0}
+
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.2,.7,.3,1),transform .7s cubic-bezier(.2,.7,.3,1)}
+.rv.in{opacity:1;transform:none}
+.rv-d1{transition-delay:.07s}.rv-d2{transition-delay:.14s}.rv-d3{transition-delay:.21s}.rv-d4{transition-delay:.28s}
+
+@keyframes rise{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+@keyframes pulse{0%,100%{opacity:.35;transform:scale(.85)}50%{opacity:1;transform:scale(1.15)}}
+@keyframes drift{0%{transform:translate(0,0)}50%{transform:translate(3px,-4px)}100%{transform:translate(0,0)}}
+.node{animation:pulse 3.2s ease-in-out infinite;transform-origin:center}
+.node2{animation:pulse 3.2s ease-in-out infinite .8s;transform-origin:center}
+.node3{animation:pulse 3.2s ease-in-out infinite 1.6s;transform-origin:center}
+.spark{animation:drift 6s ease-in-out infinite}
+.bldg{animation:rise 1.2s .25s cubic-bezier(.2,.7,.3,1) both}
+.ground{animation:rise 1.4s .1s cubic-bezier(.2,.7,.3,1) both}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .rv{opacity:1;transform:none}
+}
+@media (max-width:768px){section{padding:32px 0}.hero{padding:34px 0 4px}body{font-size:16.5px}}
+</style>
+</head>
+<body>
+<div class="progress" id="prog"></div>
+
+<nav class="chips">
+  <div class="chips__in">
+    <a class="chip" href="#story">कहानी</a>
+    <a class="chip" href="#meaning">अर्थ</a>
+    <a class="chip" href="#theories">सिद्धांत</a>
+    <a class="chip" href="#iq">आईक्यू एवं सूत्र</a>
+    <a class="chip" href="#distribution">वितरण</a>
+    <a class="chip" href="#misuse">दुरुपयोग</a>
+    <a class="chip" href="#exam">परीक्षा किट</a>
+    <a class="chip" href="#quiz">स्व-परीक्षण</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <header class="hero">
+    <div class="kicker">कक्षा 12 शिक्षाशास्त्र · अध्याय 23</div>
+    <h1>बुद्धि<br><em>— पंचानबे और एक सौ तीस</em></h1>
+    <p class="lede">एक ही कक्षा के दो बालक। एक का अंक 130 और वह साइकिल की पंचर भी नहीं लगा सकता। दूसरे का अंक 95 और वह चौदह वर्ष में पिता की दुकान चला रहा है। परीक्षण ने कुछ वास्तविक मापा — पर सब कुछ नहीं।</p>
+    <div class="hero__meta">
+      <span class="pill">बिने, 1905</span>
+      <span class="pill">आईक्यू = माआ/काआ × 100</span>
+      <span class="pill">गार्डनर</span>
+    </div>
+
+    <div class="scene">
+      <svg viewBox="0 0 900 320" role="img" aria-label="सिर की रूपरेखा में चमकता तंत्रिका-जाल, अंक दिखाता रिपोर्ट कार्ड और पहेली का टुकड़ा">
+        <defs>
+          <linearGradient id="sky23" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#f6f1f9"/><stop offset="100%" stop-color="#f1eef4"/>
+          </linearGradient>
+          <radialGradient id="glow23" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#d9c2ea" stop-opacity=".9"/>
+            <stop offset="65%" stop-color="#c6a8dd" stop-opacity=".28"/>
+            <stop offset="100%" stop-color="#c6a8dd" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+
+        <rect width="900" height="320" fill="url(#sky23)"/>
+
+        <circle cx="270" cy="150" r="120" fill="url(#glow23)"/>
+
+        <g class="bldg">
+          <path d="M232 236 q-30 -40 -30 -86 q0 -68 68 -68 q66 0 68 66 q1 40 -22 62 l-4 26 z"
+                fill="none" stroke="#5a4a6a" stroke-width="4.5" stroke-linejoin="round"/>
+          <path d="M300 200 q22 -6 26 -22" fill="none" stroke="#5a4a6a" stroke-width="4" stroke-linecap="round"/>
+        </g>
+
+        <g stroke="#6b3f8a" stroke-width="1.4" opacity=".6">
+          <path d="M236 148 L268 120 M268 120 L300 150 M236 148 L268 176 M268 176 L300 150 M300 150 L312 116 M268 120 L268 176"/>
+        </g>
+        <circle class="node" cx="268" cy="120" r="5" fill="#6b3f8a"/>
+        <circle class="node2" cx="236" cy="148" r="4.4" fill="#1f6b6b"/>
+        <circle class="node3" cx="300" cy="150" r="5" fill="#a8801a"/>
+        <circle class="node" cx="268" cy="176" r="4.4" fill="#a04a5e"/>
+        <circle class="node2" cx="312" cy="116" r="3.6" fill="#6b3f8a"/>
+
+        <g class="bldg" style="animation-delay:.35s">
+          <rect x="470" y="86" width="150" height="120" rx="5" fill="#fffdf8" stroke="#8a7a62" stroke-width="3"/>
+          <path d="M492 112 h70" stroke="#c9bda8" stroke-width="3" stroke-linecap="round"/>
+          <text x="492" y="150" font-family="'IBM Plex Mono',monospace" font-size="26" fill="#6b3f8a">130</text>
+          <text x="492" y="186" font-family="'IBM Plex Mono',monospace" font-size="26" fill="#1f6b6b">95</text>
+        </g>
+
+        <g class="bldg" style="animation-delay:.6s">
+          <path d="M690 130 h44 v22 a10 10 0 0 0 0 20 v22 h-44 v-22 a10 10 0 0 0 0 -20 z"
+                fill="none" stroke="#a8801a" stroke-width="4" stroke-linejoin="round"/>
+        </g>
+
+        <circle class="spark" cx="660" cy="220" r="3" fill="#a8801a" opacity=".7"/>
+        <circle class="spark" cx="800" cy="120" r="2.4" fill="#6b3f8a" opacity=".6"/>
+
+        <rect x="0" y="256" width="900" height="64" fill="#e8e4ee"/>
+      </svg>
+      <span class="scene__cap">एक अंक · दो बालक · अनेक क्षमताएँ</span>
+    </div>
+  </header>
+
+  <section id="story">
+    <div class="section-head rv">
+      <div class="story__head">कहानी</div>
+      <h2>एक रिपोर्ट कार्ड के छह दृश्य</h2>
+      <p>इस अध्याय का प्रत्येक सिद्धांत इसी प्रश्न का उत्तर है कि वह एक अंक क्या बता सकता है और क्या नहीं।</p>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">01</div>
+      <div>
+        <h3>1904 — पेरिस</h3>
+        <p>फ्रांसीसी शिक्षा मंत्रालय बिने और साइमन से कहता है कि उन बालकों को पहचानें जिन्हें विद्यालय में विशेष सहायता चाहिए। वे निर्णय, समझ और तर्क का परीक्षण बनाते हैं — और बिने स्पष्ट लिखते हैं कि इस परीक्षण का प्रयोग सामान्य बालकों को श्रेणी देने के लिए नहीं किया जाना चाहिए।</p>
+        <p><strong>क्यों महत्वपूर्ण:</strong> यह उपकरण <span class="term">सहायता</span> के लिए बना था, और उसका पहला दुरुपयोग <span class="term">लेबल</span> देना बना।</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">02</div>
+      <div>
+        <h3>अंक आता है</h3>
+        <p>परीक्षण विद्यालय तक कार्ड पर छपे एक अंक के रूप में पहुँचता है। सुनीता को 130, मनोज को 95। कार्ड यह नहीं कहता कि वे क्या कर सकते हैं — केवल यह कि दूसरों की तुलना में वे कहाँ हैं।</p>
+        <p><strong>क्यों महत्वपूर्ण:</strong> आईक्यू <span class="term">सापेक्ष</span> अंक है। वह बालक की तुलना उसी आयु के बालकों से करता है, और बस इतना ही।</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">03</div>
+      <div>
+        <h3>सुनीता, 130</h3>
+        <p>उसे प्रतिभाशाली कहा जाता है, आगे बैठाया जाता है, कठिन सवाल दिए जाते हैं। वही बालिका गाँठ बाँधना नहीं जानती, छोटी बहन को शान्त नहीं कर पाती, कक्षा का पंखा ठीक नहीं कर पाती — और कोई उससे यह नहीं कहता।</p>
+        <p><strong>क्यों महत्वपूर्ण:</strong> परीक्षण ने शाब्दिक एवं संख्यात्मक तर्क मापा; उसने वह सब नहीं मापा जो एक व्यक्ति होता है।</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">04</div>
+      <div>
+        <h3>मनोज, 95</h3>
+        <p>उसे औसत कहकर पीछे बैठा दिया जाता है। चौदह वर्ष में वह पिता की साइकिल-मरम्मत की दुकान चलाता है, पुर्जों का दाम तय करता है, व्यापारियों से मोल-भाव करता है और हर ग्राहक का नाम याद रखता है।</p>
+        <p><strong>क्यों महत्वपूर्ण:</strong> जिन क्षमताओं ने उसे सक्षम बनाया वे परीक्षण में नहीं थीं — और यही गार्डनर की आपत्ति है।</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">05</div>
+      <div>
+        <h3>तो बुद्धि क्या है?</h3>
+        <p>स्पीयरमैन ने एक सामान्य कारक <em>g</em> पाया। थर्स्टन ने सात प्राथमिक क्षमताएँ। गिलफोर्ड ने त्रिआयामी प्रतिरूप बनाया। गार्डनर ने आठ स्वतन्त्र बुद्धियों का तर्क दिया। स्टर्नबर्ग ने तीन पक्ष बताए। सब एक ही प्रश्न का उत्तर भिन्न मानचित्रों से दे रहे थे।</p>
+        <p><strong>क्यों महत्वपूर्ण:</strong> सिद्धांतों में अन्तर आँकड़ों का नहीं, बल्कि इस बात का है कि <span class="term">एक अंक में एक व्यक्ति कितना समा सकता है</span>।</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">06</div>
+      <div>
+        <h3>सुधार</h3>
+        <p>वही कक्षा, दस वर्ष बाद: सुनीता अभियन्ता है, मनोज के तीन दुकानें हैं, और दोनों अच्छा कर रहे हैं। अंक ने थोड़ा पूर्वानुमान किया और बहुत कुछ तय कर दिया — और यही उसका वास्तविक खतरा है।</p>
+        <p><strong>क्यों महत्वपूर्ण:</strong> परीक्षण-अंक शिक्षण को सूचना दे, बालक का भविष्य तय न करे।</p>
+      </div>
+    </div>
+
+    <div class="pullquote rv">
+      <p>“बुद्धि व्यक्ति की वह समग्र एवं सामान्य क्षमता है जिससे वह सोद्देश्य कार्य कर सके, तर्कसंगत चिन्तन कर सके और अपने वातावरण से प्रभावी रूप से निपट सके।”</p>
+      <cite>डेविड वेक्सलर</cite>
+    </div>
+  </section>
+
+  <section id="meaning">
+    <div class="section-head rv">
+      <div class="story__head">अवधारणा 1</div>
+      <h2>अर्थ एवं प्रकृति</h2>
+      <p>चार विशेषताएँ, और वे दो शब्द जो अच्छे उत्तर को साधारण उत्तर से अलग करते हैं।</p>
+    </div>
+    <div class="grid">
+      <div class="card card--purple rv">
+        <div class="label">परिभाषा</div>
+        <h3>यह क्या है</h3>
+        <p>सोद्देश्य कार्य करने, तर्कसंगत चिन्तन करने तथा वातावरण से प्रभावी रूप से निपटने की समग्र एवं सामान्य क्षमता (वेक्सलर)। यह अनुभव से सीखने और अनुकूलन करने की क्षमता है।</p>
+      </div>
+      <div class="card card--teal rv rv-d1">
+        <div class="label">प्रकृति</div>
+        <h3>चार लक्षण</h3>
+        <ul>
+          <li><strong>समग्र</strong> — एक पूर्ण, भागों का योग नहीं</li>
+          <li><strong>अनुकूलनशील</strong> — वास्तविक परिस्थितियों में दिखती है</li>
+          <li><strong>वितरित</strong> — जनसंख्या में सामान्य रूप से फैली</li>
+          <li><strong>वंशानुक्रम एवं वातावरण दोनों से</strong> — प्रकृति और पोषण साथ</li>
+        </ul>
+      </div>
+      <div class="card card--gold rv rv-d2">
+        <div class="label">मुख्य शब्द</div>
+        <h3>दो शब्द जो प्रयोग करें</h3>
+        <p><strong>कालानुक्रमिक आयु (काआ)</strong> — वर्षों में वास्तविक आयु। <strong>मानसिक आयु (माआ)</strong> — जिस आयु-स्तर पर बालक प्रदर्शन करता है। आईक्यू दोनों की तुलना है।</p>
+      </div>
+    </div>
+    <div class="callout rv">
+      <div class="callout__t">अंक दिलाने वाला वाक्य</div>
+      <p>"बुद्धि कोई एक मापनीय मात्रा नहीं, बल्कि एक <strong>समग्र क्षमता</strong> है; आईक्यू अंक किसी एक समय पर कार्यों के एक नमूने पर प्रदर्शन का <strong>सापेक्ष</strong> सूचकांक है।"</p>
+    </div>
+  </section>
+
+  <section id="theories">
+    <div class="section-head rv">
+      <div class="story__head">अवधारणा 2</div>
+      <h2>बुद्धि के सिद्धांत</h2>
+      <p>छह सिद्धांत। नाम, दावा और प्रत्येक के लिए एक पंक्ति का प्रमाण याद रखिए।</p>
+    </div>
+    <div class="table-wrap rv">
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>सिद्धांतकार</th><th>दावा</th><th>मुख्य शब्द</th></tr></thead>
+          <tbody>
+            <tr><td><strong>स्पीयरमैन</strong></td><td>सभी क्षमताओं में एक सामान्य कारक तथा विशिष्ट कारक होते हैं</td><td><em>g</em> एवं <em>s</em></td></tr>
+            <tr><td><strong>थर्स्टन</strong></td><td>सात स्वतन्त्र प्राथमिक मानसिक क्षमताएँ</td><td>शाब्दिक, संख्यात्मक, स्थानिक, स्मृति, तर्क, शब्द-प्रवाह, प्रत्यक्षण गति</td></tr>
+            <tr><td><strong>गिलफोर्ड</strong></td><td>बुद्धि त्रिआयामी है: क्रियाएँ × विषयवस्तु × उत्पाद</td><td>SOI — 120 (बाद में 180) कारक</td></tr>
+            <tr><td><strong>गार्डनर</strong></td><td>आठ सापेक्षतः स्वतन्त्र बुद्धियाँ</td><td>बहु-बुद्धि — भाषायी, तार्किक-गणितीय, स्थानिक, संगीतात्मक, शारीरिक-गतिक, अन्तर्वैयक्तिक, अन्तःवैयक्तिक, प्राकृतिक</td></tr>
+            <tr><td><strong>स्टर्नबर्ग</strong></td><td>तीन पक्ष: विश्लेषणात्मक, सृजनात्मक, व्यावहारिक</td><td>त्रिआयामी सिद्धांत</td></tr>
+            <tr><td><strong>कैटेल</strong></td><td>दो व्यापक कारक: तरल एवं क्रिस्टलीय</td><td>Gf (तर्क) एवं Gc (अर्जित ज्ञान)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="callout rv">
+      <div class="callout__t">गार्डनर का शिक्षण-निहितार्थ</div>
+      <p>यदि क्षमताएँ सापेक्षतः स्वतन्त्र हैं, तो भाषा की परीक्षा में असफल बालक संगीत, खेल अथवा सामाजिक समझ में श्रेष्ठ हो सकता है — और शिक्षक का कार्य <strong>मार्ग खोजना</strong> है, एक मार्ग से निष्कर्ष निकालना नहीं।</p>
+    </div>
+  </section>
+
+  <section id="iq">
+    <div class="section-head rv">
+      <div class="story__head">अवधारणा 3</div>
+      <h2>आईक्यू एवं उसका मापन</h2>
+      <p>सूत्र, दो हल किए उदाहरण, और वे परीक्षण जिनके नाम लिखने हैं।</p>
+    </div>
+    <div class="table-wrap rv">
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>मद</th><th>विवरण</th></tr></thead>
+          <tbody>
+            <tr><td><strong>सूत्र (स्टर्न)</strong></td><td>आईक्यू = (मानसिक आयु ÷ कालानुक्रमिक आयु) × 100</td></tr>
+            <tr><td><strong>उदाहरण 1</strong></td><td>माआ 10, काआ 10 → (10 ÷ 10) × 100 = <strong>100</strong> (औसत)</td></tr>
+            <tr><td><strong>उदाहरण 2</strong></td><td>माआ 12, काआ 10 → (12 ÷ 10) × 100 = <strong>120</strong> (औसत से ऊपर)</td></tr>
+            <tr><td><strong>विचलन आईक्यू</strong></td><td>वेक्सलर से प्रयुक्त — बालक की तुलना समान आयु के साथियों से; माध्य 100, मानक विचलन 15</td></tr>
+            <tr><td><strong>व्यक्तिगत परीक्षण</strong></td><td>स्टैनफोर्ड–बिने, वेक्सलर इंटेलिजेंस स्केल फॉर चिल्ड्रन (WISC)</td></tr>
+            <tr><td><strong>समूह परीक्षण</strong></td><td>आर्मी अल्फा एवं बीटा; अधिकांश विद्यालयी छँटाई परीक्षण</td></tr>
+            <tr><td><strong>भारतीय परीक्षण</strong></td><td>भाटिया की कार्य-निष्पादन परीक्षण बैटरी; जलोटा का सामान्य मानसिक योग्यता समूह परीक्षण</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="distribution">
+    <div class="section-head rv">
+      <div class="story__head">अवधारणा 4</div>
+      <h2>आईक्यू का वितरण</h2>
+      <p>सामान्य वक्र — और वह वर्गीकरण जो परीक्षक अपेक्षित करता है।</p>
+    </div>
+    <div class="table-wrap rv">
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>आईक्यू सीमा</th><th>वर्गीकरण</th><th>लगभग भाग</th></tr></thead>
+          <tbody>
+            <tr><td>130 एवं अधिक</td><td>अति श्रेष्ठ / प्रतिभाशाली</td><td>लगभग 2%</td></tr>
+            <tr><td>120–129</td><td>श्रेष्ठ</td><td>लगभग 7%</td></tr>
+            <tr><td>110–119</td><td>उच्च औसत</td><td>लगभग 16%</td></tr>
+            <tr><td>90–109</td><td>औसत</td><td>लगभग 50%</td></tr>
+            <tr><td>80–89</td><td>निम्न औसत</td><td>लगभग 16%</td></tr>
+            <tr><td>70–79</td><td>सीमावर्ती</td><td>लगभग 7%</td></tr>
+            <tr><td>70 से नीचे</td><td>बौद्धिक अक्षमता (अनुकूली सीमाओं सहित)</td><td>लगभग 2%</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="callout rv">
+      <div class="callout__t">शिक्षक के लिए वक्र क्यों महत्वपूर्ण है</div>
+      <p>किसी भी कक्षा का आधा भाग औसत होगा और लगभग छठा भाग 90 से नीचे — यह कक्षा की विफलता नहीं, जनसंख्या का आकार है। इसीलिए शिक्षण <strong>फैलाव</strong> के लिए योजनाबद्ध होना चाहिए, मध्य के लिए नहीं।</p>
+    </div>
+  </section>
+
+  <section id="misuse">
+    <div class="section-head rv">
+      <div class="story__head">अवधारणा 5</div>
+      <h2>उपयोग, सीमाएँ एवं दुरुपयोग</h2>
+      <p>बही-खाते के दोनों पक्ष — और ईमानदार वाक्य।</p>
+    </div>
+    <div class="grid">
+      <div class="card card--teal rv"><div class="label">वैध उपयोग</div><h3>परीक्षण क्या कर सकता है</h3><ul><li>विशेष सहायता चाहने वाले बालकों की पहचान</li><li>विभेदित शिक्षण की योजना</li><li>शैक्षिक एवं व्यावसायिक निर्देशन</li><li>आगे के मूल्यांकन हेतु छँटाई</li></ul></div>
+      <div class="card card--rose rv rv-d1"><div class="label">सीमाएँ</div><h3>यह क्या नहीं कर सकता</h3><ul><li>यह सापेक्ष है, निरपेक्ष नहीं</li><li>यह केवल कुछ क्षमताओं का नमूना है</li><li>संस्कृति, भाषा एवं कोचिंग से प्रभावित</li><li>स्वास्थ्य एवं मनोदशा से अंक बदलते हैं</li><li>सृजनशीलता, चरित्र अथवा परिश्रम नहीं मापता</li></ul></div>
+      <div class="card card--gold rv rv-d2"><div class="label">दुरुपयोग</div><h3>क्या नहीं होना चाहिए</h3><ul><li>बालक को सार्वजनिक रूप से लेबल देना</li><li>एक अंक से संवर्ग अथवा करियर तय करना</li><li>भारतीय बालकों पर मानकीकृत न किए परीक्षण का प्रयोग</li><li>कम अंक को स्थिर भाग्य मानना</li></ul></div>
+    </div>
+    <div class="callout rv">
+      <div class="callout__t">सन्तुलित वाक्य</div>
+      <p>"बुद्धि परीक्षण सहायता चाहने वाले बालकों की पहचान तथा शिक्षण-योजना के लिए उपयोगी साधन हैं, पर वे एक क्षण पर क्षमताओं का एक नमूना मापते हैं और संस्कृति, भाषा एवं अवसर से प्रभावित होते हैं — इसलिए वे निर्णय को सूचना दे सकते हैं, पर बालक का भविष्य कभी तय नहीं कर सकते।"</p>
+    </div>
+  </section>
+
+  <section id="exam">
+    <div class="section-head rv">
+      <div class="story__head">परीक्षा किट</div>
+      <h2>परीक्षा-कक्ष में छह चीज़ें</h2>
+    </div>
+    <div class="grid">
+      <div class="card card--purple rv"><div class="label">सूत्र</div><h3>आईक्यू = माआ/काआ × 100</h3><p>स्टर्न का सूत्र; एक हल किया उदाहरण याद रखें।</p></div>
+      <div class="card card--teal rv rv-d1"><div class="label">नाम</div><h3>स्पीयरमैन · थर्स्टन · गिलफोर्ड</h3><p>g, सात प्राथमिक क्षमताएँ, SOI प्रतिरूप।</p></div>
+      <div class="card card--gold rv rv-d2"><div class="label">आधुनिक</div><h3>गार्डनर · स्टर्नबर्ग · कैटेल</h3><p>आठ बुद्धियाँ, त्रिआयामी, Gf/Gc।</p></div>
+      <div class="card card--rose rv rv-d3"><div class="label">संख्या</div><h3>माध्य 100, मानक विचलन 15</h3><p>85 से 115 के बीच 68%।</p></div>
+      <div class="card card--purple rv rv-d4"><div class="label">भारतीय परीक्षण</div><h3>भाटिया · जलोटा</h3><p>कार्य-निष्पादन बैटरी एवं समूह परीक्षण।</p></div>
+      <div class="card card--teal rv rv-d4"><div class="label">ढाँचा</div><h3>परिभाषा → 5 बिन्दु → उदाहरण → निष्कर्ष</h3><p>परिभाषा, शीर्षकित बिन्दु, एक ठोस उदाहरण, एक पंक्ति का निष्कर्ष।</p></div>
+    </div>
+
+    <div class="tl rv" style="margin-top:26px">
+      <div class="tl__item"><span class="tl__when">1904–1912</span><h3>बिने एवं स्टर्न</h3><p>पहला व्यावहारिक बुद्धि पैमाना; आईक्यू का सूत्र।</p></div>
+      <div class="tl__item"><span class="tl__when">1904–1938</span><h3>कारक सिद्धांत</h3><p>स्पीयरमैन का g; थर्स्टन की सात प्राथमिक क्षमताएँ; गिलफोर्ड का बुद्धि-संरचना प्रतिरूप।</p></div>
+      <div class="tl__item"><span class="tl__when">1939–1985</span><h3>वेक्सलर एवं आगे</h3><p>विचलन आईक्यू; कैटेल की तरल एवं क्रिस्टलीय बुद्धि।</p></div>
+      <div class="tl__item"><span class="tl__when">1983–1997</span><h3>बहुविध बुद्धियाँ</h3><p>गार्डनर की बहु-बुद्धि; स्टर्नबर्ग का त्रिआयामी सिद्धांत; एनसीएफ 2005 इसी बहुविध दृष्टि को दर्शाता है।</p></div>
+    </div>
+  </section>
+
+  <section id="quiz">
+    <div class="section-head rv">
+      <div class="story__head">स्व-परीक्षण</div>
+      <h2>दस प्रश्न, दस उत्तर</h2>
+      <p>पहले स्वयं उत्तर दें, फिर खोलकर जाँचें। आठ या अधिक — अध्याय आपका।</p>
+    </div>
+    <div class="quiz rv">
+      <details><summary>बुद्धि को परिभाषित कीजिए।</summary><div class="ans">व्यक्ति की वह समग्र एवं सामान्य क्षमता जिससे वह सोद्देश्य कार्य कर सके, तर्कसंगत चिन्तन कर सके और अपने वातावरण से प्रभावी रूप से निपट सके (वेक्सलर) — अर्थात् अनुभव से सीखने और अनुकूलन करने की क्षमता।</div></details>
+      <details><summary>आईक्यू का सूत्र लिखिए और एक हल किया उदाहरण दीजिए।</summary><div class="ans">आईक्यू = (मानसिक आयु ÷ कालानुक्रमिक आयु) × 100। मानसिक आयु 12 और कालानुक्रमिक आयु 10 वाले बालक का आईक्यू = (12 ÷ 10) × 100 = 120।</div></details>
+      <details><summary>स्पीयरमैन ने क्या प्रस्तुत किया?</summary><div class="ans">यह कि सभी बौद्धिक क्षमताओं में एक सामान्य कारक g होता है, साथ में प्रत्येक कार्य के लिए विशिष्ट कारक s। किसी भी कार्य पर प्रदर्शन दोनों पर निर्भर करता है।</div></details>
+      <details><summary>थर्स्टन की प्राथमिक मानसिक क्षमताओं के नाम बताइए।</summary><div class="ans">शाब्दिक बोध, संख्यात्मक क्षमता, स्थानिक सम्बन्ध, स्मृति, तर्क, शब्द-प्रवाह तथा प्रत्यक्षण गति — सात सापेक्षतः स्वतन्त्र क्षमताएँ।</div></details>
+      <details><summary>गिलफोर्ड का बुद्धि-संरचना प्रतिरूप क्या है?</summary><div class="ans">एक त्रिआयामी प्रतिरूप जिसमें प्रत्येक बौद्धिक कार्य में एक क्रिया (जैसे संज्ञान अथवा मूल्यांकन), एक विषयवस्तु (जैसे आकृतिक अथवा शाब्दिक) तथा एक उत्पाद (जैसे इकाई अथवा सम्बन्ध) होता है — मूलतः 120 कारक।</div></details>
+      <details><summary>गार्डनर की बुद्धियों के नाम बताइए।</summary><div class="ans">भाषायी, तार्किक-गणितीय, स्थानिक, संगीतात्मक, शारीरिक-गतिक, अन्तर्वैयक्तिक, अन्तःवैयक्तिक तथा प्राकृतिक।</div></details>
+      <details><summary>स्टर्नबर्ग का त्रिआयामी सिद्धांत क्या है?</summary><div class="ans">बुद्धि के तीन पक्ष — विश्लेषणात्मक (घटकीय), सृजनात्मक (अनुभवात्मक) तथा व्यावहारिक (सन्दर्भिक) — और व्यक्ति एक में श्रेष्ठ तथा दूसरे में दुर्बल हो सकता है।</div></details>
+      <details><summary>तरल और क्रिस्टलीय बुद्धि में अन्तर बताइए।</summary><div class="ans">तरल बुद्धि नई समस्याओं पर तर्क करने की क्षमता है, जो प्रारम्भिक वयस्कता में शिखर पर होती है; क्रिस्टलीय बुद्धि अर्जित ज्ञान एवं कौशल है, जो अनुभव के साथ बढ़ता रहता है।</div></details>
+      <details><summary>बुद्धि परीक्षणों की सीमाएँ बताइए।</summary><div class="ans">वे निरपेक्ष के स्थान पर सापेक्ष अंक देते हैं, केवल कुछ क्षमताओं का नमूना लेते हैं, संस्कृति, भाषा, विद्यालयी शिक्षा एवं कोचिंग से प्रभावित होते हैं, स्वास्थ्य एवं मनोदशा से अंक बदलते हैं, तथा सृजनशीलता, चरित्र अथवा परिश्रम नहीं मापते।</div></details>
+      <details><summary>भारत में विकसित दो बुद्धि परीक्षणों के नाम बताइए।</summary><div class="ans">भाटिया की कार्य-निष्पादन परीक्षण बैटरी तथा जलोटा का सामान्य मानसिक योग्यता समूह परीक्षण।</div></details>
+    </div>
+  </section>
+
+  <footer>
+    <p><strong>कक्षा 12 शिक्षाशास्त्र · अध्याय 23 — बुद्धि।</strong> एनिमेटेड अध्ययन नोट्स।</p>
+    <p>इस अध्याय की हल की हुई प्रश्न-पुस्तिका का साथी दस्तावेज़। यहाँ का प्रत्येक तथ्य उस PDF में अंग्रेज़ी अनुवाद सहित भी उपलब्ध है।</p>
+  </footer>
+</div>
+
+<script>
+const prog = document.getElementById('prog');
+addEventListener('scroll', () => {
+  const h = document.documentElement;
+  prog.style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%';
+}, {passive:true});
+
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  });
+}, {threshold: 0.12, rootMargin: '0px 0px -8% 0px'});
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+</script>
+</body>
+</html>

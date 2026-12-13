@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 23 — Intelligence · Animated Notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Karla:wght@300;400;600&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --font-display:'Marcellus',Georgia,serif;
+  --font-body:'Karla',system-ui,sans-serif;
+  --font-mono:'IBM Plex Mono','SF Mono',monospace;
+
+  --bg:#f4f2f7;
+  --surface:#fffdfe;
+  --surface-2:#ebe7f1;
+  --ink:#221c2e;
+  --ink-soft:#544b63;
+  --ink-dim:#8d8499;
+  --line:rgba(34,28,46,.13);
+  --line-strong:rgba(34,28,46,.24);
+
+  --purple:#6b3f8a;
+  --purple-soft:rgba(107,63,138,.10);
+  --teal:#1f6b6b;
+  --teal-soft:rgba(31,107,107,.10);
+  --gold:#a8801a;
+  --gold-soft:rgba(168,128,26,.13);
+  --rose:#a04a5e;
+  --rose-soft:rgba(160,74,94,.10);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#131019;--surface:#1b1724;--surface-2:#221d2c;
+    --ink:#efeaf5;--ink-soft:#b7aec4;--ink-dim:#857c93;
+    --line:rgba(239,234,245,.12);--line-strong:rgba(239,234,245,.22);
+    --purple:#c3a4e0;--purple-soft:rgba(195,164,224,.14);
+    --teal:#8ec9c9;--teal-soft:rgba(142,201,201,.14);
+    --gold:#e0bb5e;--gold-soft:rgba(224,187,94,.14);
+    --rose:#e0a0b0;--rose-soft:rgba(224,160,176,.14);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--font-body);background:var(--bg);color:var(--ink);font-size:16.5px;line-height:1.76;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background-image:radial-gradient(circle at 50% -12%, var(--purple-soft), transparent 58%)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px;position:relative;z-index:1}
+
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--purple),var(--gold));z-index:60;transition:width .1s linear}
+
+.chips{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%, transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);margin-bottom:6px}
+.chips__in{display:flex;gap:8px;overflow-x:auto;padding:10px 22px;max-width:1080px;margin:0 auto;scrollbar-width:none}
+.chips__in::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);text-decoration:none;border:1px solid var(--line-strong);border-radius:999px;padding:6px 13px;transition:.2s;white-space:nowrap}
+.chip:hover{color:var(--purple);border-color:var(--purple);background:var(--purple-soft)}
+
+.hero{padding:56px 0 8px}
+.kicker{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--purple);margin-bottom:16px}
+h1{font-family:var(--font-display);font-weight:400;font-size:clamp(34px,5.8vw,58px);line-height:1.12;letter-spacing:-.01em;margin:0 0 18px}
+h1 em{font-style:italic;color:var(--gold)}
+.lede{font-size:clamp(17px,1.6vw,19.5px);color:var(--ink-soft);max-width:60ch;margin:0 0 8px}
+.hero__meta{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 4px}
+.pill{font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;border-radius:6px;padding:5px 10px;background:var(--teal-soft);color:var(--teal)}
+
+.scene{margin:26px 0 8px;border:1px solid var(--line-strong);border-radius:16px;overflow:hidden;background:linear-gradient(180deg,#f6f1f8 0%,#f1eef4 55%,#ecebf0 100%);position:relative;box-shadow:0 18px 40px -28px rgba(34,28,46,.5)}
+@media (prefers-color-scheme: dark){.scene{background:linear-gradient(180deg,#1e1828 0%,#1f1a26 55%,#211d24 100%)}}
+.scene svg{display:block;width:100%;height:auto}
+.scene__cap{position:absolute;left:16px;bottom:12px;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-dim);background:color-mix(in srgb,var(--bg) 70%,transparent);padding:4px 9px;border-radius:5px}
+
+.story{padding:46px 0 10px}
+.story__head{font-family:var(--font-mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--teal);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.story__head::before{content:'';width:8px;height:8px;border-radius:50%;background:currentColor}
+h2{font-family:var(--font-display);font-weight:400;font-size:clamp(25px,3.4vw,36px);line-height:1.2;margin:0 0 12px}
+h3{font-family:var(--font-display);font-weight:400;font-size:20px;margin:0 0 6px;line-height:1.3}
+
+.scene-card{display:grid;grid-template-columns:64px 1fr;gap:18px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:14px 0;position:relative;box-shadow:0 1px 2px rgba(34,28,46,.05)}
+.scene-card__num{font-family:var(--font-mono);font-size:12px;font-weight:600;color:var(--purple);border:1px solid var(--line-strong);border-radius:10px;height:52px;display:flex;align-items:center;justify-content:center;background:var(--purple-soft)}
+.scene-card p{margin:6px 0 0;color:var(--ink-soft);font-size:15.5px}
+.scene-card p:first-of-type{margin-top:0}
+.scene-card .term{color:var(--purple);font-weight:600}
+@media (max-width:640px){.scene-card{grid-template-columns:1fr;gap:10px}.scene-card__num{width:52px}}
+
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(258px,1fr))}
+.grid>*{min-width:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px;transition:transform .25s ease,box-shadow .25s ease}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 26px -18px rgba(34,28,46,.5)}
+.card--purple{border-left:3px solid var(--purple)}
+.card--teal{border-left:3px solid var(--teal)}
+.card--gold{border-left:3px solid var(--gold)}
+.card--rose{border-left:3px solid var(--rose)}
+.label{font-family:var(--font-mono);font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-dim);display:flex;align-items:center;gap:7px;margin-bottom:8px}
+.label::before{content:'';width:7px;height:7px;border-radius:50%;background:currentColor}
+.card--purple .label{color:var(--purple)}
+.card--teal .label{color:var(--teal)}
+.card--gold .label{color:var(--gold)}
+.card--rose .label{color:var(--rose)}
+.card ul{margin:8px 0 0;padding-left:1.15em}
+.card li{margin:4px 0;color:var(--ink-soft);font-size:15px}
+.card li::marker{color:var(--ink-dim)}
+
+section{padding:44px 0}
+.section-head{margin-bottom:22px}
+.section-head p{color:var(--ink-soft);max-width:62ch;margin:8px 0 0}
+
+.table-wrap{border:1px solid var(--line-strong);border-radius:14px;overflow:hidden;background:var(--surface)}
+.table-scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+thead{position:sticky;top:0;z-index:2}
+th{background:var(--surface-2);font-family:var(--font-mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-dim);text-align:left;padding:12px 16px;border-bottom:2px solid var(--line-strong);white-space:nowrap}
+td{padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink-soft)}
+tbody tr:nth-child(even){background:var(--purple-soft)}
+tbody tr:hover{background:var(--gold-soft)}
+tbody tr:last-child td{border-bottom:none}
+td strong{color:var(--ink);font-weight:600}
+
+.tl{position:relative;padding-left:26px;margin-top:8px}
+.tl::before{content:'';position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:linear-gradient(180deg,var(--purple),var(--gold),var(--teal))}
+.tl__item{position:relative;padding:0 0 20px 8px}
+.tl__item::before{content:'';position:absolute;left:-24px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2.5px solid var(--purple)}
+.tl__item:nth-child(2)::before{border-color:var(--gold)}
+.tl__item:nth-child(3)::before{border-color:var(--teal)}
+.tl__item:nth-child(4)::before{border-color:var(--rose)}
+.tl__when{font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-dim);display:block;margin-bottom:2px}
+
+.pullquote{margin:34px 0;padding:6px 0 6px 22px;border-left:3px solid var(--purple)}
+.pullquote p{font-family:var(--font-display);font-style:italic;font-size:clamp(19px,2.2vw,24px);line-height:1.42;margin:0;color:var(--ink)}
+.pullquote cite{display:block;margin-top:8px;font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-dim);font-style:normal}
+
+.callout{padding:16px 20px;border-radius:12px;border-left:4px solid var(--gold);background:var(--gold-soft);margin:22px 0}
+.callout__t{font-weight:700;color:var(--gold);margin-bottom:6px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.callout p{margin:0;color:var(--ink-soft);font-size:15px}
+
+.quiz{background:var(--surface);border:1px solid var(--line-strong);border-radius:14px;overflow:hidden}
+.quiz details{border-bottom:1px solid var(--line)}
+.quiz details:last-child{border-bottom:none}
+.quiz summary{cursor:pointer;list-style:none;padding:14px 20px;display:flex;gap:12px;align-items:flex-start;font-weight:500;transition:background .15s}
+.quiz summary::-webkit-details-marker{display:none}
+.quiz summary:hover{background:var(--surface-2)}
+.quiz summary::before{content:'?';font-family:var(--font-mono);font-size:11px;color:var(--purple);border:1px solid var(--purple);border-radius:50%;width:20px;height:20px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.quiz details[open] summary::before{content:'✓';background:var(--purple);color:#fff;border-color:var(--purple)}
+.quiz .ans{padding:0 20px 16px 52px;color:var(--ink-soft);font-size:15px}
+
+footer{padding:50px 0 70px;border-top:1px solid var(--line);margin-top:30px;color:var(--ink-dim);font-size:14px}
+footer p{margin:6px 0}
+
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.2,.7,.3,1),transform .7s cubic-bezier(.2,.7,.3,1)}
+.rv.in{opacity:1;transform:none}
+.rv-d1{transition-delay:.07s}.rv-d2{transition-delay:.14s}.rv-d3{transition-delay:.21s}.rv-d4{transition-delay:.28s}
+
+@keyframes rise{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+@keyframes pulse{0%,100%{opacity:.35;transform:scale(.85)}50%{opacity:1;transform:scale(1.15)}}
+@keyframes drift{0%{transform:translate(0,0)}50%{transform:translate(3px,-4px)}100%{transform:translate(0,0)}}
+@keyframes turn{0%,45%{transform:rotateY(0)}55%,100%{transform:rotateY(180deg)}}
+.node{animation:pulse 3.2s ease-in-out infinite;transform-origin:center}
+.node2{animation:pulse 3.2s ease-in-out infinite .8s;transform-origin:center}
+.node3{animation:pulse 3.2s ease-in-out infinite 1.6s;transform-origin:center}
+.spark{animation:drift 6s ease-in-out infinite}
+.bldg{animation:rise 1.2s .25s cubic-bezier(.2,.7,.3,1) both}
+.ground{animation:rise 1.4s .1s cubic-bezier(.2,.7,.3,1) both}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .rv{opacity:1;transform:none}
+}
+@media (max-width:768px){section{padding:32px 0}.hero{padding:34px 0 4px}}
+</style>
+</head>
+<body>
+<div class="progress" id="prog"></div>
+
+<nav class="chips">
+  <div class="chips__in">
+    <a class="chip" href="#story">The Story</a>
+    <a class="chip" href="#meaning">Meaning</a>
+    <a class="chip" href="#theories">Theories</a>
+    <a class="chip" href="#iq">IQ &amp; Formula</a>
+    <a class="chip" href="#distribution">Distribution</a>
+    <a class="chip" href="#misuse">Misuse</a>
+    <a class="chip" href="#exam">Exam Kit</a>
+    <a class="chip" href="#quiz">Self-Test</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <header class="hero">
+    <div class="kicker">Class 12 Pedagogy · Chapter 23</div>
+    <h1>Intelligence<br><em>— ninety-five and one hundred and thirty</em></h1>
+    <p class="lede">Two children in one class. One scored 130 and could not mend a bicycle. The other scored 95 and ran his father's shop at fourteen. The test measured something real — but it did not measure everything.</p>
+    <div class="hero__meta">
+      <span class="pill">Binet, 1905</span>
+      <span class="pill">IQ = MA/CA × 100</span>
+      <span class="pill">Gardner</span>
+    </div>
+
+    <div class="scene">
+      <svg viewBox="0 0 900 320" role="img" aria-label="A head profile with a glowing neural network inside, a report card showing scores, and a puzzle piece">
+        <defs>
+          <linearGradient id="sky23" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#f6f1f9"/><stop offset="100%" stop-color="#f1eef4"/>
+          </linearGradient>
+          <radialGradient id="glow23" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#d9c2ea" stop-opacity=".9"/>
+            <stop offset="65%" stop-color="#c6a8dd" stop-opacity=".28"/>
+            <stop offset="100%" stop-color="#c6a8dd" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+
+        <rect width="900" height="320" fill="url(#sky23)"/>
+
+        <!-- glow behind head -->
+        <circle cx="270" cy="150" r="120" fill="url(#glow23)"/>
+
+        <!-- head profile -->
+        <g class="bldg">
+          <path d="M232 236 q-30 -40 -30 -86 q0 -68 68 -68 q66 0 68 66 q1 40 -22 62 l-4 26 z"
+                fill="none" stroke="#5a4a6a" stroke-width="4.5" stroke-linejoin="round"/>
+          <path d="M300 200 q22 -6 26 -22" fill="none" stroke="#5a4a6a" stroke-width="4" stroke-linecap="round"/>
+        </g>
+
+        <!-- neural network inside head -->
+        <g stroke="#6b3f8a" stroke-width="1.4" opacity=".6">
+          <path d="M236 148 L268 120 M268 120 L300 150 M236 148 L268 176 M268 176 L300 150 M300 150 L312 116 M268 120 L268 176"/>
+        </g>
+        <circle class="node" cx="268" cy="120" r="5" fill="#6b3f8a"/>
+        <circle class="node2" cx="236" cy="148" r="4.4" fill="#1f6b6b"/>
+        <circle class="node3" cx="300" cy="150" r="5" fill="#a8801a"/>
+        <circle class="node" cx="268" cy="176" r="4.4" fill="#a04a5e"/>
+        <circle class="node2" cx="312" cy="116" r="3.6" fill="#6b3f8a"/>
+
+        <!-- report card -->
+        <g class="bldg" style="animation-delay:.35s">
+          <rect x="470" y="86" width="150" height="120" rx="5" fill="#fffdf8" stroke="#8a7a62" stroke-width="3"/>
+          <path d="M492 112 h70" stroke="#c9bda8" stroke-width="3" stroke-linecap="round"/>
+          <text x="492" y="150" font-family="'IBM Plex Mono',monospace" font-size="26" fill="#6b3f8a">130</text>
+          <text x="492" y="186" font-family="'IBM Plex Mono',monospace" font-size="26" fill="#1f6b6b">95</text>
+        </g>
+
+        <!-- puzzle piece -->
+        <g class="bldg" style="animation-delay:.6s">
+          <path d="M690 130 h44 v22 a10 10 0 0 0 0 20 v22 h-44 v-22 a10 10 0 0 0 0 -20 z"
+                fill="none" stroke="#a8801a" stroke-width="4" stroke-linejoin="round"/>
+        </g>
+
+        <!-- spark -->
+        <circle class="spark" cx="660" cy="220" r="3" fill="#a8801a" opacity=".7"/>
+        <circle class="spark" cx="800" cy="120" r="2.4" fill="#6b3f8a" opacity=".6"/>
+
+        <rect x="0" y="256" width="900" height="64" fill="#e8e4ee"/>
+      </svg>
+      <span class="scene__cap">One number · two children · many abilities</span>
+    </div>
+  </header>
+
+  <section id="story">
+    <div class="section-head rv">
+      <div class="story__head">The story</div>
+      <h2>Six scenes from one report card</h2>
+      <p>Every theory in this chapter is an argument about what that single number can and cannot mean.</p>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">01</div>
+      <div>
+        <h3>1904 — Paris</h3>
+        <p>The French Ministry asks Binet and Simon to identify children who need special help in school. They build a test of judgement, comprehension and reasoning — and Binet writes, clearly, that the test must not be used to rank normal children.</p>
+        <p><strong>Why it matters:</strong> the instrument was built to <span class="term">help</span>, and its first misuse was to <span class="term">label</span>.</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">02</div>
+      <div>
+        <h3>The number arrives</h3>
+        <p>The test reaches the school as a single score printed on a card. 130 for Sunita, 95 for Manoj. The card says nothing about what either of them can do — only where each stands against the others.</p>
+        <p><strong>Why it matters:</strong> an IQ is a <span class="term">relative</span> score. It compares a child with children of the same age, nothing more.</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">03</div>
+      <div>
+        <h3>Sunita, 130</h3>
+        <p>She is called gifted, moved to the front, given harder sums. She is also the child who cannot tie a knot, calm a younger cousin or fix the class fan — and no one asks her to.</p>
+        <p><strong>Why it matters:</strong> the test measured verbal and numerical reasoning; it did not measure everything a person is.</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">04</div>
+      <div>
+        <h3>Manoj, 95</h3>
+        <p>He is called average and seated at the back. At fourteen he runs his father's cycle repair shop, prices parts, argues with suppliers and remembers every customer's name.</p>
+        <p><strong>Why it matters:</strong> the abilities that made him competent were not on the test — which is exactly Gardner's objection.</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">05</div>
+      <div>
+        <h3>So what is intelligence?</h3>
+        <p>Spearman found one general factor, <em>g</em>. Thurstone found seven primary abilities. Guilford drew a three-dimensional model. Gardner argued for eight independent intelligences. Sternberg described three. Each was answering the same question with a different map.</p>
+        <p><strong>Why it matters:</strong> the theories differ not about the data but about <span class="term">how much of a person one score can hold</span>.</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">06</div>
+      <div>
+        <h3>The correction</h3>
+        <p>The same class, ten years later: Sunita is an engineer, Manoj owns three shops, and both are doing well. The number predicted a little and decided a lot — which is the exact danger of it.</p>
+        <p><strong>Why it matters:</strong> a test score should inform teaching, not fix a child's future.</p>
+      </div>
+    </div>
+
+    <div class="pullquote rv">
+      <p>“Intelligence is the aggregate or global capacity of the individual to act purposefully, to think rationally and to deal effectively with his environment.”</p>
+      <cite>David Wechsler</cite>
+    </div>
+  </section>
+
+  <section id="meaning">
+    <div class="section-head rv">
+      <div class="story__head">Concept 1</div>
+      <h2>Meaning and nature</h2>
+      <p>Four characteristics, and the two words that separate a good answer from a mediocre one.</p>
+    </div>
+    <div class="grid">
+      <div class="card card--purple rv">
+        <div class="label">Definition</div>
+        <h3>What it is</h3>
+        <p>The aggregate or global capacity to act purposefully, think rationally and deal effectively with the environment (Wechsler). It is the ability to learn from experience and adapt.</p>
+      </div>
+      <div class="card card--teal rv rv-d1">
+        <div class="label">Nature</div>
+        <h3>Four features</h3>
+        <ul>
+          <li><strong>Global</strong> — a whole, not a sum of parts</li>
+          <li><strong>Adaptive</strong> — shown in real situations</li>
+          <li><strong>Distributed</strong> — normally spread across a population</li>
+          <li><strong>Both inherited and shaped</strong> — nature and nurture together</li>
+        </ul>
+      </div>
+      <div class="card card--gold rv rv-d2">
+        <div class="label">Key terms</div>
+        <h3>Two words to use</h3>
+        <p><strong>Chronological age (CA)</strong> — actual age in years. <strong>Mental age (MA)</strong> — the age level at which a child performs. IQ compares the two.</p>
+      </div>
+    </div>
+    <div class="callout rv">
+      <div class="callout__t">The sentence that scores</div>
+      <p>"Intelligence is not a single measurable quantity but a <strong>global capacity</strong>; an IQ score is a <strong>relative</strong> index of performance on one sample of tasks at one point in time."</p>
+    </div>
+  </section>
+
+  <section id="theories">
+    <div class="section-head rv">
+      <div class="story__head">Concept 2</div>
+      <h2>Theories of intelligence</h2>
+      <p>Six theories. Learn the name, the claim, and one line of evidence for each.</p>
+    </div>
+    <div class="table-wrap rv">
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Theorist</th><th>Claim</th><th>Key term</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Spearman</strong></td><td>All abilities share one general factor, plus specific ones</td><td><em>g</em> and <em>s</em></td></tr>
+            <tr><td><strong>Thurstone</strong></td><td>Seven independent primary mental abilities</td><td>PMA — verbal, numerical, spatial, memory, reasoning, fluency, perceptual speed</td></tr>
+            <tr><td><strong>Guilford</strong></td><td>Intelligence is three-dimensional: operations × contents × products</td><td>SOI — 120 (later 180) factors</td></tr>
+            <tr><td><strong>Gardner</strong></td><td>Eight relatively independent intelligences</td><td>Multiple intelligences — linguistic, logical-mathematical, spatial, musical, bodily-kinaesthetic, interpersonal, intrapersonal, naturalistic</td></tr>
+            <tr><td><strong>Sternberg</strong></td><td>Three aspects: analytical, creative, practical</td><td>Triarchic theory</td></tr>
+            <tr><td><strong>Cattell</strong></td><td>Two broad factors: fluid and crystallised</td><td>Gf (reasoning) and Gc (acquired knowledge)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="callout rv">
+      <div class="callout__t">The teaching implication of Gardner</div>
+      <p>If abilities are relatively independent, then a child who fails a language test may excel at music, sport or social understanding — and the teacher's job is to <strong>find the channel</strong>, not to conclude from one channel.</p>
+    </div>
+  </section>
+
+  <section id="iq">
+    <div class="section-head rv">
+      <div class="story__head">Concept 3</div>
+      <h2>IQ and its measurement</h2>
+      <p>The formula, two worked examples, and the tests to name.</p>
+    </div>
+    <div class="table-wrap rv">
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Item</th><th>Detail</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Formula (Stern)</strong></td><td>IQ = (Mental Age ÷ Chronological Age) × 100</td></tr>
+            <tr><td><strong>Example 1</strong></td><td>MA 10, CA 10 → (10 ÷ 10) × 100 = <strong>100</strong> (average)</td></tr>
+            <tr><td><strong>Example 2</strong></td><td>MA 12, CA 10 → (12 ÷ 10) × 100 = <strong>120</strong> (above average)</td></tr>
+            <tr><td><strong>Deviation IQ</strong></td><td>Used from Wechsler onwards — compares the child with age peers, mean 100, SD 15</td></tr>
+            <tr><td><strong>Individual tests</strong></td><td>Stanford–Binet, Wechsler Intelligence Scale for Children (WISC)</td></tr>
+            <tr><td><strong>Group tests</strong></td><td>Army Alpha and Beta; most school screening tests</td></tr>
+            <tr><td><strong>Indian tests</strong></td><td>Bhatia's Battery of Performance Tests; Jalota's Group Test of General Mental Ability</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="distribution">
+    <div class="section-head rv">
+      <div class="story__head">Concept 4</div>
+      <h2>The distribution of IQ</h2>
+      <p>The normal curve — and the classification that examiners expect.</p>
+    </div>
+    <div class="table-wrap rv">
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>IQ range</th><th>Classification</th><th>Approx. share</th></tr></thead>
+          <tbody>
+            <tr><td>130 and above</td><td>Very superior / gifted</td><td>About 2%</td></tr>
+            <tr><td>120–129</td><td>Superior</td><td>About 7%</td></tr>
+            <tr><td>110–119</td><td>High average</td><td>About 16%</td></tr>
+            <tr><td>90–109</td><td>Average</td><td>About 50%</td></tr>
+            <tr><td>80–89</td><td>Low average</td><td>About 16%</td></tr>
+            <tr><td>70–79</td><td>Borderline</td><td>About 7%</td></tr>
+            <tr><td>Below 70</td><td>Intellectual disability (with adaptive limits)</td><td>About 2%</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="callout rv">
+      <div class="callout__t">Why the curve matters for a teacher</div>
+      <p>Half of any class will be average and about a sixth will be below 90 — that is not a failure of the class, it is the shape of a population. Teaching must therefore be planned for the <strong>spread</strong>, not for the middle.</p>
+    </div>
+  </section>
+
+  <section id="misuse">
+    <div class="section-head rv">
+      <div class="story__head">Concept 5</div>
+      <h2>Uses, limitations and misuse</h2>
+      <p>Both sides of the ledger — and the honest sentence.</p>
+    </div>
+    <div class="grid">
+      <div class="card card--teal rv"><div class="label">Legitimate uses</div><h3>What a test may do</h3><ul><li>Identify children needing special help</li><li>Plan differentiated teaching</li><li>Guide educational and vocational counselling</li><li>Screen for further assessment</li></ul></div>
+      <div class="card card--rose rv rv-d1"><div class="label">Limitations</div><h3>What it cannot do</h3><ul><li>It is relative, not absolute</li><li>It samples only some abilities</li><li>It is affected by culture, language and coaching</li><li>Scores fluctuate with health and mood</li><li>It does not measure creativity, character or effort</li></ul></div>
+      <div class="card card--gold rv rv-d2"><div class="label">Misuse</div><h3>What must not happen</h3><ul><li>Labelling a child publicly</li><li>Deciding a stream or a career from one score</li><li>Using a test not standardised on Indian children</li><li>Treating a low score as a fixed destiny</li></ul></div>
+    </div>
+    <div class="callout rv">
+      <div class="callout__t">The balanced sentence</div>
+      <p>"Intelligence tests are useful instruments for identifying children who need help and for planning teaching, but they measure a sample of abilities at one moment and are influenced by culture, language and opportunity — so they may inform a decision but must never fix a child's future."</p>
+    </div>
+  </section>
+
+  <section id="exam">
+    <div class="section-head rv">
+      <div class="story__head">Exam kit</div>
+      <h2>Six things to carry into the hall</h2>
+    </div>
+    <div class="grid">
+      <div class="card card--purple rv"><div class="label">Formula</div><h3>IQ = MA/CA × 100</h3><p>Stern's formula; learn one worked example.</p></div>
+      <div class="card card--teal rv rv-d1"><div class="label">Names</div><h3>Spearman · Thurstone · Guilford</h3><p>g, seven PMAs, SOI model.</p></div>
+      <div class="card card--gold rv rv-d2"><div class="label">Modern</div><h3>Gardner · Sternberg · Cattell</h3><p>Eight intelligences, triarchic, Gf/Gc.</p></div>
+      <div class="card card--rose rv rv-d3"><div class="label">Number</div><h3>Mean 100, SD 15</h3><p>68% between 85 and 115.</p></div>
+      <div class="card card--purple rv rv-d4"><div class="label">Indian tests</div><h3>Bhatia · Jalota</h3><p>Performance battery and group test.</p></div>
+      <div class="card card--teal rv rv-d4"><div class="label">Structure</div><h3>Def → 5 points → Example → Conclusion</h3><p>Definition, headed points, one concrete example, one-line close.</p></div>
+    </div>
+
+    <div class="tl rv" style="margin-top:26px">
+      <div class="tl__item"><span class="tl__when">1904–1912</span><h3>Binet and Stern</h3><p>The first practical intelligence scale; the IQ formula.</p></div>
+      <div class="tl__item"><span class="tl__when">1904–1938</span><h3>Factor theories</h3><p>Spearman's g; Thurstone's seven primary abilities; Guilford's structure of intellect.</p></div>
+      <div class="tl__item"><span class="tl__when">1939–1985</span><h3>Wechsler and beyond</h3><p>Deviation IQ; Cattell's fluid and crystallised intelligence.</p></div>
+      <div class="tl__item"><span class="tl__when">1983–1997</span><h3>Plural intelligences</h3><p>Gardner's multiple intelligences; Sternberg's triarchic theory; NCF 2005 reflects the plural view.</p></div>
+    </div>
+  </section>
+
+  <section id="quiz">
+    <div class="section-head rv">
+      <div class="story__head">Self-test</div>
+      <h2>Ten questions, ten answers</h2>
+      <p>Answer first, then tap to check. Eight or more and the chapter is yours.</p>
+    </div>
+    <div class="quiz rv">
+      <details><summary>Define intelligence.</summary><div class="ans">The aggregate or global capacity of the individual to act purposefully, to think rationally and to deal effectively with the environment (Wechsler) — the ability to learn from experience and adapt.</div></details>
+      <details><summary>State the IQ formula and give one worked example.</summary><div class="ans">IQ = (Mental Age ÷ Chronological Age) × 100. For a child of mental age 12 and chronological age 10, IQ = (12 ÷ 10) × 100 = 120.</div></details>
+      <details><summary>What did Spearman propose?</summary><div class="ans">That all intellectual abilities share one general factor, g, together with specific factors, s, unique to each task. Performance on any task depends on both.</div></details>
+      <details><summary>Name Thurstone's primary mental abilities.</summary><div class="ans">Verbal comprehension, numerical ability, spatial relations, memory, reasoning, word fluency and perceptual speed — seven relatively independent abilities.</div></details>
+      <details><summary>What is Guilford's structure of intellect model?</summary><div class="ans">A three-dimensional model in which every intellectual task involves an operation (such as cognition or evaluation), a content (such as figural or semantic) and a product (such as units or relations) — originally 120 factors.</div></details>
+      <details><summary>List Gardner's intelligences.</summary><div class="ans">Linguistic, logical-mathematical, spatial, musical, bodily-kinaesthetic, interpersonal, intrapersonal and naturalistic.</div></details>
+      <details><summary>What is Sternberg's triarchic theory?</summary><div class="ans">Intelligence has three aspects — analytical (componential), creative (experiential) and practical (contextual) — and a person may be strong in one and weak in another.</div></details>
+      <details><summary>Distinguish fluid from crystallised intelligence.</summary><div class="ans">Fluid intelligence is the capacity to reason and solve novel problems, which peaks in early adulthood; crystallised intelligence is acquired knowledge and skill, which continues to grow with experience.</div></details>
+      <details><summary>What are the limitations of intelligence tests?</summary><div class="ans">They give a relative rather than absolute score, sample only some abilities, are influenced by culture, language, schooling and coaching, fluctuate with health and mood, and do not measure creativity, character or effort.</div></details>
+      <details><summary>Name two intelligence tests developed in India.</summary><div class="ans">Bhatia's Battery of Performance Tests and Jalota's Group Test of General Mental Ability.</div></details>
+    </div>
+  </section>
+
+  <footer>
+    <p><strong>Class 12 Pedagogy · Chapter 23 — Intelligence.</strong> Animated study notes.</p>
+    <p>Companion to the solved question bank for this chapter. Every fact here also appears, with Hindi translation, in the question bank PDF.</p>
+  </footer>
+</div>
+
+<script>
+const prog = document.getElementById('prog');
+addEventListener('scroll', () => {
+  const h = document.documentElement;
+  prog.style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%';
+}, {passive:true});
+
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  });
+}, {threshold: 0.12, rootMargin: '0px 0px -8% 0px'});
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+</script>
+</body>
+</html>

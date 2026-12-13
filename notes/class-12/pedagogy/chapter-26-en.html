@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 26 — Guidance · Animated Notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prata&family=Nunito+Sans:wght@300;400;600&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --font-display:'Prata',Georgia,serif;
+  --font-body:'Nunito Sans',system-ui,sans-serif;
+  --font-mono:'IBM Plex Mono','SF Mono',monospace;
+
+  --bg:#f5f3ef;
+  --surface:#fffdf9;
+  --surface-2:#ece8e0;
+  --ink:#1f2620;
+  --ink-soft:#4d564e;
+  --ink-dim:#8b948c;
+  --line:rgba(31,38,32,.13);
+  --line-strong:rgba(31,38,32,.24);
+
+  --pine:#2f5d50;
+  --pine-soft:rgba(47,93,80,.10);
+  --brass:#a8763a;
+  --brass-soft:rgba(168,118,58,.12);
+  --plum:#8a4a5a;
+  --plum-soft:rgba(138,74,90,.10);
+  --slate:#46607a;
+  --slate-soft:rgba(70,96,122,.10);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#121714;--surface:#19201c;--surface-2:#202824;
+    --ink:#eaf0ea;--ink-soft:#b0bab1;--ink-dim:#7f8a81;
+    --line:rgba(234,240,234,.12);--line-strong:rgba(234,240,234,.22);
+    --pine:#93c4b0;--pine-soft:rgba(147,196,176,.14);
+    --brass:#dbb47a;--brass-soft:rgba(219,180,122,.14);
+    --plum:#d4a0ae;--plum-soft:rgba(212,160,174,.14);
+    --slate:#9db8d4;--slate-soft:rgba(157,184,212,.14);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--font-body);background:var(--bg);color:var(--ink);font-size:16.5px;line-height:1.76;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background-image:radial-gradient(circle at 50% -12%, var(--pine-soft), transparent 58%)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px;position:relative;z-index:1}
+
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--pine),var(--brass));z-index:60;transition:width .1s linear}
+
+.chips{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%, transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);margin-bottom:6px}
+.chips__in{display:flex;gap:8px;overflow-x:auto;padding:10px 22px;max-width:1080px;margin:0 auto;scrollbar-width:none}
+.chips__in::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);text-decoration:none;border:1px solid var(--line-strong);border-radius:999px;padding:6px 13px;transition:.2s;white-space:nowrap}
+.chip:hover{color:var(--pine);border-color:var(--pine);background:var(--pine-soft)}
+
+.hero{padding:56px 0 8px}
+.kicker{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--pine);margin-bottom:16px}
+h1{font-family:var(--font-display);font-weight:400;font-size:clamp(34px,5.8vw,58px);line-height:1.12;letter-spacing:-.01em;margin:0 0 18px}
+h1 em{font-style:italic;color:var(--brass)}
+.lede{font-size:clamp(17px,1.6vw,19.5px);color:var(--ink-soft);max-width:60ch;margin:0 0 8px}
+.hero__meta{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 4px}
+.pill{font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;border-radius:6px;padding:5px 10px;background:var(--slate-soft);color:var(--slate)}
+
+.scene{margin:26px 0 8px;border:1px solid var(--line-strong);border-radius:16px;overflow:hidden;background:linear-gradient(180deg,#f7f3e9 0%,#f2efe6 55%,#edeee6 100%);position:relative;box-shadow:0 18px 40px -28px rgba(31,38,32,.5)}
+@media (prefers-color-scheme: dark){.scene{background:linear-gradient(180deg,#1c231d 0%,#1d241e 55%,#1e251f 100%)}}
+.scene svg{display:block;width:100%;height:auto}
+.scene__cap{position:absolute;left:16px;bottom:12px;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-dim);background:color-mix(in srgb,var(--bg) 70%,transparent);padding:4px 9px;border-radius:5px}
+
+.story{padding:46px 0 10px}
+.story__head{font-family:var(--font-mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--brass);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.story__head::before{content:'';width:8px;height:8px;border-radius:50%;background:currentColor}
+h2{font-family:var(--font-display);font-weight:400;font-size:clamp(25px,3.4vw,36px);line-height:1.2;margin:0 0 12px}
+h3{font-family:var(--font-display);font-weight:400;font-size:20px;margin:0 0 6px;line-height:1.3}
+
+.scene-card{display:grid;grid-template-columns:64px 1fr;gap:18px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:14px 0;position:relative;box-shadow:0 1px 2px rgba(31,38,32,.05)}
+.scene-card__num{font-family:var(--font-mono);font-size:12px;font-weight:600;color:var(--pine);border:1px solid var(--line-strong);border-radius:10px;height:52px;display:flex;align-items:center;justify-content:center;background:var(--pine-soft)}
+.scene-card p{margin:6px 0 0;color:var(--ink-soft);font-size:15.5px}
+.scene-card p:first-of-type{margin-top:0}
+.scene-card .term{color:var(--pine);font-weight:600}
+@media (max-width:640px){.scene-card{grid-template-columns:1fr;gap:10px}.scene-card__num{width:52px}}
+
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(258px,1fr))}
+.grid>*{min-width:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px;transition:transform .25s ease,box-shadow .25s ease}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 26px -18px rgba(31,38,32,.5)}
+.card--pine{border-left:3px solid var(--pine)}
+.card--brass{border-left:3px solid var(--brass)}
+.card--plum{border-left:3px solid var(--plum)}
+.card--slate{border-left:3px solid var(--slate)}
+.label{font-family:var(--font-mono);font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-dim);display:flex;align-items:center;gap:7px;margin-bottom:8px}
+.label::before{content:'';width:7px;height:7px;border-radius:50%;background:currentColor}
+.card--pine .label{color:var(--pine)}
+.card--brass .label{color:var(--brass)}
+.card--plum .label{color:var(--plum)}
+.card--slate .label{color:var(--slate)}
+.card ul{margin:8px 0 0;padding-left:1.15em}
+.card li{margin:4px 0;color:var(--ink-soft);font-size:15px}
+.card li::marker{color:var(--ink-dim)}
+
+section{padding:44px 0}
+.section-head{margin-bottom:22px}
+.section-head p{color:var(--ink-soft);max-width:62ch;margin:8px 0 0}
+
+.table-wrap{border:1px solid var(--line-strong);border-radius:14px;overflow:hidden;background:var(--surface)}
+.table-scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+thead{position:sticky;top:0;z-index:2}
+th{background:var(--surface-2);font-family:var(--font-mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-dim);text-align:left;padding:12px 16px;border-bottom:2px solid var(--line-strong);white-space:nowrap}
+td{padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink-soft)}
+tbody tr:nth-child(even){background:var(--pine-soft)}
+tbody tr:hover{background:var(--brass-soft)}
+tbody tr:last-child td{border-bottom:none}
+td strong{color:var(--ink);font-weight:600}
+
+.tl{position:relative;padding-left:26px;margin-top:8px}
+.tl::before{content:'';position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:linear-gradient(180deg,var(--pine),var(--brass),var(--plum))}
+.tl__item{position:relative;padding:0 0 20px 8px}
+.tl__item::before{content:'';position:absolute;left:-24px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2.5px solid var(--pine)}
+.tl__item:nth-child(2)::before{border-color:var(--brass)}
+.tl__item:nth-child(3)::before{border-color:var(--plum)}
+.tl__item:nth-child(4)::before{border-color:var(--slate)}
+.tl__when{font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-dim);display:block;margin-bottom:2px}
+
+.pullquote{margin:34px 0;padding:6px 0 6px 22px;border-left:3px solid var(--pine)}
+.pullquote p{font-family:var(--font-display);font-size:clamp(19px,2.2vw,24px);line-height:1.45;margin:0;color:var(--ink)}
+.pullquote cite{display:block;margin-top:8px;font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-dim);font-style:normal}
+
+.callout{padding:16px 20px;border-radius:12px;border-left:4px solid var(--brass);background:var(--brass-soft);margin:22px 0}
+.callout__t{font-weight:700;color:var(--brass);margin-bottom:6px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.callout p{margin:0;color:var(--ink-soft);font-size:15px}
+
+.quiz{background:var(--surface);border:1px solid var(--line-strong);border-radius:14px;overflow:hidden}
+.quiz details{border-bottom:1px solid var(--line)}
+.quiz details:last-child{border-bottom:none}
+.quiz summary{cursor:pointer;list-style:none;padding:14px 20px;display:flex;gap:12px;align-items:flex-start;font-weight:500;transition:background .15s}
+.quiz summary::-webkit-details-marker{display:none}
+.quiz summary:hover{background:var(--surface-2)}
+.quiz summary::before{content:'?';font-family:var(--font-mono);font-size:11px;color:var(--pine);border:1px solid var(--pine);border-radius:50%;width:20px;height:20px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.quiz details[open] summary::before{content:'✓';background:var(--pine);color:#fff;border-color:var(--pine)}
+.quiz .ans{padding:0 20px 16px 52px;color:var(--ink-soft);font-size:15px}
+
+footer{padding:50px 0 70px;border-top:1px solid var(--line);margin-top:30px;color:var(--ink-dim);font-size:14px}
+footer p{margin:6px 0}
+
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.2,.7,.3,1),transform .7s cubic-bezier(.2,.7,.3,1)}
+.rv.in{opacity:1;transform:none}
+.rv-d1{transition-delay:.07s}.rv-d2{transition-delay:.14s}.rv-d3{transition-delay:.21s}.rv-d4{transition-delay:.28s}
+
+@keyframes rise{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+@keyframes swing{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@keyframes walk{0%,100%{transform:translateX(0)}50%{transform:translateX(4px)}}
+@keyframes needle{0%,100%{transform:rotate(-28deg)}50%{transform:rotate(24deg)}}
+@keyframes glow{0%,100%{opacity:.4}50%{opacity:.9}}
+.arrow1{animation:swing 5s ease-in-out infinite;transform-origin:left center}
+.arrow2{animation:swing 5s ease-in-out infinite 1.4s;transform-origin:left center}
+.arrow3{animation:swing 5s ease-in-out infinite 2.8s;transform-origin:left center}
+.walker{animation:walk 2.6s ease-in-out infinite}
+.needle{animation:needle 6s ease-in-out infinite;transform-origin:center}
+.lamp{animation:glow 3s ease-in-out infinite}
+.bldg{animation:rise 1.2s .25s cubic-bezier(.2,.7,.3,1) both}
+.ground{animation:rise 1.4s .1s cubic-bezier(.2,.7,.3,1) both}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .rv{opacity:1;transform:none}
+}
+@media (max-width:768px){section{padding:32px 0}.hero{padding:34px 0 4px}}
+</style>
+</head>
+<body>
+<div class="progress" id="prog"></div>
+
+<nav class="chips">
+  <div class="chips__in">
+    <a class="chip" href="#story">The Story</a>
+    <a class="chip" href="#meaning">Meaning</a>
+    <a class="chip" href="#need">Need</a>
+    <a class="chip" href="#types">Types</a>
+    <a class="chip" href="#principles">Principles</a>
+    <a class="chip" href="#techniques">Techniques</a>
+    <a class="chip" href="#exam">Exam Kit</a>
+    <a class="chip" href="#quiz">Self-Test</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <header class="hero">
+    <div class="kicker">Class 12 Pedagogy · Chapter 26</div>
+    <h1>Guidance<br><em>— the day the forms were handed out</em></h1>
+    <p class="lede">Three students in one corridor, one form each. Ravi chose science because his cousin had. Sunita chose arts because someone once said she was "not a maths person". Meena had nobody to ask. Only one of them was guided.</p>
+    <div class="hero__meta">
+      <span class="pill">Educational</span>
+      <span class="pill">Vocational</span>
+      <span class="pill">Personal</span>
+    </div>
+
+    <div class="scene">
+      <svg viewBox="0 0 900 320" role="img" aria-label="A signpost with three arrows at a crossroads, a student walking towards it, and a glowing compass">
+        <defs>
+          <linearGradient id="sky26" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#f8f4ea"/><stop offset="100%" stop-color="#f2efe6"/>
+          </linearGradient>
+          <radialGradient id="glow26" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#e6d3a8" stop-opacity=".8"/>
+            <stop offset="70%" stop-color="#e6d3a8" stop-opacity=".22"/>
+            <stop offset="100%" stop-color="#e6d3a8" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+
+        <rect width="900" height="320" fill="url(#sky26)"/>
+
+        <!-- ground -->
+        <path class="ground" d="M0 244 Q240 224 470 238 T900 232 L900 320 L0 320 Z" fill="#e3e0cf"/>
+        <path d="M470 320 L430 240 M470 320 L512 240" stroke="#d3cfbb" stroke-width="26" opacity=".7"/>
+        <path d="M470 320 L430 240 M470 320 L512 240" stroke="#c2bda6" stroke-width="2" stroke-dasharray="8 10"/>
+
+        <!-- post -->
+        <g class="bldg">
+          <rect x="464" y="86" width="13" height="160" fill="#8a6a3a"/>
+        </g>
+
+        <!-- three arrows -->
+        <g class="arrow1" style="transform-origin:466px 108px">
+          <path d="M466 108 h96 l14 12 l-14 12 h-96 z" fill="#2f5d50"/>
+        </g>
+        <g class="arrow2" style="transform-origin:466px 146px">
+          <path d="M466 146 h-96 l-14 12 l14 12 h96 z" fill="#a8763a"/>
+        </g>
+        <g class="arrow3" style="transform-origin:466px 184px">
+          <path d="M466 184 h78 l14 12 l-14 12 h-78 z" fill="#8a4a5a"/>
+        </g>
+
+        <!-- student -->
+        <g class="walker" style="transform-origin:300px 286px">
+          <circle cx="300" cy="222" r="12" fill="#8a5f3c"/>
+          <path d="M300 234 q-16 10 -18 34 l36 0 q-2 -24 -18 -34 z" fill="#46607a"/>
+          <path d="M300 242 l-16 16 M300 242 l16 16" stroke="#46607a" stroke-width="4.6" stroke-linecap="round"/>
+          <rect x="312" y="246" width="16" height="20" rx="2" fill="#c9a227"/>
+        </g>
+
+        <!-- compass -->
+        <g class="bldg" style="animation-delay:.5s">
+          <circle class="lamp" cx="740" cy="120" r="58" fill="url(#glow26)"/>
+          <circle cx="740" cy="120" r="30" fill="none" stroke="#2f5d50" stroke-width="3"/>
+          <circle cx="740" cy="120" r="4" fill="#a8763a"/>
+          <g class="needle" style="transform-origin:740px 120px">
+            <path d="M740 120 L740 98 L748 120 z" fill="#a8763a"/>
+            <path d="M740 120 L740 142 L732 120 z" fill="#8a4a5a"/>
+          </g>
+        </g>
+
+        <rect x="0" y="286" width="900" height="34" fill="#dcd8c4"/>
+      </svg>
+      <span class="scene__cap">Three arrows · three forms · one student who was asked</span>
+    </div>
+  </header>
+
+  <section id="story">
+    <div class="section-head rv">
+      <div class="story__head">The story</div>
+      <h2>Six scenes from one corridor</h2>
+      <p>Every principle in this chapter is a rule about what should have happened before that form was signed.</p>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">01</div>
+      <div>
+        <h3>The form</h3>
+        <p>A single sheet: name, marks, stream chosen, guardian's signature. It takes four minutes to fill and it decides the next twenty years. Nobody in the room is trained to help with it.</p>
+        <p><strong>Why it matters:</strong> the most important educational decision a child makes is usually made with the least information.</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">02</div>
+      <div>
+        <h3>Ravi chooses science</h3>
+        <p>His cousin took science and is now an engineer, so science is what success looks like in his family. He is good at drawing and has never been asked whether he likes it.</p>
+        <p><strong>Why it matters:</strong> choosing by imitation is the commonest form of <span class="term">misdirected choice</span> — and the hardest to reverse.</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">03</div>
+      <div>
+        <h3>Sunita chooses arts</h3>
+        <p>A teacher once said, in class nine, "you are not a maths person." She believed it. She has never been shown that the gap was in practice, not in ability.</p>
+        <p><strong>Why it matters:</strong> a single sentence from an adult can close a door that was never locked.</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">04</div>
+      <div>
+        <h3>Meena has nobody to ask</h3>
+        <p>Her parents did not study past class five. They want her to do well and cannot tell her how. There is no counsellor in the school and no one at home who has sat in that corridor.</p>
+        <p><strong>Why it matters:</strong> guidance is not a luxury for the confused; it is the <span class="term">equaliser</span> for the first-generation learner.</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">05</div>
+      <div>
+        <h3>The teacher who asked three questions</h3>
+        <p>One teacher takes fifteen minutes with each of them. Not "what will you do?" but: <em>What do you enjoy doing when nobody asks you to? What are you actually good at? What does the work look like on an ordinary Tuesday?</em></p>
+        <p><strong>Why it matters:</strong> that is the whole method — <span class="term">information about the self, information about the world, and a decision made by the student</span>.</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">06</div>
+      <div>
+        <h3>Ten years later</h3>
+        <p>Ravi is a draughtsman and draws for a living. Sunita teaches mathematics in a primary school. Meena is the first graduate in her family. None of them changed the world; all three of them avoided a decade of the wrong thing.</p>
+        <p><strong>Why it matters:</strong> guidance does not choose for the child. It makes sure the child chooses with open eyes.</p>
+      </div>
+    </div>
+
+    <div class="pullquote rv">
+      <p>“Guidance is the help given to an individual to make informed and responsible choices about his own life.”</p>
+      <cite>The definition to open with</cite>
+    </div>
+  </section>
+
+  <section id="meaning">
+    <div class="section-head rv">
+      <div class="story__head">Concept 1</div>
+      <h2>Meaning and nature</h2>
+      <p>Four characteristics, and the one word that separates guidance from advice.</p>
+    </div>
+    <div class="grid">
+      <div class="card card--pine rv">
+        <div class="label">Definition</div>
+        <h3>What it is</h3>
+        <p>A continuous, organised process of helping an individual understand himself and his environment so that he can make informed, responsible choices and adjust successfully.</p>
+      </div>
+      <div class="card card--brass rv rv-d1">
+        <div class="label">Nature</div>
+        <h3>Four features</h3>
+        <ul>
+          <li><strong>Continuous</strong> — not a one-time event</li>
+          <li><strong>Democratic</strong> — the choice stays with the student</li>
+          <li><strong>Scientific</strong> — based on data, not guesses</li>
+          <li><strong>For all</strong> — not only for problem children</li>
+        </ul>
+      </div>
+      <div class="card card--plum rv rv-d2">
+        <div class="label">The key distinction</div>
+        <h3>Guidance is not advice</h3>
+        <p>Advice tells a person what to do. Guidance helps him work out what to do. The first creates dependence; the second creates a decision-maker.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="need">
+    <div class="section-head rv">
+      <div class="story__head">Concept 2</div>
+      <h2>Why it is needed</h2>
+      <p>Five reasons — and the fifth is specific to India.</p>
+    </div>
+    <div class="table-wrap rv">
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Need</th><th>Why it matters</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Choosing a stream or course</strong></td><td>One decision at fifteen shapes the next twenty years</td></tr>
+            <tr><td><strong>Career information</strong></td><td>Children know five careers; there are hundreds, and the labour market keeps changing</td></tr>
+            <tr><td><strong>Personal and emotional problems</strong></td><td>Adolescent change, family stress and peer pressure affect learning directly</td></tr>
+            <tr><td><strong>First-generation learners</strong></td><td>No one at home has navigated the system before — guidance is the equaliser</td></tr>
+            <tr><td><strong>Wastage and stagnation</strong></td><td>Wrong choices produce dropout, repeated years and unemployable graduates</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="callout rv">
+      <div class="callout__t">The line worth memorising</div>
+      <p>"Guidance is not a remedy for the maladjusted; it is a <strong>right of every learner</strong> — and for the first-generation learner it is the only thing that makes the system navigable."</p>
+    </div>
+  </section>
+
+  <section id="types">
+    <div class="section-head rv">
+      <div class="story__head">Concept 3</div>
+      <h2>Types of guidance</h2>
+      <p>Three types. The exam wants all three, with one example each.</p>
+    </div>
+    <div class="table-wrap rv">
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Type</th><th>What it deals with</th><th>Example</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Educational</strong></td><td>Choice of subjects, study habits, examination problems, further study</td><td>Helping a student choose between science and commerce on the basis of interest and marks</td></tr>
+            <tr><td><strong>Vocational</strong></td><td>Occupations, courses, entry requirements, aptitudes and the world of work</td><td>Explaining what a diploma in medical laboratory technology actually leads to</td></tr>
+            <tr><td><strong>Personal / social</strong></td><td>Emotions, relationships, health, family and behaviour</td><td>A student who is withdrawn because of trouble at home</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="callout rv">
+      <div class="callout__t">The relationship between them</div>
+      <p>The three are <strong>not separate services</strong>: a personal problem lowers marks, low marks close a vocational door, and a closed door creates a personal problem. Good guidance treats the child, not the category.</p>
+    </div>
+  </section>
+
+  <section id="principles">
+    <div class="section-head rv">
+      <div class="story__head">Concept 4</div>
+      <h2>Principles of guidance</h2>
+      <p>Seven principles. The first two are compulsory in every answer.</p>
+    </div>
+    <div class="grid">
+      <div class="card card--pine rv"><div class="label">Principle 1</div><h3>The student decides</h3><p>Guidance supplies information and structure; the choice and the responsibility remain with the student.</p></div>
+      <div class="card card--slate rv rv-d1"><div class="label">Principle 2</div><h3>Confidentiality</h3><p>What a child discloses is not staff-room conversation. Without confidentiality, no honest guidance is possible.</p></div>
+      <div class="card card--brass rv rv-d2"><div class="label">Principle 3</div><h3>For all students</h3><p>Not a service for the "problem cases"; every child faces choices.</p></div>
+      <div class="card card--plum rv rv-d3"><div class="label">Principle 4</div><h3>Based on data</h3><p>Marks, interests, aptitude and health — not on the teacher's impression.</p></div>
+      <div class="card card--pine rv rv-d4"><div class="label">Principle 5</div><h3>Continuous</h3><p>From entry to exit, and not only at the moment of choosing a stream.</p></div>
+      <div class="card card--slate rv rv-d4"><div class="label">Principle 6</div><h3>Teamwork</h3><p>Teacher, counsellor, head, parent and the student together.</p></div>
+      <div class="card card--brass rv rv-d4"><div class="label">Principle 7</div><h3>Respect difference</h3><p>No stream is superior; no child's choice is contemptible.</p></div>
+    </div>
+  </section>
+
+  <section id="techniques">
+    <div class="section-head rv">
+      <div class="story__head">Concept 5</div>
+      <h2>Techniques, services and the teacher's role</h2>
+      <p>How guidance is actually delivered — and where counselling differs from it.</p>
+    </div>
+    <div class="table-wrap rv">
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Technique</th><th>What it involves</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Individual guidance</strong></td><td>Interview, case study, cumulative record, testing, placement</td></tr>
+            <tr><td><strong>Group guidance</strong></td><td>Career talks, orientation, class discussions, group projects</td></tr>
+            <tr><td><strong>Counselling</strong></td><td>A deeper, face-to-face relationship for personal problems</td></tr>
+            <tr><td><strong>Career information</strong></td><td>Occupational files, pamphlets, visits, alumni talks, job fairs</td></tr>
+            <tr><td><strong>Follow-up</strong></td><td>Tracking what happened after the choice — the part usually omitted</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="grid" style="margin-top:16px">
+      <div class="card card--pine rv"><div class="label">Guidance vs counselling</div><h3>The distinction</h3><p><strong>Guidance</strong> is broader, informational and can be given in a group. <strong>Counselling</strong> is narrower, personal and always one-to-one, dealing with problems that block functioning.</p></div>
+      <div class="card card--plum rv rv-d1"><div class="label">Teacher's role</div><h3>Four things</h3><ul><li>Know the child, not only the marks</li><li>Provide information about options</li><li>Refer when the problem is beyond him</li><li>Keep confidence and never label</li></ul></div>
+    </div>
+    <div class="callout rv">
+      <div class="callout__t">The balanced sentence</div>
+      <p>"Guidance is not the selection of a career for the student, but the provision of the information, self-knowledge and support with which the student can select it — and the teacher, though not a counsellor, is the first and often the only person who can offer it."</p>
+    </div>
+  </section>
+
+  <section id="exam">
+    <div class="section-head rv">
+      <div class="story__head">Exam kit</div>
+      <h2>Six things to carry into the hall</h2>
+    </div>
+    <div class="grid">
+      <div class="card card--pine rv"><div class="label">Definition</div><h3>Help to make informed, responsible choices</h3><p>Not advice, not selection.</p></div>
+      <div class="card card--brass rv rv-d1"><div class="label">Types</div><h3>Educational · Vocational · Personal</h3><p>Three, with one example each.</p></div>
+      <div class="card card--plum rv rv-d2"><div class="label">Distinction</div><h3>Guidance vs counselling</h3><p>Broad and group versus deep and one-to-one.</p></div>
+      <div class="card card--slate rv rv-d3"><div class="label">Principles</div><h3>Student decides · Confidentiality</h3><p>The two that must always appear.</p></div>
+      <div class="card card--pine rv rv-d4"><div class="label">Names</div><h3>Kothari · NPE 1986 · NEP 2020</h3><p>The three policy anchors.</p></div>
+      <div class="card card--brass rv rv-d4"><div class="label">Structure</div><h3>Def → 5 points → Example → Conclusion</h3><p>Definition, headed points, one concrete example, one-line close.</p></div>
+    </div>
+
+    <div class="tl rv" style="margin-top:26px">
+      <div class="tl__item"><span class="tl__when">1908–1930s</span><h3>Vocational guidance begins</h3><p>Parsons' trait-and-factor approach in the United States; the idea that jobs and people can be matched.</p></div>
+      <div class="tl__item"><span class="tl__when">1944–1966</span><h3>India</h3><p>The Radhakrishnan and Kothari Commissions recommend guidance services and counselling cells in schools and universities.</p></div>
+      <div class="tl__item"><span class="tl__when">1986</span><h3>NPE and NCERT</h3><p>Guidance and counselling become part of policy; NCERT develops the guidance programme for secondary schools.</p></div>
+      <div class="tl__item"><span class="tl__when">2005–2020</span><h3>Today</h3><p>NCF 2005 links guidance to inclusive education; NEP 2020 provides for career guidance, counselling and socio-emotional support.</p></div>
+    </div>
+  </section>
+
+  <section id="quiz">
+    <div class="section-head rv">
+      <div class="story__head">Self-test</div>
+      <h2>Ten questions, ten answers</h2>
+      <p>Answer first, then tap to check. Eight or more and the chapter is yours.</p>
+    </div>
+    <div class="quiz rv">
+      <details><summary>Define guidance.</summary><div class="ans">A continuous, organised process of helping an individual to understand himself and his environment so that he can make informed and responsible choices and adjust successfully.</div></details>
+      <details><summary>How is guidance different from advice?</summary><div class="ans">Advice tells a person what to do and creates dependence; guidance helps him work out what to do and creates a decision-maker. In guidance the choice and the responsibility remain with the student.</div></details>
+      <details><summary>Name the three types of guidance with one example each.</summary><div class="ans">Educational guidance — helping a student choose between science and commerce on the basis of interest and marks. Vocational guidance — explaining what a diploma in medical laboratory technology actually leads to. Personal guidance — supporting a student who has become withdrawn because of trouble at home.</div></details>
+      <details><summary>Why is guidance needed in Indian schools?</summary><div class="ans">Because children must choose a stream at fifteen with very little information; because they know only a handful of the hundreds of careers available; because adolescent and family problems affect learning; and because for first-generation learners there is no one at home who has navigated the system.</div></details>
+      <details><summary>State any five principles of guidance.</summary><div class="ans">The student makes the decision; confidentiality is maintained; guidance is for all students and not only for problem cases; it is based on data rather than impressions; it is continuous; and it is a team effort of teacher, counsellor, head and parent.</div></details>
+      <details><summary>Distinguish guidance from counselling.</summary><div class="ans">Guidance is broader, mainly informational, and can be given to a group; counselling is narrower, personal and always one-to-one, dealing with problems that are blocking the student's functioning.</div></details>
+      <details><summary>What is vocational guidance?</summary><div class="ans">Help in understanding occupations — their entry requirements, courses, aptitudes needed, working conditions and prospects — so that a student can choose a career that matches his abilities and interests.</div></details>
+      <details><summary>Name four techniques of guidance.</summary><div class="ans">The individual interview, the case study and cumulative record, psychological testing, group guidance such as career talks, and follow-up of students after they leave — any four.</div></details>
+      <details><summary>What is the teacher's role in guidance?</summary><div class="ans">To know the child rather than only the marks, to provide information about available options, to refer the student to a counsellor when the problem is beyond the teacher's competence, and to maintain confidentiality without labelling the child.</div></details>
+      <details><summary>What did the Kothari Commission recommend about guidance?</summary><div class="ans">It recommended that guidance and counselling services be developed in schools and universities as an integral part of education, so that students can make sound educational and vocational choices.</div></details>
+    </div>
+  </section>
+
+  <footer>
+    <p><strong>Class 12 Pedagogy · Chapter 26 — Guidance (Educational and Vocational).</strong> Animated study notes.</p>
+    <p>Companion to the solved question bank for this chapter. Every fact here also appears, with Hindi translation, in the question bank PDF.</p>
+  </footer>
+</div>
+
+<script>
+const prog = document.getElementById('prog');
+addEventListener('scroll', () => {
+  const h = document.documentElement;
+  prog.style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%';
+}, {passive:true});
+
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  });
+}, {threshold: 0.12, rootMargin: '0px 0px -8% 0px'});
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+</script>
+</body>
+</html>

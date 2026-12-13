@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>अध्याय 11 — प्रदूषण · एनिमेटेड नोट्स</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:ital@0;1&family=Mukta:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --font-display:'Tiro Devanagari Hindi',Georgia,serif;
+  --font-body:'Mukta','Noto Sans Devanagari',system-ui,sans-serif;
+  --font-mono:'IBM Plex Mono','SF Mono',monospace;
+
+  --bg:#f3f5f6;
+  --surface:#ffffff;
+  --surface-2:#e9eef0;
+  --ink:#1b2429;
+  --ink-soft:#455a63;
+  --ink-dim:#84959c;
+  --line:rgba(27,36,41,.13);
+  --line-strong:rgba(27,36,41,.24);
+
+  --steel:#2f5f7a;
+  --steel-soft:rgba(47,95,122,.10);
+  --amber:#b8791f;
+  --amber-soft:rgba(184,121,31,.12);
+  --plum:#7a3f5c;
+  --plum-soft:rgba(122,63,92,.10);
+  --ash:#5c6b73;
+  --ash-soft:rgba(92,107,115,.10);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0f1417;--surface:#161d21;--surface-2:#1c2429;
+    --ink:#e7ebec;--ink-soft:#adbac0;--ink-dim:#7e8b92;
+    --line:rgba(231,235,236,.12);--line-strong:rgba(231,235,236,.22);
+    --steel:#8fbcd4;--steel-soft:rgba(143,188,212,.14);
+    --amber:#e0aa5e;--amber-soft:rgba(224,170,94,.14);
+    --plum:#c99bb8;--plum-soft:rgba(201,155,184,.14);
+    --ash:#9fadb4;--ash-soft:rgba(159,173,180,.14);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--font-body);background:var(--bg);color:var(--ink);font-size:17px;line-height:1.85;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background-image:radial-gradient(circle at 50% -12%, var(--steel-soft), transparent 58%)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px;position:relative;z-index:1}
+
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--steel),var(--amber));z-index:60;transition:width .1s linear}
+
+.chips{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%, transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);margin-bottom:6px}
+.chips__in{display:flex;gap:8px;overflow-x:auto;padding:10px 22px;max-width:1080px;margin:0 auto;scrollbar-width:none}
+.chips__in::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;font-family:var(--font-body);font-weight:500;font-size:13px;color:var(--ink-soft);text-decoration:none;border:1px solid var(--line-strong);border-radius:999px;padding:5px 14px;transition:.2s;white-space:nowrap}
+.chip:hover{color:var(--steel);border-color:var(--steel);background:var(--steel-soft)}
+
+.hero{padding:56px 0 8px}
+.kicker{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--steel);margin-bottom:16px}
+h1{font-family:var(--font-display);font-weight:400;font-size:clamp(34px,5.6vw,56px);line-height:1.26;margin:0 0 18px}
+h1 em{font-style:italic;color:var(--steel)}
+.lede{font-size:clamp(17px,1.6vw,19.5px);color:var(--ink-soft);max-width:62ch;margin:0 0 8px}
+.hero__meta{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 4px}
+.pill{font-family:var(--font-body);font-size:12.5px;font-weight:500;border-radius:6px;padding:4px 11px;background:var(--amber-soft);color:var(--amber)}
+
+.scene{margin:26px 0 8px;border:1px solid var(--line-strong);border-radius:16px;overflow:hidden;background:linear-gradient(180deg,#e8eef0 0%,#dfe7e9 55%,#d5dee0 100%);position:relative;box-shadow:0 18px 40px -28px rgba(27,36,41,.5)}
+@media (prefers-color-scheme: dark){.scene{background:linear-gradient(180deg,#1a2226 0%,#1c2428 55%,#212a2d 100%)}}
+.scene svg{display:block;width:100%;height:auto}
+.scene__cap{position:absolute;left:16px;bottom:12px;font-family:var(--font-body);font-size:12px;color:var(--ink-dim);background:color-mix(in srgb,var(--bg) 70%,transparent);padding:3px 10px;border-radius:5px}
+
+.story{padding:46px 0 10px}
+.story__head{font-family:var(--font-body);font-weight:600;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--amber);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.story__head::before{content:'';width:8px;height:8px;border-radius:50%;background:currentColor}
+h2{font-family:var(--font-display);font-weight:400;font-size:clamp(25px,3.4vw,36px);line-height:1.3;margin:0 0 10px}
+h3{font-family:var(--font-display);font-weight:400;font-size:21px;margin:0 0 4px;line-height:1.42}
+
+.scene-card{display:grid;grid-template-columns:64px 1fr;gap:18px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:14px 0;position:relative;box-shadow:0 1px 2px rgba(27,36,41,.05)}
+.scene-card__num{font-family:var(--font-mono);font-size:12px;font-weight:600;color:var(--steel);border:1px solid var(--line-strong);border-radius:10px;height:52px;display:flex;align-items:center;justify-content:center;background:var(--steel-soft)}
+.scene-card p{margin:6px 0 0;color:var(--ink-soft);font-size:16px}
+.scene-card p:first-of-type{margin-top:0}
+.scene-card .term{color:var(--steel);font-weight:600}
+@media (max-width:640px){.scene-card{grid-template-columns:1fr;gap:10px}.scene-card__num{width:52px}}
+
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(258px,1fr))}
+.grid>*{min-width:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px;transition:transform .25s ease,box-shadow .25s ease}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 26px -18px rgba(27,36,41,.5)}
+.card--steel{border-left:3px solid var(--steel)}
+.card--amber{border-left:3px solid var(--amber)}
+.card--plum{border-left:3px solid var(--plum)}
+.card--ash{border-left:3px solid var(--ash)}
+.label{font-family:var(--font-body);font-weight:600;font-size:11.5px;letter-spacing:.1em;color:var(--ink-dim);display:flex;align-items:center;gap:7px;margin-bottom:6px}
+.label::before{content:'';width:7px;height:7px;border-radius:50%;background:currentColor}
+.card--steel .label{color:var(--steel)}
+.card--amber .label{color:var(--amber)}
+.card--plum .label{color:var(--plum)}
+.card--ash .label{color:var(--ash)}
+.card ul{margin:8px 0 0;padding-left:1.2em}
+.card li{margin:4px 0;color:var(--ink-soft);font-size:15.5px}
+.card li::marker{color:var(--ink-dim)}
+
+section{padding:44px 0}
+.section-head{margin-bottom:22px}
+.section-head p{color:var(--ink-soft);max-width:62ch;margin:8px 0 0}
+
+.table-wrap{border:1px solid var(--line-strong);border-radius:14px;overflow:hidden;background:var(--surface)}
+.table-scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+thead{position:sticky;top:0;z-index:2}
+th{background:var(--surface-2);font-family:var(--font-body);font-weight:600;font-size:12px;color:var(--ink-dim);text-align:left;padding:12px 16px;border-bottom:2px solid var(--line-strong);white-space:nowrap}
+td{padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink-soft)}
+tbody tr:nth-child(even){background:var(--steel-soft)}
+tbody tr:hover{background:var(--amber-soft)}
+tbody tr:last-child td{border-bottom:none}
+td strong{color:var(--ink);font-weight:600}
+
+.tl{position:relative;padding-left:26px;margin-top:8px}
+.tl::before{content:'';position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:linear-gradient(180deg,var(--steel),var(--amber),var(--plum))}
+.tl__item{position:relative;padding:0 0 20px 8px}
+.tl__item::before{content:'';position:absolute;left:-24px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2.5px solid var(--steel)}
+.tl__item:nth-child(2)::before{border-color:var(--amber)}
+.tl__item:nth-child(3)::before{border-color:var(--plum)}
+.tl__item:nth-child(4)::before{border-color:var(--ash)}
+.tl__when{font-family:var(--font-body);font-weight:600;font-size:12px;color:var(--ink-dim);display:block;margin-bottom:2px}
+
+.pullquote{margin:34px 0;padding:6px 0 6px 22px;border-left:3px solid var(--steel)}
+.pullquote p{font-family:var(--font-display);font-size:clamp(18px,2vw,22px);line-height:1.7;margin:0;color:var(--ink)}
+.pullquote cite{display:block;margin-top:8px;font-family:var(--font-body);font-size:13px;color:var(--ink-dim);font-style:normal}
+
+.callout{padding:16px 20px;border-radius:12px;border-left:4px solid var(--amber);background:var(--amber-soft);margin:22px 0}
+.callout__t{font-weight:700;color:var(--amber);margin-bottom:6px;font-size:13px;letter-spacing:.06em}
+.callout p{margin:0;color:var(--ink-soft);font-size:15.5px}
+
+.quiz{background:var(--surface);border:1px solid var(--line-strong);border-radius:14px;overflow:hidden}
+.quiz details{border-bottom:1px solid var(--line)}
+.quiz details:last-child{border-bottom:none}
+.quiz summary{cursor:pointer;list-style:none;padding:14px 20px;display:flex;gap:12px;align-items:flex-start;font-weight:500;transition:background .15s;font-size:16px}
+.quiz summary::-webkit-details-marker{display:none}
+.quiz summary:hover{background:var(--surface-2)}
+.quiz summary::before{content:'?';font-family:var(--font-mono);font-size:12px;color:var(--steel);border:1px solid var(--steel);border-radius:50%;width:22px;height:22px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;margin-top:4px}
+.quiz details[open] summary::before{content:'✓';background:var(--steel);color:#fff;border-color:var(--steel)}
+.quiz .ans{padding:0 20px 16px 54px;color:var(--ink-soft);font-size:15.5px}
+
+footer{padding:50px 0 70px;border-top:1px solid var(--line);margin-top:30px;color:var(--ink-dim);font-size:14.5px}
+footer p{margin:6px 0}
+
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.2,.7,.3,1),transform .7s cubic-bezier(.2,.7,.3,1)}
+.rv.in{opacity:1;transform:none}
+.rv-d1{transition-delay:.07s}.rv-d2{transition-delay:.14s}.rv-d3{transition-delay:.21s}.rv-d4{transition-delay:.28s}
+
+@keyframes rise{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+@keyframes smoke{0%{transform:translateY(0) scale(.7);opacity:.55}100%{transform:translateY(-46px) scale(1.5);opacity:0}}
+@keyframes drip{0%{transform:translateY(0);opacity:.8}100%{transform:translateY(26px);opacity:0}}
+@keyframes car{0%{transform:translateX(-40px)}100%{transform:translateX(60px)}}
+@keyframes fly{0%{transform:translate(0,0)}50%{transform:translate(14px,-7px)}100%{transform:translate(0,0)}}
+@keyframes pulse{0%,100%{opacity:.5}50%{opacity:1}}
+.sun{transform-origin:center;animation:rise 1.6s cubic-bezier(.2,.7,.3,1) both}
+.smoke{animation:smoke 4.5s ease-out infinite}
+.smoke2{animation:smoke 5.5s ease-out infinite 1.4s}
+.drip{animation:drip 2.6s ease-in infinite}
+.car{animation:car 9s linear infinite}
+.bird{animation:fly 7s ease-in-out infinite}
+.lamp{animation:pulse 2.4s ease-in-out infinite}
+.bldg{animation:rise 1.2s .25s cubic-bezier(.2,.7,.3,1) both}
+.ground{animation:rise 1.4s .1s cubic-bezier(.2,.7,.3,1) both}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .rv{opacity:1;transform:none}
+}
+@media (max-width:768px){section{padding:32px 0}.hero{padding:34px 0 4px}body{font-size:16.5px}}
+</style>
+</head>
+<body>
+<div class="progress" id="prog"></div>
+
+<nav class="chips">
+  <div class="chips__in">
+    <a class="chip" href="#story">कहानी</a>
+    <a class="chip" href="#meaning">अर्थ</a>
+    <a class="chip" href="#air">वायु</a>
+    <a class="chip" href="#water">जल</a>
+    <a class="chip" href="#others">मृदा · ध्वनि</a>
+    <a class="chip" href="#global">वैश्विक</a>
+    <a class="chip" href="#law">कानून</a>
+    <a class="chip" href="#exam">परीक्षा किट</a>
+    <a class="chip" href="#quiz">स्व-परीक्षण</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <header class="hero">
+    <div class="kicker">कक्षा 12 शिक्षाशास्त्र · अध्याय 11</div>
+    <h1>प्रदूषण<br><em>— एक नगर के छह घण्टे</em></h1>
+    <p class="lede">एक भारतीय नगर का एक साधारण दिन: सुबह छह बजे जो हवा आप लेते हैं, दोपहर में नाले का पानी, चार बजे शादी के बाहर का शोर, और रात नौ बजे ज़मीन में प्लास्टिक। यह अध्याय वही दिन है।</p>
+    <div class="hero__meta">
+      <span class="pill">पीएम 2.5</span>
+      <span class="pill">बीओडी एवं सीओडी</span>
+      <span class="pill">डेसिबल</span>
+    </div>
+
+    <div class="scene">
+      <svg viewBox="0 0 900 320" role="img" aria-label="धुएँ से भरा नगर, चिमनियों से धुआँ, सड़क पर वाहन, नाले से नदी में गिरता पानी और धुन्ध में सूर्य">
+        <defs>
+          <linearGradient id="sky11" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#dfe6e8"/><stop offset="55%" stop-color="#e8ebea"/><stop offset="100%" stop-color="#e4e8e4"/>
+          </linearGradient>
+          <linearGradient id="river11" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#9aa9a6"/><stop offset="100%" stop-color="#7e8f8c"/>
+          </linearGradient>
+          <radialGradient id="haze" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#f3dfae"/><stop offset="60%" stop-color="#e9d3a0" stop-opacity=".7"/><stop offset="100%" stop-color="#e9d3a0" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+
+        <rect width="900" height="320" fill="url(#sky11)"/>
+        <circle class="sun" cx="680" cy="78" r="58" fill="url(#haze)"/>
+        <circle cx="680" cy="78" r="22" fill="#f0d79c" opacity=".8"/>
+
+        <g class="bird" opacity=".35">
+          <path d="M180 58 q9 -7 18 0" fill="none" stroke="#7c8a8c" stroke-width="2" stroke-linecap="round"/>
+          <path d="M208 50 q8 -6 16 0" fill="none" stroke="#7c8a8c" stroke-width="2" stroke-linecap="round"/>
+        </g>
+
+        <g class="bldg" opacity=".9">
+          <rect x="40" y="150" width="46" height="86" fill="#b9c4c6"/>
+          <rect x="96" y="126" width="38" height="110" fill="#aab7ba"/>
+          <rect x="144" y="164" width="54" height="72" fill="#c1cbcb"/>
+          <rect x="210" y="138" width="34" height="98" fill="#b0bcbe"/>
+          <rect x="256" y="172" width="60" height="64" fill="#c6d0cf"/>
+        </g>
+
+        <g class="bldg" style="animation-delay:.4s">
+          <rect x="330" y="176" width="110" height="60" fill="#98a5a8"/>
+          <rect x="348" y="118" width="16" height="58" fill="#8b989b"/>
+          <rect x="392" y="104" width="16" height="72" fill="#8b989b"/>
+        </g>
+        <circle class="smoke" cx="356" cy="112" r="7" fill="#c8d0d1"/>
+        <circle class="smoke2" cx="400" cy="98" r="8" fill="#c8d0d1"/>
+
+        <rect x="0" y="236" width="900" height="26" fill="#a9b3b4"/>
+        <path d="M0 249 h900" stroke="#dfe4e4" stroke-width="2" stroke-dasharray="18 16"/>
+        <g class="car" style="transform-origin:120px 246px">
+          <rect x="104" y="236" width="34" height="12" rx="3" fill="#7a3f5c"/>
+          <rect x="110" y="230" width="20" height="8" rx="2" fill="#8d5470"/>
+          <circle cx="111" cy="249" r="3.4" fill="#4a4f52"/>
+          <circle cx="131" cy="249" r="3.4" fill="#4a4f52"/>
+        </g>
+
+        <path d="M0 300 Q160 278 320 292 T640 286 T900 298 L900 320 L0 320 Z" fill="url(#river11)"/>
+        <rect x="470" y="272" width="46" height="14" fill="#8b989b"/>
+        <circle class="drip" cx="492" cy="288" r="3.4" fill="#8a6a45"/>
+        <circle class="drip" style="animation-delay:1.1s" cx="500" cy="288" r="3" fill="#8a6a45"/>
+
+        <g class="bldg" style="animation-delay:.6s">
+          <rect x="812" y="176" width="6" height="60" fill="#7c8a8c"/>
+          <circle class="lamp" cx="815" cy="172" r="7" fill="#e0aa5e"/>
+        </g>
+
+        <g opacity=".9">
+          <rect x="686" y="206" width="6" height="30" fill="#6f5c3e"/>
+          <circle cx="689" cy="198" r="17" fill="#7e9a6c"/>
+          <rect x="736" y="212" width="5" height="24" fill="#6f5c3e"/>
+          <circle cx="738" cy="204" r="14" fill="#8aa877"/>
+        </g>
+      </svg>
+      <span class="scene__cap">प्रातः 6 बजे — सूर्य ऊपर है, पर क्षितिज दिखाई नहीं देता</span>
+    </div>
+  </header>
+
+  <section id="story">
+    <div class="section-head rv">
+      <div class="story__head">कहानी</div>
+      <h2>एक दिन, पाँच प्रकार का प्रदूषण</h2>
+      <p>एक छात्रा के साथ एक दिन चलिए। हर घण्टा प्रदूषण का एक प्रकार खोलता है — और परीक्षा का एक उत्तर।</p>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">01</div>
+      <div>
+        <h3>प्रातः 6 — वायु</h3>
+        <p>मीरा सुबह की सैर पर निकलती है और हवा का स्वाद ले सकती है। नवम्बर है, पड़ोसी राज्य में पराली जलाई गई है, हवा रुक गई है, और यातायात अभी शुरू नहीं हुआ। क्लिनिक के बाहर का बोर्ड 412 दिखाता है — "गम्भीर"। उसका इनहेलर जेब में है।</p>
+        <p><strong>क्यों महत्वपूर्ण:</strong> यही <span class="term">कणीय पदार्थ</span> है — पीएम 2.5 — भारतीय नगरों का सबसे घातक और सबसे अदृश्य प्रदूषक।</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">02</div>
+      <div>
+        <h3>प्रातः 9 — सड़क</h3>
+        <p>विद्यालय बस भीड़ में खड़ी है। वाहन कार्बन मोनोक्साइड, नाइट्रोजन ऑक्साइड, सल्फर डाइऑक्साइड और हाइड्रोकार्बन छोड़ते हैं। धूप में नाइट्रोजन ऑक्साइड और हाइड्रोकार्बन मिलकर <span class="term">फोटोकैमिकल धूम-कोहरा</span> बनाते हैं — दोपहर तक आँखों में जलन देने वाला भूरा धुन्ध।</p>
+        <p><strong>क्यों महत्वपूर्ण:</strong> भारत में नगरीय वायु प्रदूषण का सबसे बड़ा एकल स्रोत वाहन हैं।</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">03</div>
+      <div>
+        <h3>दोपहर — नाला</h3>
+        <p>घर लौटते समय वह उस नाले को पार करती है जो नदी में गिरता है। बिना शोधित मलजल, डिटर्जेंट, और एक रंगाई इकाई का बहाव। पानी काला है, हाइड्रोजन सल्फाइड की गन्ध आती है, सफेद झाग है। मछली नहीं है।</p>
+        <p><strong>क्यों महत्वपूर्ण:</strong> कार्बनिक मलजल <span class="term">बीओडी</span> और <span class="term">सीओडी</span> बढ़ाता है, घुलित ऑक्सीजन घटाता है, और जलीय जीवन मार देता है।</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">04</div>
+      <div>
+        <h3>सायं 4 — लाउडस्पीकर</h3>
+        <p>शादी की बारात 105 डेसिबल पर आती है। आवासीय क्षेत्र की दिन की सीमा 55 है। उसका छोटा भाई गृहकार्य पूरा नहीं कर पाता; दादी का रक्तचाप बढ़ जाता है।</p>
+        <p><strong>क्यों महत्वपूर्ण:</strong> ध्वनि भी प्रदूषण है — 85 डेसिबल से ऊपर श्रवण-क्षति, और उससे नीचे भी तनाव, अनिद्रा एवं उच्च रक्तचाप।</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">05</div>
+      <div>
+        <h3>रात्रि 9 — भूमि</h3>
+        <p>बाज़ार के बाहर कूड़ेदान जल रहा है। प्लास्टिक के लिफाफे, एक पुरानी बैटरी, एक पुराना चार्जर। धुएँ में डाइऑक्सिन और भारी धातुएँ हैं, और राख उसी मिट्टी में जाएगी जहाँ सब्ज़ियाँ उगती हैं।</p>
+        <p><strong>क्यों महत्वपूर्ण:</strong> <span class="term">मृदा प्रदूषण</span> और <span class="term">ई-कचरा</span> सबसे धीमे और सबसे अदृश्य हैं — और सबसे कठिन पलटने योग्य।</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">06</div>
+      <div>
+        <h3>अगली सुबह — पाठ</h3>
+        <p>शिक्षिका कक्षा से कहती हैं: जो देखा, सब लिखो। फिर कठिन प्रश्न पूछती हैं: इनमें से क्या बदल सकता है एक विद्यालय? उत्तर इको-क्लब बनता है: कचरा-लेखा, वृक्ष-गणना, "न जलाओ" अभियान, और नगरपालिका को पत्र।</p>
+        <p><strong>क्यों महत्वपूर्ण:</strong> प्रदूषण रटने योग्य तथ्य नहीं। वह कारण, कानून और समाधान वाली समस्या है — और परीक्षा यही चाहती है।</p>
+      </div>
+    </div>
+
+    <div class="pullquote rv">
+      <p>“प्रदूषण वह लागत है जो उस व्यक्ति के अतिरिक्त कोई और उठाता है जिसने उसे उत्पन्न किया।”</p>
+      <cite>बाह्यता की आर्थिक परिभाषा — हर प्रदूषण कानून के पीछे यही विचार है</cite>
+    </div>
+  </section>
+
+  <section id="meaning">
+    <div class="section-head rv">
+      <div class="story__head">अवधारणा 1</div>
+      <h2>अर्थ एवं वर्गीकरण</h2>
+      <p>परिभाषा और वर्गीकरण के चार तरीके — उत्तर की सुनिश्चित शुरुआत।</p>
+    </div>
+    <div class="grid">
+      <div class="card card--steel rv">
+        <div class="label">परिभाषा</div>
+        <h3>प्रदूषण क्या है</h3>
+        <p>हानिकारक पदार्थों अथवा ऊर्जा के रूपों से पर्यावरण का ऐसा संदूषण जो जीवों को हानि पहुँचाए अथवा प्राकृतिक तन्त्रों को क्षति पहुँचाए। वह पदार्थ <strong>प्रदूषक</strong> कहलाता है।</p>
+      </div>
+      <div class="card card--amber rv rv-d1">
+        <div class="label">वर्गीकरण 1</div>
+        <h3>माध्यम के अनुसार</h3>
+        <ul>
+          <li>वायु</li><li>जल</li><li>मृदा</li><li>ध्वनि</li><li>तापीय</li><li>रेडियोधर्मी</li>
+        </ul>
+      </div>
+      <div class="card card--plum rv rv-d2">
+        <div class="label">वर्गीकरण 2</div>
+        <h3>स्वभाव के अनुसार</h3>
+        <ul>
+          <li><strong>जैव-निम्नीकरणीय</strong> — मलजल, खाद्य अपशिष्ट</li>
+          <li><strong>अजैव-निम्नीकरणीय</strong> — प्लास्टिक, डीडीटी, पारा, ई-कचरा</li>
+        </ul>
+      </div>
+      <div class="card card--ash rv rv-d3">
+        <div class="label">वर्गीकरण 3</div>
+        <h3>स्रोत के अनुसार</h3>
+        <ul>
+          <li><strong>बिन्दु स्रोत</strong> — कारखाने का पाइप</li>
+          <li><strong>अबिन्दु स्रोत</strong> — कृषि बहाव, यातायात</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="air">
+    <div class="section-head rv">
+      <div class="story__head">अवधारणा 2</div>
+      <h2>वायु प्रदूषण</h2>
+      <p>स्रोत, प्रदूषक, प्रभाव, नियन्त्रण — चार भागों वाला उत्तर।</p>
+    </div>
+    <div class="table-wrap rv">
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>प्रदूषक</th><th>मुख्य स्रोत</th><th>प्रभाव</th></tr></thead>
+          <tbody>
+            <tr><td><strong>पीएम 2.5 / पीएम 10</strong></td><td>वाहन, निर्माण, पराली जलाना</td><td>फेफड़े एवं हृदय रोग; सबसे घातक</td></tr>
+            <tr><td><strong>कार्बन मोनोक्साइड</strong></td><td>अपूर्ण दहन, वाहन</td><td>रक्त में ऑक्सीजन घटाता; बन्द कमरे में घातक</td></tr>
+            <tr><td><strong>सल्फर डाइऑक्साइड</strong></td><td>कोयला, ताप विद्युत गृह</td><td>अम्लीय वर्षा; श्वसन हानि</td></tr>
+            <tr><td><strong>नाइट्रोजन ऑक्साइड</strong></td><td>वाहन, उद्योग</td><td>फोटोकैमिकल धुन्ध; अम्लीय वर्षा</td></tr>
+            <tr><td><strong>कार्बन डाइऑक्साइड</strong></td><td>जीवाश्म ईंधन</td><td>हरितगृह प्रभाव, जलवायु परिवर्तन</td></tr>
+            <tr><td><strong>सीसा एवं वीओसी</strong></td><td>पुराना पेंट, विलायक, ईंधन</td><td>तन्त्रिका हानि; कैंसर का जोखिम</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="grid" style="margin-top:16px">
+      <div class="card card--amber rv"><div class="label">धुन्ध के दो प्रकार</div><h3>लन्दन बनाम लॉस एंजिल्स</h3><p><strong>सल्फरयुक्त धुन्ध</strong> — शीत, कोयले का धुआँ, नम हवा। <strong>फोटोकैमिकल धुन्ध</strong> — ग्रीष्म, धूप, नाइट्रोजन ऑक्साइड एवं हाइड्रोकार्बन, भूरा धुन्ध।</p></div>
+      <div class="card card--steel rv rv-d1"><div class="label">नियन्त्रण</div><h3>क्या काम करता है</h3><p>उद्योग में विद्युत अवक्षेपक एवं स्क्रबर; वाहनों में कैटेलिटिक कन्वर्टर तथा बीएस-6 ईंधन; सीएनजी एवं विद्युत बसें; वृक्षारोपण; निर्माण-धूल नियन्त्रण।</p></div>
+    </div>
+  </section>
+
+  <section id="water">
+    <div class="section-head rv">
+      <div class="story__head">अवधारणा 3</div>
+      <h2>जल प्रदूषण</h2>
+      <p>यहाँ तीन संकेतक अधिकांश अंक तय करते हैं: बीओडी, सीओडी और घुलित ऑक्सीजन।</p>
+    </div>
+    <div class="grid">
+      <div class="card card--steel rv">
+        <div class="label">स्रोत</div>
+        <h3>कहाँ से आता है</h3>
+        <ul>
+          <li>घरेलू मलजल — सबसे बड़ा स्रोत</li>
+          <li>औद्योगिक बहिस्राव — रंग, रसायन, भारी धातुएँ</li>
+          <li>कृषि बहाव — उर्वरक एवं कीटनाशक</li>
+          <li>तेल रिसाव एवं तापीय विसर्जन</li>
+          <li>धार्मिक विसर्जन एवं ठोस कचरा डालना</li>
+        </ul>
+      </div>
+      <div class="card card--plum rv rv-d1">
+        <div class="label">संकेतक</div>
+        <h3>कैसे मापा जाता है</h3>
+        <ul>
+          <li><strong>बीओडी</strong> — कार्बनिक पदार्थ तोड़ने हेतु जीवाणुओं को चाहिए ऑक्सीजन; अधिक बीओडी = अधिक प्रदूषण</li>
+          <li><strong>सीओडी</strong> — रासायनिक ऑक्सीकरण हेतु ऑक्सीजन; बीओडी से सदैव अधिक</li>
+          <li><strong>घुलित ऑक्सीजन</strong> — 4 मि.ग्रा./ली. से नीचे मछलियाँ कठिनाई में</li>
+          <li>कोलीफॉर्म गणना — मलजल संदूषण</li>
+        </ul>
+      </div>
+      <div class="card card--amber rv rv-d2">
+        <div class="label">प्रभाव</div>
+        <h3>क्या होता है</h3>
+        <ul>
+          <li>जलजनित रोग — हैजा, टाइफ़ॉइड, पीलिया, पेचिश</li>
+          <li><strong>यूट्रोफिकेशन</strong> — पोषक तत्व, शैवाल-विस्फोट, ऑक्सीजन की कमी</li>
+          <li><strong>जैव-आवर्धन</strong> — पारा एवं डीडीटी खाद्य-श्रृंखला में सांद्रित</li>
+          <li>जलीय जीवन एवं पेयजल की हानि</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout rv">
+      <div class="callout__t">दो शब्द जो अंक दिलाते हैं</div>
+      <p><strong>यूट्रोफिकेशन</strong> — पोषक तत्वों से शैवाल-विस्फोट, शैवाल मरते हैं, जीवाणु उन्हें खाते हैं और ऑक्सीजन समाप्त कर देते हैं, मछलियाँ मर जाती हैं। <strong>जैव-आवर्धन</strong> — प्रदूषक खाद्य-श्रृंखला के प्रत्येक ऊपरी स्तर पर अधिक सांद्र होता जाता है।</p>
+    </div>
+  </section>
+
+  <section id="others">
+    <div class="section-head rv">
+      <div class="story__head">अवधारणा 4</div>
+      <h2>मृदा, ध्वनि, तापीय एवं रेडियोधर्मी</h2>
+      <p>चार छोटे भाग — प्रत्येक के लिए एक पंक्ति और एक नियन्त्रण उपाय।</p>
+    </div>
+    <div class="grid">
+      <div class="card card--plum rv"><div class="label">मृदा</div><h3>उर्वरता की हानि</h3><p>कीटनाशक, उर्वरक असंतुलन, औद्योगिक कीचड़, प्लास्टिक और अम्लीय वर्षा। नियन्त्रण: जैविक कृषि, कम्पोस्ट, जैव-उपचार, फसल-चक्र।</p></div>
+      <div class="card card--ash rv rv-d1"><div class="label">ध्वनि</div><h3>डेसिबल</h3><p>डेसिबल में मापा जाता है। मानक: औद्योगिक 75, वाणिज्यिक 65, आवासीय 55, शान्ति क्षेत्र 50 (दिन)। 85 से ऊपर श्रवण-क्षति आरम्भ।</p></div>
+      <div class="card card--steel rv rv-d2"><div class="label">तापीय</div><h3>गर्म जल</h3><p>विद्युत गृह गर्म जल छोड़ते हैं, घुलित ऑक्सीजन घटती है और जलीय जीवन बिगड़ता है। नियन्त्रण: कूलिंग टावर एवं तालाब।</p></div>
+      <div class="card card--amber rv rv-d3"><div class="label">रेडियोधर्मी</div><h3>अदृश्य</h3><p>परमाणु परीक्षण, विद्युत गृह एवं चिकित्सा अपशिष्ट। प्रभाव: कैंसर एवं आनुवंशिक हानि; नियन्त्रण: कड़ी रोकथाम एवं सुरक्षित निपटान।</p></div>
+      <div class="card card--plum rv rv-d4"><div class="label">प्लास्टिक</div><h3>आधुनिक समस्या</h3><p>एकल-उपयोग प्लास्टिक और सूक्ष्म-प्लास्टिक सदियों तक बने रहते हैं। भारत ने 2022 में चिह्नित वस्तुओं पर प्रतिबन्ध लगाया; वास्तविक उत्तर 3 आर है।</p></div>
+      <div class="card card--ash rv rv-d4"><div class="label">ई-कचरा</div><h3>भारी धातुएँ</h3><p>पुराने फोन एवं बैटरी सीसा-पारा छोड़ते हैं, प्रायः अनौपचारिक पुनर्चक्रण में। नियन्त्रण: अधिकृत संग्रह एवं विस्तारित उत्पादक उत्तरदायित्व।</p></div>
+    </div>
+  </section>
+
+  <section id="global">
+    <div class="section-head rv">
+      <div class="story__head">अवधारणा 5</div>
+      <h2>वैश्विक समस्याएँ एवं भारतीय कानून</h2>
+      <p>तीन वैश्विक प्रभाव, फिर कानूनी ढाँचा — यही भाग अधिकांश उत्तर भूल जाते हैं।</p>
+    </div>
+    <div class="grid">
+      <div class="card card--steel rv"><div class="label">वैश्विक 1</div><h3>अम्लीय वर्षा</h3><p>सल्फर डाइऑक्साइड एवं नाइट्रोजन ऑक्साइड जलवाष्प से मिलकर सल्फ्यूरिक एवं नाइट्रिक अम्ल बनाते हैं; 5.6 से कम पीएच मृदा, झीलों, फसलों और ताजमहल को हानि पहुँचाता है।</p></div>
+      <div class="card card--amber rv rv-d1"><div class="label">वैश्विक 2</div><h3>वैश्विक तापन</h3><p>कार्बन डाइऑक्साइड, मीथेन एवं सीएफसी ऊष्मा रोकते हैं; परिणाम — तापमान वृद्धि, हिमनद पिघलना, समुद्र-स्तर वृद्धि, अनियमित मानसून।</p></div>
+      <div class="card card--plum rv rv-d2"><div class="label">वैश्विक 3</div><h3>ओज़ोन ह्रास</h3><p>सीएफसी समतापमण्डल की ओज़ोन तोड़ते हैं, पराबैंगनी विकिरण पृथ्वी तक पहुँचता है; उत्तर है मॉन्ट्रियल प्रोटोकॉल (1987)।</p></div>
+    </div>
+    <div class="tl rv" style="margin-top:20px">
+      <div class="tl__item"><span class="tl__when">1974</span><h3>जल अधिनियम</h3><p>जल प्रदूषण की रोकथाम एवं नियन्त्रण; प्रदूषण नियन्त्रण बोर्डों की स्थापना।</p></div>
+      <div class="tl__item"><span class="tl__when">1981 · 1986</span><h3>वायु अधिनियम, फिर पर्यावरण संरक्षण अधिनियम</h3><p>वायु प्रदूषण हेतु वायु अधिनियम; भोपाल के बाद छत्र कानून के रूप में पर्यावरण संरक्षण अधिनियम।</p></div>
+      <div class="tl__item"><span class="tl__when">2000 · 2010</span><h3>ध्वनि नियम, एनजीटी</h3><p>ध्वनि प्रदूषण नियम क्षेत्रवार सीमाएँ तय करते हैं; राष्ट्रीय हरित अधिकरण विशेष न्यायालय बनता है।</p></div>
+      <div class="tl__item"><span class="tl__when">2019 · 2022</span><h3>स्वच्छ वायु, प्लास्टिक प्रतिबन्ध</h3><p>122 अ-प्राप्ति नगरों हेतु राष्ट्रीय स्वच्छ वायु कार्यक्रम; चिह्नित एकल-उपयोग प्लास्टिक पर प्रतिबन्ध।</p></div>
+    </div>
+  </section>
+
+  <section id="law">
+    <div class="section-head rv">
+      <div class="story__head">अवधारणा 6</div>
+      <h2>मूल्यांकन एवं विद्यालय की भूमिका</h2>
+      <p>दोनों पक्ष, और साथ में वह जो एक कक्षा वास्तव में कर सकती है।</p>
+    </div>
+    <div class="grid">
+      <div class="card card--steel rv">
+        <div class="label">क्यों बना रहता है</div>
+        <h3>वास्तविक कारण</h3>
+        <ul>
+          <li>कमजोर प्रवर्तन, कानून कमजोर नहीं</li>
+          <li>नियमन से पहले विकास</li>
+          <li>निर्धनता — स्वच्छ ईंधन महँगा</li>
+          <li>प्रदूषण राज्य-सीमाएँ पार करता है</li>
+          <li>अदृश्य हानि, विलम्बित प्रभाव</li>
+          <li>निष्क्रियता की राजनीतिक लागत कम</li>
+        </ul>
+      </div>
+      <div class="card card--amber rv rv-d1">
+        <div class="label">क्या काम करता है</div>
+        <h3>वास्तविक समाधान</h3>
+        <ul>
+          <li>सार्वजनिक परिवहन एवं विद्युत वाहन</li>
+          <li>विसर्जन से पहले मलजल शोधन</li>
+          <li>निर्धन परिवारों हेतु स्वच्छ रसोई ईंधन</li>
+          <li>कड़े मानक एवं वास्तविक दण्ड</li>
+          <li>स्रोत पर कचरा पृथक्करण</li>
+          <li>नागरिक जो शिकायत करें और मतदान करें</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout rv">
+      <div class="callout__t">इस माह एक विद्यालय क्या कर सकता है</div>
+      <p>विद्यालय का कचरा-लेखा; मोहल्ले की वृक्ष-गणना; "न जलाओ" संकल्प; गेट के बाहर शोर-मुक्त क्षेत्र; फोटो एवं आँकड़ों के साथ नगरपालिका को पत्र। चार गतिविधियाँ, एक अध्याय, वास्तविक अधिगम।</p>
+    </div>
+  </section>
+
+  <section id="exam">
+    <div class="section-head rv">
+      <div class="story__head">परीक्षा किट</div>
+      <h2>परीक्षा-कक्ष में छह चीज़ें</h2>
+    </div>
+    <div class="grid">
+      <div class="card card--steel rv"><div class="label">परिभाषा</div><h3>हानि पहुँचाने वाला संदूषण</h3><p>पदार्थ अथवा ऊर्जा, ऐसी मात्रा में जो क्षति करे।</p></div>
+      <div class="card card--amber rv rv-d1"><div class="label">दो शब्द</div><h3>यूट्रोफिकेशन · जैव-आवर्धन</h3><p>जल के सर्वाधिक पूछे जाने वाले शब्द।</p></div>
+      <div class="card card--plum rv rv-d2"><div class="label">दो संख्याएँ</div><h3>बीओडी और 85 डेसिबल</h3><p>ऑक्सीजन माँग; श्रवण-क्षति की सीमा।</p></div>
+      <div class="card card--ash rv rv-d3"><div class="label">मानक</div><h3>75 · 65 · 55 · 50</h3><p>औद्योगिक, वाणिज्यिक, आवासीय, शान्ति — दिन की सीमाएँ।</p></div>
+      <div class="card card--steel rv rv-d4"><div class="label">कानून</div><h3>1974 · 1981 · 1986 · 2010</h3><p>जल, वायु, पर्यावरण संरक्षण, एनजीटी।</p></div>
+      <div class="card card--amber rv rv-d4"><div class="label">ढाँचा</div><h3>स्रोत → प्रदूषक → प्रभाव → नियन्त्रण</h3><p>चार शीर्षक जो किसी भी प्रदूषण उत्तर में फिट होते हैं।</p></div>
+    </div>
+  </section>
+
+  <section id="quiz">
+    <div class="section-head rv">
+      <div class="story__head">स्व-परीक्षण</div>
+      <h2>दस प्रश्न, दस उत्तर</h2>
+      <p>पहले स्वयं उत्तर दें, फिर खोलकर जाँचें। आठ या अधिक — अध्याय आपका।</p>
+    </div>
+    <div class="quiz rv">
+      <details><summary>प्रदूषण एवं प्रदूषक को परिभाषित कीजिए।</summary><div class="ans">प्रदूषण हानिकारक पदार्थों अथवा ऊर्जा के रूपों से पर्यावरण का ऐसा संदूषण है जो जीवों को हानि पहुँचाए अथवा प्राकृतिक तन्त्रों को क्षति पहुँचाए। उत्तरदायी पदार्थ प्रदूषक कहलाता है।</div></details>
+      <details><summary>माध्यम के अनुसार प्रदूषण का वर्गीकरण कीजिए।</summary><div class="ans">वायु, जल, मृदा, ध्वनि, तापीय तथा रेडियोधर्मी प्रदूषण।</div></details>
+      <details><summary>पीएम 2.5 क्या है और यह घातक क्यों है?</summary><div class="ans">2.5 माइक्रोमीटर से छोटे कण, मुख्यतः वाहन, निर्माण एवं पराली जलाने से। ये इतने छोटे हैं कि फेफड़ों की गहराई तक पहुँचकर रक्त में मिल सकते हैं, जिससे श्वसन एवं हृदय रोग होते हैं।</div></details>
+      <details><summary>बीओडी एवं सीओडी को परिभाषित कीजिए।</summary><div class="ans">बीओडी वह ऑक्सीजन है जो जीवाणुओं को जल में कार्बनिक पदार्थ तोड़ने हेतु चाहिए — अधिक बीओडी अधिक कार्बनिक प्रदूषण दर्शाता है। सीओडी कार्बनिक एवं अकार्बनिक दोनों के रासायनिक ऑक्सीकरण हेतु आवश्यक ऑक्सीजन है, और बीओडी से सदैव अधिक होती है।</div></details>
+      <details><summary>यूट्रोफिकेशन समझाइए।</summary><div class="ans">नाइट्रेट एवं फॉस्फेट जैसे पोषक तत्व जल में आते हैं और शैवाल-विस्फोट होता है। शैवाल मरते हैं, जीवाणु उन्हें विघटित करते हैं और घुलित ऑक्सीजन खर्च कर देते हैं, जिससे जलीय जीवन ऑक्सीजन की कमी से मर जाता है।</div></details>
+      <details><summary>जैव-आवर्धन क्या है?</summary><div class="ans">अजैव-निम्नीकरणीय प्रदूषक — जैसे पारा अथवा डीडीटी — की सांद्रता खाद्य-श्रृंखला के प्रत्येक ऊपरी स्तर पर बढ़ती जाना।</div></details>
+      <details><summary>विभिन्न क्षेत्रों के ध्वनि मानक बताइए।</summary><div class="ans">दिन की सीमाएँ: औद्योगिक 75 डेसिबल, वाणिज्यिक 65, आवासीय 55 तथा शान्ति क्षेत्र 50। लगभग 85 डेसिबल से ऊपर श्रवण-क्षति आरम्भ होती है।</div></details>
+      <details><summary>सल्फरयुक्त एवं फोटोकैमिकल धुन्ध में अन्तर बताइए।</summary><div class="ans">सल्फरयुक्त धुन्ध शीतकाल में कोयले के धुएँ एवं नम हवा से बनता है और अपचायक होता है। फोटोकैमिकल धुन्ध ग्रीष्मकाल में सूर्य के प्रकाश की नाइट्रोजन ऑक्साइड एवं हाइड्रोकार्बन पर क्रिया से बनता है और भूरा ऑक्सीकारक धुन्ध होता है।</div></details>
+      <details><summary>प्रदूषण से सम्बन्धित चार भारतीय कानून वर्ष सहित बताइए।</summary><div class="ans">जल अधिनियम 1974, वायु अधिनियम 1981, पर्यावरण संरक्षण अधिनियम 1986 तथा राष्ट्रीय हरित अधिकरण अधिनियम 2010; ध्वनि प्रदूषण नियम 2000 में आए।</div></details>
+      <details><summary>भारत में प्रदूषण बने रहने के तीन कारण और तीन समाधान बताइए।</summary><div class="ans">कारण: कमजोर प्रवर्तन, नियमन से पहले विकास को प्राथमिकता, तथा निर्धन परिवारों हेतु स्वच्छ ईंधन की ऊँची लागत। समाधान: सार्वजनिक परिवहन एवं विद्युत वाहन, विसर्जन से पहले मलजल शोधन, तथा वास्तविक दण्ड के साथ कड़े मानक।</div></details>
+    </div>
+  </section>
+
+  <footer>
+    <p><strong>कक्षा 12 शिक्षाशास्त्र · अध्याय 11 — प्रदूषण।</strong> एनिमेटेड अध्ययन नोट्स।</p>
+    <p>इस अध्याय की हल की हुई प्रश्न-पुस्तिका का साथी दस्तावेज़। यहाँ का प्रत्येक तथ्य उस PDF में अंग्रेज़ी अनुवाद सहित भी उपलब्ध है।</p>
+  </footer>
+</div>
+
+<script>
+const prog = document.getElementById('prog');
+addEventListener('scroll', () => {
+  const h = document.documentElement;
+  prog.style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%';
+}, {passive:true});
+
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  });
+}, {threshold: 0.12, rootMargin: '0px 0px -8% 0px'});
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+</script>
+</body>
+</html>

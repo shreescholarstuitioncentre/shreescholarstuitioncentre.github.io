@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>अध्याय 26 — निर्देशन · एनिमेटेड नोट्स</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:ital@0;1&family=Mukta:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --font-display:'Tiro Devanagari Hindi',Georgia,serif;
+  --font-body:'Mukta','Noto Sans Devanagari',system-ui,sans-serif;
+  --font-mono:'IBM Plex Mono','SF Mono',monospace;
+
+  --bg:#f5f3ef;
+  --surface:#fffdf9;
+  --surface-2:#ece8e0;
+  --ink:#1f2620;
+  --ink-soft:#4d564e;
+  --ink-dim:#8b948c;
+  --line:rgba(31,38,32,.13);
+  --line-strong:rgba(31,38,32,.24);
+
+  --pine:#2f5d50;
+  --pine-soft:rgba(47,93,80,.10);
+  --brass:#a8763a;
+  --brass-soft:rgba(168,118,58,.12);
+  --plum:#8a4a5a;
+  --plum-soft:rgba(138,74,90,.10);
+  --slate:#46607a;
+  --slate-soft:rgba(70,96,122,.10);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#121714;--surface:#19201c;--surface-2:#202824;
+    --ink:#eaf0ea;--ink-soft:#b0bab1;--ink-dim:#7f8a81;
+    --line:rgba(234,240,234,.12);--line-strong:rgba(234,240,234,.22);
+    --pine:#93c4b0;--pine-soft:rgba(147,196,176,.14);
+    --brass:#dbb47a;--brass-soft:rgba(219,180,122,.14);
+    --plum:#d4a0ae;--plum-soft:rgba(212,160,174,.14);
+    --slate:#9db8d4;--slate-soft:rgba(157,184,212,.14);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--font-body);background:var(--bg);color:var(--ink);font-size:17px;line-height:1.85;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background-image:radial-gradient(circle at 50% -12%, var(--pine-soft), transparent 58%)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px;position:relative;z-index:1}
+
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--pine),var(--brass));z-index:60;transition:width .1s linear}
+
+.chips{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%, transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);margin-bottom:6px}
+.chips__in{display:flex;gap:8px;overflow-x:auto;padding:10px 22px;max-width:1080px;margin:0 auto;scrollbar-width:none}
+.chips__in::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;font-family:var(--font-body);font-weight:500;font-size:13px;color:var(--ink-soft);text-decoration:none;border:1px solid var(--line-strong);border-radius:999px;padding:5px 14px;transition:.2s;white-space:nowrap}
+.chip:hover{color:var(--pine);border-color:var(--pine);background:var(--pine-soft)}
+
+.hero{padding:56px 0 8px}
+.kicker{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--pine);margin-bottom:16px}
+h1{font-family:var(--font-display);font-weight:400;font-size:clamp(34px,5.6vw,56px);line-height:1.26;margin:0 0 18px}
+h1 em{font-style:italic;color:var(--brass)}
+.lede{font-size:clamp(17px,1.6vw,19.5px);color:var(--ink-soft);max-width:62ch;margin:0 0 8px}
+.hero__meta{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 4px}
+.pill{font-family:var(--font-body);font-size:12.5px;font-weight:500;border-radius:6px;padding:4px 11px;background:var(--slate-soft);color:var(--slate)}
+
+.scene{margin:26px 0 8px;border:1px solid var(--line-strong);border-radius:16px;overflow:hidden;background:linear-gradient(180deg,#f7f3e9 0%,#f2efe6 55%,#edeee6 100%);position:relative;box-shadow:0 18px 40px -28px rgba(31,38,32,.5)}
+@media (prefers-color-scheme: dark){.scene{background:linear-gradient(180deg,#1c231d 0%,#1d241e 55%,#1e251f 100%)}}
+.scene svg{display:block;width:100%;height:auto}
+.scene__cap{position:absolute;left:16px;bottom:12px;font-family:var(--font-body);font-size:12px;color:var(--ink-dim);background:color-mix(in srgb,var(--bg) 70%,transparent);padding:3px 10px;border-radius:5px}
+
+.story{padding:46px 0 10px}
+.story__head{font-family:var(--font-body);font-weight:600;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--brass);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.story__head::before{content:'';width:8px;height:8px;border-radius:50%;background:currentColor}
+h2{font-family:var(--font-display);font-weight:400;font-size:clamp(25px,3.4vw,36px);line-height:1.3;margin:0 0 10px}
+h3{font-family:var(--font-display);font-weight:400;font-size:21px;margin:0 0 4px;line-height:1.42}
+
+.scene-card{display:grid;grid-template-columns:64px 1fr;gap:18px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:14px 0;position:relative;box-shadow:0 1px 2px rgba(31,38,32,.05)}
+.scene-card__num{font-family:var(--font-mono);font-size:12px;font-weight:600;color:var(--pine);border:1px solid var(--line-strong);border-radius:10px;height:52px;display:flex;align-items:center;justify-content:center;background:var(--pine-soft)}
+.scene-card p{margin:6px 0 0;color:var(--ink-soft);font-size:16px}
+.scene-card p:first-of-type{margin-top:0}
+.scene-card .term{color:var(--pine);font-weight:600}
+@media (max-width:640px){.scene-card{grid-template-columns:1fr;gap:10px}.scene-card__num{width:52px}}
+
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(258px,1fr))}
+.grid>*{min-width:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px;transition:transform .25s ease,box-shadow .25s ease}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 26px -18px rgba(31,38,32,.5)}
+.card--pine{border-left:3px solid var(--pine)}
+.card--brass{border-left:3px solid var(--brass)}
+.card--plum{border-left:3px solid var(--plum)}
+.card--slate{border-left:3px solid var(--slate)}
+.label{font-family:var(--font-body);font-weight:600;font-size:11.5px;letter-spacing:.1em;color:var(--ink-dim);display:flex;align-items:center;gap:7px;margin-bottom:6px}
+.label::before{content:'';width:7px;height:7px;border-radius:50%;background:currentColor}
+.card--pine .label{color:var(--pine)}
+.card--brass .label{color:var(--brass)}
+.card--plum .label{color:var(--plum)}
+.card--slate .label{color:var(--slate)}
+.card ul{margin:8px 0 0;padding-left:1.2em}
+.card li{margin:4px 0;color:var(--ink-soft);font-size:15.5px}
+.card li::marker{color:var(--ink-dim)}
+
+section{padding:44px 0}
+.section-head{margin-bottom:22px}
+.section-head p{color:var(--ink-soft);max-width:62ch;margin:8px 0 0}
+
+.table-wrap{border:1px solid var(--line-strong);border-radius:14px;overflow:hidden;background:var(--surface)}
+.table-scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+thead{position:sticky;top:0;z-index:2}
+th{background:var(--surface-2);font-family:var(--font-body);font-weight:600;font-size:12px;color:var(--ink-dim);text-align:left;padding:12px 16px;border-bottom:2px solid var(--line-strong);white-space:nowrap}
+td{padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink-soft)}
+tbody tr:nth-child(even){background:var(--pine-soft)}
+tbody tr:hover{background:var(--brass-soft)}
+tbody tr:last-child td{border-bottom:none}
+td strong{color:var(--ink);font-weight:600}
+
+.tl{position:relative;padding-left:26px;margin-top:8px}
+.tl::before{content:'';position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:linear-gradient(180deg,var(--pine),var(--brass),var(--plum))}
+.tl__item{position:relative;padding:0 0 20px 8px}
+.tl__item::before{content:'';position:absolute;left:-24px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2.5px solid var(--pine)}
+.tl__item:nth-child(2)::before{border-color:var(--brass)}
+.tl__item:nth-child(3)::before{border-color:var(--plum)}
+.tl__item:nth-child(4)::before{border-color:var(--slate)}
+.tl__when{font-family:var(--font-body);font-weight:600;font-size:12px;color:var(--ink-dim);display:block;margin-bottom:2px}
+
+.pullquote{margin:34px 0;padding:6px 0 6px 22px;border-left:3px solid var(--pine)}
+.pullquote p{font-family:var(--font-display);font-size:clamp(18px,2vw,22px);line-height:1.7;margin:0;color:var(--ink)}
+.pullquote cite{display:block;margin-top:8px;font-family:var(--font-body);font-size:13px;color:var(--ink-dim);font-style:normal}
+
+.callout{padding:16px 20px;border-radius:12px;border-left:4px solid var(--brass);background:var(--brass-soft);margin:22px 0}
+.callout__t{font-weight:700;color:var(--brass);margin-bottom:6px;font-size:13px;letter-spacing:.06em}
+.callout p{margin:0;color:var(--ink-soft);font-size:15.5px}
+
+.quiz{background:var(--surface);border:1px solid var(--line-strong);border-radius:14px;overflow:hidden}
+.quiz details{border-bottom:1px solid var(--line)}
+.quiz details:last-child{border-bottom:none}
+.quiz summary{cursor:pointer;list-style:none;padding:14px 20px;display:flex;gap:12px;align-items:flex-start;font-weight:500;transition:background .15s;font-size:16px}
+.quiz summary::-webkit-details-marker{display:none}
+.quiz summary:hover{background:var(--surface-2)}
+.quiz summary::before{content:'?';font-family:var(--font-mono);font-size:12px;color:var(--pine);border:1px solid var(--pine);border-radius:50%;width:22px;height:22px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;margin-top:4px}
+.quiz details[open] summary::before{content:'✓';background:var(--pine);color:#fff;border-color:var(--pine)}
+.quiz .ans{padding:0 20px 16px 54px;color:var(--ink-soft);font-size:15.5px}
+
+footer{padding:50px 0 70px;border-top:1px solid var(--line);margin-top:30px;color:var(--ink-dim);font-size:14.5px}
+footer p{margin:6px 0}
+
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.2,.7,.3,1),transform .7s cubic-bezier(.2,.7,.3,1)}
+.rv.in{opacity:1;transform:none}
+.rv-d1{transition-delay:.07s}.rv-d2{transition-delay:.14s}.rv-d3{transition-delay:.21s}.rv-d4{transition-delay:.28s}
+
+@keyframes rise{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+@keyframes swing{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@keyframes walk{0%,100%{transform:translateX(0)}50%{transform:translateX(4px)}}
+@keyframes needle{0%,100%{transform:rotate(-28deg)}50%{transform:rotate(24deg)}}
+@keyframes glow{0%,100%{opacity:.4}50%{opacity:.9}}
+.arrow1{animation:swing 5s ease-in-out infinite;transform-origin:left center}
+.arrow2{animation:swing 5s ease-in-out infinite 1.4s;transform-origin:left center}
+.arrow3{animation:swing 5s ease-in-out infinite 2.8s;transform-origin:left center}
+.walker{animation:walk 2.6s ease-in-out infinite}
+.needle{animation:needle 6s ease-in-out infinite;transform-origin:center}
+.lamp{animation:glow 3s ease-in-out infinite}
+.bldg{animation:rise 1.2s .25s cubic-bezier(.2,.7,.3,1) both}
+.ground{animation:rise 1.4s .1s cubic-bezier(.2,.7,.3,1) both}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .rv{opacity:1;transform:none}
+}
+@media (max-width:768px){section{padding:32px 0}.hero{padding:34px 0 4px}body{font-size:16.5px}}
+</style>
+</head>
+<body>
+<div class="progress" id="prog"></div>
+
+<nav class="chips">
+  <div class="chips__in">
+    <a class="chip" href="#story">कहानी</a>
+    <a class="chip" href="#meaning">अर्थ</a>
+    <a class="chip" href="#need">आवश्यकता</a>
+    <a class="chip" href="#types">प्रकार</a>
+    <a class="chip" href="#principles">सिद्धांत</a>
+    <a class="chip" href="#techniques">तकनीकें</a>
+    <a class="chip" href="#exam">परीक्षा किट</a>
+    <a class="chip" href="#quiz">स्व-परीक्षण</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <header class="hero">
+    <div class="kicker">कक्षा 12 शिक्षाशास्त्र · अध्याय 26</div>
+    <h1>निर्देशन<br><em>— जिस दिन फॉर्म बाँटे गए</em></h1>
+    <p class="lede">एक गलियारे में तीन विद्यार्थी, हर एक के हाथ में एक फॉर्म। रवि ने विज्ञान चुना क्योंकि उसके कज़िन ने चुना था। सुनीता ने कला चुनी क्योंकि किसी ने एक बार कह दिया था कि वह "गणित वाली नहीं है"। मीना के पास पूछने को कोई नहीं था। इनमें से केवल एक को निर्देशन मिला।</p>
+    <div class="hero__meta">
+      <span class="pill">शैक्षिक</span>
+      <span class="pill">व्यावसायिक</span>
+      <span class="pill">व्यक्तिगत</span>
+    </div>
+
+    <div class="scene">
+      <svg viewBox="0 0 900 320" role="img" aria-label="चौराहे पर तीन तीरों वाला साइनपोस्ट, उसकी ओर चलता विद्यार्थी और चमकता कम्पास">
+        <defs>
+          <linearGradient id="sky26" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#f8f4ea"/><stop offset="100%" stop-color="#f2efe6"/>
+          </linearGradient>
+          <radialGradient id="glow26" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#e6d3a8" stop-opacity=".8"/>
+            <stop offset="70%" stop-color="#e6d3a8" stop-opacity=".22"/>
+            <stop offset="100%" stop-color="#e6d3a8" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+
+        <rect width="900" height="320" fill="url(#sky26)"/>
+
+        <path class="ground" d="M0 244 Q240 224 470 238 T900 232 L900 320 L0 320 Z" fill="#e3e0cf"/>
+        <path d="M470 320 L430 240 M470 320 L512 240" stroke="#d3cfbb" stroke-width="26" opacity=".7"/>
+        <path d="M470 320 L430 240 M470 320 L512 240" stroke="#c2bda6" stroke-width="2" stroke-dasharray="8 10"/>
+
+        <g class="bldg">
+          <rect x="464" y="86" width="13" height="160" fill="#8a6a3a"/>
+        </g>
+
+        <g class="arrow1" style="transform-origin:466px 108px">
+          <path d="M466 108 h96 l14 12 l-14 12 h-96 z" fill="#2f5d50"/>
+        </g>
+        <g class="arrow2" style="transform-origin:466px 146px">
+          <path d="M466 146 h-96 l-14 12 l14 12 h96 z" fill="#a8763a"/>
+        </g>
+        <g class="arrow3" style="transform-origin:466px 184px">
+          <path d="M466 184 h78 l14 12 l-14 12 h-78 z" fill="#8a4a5a"/>
+        </g>
+
+        <g class="walker" style="transform-origin:300px 286px">
+          <circle cx="300" cy="222" r="12" fill="#8a5f3c"/>
+          <path d="M300 234 q-16 10 -18 34 l36 0 q-2 -24 -18 -34 z" fill="#46607a"/>
+          <path d="M300 242 l-16 16 M300 242 l16 16" stroke="#46607a" stroke-width="4.6" stroke-linecap="round"/>
+          <rect x="312" y="246" width="16" height="20" rx="2" fill="#c9a227"/>
+        </g>
+
+        <g class="bldg" style="animation-delay:.5s">
+          <circle class="lamp" cx="740" cy="120" r="58" fill="url(#glow26)"/>
+          <circle cx="740" cy="120" r="30" fill="none" stroke="#2f5d50" stroke-width="3"/>
+          <circle cx="740" cy="120" r="4" fill="#a8763a"/>
+          <g class="needle" style="transform-origin:740px 120px">
+            <path d="M740 120 L740 98 L748 120 z" fill="#a8763a"/>
+            <path d="M740 120 L740 142 L732 120 z" fill="#8a4a5a"/>
+          </g>
+        </g>
+
+        <rect x="0" y="286" width="900" height="34" fill="#dcd8c4"/>
+      </svg>
+      <span class="scene__cap">तीन तीर · तीन फॉर्म · एक विद्यार्थी जिससे पूछा गया</span>
+    </div>
+  </header>
+
+  <section id="story">
+    <div class="section-head rv">
+      <div class="story__head">कहानी</div>
+      <h2>एक गलियारे के छह दृश्य</h2>
+      <p>इस अध्याय का प्रत्येक सिद्धांत इसी बात का नियम है कि उस फॉर्म पर हस्ताक्षर होने से पहले क्या होना चाहिए था।</p>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">01</div>
+      <div>
+        <h3>वह फॉर्म</h3>
+        <p>एक ही पन्ना: नाम, अंक, चुना गया संवर्ग, अभिभावक के हस्ताक्षर। भरने में चार मिनट लगते हैं और वह अगले बीस वर्ष तय कर देता है। उस कमरे में कोई भी इसके लिए प्रशिक्षित नहीं है।</p>
+        <p><strong>क्यों महत्वपूर्ण:</strong> बालक का सबसे महत्वपूर्ण शैक्षिक निर्णय प्रायः सबसे कम जानकारी के साथ लिया जाता है।</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">02</div>
+      <div>
+        <h3>रवि विज्ञान चुनता है</h3>
+        <p>उसके कज़िन ने विज्ञान लिया और अब अभियन्ता है, इसलिए उसके परिवार में सफलता का अर्थ विज्ञान है। वह चित्र बनाने में अच्छा है, और किसी ने उससे यह कभी नहीं पूछा कि उसे यह पसन्द है या नहीं।</p>
+        <p><strong>क्यों महत्वपूर्ण:</strong> नकल से चुनना <span class="term">दिग्भ्रष्ट चुनाव</span> का सबसे सामान्य रूप है — और उसे पलटना सबसे कठिन।</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">03</div>
+      <div>
+        <h3>सुनीता कला चुनती है</h3>
+        <p>नौवीं में एक शिक्षक ने कहा था, "तुम गणित वाली नहीं हो।" उसने यह मान लिया। उसे कभी यह नहीं दिखाया गया कि कमी अभ्यास में थी, क्षमता में नहीं।</p>
+        <p><strong>क्यों महत्वपूर्ण:</strong> किसी वयस्क का एक वाक्य ऐसा दरवाज़ा बन्द कर सकता है जो कभी बन्द था ही नहीं।</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">04</div>
+      <div>
+        <h3>मीना के पास पूछने को कोई नहीं</h3>
+        <p>उसके माता-पिता पाँचवीं से आगे नहीं पढ़े। वे चाहते हैं कि वह अच्छा करे और उसे बता नहीं सकते कि कैसे। विद्यालय में कोई परामर्शदाता नहीं और घर पर कोई नहीं जो उस गलियारे में बैठा हो।</p>
+        <p><strong>क्यों महत्वपूर्ण:</strong> निर्देशन भ्रमित बालकों की विलासिता नहीं; वह प्रथम-पीढ़ी के अधिगमकर्ता के लिए <span class="term">समानता का साधन</span> है।</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">05</div>
+      <div>
+        <h3>वह शिक्षक जिसने तीन प्रश्न पूछे</h3>
+        <p>एक शिक्षक हर बालक के साथ पन्द्रह मिनट देता है। "तुम क्या करोगे?" नहीं, बल्कि: <em>जब कोई न कहे तब तुम्हें क्या करना अच्छा लगता है? तुम वास्तव में किसमें अच्छे हो? उस काम का एक साधारण मंगलवार कैसा दिखता है?</em></p>
+        <p><strong>क्यों महत्वपूर्ण:</strong> यही पूरी विधि है — <span class="term">स्वयं के बारे में जानकारी, संसार के बारे में जानकारी, और निर्णय विद्यार्थी का</span>।</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">06</div>
+      <div>
+        <h3>दस वर्ष बाद</h3>
+        <p>रवि ड्राफ्ट्समैन है और चित्र बनाकर जीवन चलाता है। सुनीता प्राथमिक विद्यालय में गणित पढ़ाती है। मीना अपने परिवार की पहली स्नातक है। किसी ने संसार नहीं बदला; तीनों ने गलत चीज़ के एक दशक से बचाव किया।</p>
+        <p><strong>क्यों महत्वपूर्ण:</strong> निर्देशन बालक के लिए चुनाव नहीं करता। वह सुनिश्चित करता है कि बालक खुली आँखों से चुने।</p>
+      </div>
+    </div>
+
+    <div class="pullquote rv">
+      <p>“निर्देशन वह सहायता है जो व्यक्ति को अपने जीवन के बारे में सूचित एवं उत्तरदायी चुनाव करने में दी जाती है।”</p>
+      <cite>उत्तर आरम्भ करने की परिभाषा</cite>
+    </div>
+  </section>
+
+  <section id="meaning">
+    <div class="section-head rv">
+      <div class="story__head">अवधारणा 1</div>
+      <h2>अर्थ एवं प्रकृति</h2>
+      <p>चार विशेषताएँ, और वह एक शब्द जो निर्देशन को सलाह से अलग करता है।</p>
+    </div>
+    <div class="grid">
+      <div class="card card--pine rv">
+        <div class="label">परिभाषा</div>
+        <h3>यह क्या है</h3>
+        <p>व्यक्ति को स्वयं तथा अपने वातावरण को समझने में सहायता देने की सतत, संगठित प्रक्रिया, जिससे वह सूचित एवं उत्तरदायी चुनाव कर सके और सफलतापूर्वक समायोजन कर सके।</p>
+      </div>
+      <div class="card card--brass rv rv-d1">
+        <div class="label">प्रकृति</div>
+        <h3>चार लक्षण</h3>
+        <ul>
+          <li><strong>सतत</strong> — एकबारगी घटना नहीं</li>
+          <li><strong>लोकतान्त्रिक</strong> — चुनाव विद्यार्थी का ही रहता है</li>
+          <li><strong>वैज्ञानिक</strong> — अनुमान नहीं, आँकड़ों पर आधारित</li>
+          <li><strong>सबके लिए</strong> — केवल समस्या वाले बालकों के लिए नहीं</li>
+        </ul>
+      </div>
+      <div class="card card--plum rv rv-d2">
+        <div class="label">मुख्य अन्तर</div>
+        <h3>निर्देशन सलाह नहीं</h3>
+        <p>सलाह बताती है कि क्या करना है। निर्देशन बालक को स्वयं तय करने में सहायता देता है। पहला निर्भरता बनाता है; दूसरा निर्णायक बनाता है।</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="need">
+    <div class="section-head rv">
+      <div class="story__head">अवधारणा 2</div>
+      <h2>आवश्यकता</h2>
+      <p>पाँच कारण — और पाँचवाँ भारत के लिए विशिष्ट है।</p>
+    </div>
+    <div class="table-wrap rv">
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>आवश्यकता</th><th>क्यों महत्वपूर्ण</th></tr></thead>
+          <tbody>
+            <tr><td><strong>संवर्ग अथवा पाठ्यक्रम का चुनाव</strong></td><td>पन्द्रह वर्ष की एक मिनट की तरह दिखने वाली घटना अगले बीस वर्ष गढ़ती है</td></tr>
+            <tr><td><strong>व्यवसाय की जानकारी</strong></td><td>बालक पाँच व्यवसाय जानते हैं; सैकड़ों हैं, और श्रम-बाज़ार बदलता रहता है</td></tr>
+            <tr><td><strong>व्यक्तिगत एवं भावनात्मक समस्याएँ</strong></td><td>किशोरावस्था का परिवर्तन, पारिवारिक तनाव और साथी-दबाव सीधे अधिगम को प्रभावित करते हैं</td></tr>
+            <tr><td><strong>प्रथम-पीढ़ी के अधिगमकर्ता</strong></td><td>घर पर किसी ने इस व्यवस्था को पहले नहीं जिया — निर्देशन ही समानता का साधन है</td></tr>
+            <tr><td><strong>क्षय एवं अवरोधन</strong></td><td>गलत चुनाव से विद्यालय-त्याग, वर्ष-पुनरावृत्ति और बेरोजगार स्नातक पैदा होते हैं</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="callout rv">
+      <div class="callout__t">याद रखने योग्य पंक्ति</div>
+      <p>"निर्देशन समायोजनहीन बालकों का इलाज नहीं; वह <strong>प्रत्येक अधिगमकर्ता का अधिकार</strong> है — और प्रथम-पीढ़ी के अधिगमकर्ता के लिए वही एकमात्र चीज़ है जो इस व्यवस्था को समझने योग्य बनाती है।"</p>
+    </div>
+  </section>
+
+  <section id="types">
+    <div class="section-head rv">
+      <div class="story__head">अवधारणा 3</div>
+      <h2>निर्देशन के प्रकार</h2>
+      <p>तीन प्रकार। परीक्षा तीनों चाहती है, प्रत्येक के एक उदाहरण के साथ।</p>
+    </div>
+    <div class="table-wrap rv">
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>प्रकार</th><th>किससे सम्बन्धित</th><th>उदाहरण</th></tr></thead>
+          <tbody>
+            <tr><td><strong>शैक्षिक</strong></td><td>विषय का चुनाव, अध्ययन-आदतें, परीक्षा की समस्याएँ, आगे की पढ़ाई</td><td>रुचि एवं अंकों के आधार पर विज्ञान और वाणिज्य में से चुनने में सहायता</td></tr>
+            <tr><td><strong>व्यावसायिक</strong></td><td>व्यवसाय, पाठ्यक्रम, प्रवेश-योग्यता, अभिक्षमता और कार्य-जगत</td><td>यह समझाना कि मेडिकल लैबोरेटरी टेक्नोलॉजी का डिप्लोमा वास्तव में किस ओर ले जाता है</td></tr>
+            <tr><td><strong>व्यक्तिगत / सामाजिक</strong></td><td>भावनाएँ, सम्बन्ध, स्वास्थ्य, परिवार और व्यवहार</td><td>घर की परेशानी से चुप हो गया एक विद्यार्थी</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="callout rv">
+      <div class="callout__t">तीनों का आपसी सम्बन्ध</div>
+      <p>तीनों <strong>अलग-अलग सेवाएँ नहीं</strong>: व्यक्तिगत समस्या अंक गिराती है, गिरे अंक व्यावसायिक दरवाज़ा बन्द करते हैं, और बन्द दरवाज़ा व्यक्तिगत समस्या बनाता है। अच्छा निर्देशन बालक का इलाज करता है, श्रेणी का नहीं।</p>
+    </div>
+  </section>
+
+  <section id="principles">
+    <div class="section-head rv">
+      <div class="story__head">अवधारणा 4</div>
+      <h2>निर्देशन के सिद्धांत</h2>
+      <p>सात सिद्धांत। पहले दो हर उत्तर में अनिवार्य हैं।</p>
+    </div>
+    <div class="grid">
+      <div class="card card--pine rv"><div class="label">सिद्धांत 1</div><h3>निर्णय विद्यार्थी का</h3><p>निर्देशन सूचना एवं ढाँचा देता है; चुनाव और उसका उत्तरदायित्व विद्यार्थी के पास ही रहता है।</p></div>
+      <div class="card card--slate rv rv-d1"><div class="label">सिद्धांत 2</div><h3>गोपनीयता</h3><p>बालक जो बताता है वह स्टाफ-रूम की बातचीत नहीं। गोपनीयता के बिना ईमानदार निर्देशन सम्भव नहीं।</p></div>
+      <div class="card card--brass rv rv-d2"><div class="label">सिद्धांत 3</div><h3>सभी विद्यार्थियों के लिए</h3><p>"समस्या वाले बालकों" की सेवा नहीं; हर बालक को चुनाव करना होता है।</p></div>
+      <div class="card card--plum rv rv-d3"><div class="label">सिद्धांत 4</div><h3>आँकड़ों पर आधारित</h3><p>अंक, रुचि, अभिक्षमता और स्वास्थ्य — शिक्षक की धारणा नहीं।</p></div>
+      <div class="card card--pine rv rv-d4"><div class="label">सिद्धांत 5</div><h3>सतत</h3><p>प्रवेश से निकास तक, केवल संवर्ग चुनने के क्षण में नहीं।</p></div>
+      <div class="card card--slate rv rv-d4"><div class="label">सिद्धांत 6</div><h3>सामूहिक प्रयास</h3><p>शिक्षक, परामर्शदाता, प्रधानाचार्य, अभिभावक और विद्यार्थी साथ।</p></div>
+      <div class="card card--brass rv rv-d4"><div class="label">सिद्धांत 7</div><h3>भिन्नता का सम्मान</h3><p>कोई संवर्ग श्रेष्ठ नहीं; किसी बालक का चुनाव तुच्छ नहीं।</p></div>
+    </div>
+  </section>
+
+  <section id="techniques">
+    <div class="section-head rv">
+      <div class="story__head">अवधारणा 5</div>
+      <h2>तकनीकें, सेवाएँ एवं शिक्षक की भूमिका</h2>
+      <p>निर्देशन वास्तव में कैसे दिया जाता है — और परामर्श उससे किस प्रकार भिन्न है।</p>
+    </div>
+    <div class="table-wrap rv">
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>तकनीक</th><th>इसमें क्या सम्मिलित है</th></tr></thead>
+          <tbody>
+            <tr><td><strong>व्यक्तिगत निर्देशन</strong></td><td>साक्षात्कार, व्यक्ति-अध्ययन, संचयी अभिलेख, परीक्षण, स्थापन</td></tr>
+            <tr><td><strong>सामूहिक निर्देशन</strong></td><td>व्यवसाय-वार्ता, अभिमुखीकरण, कक्षा-चर्चा, समूह परियोजनाएँ</td></tr>
+            <tr><td><strong>परामर्श</strong></td><td>व्यक्तिगत समस्याओं हेतु गहरा, आमने-सामने का सम्बन्ध</td></tr>
+            <tr><td><strong>व्यवसाय-सूचना</strong></td><td>व्यवसाय-फाइलें, पुस्तिकाएँ, भ्रमण, पूर्व-विद्यार्थियों की वार्ता, रोजगार मेले</td></tr>
+            <tr><td><strong>अनुवर्तन</strong></td><td>चुनाव के बाद क्या हुआ — यही भाग प्रायः छूट जाता है</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="grid" style="margin-top:16px">
+      <div class="card card--pine rv"><div class="label">निर्देशन बनाम परामर्श</div><h3>अन्तर</h3><p><strong>निर्देशन</strong> व्यापक, सूचनात्मक और समूह में भी दिया जा सकता है। <strong>परामर्श</strong> सँकरा, व्यक्तिगत और सदैव एक-के-साथ-एक, उन समस्याओं के लिए जो कार्य करने से रोकती हैं।</p></div>
+      <div class="card card--plum rv rv-d1"><div class="label">शिक्षक की भूमिका</div><h3>चार बातें</h3><ul><li>बालक को जानें, केवल अंक नहीं</li><li>विकल्पों की जानकारी दें</li><li>समस्या उसकी सीमा से आगे हो तो निर्देशित करें</li><li>गोपनीयता रखें और कभी लेबल न दें</li></ul></div>
+    </div>
+    <div class="callout rv">
+      <div class="callout__t">सन्तुलित वाक्य</div>
+      <p>"निर्देशन विद्यार्थी के लिए व्यवसाय चुनना नहीं, बल्कि वह सूचना, आत्म-ज्ञान एवं सहायता देना है जिससे विद्यार्थी स्वयं चुन सके — और शिक्षक, यद्यपि परामर्शदाता नहीं, वह पहला और प्रायः एकमात्र व्यक्ति है जो यह दे सकता है।"</p>
+    </div>
+  </section>
+
+  <section id="exam">
+    <div class="section-head rv">
+      <div class="story__head">परीक्षा किट</div>
+      <h2>परीक्षा-कक्ष में छह चीज़ें</h2>
+    </div>
+    <div class="grid">
+      <div class="card card--pine rv"><div class="label">परिभाषा</div><h3>सूचित, उत्तरदायी चुनाव में सहायता</h3><p>सलाह नहीं, चयन नहीं।</p></div>
+      <div class="card card--brass rv rv-d1"><div class="label">प्रकार</div><h3>शैक्षिक · व्यावसायिक · व्यक्तिगत</h3><p>तीन, प्रत्येक का एक उदाहरण।</p></div>
+      <div class="card card--plum rv rv-d2"><div class="label">अन्तर</div><h3>निर्देशन बनाम परामर्श</h3><p>व्यापक एवं सामूहिक बनाम गहरा एवं व्यक्तिगत।</p></div>
+      <div class="card card--slate rv rv-d3"><div class="label">सिद्धांत</div><h3>निर्णय विद्यार्थी का · गोपनीयता</h3><p>दो, जो सदैव आने चाहिए।</p></div>
+      <div class="card card--pine rv rv-d4"><div class="label">नाम</div><h3>कोठारी · एनपीई 1986 · एनईपी 2020</h3><p>तीन नीतिगत आधार।</p></div>
+      <div class="card card--brass rv rv-d4"><div class="label">ढाँचा</div><h3>परिभाषा → 5 बिन्दु → उदाहरण → निष्कर्ष</h3><p>परिभाषा, शीर्षकित बिन्दु, एक ठोस उदाहरण, एक पंक्ति का निष्कर्ष।</p></div>
+    </div>
+
+    <div class="tl rv" style="margin-top:26px">
+      <div class="tl__item"><span class="tl__when">1908–1930 का दशक</span><h3>व्यावसायिक निर्देशन का आरम्भ</h3><p>संयुक्त राज्य में पार्सन्स का विशेषक-एवं-कारक उपागम; यह विचार कि काम और व्यक्ति का मिलान सम्भव है।</p></div>
+      <div class="tl__item"><span class="tl__when">1944–1966</span><h3>भारत</h3><p>राधाकृष्णन तथा कोठारी आयोग विद्यालयों एवं विश्वविद्यालयों में निर्देशन-सेवा तथा परामर्श प्रकोष्ठ की सिफारिश करते हैं।</p></div>
+      <div class="tl__item"><span class="tl__when">1986</span><h3>एनपीई एवं एनसीईआरटी</h3><p>निर्देशन एवं परामर्श नीति का भाग बनते हैं; एनसीईआरटी माध्यमिक विद्यालयों हेतु निर्देशन कार्यक्रम विकसित करता है।</p></div>
+      <div class="tl__item"><span class="tl__when">2005–2020</span><h3>आज</h3><p>एनसीएफ 2005 निर्देशन को समावेशी शिक्षा से जोड़ता है; एनईपी 2020 करियर-निर्देशन, परामर्श तथा सामाजिक-भावनात्मक सहायता का प्रावधान करती है।</p></div>
+    </div>
+  </section>
+
+  <section id="quiz">
+    <div class="section-head rv">
+      <div class="story__head">स्व-परीक्षण</div>
+      <h2>दस प्रश्न, दस उत्तर</h2>
+      <p>पहले स्वयं उत्तर दें, फिर खोलकर जाँचें। आठ या अधिक — अध्याय आपका।</p>
+    </div>
+    <div class="quiz rv">
+      <details><summary>निर्देशन को परिभाषित कीजिए।</summary><div class="ans">व्यक्ति को स्वयं तथा अपने वातावरण को समझने में सहायता देने की सतत, संगठित प्रक्रिया, जिससे वह सूचित एवं उत्तरदायी चुनाव कर सके और सफलतापूर्वक समायोजन कर सके।</div></details>
+      <details><summary>निर्देशन और सलाह में क्या अन्तर है?</summary><div class="ans">सलाह बताती है कि क्या करना है और निर्भरता पैदा करती है; निर्देशन बालक को स्वयं तय करने में सहायता देता है और निर्णायक बनाता है। निर्देशन में चुनाव तथा उत्तरदायित्व विद्यार्थी के पास ही रहते हैं।</div></details>
+      <details><summary>निर्देशन के तीन प्रकार उदाहरण सहित बताइए।</summary><div class="ans">शैक्षिक निर्देशन — रुचि एवं अंकों के आधार पर विज्ञान और वाणिज्य में से चुनने में सहायता। व्यावसायिक निर्देशन — यह समझाना कि मेडिकल लैबोरेटरी टेक्नोलॉजी का डिप्लोमा किस ओर ले जाता है। व्यक्तिगत निर्देशन — घर की परेशानी से चुप हो गए विद्यार्थी को सहायता।</div></details>
+      <details><summary>भारतीय विद्यालयों में निर्देशन की आवश्यकता क्यों है?</summary><div class="ans">क्योंकि पन्द्रह वर्ष की आयु में बहुत कम जानकारी के साथ संवर्ग चुनना पड़ता है; क्योंकि बालक सैकड़ों व्यवसायों में से कुछ ही जानते हैं; क्योंकि किशोरावस्था एवं पारिवारिक समस्याएँ अधिगम को प्रभावित करती हैं; और क्योंकि प्रथम-पीढ़ी के अधिगमकर्ता के घर पर किसी ने इस व्यवस्था को पहले नहीं जिया।</div></details>
+      <details><summary>निर्देशन के कोई पाँच सिद्धांत बताइए।</summary><div class="ans">निर्णय विद्यार्थी का हो; गोपनीयता रखी जाए; निर्देशन सभी विद्यार्थियों के लिए हो, केवल समस्या वाले बालकों के लिए नहीं; यह धारणाओं के स्थान पर आँकड़ों पर आधारित हो; यह सतत हो; तथा यह शिक्षक, परामर्शदाता, प्रधानाचार्य एवं अभिभावक का सामूहिक प्रयास हो।</div></details>
+      <details><summary>निर्देशन और परामर्श में अन्तर बताइए।</summary><div class="ans">निर्देशन व्यापक, मुख्यतः सूचनात्मक है और समूह को भी दिया जा सकता है; परामर्श सँकरा, व्यक्तिगत तथा सदैव एक-के-साथ-एक होता है, और उन समस्याओं से सम्बन्धित होता है जो विद्यार्थी के कार्य करने में बाधा डालती हैं।</div></details>
+      <details><summary>व्यावसायिक निर्देशन क्या है?</summary><div class="ans">व्यवसायों को समझने में सहायता — उनकी प्रवेश-योग्यताएँ, पाठ्यक्रम, आवश्यक अभिक्षमता, कार्य-दशाएँ तथा सम्भावनाएँ — जिससे विद्यार्थी अपनी क्षमताओं एवं रुचियों से मेल खाता व्यवसाय चुन सके।</div></details>
+      <details><summary>निर्देशन की चार तकनीकें बताइए।</summary><div class="ans">व्यक्तिगत साक्षात्कार, व्यक्ति-अध्ययन एवं संचयी अभिलेख, मनोवैज्ञानिक परीक्षण, व्यवसाय-वार्ता जैसा सामूहिक निर्देशन, तथा विद्यालय छोड़ने के बाद अनुवर्तन — इनमें से कोई चार।</div></details>
+      <details><summary>निर्देशन में शिक्षक की भूमिका क्या है?</summary><div class="ans">बालक को केवल अंकों से नहीं, व्यक्ति के रूप में जानना; उपलब्ध विकल्पों की जानकारी देना; समस्या शिक्षक की सामर्थ्य से आगे हो तो बालक को परामर्शदाता तक पहुँचाना; तथा गोपनीयता बनाए रखना और बालक को लेबल न देना।</div></details>
+      <details><summary>कोठारी आयोग ने निर्देशन के बारे में क्या सिफारिश की?</summary><div class="ans">इसने सिफारिश की कि विद्यालयों एवं विश्वविद्यालयों में निर्देशन तथा परामर्श सेवाएँ शिक्षा के अभिन्न अंग के रूप में विकसित की जाएँ, जिससे विद्यार्थी उचित शैक्षिक एवं व्यावसायिक चुनाव कर सकें।</div></details>
+    </div>
+  </section>
+
+  <footer>
+    <p><strong>कक्षा 12 शिक्षाशास्त्र · अध्याय 26 — निर्देशन (शैक्षिक एवं व्यावसायिक)।</strong> एनिमेटेड अध्ययन नोट्स।</p>
+    <p>इस अध्याय की हल की हुई प्रश्न-पुस्तिका का साथी दस्तावेज़। यहाँ का प्रत्येक तथ्य उस PDF में अंग्रेज़ी अनुवाद सहित भी उपलब्ध है।</p>
+  </footer>
+</div>
+
+<script>
+const prog = document.getElementById('prog');
+addEventListener('scroll', () => {
+  const h = document.documentElement;
+  prog.style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%';
+}, {passive:true});
+
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  });
+}, {threshold: 0.12, rootMargin: '0px 0px -8% 0px'});
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+</script>
+</body>
+</html>

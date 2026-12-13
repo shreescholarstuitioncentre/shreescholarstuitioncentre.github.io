@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 8 — Mahatma Gandhi · Animated Notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Manrope:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --font-display:'Literata',Georgia,serif;
+  --font-body:'Manrope',system-ui,sans-serif;
+  --font-mono:'IBM Plex Mono','SF Mono',monospace;
+
+  --bg:#f8f5ec;
+  --surface:#fffdf6;
+  --surface-2:#f2ecdc;
+  --ink:#232a2e;
+  --ink-soft:#4d5a52;
+  --ink-dim:#8b9284;
+  --line:rgba(35,42,46,.13);
+  --line-strong:rgba(35,42,46,.24);
+
+  --indigo:#2f4a6b;
+  --indigo-soft:rgba(47,74,107,.10);
+  --madder:#a63d2f;
+  --madder-soft:rgba(166,61,47,.10);
+  --olive:#6b7a35;
+  --olive-soft:rgba(107,122,53,.12);
+  --gold:#a8821f;
+  --gold-soft:rgba(168,130,31,.12);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#12140f;--surface:#1a1d16;--surface-2:#20241b;
+    --ink:#eae7d8;--ink-soft:#b6b8a4;--ink-dim:#858a78;
+    --line:rgba(234,231,216,.12);--line-strong:rgba(234,231,216,.22);
+    --indigo:#93aed4;--indigo-soft:rgba(147,174,212,.14);
+    --madder:#dd8f7f;--madder-soft:rgba(221,143,127,.14);
+    --olive:#b6c47a;--olive-soft:rgba(182,196,122,.14);
+    --gold:#d9b154;--gold-soft:rgba(217,177,84,.14);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--font-body);background:var(--bg);color:var(--ink);font-size:16.5px;line-height:1.74;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background-image:radial-gradient(circle at 50% -12%, var(--olive-soft), transparent 58%)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px;position:relative;z-index:1}
+
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--madder),var(--gold),var(--olive));z-index:60;transition:width .1s linear}
+
+.chips{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%, transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);margin-bottom:6px}
+.chips__in{display:flex;gap:8px;overflow-x:auto;padding:10px 22px;max-width:1080px;margin:0 auto;scrollbar-width:none}
+.chips__in::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);text-decoration:none;border:1px solid var(--line-strong);border-radius:999px;padding:6px 13px;transition:.2s;white-space:nowrap}
+.chip:hover{color:var(--madder);border-color:var(--madder);background:var(--madder-soft)}
+
+.hero{padding:56px 0 8px}
+.kicker{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--madder);margin-bottom:16px}
+h1{font-family:var(--font-display);font-weight:600;font-size:clamp(34px,5.8vw,60px);line-height:1.1;letter-spacing:-.015em;margin:0 0 18px}
+h1 em{font-style:italic;font-weight:400;color:var(--madder)}
+.lede{font-size:clamp(17px,1.6vw,19.5px);color:var(--ink-soft);max-width:60ch;margin:0 0 8px}
+.hero__meta{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 4px}
+.pill{font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;border-radius:6px;padding:5px 10px;background:var(--indigo-soft);color:var(--indigo)}
+
+.scene{margin:26px 0 8px;border:1px solid var(--line-strong);border-radius:16px;overflow:hidden;background:linear-gradient(180deg,#fbf5e4 0%,#f3ead2 55%,#e8e3c9 100%);position:relative;box-shadow:0 18px 40px -28px rgba(35,42,46,.5)}
+@media (prefers-color-scheme: dark){.scene{background:linear-gradient(180deg,#1b2118 0%,#1d2119 55%,#232619 100%)}}
+.scene svg{display:block;width:100%;height:auto}
+.scene__cap{position:absolute;left:16px;bottom:12px;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-dim);background:color-mix(in srgb,var(--bg) 70%,transparent);padding:4px 9px;border-radius:5px}
+
+.story{padding:46px 0 10px}
+.story__head{font-family:var(--font-mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--olive);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.story__head::before{content:'';width:8px;height:8px;border-radius:50%;background:currentColor}
+h2{font-family:var(--font-display);font-weight:600;font-size:clamp(25px,3.4vw,36px);line-height:1.16;margin:0 0 12px}
+h3{font-family:var(--font-display);font-weight:600;font-size:20px;margin:0 0 6px;line-height:1.3}
+
+.scene-card{display:grid;grid-template-columns:64px 1fr;gap:18px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:14px 0;position:relative;box-shadow:0 1px 2px rgba(35,42,46,.05)}
+.scene-card__num{font-family:var(--font-mono);font-size:12px;font-weight:600;color:var(--madder);border:1px solid var(--line-strong);border-radius:10px;height:52px;display:flex;align-items:center;justify-content:center;background:var(--madder-soft)}
+.scene-card p{margin:6px 0 0;color:var(--ink-soft);font-size:15.5px}
+.scene-card p:first-of-type{margin-top:0}
+.scene-card .term{color:var(--madder);font-weight:600}
+@media (max-width:640px){.scene-card{grid-template-columns:1fr;gap:10px}.scene-card__num{width:52px}}
+
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(258px,1fr))}
+.grid>*{min-width:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px;transition:transform .25s ease,box-shadow .25s ease}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 26px -18px rgba(35,42,46,.5)}
+.card--indigo{border-left:3px solid var(--indigo)}
+.card--madder{border-left:3px solid var(--madder)}
+.card--olive{border-left:3px solid var(--olive)}
+.card--gold{border-left:3px solid var(--gold)}
+.label{font-family:var(--font-mono);font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-dim);display:flex;align-items:center;gap:7px;margin-bottom:8px}
+.label::before{content:'';width:7px;height:7px;border-radius:50%;background:currentColor}
+.card--indigo .label{color:var(--indigo)}
+.card--madder .label{color:var(--madder)}
+.card--olive .label{color:var(--olive)}
+.card--gold .label{color:var(--gold)}
+.card ul{margin:8px 0 0;padding-left:1.15em}
+.card li{margin:4px 0;color:var(--ink-soft);font-size:15px}
+.card li::marker{color:var(--ink-dim)}
+
+section{padding:44px 0}
+.section-head{margin-bottom:22px}
+.section-head p{color:var(--ink-soft);max-width:62ch;margin:8px 0 0}
+
+.table-wrap{border:1px solid var(--line-strong);border-radius:14px;overflow:hidden;background:var(--surface)}
+.table-scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+thead{position:sticky;top:0;z-index:2}
+th{background:var(--surface-2);font-family:var(--font-mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-dim);text-align:left;padding:12px 16px;border-bottom:2px solid var(--line-strong);white-space:nowrap}
+td{padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink-soft)}
+tbody tr:nth-child(even){background:var(--olive-soft)}
+tbody tr:hover{background:var(--madder-soft)}
+tbody tr:last-child td{border-bottom:none}
+td strong{color:var(--ink);font-weight:600}
+
+.tl{position:relative;padding-left:26px;margin-top:8px}
+.tl::before{content:'';position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:linear-gradient(180deg,var(--madder),var(--gold),var(--olive))}
+.tl__item{position:relative;padding:0 0 20px 8px}
+.tl__item::before{content:'';position:absolute;left:-24px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2.5px solid var(--madder)}
+.tl__item:nth-child(2)::before{border-color:var(--gold)}
+.tl__item:nth-child(3)::before{border-color:var(--olive)}
+.tl__item:nth-child(4)::before{border-color:var(--indigo)}
+.tl__when{font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-dim);display:block;margin-bottom:2px}
+
+.pullquote{margin:34px 0;padding:6px 0 6px 22px;border-left:3px solid var(--madder)}
+.pullquote p{font-family:var(--font-display);font-style:italic;font-size:clamp(19px,2.2vw,24px);line-height:1.44;margin:0;color:var(--ink)}
+.pullquote cite{display:block;margin-top:8px;font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-dim);font-style:normal}
+
+.callout{padding:16px 20px;border-radius:12px;border-left:4px solid var(--gold);background:var(--gold-soft);margin:22px 0}
+.callout__t{font-weight:700;color:var(--gold);margin-bottom:6px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.callout p{margin:0;color:var(--ink-soft);font-size:15px}
+
+.quiz{background:var(--surface);border:1px solid var(--line-strong);border-radius:14px;overflow:hidden}
+.quiz details{border-bottom:1px solid var(--line)}
+.quiz details:last-child{border-bottom:none}
+.quiz summary{cursor:pointer;list-style:none;padding:14px 20px;display:flex;gap:12px;align-items:flex-start;font-weight:500;transition:background .15s}
+.quiz summary::-webkit-details-marker{display:none}
+.quiz summary:hover{background:var(--surface-2)}
+.quiz summary::before{content:'?';font-family:var(--font-mono);font-size:11px;color:var(--madder);border:1px solid var(--madder);border-radius:50%;width:20px;height:20px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.quiz details[open] summary::before{content:'✓';background:var(--madder);color:#fff;border-color:var(--madder)}
+.quiz .ans{padding:0 20px 16px 52px;color:var(--ink-soft);font-size:15px}
+
+footer{padding:50px 0 70px;border-top:1px solid var(--line);margin-top:30px;color:var(--ink-dim);font-size:14px}
+footer p{margin:6px 0}
+
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.2,.7,.3,1),transform .7s cubic-bezier(.2,.7,.3,1)}
+.rv.in{opacity:1;transform:none}
+.rv-d1{transition-delay:.07s}.rv-d2{transition-delay:.14s}.rv-d3{transition-delay:.21s}.rv-d4{transition-delay:.28s}
+
+@keyframes rise{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+@keyframes sway{0%,100%{transform:rotate(-1.2deg)}50%{transform:rotate(1.2deg)}}
+@keyframes drift{0%{transform:translate(0,0);opacity:0}12%{opacity:.8}100%{transform:translate(28px,76px);opacity:0}}
+@keyframes walk{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+@keyframes fly{0%{transform:translate(0,0)}50%{transform:translate(15px,-8px)}100%{transform:translate(0,0)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.sun{transform-origin:center;animation:rise 1.6s cubic-bezier(.2,.7,.3,1) both}
+.tree{transform-origin:bottom center;animation:sway 9s ease-in-out infinite}
+.wheel{transform-origin:center;animation:spin 6s linear infinite}
+.leaf{animation:drift 9s linear infinite}
+.leaf2{animation:drift 11s linear infinite 1.5s}
+.bird{animation:fly 7s ease-in-out infinite}
+.walker{animation:walk 1.2s ease-in-out infinite}
+.cotton{transform-origin:bottom center;animation:sway 5s ease-in-out infinite}
+.bldg{animation:rise 1.2s .25s cubic-bezier(.2,.7,.3,1) both}
+.ground{animation:rise 1.4s .1s cubic-bezier(.2,.7,.3,1) both}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .rv{opacity:1;transform:none}
+}
+@media (max-width:768px){section{padding:32px 0}.hero{padding:34px 0 4px}}
+</style>
+</head>
+<body>
+<div class="progress" id="prog"></div>
+
+<nav class="chips">
+  <div class="chips__in">
+    <a class="chip" href="#story">The Story</a>
+    <a class="chip" href="#aims">Aims</a>
+    <a class="chip" href="#wardha">Wardha Scheme</a>
+    <a class="chip" href="#craft">Craft</a>
+    <a class="chip" href="#methods">Methods</a>
+    <a class="chip" href="#balance">Evaluation</a>
+    <a class="chip" href="#exam">Exam Kit</a>
+    <a class="chip" href="#quiz">Self-Test</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <header class="hero">
+    <div class="kicker">Class 12 Pedagogy · Chapter 8</div>
+    <h1>Mahatma Gandhi<br><em>— the school that began with a spinning wheel</em></h1>
+    <p class="lede">In 1937 he proposed that Indian education should begin with a craft — and that the craft should pay for the school. It was the most radical idea in Indian education, and it is still being argued about.</p>
+    <div class="hero__meta">
+      <span class="pill">1869–1948</span>
+      <span class="pill">Wardha, 1937</span>
+      <span class="pill">Nai Talim</span>
+    </div>
+
+    <div class="scene">
+      <svg viewBox="0 0 900 320" role="img" aria-label="A village school under a tree with a spinning wheel, cotton plants and children working">
+        <defs>
+          <linearGradient id="sky8" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#fdf2d8"/><stop offset="100%" stop-color="#f6e7c4"/>
+          </linearGradient>
+          <linearGradient id="hillI" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#d3d9b8"/><stop offset="100%" stop-color="#bcc5a0"/>
+          </linearGradient>
+          <linearGradient id="hillJ" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#a8b482"/><stop offset="100%" stop-color="#8f9d6c"/>
+          </linearGradient>
+          <radialGradient id="sunG8" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#f8cf7a"/><stop offset="70%" stop-color="#f0b95c"/><stop offset="100%" stop-color="#e8a94a" stop-opacity=".3"/>
+          </radialGradient>
+        </defs>
+
+        <rect width="900" height="320" fill="url(#sky8)"/>
+        <circle class="sun" cx="170" cy="78" r="40" fill="url(#sunG8)"/>
+
+        <g class="bird" opacity=".5">
+          <path d="M700 60 q9 -7 18 0" fill="none" stroke="#7c8a5e" stroke-width="2" stroke-linecap="round"/>
+          <path d="M728 52 q8 -6 16 0" fill="none" stroke="#7c8a5e" stroke-width="2" stroke-linecap="round"/>
+        </g>
+
+        <path class="ground" d="M0 238 Q230 204 460 228 T900 218 L900 320 L0 320 Z" fill="url(#hillI)"/>
+        <path class="ground" d="M0 264 Q270 234 530 256 T900 248 L900 320 L0 320 Z" fill="url(#hillJ)"/>
+
+        <!-- big tree -->
+        <g class="tree" style="transform-origin:230px 254px">
+          <path d="M226 254 L226 196 M226 212 L206 198 M226 220 L248 204" stroke="#7a5c3a" stroke-width="7" stroke-linecap="round" fill="none"/>
+          <circle cx="226" cy="172" r="38" fill="#5d7a45"/>
+          <circle cx="192" cy="196" r="24" fill="#6b8a52"/>
+          <circle cx="260" cy="196" r="24" fill="#4f6a3c"/>
+          <circle cx="226" cy="146" r="22" fill="#6b8a52"/>
+        </g>
+
+        <!-- hut school -->
+        <g class="bldg">
+          <path d="M400 238 L470 192 L540 238 Z" fill="#b8703a"/>
+          <rect x="416" y="238" width="108" height="46" fill="#efe0bd"/>
+          <rect x="452" y="254" width="36" height="30" fill="#7b4a2a"/>
+          <rect x="424" y="246" width="18" height="14" fill="#faf1d9"/>
+          <rect x="498" y="246" width="18" height="14" fill="#faf1d9"/>
+        </g>
+
+        <!-- spinning wheel (charkha) -->
+        <g class="bldg" style="animation-delay:.4s">
+          <circle cx="650" cy="222" r="30" fill="none" stroke="#7a5c3a" stroke-width="4"/>
+          <g class="wheel" style="transform-origin:650px 222px">
+            <path d="M650 192 v60 M620 222 h60 M629 201 l42 42 M671 201 l-42 42" stroke="#8a6a45" stroke-width="2"/>
+          </g>
+          <circle cx="650" cy="222" r="5" fill="#a63d2f"/>
+          <path d="M680 222 h34" stroke="#7a5c3a" stroke-width="4" stroke-linecap="round"/>
+          <rect x="706" y="214" width="10" height="16" rx="3" fill="#a8821f"/>
+          <path d="M640 250 l20 0 M660 250 l0 18" stroke="#7a5c3a" stroke-width="4" stroke-linecap="round"/>
+        </g>
+
+        <!-- cotton plants -->
+        <g class="cotton" style="transform-origin:790px 262px">
+          <path d="M790 262 v-30" stroke="#6b7a35" stroke-width="2.6"/>
+          <circle cx="790" cy="226" r="7" fill="#fdfbf2"/>
+          <circle cx="780" cy="234" r="5.5" fill="#fdfbf2"/>
+          <circle cx="800" cy="234" r="5.5" fill="#fdfbf2"/>
+        </g>
+        <g class="cotton" style="transform-origin:830px 264px;animation-delay:.8s">
+          <path d="M830 264 v-26" stroke="#6b7a35" stroke-width="2.4"/>
+          <circle cx="830" cy="232" r="6" fill="#fdfbf2"/>
+          <circle cx="822" cy="239" r="4.6" fill="#fdfbf2"/>
+          <circle cx="838" cy="239" r="4.6" fill="#fdfbf2"/>
+        </g>
+
+        <!-- path -->
+        <path d="M100 320 Q280 292 430 266" fill="none" stroke="#e0d5b4" stroke-width="22" stroke-linecap="round" opacity=".85"/>
+        <path d="M100 320 Q280 292 430 266" fill="none" stroke="#c9bd99" stroke-width="2" stroke-dasharray="7 9" stroke-linecap="round"/>
+
+        <!-- child walking -->
+        <g class="walker" style="transform-origin:300px 300px">
+          <circle cx="300" cy="280" r="7" fill="#8a5a34"/>
+          <path d="M300 288 L300 304 M300 304 L293 318 M300 304 L307 318" stroke="#8a5a34" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+          <rect x="292" y="292" width="16" height="12" rx="2" fill="#6b7a35"/>
+        </g>
+
+        <ellipse class="leaf" cx="560" cy="80" rx="4" ry="2.3" fill="#6b8a52"/>
+        <ellipse class="leaf2" cx="620" cy="62" rx="3.4" ry="2" fill="#bcc5a0"/>
+      </svg>
+      <span class="scene__cap">Sevagram, Wardha — the classroom under a tree, beside a charkha</span>
+    </div>
+  </header>
+
+  <section id="story">
+    <div class="section-head rv">
+      <div class="story__head">The story</div>
+      <h2>From a shy boy to a scheme</h2>
+      <p>Gandhi's educational ideas did not come from books. They came from his own failures as a student and his experiments with living.</p>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">01</div>
+      <div>
+        <h3>1869: a mediocre student</h3>
+        <p>Mohandas is born at Porbandar on 2 October 1869. At school in Rajkot he is shy, average, and remembers little of what he memorised. He later wrote that the school taught him to fear examinations rather than to understand anything.</p>
+        <p><strong>Why it matters:</strong> his critique of rote learning began as a personal memory, not a theory.</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">02</div>
+      <div>
+        <h3>1888: London, and a doubt</h3>
+        <p>He goes to England to study law. He learns to dress, dine and speak like an English gentleman — and dislikes what he becomes. The education is useful; the imitation is not.</p>
+        <p><strong>Why it matters:</strong> this is where "education without character" stops being a phrase for him and becomes a memory.</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">03</div>
+      <div>
+        <h3>1904–1910: two farms</h3>
+        <p>In South Africa he builds <span class="term">Phoenix Settlement</span> (1904) and <span class="term">Tolstoy Farm</span> (1910). Everyone works — cooking, farming, building, teaching. Children learn by doing, in their own language, beside adults who are also learning.</p>
+        <p><strong>Why it matters:</strong> Nai Talim was already being practised twenty-five years before it was written down.</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">04</div>
+      <div>
+        <h3>1937: Wardha</h3>
+        <p>At a national education conference at Wardha he puts forward his plan: free and compulsory education for seven years, the mother tongue as the medium, a craft at the centre of the curriculum, and the craft paying for the school. He publishes it in <span class="term">Harijan</span>.</p>
+        <p><strong>Why it matters:</strong> this is the birth of what came to be called <span class="term">Nai Talim</span> or Basic Education.</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">05</div>
+      <div>
+        <h3>1938: the committee</h3>
+        <p>Dr Zakir Husain chairs a committee to turn the idea into a syllabus. It recommends seven years of basic education, the craft as the centre (spinning and weaving, agriculture, carpentry, leather work), correlation of all subjects with the craft, and mother-tongue teaching.</p>
+        <p><strong>Why it matters:</strong> the Zakir Husain Report is the document examiners want when they ask about the Wardha Scheme.</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">06</div>
+      <div>
+        <h3>The idea that would not die</h3>
+        <p>Basic education was never implemented nationally. But its ideas — learning by doing, mother tongue, dignity of labour, craft and vocational education, education connected to the village — reappear in the Kothari Commission's "work experience" and again in NEP 2020's vocational education and experiential learning.</p>
+        <p><strong>Why it matters:</strong> a scheme can fail and its ideas can still win.</p>
+      </div>
+    </div>
+
+    <div class="pullquote rv">
+      <p>“By education I mean an all-round drawing out of the best in child and man — body, mind and spirit.”</p>
+      <cite>Gandhi, Harijan, 1937</cite>
+    </div>
+  </section>
+
+  <section id="aims">
+    <div class="section-head rv">
+      <div class="story__head">Concept 1</div>
+      <h2>Aims of Gandhian education</h2>
+      <p>Six aims, and every one of them is a criticism of the school he had attended.</p>
+    </div>
+    <div class="grid">
+      <div class="card card--madder rv"><div class="label">Primary</div><h3>Character</h3><p>Not information but conduct — truth, non-violence, self-control and service.</p></div>
+      <div class="card card--olive rv rv-d1"><div class="label">Economic</div><h3>Self-reliance</h3><p>Education must make a person able to earn, and a school able to sustain itself.</p></div>
+      <div class="card card--indigo rv rv-d2"><div class="label">Social</div><h3>Dignity of labour</h3><p>No work is beneath a student. Sweeping and spinning are as educational as reading.</p></div>
+      <div class="card card--gold rv rv-d3"><div class="label">Cultural</div><h3>Mother tongue</h3><p>Learning in the language of the home, not of the ruler.</p></div>
+      <div class="card card--olive rv rv-d4"><div class="label">Moral</div><h3>Non-violence</h3><p>Discipline without fear; correction without humiliation.</p></div>
+      <div class="card card--madder rv rv-d4"><div class="label">Civic</div><h3>Citizenship</h3><p>Education for a self-governing village and a self-governing nation.</p></div>
+    </div>
+    <div class="callout rv">
+      <div class="callout__t">Exam tip</div>
+      <p>Quote the definition: <strong>"an all-round drawing out of the best in child and man — body, mind and spirit."</strong> Then say that for Gandhi literacy alone was not education. Those two sentences open almost any answer on this chapter.</p>
+    </div>
+  </section>
+
+  <section id="wardha">
+    <div class="section-head rv">
+      <div class="story__head">Concept 2</div>
+      <h2>The Wardha Scheme, 1937</h2>
+      <p>Seven principles. Learn them as a numbered list — examiners ask for exactly this.</p>
+    </div>
+    <div class="table-wrap rv">
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>#</th><th>Principle</th><th>What it means</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td><strong>Free and compulsory</strong></td><td>Seven years of education for every child, at public expense</td></tr>
+            <tr><td>2</td><td><strong>Mother tongue</strong></td><td>The medium of instruction is the child's own language</td></tr>
+            <tr><td>3</td><td><strong>Craft-centred</strong></td><td>Spinning, weaving, agriculture, carpentry or leather work at the centre</td></tr>
+            <tr><td>4</td><td><strong>Self-supporting</strong></td><td>The sale of the craft's products meets the teachers' salaries</td></tr>
+            <tr><td>5</td><td><strong>Correlation</strong></td><td>Every subject is taught through the craft, not beside it</td></tr>
+            <tr><td>6</td><td><strong>Character</strong></td><td>Moral and social training is part of the timetable</td></tr>
+            <tr><td>7</td><td><strong>Village-centred</strong></td><td>Education is designed for the society the child actually lives in</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="callout rv">
+      <div class="callout__t">The Zakir Husain Committee, 1938</div>
+      <p>Chaired by Dr Zakir Husain, it turned the Wardha resolutions into a syllabus: seven years, craft at the centre, correlation, mother tongue, and the training of teachers for the new method. This report is the authoritative source for the scheme.</p>
+    </div>
+  </section>
+
+  <section id="craft">
+    <div class="section-head rv">
+      <div class="story__head">Concept 3</div>
+      <h2>Craft, correlation and self-support</h2>
+      <p>Three ideas that hold the whole scheme together — and each one is examined separately.</p>
+    </div>
+    <div class="grid">
+      <div class="card card--madder rv">
+        <div class="label">Idea 1</div>
+        <h3>Why a craft?</h3>
+        <ul>
+          <li>It teaches through the hand, not only the memory</li>
+          <li>It connects school to the village economy</li>
+          <li>It gives dignity to manual work</li>
+          <li>It makes learning concrete and observable</li>
+          <li>It produces something useful, not only a mark sheet</li>
+        </ul>
+      </div>
+      <div class="card card--olive rv rv-d1">
+        <div class="label">Idea 2</div>
+        <h3>What is correlation?</h3>
+        <ul>
+          <li>Mathematics through measuring yarn and cloth</li>
+          <li>Science through dyeing and soils</li>
+          <li>Language through describing the process</li>
+          <li>History and geography through the craft's trade</li>
+          <li>All subjects taught <em>through</em> the craft, not beside it</li>
+        </ul>
+      </div>
+      <div class="card card--indigo rv rv-d2">
+        <div class="label">Idea 3</div>
+        <h3>Self-supporting — and its problem</h3>
+        <ul>
+          <li>The claim: sale of products pays teachers</li>
+          <li>The appeal: education without cost to the state</li>
+          <li>The problem: children's output is small and slow</li>
+          <li>The problem: markets are uncertain</li>
+          <li>The result: this element was widely criticised and never fully achieved</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="methods">
+    <div class="section-head rv">
+      <div class="story__head">Concept 4</div>
+      <h2>Methods and the teacher</h2>
+      <p>Learning by doing, without fear — the two rules that govern everything else.</p>
+    </div>
+    <div class="grid">
+      <div class="card card--gold rv"><div class="label">Method 1</div><h3>Learning by doing</h3><p>The hand first, then the book. Every lesson begins with an activity, not a definition.</p></div>
+      <div class="card card--indigo rv rv-d1"><div class="label">Method 2</div><h3>Correlation</h3><p>One craft becomes the centre from which every subject grows.</p></div>
+      <div class="card card--olive rv rv-d2"><div class="label">Method 3</div><h3>Mother tongue</h3><p>Nothing is taught in a language the child does not think in.</p></div>
+      <div class="card card--madder rv rv-d3"><div class="label">Method 4</div><h3>No fear</h3><p>No corporal punishment, no ranking, no humiliation — discipline through affection and example.</p></div>
+      <div class="card card--indigo rv rv-d4"><div class="label">Method 5</div><h3>Self-government</h3><p>Students share responsibility for the school — the beginning of citizenship.</p></div>
+      <div class="card card--gold rv rv-d4"><div class="label">Method 6</div><h3>Community life</h3><p>The school is a small society: work, meals, cleanliness and festivals together.</p></div>
+    </div>
+    <div class="callout rv">
+      <div class="callout__t">The teacher</div>
+      <p>For Gandhi the teacher was not an instructor but an example. "The teacher can never truly teach unless he is still learning himself" — and no method can substitute for the character of the person in front of the class.</p>
+    </div>
+  </section>
+
+  <section id="balance">
+    <div class="section-head rv">
+      <div class="story__head">Concept 5</div>
+      <h2>Evaluation — both sides</h2>
+      <p>Basic education is praised for what it tried and criticised for what it assumed. Write both.</p>
+    </div>
+    <div class="grid">
+      <div class="card card--olive rv">
+        <div class="label">Strengths</div>
+        <h3>What it got right</h3>
+        <ul>
+          <li>Learning by doing — now called experiential learning</li>
+          <li>Mother tongue as medium — now NEP 2020 policy</li>
+          <li>Dignity of labour and vocational respect</li>
+          <li>Education connected to the local economy</li>
+          <li>No fear, no corporal punishment</li>
+          <li>Cheap enough for a poor country to attempt</li>
+        </ul>
+      </div>
+      <div class="card card--madder rv rv-d1">
+        <div class="label">Limitations</div>
+        <h3>Where it fell short</h3>
+        <ul>
+          <li>Self-supporting was unrealistic in practice</li>
+          <li>Over-emphasis on craft narrowed the curriculum</li>
+          <li>Neglect of science and higher mathematics</li>
+          <li>Assumed a village economy that was already changing</li>
+          <li>Depended on highly trained teachers who did not exist</li>
+          <li>Never implemented at national scale</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout rv">
+      <div class="callout__t">The modern echo</div>
+      <p>NEP 2020's <strong>experiential learning, vocational education from the middle stage, mother-tongue instruction, bagless days and the "10 bagless days" internship idea</strong> are recognisably Gandhian — with one correction: nobody now expects the school to pay for itself.</p>
+    </div>
+  </section>
+
+  <section id="exam">
+    <div class="section-head rv">
+      <div class="story__head">Exam kit</div>
+      <h2>Six things to carry into the hall</h2>
+    </div>
+    <div class="grid">
+      <div class="card card--madder rv"><div class="label">Definition</div><h3>"All-round drawing out"</h3><p>Body, mind and spirit — quote it exactly.</p></div>
+      <div class="card card--olive rv rv-d1"><div class="label">Dates</div><h3>1937 · 1938</h3><p>Wardha conference, Zakir Husain Report.</p></div>
+      <div class="card card--indigo rv rv-d2"><div class="label">Three pillars</div><h3>Craft · Self-support · Correlation</h3><p>The scheme in three words.</p></div>
+      <div class="card card--gold rv rv-d3"><div class="label">Craft</div><h3>Takli and charkha</h3><p>Spinning was the chosen craft — and the symbol.</p></div>
+      <div class="card card--olive rv rv-d4"><div class="label">Numbers</div><h3>7 years · 6–14</h3><p>Duration and age group of basic education.</p></div>
+      <div class="card card--madder rv rv-d4"><div class="label">Structure</div><h3>Def → 5 points → Example → Conclusion</h3><p>Definition, headed points, one concrete example, one-line close.</p></div>
+    </div>
+
+    <div class="tl rv" style="margin-top:26px">
+      <div class="tl__item"><span class="tl__when">1869–1891</span><h3>Porbandar to London</h3><p>Born 2 October 1869; schooling at Rajkot; law in London; called to the bar in 1891.</p></div>
+      <div class="tl__item"><span class="tl__when">1893–1914</span><h3>South Africa</h3><p>Satyagraha; Phoenix Settlement 1904; Tolstoy Farm 1910 — education through living and working.</p></div>
+      <div class="tl__item"><span class="tl__when">1915–1936</span><h3>India</h3><p>Sabarmati and Sevagram ashrams; the constructive programme; adult education and village work.</p></div>
+      <div class="tl__item"><span class="tl__when">1937–1948</span><h3>Nai Talim</h3><p>Wardha Scheme, Zakir Husain Report, basic schools; assassination on 30 January 1948.</p></div>
+    </div>
+  </section>
+
+  <section id="quiz">
+    <div class="section-head rv">
+      <div class="story__head">Self-test</div>
+      <h2>Ten questions, ten answers</h2>
+      <p>Answer first, then tap to check. Eight or more and the chapter is yours.</p>
+    </div>
+    <div class="quiz rv">
+      <details><summary>How did Gandhi define education?</summary><div class="ans">"An all-round drawing out of the best in child and man — body, mind and spirit." He insisted that literacy in itself is not education.</div></details>
+      <details><summary>When and where was the Wardha Scheme presented?</summary><div class="ans">At the national education conference at Wardha in 1937, and published by Gandhi in Harijan the same year.</div></details>
+      <details><summary>Who chaired the committee that prepared the basic education syllabus?</summary><div class="ans">Dr Zakir Husain, in 1938. Its report is the authoritative statement of the Wardha Scheme.</div></details>
+      <details><summary>Name the three pillars of basic education.</summary><div class="ans">Craft-centred education, self-supporting education, and correlation of all subjects with the craft.</div></details>
+      <details><summary>What is meant by correlation?</summary><div class="ans">Teaching every subject through the craft rather than beside it — mathematics through measuring yarn, science through dyeing, language through describing the process.</div></details>
+      <details><summary>Why was self-supporting education criticised?</summary><div class="ans">Because children's production is slow and small, markets are uncertain, and schools could not realistically meet teachers' salaries from craft sales. The idea was never fully achieved.</div></details>
+      <details><summary>What crafts were used in basic education?</summary><div class="ans">Spinning and weaving (the central craft, using the takli and charkha), agriculture, carpentry, leather work and gardening, chosen according to local conditions.</div></details>
+      <details><summary>What was the duration and age group of basic education?</summary><div class="ans">Seven years, roughly ages six to fourteen, free and compulsory, taught in the mother tongue.</div></details>
+      <details><summary>Give two merits and two demerits of basic education.</summary><div class="ans">Merits: learning by doing and mother-tongue teaching, both now national policy; and the dignity it gave to manual and vocational work. Demerits: the self-supporting element was unrealistic, and over-emphasis on craft narrowed the curriculum and neglected science.</div></details>
+      <details><summary>How does NEP 2020 echo Gandhi?</summary><div class="ans">Through experiential learning, vocational education from the middle stage, mother-tongue instruction, bagless days and internships — all recognisably Gandhian, though without the expectation that schools fund themselves.</div></details>
+    </div>
+  </section>
+
+  <footer>
+    <p><strong>Class 12 Pedagogy · Chapter 8 — Mahatma Gandhi.</strong> Animated study notes.</p>
+    <p>Companion to the solved question bank for this chapter. Every fact here also appears, with Hindi translation, in the question bank PDF.</p>
+  </footer>
+</div>
+
+<script>
+const prog = document.getElementById('prog');
+addEventListener('scroll', () => {
+  const h = document.documentElement;
+  prog.style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%';
+}, {passive:true});
+
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  });
+}, {threshold: 0.12, rootMargin: '0px 0px -8% 0px'});
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+</script>
+</body>
+</html>

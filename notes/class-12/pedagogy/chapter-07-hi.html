@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>अध्याय 7 — श्रीमती एनी बेसेण्ट · एनिमेटेड नोट्स</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:ital@0;1&family=Mukta:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --font-display:'Tiro Devanagari Hindi',Georgia,serif;
+  --font-body:'Mukta','Noto Sans Devanagari',system-ui,sans-serif;
+  --font-mono:'IBM Plex Mono','SF Mono',monospace;
+
+  --bg:#f6f4ee;
+  --surface:#fffefb;
+  --surface-2:#efece2;
+  --ink:#1f2a33;
+  --ink-soft:#4a5762;
+  --ink-dim:#8a9299;
+  --line:rgba(31,42,51,.13);
+  --line-strong:rgba(31,42,51,.24);
+
+  --indigo:#2c3e6b;
+  --indigo-soft:rgba(44,62,107,.10);
+  --lotus:#a8446b;
+  --lotus-soft:rgba(168,68,107,.10);
+  --gold:#a8791a;
+  --gold-soft:rgba(168,121,26,.12);
+  --teal:#2f6b63;
+  --teal-soft:rgba(47,107,99,.10);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#111519;--surface:#181e23;--surface-2:#1e252b;
+    --ink:#e8e6de;--ink-soft:#b3b9bf;--ink-dim:#7f878e;
+    --line:rgba(232,230,222,.12);--line-strong:rgba(232,230,222,.22);
+    --indigo:#9db0d9;--indigo-soft:rgba(157,176,217,.14);
+    --lotus:#dd93b1;--lotus-soft:rgba(221,147,177,.14);
+    --gold:#d9b154;--gold-soft:rgba(217,177,84,.14);
+    --teal:#84c2b6;--teal-soft:rgba(132,194,182,.14);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--font-body);background:var(--bg);color:var(--ink);font-size:17px;line-height:1.85;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background-image:radial-gradient(circle at 50% -12%, var(--indigo-soft), transparent 58%)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px;position:relative;z-index:1}
+
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--lotus),var(--gold),var(--indigo));z-index:60;transition:width .1s linear}
+
+.chips{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%, transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);margin-bottom:6px}
+.chips__in{display:flex;gap:8px;overflow-x:auto;padding:10px 22px;max-width:1080px;margin:0 auto;scrollbar-width:none}
+.chips__in::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;font-family:var(--font-body);font-weight:500;font-size:13px;color:var(--ink-soft);text-decoration:none;border:1px solid var(--line-strong);border-radius:999px;padding:5px 14px;transition:.2s;white-space:nowrap}
+.chip:hover{color:var(--lotus);border-color:var(--lotus);background:var(--lotus-soft)}
+
+.hero{padding:56px 0 8px}
+.kicker{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--lotus);margin-bottom:16px}
+h1{font-family:var(--font-display);font-weight:400;font-size:clamp(34px,5.6vw,56px);line-height:1.26;margin:0 0 18px}
+h1 em{font-style:italic;color:var(--lotus)}
+.lede{font-size:clamp(17px,1.6vw,19.5px);color:var(--ink-soft);max-width:62ch;margin:0 0 8px}
+.hero__meta{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 4px}
+.pill{font-family:var(--font-body);font-size:12.5px;font-weight:500;border-radius:6px;padding:4px 11px;background:var(--teal-soft);color:var(--teal)}
+
+.scene{margin:26px 0 8px;border:1px solid var(--line-strong);border-radius:16px;overflow:hidden;background:linear-gradient(180deg,#fbf3e2 0%,#f2ecdc 55%,#e5e7dd 100%);position:relative;box-shadow:0 18px 40px -28px rgba(31,42,51,.5)}
+@media (prefers-color-scheme: dark){.scene{background:linear-gradient(180deg,#1a2130 0%,#1c2226 55%,#222a26 100%)}}
+.scene svg{display:block;width:100%;height:auto}
+.scene__cap{position:absolute;left:16px;bottom:12px;font-family:var(--font-body);font-size:12px;color:var(--ink-dim);background:color-mix(in srgb,var(--bg) 70%,transparent);padding:3px 10px;border-radius:5px}
+
+.story{padding:46px 0 10px}
+.story__head{font-family:var(--font-body);font-weight:600;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--teal);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.story__head::before{content:'';width:8px;height:8px;border-radius:50%;background:currentColor}
+h2{font-family:var(--font-display);font-weight:400;font-size:clamp(25px,3.4vw,36px);line-height:1.3;margin:0 0 10px}
+h3{font-family:var(--font-display);font-weight:400;font-size:21px;margin:0 0 4px;line-height:1.42}
+
+.scene-card{display:grid;grid-template-columns:64px 1fr;gap:18px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:14px 0;position:relative;box-shadow:0 1px 2px rgba(31,42,51,.05)}
+.scene-card__num{font-family:var(--font-mono);font-size:12px;font-weight:600;color:var(--lotus);border:1px solid var(--line-strong);border-radius:10px;height:52px;display:flex;align-items:center;justify-content:center;background:var(--lotus-soft)}
+.scene-card p{margin:6px 0 0;color:var(--ink-soft);font-size:16px}
+.scene-card p:first-of-type{margin-top:0}
+.scene-card .term{color:var(--lotus);font-weight:600}
+@media (max-width:640px){.scene-card{grid-template-columns:1fr;gap:10px}.scene-card__num{width:52px}}
+
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(258px,1fr))}
+.grid>*{min-width:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px;transition:transform .25s ease,box-shadow .25s ease}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 26px -18px rgba(31,42,51,.5)}
+.card--indigo{border-left:3px solid var(--indigo)}
+.card--lotus{border-left:3px solid var(--lotus)}
+.card--gold{border-left:3px solid var(--gold)}
+.card--teal{border-left:3px solid var(--teal)}
+.label{font-family:var(--font-body);font-weight:600;font-size:11.5px;letter-spacing:.1em;color:var(--ink-dim);display:flex;align-items:center;gap:7px;margin-bottom:6px}
+.label::before{content:'';width:7px;height:7px;border-radius:50%;background:currentColor}
+.card--indigo .label{color:var(--indigo)}
+.card--lotus .label{color:var(--lotus)}
+.card--gold .label{color:var(--gold)}
+.card--teal .label{color:var(--teal)}
+.card ul{margin:8px 0 0;padding-left:1.2em}
+.card li{margin:4px 0;color:var(--ink-soft);font-size:15.5px}
+.card li::marker{color:var(--ink-dim)}
+
+section{padding:44px 0}
+.section-head{margin-bottom:22px}
+.section-head p{color:var(--ink-soft);max-width:62ch;margin:8px 0 0}
+
+.table-wrap{border:1px solid var(--line-strong);border-radius:14px;overflow:hidden;background:var(--surface)}
+.table-scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+thead{position:sticky;top:0;z-index:2}
+th{background:var(--surface-2);font-family:var(--font-body);font-weight:600;font-size:12px;color:var(--ink-dim);text-align:left;padding:12px 16px;border-bottom:2px solid var(--line-strong);white-space:nowrap}
+td{padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink-soft)}
+tbody tr:nth-child(even){background:var(--indigo-soft)}
+tbody tr:hover{background:var(--lotus-soft)}
+tbody tr:last-child td{border-bottom:none}
+td strong{color:var(--ink);font-weight:600}
+
+.tl{position:relative;padding-left:26px;margin-top:8px}
+.tl::before{content:'';position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:linear-gradient(180deg,var(--lotus),var(--gold),var(--indigo))}
+.tl__item{position:relative;padding:0 0 20px 8px}
+.tl__item::before{content:'';position:absolute;left:-24px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2.5px solid var(--lotus)}
+.tl__item:nth-child(2)::before{border-color:var(--gold)}
+.tl__item:nth-child(3)::before{border-color:var(--indigo)}
+.tl__item:nth-child(4)::before{border-color:var(--teal)}
+.tl__when{font-family:var(--font-body);font-weight:600;font-size:12px;color:var(--ink-dim);display:block;margin-bottom:2px}
+
+.pullquote{margin:34px 0;padding:6px 0 6px 22px;border-left:3px solid var(--lotus)}
+.pullquote p{font-family:var(--font-display);font-size:clamp(18px,2vw,22px);line-height:1.7;margin:0;color:var(--ink)}
+.pullquote cite{display:block;margin-top:8px;font-family:var(--font-body);font-size:13px;color:var(--ink-dim);font-style:normal}
+
+.callout{padding:16px 20px;border-radius:12px;border-left:4px solid var(--gold);background:var(--gold-soft);margin:22px 0}
+.callout__t{font-weight:700;color:var(--gold);margin-bottom:6px;font-size:13px;letter-spacing:.06em}
+.callout p{margin:0;color:var(--ink-soft);font-size:15.5px}
+
+.quiz{background:var(--surface);border:1px solid var(--line-strong);border-radius:14px;overflow:hidden}
+.quiz details{border-bottom:1px solid var(--line)}
+.quiz details:last-child{border-bottom:none}
+.quiz summary{cursor:pointer;list-style:none;padding:14px 20px;display:flex;gap:12px;align-items:flex-start;font-weight:500;transition:background .15s;font-size:16px}
+.quiz summary::-webkit-details-marker{display:none}
+.quiz summary:hover{background:var(--surface-2)}
+.quiz summary::before{content:'?';font-family:var(--font-mono);font-size:12px;color:var(--lotus);border:1px solid var(--lotus);border-radius:50%;width:22px;height:22px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;margin-top:4px}
+.quiz details[open] summary::before{content:'✓';background:var(--lotus);color:#fff;border-color:var(--lotus)}
+.quiz .ans{padding:0 20px 16px 54px;color:var(--ink-soft);font-size:15.5px}
+
+footer{padding:50px 0 70px;border-top:1px solid var(--line);margin-top:30px;color:var(--ink-dim);font-size:14.5px}
+footer p{margin:6px 0}
+
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.2,.7,.3,1),transform .7s cubic-bezier(.2,.7,.3,1)}
+.rv.in{opacity:1;transform:none}
+.rv-d1{transition-delay:.07s}.rv-d2{transition-delay:.14s}.rv-d3{transition-delay:.21s}.rv-d4{transition-delay:.28s}
+
+@keyframes rise{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+@keyframes sway{0%,100%{transform:rotate(-1.1deg)}50%{transform:rotate(1.1deg)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes drift{0%{transform:translate(0,0);opacity:0}12%{opacity:.8}100%{transform:translate(26px,74px);opacity:0}}
+@keyframes walk{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+@keyframes fly{0%{transform:translate(0,0)}50%{transform:translate(15px,-8px)}100%{transform:translate(0,0)}}
+@keyframes ripple{0%{transform:scale(.7);opacity:.45}100%{transform:scale(1.6);opacity:0}}
+@keyframes lotus{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+.sun{transform-origin:center;animation:rise 1.6s cubic-bezier(.2,.7,.3,1) both}
+.tree{transform-origin:bottom center;animation:sway 9s ease-in-out infinite}
+.boat{transform-origin:center;animation:bob 4.5s ease-in-out infinite}
+.leaf{animation:drift 9s linear infinite}
+.leaf2{animation:drift 11s linear infinite 1.5s}
+.bird{animation:fly 7s ease-in-out infinite}
+.walker{animation:walk 1.2s ease-in-out infinite}
+.flower{transform-origin:center;animation:lotus 5s ease-in-out infinite}
+.ripple{animation:ripple 5s ease-out infinite}
+.bldg{animation:rise 1.2s .25s cubic-bezier(.2,.7,.3,1) both}
+.ground{animation:rise 1.4s .1s cubic-bezier(.2,.7,.3,1) both}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .rv{opacity:1;transform:none}
+}
+@media (max-width:768px){section{padding:32px 0}.hero{padding:34px 0 4px}body{font-size:16.5px}}
+</style>
+</head>
+<body>
+<div class="progress" id="prog"></div>
+
+<nav class="chips">
+  <div class="chips__in">
+    <a class="chip" href="#story">कहानी</a>
+    <a class="chip" href="#life">जीवन</a>
+    <a class="chip" href="#philosophy">दर्शन</a>
+    <a class="chip" href="#chc">सेन्ट्रल हिन्दू कॉलेज</a>
+    <a class="chip" href="#women">स्त्री शिक्षा</a>
+    <a class="chip" href="#nation">राष्ट्रीय शिक्षा</a>
+    <a class="chip" href="#balance">मूल्यांकन</a>
+    <a class="chip" href="#exam">परीक्षा किट</a>
+    <a class="chip" href="#quiz">स्व-परीक्षण</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <header class="hero">
+    <div class="kicker">कक्षा 12 शिक्षाशास्त्र · अध्याय 7</div>
+    <h1>श्रीमती एनी बेसेण्ट<br><em>— जिसने एक महासागर पार किया</em></h1>
+    <p class="lede">वे लन्दन में जन्मीं, जन्म-नियन्त्रण की पुस्तक छापने के लिए मुकदमे में घसीटी गईं, और भारतीय राष्ट्रीय कांग्रेस की पहली महिला अध्यक्ष बनीं। बीच में उन्होंने वाराणसी में एक महाविद्यालय खड़ा किया, जो आगे एक विश्वविद्यालय का बीज बना।</p>
+    <div class="hero__meta">
+      <span class="pill">1847–1933</span>
+      <span class="pill">सेन्ट्रल हिन्दू कॉलेज, 1898</span>
+      <span class="pill">कांग्रेस अध्यक्ष, 1917</span>
+    </div>
+
+    <div class="scene">
+      <svg viewBox="0 0 900 320" role="img" aria-label="भोर में अड्यार नदी, बरगद का वृक्ष, औपनिवेशिक भवन, कमल के फूल और श्वेत वस्त्र में चलती एक स्त्री">
+        <defs>
+          <linearGradient id="sky7" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#fbe9d6"/><stop offset="100%" stop-color="#f4dcc4"/>
+          </linearGradient>
+          <linearGradient id="water7" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#a8c2c4"/><stop offset="100%" stop-color="#87a8ab"/>
+          </linearGradient>
+          <radialGradient id="sunG7" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#f9cf86"/><stop offset="70%" stop-color="#f0b96a"/><stop offset="100%" stop-color="#e8ab55" stop-opacity=".3"/>
+          </radialGradient>
+        </defs>
+
+        <rect width="900" height="320" fill="url(#sky7)"/>
+        <circle class="sun" cx="700" cy="80" r="38" fill="url(#sunG7)"/>
+
+        <g class="bird" opacity=".5">
+          <path d="M200 62 q9 -7 18 0" fill="none" stroke="#8a7a5e" stroke-width="2" stroke-linecap="round"/>
+          <path d="M228 54 q8 -6 16 0" fill="none" stroke="#8a7a5e" stroke-width="2" stroke-linecap="round"/>
+        </g>
+
+        <path class="ground" d="M0 238 Q230 206 460 228 T900 220 L900 320 L0 320 Z" fill="#cfd8c8"/>
+        <path class="ground" d="M0 262 Q270 236 530 254 T900 248 L900 320 L0 320 Z" fill="#b6c3ae"/>
+
+        <g class="tree" style="transform-origin:150px 250px">
+          <path d="M146 250 L146 200 M146 214 L128 202 M146 220 L166 204" stroke="#7a5c3a" stroke-width="6" stroke-linecap="round" fill="none"/>
+          <circle cx="146" cy="180" r="34" fill="#4f7a52"/>
+          <circle cx="118" cy="200" r="22" fill="#5d8a5f"/>
+          <circle cx="174" cy="200" r="22" fill="#456e49"/>
+          <circle cx="146" cy="156" r="20" fill="#5d8a5f"/>
+        </g>
+
+        <g class="bldg">
+          <rect x="330" y="212" width="220" height="54" fill="#f0e6d0"/>
+          <path d="M330 212 L440 176 L550 212 Z" fill="#8b6b4a"/>
+          <rect x="356" y="222" width="14" height="38" fill="#ded2b8"/>
+          <rect x="390" y="222" width="14" height="38" fill="#ded2b8"/>
+          <rect x="424" y="228" width="30" height="38" fill="#6b5236"/>
+          <rect x="474" y="222" width="14" height="38" fill="#ded2b8"/>
+          <rect x="508" y="222" width="14" height="38" fill="#ded2b8"/>
+          <rect x="436" y="150" width="8" height="28" fill="#7a6a52"/>
+          <path d="M440 150 l16 10 -16 10 z" fill="#a8446b"/>
+        </g>
+
+        <rect x="0" y="270" width="900" height="50" fill="url(#water7)"/>
+        <path d="M40 284 q50 -4 100 0 t100 0 t100 0 t100 0 t100 0 t100 0" fill="none" stroke="#cfe0e0" stroke-width="1.6" opacity=".5"/>
+        <circle class="ripple" cx="620" cy="292" r="14" fill="none" stroke="#dceceb" stroke-width="1.2"/>
+
+        <g class="flower" style="transform-origin:600px 292px">
+          <ellipse cx="600" cy="292" rx="12" ry="5" fill="#7fa9a0" opacity=".5"/>
+          <path d="M600 288 q-8 -6 -12 0 q6 4 12 2 q6 2 12 -2 q-4 -6 -12 0 z" fill="#e7b7c8"/>
+          <circle cx="600" cy="289" r="2" fill="#d9b154"/>
+        </g>
+        <g class="flower" style="transform-origin:760px 296px;animation-delay:1.2s">
+          <ellipse cx="760" cy="296" rx="10" ry="4" fill="#7fa9a0" opacity=".45"/>
+          <path d="M760 292 q-7 -5 -10 0 q5 3 10 2 q5 1 10 -2 q-3 -5 -10 0 z" fill="#e7b7c8"/>
+        </g>
+
+        <g class="walker" style="transform-origin:250px 300px">
+          <circle cx="250" cy="262" r="6.5" fill="#6b5236"/>
+          <path d="M250 270 L250 292 L244 314 M250 292 L256 314" stroke="#a8446b" stroke-width="4" stroke-linecap="round" fill="none"/>
+          <path d="M250 270 q-10 6 -12 22 l24 0 q-2 -16 -12 -22 z" fill="#fbf7ef"/>
+          <path d="M250 274 L238 282 M250 274 L262 282" stroke="#fbf7ef" stroke-width="3.4" stroke-linecap="round"/>
+        </g>
+
+        <ellipse class="leaf" cx="520" cy="80" rx="4" ry="2.3" fill="#5d8a5f"/>
+        <ellipse class="leaf2" cx="580" cy="62" rx="3.4" ry="2" fill="#b6c3ae"/>
+      </svg>
+      <span class="scene__cap">अड्यार, मद्रास — नदी किनारे मुख्यालय</span>
+    </div>
+  </header>
+
+  <section id="story">
+    <div class="section-head rv">
+      <div class="story__head">कहानी</div>
+      <h2>लन्दन से अड्यार तक</h2>
+      <p>उनका जीवन ही तर्क है। मार्ग के साथ चलिए — क्योंकि हर पड़ाव उनके शैक्षिक कार्य का एक भाग समझाता है।</p>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">01</div>
+      <div>
+        <h3>1847: प्रश्न पूछने वाली बालिका</h3>
+        <p>एनी वुड का जन्म 1 अक्टूबर 1847 को लन्दन में, साधारण साधनों वाले परिवार में होता है। पिता का देहान्त शीघ्र हो जाता है। वे बुद्धिमती, आस्थावान और धीरे-धीरे ऐसी होती जाती हैं जो किसी बात को केवल इसलिए स्वीकार नहीं करती कि वह पढ़ाई जाती है।</p>
+        <p><strong>क्यों महत्वपूर्ण:</strong> बिना तर्क प्राधिकार न मानने की वही प्रवृत्ति उनके पूरे जीवन की विधि बन जाती है।</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">02</div>
+      <div>
+        <h3>1877: मुकदमा</h3>
+        <p>उनका विवाह रेव्ह. फ्रैंक बेसेण्ट से होता है, और परम्परागत आस्था के टूटने पर विवाह टूट जाता है। वे चार्ल्स ब्रैडलॉ के साथ काम करती हैं, और 1877 में जन्म-नियन्त्रण की पुस्तक छापने के लिए दोनों पर मुकदमा चलता है। अपील पर दण्ड रद्द हो जाता है, पर उनकी ख्याति बन जाती है — उस स्त्री की, जिसे चुप नहीं कराया जा सकता।</p>
+        <p><strong>क्यों महत्वपूर्ण:</strong> वे सार्वजनिक रूप से, न्यायालय में, अपने समय के सबसे शक्तिशाली रूढ़िवाद के विरुद्ध तर्क करना सीखती हैं।</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">03</div>
+      <div>
+        <h3>1888: माचिस कारखाने की बालिकाएँ</h3>
+        <p>वे लन्दन के माचिस कारखाने की हड़ताल संगठित करने में सहायता करती हैं — किशोर श्रमिक, अधिकांश निरक्षर, फॉस्फोरस से विषाक्त। वे उन्हें नहीं पढ़ातीं; वे उनसे सीखती हैं। निर्धनता चरित्र की विफलता नहीं है — यह वहाँ समझ आता है।</p>
+        <p><strong>क्यों महत्वपूर्ण:</strong> यहीं उनका शैक्षिक कार्य केवल पुस्तकों के बजाय <em>परिस्थितियों</em> के बारे में होने लगता है।</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">04</div>
+      <div>
+        <h3>1889: मोड़</h3>
+        <p>वे हेलेना ब्लावात्स्की को पढ़ती हैं और <span class="term">थियोसोफिकल सोसाइटी</span> में सम्मिलित होती हैं। उसका आदर्श वाक्य — "सत्य से ऊँचा कोई धर्म नहीं" — उन पर पूरी तरह बैठता है। 1907 में वे उसकी अध्यक्ष बनती हैं और कार्य मद्रास के अड्यार ले आती हैं।</p>
+        <p><strong>क्यों महत्वपूर्ण:</strong> थियोसोफी ने उन्हें वह ढाँचा दिया जिसमें हर धर्म और हर संस्कृति अध्ययन-योग्य थी — और यही उनके महाविद्यालय का अभिकल्प है।</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">05</div>
+      <div>
+        <h3>1898: महाविद्यालय</h3>
+        <p>मदन मोहन मालवीय के सहयोग से वे वाराणसी में <span class="term">सेन्ट्रल हिन्दू कॉलेज</span> की स्थापना करती हैं — आवासीय महाविद्यालय, जहाँ संस्कृत, अंग्रेज़ी, विज्ञान और नैतिकता साथ पढ़ाए जाते हैं। 1904 में वे बालिका विद्यालय भी जोड़ती हैं। यही महाविद्यालय आगे बनारस हिन्दू विश्वविद्यालय का केन्द्र बना।</p>
+        <p><strong>क्यों महत्वपूर्ण:</strong> भारतीय शिक्षा में यह उनका सबसे बड़ा योगदान है, और वह आज भी खड़ा है।</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">06</div>
+      <div>
+        <h3>1917: अध्यक्षता और कारावास</h3>
+        <p>वे 1916 में होम रूल लीग बनाती हैं, 1917 में सरकार उन्हें नज़रबन्द करती है — और उसके बाद का देशव्यापी विरोध उन्हें राष्ट्रीय नेता बना देता है। दिसम्बर 1917 में वे भारतीय राष्ट्रीय कांग्रेस की अध्यक्ष चुनी जाती हैं: वह पद पाने वाली पहली महिला।</p>
+        <p><strong>क्यों महत्वपूर्ण:</strong> एक आयरिश महिला भारतीय स्वराज का प्रतीक बनी — यह बताता है कि भारतीय राष्ट्रवाद कितना खुला और कितना विचित्र हो सकता था।</p>
+      </div>
+    </div>
+
+    <div class="pullquote rv">
+      <p>“भारत होम रूल माँगता है — कृपा के रूप में नहीं, अधिकार के रूप में; और वह इसलिए माँगता है कि वह स्वयं शासन करने योग्य आयु का हो चुका है।”</p>
+      <cite>एनी बेसेण्ट, होम रूल अभियान, 1916–17</cite>
+    </div>
+  </section>
+
+  <section id="life">
+    <div class="section-head rv">
+      <div class="story__head">अवधारणा 1</div>
+      <h2>जीवन, एक तालिका में</h2>
+      <p>चार चरण — सुधारक, थियोसोफिस्ट, शिक्षाविद्, राष्ट्रवादी। प्रत्येक ने अगले को तैयार किया।</p>
+    </div>
+    <div class="table-wrap rv">
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>चरण</th><th>वर्ष</th><th>क्या किया</th></tr></thead>
+          <tbody>
+            <tr><td><strong>सुधारक</strong></td><td>1870–1880 का दशक</td><td>धर्मनिरपेक्षता, जन्म-नियन्त्रण, माचिस बालिकाओं की हड़ताल, फेबियन समाजवाद</td></tr>
+            <tr><td><strong>थियोसोफिस्ट</strong></td><td>1889–1933</td><td>सोसाइटी में प्रवेश; 1907 से अध्यक्ष; मुख्यालय अड्यार</td></tr>
+            <tr><td><strong>शिक्षाविद्</strong></td><td>1898–1933</td><td>सेन्ट्रल हिन्दू कॉलेज, बालिका विद्यालय, पाठ्यक्रम में भारतीय संस्कृति</td></tr>
+            <tr><td><strong>राष्ट्रवादी</strong></td><td>1914–1933</td><td>न्यू इंडिया, होम रूल लीग, 1917 में कांग्रेस अध्यक्ष, नज़रबन्दी</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="philosophy">
+    <div class="section-head rv">
+      <div class="story__head">अवधारणा 2</div>
+      <h2>उनका शैक्षिक दर्शन</h2>
+      <p>छह विचार — और हर एक सेन्ट्रल हिन्दू कॉलेज के पाठ्यक्रम में दिखाई देता है।</p>
+    </div>
+    <div class="grid">
+      <div class="card card--indigo rv"><div class="label">विचार 1</div><h3>शिक्षा धार्मिक है</h3><p>सम्प्रदायिक नहीं — पर नैतिक एवं आध्यात्मिक। उनका मत था कि चरित्र केवल सूचना से नहीं बनता।</p></div>
+      <div class="card card--lotus rv rv-d1"><div class="label">विचार 2</div><h3>विश्व-बन्धुत्व</h3><p>न जाति, न मत, न वंश का बन्धन। थियोसोफी का पहला उद्देश्य ही भेद-रहित बन्धुत्व था।</p></div>
+      <div class="card card--gold rv rv-d2"><div class="label">विचार 3</div><h3>भारतीय संस्कृति पहले</h3><p>संस्कृत, महाकाव्य और भारतीय दर्शन केन्द्र में — कौतूहल के रूप में नहीं, मुख्य विषय के रूप में।</p></div>
+      <div class="card card--teal rv rv-d3"><div class="label">विचार 4</div><h3>स्त्री शिक्षा</h3><p>1904 में बालिका विद्यालय, सह-शिक्षा, और स्त्री-अधिकारों के लिए सार्वजनिक तर्क।</p></div>
+      <div class="card card--indigo rv rv-d4"><div class="label">विचार 5</div><h3>शिक्षा राष्ट्रीय है</h3><p>विद्यालय भारतीयों के नियन्त्रण में, भारतीय भाषाओं में, भारतीय आवश्यकताओं हेतु।</p></div>
+      <div class="card card--lotus rv rv-d4"><div class="label">विचार 6</div><h3>शारीरिक एवं व्यावहारिक</h3><p>स्काउटिंग, खेल, शिल्प और स्वच्छता समय-सारिणी का भाग थे, अतिरिक्त नहीं।</p></div>
+    </div>
+    <div class="callout rv">
+      <div class="callout__t">परीक्षा सुझाव</div>
+      <p>यह लिखकर न रुकें कि "बेसेण्ट धार्मिक शिक्षा चाहती थीं"। लिखें: <strong>वे सामान्य नैतिकता पर आधारित नैतिक एवं आध्यात्मिक शिक्षा चाहती थीं, सम्प्रदायिक उपदेश नहीं</strong> — और यह भी जोड़ें कि संविधान के अनुच्छेद 28 को बाद में यही अन्तर स्पष्ट करना पड़ा।</p>
+    </div>
+  </section>
+
+  <section id="chc">
+    <div class="section-head rv">
+      <div class="story__head">अवधारणा 3</div>
+      <h2>सेन्ट्रल हिन्दू कॉलेज, 1898</h2>
+      <p>वही संस्था जिसने उन्हें भारतीय शिक्षाविद् बनाया — और बीएचयू का बीज दिया।</p>
+    </div>
+    <div class="grid">
+      <div class="card card--indigo rv">
+        <div class="label">उद्देश्य</div>
+        <h3>यह किसलिए था</h3>
+        <ul>
+          <li>भारतीय संस्कृति को आधुनिक शिक्षा से जोड़ना</li>
+          <li>संस्कृत, अंग्रेज़ी, विज्ञान और नैतिकता साथ पढ़ाना</li>
+          <li>अनुशासन एवं सेवा से चरित्र-निर्माण</li>
+          <li>प्रत्येक जाति एवं सम्प्रदाय हेतु खुला</li>
+          <li>विद्यार्थियों को राष्ट्रीय जीवन हेतु तैयार करना</li>
+        </ul>
+      </div>
+      <div class="card card--gold rv rv-d1">
+        <div class="label">विशेषताएँ</div>
+        <h3>कैसे चलता था</h3>
+        <ul>
+          <li>छात्रावास एवं वार्डन सहित आवासीय महाविद्यालय</li>
+          <li>प्रत्येक विद्यार्थी को उसके अपने धर्म की शिक्षा</li>
+          <li>स्काउटिंग, खेल एवं शारीरिक श्रम</li>
+          <li>1904 में बालिका विद्यालय जोड़ा गया</li>
+          <li>1916 में बीएचयू का केन्द्र बना</li>
+        </ul>
+      </div>
+      <div class="card card--teal rv rv-d2">
+        <div class="label">महत्व</div>
+        <h3>क्यों महत्वपूर्ण था</h3>
+        <ul>
+          <li>उन पहले भारतीय संस्थाओं में जिन्होंने दोनों परम्पराएँ गम्भीरता से पढ़ाईं</li>
+          <li>दिखाया कि निजी प्रयास उच्च शिक्षा खड़ी कर सकता है</li>
+          <li>वही प्रतिरूप जिसे मालवीय ने विश्वविद्यालय तक बढ़ाया</li>
+          <li>1904 से स्त्री शिक्षा को एजेंडे पर रखा</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="women">
+    <div class="section-head rv">
+      <div class="story__head">अवधारणा 4</div>
+      <h2>स्त्री शिक्षा</h2>
+      <p>यहाँ उनका योगदान केवल भाषण नहीं, व्यवहार भी है।</p>
+    </div>
+    <div class="grid">
+      <div class="card card--lotus rv">
+        <div class="label">क्या किया</div>
+        <h3>कर्म</h3>
+        <ul>
+          <li>1904 में सेन्ट्रल हिन्दू गर्ल्स स्कूल की स्थापना</li>
+          <li>महाविद्यालय स्तर पर सह-शिक्षा का समर्थन</li>
+          <li>शिक्षा तथा मताधिकार के लिए सार्वजनिक तर्क</li>
+          <li>भारतीय समाज में स्त्री की स्थिति पर लेखन एवं भाषण</li>
+          <li>उनका अपना जीवन शिक्षित, स्वतन्त्र स्त्री का उदाहरण बना</li>
+        </ul>
+      </div>
+      <div class="card card--gold rv rv-d1">
+        <div class="label">सीमाएँ</div>
+        <h3>क्या शेष रहा</h3>
+        <ul>
+          <li>बालिका शिक्षा संस्था का छोटा भाग रही</li>
+          <li>बालिकाओं का पाठ्यक्रम प्रायः घरेलू झुकाव वाला</li>
+          <li>सामाजिक प्रतिरोध से नामांकन सीमित</li>
+          <li>भारतीय पारिवारिक जीवन पर उनके कुछ विचार विवादित रहे</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout rv">
+      <div class="callout__t">सन्तुलित वाक्य</div>
+      <p>"बेसेण्ट ने स्त्री शिक्षा को एक संस्था और एक सार्वजनिक स्वर दिया — 1904 में बालिका विद्यालय तथा तर्क के लिए मंच — यद्यपि नामांकन छोटा रहा और पाठ्यक्रम प्रायः घरेलू बना रहा।"</p>
+    </div>
+  </section>
+
+  <section id="nation">
+    <div class="section-head rv">
+      <div class="story__head">अवधारणा 5</div>
+      <h2>राष्ट्रीय शिक्षा एवं स्वतन्त्रता आन्दोलन</h2>
+      <p>उनकी राजनीति और उनकी शिक्षाशास्त्र एक ही परियोजना थे: भारतीय चीज़ें भारतीय तय करें।</p>
+    </div>
+    <div class="grid">
+      <div class="card card--indigo rv"><div class="label">1914</div><h3>न्यू इंडिया</h3><p>वे दैनिक <em>न्यू इंडिया</em> लेती हैं और उससे स्वराज, स्त्री-अधिकार तथा राष्ट्रीय शिक्षा का तर्क देती हैं — समाचारपत्र एक कक्षा की तरह।</p></div>
+      <div class="card card--lotus rv rv-d1"><div class="label">1916</div><h3>होम रूल लीग</h3><p>सितम्बर 1916 में मद्रास में स्थापित, तिलक की लीग के साथ — स्वशासन अधिकार के रूप में, अनुग्रह के रूप में नहीं।</p></div>
+      <div class="card card--gold rv rv-d2"><div class="label">1917</div><h3>नज़रबन्दी</h3><p>ऊटकमुण्ड में नज़रबन्द; देशव्यापी विरोध उन्हें जन-नेता बना देता है।</p></div>
+      <div class="card card--teal rv rv-d3"><div class="label">1917</div><h3>कांग्रेस अध्यक्ष</h3><p>कलकत्ता अधिवेशन में निर्वाचित — भारतीय राष्ट्रीय कांग्रेस की पहली महिला अध्यक्ष।</p></div>
+    </div>
+    <div class="callout rv">
+      <div class="callout__t">यह शिक्षाशास्त्र के अध्याय में क्यों है</div>
+      <p>क्योंकि "राष्ट्रीय शिक्षा" पाठ्यक्रम से पहले एक राजनीतिक माँग थी: विद्यालय किसके नियन्त्रण में, किस भाषा में, किसके प्रयोजन हेतु। बेसेण्ट ने यह माँग तीस वर्ष तक सार्वजनिक रूप से उठाई।</p>
+    </div>
+  </section>
+
+  <section id="balance">
+    <div class="section-head rv">
+      <div class="story__head">अवधारणा 6</div>
+      <h2>मूल्यांकन — दोनों पक्ष</h2>
+      <p>भारतीय व्यवस्था में विदेश में जन्मी नेता: प्रशंसा और आलोचना दोनों बनती हैं।</p>
+    </div>
+    <div class="grid">
+      <div class="card card--teal rv">
+        <div class="label">शक्तियाँ</div>
+        <h3>जो उन्होंने सही किया</h3>
+        <ul>
+          <li>ऐसी संस्था बनाई जो उनसे आगे जीवित रही और बीएचयू का बीज बनी</li>
+          <li>अंग्रेज़ी-माध्यम पाठ्यक्रम में भारतीय संस्कृति केन्द्र में रखी</li>
+          <li>सम्प्रदाय-रहित नैतिक शिक्षा पर बल</li>
+          <li>1904 में बालिका विद्यालय की स्थापना</li>
+          <li>शिक्षा को राष्ट्रीय आत्म-सम्मान से जोड़ा</li>
+          <li>दिखाया कि एक स्त्री राष्ट्रीय आन्दोलन का नेतृत्व कर सकती है</li>
+        </ul>
+      </div>
+      <div class="card card--lotus rv rv-d1">
+        <div class="label">सीमाएँ</div>
+        <h3>जहाँ वे कम पड़ीं</h3>
+        <ul>
+          <li>उनका थियोसोफिकल ढाँचा अधिकांश भारतीयों का नहीं था</li>
+          <li>उनकी संस्था में भी स्त्री शिक्षा द्वितीयक रही</li>
+          <li>अभिजात, अंग्रेज़ी-शिक्षित वर्ग पर बल, जन-साक्षरता पर नहीं</li>
+          <li>गांधी की जन-राजनीति उठने पर राजनीतिक एकाकीपन</li>
+          <li>कृष्णमूर्ति प्रसंग ने सार्वजनिक विश्वसनीयता को हानि पहुँचाई</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout rv">
+      <div class="callout__t">आधुनिक प्रतिध्वनि</div>
+      <p>एनईपी 2020 का <strong>भारतीय ज्ञान परम्परा, सामाजिक-भावनात्मक अधिगम, मातृभाषा तथा समग्र विकास</strong> पर बल उसी के निकट है जो बेसेण्ट ने 1898 में वाराणसी में कहा था — इस महत्वपूर्ण अन्तर के साथ कि अब संविधान धार्मिक निष्पक्षता चाहता है।</p>
+    </div>
+  </section>
+
+  <section id="exam">
+    <div class="section-head rv">
+      <div class="story__head">परीक्षा किट</div>
+      <h2>परीक्षा-कक्ष में छह चीज़ें</h2>
+    </div>
+    <div class="grid">
+      <div class="card card--lotus rv"><div class="label">तिथियाँ</div><h3>1847 · 1898 · 1916 · 1917</h3><p>जन्म, महाविद्यालय, होम रूल, कांग्रेस अध्यक्ष।</p></div>
+      <div class="card card--indigo rv rv-d1"><div class="label">संस्था</div><h3>सेन्ट्रल हिन्दू कॉलेज</h3><p>वाराणसी, 1898 — बीएचयू का केन्द्र।</p></div>
+      <div class="card card--gold rv rv-d2"><div class="label">दो प्रथम</div><h3>बालिका विद्यालय 1904 · महिला कांग्रेस अध्यक्ष 1917</h3><p>दोनों नाम लिखने योग्य।</p></div>
+      <div class="card card--teal rv rv-d3"><div class="label">आन्दोलन</div><h3>थियोसोफी</h3><p>अड्यार, 1907 अध्यक्ष; "सत्य से ऊँचा कोई धर्म नहीं"।</p></div>
+      <div class="card card--lotus rv rv-d4"><div class="label">विधि</div><h3>न्यू इंडिया · होम रूल लीग</h3><p>पत्रकारिता और राजनीति शिक्षा के रूप में।</p></div>
+      <div class="card card--indigo rv rv-d4"><div class="label">ढाँचा</div><h3>परिभाषा → 5 बिन्दु → उदाहरण → निष्कर्ष</h3><p>परिभाषा, शीर्षकित बिन्दु, एक ठोस उदाहरण, एक पंक्ति का निष्कर्ष।</p></div>
+    </div>
+
+    <div class="tl rv" style="margin-top:26px">
+      <div class="tl__item"><span class="tl__when">1847–1888</span><h3>लन्दन</h3><p>जन्म; विवाह एवं पृथकावास; ब्रैडलॉ मुकदमा; माचिस बालिकाओं की हड़ताल।</p></div>
+      <div class="tl__item"><span class="tl__when">1889–1906</span><h3>थियोसोफी और भारत</h3><p>सोसाइटी में प्रवेश; 1893 में भारत आगमन; 1898 में सेन्ट्रल हिन्दू कॉलेज।</p></div>
+      <div class="tl__item"><span class="tl__when">1907–1916</span><h3>अध्यक्ष एवं संस्थापक</h3><p>थियोसोफिकल सोसाइटी की अध्यक्ष; बालिका विद्यालय; न्यू इंडिया; होम रूल लीग।</p></div>
+      <div class="tl__item"><span class="tl__when">1917–1933</span><h3>राष्ट्रीय नेता</h3><p>नज़रबन्दी, कांग्रेस अध्यक्षता, और 20 सितम्बर 1933 को अड्यार में देहान्त।</p></div>
+    </div>
+  </section>
+
+  <section id="quiz">
+    <div class="section-head rv">
+      <div class="story__head">स्व-परीक्षण</div>
+      <h2>दस प्रश्न, दस उत्तर</h2>
+      <p>पहले स्वयं उत्तर दें, फिर खोलकर जाँचें। आठ या अधिक — अध्याय आपका।</p>
+    </div>
+    <div class="quiz rv">
+      <details><summary>एनी बेसेण्ट का जन्म कब और कहाँ हुआ?</summary><div class="ans">1 अक्टूबर 1847 को लन्दन में, आयरिश वंश में। देहान्त 20 सितम्बर 1933 को अड्यार, मद्रास में।</div></details>
+      <details><summary>वे भारत कब और क्यों आईं?</summary><div class="ans">वे 1893 में थियोसोफिकल सोसाइटी की नेता के रूप में पहली बार भारत आईं, जिसका मुख्यालय मद्रास के निकट अड्यार था। बाद में वे भारत में बस गईं।</div></details>
+      <details><summary>सेन्ट्रल हिन्दू कॉलेज की स्थापना कब हुई?</summary><div class="ans">1898 में वाराणसी में, मदन मोहन मालवीय के सहयोग से। यही आगे बनारस हिन्दू विश्वविद्यालय का केन्द्र बना।</div></details>
+      <details><summary>सेन्ट्रल हिन्दू कॉलेज में क्या पढ़ाया जाता था?</summary><div class="ans">संस्कृत, अंग्रेज़ी, आधुनिक विज्ञान तथा नैतिक शिक्षा साथ — प्रत्येक विद्यार्थी को उसके अपने धर्म की शिक्षा, तथा स्काउटिंग, खेल एवं शारीरिक श्रम समय-सारिणी का भाग।</div></details>
+      <details><summary>स्त्री शिक्षा के लिए उन्होंने क्या किया?</summary><div class="ans">1904 में सेन्ट्रल हिन्दू गर्ल्स स्कूल की स्थापना की, सह-शिक्षा का समर्थन किया, और स्त्रियों के शिक्षा-अधिकार के लिए सार्वजनिक तर्क दिया।</div></details>
+      <details><summary>वे कांग्रेस अध्यक्ष कब चुनी गईं?</summary><div class="ans">दिसम्बर 1917 में, कलकत्ता अधिवेशन में — वह पद पाने वाली पहली महिला।</div></details>
+      <details><summary>होम रूल लीग क्या थी?</summary><div class="ans">सितम्बर 1916 में बेसेण्ट द्वारा मद्रास में स्थापित आन्दोलन, तिलक की लीग के साथ, जो भारत के लिए स्वशासन अधिकार के रूप में माँगता था।</div></details>
+      <details><summary>1917 में उन्हें नज़रबन्द क्यों किया गया?</summary><div class="ans">होम रूल आन्दोलन के कारण सरकार ने उन्हें ऊटकमुण्ड में नज़रबन्द किया; उसके बाद के देशव्यापी विरोध ने उन्हें जन-नेता बना दिया।</div></details>
+      <details><summary>उनके शैक्षिक कार्य के दो गुण और दो दोष बताइए।</summary><div class="ans">गुण: उन्होंने सेन्ट्रल हिन्दू कॉलेज बनाया जो बीएचयू का बीज बना, तथा अंग्रेज़ी-माध्यम पाठ्यक्रम में भारतीय संस्कृति केन्द्र में रखी और 1904 में बालिका विद्यालय खोला। दोष: उनका थियोसोफिकल ढाँचा अधिकांश भारतीयों का नहीं था, और उनकी संस्था जन-साक्षरता की अपेक्षा अभिजात एवं अंग्रेज़ी-शिक्षित वर्ग तक सीमित रही।</div></details>
+      <details><summary>थियोसोफिकल सोसाइटी का आदर्श वाक्य क्या था?</summary><div class="ans">"सत्य से ऊँचा कोई धर्म नहीं" — यही सिद्धांत धर्मों के तुलनात्मक अध्ययन को उनके शैक्षिक अभिकल्प का केन्द्र बनाता है।</div></details>
+    </div>
+  </section>
+
+  <footer>
+    <p><strong>कक्षा 12 शिक्षाशास्त्र · अध्याय 7 — श्रीमती एनी बेसेण्ट।</strong> एनिमेटेड अध्ययन नोट्स।</p>
+    <p>इस अध्याय की हल की हुई प्रश्न-पुस्तिका का साथी दस्तावेज़। यहाँ का प्रत्येक तथ्य उस PDF में अंग्रेज़ी अनुवाद सहित भी उपलब्ध है।</p>
+  </footer>
+</div>
+
+<script>
+const prog = document.getElementById('prog');
+addEventListener('scroll', () => {
+  const h = document.documentElement;
+  prog.style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%';
+}, {passive:true});
+
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  });
+}, {threshold: 0.12, rootMargin: '0px 0px -8% 0px'});
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+</script>
+</body>
+</html>

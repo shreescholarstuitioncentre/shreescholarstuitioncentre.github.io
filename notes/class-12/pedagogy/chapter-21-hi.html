@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>अध्याय 21 — पुरस्कार एवं दण्ड · एनिमेटेड नोट्स</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:ital@0;1&family=Mukta:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --font-display:'Tiro Devanagari Hindi',Georgia,serif;
+  --font-body:'Mukta','Noto Sans Devanagari',system-ui,sans-serif;
+  --font-mono:'IBM Plex Mono','SF Mono',monospace;
+
+  --bg:#f4f6f5;
+  --surface:#fffefd;
+  --surface-2:#eaeeec;
+  --ink:#1b2a2a;
+  --ink-soft:#4c5c5b;
+  --ink-dim:#899594;
+  --line:rgba(27,42,42,.13);
+  --line-strong:rgba(27,42,42,.24);
+
+  --teal:#1f5f5b;
+  --teal-soft:rgba(31,95,91,.10);
+  --sienna:#a8552e;
+  --sienna-soft:rgba(168,85,46,.11);
+  --mauve:#8a5a8a;
+  --mauve-soft:rgba(138,90,138,.10);
+  --olive:#6b6b2e;
+  --olive-soft:rgba(107,107,46,.11);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#101716;--surface:#17201f;--surface-2:#1d2726;
+    --ink:#e8f0ee;--ink-soft:#aab9b7;--ink-dim:#7d8b8a;
+    --line:rgba(232,240,238,.12);--line-strong:rgba(232,240,238,.22);
+    --teal:#8ec9c1;--teal-soft:rgba(142,201,193,.14);
+    --sienna:#e8a184;--sienna-soft:rgba(232,161,132,.14);
+    --mauve:#c8a4c8;--mauve-soft:rgba(200,164,200,.14);
+    --olive:#c8c87a;--olive-soft:rgba(200,200,122,.14);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--font-body);background:var(--bg);color:var(--ink);font-size:17px;line-height:1.85;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background-image:radial-gradient(circle at 50% -12%, var(--teal-soft), transparent 58%)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px;position:relative;z-index:1}
+
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--teal),var(--sienna));z-index:60;transition:width .1s linear}
+
+.chips{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%, transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);margin-bottom:6px}
+.chips__in{display:flex;gap:8px;overflow-x:auto;padding:10px 22px;max-width:1080px;margin:0 auto;scrollbar-width:none}
+.chips__in::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;font-family:var(--font-body);font-weight:500;font-size:13px;color:var(--ink-soft);text-decoration:none;border:1px solid var(--line-strong);border-radius:999px;padding:5px 14px;transition:.2s;white-space:nowrap}
+.chip:hover{color:var(--teal);border-color:var(--teal);background:var(--teal-soft)}
+
+.hero{padding:56px 0 8px}
+.kicker{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--teal);margin-bottom:16px}
+h1{font-family:var(--font-display);font-weight:400;font-size:clamp(34px,5.6vw,56px);line-height:1.26;margin:0 0 18px}
+h1 em{font-style:italic;color:var(--sienna)}
+.lede{font-size:clamp(17px,1.6vw,19.5px);color:var(--ink-soft);max-width:62ch;margin:0 0 8px}
+.hero__meta{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 4px}
+.pill{font-family:var(--font-body);font-size:12.5px;font-weight:500;border-radius:6px;padding:4px 11px;background:var(--sienna-soft);color:var(--sienna)}
+
+.scene{margin:26px 0 8px;border:1px solid var(--line-strong);border-radius:16px;overflow:hidden;background:linear-gradient(180deg,#f3f6f4 0%,#eef2f0 55%,#e9eeec 100%);position:relative;box-shadow:0 18px 40px -28px rgba(27,42,42,.5)}
+@media (prefers-color-scheme: dark){.scene{background:linear-gradient(180deg,#182120 0%,#1a2322 55%,#1c2524 100%)}}
+.scene svg{display:block;width:100%;height:auto}
+.scene__cap{position:absolute;left:16px;bottom:12px;font-family:var(--font-body);font-size:12px;color:var(--ink-dim);background:color-mix(in srgb,var(--bg) 70%,transparent);padding:3px 10px;border-radius:5px}
+
+.story{padding:46px 0 10px}
+.story__head{font-family:var(--font-body);font-weight:600;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--mauve);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.story__head::before{content:'';width:8px;height:8px;border-radius:50%;background:currentColor}
+h2{font-family:var(--font-display);font-weight:400;font-size:clamp(25px,3.4vw,36px);line-height:1.3;margin:0 0 10px}
+h3{font-family:var(--font-display);font-weight:400;font-size:21px;margin:0 0 4px;line-height:1.42}
+
+.scene-card{display:grid;grid-template-columns:64px 1fr;gap:18px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:14px 0;position:relative;box-shadow:0 1px 2px rgba(27,42,42,.05)}
+.scene-card__num{font-family:var(--font-mono);font-size:12px;font-weight:600;color:var(--sienna);border:1px solid var(--line-strong);border-radius:10px;height:52px;display:flex;align-items:center;justify-content:center;background:var(--sienna-soft)}
+.scene-card p{margin:6px 0 0;color:var(--ink-soft);font-size:16px}
+.scene-card p:first-of-type{margin-top:0}
+.scene-card .term{color:var(--sienna);font-weight:600}
+@media (max-width:640px){.scene-card{grid-template-columns:1fr;gap:10px}.scene-card__num{width:52px}}
+
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(258px,1fr))}
+.grid>*{min-width:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px;transition:transform .25s ease,box-shadow .25s ease}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 26px -18px rgba(27,42,42,.5)}
+.card--teal{border-left:3px solid var(--teal)}
+.card--sienna{border-left:3px solid var(--sienna)}
+.card--mauve{border-left:3px solid var(--mauve)}
+.card--olive{border-left:3px solid var(--olive)}
+.label{font-family:var(--font-body);font-weight:600;font-size:11.5px;letter-spacing:.1em;color:var(--ink-dim);display:flex;align-items:center;gap:7px;margin-bottom:6px}
+.label::before{content:'';width:7px;height:7px;border-radius:50%;background:currentColor}
+.card--teal .label{color:var(--teal)}
+.card--sienna .label{color:var(--sienna)}
+.card--mauve .label{color:var(--mauve)}
+.card--olive .label{color:var(--olive)}
+.card ul{margin:8px 0 0;padding-left:1.2em}
+.card li{margin:4px 0;color:var(--ink-soft);font-size:15.5px}
+.card li::marker{color:var(--ink-dim)}
+
+section{padding:44px 0}
+.section-head{margin-bottom:22px}
+.section-head p{color:var(--ink-soft);max-width:62ch;margin:8px 0 0}
+
+.table-wrap{border:1px solid var(--line-strong);border-radius:14px;overflow:hidden;background:var(--surface)}
+.table-scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+thead{position:sticky;top:0;z-index:2}
+th{background:var(--surface-2);font-family:var(--font-body);font-weight:600;font-size:12px;color:var(--ink-dim);text-align:left;padding:12px 16px;border-bottom:2px solid var(--line-strong);white-space:nowrap}
+td{padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink-soft)}
+tbody tr:nth-child(even){background:var(--teal-soft)}
+tbody tr:hover{background:var(--sienna-soft)}
+tbody tr:last-child td{border-bottom:none}
+td strong{color:var(--ink);font-weight:600}
+
+.tl{position:relative;padding-left:26px;margin-top:8px}
+.tl::before{content:'';position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:linear-gradient(180deg,var(--teal),var(--sienna),var(--mauve))}
+.tl__item{position:relative;padding:0 0 20px 8px}
+.tl__item::before{content:'';position:absolute;left:-24px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2.5px solid var(--teal)}
+.tl__item:nth-child(2)::before{border-color:var(--sienna)}
+.tl__item:nth-child(3)::before{border-color:var(--mauve)}
+.tl__item:nth-child(4)::before{border-color:var(--olive)}
+.tl__when{font-family:var(--font-body);font-weight:600;font-size:12px;color:var(--ink-dim);display:block;margin-bottom:2px}
+
+.pullquote{margin:34px 0;padding:6px 0 6px 22px;border-left:3px solid var(--teal)}
+.pullquote p{font-family:var(--font-display);font-size:clamp(18px,2vw,22px);line-height:1.7;margin:0;color:var(--ink)}
+.pullquote cite{display:block;margin-top:8px;font-family:var(--font-body);font-size:13px;color:var(--ink-dim);font-style:normal}
+
+.callout{padding:16px 20px;border-radius:12px;border-left:4px solid var(--sienna);background:var(--sienna-soft);margin:22px 0}
+.callout__t{font-weight:700;color:var(--sienna);margin-bottom:6px;font-size:13px;letter-spacing:.06em}
+.callout p{margin:0;color:var(--ink-soft);font-size:15.5px}
+
+.quiz{background:var(--surface);border:1px solid var(--line-strong);border-radius:14px;overflow:hidden}
+.quiz details{border-bottom:1px solid var(--line)}
+.quiz details:last-child{border-bottom:none}
+.quiz summary{cursor:pointer;list-style:none;padding:14px 20px;display:flex;gap:12px;align-items:flex-start;font-weight:500;transition:background .15s;font-size:16px}
+.quiz summary::-webkit-details-marker{display:none}
+.quiz summary:hover{background:var(--surface-2)}
+.quiz summary::before{content:'?';font-family:var(--font-mono);font-size:12px;color:var(--teal);border:1px solid var(--teal);border-radius:50%;width:22px;height:22px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;margin-top:4px}
+.quiz details[open] summary::before{content:'✓';background:var(--teal);color:#fff;border-color:var(--teal)}
+.quiz .ans{padding:0 20px 16px 54px;color:var(--ink-soft);font-size:15.5px}
+
+footer{padding:50px 0 70px;border-top:1px solid var(--line);margin-top:30px;color:var(--ink-dim);font-size:14.5px}
+footer p{margin:6px 0}
+
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.2,.7,.3,1),transform .7s cubic-bezier(.2,.7,.3,1)}
+.rv.in{opacity:1;transform:none}
+.rv-d1{transition-delay:.07s}.rv-d2{transition-delay:.14s}.rv-d3{transition-delay:.21s}.rv-d4{transition-delay:.28s}
+
+@keyframes rise{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+@keyframes draw{from{stroke-dashoffset:60}to{stroke-dashoffset:0}}
+@keyframes tick{0%,40%{opacity:0;transform:scale(.6)}60%,100%{opacity:1;transform:scale(1)}}
+@keyframes sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+@keyframes lift{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.chalk{stroke-dasharray:60;animation:draw 2.8s ease-out infinite alternate}
+.mark{animation:tick 4s ease-in-out infinite;transform-origin:center}
+.cane{animation:sway 5s ease-in-out infinite;transform-origin:bottom center}
+.handraise{animation:lift 3s ease-in-out infinite;transform-origin:bottom center}
+.bldg{animation:rise 1.2s .25s cubic-bezier(.2,.7,.3,1) both}
+.ground{animation:rise 1.4s .1s cubic-bezier(.2,.7,.3,1) both}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .rv{opacity:1;transform:none}
+}
+@media (max-width:768px){section{padding:32px 0}.hero{padding:34px 0 4px}body{font-size:16.5px}}
+</style>
+</head>
+<body>
+<div class="progress" id="prog"></div>
+
+<nav class="chips">
+  <div class="chips__in">
+    <a class="chip" href="#story">कहानी</a>
+    <a class="chip" href="#meaning">अर्थ</a>
+    <a class="chip" href="#types">प्रकार</a>
+    <a class="chip" href="#principles">सिद्धांत</a>
+    <a class="chip" href="#law">कानून</a>
+    <a class="chip" href="#alternatives">विकल्प</a>
+    <a class="chip" href="#exam">परीक्षा किट</a>
+    <a class="chip" href="#quiz">स्व-परीक्षण</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <header class="hero">
+    <div class="kicker">कक्षा 12 शिक्षाशास्त्र · अध्याय 21</div>
+    <h1>पुरस्कार एवं दण्ड<br><em>— दो भाई, एक गलत जोड़</em></h1>
+    <p class="lede">रवि और सुनील ने उसी दिन, उसी प्रश्न पर एक ही गलती की। एक को पूरी कक्षा के सामने हथेली पर छड़ी पड़ी। दूसरे को बोर्ड पर लौटकर फिर कोशिश करने को कहा गया। दस वर्ष बाद उनमें से एक आज भी गणित की पुस्तक नहीं उठा पाता।</p>
+    <div class="hero__meta">
+      <span class="pill">थॉर्नडाइक</span>
+      <span class="pill">आरटीई धारा 17</span>
+      <span class="pill">एनसीपीसीआर 2019</span>
+    </div>
+
+    <div class="scene">
+      <svg viewBox="0 0 900 320" role="img" aria-label="ब्लैकबोर्ड पर जोड़, लाल क्रॉस और हरा टिक, बोर्ड पर बालक और दीवार से टिकी छड़ी">
+        <defs>
+          <linearGradient id="sky21" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#f4f7f5"/><stop offset="100%" stop-color="#edf2f0"/>
+          </linearGradient>
+        </defs>
+
+        <rect width="900" height="320" fill="url(#sky21)"/>
+
+        <g class="bldg">
+          <rect x="90" y="52" width="380" height="190" rx="5" fill="#8a6f4e"/>
+          <rect x="100" y="62" width="360" height="170" fill="#2f3d3a"/>
+          <rect x="100" y="62" width="360" height="170" fill="none" stroke="#243230" stroke-width="3"/>
+        </g>
+
+        <g class="bldg" style="animation-delay:.25s">
+          <path class="chalk" d="M130 104 h70" stroke="#e4eae4" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+          <path class="chalk" style="animation-delay:.5s" d="M130 130 h50" stroke="#e4eae4" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+          <path class="chalk" style="animation-delay:.9s" d="M130 156 h84" stroke="#e4eae4" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+        </g>
+
+        <g class="mark" style="transform-origin:290px 120px">
+          <path d="M262 96 l56 56 M318 96 l-56 56" stroke="#c85a3a" stroke-width="6" stroke-linecap="round"/>
+        </g>
+
+        <g class="mark" style="animation-delay:2s;transform-origin:390px 170px">
+          <path d="M358 172 l18 20 l38 -44" stroke="#4a9a6a" stroke-width="6" stroke-linecap="round" fill="none"/>
+        </g>
+
+        <g class="bldg" style="animation-delay:.4s">
+          <circle cx="500" cy="150" r="13" fill="#8a5f3c"/>
+          <path d="M500 163 q-20 11 -22 40 l44 0 q-2 -29 -22 -40 z" fill="#1f5f5b"/>
+          <path d="M500 172 l-18 16 M500 172 l18 16" stroke="#1f5f5b" stroke-width="5" stroke-linecap="round"/>
+        </g>
+
+        <g class="handraise" style="transform-origin:530px 176px">
+          <path d="M518 176 l22 -26" stroke="#8a5f3c" stroke-width="6" stroke-linecap="round"/>
+          <circle cx="542" cy="148" r="5" fill="#8a5f3c"/>
+        </g>
+
+        <g class="cane" style="transform-origin:660px 250px">
+          <rect x="656" y="110" width="7" height="140" rx="3" fill="#a8834e"/>
+          <path d="M659 110 q14 -12 4 -22" stroke="#a8834e" stroke-width="7" fill="none" stroke-linecap="round"/>
+        </g>
+
+        <g class="bldg" style="animation-delay:.65s">
+          <rect x="740" y="222" width="110" height="8" rx="2" fill="#8a7250"/>
+          <circle cx="770" cy="196" r="12" fill="#8a5f3c"/>
+          <path d="M770 208 q-16 9 -18 26 l36 0 q-2 -17 -18 -26 z" fill="#a8552e"/>
+        </g>
+
+        <rect x="0" y="242" width="900" height="78" fill="#dfe6e2"/>
+        <rect x="0" y="242" width="900" height="4" fill="#ccd6d1"/>
+      </svg>
+      <span class="scene__cap">एक ही गलती · दो अलग परिणाम</span>
+    </div>
+  </header>
+
+  <section id="story">
+    <div class="section-head rv">
+      <div class="story__head">कहानी</div>
+      <h2>एक गणित-पाठ के छह दृश्य</h2>
+      <p>इस अध्याय का प्रत्येक नियम उसी ब्लैकबोर्ड पर क्या होना चाहिए था — इसका उत्तर है।</p>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">01</div>
+      <div>
+        <h3>वह जोड़</h3>
+        <p>दोनों बालक बोर्ड पर बुलाए जाते हैं। दोनों एक ही प्रकार से वही जोड़ गलत करते हैं — वे हासिल लिखना भूल जाते हैं। यह असावधानी की त्रुटि है, समझ की विफलता नहीं।</p>
+        <p><strong>क्यों महत्वपूर्ण:</strong> परिणाम चुनने से पहले शिक्षक को तय करना होता है कि यह कैसी त्रुटि है। <span class="term">असावधानी की त्रुटि और अवधारणात्मक त्रुटि के लिए अलग उत्तर चाहिए।</span></p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">02</div>
+      <div>
+        <h3>छड़ी</h3>
+        <p>रवि को चालीस बालकों के सामने हथेली पर दो बार छड़ी पड़ती है। वह रोता नहीं। वह भी गणित में फिर हाथ नहीं उठाता — न उस सप्ताह, न उस वर्ष।</p>
+        <p><strong>क्यों महत्वपूर्ण:</strong> दण्ड व्यवहार को दबा देता है, और वह गलत उत्तर तथा उत्तर देने वाले हाथ में भेद नहीं करता।</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">03</div>
+      <div>
+        <h3>सुधार</h3>
+        <p>सुनील से कहा जाता है कि अपना काम देखे, गलती खोजे और फिर कोशिश करे। वह चालीस सेकण्ड में खोज लेता है। उसे गलती खोजने पर प्रशंसा मिलती है — उत्तर पर नहीं, सुधार पर।</p>
+        <p><strong>क्यों महत्वपूर्ण:</strong> <span class="term">प्रक्रिया को पुरस्कृत कीजिए, केवल परिणाम को नहीं</span> — यह इस अध्याय का सबसे उपयोगी सिद्धांत है।</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">04</div>
+      <div>
+        <h3>1978 से 2009: कानून बदलता है</h3>
+        <p>जब यह कहानी शुरू हुई तब छड़ी सामान्य थी। 2009 में शिक्षा का अधिकार अधिनियम की धारा 17 ने शारीरिक दण्ड तथा मानसिक उत्पीड़न पर प्रतिबन्ध लगाया। 2019 में एनसीपीसीआर ने शारीरिक दण्ड के उन्मूलन पर विस्तृत दिशानिर्देश जारी किए।</p>
+        <p><strong>क्यों महत्वपूर्ण:</strong> जो शिक्षक के स्वभाव का विषय था, अब कानून और सेवा-नियमों का विषय है।</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">05</div>
+      <div>
+        <h3>दस वर्ष बाद</h3>
+        <p>सुनील एक सरकारी विद्यालय में गणित पढ़ाता है और अपने विद्यार्थियों को उसी तरह सुधारता है जैसे उसे सुधारा गया था। रवि दुकान चलाता है और बिना कड़वाहट के कहता है, "मैं गणित वाला आदमी कभी था ही नहीं।"</p>
+        <p><strong>क्यों महत्वपूर्ण:</strong> बालक तीस की आयु में अपने बारे में जो वाक्य कहता है, वह बारह की आयु में किसी शिक्षक ने लिखा था।</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">06</div>
+      <div>
+        <h3>शिक्षक ने क्या सीखा</h3>
+        <p>दण्ड शीघ्र होता है, और उसकी कीमत कोई और चुकाता है — वर्षों बाद। पुरस्कार धीमा है, और उसका लाभ उसी बालक को मिलता है। तीसरा रास्ता — <span class="term">अपमान के बिना सुधार</span> — वही है जो वास्तव में सिखाता है।</p>
+        <p><strong>क्यों महत्वपूर्ण:</strong> अनुशासन दया का विलोम नहीं; अनुशासन वही रूप है जो दया धारण करती है जब उसे निरन्तर होना पड़े।</p>
+      </div>
+    </div>
+
+    <div class="pullquote rv">
+      <p>“पुरस्कार बालक को बताता है कि क्या दोबारा करना है। दण्ड बताता है कि किससे बचना है — और प्रायः यह भी बताता है कि विषय से बचना है।”</p>
+      <cite>दोनों के बीच का व्यावहारिक अन्तर</cite>
+    </div>
+  </section>
+
+  <section id="meaning">
+    <div class="section-head rv">
+      <div class="story__head">अवधारणा 1</div>
+      <h2>अर्थ एवं अधिगम में स्थान</h2>
+      <p>दोनों पुनर्बलन के साधन हैं। विषय केवल एक बनाता है।</p>
+    </div>
+    <div class="grid">
+      <div class="card card--teal rv">
+        <div class="label">पुरस्कार</div>
+        <h3>यह क्या करता है</h3>
+        <ul>
+          <li>जिस व्यवहार ने उसे कमाया, उसे सुदृढ़ करता है</li>
+          <li>आत्मविश्वास एवं स्व-प्रभावकारिता बनाता है</li>
+          <li>विषय के प्रति सकारात्मक दृष्टिकोण बनाता है</li>
+          <li>धनात्मक पुनर्बलन के रूप में काम करता है</li>
+        </ul>
+      </div>
+      <div class="card card--sienna rv rv-d1">
+        <div class="label">दण्ड</div>
+        <h3>यह क्या करता है</h3>
+        <ul>
+          <li>व्यवहार को अस्थायी रूप से दबाता है</li>
+          <li>सही प्रतिक्रिया नहीं सिखाता</li>
+          <li>भय, बचाव एवं विद्यालय-त्याग पैदा करता है</li>
+          <li>आक्रामकता को समाधान के रूप में प्रस्तुत करता है</li>
+        </ul>
+      </div>
+      <div class="card card--mauve rv rv-d2">
+        <div class="label">पीछे का सिद्धांत</div>
+        <h3>थॉर्नडाइक का प्रभाव नियम</h3>
+        <p>जिन प्रतिक्रियाओं के बाद संतोषजनक दशा आती है वे सुदृढ़ होती हैं; जिनके बाद अप्रिय दशा आती है वे दुर्बल होती हैं। इसीलिए दोनों काम करते हैं — और इसीलिए दण्ड गलत चीज़ को दुर्बल करता है।</p>
+      </div>
+    </div>
+    <div class="callout rv">
+      <div class="callout__t">एक पंक्ति का उत्तर</div>
+      <p>"पुरस्कार किसी व्यवहार की <strong>सम्भावना बढ़ाता</strong> है और दण्ड उसे <strong>घटाता</strong> है — पर केवल पुरस्कार यह भी सिखाता है कि उसके स्थान पर क्या करना है।"</p>
+    </div>
+  </section>
+
+  <section id="types">
+    <div class="section-head rv">
+      <div class="story__head">अवधारणा 2</div>
+      <h2>पुरस्कार एवं दण्ड के प्रकार</h2>
+      <p>दोनों सूचियाँ जानिए — और जानिए कौन-सी अब प्रतिबन्धित हैं।</p>
+    </div>
+    <div class="table-wrap rv">
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>पुरस्कार</th><th>दण्ड</th></tr></thead>
+          <tbody>
+            <tr><td><strong>प्रशंसा</strong> — विशिष्ट, सार्वजनिक अथवा निजी</td><td><strong>शारीरिक</strong> — छड़ी, थप्पड़ (प्रतिबन्धित)</td></tr>
+            <tr><td><strong>मान्यता</strong> — सितारे, बैज, काम का प्रदर्शन</td><td><strong>मानसिक उत्पीड़न</strong> — व्यंग्य, उपहास, अपमान (प्रतिबन्धित)</td></tr>
+            <tr><td><strong>उत्तरदायित्व</strong> — मॉनिटर, समूह-नेता</td><td><strong>निरोध</strong> — अतिरिक्त काम, खाली समय की हानि</td></tr>
+            <tr><td><strong>विशेषाधिकार</strong> — पुस्तकालय पीरियड, खेल का चुनाव</td><td><strong>विशेषाधिकार की वापसी</strong> — उत्तरदायित्व छिनना</td></tr>
+            <tr><td><strong>अंक एवं प्रमाणपत्र</strong></td><td><strong>मौखिक चेतावनी</strong> — निजी, विशिष्ट, संक्षिप्त</td></tr>
+            <tr><td><strong>आन्तरिक सन्तोष</strong> — सबसे उत्तम</td><td><strong>अभिभावक से सम्पर्क</strong> — सहायता के रूप में, धमकी के रूप में नहीं</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="callout rv">
+      <div class="callout__t">वह अन्तर जो परीक्षक देखता है</div>
+      <p><strong>स्वाभाविक परिणाम</strong> — परिणाम कार्य से ही निकलता है (खिड़की तोड़ी, तो मरम्मत में सहयोग करे)। <strong>दण्ड</strong> — अधिकारी द्वारा जोड़ा गया असम्बद्ध प्रतिफल। स्वाभाविक परिणाम सिखाते हैं; असम्बद्ध दण्ड केवल डराते हैं।</p>
+    </div>
+  </section>
+
+  <section id="principles">
+    <div class="section-head rv">
+      <div class="story__head">अवधारणा 3</div>
+      <h2>प्रभावी प्रयोग के सिद्धांत</h2>
+      <p>सात नियम। इनमें से पाँच लिखने पर अच्छे अंक मिलते हैं।</p>
+    </div>
+    <div class="table-wrap rv">
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>सिद्धांत</th><th>व्यवहार में अर्थ</th></tr></thead>
+          <tbody>
+            <tr><td><strong>विशिष्ट हों</strong></td><td>"तुम्हारा चित्र स्पष्ट है" "अच्छा लड़का" से बेहतर; व्यवहार का नाम लें ताकि दोहराया जा सके</td></tr>
+            <tr><td><strong>तत्काल हों</strong></td><td>देर से दिया परिणाम किसी चीज़ से नहीं जुड़ता</td></tr>
+            <tr><td><strong>निरन्तर हों</strong></td><td>एक ही कार्य का परिणाम हर दिन एक ही होना चाहिए</td></tr>
+            <tr><td><strong>समानुपाती हों</strong></td><td>प्रतिक्रिया कार्य की गम्भीरता से मेल खानी चाहिए</td></tr>
+            <tr><td><strong>दण्ड निजी हो</strong></td><td>सार्वजनिक दण्ड आत्म-सम्मान पर प्रहार करता है; निजी सुधार उसकी रक्षा करता है</td></tr>
+            <tr><td><strong>परिश्रम को भी पुरस्कृत करें</strong></td><td>अन्यथा केवल पहले से सक्षम बालकों को पुरस्कार मिलेगा</td></tr>
+            <tr><td><strong>एक बालक के लिए पूरी कक्षा को दण्ड न दें</strong></td><td>इससे कड़वाहट और सामूहिक अन्याय पैदा होता है</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="law">
+    <div class="section-head rv">
+      <div class="story__head">अवधारणा 4</div>
+      <h2>भारत में कानूनी स्थिति</h2>
+      <p>यही वह भाग है जो अधिकांश उत्तरों में छूट जाता है, और अंक दिलाता है।</p>
+    </div>
+    <div class="grid">
+      <div class="card card--sienna rv"><div class="label">आरटीई, 2009</div><h3>धारा 17</h3><p>बालकों के शारीरिक दण्ड तथा मानसिक उत्पीड़न पर प्रतिबन्ध लगाती है, और ऐसे दण्ड को शिक्षक के विरुद्ध अनुशासनात्मक कार्रवाई का विषय बनाती है।</p></div>
+      <div class="card card--teal rv rv-d1"><div class="label">एनसीपीसीआर, 2019</div><h3>दिशानिर्देश</h3><p>शारीरिक दण्ड के उन्मूलन पर विस्तृत दिशानिर्देश — शारीरिक एवं मानसिक उत्पीड़न की परिभाषा तथा शिकायत-व्यवस्था बनाने का विद्यालयों का दायित्व।</p></div>
+      <div class="card card--mauve rv rv-d2"><div class="label">संविधान</div><h3>अनुच्छेद 21A एवं 39(e)</h3><p>शिक्षा का अधिकार तथा बालकों को शोषण से बचाने का दायित्व — प्रतिबन्ध का संवैधानिक आधार।</p></div>
+      <div class="card card--olive rv rv-d3"><div class="label">यह भी सम्बद्ध</div><h3>किशोर न्याय अधिनियम, 2015</h3><p>शारीरिक दण्ड को बाल-शोषण का एक रूप माना गया है, और अधिनियम संस्थाओं में बालकों की सुरक्षा का प्रावधान करता है।</p></div>
+    </div>
+    <div class="callout rv">
+      <div class="callout__t">यह वाक्य लिखिए</div>
+      <p>"भारत में शारीरिक दण्ड अनुशासन का वैध विकल्प नहीं है: <strong>शिक्षा का अधिकार अधिनियम, 2009 की धारा 17 शारीरिक दण्ड तथा मानसिक उत्पीड़न पर प्रतिबन्ध लगाती है</strong>, और एनसीपीसीआर के 2019 के दिशानिर्देश उसके उन्मूलन की प्रक्रिया निर्धारित करते हैं।"</p>
+    </div>
+  </section>
+
+  <section id="alternatives">
+    <div class="section-head rv">
+      <div class="story__head">अवधारणा 5</div>
+      <h2>विकल्प एवं ईमानदार मूल्यांकन</h2>
+      <p>इसके स्थान पर क्या करें — और सन्तुलित वाक्य।</p>
+    </div>
+    <div class="grid">
+      <div class="card card--teal rv"><div class="label">विकल्प 1</div><h3>सुधार कीजिए, दण्ड नहीं</h3><p>उसी जोड़ पर सही विधि दिखाइए; बालक से फिर करने को कहिए। त्रुटि ही शिक्षण-सामग्री है।</p></div>
+      <div class="card card--mauve rv rv-d1"><div class="label">विकल्प 2</div><h3>स्वाभाविक परिणाम</h3><p>परिणाम कार्य से ही निकलने दीजिए — अव्यवस्थित काम बालक के अपने समय में पूरा हो, दण्ड के रूप में नहीं।</p></div>
+      <div class="card card--sienna rv rv-d2"><div class="label">विकल्प 3</div><h3>निजी, विशिष्ट बातचीत</h3><p>कक्षा के बाद दो वाक्य — व्यवहार का नाम और अपेक्षित व्यवहार। न दर्शक, न व्यंग्य।</p></div>
+      <div class="card card--olive rv rv-d3"><div class="label">विकल्प 4</div><h3>कार्य बदलिए</h3><p>अधिकांश अव्यवस्था ऐसे कार्य से आती है जो बहुत आसान, बहुत कठिन अथवा बहुत लम्बा है। बालक को दण्ड देने से पहले कार्य ठीक कीजिए।</p></div>
+      <div class="card card--teal rv rv-d4"><div class="label">विकल्प 5</div><h3>प्रक्रिया को पुरस्कृत करें</h3><p>परिश्रम, विधि तथा सुधार की प्रशंसा कीजिए — केवल सही उत्तर की नहीं।</p></div>
+    </div>
+    <div class="callout rv">
+      <div class="callout__t">सन्तुलित वाक्य</div>
+      <p>"पुरस्कार और दण्ड दोनों वैध साधन हैं, पर वे समान नहीं: पुरस्कार विषय और स्वयं दोनों बनाता है, जबकि दण्ड केवल लक्षण दबाता है — और शारीरिक दण्ड अब कानूनी रूप से प्रतिबन्धित है, इसलिए शिक्षक का कौशल अपमान के बिना सुधार में है।"</p>
+    </div>
+  </section>
+
+  <section id="exam">
+    <div class="section-head rv">
+      <div class="story__head">परीक्षा किट</div>
+      <h2>परीक्षा-कक्ष में छह चीज़ें</h2>
+    </div>
+    <div class="grid">
+      <div class="card card--teal rv"><div class="label">सिद्धांत</div><h3>थॉर्नडाइक का प्रभाव नियम</h3><p>पुरस्कार और दण्ड दोनों का आधार।</p></div>
+      <div class="card card--sienna rv rv-d1"><div class="label">कानून</div><h3>आरटीई धारा 17, 2009</h3><p>शारीरिक दण्ड एवं मानसिक उत्पीड़न प्रतिबन्धित।</p></div>
+      <div class="card card--mauve rv rv-d2"><div class="label">दिशानिर्देश</div><h3>एनसीपीसीआर, 2019</h3><p>शारीरिक दण्ड उन्मूलन की प्रक्रिया।</p></div>
+      <div class="card card--olive rv rv-d3"><div class="label">अन्तर</div><h3>स्वाभाविक परिणाम बनाम दण्ड</h3><p>एक सिखाता है, दूसरा डराता है।</p></div>
+      <div class="card card--teal rv rv-d4"><div class="label">नियम</div><h3>प्रशंसा विशिष्ट, दण्ड निजी</h3><p>एक ही सिद्धांत के दो आधे।</p></div>
+      <div class="card card--sienna rv rv-d4"><div class="label">ढाँचा</div><h3>परिभाषा → 5 बिन्दु → उदाहरण → निष्कर्ष</h3><p>परिभाषा, शीर्षकित बिन्दु, एक ठोस उदाहरण, एक पंक्ति का निष्कर्ष।</p></div>
+    </div>
+
+    <div class="tl rv" style="margin-top:26px">
+      <div class="tl__item"><span class="tl__when">1913</span><h3>थॉर्नडाइक</h3><p>प्रभाव का नियम वह सिद्धांत देता है जिस पर पुरस्कार और दण्ड दोनों टिके हैं।</p></div>
+      <div class="tl__item"><span class="tl__when">1964–1966</span><h3>कोठारी आयोग</h3><p>शारीरिक दण्ड को हतोत्साहित करने तथा अनुशासन को सहभागिता पर खड़ा करने की सिफारिश।</p></div>
+      <div class="tl__item"><span class="tl__when">2009</span><h3>आरटीई अधिनियम</h3><p>धारा 17 शारीरिक दण्ड तथा मानसिक उत्पीड़न पर प्रतिबन्ध लगाती है।</p></div>
+      <div class="tl__item"><span class="tl__when">2019</span><h3>एनसीपीसीआर दिशानिर्देश</h3><p>विद्यालयों में शारीरिक दण्ड के उन्मूलन हेतु राष्ट्रीय ढाँचा।</p></div>
+    </div>
+  </section>
+
+  <section id="quiz">
+    <div class="section-head rv">
+      <div class="story__head">स्व-परीक्षण</div>
+      <h2>दस प्रश्न, दस उत्तर</h2>
+      <p>पहले स्वयं उत्तर दें, फिर खोलकर जाँचें। आठ या अधिक — अध्याय आपका।</p>
+    </div>
+    <div class="quiz rv">
+      <details><summary>पुरस्कार व्यवहार के साथ क्या करता है?</summary><div class="ans">जिस व्यवहार ने उसे कमाया उसे सुदृढ़ करता है, उसके दोहराए जाने की सम्भावना बढ़ाता है, तथा आत्मविश्वास एवं विषय के प्रति सकारात्मक दृष्टिकोण बनाता है।</div></details>
+      <details><summary>दण्ड पुरस्कार की तुलना में दुर्बल शिक्षण-साधन क्यों है?</summary><div class="ans">क्योंकि यह व्यवहार को केवल अस्थायी रूप से दबाता है और सही प्रतिक्रिया नहीं सिखाता; यह भय, बचाव एवं विद्यालय-त्याग उत्पन्न करता है, और बालक को सिखाता है कि आक्रामकता समस्या हल करने का ढंग है।</div></details>
+      <details><summary>थॉर्नडाइक का प्रभाव नियम लिखिए।</summary><div class="ans">जिन प्रतिक्रियाओं के बाद संतोषजनक दशा आती है वे सुदृढ़ होती हैं, और जिनके बाद अप्रिय दशा आती है वे दुर्बल होती हैं।</div></details>
+      <details><summary>शिक्षक किन चार प्रकार के पुरस्कारों का प्रयोग कर सकता है?</summary><div class="ans">विशिष्ट प्रशंसा, मान्यता जैसे सितारे अथवा काम का प्रदर्शन, उत्तरदायित्व जैसे मॉनिटर बनाना, और विशेषाधिकार जैसे पुस्तकालय पीरियड — साथ ही अंक, प्रमाणपत्र तथा कार्य का आन्तरिक सन्तोष।</div></details>
+      <details><summary>स्वाभाविक परिणाम और दण्ड में अन्तर बताइए।</summary><div class="ans">स्वाभाविक परिणाम कार्य से ही निकलता है — खिड़की तोड़ने वाला बालक उसकी मरम्मत में सहयोग करता है। दण्ड अधिकारी द्वारा जोड़ा गया असम्बद्ध प्रतिफल है। स्वाभाविक परिणाम सिखाते हैं; असम्बद्ध दण्ड केवल डराते हैं।</div></details>
+      <details><summary>पुरस्कार एवं दण्ड के प्रभावी प्रयोग के पाँच सिद्धांत बताइए।</summary><div class="ans">विशिष्ट हों — व्यवहार का नाम लें; तत्काल हों; निरन्तर हों; समानुपाती हों; दण्ड निजी हो और कभी अपमान न हो; तथा परिश्रम को भी पुरस्कृत करें।</div></details>
+      <details><summary>शिक्षा का अधिकार अधिनियम, 2009 की धारा 17 क्या प्रदान करती है?</summary><div class="ans">यह बालकों के शारीरिक दण्ड तथा मानसिक उत्पीड़न पर प्रतिबन्ध लगाती है, और प्रावधान करती है कि ऐसा दण्ड उत्तरदायी व्यक्ति के विरुद्ध अनुशासनात्मक कार्रवाई का विषय होगा।</div></details>
+      <details><summary>एनसीपीसीआर के 2019 के दिशानिर्देश क्या हैं?</summary><div class="ans">विद्यालयों में शारीरिक दण्ड के उन्मूलन हेतु विस्तृत दिशानिर्देश — शारीरिक दण्ड तथा मानसिक उत्पीड़न को परिभाषित करते हुए, और विद्यालयों के लिए शिकायत तथा बाल-सुरक्षा व्यवस्था बनाना अनिवार्य करते हुए।</div></details>
+      <details><summary>दण्ड सार्वजनिक क्यों नहीं दिया जाना चाहिए?</summary><div class="ans">क्योंकि सार्वजनिक दण्ड साथियों के सामने बालक के आत्म-सम्मान पर प्रहार करता है, अपमान एवं कड़वाहट पैदा करता है, तथा प्रायः कक्षा को दोषी के पक्ष में खड़ा कर शिक्षक के विरुद्ध कर देता है।</div></details>
+      <details><summary>दण्ड के तीन विकल्प सुझाइए।</summary><div class="ans">उसी कार्य पर त्रुटि सुधारकर बालक से फिर करवाना; कार्य से ही निकलने वाला स्वाभाविक परिणाम होने देना; तथा कक्षा के बाद संक्षिप्त, निजी और विशिष्ट बातचीत जिसमें व्यवहार और अपेक्षित व्यवहार का नाम लिया जाए।</div></details>
+    </div>
+  </section>
+
+  <footer>
+    <p><strong>कक्षा 12 शिक्षाशास्त्र · अध्याय 21 — पुरस्कार एवं दण्ड।</strong> एनिमेटेड अध्ययन नोट्स।</p>
+    <p>इस अध्याय की हल की हुई प्रश्न-पुस्तिका का साथी दस्तावेज़। यहाँ का प्रत्येक तथ्य उस PDF में अंग्रेज़ी अनुवाद सहित भी उपलब्ध है।</p>
+  </footer>
+</div>
+
+<script>
+const prog = document.getElementById('prog');
+addEventListener('scroll', () => {
+  const h = document.documentElement;
+  prog.style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%';
+}, {passive:true});
+
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  });
+}, {threshold: 0.12, rootMargin: '0px 0px -8% 0px'});
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+</script>
+</body>
+</html>

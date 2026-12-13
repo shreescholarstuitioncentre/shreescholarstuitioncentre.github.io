@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 16 — Adult Education · Animated Notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,700;1,400&family=Mulish:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --font-display:'Alegreya',Georgia,serif;
+  --font-body:'Mulish',system-ui,sans-serif;
+  --font-mono:'IBM Plex Mono','SF Mono',monospace;
+
+  --bg:#f7f4ee;
+  --surface:#fffdf7;
+  --surface-2:#efeae0;
+  --ink:#23202c;
+  --ink-soft:#544e60;
+  --ink-dim:#8e8896;
+  --line:rgba(35,32,44,.13);
+  --line-strong:rgba(35,32,44,.24);
+
+  --indigo:#3b3a6b;
+  --indigo-soft:rgba(59,58,107,.10);
+  --lamp:#b8860b;
+  --lamp-soft:rgba(184,134,11,.14);
+  --brown:#6b5b3e;
+  --brown-soft:rgba(107,91,62,.11);
+  --teal:#2f6b63;
+  --teal-soft:rgba(47,107,99,.10);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#14121a;--surface:#1c1a24;--surface-2:#23212c;
+    --ink:#efeaf5;--ink-soft:#b6b0c2;--ink-dim:#847e90;
+    --line:rgba(239,234,245,.12);--line-strong:rgba(239,234,245,.22);
+    --indigo:#a9a6dc;--indigo-soft:rgba(169,166,220,.14);
+    --lamp:#e8c46a;--lamp-soft:rgba(232,196,106,.14);
+    --brown:#c2ab84;--brown-soft:rgba(194,171,132,.14);
+    --teal:#8ec8bd;--teal-soft:rgba(142,200,189,.14);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--font-body);background:var(--bg);color:var(--ink);font-size:16.5px;line-height:1.74;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background-image:radial-gradient(circle at 50% -12%, var(--indigo-soft), transparent 58%)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px;position:relative;z-index:1}
+
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--indigo),var(--lamp));z-index:60;transition:width .1s linear}
+
+.chips{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%, transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);margin-bottom:6px}
+.chips__in{display:flex;gap:8px;overflow-x:auto;padding:10px 22px;max-width:1080px;margin:0 auto;scrollbar-width:none}
+.chips__in::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);text-decoration:none;border:1px solid var(--line-strong);border-radius:999px;padding:6px 13px;transition:.2s;white-space:nowrap}
+.chip:hover{color:var(--indigo);border-color:var(--indigo);background:var(--indigo-soft)}
+
+.hero{padding:56px 0 8px}
+.kicker{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--indigo);margin-bottom:16px}
+h1{font-family:var(--font-display);font-weight:700;font-size:clamp(34px,5.8vw,60px);line-height:1.08;letter-spacing:-.015em;margin:0 0 18px}
+h1 em{font-style:italic;font-weight:400;color:var(--indigo)}
+.lede{font-size:clamp(17px,1.6vw,19.5px);color:var(--ink-soft);max-width:60ch;margin:0 0 8px}
+.hero__meta{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 4px}
+.pill{font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;border-radius:6px;padding:5px 10px;background:var(--lamp-soft);color:var(--lamp)}
+
+.scene{margin:26px 0 8px;border:1px solid var(--line-strong);border-radius:16px;overflow:hidden;background:linear-gradient(180deg,#1e1c2e 0%,#262238 55%,#2e2840 100%);position:relative;box-shadow:0 18px 40px -28px rgba(35,32,44,.6)}
+.scene svg{display:block;width:100%;height:auto}
+.scene__cap{position:absolute;left:16px;bottom:12px;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#c9c2d8;background:rgba(20,18,26,.6);padding:4px 9px;border-radius:5px}
+
+.story{padding:46px 0 10px}
+.story__head{font-family:var(--font-mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--brown);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.story__head::before{content:'';width:8px;height:8px;border-radius:50%;background:currentColor}
+h2{font-family:var(--font-display);font-weight:700;font-size:clamp(25px,3.4vw,36px);line-height:1.16;margin:0 0 12px}
+h3{font-family:var(--font-display);font-weight:700;font-size:20px;margin:0 0 6px;line-height:1.28}
+
+.scene-card{display:grid;grid-template-columns:64px 1fr;gap:18px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:14px 0;position:relative;box-shadow:0 1px 2px rgba(35,32,44,.05)}
+.scene-card__num{font-family:var(--font-mono);font-size:12px;font-weight:600;color:var(--indigo);border:1px solid var(--line-strong);border-radius:10px;height:52px;display:flex;align-items:center;justify-content:center;background:var(--indigo-soft)}
+.scene-card p{margin:6px 0 0;color:var(--ink-soft);font-size:15.5px}
+.scene-card p:first-of-type{margin-top:0}
+.scene-card .term{color:var(--indigo);font-weight:600}
+@media (max-width:640px){.scene-card{grid-template-columns:1fr;gap:10px}.scene-card__num{width:52px}}
+
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(258px,1fr))}
+.grid>*{min-width:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px;transition:transform .25s ease,box-shadow .25s ease}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 26px -18px rgba(35,32,44,.5)}
+.card--indigo{border-left:3px solid var(--indigo)}
+.card--lamp{border-left:3px solid var(--lamp)}
+.card--brown{border-left:3px solid var(--brown)}
+.card--teal{border-left:3px solid var(--teal)}
+.label{font-family:var(--font-mono);font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-dim);display:flex;align-items:center;gap:7px;margin-bottom:8px}
+.label::before{content:'';width:7px;height:7px;border-radius:50%;background:currentColor}
+.card--indigo .label{color:var(--indigo)}
+.card--lamp .label{color:var(--lamp)}
+.card--brown .label{color:var(--brown)}
+.card--teal .label{color:var(--teal)}
+.card ul{margin:8px 0 0;padding-left:1.15em}
+.card li{margin:4px 0;color:var(--ink-soft);font-size:15px}
+.card li::marker{color:var(--ink-dim)}
+
+section{padding:44px 0}
+.section-head{margin-bottom:22px}
+.section-head p{color:var(--ink-soft);max-width:62ch;margin:8px 0 0}
+
+.table-wrap{border:1px solid var(--line-strong);border-radius:14px;overflow:hidden;background:var(--surface)}
+.table-scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+thead{position:sticky;top:0;z-index:2}
+th{background:var(--surface-2);font-family:var(--font-mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-dim);text-align:left;padding:12px 16px;border-bottom:2px solid var(--line-strong);white-space:nowrap}
+td{padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink-soft)}
+tbody tr:nth-child(even){background:var(--indigo-soft)}
+tbody tr:hover{background:var(--lamp-soft)}
+tbody tr:last-child td{border-bottom:none}
+td strong{color:var(--ink);font-weight:600}
+
+.tl{position:relative;padding-left:26px;margin-top:8px}
+.tl::before{content:'';position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:linear-gradient(180deg,var(--indigo),var(--lamp),var(--brown))}
+.tl__item{position:relative;padding:0 0 20px 8px}
+.tl__item::before{content:'';position:absolute;left:-24px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2.5px solid var(--indigo)}
+.tl__item:nth-child(2)::before{border-color:var(--lamp)}
+.tl__item:nth-child(3)::before{border-color:var(--brown)}
+.tl__item:nth-child(4)::before{border-color:var(--teal)}
+.tl__when{font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-dim);display:block;margin-bottom:2px}
+
+.pullquote{margin:34px 0;padding:6px 0 6px 22px;border-left:3px solid var(--indigo)}
+.pullquote p{font-family:var(--font-display);font-style:italic;font-size:clamp(19px,2.2vw,24px);line-height:1.4;margin:0;color:var(--ink)}
+.pullquote cite{display:block;margin-top:8px;font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-dim);font-style:normal}
+
+.callout{padding:16px 20px;border-radius:12px;border-left:4px solid var(--lamp);background:var(--lamp-soft);margin:22px 0}
+.callout__t{font-weight:700;color:var(--lamp);margin-bottom:6px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.callout p{margin:0;color:var(--ink-soft);font-size:15px}
+
+.quiz{background:var(--surface);border:1px solid var(--line-strong);border-radius:14px;overflow:hidden}
+.quiz details{border-bottom:1px solid var(--line)}
+.quiz details:last-child{border-bottom:none}
+.quiz summary{cursor:pointer;list-style:none;padding:14px 20px;display:flex;gap:12px;align-items:flex-start;font-weight:500;transition:background .15s}
+.quiz summary::-webkit-details-marker{display:none}
+.quiz summary:hover{background:var(--surface-2)}
+.quiz summary::before{content:'?';font-family:var(--font-mono);font-size:11px;color:var(--indigo);border:1px solid var(--indigo);border-radius:50%;width:20px;height:20px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.quiz details[open] summary::before{content:'✓';background:var(--indigo);color:#fff;border-color:var(--indigo)}
+.quiz .ans{padding:0 20px 16px 52px;color:var(--ink-soft);font-size:15px}
+
+footer{padding:50px 0 70px;border-top:1px solid var(--line);margin-top:30px;color:var(--ink-dim);font-size:14px}
+footer p{margin:6px 0}
+
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.2,.7,.3,1),transform .7s cubic-bezier(.2,.7,.3,1)}
+.rv.in{opacity:1;transform:none}
+.rv-d1{transition-delay:.07s}.rv-d2{transition-delay:.14s}.rv-d3{transition-delay:.21s}.rv-d4{transition-delay:.28s}
+
+@keyframes rise{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+@keyframes flicker{0%,100%{opacity:.85;transform:scale(1)}45%{opacity:1;transform:scale(1.06)}70%{opacity:.75;transform:scale(.97)}}
+@keyframes twinkle{0%,100%{opacity:.35}50%{opacity:1}}
+@keyframes write{from{stroke-dashoffset:40}to{stroke-dashoffset:0}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+.flame{animation:flicker 2.2s ease-in-out infinite;transform-origin:center}
+.star{animation:twinkle 3.4s ease-in-out infinite}
+.star2{animation:twinkle 4.2s ease-in-out infinite 1s}
+.hand{animation:bob 2.8s ease-in-out infinite}
+.writing{stroke-dasharray:40;animation:write 3s ease-in-out infinite alternate}
+.bldg{animation:rise 1.2s .25s cubic-bezier(.2,.7,.3,1) both}
+.ground{animation:rise 1.4s .1s cubic-bezier(.2,.7,.3,1) both}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .rv{opacity:1;transform:none}
+}
+@media (max-width:768px){section{padding:32px 0}.hero{padding:34px 0 4px}}
+</style>
+</head>
+<body>
+<div class="progress" id="prog"></div>
+
+<nav class="chips">
+  <div class="chips__in">
+    <a class="chip" href="#story">The Story</a>
+    <a class="chip" href="#meaning">Meaning</a>
+    <a class="chip" href="#programmes">Programmes</a>
+    <a class="chip" href="#methods">Methods</a>
+    <a class="chip" href="#problems">Problems</a>
+    <a class="chip" href="#exam">Exam Kit</a>
+    <a class="chip" href="#quiz">Self-Test</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <header class="hero">
+    <div class="kicker">Class 12 Pedagogy · Chapter 16</div>
+    <h1>Adult Education<br><em>— the first signature</em></h1>
+    <p class="lede">For fifty-two years Kamala Bai signed with a thumbprint. A land dispute, a night class two kilometres away, and eleven months later she wrote her own name for the first time. This chapter is the system that made that possible — and the reasons it usually does not.</p>
+    <div class="hero__meta">
+      <span class="pill">NAEP 1978</span>
+      <span class="pill">NLM 1988</span>
+      <span class="pill">ULLAS 2022</span>
+    </div>
+
+    <div class="scene">
+      <svg viewBox="0 0 900 320" role="img" aria-label="A night scene with a lamp-lit room, a woman writing on a slate, stars and village huts">
+        <defs>
+          <linearGradient id="night" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#1c1a2b"/><stop offset="100%" stop-color="#2b2640"/>
+          </linearGradient>
+          <radialGradient id="lampG" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#f6d27a" stop-opacity=".85"/>
+            <stop offset="55%" stop-color="#e0b45e" stop-opacity=".30"/>
+            <stop offset="100%" stop-color="#e0b45e" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+
+        <rect width="900" height="320" fill="url(#night)"/>
+
+        <circle class="star" cx="120" cy="52" r="2" fill="#e9e3f5"/>
+        <circle class="star2" cx="220" cy="34" r="1.6" fill="#e9e3f5"/>
+        <circle class="star" cx="330" cy="60" r="1.8" fill="#e9e3f5"/>
+        <circle class="star2" cx="470" cy="40" r="1.5" fill="#e9e3f5"/>
+        <circle class="star" cx="600" cy="56" r="2.2" fill="#e9e3f5"/>
+        <circle class="star2" cx="720" cy="36" r="1.7" fill="#e9e3f5"/>
+        <circle class="star" cx="810" cy="66" r="1.9" fill="#e9e3f5"/>
+
+        <circle cx="780" cy="72" r="22" fill="#f2ecd8" opacity=".9"/>
+        <circle cx="770" cy="66" r="20" fill="#2b2640" opacity=".85"/>
+
+        <!-- huts silhouette -->
+        <g opacity=".55">
+          <path d="M40 250 L80 222 L120 250 Z" fill="#151327"/>
+          <rect x="52" y="250" width="56" height="30" fill="#151327"/>
+          <path d="M140 254 L172 232 L204 254 Z" fill="#151327"/>
+          <rect x="150" y="254" width="44" height="26" fill="#151327"/>
+          <path d="M860 252 L890 230 L900 240 L900 278 L860 278 Z" fill="#151327"/>
+        </g>
+
+        <!-- ground -->
+        <rect x="0" y="278" width="900" height="42" fill="#221f33"/>
+
+        <!-- lamp glow -->
+        <circle cx="430" cy="200" r="120" fill="url(#lampG)"/>
+
+        <!-- table -->
+        <g class="bldg">
+          <rect x="360" y="238" width="180" height="8" rx="2" fill="#6b5b3e"/>
+          <rect x="372" y="246" width="7" height="34" fill="#584a32"/>
+          <rect x="522" y="246" width="7" height="34" fill="#584a32"/>
+        </g>
+
+        <!-- woman -->
+        <g class="bldg" style="animation-delay:.35s">
+          <circle cx="404" cy="188" r="13" fill="#c99a72"/>
+          <path d="M404 202 q-22 12 -24 38 l48 0 q-2 -26 -24 -38 z" fill="#8f6a9e"/>
+          <path d="M392 182 q12 -10 24 0" stroke="#4a3a52" stroke-width="5" fill="none" stroke-linecap="round"/>
+        </g>
+
+        <!-- slate -->
+        <g class="bldg" style="animation-delay:.5s">
+          <rect x="452" y="204" width="70" height="34" rx="3" fill="#2f2b3a" stroke="#8b8272" stroke-width="2"/>
+          <path class="writing" d="M462 218 h22 M462 226 h34" stroke="#e8e2d0" stroke-width="2" stroke-linecap="round" fill="none"/>
+        </g>
+
+        <!-- hand with chalk -->
+        <g class="hand" style="transform-origin:462px 220px">
+          <path d="M424 210 q22 -6 38 8" stroke="#c99a72" stroke-width="6" stroke-linecap="round" fill="none"/>
+          <circle cx="464" cy="219" r="3.4" fill="#f4efdd"/>
+        </g>
+
+        <!-- lamp -->
+        <g class="bldg" style="animation-delay:.65s">
+          <rect x="546" y="212" width="16" height="26" rx="2" fill="#b8860b"/>
+          <path class="flame" d="M554 196 q7 8 0 16 q-7 -8 0 -16 z" fill="#f6d27a"/>
+          <circle cx="554" cy="204" r="12" fill="url(#lampG)"/>
+        </g>
+      </svg>
+      <span class="scene__cap">The night class — two kilometres away, at eight o'clock</span>
+    </div>
+  </header>
+
+  <section id="story">
+    <div class="section-head rv">
+      <div class="story__head">The story</div>
+      <h2>Six scenes from one thumbprint</h2>
+      <p>Every programme in this chapter exists because of a specific obstacle in this story.</p>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">01</div>
+      <div>
+        <h3>The thumbprint</h3>
+        <p>Kamala Bai is fifty-two. She has signed every document of her life — the land deed, the loan, her children's school forms — with a thumb impression, because she never went to school. She is not illiterate in her work: she can judge seed, price and weather. She is illiterate in the one skill the State requires.</p>
+        <p><strong>Why it matters:</strong> adult illiteracy is not ignorance; it is the absence of one specific tool.</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">02</div>
+      <div>
+        <h3>The land dispute</h3>
+        <p>A boundary dispute goes to the panchayat. The papers are in her name and she cannot read them. Her son reads them aloud, and she realises that the number in the document is not the number she agreed to. She decides to learn.</p>
+        <p><strong>Why it matters:</strong> adults learn when the need is immediate and personal — this is the core of <span class="term">andragogy</span>.</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">03</div>
+      <div>
+        <h3>1978: the first national programme</h3>
+        <p>The National Adult Education Programme begins, aimed at the 15–35 age group, with literacy, functionality and awareness as its three components. It reaches millions, but dropout is high and follow-up is weak.</p>
+        <p><strong>Why it matters:</strong> it established the three-part formula that every later programme still uses.</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">04</div>
+      <div>
+        <h3>1989: Ernakulam</h3>
+        <p>Ernakulam district in Kerala becomes the first fully literate district in India through a Total Literacy Campaign — a mass, volunteer-driven, time-bound campaign with cultural programmes, processions and a house-to-house survey. Kamala Bai's village is surveyed in the same decade.</p>
+        <p><strong>Why it matters:</strong> the campaign model works because it makes literacy a social event rather than a private deficiency.</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">05</div>
+      <div>
+        <h3>2009 and 2022: the target changes</h3>
+        <p>Saakshar Bharat shifts the focus to women, SCs, STs, minorities and the 15-plus age group. In 2022, ULLAS takes the idea further — lifelong learning for all, with a digital app and volunteer "smart teachers".</p>
+        <p><strong>Why it matters:</strong> the target group moved from "adults" to "the adults who were left out" — which is Kamala Bai exactly.</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">06</div>
+      <div>
+        <h3>The signature</h3>
+        <p>Eleven months later she writes her name on a bank form. The clerk looks up, surprised. She says nothing, but she keeps the carbon copy.</p>
+        <p><strong>Why it matters:</strong> the outcome of adult education is not a certificate. It is a person who can no longer be cheated quietly.</p>
+      </div>
+    </div>
+
+    <div class="pullquote rv">
+      <p>“Literacy is not the ability to read a sentence. It is the ability to read the document that decides your life.”</p>
+      <cite>The functional definition behind Indian adult education programmes</cite>
+    </div>
+  </section>
+
+  <section id="meaning">
+    <div class="section-head rv">
+      <div class="story__head">Concept 1</div>
+      <h2>Meaning, aims and andragogy</h2>
+      <p>Adults do not learn like children — and every failure of adult education is a failure to notice this.</p>
+    </div>
+    <div class="grid">
+      <div class="card card--indigo rv">
+        <div class="label">Definition</div>
+        <h3>What it is</h3>
+        <p>Organised and purposeful education for people beyond school age — literacy, continuing education, vocational skill and citizenship education — so that learning continues throughout life.</p>
+      </div>
+      <div class="card card--lamp rv rv-d1">
+        <div class="label">Aims</div>
+        <h3>Five objectives</h3>
+        <ul>
+          <li>Literacy — the 3 R's</li>
+          <li>Functionality — skills for work and daily life</li>
+          <li>Awareness — rights, law, health, citizenship</li>
+          <li>Continuing education — beyond literacy</li>
+          <li>Lifelong learning — the modern aim</li>
+        </ul>
+      </div>
+      <div class="card card--brown rv rv-d2">
+        <div class="label">Andragogy</div>
+        <h3>How adults learn</h3>
+        <ul>
+          <li>Self-directed, not teacher-driven</li>
+          <li>Bring experience — build on it</li>
+          <li>Problem-centred, not subject-centred</li>
+          <li>Need immediate relevance</li>
+          <li>Motivated from within</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout rv">
+      <div class="callout__t">The distinction that earns a mark</div>
+      <p><strong>Pedagogy</strong> is the art of teaching children; <strong>andragogy</strong> is the art of teaching adults. An adult who is treated like a child in a classroom leaves — which is exactly what the dropout figures show.</p>
+    </div>
+  </section>
+
+  <section id="programmes">
+    <div class="section-head rv">
+      <div class="story__head">Concept 2</div>
+      <h2>Programmes, in order</h2>
+      <p>Seven programmes — the year and the one-line purpose are what get marked.</p>
+    </div>
+    <div class="table-wrap rv">
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Programme</th><th>Year</th><th>Key feature</th></tr></thead>
+          <tbody>
+            <tr><td><strong>NAEP</strong></td><td>1978</td><td>First national programme; ages 15–35; literacy, functionality, awareness</td></tr>
+            <tr><td><strong>NLM</strong></td><td>1988</td><td>National Literacy Mission; target of 80 million learners</td></tr>
+            <tr><td><strong>TLC</strong></td><td>1989</td><td>Mass volunteer campaigns; Ernakulam the first fully literate district</td></tr>
+            <tr><td><strong>PLP and CEP</strong></td><td>1990s</td><td>Post-literacy and continuing education — the stage after the primer</td></tr>
+            <tr><td><strong>Saakshar Bharat</strong></td><td>2009</td><td>Focus on women, SC, ST and minorities; 15-plus</td></tr>
+            <tr><td><strong>Padhna Likhna Abhiyan</strong></td><td>2020</td><td>Literacy campaign during and after the pandemic</td></tr>
+            <tr><td><strong>ULLAS</strong></td><td>2022</td><td>Lifelong learning for all; digital app; volunteer teachers</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="methods">
+    <div class="section-head rv">
+      <div class="story__head">Concept 3</div>
+      <h2>Methods and agencies</h2>
+      <p>What actually works with adults — and who runs it.</p>
+    </div>
+    <div class="grid">
+      <div class="card card--lamp rv"><div class="label">Method 1</div><h3>Mass campaign</h3><p>Time-bound, volunteer-driven, with processions, songs and wall writing — the TLC model that made Ernakulam famous.</p></div>
+      <div class="card card--indigo rv rv-d1"><div class="label">Method 2</div><h3>Each one teach one</h3><p>One literate person teaches one non-literate person — the cheapest possible delivery system.</p></div>
+      <div class="card card--teal rv rv-d2"><div class="label">Method 3</div><h3>Primer plus practice</h3><p>A graded primer, then real materials: bus tickets, bank slips, ration cards, medicine labels.</p></div>
+      <div class="card card--brown rv rv-d3"><div class="label">Method 4</div><h3>Folk media</h3><p>Street theatre, kirtan, puppetry and local songs — because the message must travel in a familiar form.</p></div>
+      <div class="card card--indigo rv rv-d4"><div class="label">Method 5</div><h3>ICT and apps</h3><p>Radio, TV, and now smartphone apps — effective where the digital divide is not the barrier.</p></div>
+      <div class="card card--lamp rv rv-d4"><div class="label">Agencies</div><h3>Who runs it</h3><p>NCERT, State Resource Centres, Jan Shikshan Sansthan, universities' adult education departments, NGOs, panchayats and the NLM/ULLAS machinery.</p></div>
+    </div>
+  </section>
+
+  <section id="problems">
+    <div class="section-head rv">
+      <div class="story__head">Concept 4</div>
+      <h2>Problems — and honest evaluation</h2>
+      <p>Five problems, then both sides of the ledger.</p>
+    </div>
+    <div class="grid">
+      <div class="card card--brown rv"><div class="label">Problem 1</div><h3>Dropout and relapse</h3><p>Adults leave when the harvest, the wage or the child needs them — and without practice, literacy fades within a year.</p></div>
+      <div class="card card--indigo rv rv-d1"><div class="label">Problem 2</div><h3>No follow-up</h3><p>Primer, test, certificate, end. Without a library or a continuing class, the skill has nowhere to live.</p></div>
+      <div class="card card--lamp rv rv-d2"><div class="label">Problem 3</div><h3>Volunteer fatigue</h3><p>Unpaid volunteers teach for a season and stop; the learner is left mid-primer.</p></div>
+      <div class="card card--teal rv rv-d3"><div class="label">Problem 4</div><h3>Irrelevant content</h3><p>A primer about city life teaches nothing to a woman who needs a land record and a medicine label.</p></div>
+      <div class="card card--brown rv rv-d4"><div class="label">Problem 5</div><h3>Women's time poverty</h3><p>Water, fuel, children and care work leave an evening free only for some women in some seasons.</p></div>
+    </div>
+    <div class="callout rv">
+      <div class="callout__t">The balanced sentence</div>
+      <p>"Adult education in India moved literacy from 18 per cent in 1951 to 74 per cent in 2011 — a genuine achievement — but the persistence of relapse, the shortage of continuing education and the 25 crore adults still non-literate show that campaigns create literacy faster than they sustain it."</p>
+    </div>
+  </section>
+
+  <section id="exam">
+    <div class="section-head rv">
+      <div class="story__head">Exam kit</div>
+      <h2>Six things to carry into the hall</h2>
+    </div>
+    <div class="grid">
+      <div class="card card--indigo rv"><div class="label">Definition</div><h3>Organised education beyond school age</h3><p>Literacy, continuing education, skills, citizenship.</p></div>
+      <div class="card card--lamp rv rv-d1"><div class="label">Dates</div><h3>1978 · 1988 · 1989 · 2009</h3><p>NAEP, NLM, Ernakulam, Saakshar Bharat.</p></div>
+      <div class="card card--brown rv rv-d2"><div class="label">Newest</div><h3>ULLAS, 2022</h3><p>Lifelong learning for all.</p></div>
+      <div class="card card--teal rv rv-d3"><div class="label">Word</div><h3>Andragogy</h3><p>Teaching adults, not children.</p></div>
+      <div class="card card--indigo rv rv-d4"><div class="label">Three parts</div><h3>Literacy · Functionality · Awareness</h3><p>The NAEP formula, still used.</p></div>
+      <div class="card card--lamp rv rv-d4"><div class="label">Structure</div><h3>Def → 5 points → Example → Conclusion</h3><p>Definition, headed points, one concrete example, one-line close.</p></div>
+    </div>
+
+    <div class="tl rv" style="margin-top:26px">
+      <div class="tl__item"><span class="tl__when">1938–1949</span><h3>The idea</h3><p>Adult Education Committee 1938; Indian Adult Education Association 1939; Radhakrishnan Commission includes it.</p></div>
+      <div class="tl__item"><span class="tl__when">1978–1989</span><h3>The campaigns</h3><p>NAEP 1978; NLM 1988; Ernakulam 1989 — the Total Literacy Campaign model.</p></div>
+      <div class="tl__item"><span class="tl__when">2009–2020</span><h3>Targeted literacy</h3><p>Saakshar Bharat 2009; Padhna Likhna Abhiyan 2020.</p></div>
+      <div class="tl__item"><span class="tl__when">2022 onwards</span><h3>Lifelong learning</h3><p>ULLAS, and adult education inside NEP 2020's lifelong learning framework.</p></div>
+    </div>
+  </section>
+
+  <section id="quiz">
+    <div class="section-head rv">
+      <div class="story__head">Self-test</div>
+      <h2>Ten questions, ten answers</h2>
+      <p>Answer first, then tap to check. Eight or more and the chapter is yours.</p>
+    </div>
+    <div class="quiz rv">
+      <details><summary>Define adult education.</summary><div class="ans">Organised and purposeful education for people beyond school age — literacy, continuing education, vocational skill and citizenship education — so that learning continues throughout life.</div></details>
+      <details><summary>What is andragogy, and how does it differ from pedagogy?</summary><div class="ans">Andragogy is the art and science of teaching adults, while pedagogy is the teaching of children. Adults are self-directed, bring experience, learn best around problems and need immediate relevance; children need more structure and direction.</div></details>
+      <details><summary>Name the three components of the NAEP, 1978.</summary><div class="ans">Literacy, functionality and awareness — the formula that later programmes still follow.</div></details>
+      <details><summary>When was the National Literacy Mission launched?</summary><div class="ans">In 1988, with a target of making about 80 million adults literate.</div></details>
+      <details><summary>Which district became the first fully literate district in India, and how?</summary><div class="ans">Ernakulam in Kerala, in 1989, through a Total Literacy Campaign — a mass, volunteer-driven, time-bound campaign with cultural programmes and a house-to-house survey.</div></details>
+      <details><summary>What was new in Saakshar Bharat?</summary><div class="ans">Launched in 2009, it shifted the focus to women, Scheduled Castes, Scheduled Tribes and minorities in the 15-plus age group, rather than adults in general.</div></details>
+      <details><summary>What is ULLAS?</summary><div class="ans">A 2022 programme for lifelong learning for all, using a digital app and volunteer teachers to reach adults who missed schooling.</div></details>
+      <details><summary>Why do adults drop out of literacy classes?</summary><div class="ans">Because of work and harvest seasons, domestic responsibilities, distance and timing of classes, irrelevant primers, and the absence of follow-up — and because unpaid volunteers often stop teaching mid-course.</div></details>
+      <details><summary>What is meant by relapse into illiteracy?</summary><div class="ans">Losing the reading and writing skill after the course ends because it is never practised — which is why post-literacy and continuing education programmes are necessary.</div></details>
+      <details><summary>Give two achievements and two limitations of adult education in India.</summary><div class="ans">Achievements: literacy rose from 18.33 per cent in 1951 to 74.04 per cent in 2011, and mass campaigns showed that literacy can be created quickly at low cost. Limitations: relapse into illiteracy is common for want of continuing education, and a very large number of adults still remain non-literate.</div></details>
+    </div>
+  </section>
+
+  <footer>
+    <p><strong>Class 12 Pedagogy · Chapter 16 — Adult Education.</strong> Animated study notes.</p>
+    <p>Companion to the solved question bank for this chapter. Every fact here also appears, with Hindi translation, in the question bank PDF.</p>
+  </footer>
+</div>
+
+<script>
+const prog = document.getElementById('prog');
+addEventListener('scroll', () => {
+  const h = document.documentElement;
+  prog.style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%';
+}, {passive:true});
+
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  });
+}, {threshold: 0.12, rootMargin: '0px 0px -8% 0px'});
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+</script>
+</body>
+</html>

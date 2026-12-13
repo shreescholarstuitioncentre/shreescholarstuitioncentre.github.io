@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>अध्याय 17 — जनसंख्या शिक्षा · एनिमेटेड नोट्स</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:ital@0;1&family=Mukta:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --font-display:'Tiro Devanagari Hindi',Georgia,serif;
+  --font-body:'Mukta','Noto Sans Devanagari',system-ui,sans-serif;
+  --font-mono:'IBM Plex Mono','SF Mono',monospace;
+
+  --bg:#f6f4f7;
+  --surface:#fffdfe;
+  --surface-2:#efeaf2;
+  --ink:#241f2e;
+  --ink-soft:#544d63;
+  --ink-dim:#8d8798;
+  --line:rgba(36,31,46,.13);
+  --line-strong:rgba(36,31,46,.24);
+
+  --violet:#5a4a8a;
+  --violet-soft:rgba(90,74,138,.10);
+  --burnt:#c26a2e;
+  --burnt-soft:rgba(194,106,46,.12);
+  --teal:#2e6b63;
+  --teal-soft:rgba(46,107,99,.10);
+  --olive:#8a7a1a;
+  --olive-soft:rgba(138,122,26,.12);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#131119;--surface:#1a1722;--surface-2:#211d2a;
+    --ink:#ece8f2;--ink-soft:#b5aec2;--ink-dim:#847d92;
+    --line:rgba(236,232,242,.12);--line-strong:rgba(236,232,242,.22);
+    --violet:#b3a4e0;--violet-soft:rgba(179,164,224,.14);
+    --burnt:#e8a97a;--burnt-soft:rgba(232,169,122,.14);
+    --teal:#8ec8bd;--teal-soft:rgba(142,200,189,.14);
+    --olive:#d4c46a;--olive-soft:rgba(212,196,106,.14);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--font-body);background:var(--bg);color:var(--ink);font-size:17px;line-height:1.85;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background-image:radial-gradient(circle at 50% -12%, var(--violet-soft), transparent 58%)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px;position:relative;z-index:1}
+
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--violet),var(--burnt));z-index:60;transition:width .1s linear}
+
+.chips{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%, transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);margin-bottom:6px}
+.chips__in{display:flex;gap:8px;overflow-x:auto;padding:10px 22px;max-width:1080px;margin:0 auto;scrollbar-width:none}
+.chips__in::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;font-family:var(--font-body);font-weight:500;font-size:13px;color:var(--ink-soft);text-decoration:none;border:1px solid var(--line-strong);border-radius:999px;padding:5px 14px;transition:.2s;white-space:nowrap}
+.chip:hover{color:var(--violet);border-color:var(--violet);background:var(--violet-soft)}
+
+.hero{padding:56px 0 8px}
+.kicker{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--violet);margin-bottom:16px}
+h1{font-family:var(--font-display);font-weight:400;font-size:clamp(34px,5.6vw,56px);line-height:1.26;margin:0 0 18px}
+h1 em{font-style:italic;color:var(--violet)}
+.lede{font-size:clamp(17px,1.6vw,19.5px);color:var(--ink-soft);max-width:62ch;margin:0 0 8px}
+.hero__meta{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 4px}
+.pill{font-family:var(--font-body);font-size:12.5px;font-weight:500;border-radius:6px;padding:4px 11px;background:var(--teal-soft);color:var(--teal)}
+
+.scene{margin:26px 0 8px;border:1px solid var(--line-strong);border-radius:16px;overflow:hidden;background:linear-gradient(180deg,#f3eef6 0%,#efeef2 55%,#e9ecef 100%);position:relative;box-shadow:0 18px 40px -28px rgba(36,31,46,.5)}
+@media (prefers-color-scheme: dark){.scene{background:linear-gradient(180deg,#1c1828 0%,#1d1a26 55%,#1f1d24 100%)}}
+.scene svg{display:block;width:100%;height:auto}
+.scene__cap{position:absolute;left:16px;bottom:12px;font-family:var(--font-body);font-size:12px;color:var(--ink-dim);background:color-mix(in srgb,var(--bg) 70%,transparent);padding:3px 10px;border-radius:5px}
+
+.story{padding:46px 0 10px}
+.story__head{font-family:var(--font-body);font-weight:600;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--burnt);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.story__head::before{content:'';width:8px;height:8px;border-radius:50%;background:currentColor}
+h2{font-family:var(--font-display);font-weight:400;font-size:clamp(25px,3.4vw,36px);line-height:1.3;margin:0 0 10px}
+h3{font-family:var(--font-display);font-weight:400;font-size:21px;margin:0 0 4px;line-height:1.42}
+
+.scene-card{display:grid;grid-template-columns:64px 1fr;gap:18px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:14px 0;position:relative;box-shadow:0 1px 2px rgba(36,31,46,.05)}
+.scene-card__num{font-family:var(--font-mono);font-size:12px;font-weight:600;color:var(--violet);border:1px solid var(--line-strong);border-radius:10px;height:52px;display:flex;align-items:center;justify-content:center;background:var(--violet-soft)}
+.scene-card p{margin:6px 0 0;color:var(--ink-soft);font-size:16px}
+.scene-card p:first-of-type{margin-top:0}
+.scene-card .term{color:var(--violet);font-weight:600}
+@media (max-width:640px){.scene-card{grid-template-columns:1fr;gap:10px}.scene-card__num{width:52px}}
+
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(258px,1fr))}
+.grid>*{min-width:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px;transition:transform .25s ease,box-shadow .25s ease}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 26px -18px rgba(36,31,46,.5)}
+.card--violet{border-left:3px solid var(--violet)}
+.card--burnt{border-left:3px solid var(--burnt)}
+.card--teal{border-left:3px solid var(--teal)}
+.card--olive{border-left:3px solid var(--olive)}
+.label{font-family:var(--font-body);font-weight:600;font-size:11.5px;letter-spacing:.1em;color:var(--ink-dim);display:flex;align-items:center;gap:7px;margin-bottom:6px}
+.label::before{content:'';width:7px;height:7px;border-radius:50%;background:currentColor}
+.card--violet .label{color:var(--violet)}
+.card--burnt .label{color:var(--burnt)}
+.card--teal .label{color:var(--teal)}
+.card--olive .label{color:var(--olive)}
+.card ul{margin:8px 0 0;padding-left:1.2em}
+.card li{margin:4px 0;color:var(--ink-soft);font-size:15.5px}
+.card li::marker{color:var(--ink-dim)}
+
+section{padding:44px 0}
+.section-head{margin-bottom:22px}
+.section-head p{color:var(--ink-soft);max-width:62ch;margin:8px 0 0}
+
+.table-wrap{border:1px solid var(--line-strong);border-radius:14px;overflow:hidden;background:var(--surface)}
+.table-scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+thead{position:sticky;top:0;z-index:2}
+th{background:var(--surface-2);font-family:var(--font-body);font-weight:600;font-size:12px;color:var(--ink-dim);text-align:left;padding:12px 16px;border-bottom:2px solid var(--line-strong);white-space:nowrap}
+td{padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink-soft)}
+tbody tr:nth-child(even){background:var(--violet-soft)}
+tbody tr:hover{background:var(--burnt-soft)}
+tbody tr:last-child td{border-bottom:none}
+td strong{color:var(--ink);font-weight:600}
+
+.tl{position:relative;padding-left:26px;margin-top:8px}
+.tl::before{content:'';position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:linear-gradient(180deg,var(--violet),var(--burnt),var(--teal))}
+.tl__item{position:relative;padding:0 0 20px 8px}
+.tl__item::before{content:'';position:absolute;left:-24px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2.5px solid var(--violet)}
+.tl__item:nth-child(2)::before{border-color:var(--burnt)}
+.tl__item:nth-child(3)::before{border-color:var(--teal)}
+.tl__item:nth-child(4)::before{border-color:var(--olive)}
+.tl__when{font-family:var(--font-body);font-weight:600;font-size:12px;color:var(--ink-dim);display:block;margin-bottom:2px}
+
+.pullquote{margin:34px 0;padding:6px 0 6px 22px;border-left:3px solid var(--violet)}
+.pullquote p{font-family:var(--font-display);font-size:clamp(18px,2vw,22px);line-height:1.7;margin:0;color:var(--ink)}
+.pullquote cite{display:block;margin-top:8px;font-family:var(--font-body);font-size:13px;color:var(--ink-dim);font-style:normal}
+
+.callout{padding:16px 20px;border-radius:12px;border-left:4px solid var(--burnt);background:var(--burnt-soft);margin:22px 0}
+.callout__t{font-weight:700;color:var(--burnt);margin-bottom:6px;font-size:13px;letter-spacing:.06em}
+.callout p{margin:0;color:var(--ink-soft);font-size:15.5px}
+
+.quiz{background:var(--surface);border:1px solid var(--line-strong);border-radius:14px;overflow:hidden}
+.quiz details{border-bottom:1px solid var(--line)}
+.quiz details:last-child{border-bottom:none}
+.quiz summary{cursor:pointer;list-style:none;padding:14px 20px;display:flex;gap:12px;align-items:flex-start;font-weight:500;transition:background .15s;font-size:16px}
+.quiz summary::-webkit-details-marker{display:none}
+.quiz summary:hover{background:var(--surface-2)}
+.quiz summary::before{content:'?';font-family:var(--font-mono);font-size:12px;color:var(--violet);border:1px solid var(--violet);border-radius:50%;width:22px;height:22px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;margin-top:4px}
+.quiz details[open] summary::before{content:'✓';background:var(--violet);color:#fff;border-color:var(--violet)}
+.quiz .ans{padding:0 20px 16px 54px;color:var(--ink-soft);font-size:15.5px}
+
+footer{padding:50px 0 70px;border-top:1px solid var(--line);margin-top:30px;color:var(--ink-dim);font-size:14.5px}
+footer p{margin:6px 0}
+
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.2,.7,.3,1),transform .7s cubic-bezier(.2,.7,.3,1)}
+.rv.in{opacity:1;transform:none}
+.rv-d1{transition-delay:.07s}.rv-d2{transition-delay:.14s}.rv-d3{transition-delay:.21s}.rv-d4{transition-delay:.28s}
+
+@keyframes rise{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+@keyframes grow{from{transform:scaleY(.05);opacity:0}to{transform:scaleY(1);opacity:1}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+@keyframes fly{0%{transform:translate(0,0)}50%{transform:translate(14px,-7px)}100%{transform:translate(0,0)}}
+.sun{transform-origin:center;animation:rise 1.6s cubic-bezier(.2,.7,.3,1) both}
+.bar{transform-origin:bottom center;animation:grow .9s cubic-bezier(.2,.7,.3,1) both}
+.bar2{transform-origin:bottom center;animation:grow .9s .25s cubic-bezier(.2,.7,.3,1) both}
+.bar3{transform-origin:bottom center;animation:grow .9s .5s cubic-bezier(.2,.7,.3,1) both}
+.person{animation:bob 3s ease-in-out infinite}
+.person2{animation:bob 3s ease-in-out infinite .5s}
+.person3{animation:bob 3s ease-in-out infinite 1s}
+.bird{animation:fly 7s ease-in-out infinite}
+.bldg{animation:rise 1.2s .25s cubic-bezier(.2,.7,.3,1) both}
+.ground{animation:rise 1.4s .1s cubic-bezier(.2,.7,.3,1) both}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .rv{opacity:1;transform:none}
+}
+@media (max-width:768px){section{padding:32px 0}.hero{padding:34px 0 4px}body{font-size:16.5px}}
+</style>
+</head>
+<body>
+<div class="progress" id="prog"></div>
+
+<nav class="chips">
+  <div class="chips__in">
+    <a class="chip" href="#story">कहानी</a>
+    <a class="chip" href="#meaning">अर्थ</a>
+    <a class="chip" href="#indicators">संकेतक</a>
+    <a class="chip" href="#causes">कारण</a>
+    <a class="chip" href="#policy">नीति</a>
+    <a class="chip" href="#dividend">लाभांश</a>
+    <a class="chip" href="#exam">परीक्षा किट</a>
+    <a class="chip" href="#quiz">स्व-परीक्षण</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <header class="hero">
+    <div class="kicker">कक्षा 12 शिक्षाशास्त्र · अध्याय 17</div>
+    <h1>जनसंख्या शिक्षा<br><em>— एक घर, तीन पीढ़ियाँ</em></h1>
+    <p class="lede">दादी ने आठ बालक जने और तीन को मिट्टी दी। माँ ने चार जने और एक भी नहीं खोया। बेटी के दो हैं और वह अभी सोच रही है। भारत की पूरी जनसंख्या-कथा उसी एक घर के भीतर है।</p>
+    <div class="hero__meta">
+      <span class="pill">1952</span>
+      <span class="pill">टीएफआर 2.0</span>
+      <span class="pill">राष्ट्रीय जनसंख्या नीति 2000</span>
+    </div>
+
+    <div class="scene">
+      <svg viewBox="0 0 900 320" role="img" aria-label="गाँव का घर, तीन पीढ़ियों के आंकड़े और जनसंख्या का बढ़ता स्तम्भ-चित्र">
+        <defs>
+          <linearGradient id="sky17" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#f4eff7"/><stop offset="100%" stop-color="#f1f2ef"/>
+          </linearGradient>
+          <linearGradient id="hillS" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#d8d3e0"/><stop offset="100%" stop-color="#c6c1d0"/>
+          </linearGradient>
+          <linearGradient id="hillT" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#b8b2c6"/><stop offset="100%" stop-color="#a49eb4"/>
+          </linearGradient>
+          <radialGradient id="sunG17" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#f6dcc0"/><stop offset="70%" stop-color="#eec9a4"/><stop offset="100%" stop-color="#e6bc90" stop-opacity=".3"/>
+          </radialGradient>
+        </defs>
+
+        <rect width="900" height="320" fill="url(#sky17)"/>
+        <circle class="sun" cx="140" cy="66" r="30" fill="url(#sunG17)"/>
+
+        <g class="bird" opacity=".4">
+          <path d="M760 58 q9 -7 18 0" fill="none" stroke="#8a82a0" stroke-width="2" stroke-linecap="round"/>
+          <path d="M788 50 q8 -6 16 0" fill="none" stroke="#8a82a0" stroke-width="2" stroke-linecap="round"/>
+        </g>
+
+        <path class="ground" d="M0 238 Q230 210 460 230 T900 222 L900 320 L0 320 Z" fill="url(#hillS)"/>
+        <path class="ground" d="M0 264 Q270 238 530 256 T900 250 L900 320 L0 320 Z" fill="url(#hillT)"/>
+
+        <g class="bldg" opacity=".9">
+          <rect class="bar" x="600" y="180" width="26" height="52" fill="#5a4a8a" opacity=".75"/>
+          <rect class="bar2" x="640" y="152" width="26" height="80" fill="#c26a2e" opacity=".75"/>
+          <rect class="bar3" x="680" y="112" width="26" height="120" fill="#2e6b63" opacity=".75"/>
+          <path d="M594 232 h120" stroke="#6b6480" stroke-width="1.6"/>
+        </g>
+
+        <g class="bldg" style="animation-delay:.35s">
+          <rect x="180" y="196" width="150" height="56" fill="#f7efe4"/>
+          <path d="M180 196 L255 162 L330 196 Z" fill="#c26a2e"/>
+          <rect x="238" y="214" width="34" height="38" fill="#7b5230"/>
+          <rect x="196" y="208" width="24" height="17" fill="#cfe0d4"/>
+          <rect x="292" y="208" width="24" height="17" fill="#cfe0d4"/>
+        </g>
+
+        <g opacity=".9">
+          <rect x="392" y="206" width="7" height="46" fill="#6f5c3e"/>
+          <circle cx="396" cy="194" r="27" fill="#7e9a6c"/>
+          <circle cx="374" cy="208" r="17" fill="#8aa877"/>
+          <circle cx="418" cy="208" r="17" fill="#5f7a50"/>
+        </g>
+
+        <g class="person" style="transform-origin:120px 288px">
+          <circle cx="120" cy="256" r="7" fill="#8a6a4a"/>
+          <path d="M120 264 L120 282 L112 300 M120 282 L128 300" stroke="#8a6a4a" stroke-width="3.6" stroke-linecap="round" fill="none"/>
+        </g>
+        <g class="person2" style="transform-origin:74px 290px">
+          <circle cx="74" cy="262" r="6" fill="#8a6a4a"/>
+          <path d="M74 268 L74 284 L67 302 M74 284 L81 302" stroke="#8a6a4a" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+        </g>
+        <g class="person3" style="transform-origin:468px 292px">
+          <circle cx="468" cy="268" r="5.4" fill="#8a6a4a"/>
+          <path d="M468 274 L468 288 L463 302 M468 288 L473 302" stroke="#8a6a4a" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+        </g>
+        <g class="person" style="transform-origin:498px 292px">
+          <circle cx="498" cy="272" r="4.6" fill="#8a6a4a"/>
+          <path d="M498 277 L498 288 L494 302 M498 288 L502 302" stroke="#8a6a4a" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+        </g>
+      </svg>
+      <span class="scene__cap">8 → 4 → 2 — एक घर, तीन जनगणनाएँ</span>
+    </div>
+  </header>
+
+  <section id="story">
+    <div class="section-head rv">
+      <div class="story__head">कहानी</div>
+      <h2>एक परिवार के छह दृश्य</h2>
+      <p>इस अध्याय का प्रत्येक संकेतक इसी घर के बारे में एक संख्या है।</p>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">01</div>
+      <div>
+        <h3>1951: आठ जने, तीन दफ़नाए</h3>
+        <p>दादी आठ बालक जनती हैं। तीन पाँच वर्ष की आयु से पहले मर जाते हैं — बुखार से, दस्त से, ऐसे प्रसव से जहाँ तीस किलोमीटर के भीतर कोई डॉक्टर नहीं। पाँच बचते हैं। उनके लिए <span class="term">शिशु मृत्यु दर</span> कोई आँकड़ा नहीं; तीन नाम हैं।</p>
+        <p><strong>क्यों महत्वपूर्ण:</strong> 1951 में मृत्यु दर ऊँची थी, इसलिए बड़ा परिवार तर्कसंगत था — अधिक जनो, क्योंकि कुछ के मरने की अपेक्षा थी।</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">02</div>
+      <div>
+        <h3>1981: चार जने, चार बचे</h3>
+        <p>माँ चार बालक जनती है। चारों जीवित रहते हैं, क्योंकि अब प्राथमिक स्वास्थ्य केन्द्र, टीका, ओआरएस और दाई है। पर वह अब भी चार रखती है, क्योंकि उसकी माँ के आठ थे और बड़ा परिवार अब भी बुढ़ापे का बीमा है।</p>
+        <p><strong>क्यों महत्वपूर्ण:</strong> <span class="term">जनसंख्या विस्फोट</span> की ठीक यही क्रिया है — मृत्यु पहले गिरी, जन्म बाद में।</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">03</div>
+      <div>
+        <h3>संख्याएँ क्यों फटीं</h3>
+        <p>1951 से 1981 के बीच मृत्यु दर तेज़ी से गिरी जबकि जन्म दर ऊँची रही। दोनों रेखाओं के बीच का अन्तर ही विस्फोट है। यह इसलिए नहीं हुआ कि लोगों ने अधिक बालक जने — यह इसलिए हुआ कि अधिक बालक जीवित रहे।</p>
+        <p><strong>क्यों महत्वपूर्ण:</strong> मानक परीक्षा-उत्तर, और वही जिसे अधिकांश विद्यार्थी उलटा लिखते हैं।</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">04</div>
+      <div>
+        <h3>2000: नीति लक्ष्य तय करती है</h3>
+        <p>राष्ट्रीय जनसंख्या नीति 2000 मापनीय लक्ष्य तय करती है — शिशु मृत्यु दर 30 से नीचे, मातृ मृत्यु दर 100 से नीचे, सार्वभौम टीकाकरण, 80 प्रतिशत संस्थागत प्रसव, गर्भनिरोधक तक सार्वभौम पहुँच, तथा चौदह वर्ष तक निःशुल्क एवं अनिवार्य शिक्षा।</p>
+        <p><strong>क्यों महत्वपूर्ण:</strong> यह जनसंख्या को संख्या की समस्या नहीं, <span class="term">स्वास्थ्य एवं शिक्षा</span> की समस्या मानती है — यही मोड़ अन्तर लाया।</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">05</div>
+      <div>
+        <h3>2023: दो, और अभी सोच रही है</h3>
+        <p>बेटी स्नातक है, छब्बीस वर्ष की आयु में विवाह, काम करती है। उसके दो बालक हैं और वह कहती है — बस इतना ही। भारत की <span class="term">कुल प्रजनन दर</span> लगभग 2.0 पर आ गई है — प्रतिस्थापन स्तर 2.1 से नीचे।</p>
+        <p><strong>क्यों महत्वपूर्ण:</strong> उसकी शिक्षा, विवाह की आयु और सवैतनिक काम ने वह किया जो पचास वर्ष के अभियान नहीं कर सके।</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">06</div>
+      <div>
+        <h3>वह खिड़की जो बन्द हो रही है</h3>
+        <p>कुछ दशकों तक भारत में कामकाजी आयु के लोग आश्रितों से अधिक हैं। यही <span class="term">जनसांख्यिकीय लाभांश</span> है — पर लाभांश तभी है जब वे लोग शिक्षित, कुशल और नियोजित हों। अन्यथा वह केवल एक बड़ी भीड़ है।</p>
+        <p><strong>क्यों महत्वपूर्ण:</strong> यहीं जनसंख्या शिक्षा पूरे पाठ्यक्रम से मिलती है।</p>
+      </div>
+    </div>
+
+    <div class="pullquote rv">
+      <p>“जनसंख्या संख्या की समस्या नहीं। वह स्वास्थ्य की, शिक्षा की और स्त्री के चुनाव की समस्या है — और उसी क्रम में हल होती है।”</p>
+      <cite>भारत के प्रजनन-संक्रमण का पाठ</cite>
+    </div>
+  </section>
+
+  <section id="meaning">
+    <div class="section-head rv">
+      <div class="story__head">अवधारणा 1</div>
+      <h2>अर्थ एवं उद्देश्य</h2>
+      <p>जनसंख्या शिक्षा जनसंख्या नियन्त्रण नहीं — यही अन्तर परीक्षक सबसे पहले देखता है।</p>
+    </div>
+    <div class="grid">
+      <div class="card card--violet rv">
+        <div class="label">परिभाषा</div>
+        <h3>यह क्या है</h3>
+        <p>परिवार, समुदाय, राष्ट्र एवं विश्व की जनसंख्या स्थिति की शिक्षा, जिसका लक्ष्य परिवार-आकार, स्वास्थ्य तथा संसाधनों के प्रति विवेकपूर्ण एवं उत्तरदायी दृष्टिकोण और व्यवहार विकसित करना है।</p>
+      </div>
+      <div class="card card--burnt rv rv-d1">
+        <div class="label">उद्देश्य</div>
+        <h3>छह लक्ष्य</h3>
+        <ul>
+          <li>जनसंख्या गतिकी का ज्ञान</li>
+          <li>छोटा परिवार — अपने चुनाव से</li>
+          <li>स्वास्थ्य, पोषण एवं प्रजनन स्वास्थ्य</li>
+          <li>विवाह में विलम्ब एवं अन्तराल</li>
+          <li>लैंगिक समता</li>
+          <li>जनसंख्या, संसाधन एवं पर्यावरण</li>
+        </ul>
+      </div>
+      <div class="card card--teal rv rv-d2">
+        <div class="label">यह नहीं है</div>
+        <h3>क्या नहीं</h3>
+        <ul>
+          <li>बलपूर्वक नसबन्दी अभियान नहीं</li>
+          <li>केवल यौन शिक्षा नहीं</li>
+          <li>केवल निर्धनों के लिए नहीं</li>
+          <li>एकबारगी अभियान नहीं</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout rv">
+      <div class="callout__t">अच्छे उत्तर को अलग करने वाला वाक्य</div>
+      <p>"जनसंख्या शिक्षा <strong>जनसंख्या के बारे में शिक्षा</strong> है, <strong>जनसंख्या पर नियन्त्रण</strong> नहीं: उसकी विधि ज्ञान और चुनाव है, लक्ष्य और दबाव नहीं।"</p>
+    </div>
+  </section>
+
+  <section id="indicators">
+    <div class="section-head rv">
+      <div class="story__head">अवधारणा 2</div>
+      <h2>छह संकेतक</h2>
+      <p>इन छह को याद रखिए; लगभग हर प्रश्न में कम से कम दो आते हैं।</p>
+    </div>
+    <div class="table-wrap rv">
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>संकेतक</th><th>अर्थ</th><th>क्यों महत्वपूर्ण</th></tr></thead>
+          <tbody>
+            <tr><td><strong>सीबीआर</strong></td><td>प्रति 1,000 व्यक्तियों पर वार्षिक जन्म</td><td>दिखाता है जन्म कितनी तेज़ी से जनसंख्या बढ़ा रहे हैं</td></tr>
+            <tr><td><strong>सीडीआर</strong></td><td>प्रति 1,000 व्यक्तियों पर वार्षिक मृत्यु</td><td>पहले गिरी — विस्फोट का कारण</td></tr>
+            <tr><td><strong>टीएफआर</strong></td><td>प्रति स्त्री औसत बालक</td><td>प्रतिस्थापन स्तर 2.1; भारत अब लगभग 2.0</td></tr>
+            <tr><td><strong>आईएमआर</strong></td><td>प्रति 1,000 जीवित जन्मों पर एक वर्ष से कम आयु की मृत्यु</td><td>स्वास्थ्य व्यवस्था का सर्वोत्तम एकल मापक</td></tr>
+            <tr><td><strong>एमएमआर</strong></td><td>प्रति 1,00,000 जीवित जन्मों पर मातृ मृत्यु</td><td>प्रसव-देखभाल तथा स्त्री की स्थिति दर्शाता है</td></tr>
+            <tr><td><strong>लिंगानुपात</strong></td><td>प्रति 1,000 पुरुषों पर स्त्रियाँ</td><td>2011 में 943 — सामाजिक पूर्वाग्रह का मापक</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="callout rv">
+      <div class="callout__t">मुख्य सम्बन्ध</div>
+      <p><strong>वृद्धि दर = जन्म दर − मृत्यु दर</strong> (प्रवासन को छोड़कर)। जब मृत्यु गिरती है और जन्म ऊँचे रहते हैं, अन्तर बढ़ता है — और भारत में 1951 से 1981 के बीच ठीक यही हुआ।</p>
+    </div>
+  </section>
+
+  <section id="causes">
+    <div class="section-head rv">
+      <div class="story__head">अवधारणा 3</div>
+      <h2>कारण एवं परिणाम</h2>
+      <p>चार कारण, पाँच परिणाम — फिर वे उपाय जो वास्तव में काम आए।</p>
+    </div>
+    <div class="grid">
+      <div class="card card--burnt rv"><div class="label">कारण 1</div><h3>मृत्यु दर का गिरना</h3><p>टीके, प्रतिजैविक, स्वच्छ जल, खाद्य सुरक्षा और मातृ-देखभाल — वही सफलता जिसने समस्या बनाई।</p></div>
+      <div class="card card--violet rv rv-d1"><div class="label">कारण 2</div><h3>बाल-विवाह</h3><p>सोलह वर्ष में विवाहित बालिका का प्रजनन-काल लम्बा और शिक्षा कम — दोनों प्रजननता बढ़ाते हैं।</p></div>
+      <div class="card card--teal rv rv-d2"><div class="label">कारण 3</div><h3>निरक्षरता, विशेषतः स्त्री</h3><p>स्त्री शिक्षा छोटे परिवार का सबसे प्रबल एकल पूर्वसूचक है।</p></div>
+      <div class="card card--olive rv rv-d3"><div class="label">कारण 4</div><h3>पुत्र-पक्षपात एवं असुरक्षा</h3><p>परिवार पुत्र होने तक जारी रखते हैं, और जहाँ पेंशन नहीं पहुँचती वहाँ बालक बुढ़ापे का बीमा हैं।</p></div>
+    </div>
+    <div class="table-wrap rv" style="margin-top:16px">
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>परिणाम</th><th>कैसे दिखता है</th></tr></thead>
+          <tbody>
+            <tr><td><strong>संसाधनों पर दबाव</strong></td><td>प्रति व्यक्ति भूमि, जल, वन एवं ऊर्जा घटती है</td></tr>
+            <tr><td><strong>बेरोजगारी</strong></td><td>संगठित क्षेत्र में नौकरियों से अधिक श्रमिक</td></tr>
+            <tr><td><strong>सेवाओं पर भार</strong></td><td>भरी हुई कक्षाएँ, अस्पताल और परिवहन</td></tr>
+            <tr><td><strong>नगरीकरण एवं मलिन बस्तियाँ</strong></td><td>आवास से तेज़ गति से नगरों की ओर प्रवास</td></tr>
+            <tr><td><strong>पर्यावरणीय हानि</strong></td><td>संख्या के साथ प्रदूषण, वन-कटाव एवं कचरा बढ़ता है</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="policy">
+    <div class="section-head rv">
+      <div class="story__head">अवधारणा 4</div>
+      <h2>नीति — और वास्तव में क्या काम आया</h2>
+      <p>भारत विश्व का पहला देश था जिसने राष्ट्रीय परिवार नियोजन कार्यक्रम शुरू किया। इतिहास मायने रखता है।</p>
+    </div>
+    <div class="tl rv">
+      <div class="tl__item"><span class="tl__when">1952</span><h3>पहला कार्यक्रम</h3><p>भारत विश्व का प्रथम राष्ट्रीय परिवार नियोजन कार्यक्रम आरम्भ करता है — क्लिनिक-आधारित, स्वैच्छिक, सीमित पहुँच।</p></div>
+      <div class="tl__item"><span class="tl__when">1976–77</span><h3>गलत मोड़</h3><p>आपातकाल में बलपूर्वक नसबन्दी लक्ष्यों ने ऐसी प्रतिक्रिया उत्पन्न की जिसने एक पीढ़ी तक कार्यक्रम को हानि पहुँचाई — यही क्लासिक पाठ है कि दबाव विफल होता है।</p></div>
+      <div class="tl__item"><span class="tl__when">2000</span><h3>राष्ट्रीय जनसंख्या नीति 2000</h3><p>स्वास्थ्य एवं शिक्षा का दृष्टिकोण: आईएमआर 30 से नीचे, एमएमआर 100 से नीचे, सार्वभौम टीकाकरण, गर्भनिरोधक पहुँच, और चौदह वर्ष तक शिक्षा।</p></div>
+      <div class="tl__item"><span class="tl__when">2005–2023</span><h3>मौन सफलता</h3><p>एनआरएचएम, मिशन परिवार विकास, बालिका शिक्षा तथा विवाह की बढ़ती आयु ने टीएफआर को लगभग 2.0 पर ला दिया — प्रतिस्थापन से नीचे।</p></div>
+    </div>
+    <div class="callout rv">
+      <div class="callout__t">एक पंक्ति में क्या काम आया</div>
+      <p>लक्ष्य और शिविर नहीं, बल्कि <strong>बालिकाएँ विद्यालय में, स्त्रियाँ काम में, बालक जीवित, और गर्भनिरोधक अपने चुनाव से</strong> — केरल और तमिलनाडु ने यह दशकों पहले सिद्ध कर दिया था।</p>
+    </div>
+  </section>
+
+  <section id="dividend">
+    <div class="section-head rv">
+      <div class="story__head">अवधारणा 5</div>
+      <h2>जनसांख्यिकीय लाभांश — और ईमानदार मूल्यांकन</h2>
+      <p>अवसर, उसकी शर्तें, और बही-खाते के दोनों पक्ष।</p>
+    </div>
+    <div class="grid">
+      <div class="card card--teal rv">
+        <div class="label">खिड़की</div>
+        <h3>यह क्या है</h3>
+        <p>वह काल जब कामकाजी आयु की जनसंख्या बालकों एवं वृद्धों की तुलना में बड़ी होती है, इसलिए निर्भरता अनुपात कम और बचत एवं वृद्धि अधिक हो सकती है। भारत की खिड़की लगभग 2040 के दशक तक है।</p>
+      </div>
+      <div class="card card--violet rv rv-d1">
+        <div class="label">शर्त</div>
+        <h3>यह विफल क्यों हो सकता है</h3>
+        <ul>
+          <li>शिक्षा एवं कौशल चाहिए, केवल संख्या नहीं</li>
+          <li>नौकरियाँ चाहिए — अन्यथा यह बेरोजगारी है</li>
+          <li>स्त्रियाँ कार्यबल में चाहिए</li>
+          <li>स्वास्थ्य एवं पोषण चाहिए</li>
+        </ul>
+      </div>
+      <div class="card card--burnt rv rv-d2">
+        <div class="label">मूल्यांकन</div>
+        <h3>दोनों पक्ष</h3>
+        <ul>
+          <li><strong>प्राप्त:</strong> टीएफआर लगभग 2.0, आईएमआर एवं एमएमआर में तीव्र गिरावट, साक्षरता में वृद्धि</li>
+          <li><strong>शेष:</strong> राज्यों में बड़ा अन्तर, पुत्र-पक्षपात, गर्भनिरोधक की अ-पूर्ण आवश्यकता, दक्षिण में वृद्धावस्था</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout rv">
+      <div class="callout__t">सन्तुलित वाक्य</div>
+      <p>"भारत का प्रजनन-संक्रमण वास्तविक सफलता है — टीएफआर लगभग 2.0 पर आ गई है — पर वह शिक्षा, स्वास्थ्य और चुनाव से प्राप्त हुआ, और उसका लाभ तभी मिलेगा जब वही पीढ़ी शिक्षित, कुशल एवं नियोजित हो।"</p>
+    </div>
+  </section>
+
+  <section id="exam">
+    <div class="section-head rv">
+      <div class="story__head">परीक्षा किट</div>
+      <h2>परीक्षा-कक्ष में छह चीज़ें</h2>
+    </div>
+    <div class="grid">
+      <div class="card card--violet rv"><div class="label">परिभाषा</div><h3>जनसंख्या के बारे में शिक्षा</h3><p>जनसंख्या पर नियन्त्रण नहीं।</p></div>
+      <div class="card card--burnt rv rv-d1"><div class="label">तिथियाँ</div><h3>1952 · 1976 · 2000</h3><p>पहला कार्यक्रम, आपातकाल, जनसंख्या नीति।</p></div>
+      <div class="card card--teal rv rv-d2"><div class="label">संख्याएँ</div><h3>प्रतिस्थापन 2.1 · टीएफआर 2.0</h3><p>प्रतिस्थापन स्तर और आज का भारत।</p></div>
+      <div class="card card--olive rv rv-d3"><div class="label">सूत्र</div><h3>वृद्धि = जन्म − मृत्यु</h3><p>विस्फोट समझाने वाली एक पंक्ति।</p></div>
+      <div class="card card--violet rv rv-d4"><div class="label">संकेतक</div><h3>सीबीआर · सीडीआर · टीएफआर · आईएमआर · एमएमआर</h3><p>पाँच संक्षेप, एक तालिका।</p></div>
+      <div class="card card--burnt rv rv-d4"><div class="label">ढाँचा</div><h3>परिभाषा → 5 बिन्दु → उदाहरण → निष्कर्ष</h3><p>परिभाषा, शीर्षकित बिन्दु, एक ठोस उदाहरण, एक पंक्ति का निष्कर्ष।</p></div>
+    </div>
+
+    <div class="tl rv" style="margin-top:26px">
+      <div class="tl__item"><span class="tl__when">1951–1981</span><h3>विस्फोट</h3><p>मृत्यु दर तेज़ी से गिरी, जन्म दर ऊँची रही; जनसंख्या भारतीय इतिहास में सबसे तेज़ बढ़ी।</p></div>
+      <div class="tl__item"><span class="tl__when">1981–2001</span><h3>धीमी गति आरम्भ</h3><p>साक्षरता बढ़ी, परिवार नियोजन फैला, वृद्धि दर घटने लगी।</p></div>
+      <div class="tl__item"><span class="tl__when">2001–2015</span><h3>लाभांश की खिड़की</h3><p>कामकाजी आयु का हिस्सा शिखर पर; मिशन परिवार विकास तथा एनआरएचएम से पहुँच बढ़ी।</p></div>
+      <div class="tl__item"><span class="tl__when">2023 से</span><h3>प्रतिस्थापन से नीचे</h3><p>टीएफआर लगभग 2.0; नीति का प्रश्न वृद्धि से हटकर वृद्धावस्था और कौशल की ओर।</p></div>
+    </div>
+  </section>
+
+  <section id="quiz">
+    <div class="section-head rv">
+      <div class="story__head">स्व-परीक्षण</div>
+      <h2>दस प्रश्न, दस उत्तर</h2>
+      <p>पहले स्वयं उत्तर दें, फिर खोलकर जाँचें। आठ या अधिक — अध्याय आपका।</p>
+    </div>
+    <div class="quiz rv">
+      <details><summary>जनसंख्या शिक्षा को परिभाषित कीजिए।</summary><div class="ans">परिवार, समुदाय, राष्ट्र एवं विश्व की जनसंख्या स्थिति की शिक्षा, जिसका लक्ष्य परिवार-आकार, स्वास्थ्य तथा संसाधनों के प्रति विवेकपूर्ण एवं उत्तरदायी दृष्टिकोण और व्यवहार विकसित करना है।</div></details>
+      <details><summary>जनसंख्या शिक्षा और जनसंख्या नियन्त्रण में क्या अन्तर है?</summary><div class="ans">जनसंख्या शिक्षा ज्ञान और स्वैच्छिक चुनाव से काम करती है; जनसंख्या नियन्त्रण लक्ष्य, प्रोत्साहन और कभी-कभी दबाव से। शिक्षा का लक्ष्य सूचित निर्णय है, कोई संख्या प्राप्त करना नहीं।</div></details>
+      <details><summary>जनसंख्या वृद्धि का सूत्र दीजिए।</summary><div class="ans">वृद्धि दर = जन्म दर − मृत्यु दर, प्रवासन को छोड़कर।</div></details>
+      <details><summary>1951 से 1981 के बीच भारत की जनसंख्या इतनी तेज़ी से क्यों बढ़ी?</summary><div class="ans">क्योंकि टीकों, प्रतिजैविकों, स्वच्छ जल एवं खाद्य सुरक्षा से मृत्यु दर तेज़ी से गिरी जबकि जन्म दर ऊँची रही। विस्फोट अधिक बालक जनने से नहीं, अधिक बालक जीवित रहने से हुआ।</div></details>
+      <details><summary>टीएफआर क्या है और प्रतिस्थापन स्तर क्या है?</summary><div class="ans">टीएफआर वह औसत संख्या है जो एक स्त्री अपने जीवन में बालकों की होगी। प्रतिस्थापन स्तर लगभग 2.1 है; भारत की टीएफआर अब लगभग 2.0 है।</div></details>
+      <details><summary>भारत का पहला परिवार नियोजन कार्यक्रम कब आरम्भ हुआ?</summary><div class="ans">1952 में — विश्व का प्रथम राष्ट्रीय परिवार नियोजन कार्यक्रम।</div></details>
+      <details><summary>राष्ट्रीय जनसंख्या नीति 2000 के चार लक्ष्य बताइए।</summary><div class="ans">प्रति 1,000 जीवित जन्मों पर शिशु मृत्यु दर 30 से नीचे; प्रति 1,00,000 पर मातृ मृत्यु दर 100 से नीचे; सार्वभौम टीकाकरण एवं गर्भनिरोधक पहुँच; तथा चौदह वर्ष तक निःशुल्क एवं अनिवार्य शिक्षा।</div></details>
+      <details><summary>जनसांख्यिकीय लाभांश क्या है और उसकी शर्त क्या है?</summary><div class="ans">वह काल जब कामकाजी आयु की जनसंख्या आश्रितों की तुलना में बड़ी हो, जिससे बचत एवं वृद्धि बढ़ सकती है। शर्त यह है कि यह जनसंख्या शिक्षित, कुशल, स्वस्थ एवं नियोजित हो — अन्यथा लाभ नहीं मिलता।</div></details>
+      <details><summary>उच्च प्रजननता के चार कारण बताइए।</summary><div class="ans">बाल-विवाह, निरक्षरता — विशेषतः स्त्री निरक्षरता — पुत्र-पक्षपात, तथा सामाजिक सुरक्षा का अभाव जिससे बालक बुढ़ापे का बीमा बन जाते हैं। ऐतिहासिक रूप से ऊँची मृत्यु दर भी बड़े परिवार को प्रोत्साहित करती थी।</div></details>
+      <details><summary>आपातकालीन नसबन्दी अभियान ने क्या सिखाया?</summary><div class="ans">कि दबाव विफल होता है। 1976–77 के अभियान ने ऐसी जन-प्रतिक्रिया उत्पन्न की जिसने वर्षों तक परिवार नियोजन कार्यक्रम को हानि पहुँचाई — इसीलिए बाद की नीति स्वास्थ्य, शिक्षा और स्वैच्छिक चुनाव की ओर बढ़ी।</div></details>
+    </div>
+  </section>
+
+  <footer>
+    <p><strong>कक्षा 12 शिक्षाशास्त्र · अध्याय 17 — जनसंख्या शिक्षा।</strong> एनिमेटेड अध्ययन नोट्स।</p>
+    <p>इस अध्याय की हल की हुई प्रश्न-पुस्तिका का साथी दस्तावेज़। यहाँ का प्रत्येक तथ्य उस PDF में अंग्रेज़ी अनुवाद सहित भी उपलब्ध है।</p>
+  </footer>
+</div>
+
+<script>
+const prog = document.getElementById('prog');
+addEventListener('scroll', () => {
+  const h = document.documentElement;
+  prog.style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%';
+}, {passive:true});
+
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  });
+}, {threshold: 0.12, rootMargin: '0px 0px -8% 0px'});
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+</script>
+</body>
+</html>

@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 9 — Rabindranath Tagore · Animated Notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Outfit:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --font-display:'Source Serif 4',Georgia,serif;
+  --font-body:'Outfit',system-ui,sans-serif;
+  --font-mono:'IBM Plex Mono','SF Mono',monospace;
+
+  --bg:#f3f7f5;
+  --surface:#ffffff;
+  --surface-2:#e9f1ee;
+  --ink:#1c2a2c;
+  --ink-soft:#46595a;
+  --ink-dim:#82948f;
+  --line:rgba(28,42,44,.13);
+  --line-strong:rgba(28,42,44,.24);
+
+  --teal:#2b7a6b;
+  --teal-soft:rgba(43,122,107,.10);
+  --marigold:#c47f2a;
+  --marigold-soft:rgba(196,127,42,.12);
+  --plum:#7a4a6b;
+  --plum-soft:rgba(122,74,107,.10);
+  --sky:#2f5f8a;
+  --sky-soft:rgba(47,95,138,.10);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0e1614;--surface:#151f1d;--surface-2:#1b2624;
+    --ink:#e6efea;--ink-soft:#aabcb6;--ink-dim:#7d8f8a;
+    --line:rgba(230,239,234,.12);--line-strong:rgba(230,239,234,.22);
+    --teal:#7fc4b3;--teal-soft:rgba(127,196,179,.14);
+    --marigold:#e0aa5e;--marigold-soft:rgba(224,170,94,.14);
+    --plum:#c99bbd;--plum-soft:rgba(201,155,189,.14);
+    --sky:#8fb6dc;--sky-soft:rgba(143,182,220,.14);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--font-body);background:var(--bg);color:var(--ink);font-size:16.5px;line-height:1.74;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background-image:radial-gradient(circle at 50% -12%, var(--teal-soft), transparent 58%)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px;position:relative;z-index:1}
+
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--teal),var(--marigold));z-index:60;transition:width .1s linear}
+
+.chips{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%, transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);margin-bottom:6px}
+.chips__in{display:flex;gap:8px;overflow-x:auto;padding:10px 22px;max-width:1080px;margin:0 auto;scrollbar-width:none}
+.chips__in::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);text-decoration:none;border:1px solid var(--line-strong);border-radius:999px;padding:6px 13px;transition:.2s;white-space:nowrap}
+.chip:hover{color:var(--teal);border-color:var(--teal);background:var(--teal-soft)}
+
+.hero{padding:56px 0 8px}
+.kicker{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--teal);margin-bottom:16px}
+h1{font-family:var(--font-display);font-weight:600;font-size:clamp(34px,5.8vw,60px);line-height:1.08;letter-spacing:-.015em;margin:0 0 18px}
+h1 em{font-style:italic;font-weight:400;color:var(--teal)}
+.lede{font-size:clamp(17px,1.6vw,19.5px);color:var(--ink-soft);max-width:60ch;margin:0 0 8px}
+.hero__meta{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 4px}
+.pill{font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;border-radius:6px;padding:5px 10px;background:var(--marigold-soft);color:var(--marigold)}
+
+.scene{margin:26px 0 8px;border:1px solid var(--line-strong);border-radius:16px;overflow:hidden;background:linear-gradient(180deg,#eaf4f6 0%,#e3efe4 55%,#dcebdd 100%);position:relative;box-shadow:0 18px 40px -28px rgba(28,42,44,.5)}
+@media (prefers-color-scheme: dark){.scene{background:linear-gradient(180deg,#152428 0%,#172420 55%,#1b2822 100%)}}
+.scene svg{display:block;width:100%;height:auto}
+.scene__cap{position:absolute;left:16px;bottom:12px;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-dim);background:color-mix(in srgb,var(--bg) 70%,transparent);padding:4px 9px;border-radius:5px}
+
+.story{padding:46px 0 10px}
+.story__head{font-family:var(--font-mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--marigold);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.story__head::before{content:'';width:8px;height:8px;border-radius:50%;background:currentColor}
+h2{font-family:var(--font-display);font-weight:600;font-size:clamp(25px,3.4vw,36px);line-height:1.16;margin:0 0 12px}
+h3{font-family:var(--font-display);font-weight:600;font-size:20px;margin:0 0 6px;line-height:1.3}
+
+.scene-card{display:grid;grid-template-columns:64px 1fr;gap:18px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:14px 0;position:relative;box-shadow:0 1px 2px rgba(28,42,44,.05)}
+.scene-card__num{font-family:var(--font-mono);font-size:12px;font-weight:600;color:var(--teal);border:1px solid var(--line-strong);border-radius:10px;height:52px;display:flex;align-items:center;justify-content:center;background:var(--teal-soft)}
+.scene-card p{margin:6px 0 0;color:var(--ink-soft);font-size:15.5px}
+.scene-card p:first-of-type{margin-top:0}
+.scene-card .term{color:var(--teal);font-weight:600}
+@media (max-width:640px){.scene-card{grid-template-columns:1fr;gap:10px}.scene-card__num{width:52px}}
+
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(258px,1fr))}
+.grid>*{min-width:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px;transition:transform .25s ease,box-shadow .25s ease}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 26px -18px rgba(28,42,44,.5)}
+.card--teal{border-left:3px solid var(--teal)}
+.card--marigold{border-left:3px solid var(--marigold)}
+.card--plum{border-left:3px solid var(--plum)}
+.card--sky{border-left:3px solid var(--sky)}
+.label{font-family:var(--font-mono);font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-dim);display:flex;align-items:center;gap:7px;margin-bottom:8px}
+.label::before{content:'';width:7px;height:7px;border-radius:50%;background:currentColor}
+.card--teal .label{color:var(--teal)}
+.card--marigold .label{color:var(--marigold)}
+.card--plum .label{color:var(--plum)}
+.card--sky .label{color:var(--sky)}
+.card ul{margin:8px 0 0;padding-left:1.15em}
+.card li{margin:4px 0;color:var(--ink-soft);font-size:15px}
+.card li::marker{color:var(--ink-dim)}
+
+section{padding:44px 0}
+.section-head{margin-bottom:22px}
+.section-head p{color:var(--ink-soft);max-width:62ch;margin:8px 0 0}
+
+.table-wrap{border:1px solid var(--line-strong);border-radius:14px;overflow:hidden;background:var(--surface)}
+.table-scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+thead{position:sticky;top:0;z-index:2}
+th{background:var(--surface-2);font-family:var(--font-mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-dim);text-align:left;padding:12px 16px;border-bottom:2px solid var(--line-strong);white-space:nowrap}
+td{padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink-soft)}
+tbody tr:nth-child(even){background:var(--teal-soft)}
+tbody tr:hover{background:var(--marigold-soft)}
+tbody tr:last-child td{border-bottom:none}
+td strong{color:var(--ink);font-weight:600}
+
+.tl{position:relative;padding-left:26px;margin-top:8px}
+.tl::before{content:'';position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:linear-gradient(180deg,var(--teal),var(--marigold),var(--plum))}
+.tl__item{position:relative;padding:0 0 20px 8px}
+.tl__item::before{content:'';position:absolute;left:-24px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2.5px solid var(--teal)}
+.tl__item:nth-child(2)::before{border-color:var(--marigold)}
+.tl__item:nth-child(3)::before{border-color:var(--plum)}
+.tl__item:nth-child(4)::before{border-color:var(--sky)}
+.tl__when{font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-dim);display:block;margin-bottom:2px}
+
+.pullquote{margin:34px 0;padding:6px 0 6px 22px;border-left:3px solid var(--teal)}
+.pullquote p{font-family:var(--font-display);font-style:italic;font-size:clamp(19px,2.2vw,24px);line-height:1.44;margin:0;color:var(--ink)}
+.pullquote cite{display:block;margin-top:8px;font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-dim);font-style:normal}
+
+.callout{padding:16px 20px;border-radius:12px;border-left:4px solid var(--marigold);background:var(--marigold-soft);margin:22px 0}
+.callout__t{font-weight:700;color:var(--marigold);margin-bottom:6px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.callout p{margin:0;color:var(--ink-soft);font-size:15px}
+
+.quiz{background:var(--surface);border:1px solid var(--line-strong);border-radius:14px;overflow:hidden}
+.quiz details{border-bottom:1px solid var(--line)}
+.quiz details:last-child{border-bottom:none}
+.quiz summary{cursor:pointer;list-style:none;padding:14px 20px;display:flex;gap:12px;align-items:flex-start;font-weight:500;transition:background .15s}
+.quiz summary::-webkit-details-marker{display:none}
+.quiz summary:hover{background:var(--surface-2)}
+.quiz summary::before{content:'?';font-family:var(--font-mono);font-size:11px;color:var(--teal);border:1px solid var(--teal);border-radius:50%;width:20px;height:20px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.quiz details[open] summary::before{content:'✓';background:var(--teal);color:#fff;border-color:var(--teal)}
+.quiz .ans{padding:0 20px 16px 52px;color:var(--ink-soft);font-size:15px}
+
+footer{padding:50px 0 70px;border-top:1px solid var(--line);margin-top:30px;color:var(--ink-dim);font-size:14px}
+footer p{margin:6px 0}
+
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.2,.7,.3,1),transform .7s cubic-bezier(.2,.7,.3,1)}
+.rv.in{opacity:1;transform:none}
+.rv-d1{transition-delay:.07s}.rv-d2{transition-delay:.14s}.rv-d3{transition-delay:.21s}.rv-d4{transition-delay:.28s}
+
+@keyframes rise{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+@keyframes sway{0%,100%{transform:rotate(-1.2deg)}50%{transform:rotate(1.2deg)}}
+@keyframes drift{0%{transform:translate(0,0);opacity:0}12%{opacity:.8}100%{transform:translate(26px,74px);opacity:0}}
+@keyframes walk{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+@keyframes fly{0%{transform:translate(0,0)}50%{transform:translate(16px,-8px)}100%{transform:translate(0,0)}}
+@keyframes cloud{0%{transform:translateX(0)}100%{transform:translateX(40px)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.6px)}}
+.sun{transform-origin:center;animation:rise 1.6s cubic-bezier(.2,.7,.3,1) both}
+.tree{transform-origin:bottom center;animation:sway 9s ease-in-out infinite}
+.cloud{animation:cloud 22s ease-in-out infinite alternate}
+.leaf{animation:drift 9s linear infinite}
+.leaf2{animation:drift 11s linear infinite 1.5s}
+.bird{animation:fly 7s ease-in-out infinite}
+.walker{animation:walk 1.2s ease-in-out infinite}
+.child{animation:bob 3s ease-in-out infinite}
+.child2{animation:bob 3s ease-in-out infinite .6s}
+.child3{animation:bob 3s ease-in-out infinite 1.2s}
+.bldg{animation:rise 1.2s .25s cubic-bezier(.2,.7,.3,1) both}
+.ground{animation:rise 1.4s .1s cubic-bezier(.2,.7,.3,1) both}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .rv{opacity:1;transform:none}
+}
+@media (max-width:768px){section{padding:32px 0}.hero{padding:34px 0 4px}}
+</style>
+</head>
+<body>
+<div class="progress" id="prog"></div>
+
+<nav class="chips">
+  <div class="chips__in">
+    <a class="chip" href="#story">The Story</a>
+    <a class="chip" href="#aims">Aims</a>
+    <a class="chip" href="#santiniketan">Santiniketan</a>
+    <a class="chip" href="#curriculum">Curriculum</a>
+    <a class="chip" href="#methods">Methods</a>
+    <a class="chip" href="#visva">Visva-Bharati</a>
+    <a class="chip" href="#balance">Evaluation</a>
+    <a class="chip" href="#exam">Exam Kit</a>
+    <a class="chip" href="#quiz">Self-Test</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <header class="hero">
+    <div class="kicker">Class 12 Pedagogy · Chapter 9</div>
+    <h1>Rabindranath Tagore<br><em>— the boy who ran away from school</em></h1>
+    <p class="lede">He hated every school he attended. So he built one without walls, without bells and without examinations — under a tree, in the open air, where the teacher sat on the ground with the children.</p>
+    <div class="hero__meta">
+      <span class="pill">1861–1941</span>
+      <span class="pill">Santiniketan, 1901</span>
+      <span class="pill">Nobel, 1913</span>
+    </div>
+
+    <div class="scene">
+      <svg viewBox="0 0 900 320" role="img" aria-label="Children sitting in a circle under a large tree in an open field, with birds and clouds">
+        <defs>
+          <linearGradient id="sky9" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#e8f4f7"/><stop offset="100%" stop-color="#eef7ef"/>
+          </linearGradient>
+          <linearGradient id="hillK" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#cfe3cd"/><stop offset="100%" stop-color="#b9d3b7"/>
+          </linearGradient>
+          <linearGradient id="hillL" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#a8c9a4"/><stop offset="100%" stop-color="#8fb78c"/>
+          </linearGradient>
+          <radialGradient id="sunG9" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#fbe1a8"/><stop offset="70%" stop-color="#f3cf8a"/><stop offset="100%" stop-color="#ecc276" stop-opacity=".3"/>
+          </radialGradient>
+        </defs>
+
+        <rect width="900" height="320" fill="url(#sky9)"/>
+        <circle class="sun" cx="720" cy="72" r="34" fill="url(#sunG9)"/>
+
+        <!-- clouds -->
+        <g class="cloud" opacity=".55">
+          <ellipse cx="180" cy="70" rx="34" ry="12" fill="#ffffff"/>
+          <ellipse cx="205" cy="64" rx="24" ry="10" fill="#ffffff"/>
+          <ellipse cx="156" cy="64" rx="20" ry="9" fill="#ffffff"/>
+        </g>
+        <g class="cloud" style="animation-delay:4s" opacity=".45">
+          <ellipse cx="520" cy="52" rx="28" ry="10" fill="#ffffff"/>
+          <ellipse cx="542" cy="47" rx="19" ry="8" fill="#ffffff"/>
+        </g>
+
+        <g class="bird" opacity=".5">
+          <path d="M620 96 q9 -7 18 0" fill="none" stroke="#6b8f7a" stroke-width="2" stroke-linecap="round"/>
+          <path d="M648 88 q8 -6 16 0" fill="none" stroke="#6b8f7a" stroke-width="2" stroke-linecap="round"/>
+        </g>
+
+        <path class="ground" d="M0 236 Q230 204 460 226 T900 216 L900 320 L0 320 Z" fill="url(#hillK)"/>
+        <path class="ground" d="M0 262 Q270 234 530 254 T900 246 L900 320 L0 320 Z" fill="url(#hillL)"/>
+
+        <!-- big tree -->
+        <g class="tree" style="transform-origin:440px 250px">
+          <path d="M436 250 L436 186 M436 206 L410 190 M436 216 L466 194" stroke="#7a5c3a" stroke-width="8" stroke-linecap="round" fill="none"/>
+          <circle cx="436" cy="160" r="46" fill="#5d8a5f"/>
+          <circle cx="396" cy="188" r="30" fill="#6b9a6c"/>
+          <circle cx="476" cy="188" r="30" fill="#4f7a52"/>
+          <circle cx="436" cy="128" r="26" fill="#6b9a6c"/>
+        </g>
+
+        <!-- children in a circle -->
+        <g class="child" style="transform-origin:340px 268px">
+          <circle cx="340" cy="252" r="6" fill="#8a5a34"/>
+          <path d="M340 259 L340 272 M340 272 L334 284 M340 272 L346 284" stroke="#8a5a34" stroke-width="3" stroke-linecap="round" fill="none"/>
+        </g>
+        <g class="child2" style="transform-origin:388px 274px">
+          <circle cx="388" cy="258" r="6" fill="#8a5a34"/>
+          <path d="M388 265 L388 278 M388 278 L382 290 M388 278 L394 290" stroke="#8a5a34" stroke-width="3" stroke-linecap="round" fill="none"/>
+        </g>
+        <g class="child3" style="transform-origin:436px 278px">
+          <circle cx="436" cy="262" r="6" fill="#8a5a34"/>
+          <path d="M436 269 L436 282 M436 282 L430 294 M436 282 L442 294" stroke="#8a5a34" stroke-width="3" stroke-linecap="round" fill="none"/>
+        </g>
+        <g class="child2" style="transform-origin:484px 274px">
+          <circle cx="484" cy="258" r="6" fill="#8a5a34"/>
+          <path d="M484 265 L484 278 M484 278 L478 290 M484 278 L490 290" stroke="#8a5a34" stroke-width="3" stroke-linecap="round" fill="none"/>
+        </g>
+        <g class="child" style="transform-origin:532px 268px">
+          <circle cx="532" cy="252" r="6" fill="#8a5a34"/>
+          <path d="M532 259 L532 272 M532 272 L526 284 M532 272 L538 284" stroke="#8a5a34" stroke-width="3" stroke-linecap="round" fill="none"/>
+        </g>
+
+        <!-- teacher -->
+        <g class="bldg" style="animation-delay:.4s">
+          <circle cx="588" cy="248" r="7" fill="#7a5236"/>
+          <path d="M588 256 q-12 8 -14 26 l28 0 q-2 -18 -14 -26 z" fill="#fdfaf0"/>
+          <path d="M588 262 L574 270 M588 262 L602 270" stroke="#fdfaf0" stroke-width="3.4" stroke-linecap="round"/>
+        </g>
+
+        <!-- small hut -->
+        <g class="bldg" style="animation-delay:.6s">
+          <path d="M660 250 L706 220 L752 250 Z" fill="#b8703a"/>
+          <rect x="672" y="250" width="68" height="28" fill="#f0e6cc"/>
+          <rect x="696" y="260" width="20" height="18" fill="#7b4a2a"/>
+        </g>
+
+        <!-- flowers -->
+        <circle cx="270" cy="286" r="3.4" fill="#e7b7c8"/>
+        <circle cx="286" cy="292" r="2.8" fill="#f3d27a"/>
+        <circle cx="790" cy="282" r="3.2" fill="#e7b7c8"/>
+        <circle cx="812" cy="288" r="2.6" fill="#f3d27a"/>
+
+        <ellipse class="leaf" cx="360" cy="70" rx="4" ry="2.3" fill="#6b9a6c"/>
+        <ellipse class="leaf2" cx="300" cy="54" rx="3.4" ry="2" fill="#b9d3b7"/>
+      </svg>
+      <span class="scene__cap">Santiniketan — the class under the tree, 1901</span>
+    </div>
+  </header>
+
+  <section id="story">
+    <div class="section-head rv">
+      <div class="story__head">The story</div>
+      <h2>Six scenes from a restless life</h2>
+      <p>Tagore's school was designed as the opposite of his own schooling. Every feature is a correction of a memory.</p>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">01</div>
+      <div>
+        <h3>1861: a house full of music</h3>
+        <p>Rabindranath is born on 7 May 1861 at Jorasanko, Calcutta — the youngest son of Debendranath Tagore, in a family of poets, musicians and reformers. At home there is music, debate and freedom. At school there is none of it.</p>
+        <p><strong>Why it matters:</strong> the contrast between home and school is the origin of his whole educational philosophy.</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">02</div>
+      <div>
+        <h3>The escape</h3>
+        <p>He is sent to several schools. He hates them all — the rows, the cane, the meaningless repetition, the fear. He leaves. What he learns, he learns at home from tutors, from servants, from the sky and from books he chooses himself.</p>
+        <p><strong>Why it matters:</strong> he later wrote that a school should be "a place of freedom" — because his own was a place of fear.</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">03</div>
+      <div>
+        <h3>1901: five boys under a tree</h3>
+        <p>He opens a school at Santiniketan with five students, in the open air, under trees. Classes are held outside. There are no bells, no fixed desks and no examinations. Music, dance, gardening, nature study and storytelling are part of the day.</p>
+        <p><strong>Why it matters:</strong> this is the <span class="term">Brahmacharyasram</span> — the seed of Visva-Bharati.</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">04</div>
+      <div>
+        <h3>1913: the world notices</h3>
+        <p>The English <span class="term">Gitanjali</span>, with an introduction by W. B. Yeats, wins the Nobel Prize for Literature — the first for an Asian. The prize money and the fame go into the school.</p>
+        <p><strong>Why it matters:</strong> an educational experiment in a Bengal village suddenly had international standing.</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">05</div>
+      <div>
+        <h3>1919: the knighthood returned</h3>
+        <p>After the Jallianwala Bagh massacre he renounces his knighthood in a letter to the Viceroy. The poet who had been honoured by the Empire publicly returns the honour.</p>
+        <p><strong>Why it matters:</strong> it shows that his internationalism was never loyalty to the rulers — it was loyalty to a principle.</p>
+      </div>
+    </div>
+
+    <div class="scene-card rv">
+      <div class="scene-card__num">06</div>
+      <div>
+        <h3>1921: a university for the world</h3>
+        <p>He founds <span class="term">Visva-Bharati</span> — "where the world makes a home in a single nest". Scholars from China, Japan, Tibet and Europe are invited. In 1922 he adds <span class="term">Sriniketan</span>, an institute for rural reconstruction.</p>
+        <p><strong>Why it matters:</strong> he built a university that was both deeply local and deliberately international — a combination nobody else attempted.</p>
+      </div>
+    </div>
+
+    <div class="pullquote rv">
+      <p>“The highest education is that which does not merely give us information but makes our life in harmony with all existence.”</p>
+      <cite>Rabindranath Tagore</cite>
+    </div>
+  </section>
+
+  <section id="aims">
+    <div class="section-head rv">
+      <div class="story__head">Concept 1</div>
+      <h2>Aims of Tagore's education</h2>
+      <p>Six aims — and each one is a rejection of something he suffered as a child.</p>
+    </div>
+    <div class="grid">
+      <div class="card card--teal rv"><div class="label">Physical</div><h3>Bodily development</h3><p>Games, swimming, gardening and open air — the body is not an obstacle to learning.</p></div>
+      <div class="card card--marigold rv rv-d1"><div class="label">Intellectual</div><h3>Curiosity</h3><p>Understanding, not memorising. Questions are welcome; fear is not.</p></div>
+      <div class="card card--plum rv rv-d2"><div class="label">Moral</div><h3>Freedom</h3><p>Self-discipline through trust, not punishment. "Freedom is the first condition of growth."</p></div>
+      <div class="card card--sky rv rv-d3"><div class="label">Aesthetic</div><h3>Beauty</h3><p>Music, art, dance and poetry as core subjects, not decorations.</p></div>
+      <div class="card card--teal rv rv-d4"><div class="label">Social</div><h3>Service</h3><p>Sriniketan's village work — education that returns something to society.</p></div>
+      <div class="card card--marigold rv rv-d4"><div class="label">Spiritual</div><h3>Harmony</h3><p>Union with nature and with all existence — the Upanishadic ideal, expressed through art.</p></div>
+    </div>
+    <div class="callout rv">
+      <div class="callout__t">Exam tip</div>
+      <p>Always add: <strong>Tagore wanted the child to be free — from fear, from the timetable and from the examination.</strong> That single idea explains Santiniketan better than any list.</p>
+    </div>
+  </section>
+
+  <section id="santiniketan">
+    <div class="section-head rv">
+      <div class="story__head">Concept 2</div>
+      <h2>Santiniketan, 1901</h2>
+      <p>The school that became the university — and the most examined institution in this chapter.</p>
+    </div>
+    <div class="grid">
+      <div class="card card--teal rv">
+        <div class="label">Features</div>
+        <h3>What was different</h3>
+        <ul>
+          <li>Classes held in the open air, under trees</li>
+          <li>No bells, no fixed timetable, no examinations</li>
+          <li>Residential community life with the teachers</li>
+          <li>Music, dance, art and craft in the daily routine</li>
+          <li>Festivals — Vasantotsav and Poush Mela — as part of education</li>
+          <li>Students and teachers ate and lived together</li>
+        </ul>
+      </div>
+      <div class="card card--marigold rv rv-d1">
+        <div class="label">Meaning</div>
+        <h3>What the name says</h3>
+        <ul>
+          <li><em>Santiniketan</em> — "abode of peace"</li>
+          <li>Founded as the Brahmacharyasram in 1901</li>
+          <li>Became Visva-Bharati in 1921</li>
+          <li>A central university of India since 1951</li>
+        </ul>
+      </div>
+      <div class="card card--plum rv rv-d2">
+        <div class="label">Bhavanas</div>
+        <h3>The institutions within</h3>
+        <ul>
+          <li><strong>Patha Bhavana</strong> — the school</li>
+          <li><strong>Siksha Bhavana</strong> — science and research</li>
+          <li><strong>Kala Bhavana</strong> — fine arts</li>
+          <li><strong>Sangeet Bhavana</strong> — music and dance</li>
+          <li><strong>Vinaya Bhavana</strong> — teacher training</li>
+          <li><strong>Cheena Bhavan</strong> — Chinese studies</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="curriculum">
+    <div class="section-head rv">
+      <div class="story__head">Concept 3</div>
+      <h2>Curriculum and methods</h2>
+      <p>Nature, art and language at the centre — and no examination at the end.</p>
+    </div>
+    <div class="table-wrap rv">
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Area</th><th>What was taught</th><th>Why</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Nature study</strong></td><td>Plants, seasons, birds, agriculture</td><td>Learning directly from the world, not from a textbook</td></tr>
+            <tr><td><strong>Language and literature</strong></td><td>Bengali, Sanskrit, English, poetry, drama</td><td>Mother tongue first; expression as the goal</td></tr>
+            <tr><td><strong>Arts</strong></td><td>Music, dance, painting, craft</td><td>Feeling is educated as much as thinking</td></tr>
+            <tr><td><strong>Science and mathematics</strong></td><td>Taught through observation and experiment</td><td>Understanding rather than recitation</td></tr>
+            <tr><td><strong>Work and craft</strong></td><td>Gardening, carpentry, weaving, village work</td><td>Dignity of labour; connection with the community</td></tr>
+            <tr><td><strong>Festivals</strong></td><td>Vasantotsav, Poush Mela, seasonal celebrations</td><td>Culture learned by participating in it</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="grid" style="margin-top:16px">
+      <div class="card card--teal rv"><div class="label">Method 1</div><h3>Learning in nature</h3><p>The open air was the classroom. Weather, seasons and trees were part of the lesson.</p></div>
+      <div class="card card--marigold rv rv-d1"><div class="label">Method 2</div><h3>Freedom and self-discipline</h3><p>No punishment; the child learns to govern himself.</p></div>
+      <div class="card card--plum rv rv-d2"><div class="label">Method 3</div><h3>Activity and expression</h3><p>Singing, acting, drawing and making — the child expresses before he explains.</p></div>
+      <div class="card card--sky rv rv-d3"><div class="label">Method 4</div><h3>Teacher as companion</h3><p>"A lamp lighting another lamp" — not a lecturer but a fellow learner.</p></div>
+    </div>
+  </section>
+
+  <section id="methods">
+    <div class="section-head rv">
+      <div class="story__head">Concept 4</div>
+      <h2>Visva-Bharati and internationalism</h2>
+      <p>"Where the whole world meets in a single nest" — the most distinctive idea in the chapter.</p>
+    </div>
+    <div class="grid">
+      <div class="card card--sky rv">
+        <div class="label">1921</div>
+        <h3>Visva-Bharati</h3>
+        <ul>
+          <li>Founded as an international university</li>
+          <li>Scholars invited from China, Japan, Tibet, Europe</li>
+          <li>Cheena Bhavan (1937) for Chinese studies</li>
+          <li>Hindi Bhavan for Indian languages</li>
+          <li>Central university status in 1951</li>
+        </ul>
+      </div>
+      <div class="card card--teal rv rv-d1">
+        <div class="label">1922</div>
+        <h3>Sriniketan</h3>
+        <ul>
+          <li>Institute of Rural Reconstruction</li>
+          <li>Agriculture, village industries, health</li>
+          <li>Cooperatives and adult education</li>
+          <li>Education that serves the neighbourhood</li>
+        </ul>
+      </div>
+      <div class="card card--marigold rv rv-d2">
+        <div class="label">Idea</div>
+        <h3>Why internationalism?</h3>
+        <ul>
+          <li>Nationalism alone narrows the mind</li>
+          <li>India should receive as well as give</li>
+          <li>Culture grows by exchange, not by isolation</li>
+          <li>He disagreed with Gandhi's boycott of foreign learning</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="balance">
+    <div class="section-head rv">
+      <div class="story__head">Concept 5</div>
+      <h2>Evaluation — both sides</h2>
+      <p>A beautiful idea, and a difficult one to run. Both columns are needed.</p>
+    </div>
+    <div class="grid">
+      <div class="card card--teal rv">
+        <div class="label">Strengths</div>
+        <h3>What it got right</h3>
+        <ul>
+          <li>Freedom from fear — now central to child-centred education</li>
+          <li>Arts and nature given real curricular status</li>
+          <li>Mother tongue as medium</li>
+          <li>International exchange as an educational goal</li>
+          <li>Rural reconstruction through Sriniketan</li>
+          <li>A model of education for harmony, not for examinations</li>
+        </ul>
+      </div>
+      <div class="card card--marigold rv rv-d1">
+        <div class="label">Limitations</div>
+        <h3>Where it fell short</h3>
+        <ul>
+          <li>Depended on one person's genius and money</li>
+          <li>No examinations meant no external standard</li>
+          <li>Expensive; impossible to replicate at scale</li>
+          <li>Neglect of vocational and technical training</li>
+          <li>Suited to a small, protected community</li>
+          <li>Hard to run in a city or a government system</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout rv">
+      <div class="callout__t">The modern echo</div>
+      <p>NEP 2020's <strong>joyful learning, art-integrated education, no fear of examinations, holistic progress card and mother tongue</strong> are close to Tagore's Santiniketan — the difference is that NEP has to work for 250 million children.</p>
+    </div>
+  </section>
+
+  <section id="exam">
+    <div class="section-head rv">
+      <div class="story__head">Exam kit</div>
+      <h2>Six things to carry into the hall</h2>
+    </div>
+    <div class="grid">
+      <div class="card card--teal rv"><div class="label">Dates</div><h3>1861 · 1901 · 1913 · 1921</h3><p>Birth, Santiniketan, Nobel, Visva-Bharati.</p></div>
+      <div class="card card--marigold rv rv-d1"><div class="label">Meaning</div><h3>Santiniketan = abode of peace</h3><p>Know the name's meaning — it is asked.</p></div>
+      <div class="card card--plum rv rv-d2"><div class="label">Three freedoms</div><h3>From fear · from timetable · from examination</h3><p>The core of his method.</p></div>
+      <div class="card card--sky rv rv-d3"><div class="label">Quote</div><h3>"Harmony with all existence"</h3><p>Use it for aims and for evaluation.</p></div>
+      <div class="card card--teal rv rv-d4"><div class="label">Institutions</div><h3>Patha Bhavana · Kala Bhavana · Sriniketan</h3><p>One school, one arts faculty, one village institute.</p></div>
+      <div class="card card--marigold rv rv-d4"><div class="label">Structure</div><h3>Def → 5 points → Example → Conclusion</h3><p>Definition, headed points, one concrete example, one-line close.</p></div>
+    </div>
+
+    <div class="tl rv" style="margin-top:26px">
+      <div class="tl__item"><span class="tl__when">1861–1880</span><h3>Jorasanko and escape</h3><p>Born 7 May 1861; several schools, all abandoned; tutored at home; brief study in England.</p></div>
+      <div class="tl__item"><span class="tl__when">1901–1912</span><h3>Santiniketan</h3><p>Brahmacharyasram with five students; open-air classes; music, nature and freedom.</p></div>
+      <div class="tl__item"><span class="tl__when">1913–1919</span><h3>Nobel and protest</h3><p>Nobel Prize for Gitanjali; knighthood renounced after Jallianwala Bagh.</p></div>
+      <div class="tl__item"><span class="tl__when">1921–1941</span><h3>Visva-Bharati</h3><p>International university; Sriniketan; death on 7 August 1941 at Santiniketan.</p></div>
+    </div>
+  </section>
+
+  <section id="quiz">
+    <div class="section-head rv">
+      <div class="story__head">Self-test</div>
+      <h2>Ten questions, ten answers</h2>
+      <p>Answer first, then tap to check. Eight or more and the chapter is yours.</p>
+    </div>
+    <div class="quiz rv">
+      <details><summary>When and where was Tagore born?</summary><div class="ans">On 7 May 1861 at Jorasanko, Calcutta, the youngest son of Debendranath Tagore. He died on 7 August 1941 at Santiniketan.</div></details>
+      <details><summary>Why did he hate school?</summary><div class="ans">Because of rows of desks, the cane, meaningless repetition and fear. He left several schools and learnt at home from tutors, from books of his own choosing and from nature.</div></details>
+      <details><summary>When did he found Santiniketan, and with how many students?</summary><div class="ans">In 1901, as the Brahmacharyasram, with five students, in the open air under trees.</div></details>
+      <details><summary>What does "Santiniketan" mean?</summary><div class="ans">"Abode of peace."</div></details>
+      <details><summary>Name three distinctive features of Santiniketan.</summary><div class="ans">Classes in the open air under trees; no bells, fixed timetable or examinations; and music, dance, art, craft and festivals as part of the daily routine.</div></details>
+      <details><summary>When did he win the Nobel Prize, and for what?</summary><div class="ans">In 1913, for the English Gitanjali, which carried an introduction by W. B. Yeats — the first Nobel Prize for an Asian.</div></details>
+      <details><summary>What is Visva-Bharati?</summary><div class="ans">The international university he founded in 1921 at Santiniketan — "where the world makes a home in a single nest" — with scholars invited from China, Japan, Tibet and Europe. It became a central university in 1951.</div></details>
+      <details><summary>What was Sriniketan?</summary><div class="ans">An institute of rural reconstruction founded in 1922, working on agriculture, village industries, health and cooperatives — education that serves the neighbourhood.</div></details>
+      <details><summary>Give two merits and two limitations of his scheme.</summary><div class="ans">Merits: freedom from fear, with arts and nature given real curricular status; and a genuinely international university alongside rural reconstruction. Limitations: the school depended on one person's genius and money, and the absence of examinations meant no external standard and little possibility of replication at scale.</div></details>
+      <details><summary>Why did he renounce his knighthood?</summary><div class="ans">In 1919, in protest against the Jallianwala Bagh massacre — showing that his internationalism was loyalty to a principle, not to the Empire.</div></details>
+    </div>
+  </section>
+
+  <footer>
+    <p><strong>Class 12 Pedagogy · Chapter 9 — Rabindranath Tagore.</strong> Animated study notes.</p>
+    <p>Companion to the solved question bank for this chapter. Every fact here also appears, with Hindi translation, in the question bank PDF.</p>
+  </footer>
+</div>
+
+<script>
+const prog = document.getElementById('prog');
+addEventListener('scroll', () => {
+  const h = document.documentElement;
+  prog.style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%';
+}, {passive:true});
+
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  });
+}, {threshold: 0.12, rootMargin: '0px 0px -8% 0px'});
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
