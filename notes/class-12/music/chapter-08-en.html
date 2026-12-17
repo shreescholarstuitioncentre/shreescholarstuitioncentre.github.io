@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>document.documentElement.className+=" js";</script>
+<title>Chapter 8 — Raga Bhairav</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f1e6; --bg2:#f2e9d9; --surface:#fffdf7; --surface2:#fbf5e9;
+  --ink:#241f19; --ink2:#4a4034; --dim:#75685a;
+  --line:rgba(36,31,25,.12); --line2:rgba(36,31,25,.07);
+  --terra:#b4451f; --terra-dim:#f2e0d5;
+  --green:#3d6b52; --green-dim:#dfe9e0;
+  --gold:#b5842b; --gold-dim:#f5e9cd;
+  --plum:#6d3550;
+  --serif:'Instrument Serif', Georgia, serif;
+  --body:'IBM Plex Sans','Tiro Devanagari Hindi', system-ui, sans-serif;
+  --mono:'IBM Plex Mono', ui-monospace, monospace;
+  --dev:'Tiro Devanagari Hindi','IBM Plex Sans', serif;
+  --maxw:1080px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:var(--body); font-size:17px; line-height:1.68; font-weight:300;
+  -webkit-font-smoothing:antialiased;
+  background-image:
+    radial-gradient(900px 420px at 12% -6%, rgba(180,69,31,.09), transparent 70%),
+    radial-gradient(760px 380px at 92% 4%, rgba(61,107,82,.08), transparent 70%),
+    repeating-linear-gradient(0deg, rgba(36,31,25,.028) 0 1px, transparent 1px 26px);
+}
+h1,h2,h3{font-family:var(--serif); font-weight:400; letter-spacing:-.01em; margin:0}
+.wrap{max-width:var(--maxw); margin:0 auto; padding:0 26px}
+.mono{font-family:var(--mono); font-size:11.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--dim)}
+
+/* ---------- hero ---------- */
+.hero{padding:74px 0 44px; position:relative}
+.hero .kicker{display:flex; gap:12px; align-items:center; margin-bottom:26px}
+.hero .kicker .dot{width:7px;height:7px;border-radius:50%;background:var(--terra);display:inline-block}
+.hero h1{font-size:clamp(44px,7.4vw,88px); line-height:.96}
+.hero h1 .it{font-style:italic; color:var(--terra)}
+.hero .lede{margin:26px 0 0; max-width:60ch; font-size:18.5px; color:var(--ink2)}
+.hero .rule{height:1px; background:linear-gradient(90deg,var(--terra),var(--gold) 42%,transparent); margin-top:40px}
+
+/* ---------- story ---------- */
+.story{margin:56px 0 0; padding:34px 34px 30px; background:var(--surface);
+  border:1px solid var(--line); border-left:4px solid var(--terra);
+  border-radius:2px 14px 14px 2px; box-shadow:0 1px 0 rgba(36,31,25,.04), 0 18px 40px -32px rgba(36,31,25,.5)}
+.story h2{font-size:30px; margin:8px 0 16px}
+.story p{margin:0 0 13px; color:var(--ink2)}
+.story p:last-child{margin-bottom:0}
+.story .who{color:var(--terra); font-weight:500}
+
+/* ---------- ornament sections ---------- */
+.orn{margin:64px 0 0; padding-top:34px; border-top:1px solid var(--line)}
+.orn-head{display:grid; grid-template-columns:auto 1fr auto; gap:18px; align-items:baseline}
+.orn-head .n{font-family:var(--mono); font-size:13px; color:var(--terra); letter-spacing:.1em}
+.orn-head h2{font-size:clamp(30px,4.6vw,46px); line-height:1.05}
+.orn-head h2 .en{font-family:var(--serif); font-style:italic; color:var(--dim); font-size:.62em; margin-left:10px}
+.orn-head .verb{font-family:var(--mono); font-size:11px; letter-spacing:.14em; text-transform:uppercase;
+  color:var(--green); background:var(--green-dim); padding:5px 10px; border-radius:99px; white-space:nowrap}
+
+.grid2{display:grid; grid-template-columns:1.15fr .85fr; gap:26px; margin-top:24px; align-items:start}
+@media (max-width:860px){ .grid2{grid-template-columns:1fr} }
+
+.quote{font-family:var(--serif); font-style:italic; font-size:20.5px; line-height:1.55;
+  color:var(--ink); padding-left:18px; border-left:2px solid var(--gold); margin:0 0 22px}
+
+.card{background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:20px 22px}
+.card h3{font-size:15px; font-family:var(--mono); letter-spacing:.13em; text-transform:uppercase;
+  color:var(--terra); margin-bottom:9px; font-weight:500}
+.card p{margin:0; color:var(--ink2); font-size:16px}
+.card.sub{background:var(--surface2); border-style:dashed}
+.card.sub h3{color:var(--green)}
+
+.example{margin-top:14px; background:var(--gold-dim); border:1px solid rgba(181,132,43,.34);
+  border-radius:10px; padding:12px 16px; font-family:var(--mono); font-size:13.5px; color:#6b4d12;
+  overflow-wrap:break-word}
+.example b{font-family:var(--mono); font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; display:block; margin-bottom:4px; color:#8a6a20}
+
+/* figure */
+.fig{background:#201b16; border-radius:14px; padding:14px 14px 8px; border:1px solid rgba(0,0,0,.3)}
+.fig .cap{font-family:var(--mono); font-size:10.5px; letter-spacing:.13em; text-transform:uppercase;
+  color:#c9b79c; margin:2px 0 8px 4px}
+.curve{width:100%; height:auto; display:block}
+.curve .grid line{stroke:rgba(255,255,255,.10); stroke-width:1; stroke-dasharray:3 5}
+.curve .lane{fill:#8d7f6c; font-family:var(--mono); font-size:9px}
+.curve .trace{fill:none; stroke:#e9b46a; stroke-width:2.6; stroke-linecap:round; stroke-linejoin:round;
+  filter:drop-shadow(0 0 5px rgba(233,180,106,.45))}
+.replay{display:inline-flex; align-items:center; gap:7px; margin:6px 4px 4px; cursor:pointer;
+  font-family:var(--mono); font-size:10.5px; letter-spacing:.13em; text-transform:uppercase;
+  color:#e9d9c4; background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.16);
+  border-radius:99px; padding:5px 12px; transition:background .2s, border-color .2s}
+.replay:hover{background:rgba(255,255,255,.14); border-color:rgba(233,180,106,.6)}
+
+.points{margin:22px 0 0; padding:0; list-style:none}
+.points li{position:relative; padding-left:22px; margin-bottom:9px; color:var(--ink2); font-size:16px}
+.points li::before{content:""; position:absolute; left:2px; top:11px; width:6px; height:6px;
+  background:var(--terra); border-radius:50%}
+
+.exam{margin-top:20px; display:flex; gap:12px; align-items:flex-start;
+  background:var(--terra-dim); border:1px solid rgba(180,69,31,.24); border-radius:10px; padding:13px 16px}
+.exam .tag{font-family:var(--mono); font-size:10px; letter-spacing:.14em; text-transform:uppercase;
+  color:#fff; background:var(--terra); padding:3px 8px; border-radius:4px; white-space:nowrap; margin-top:2px}
+.exam p{margin:0; font-size:15.5px; color:#5d2a16}
+
+/* ---------- table ---------- */
+.sec-head{margin:78px 0 22px; padding-top:32px; border-top:1px solid var(--line)}
+.sec-head h2{font-size:clamp(28px,4.4vw,42px)}
+.tablewrap{overflow-x:auto; border:1px solid var(--line); border-radius:12px; background:var(--surface)}
+table{width:100%; border-collapse:collapse; font-size:14.6px; min-width:720px}
+th{font-family:var(--mono); font-size:10.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--dim);
+  text-align:left; padding:13px 14px; border-bottom:1px solid var(--line); background:var(--surface2);
+  position:sticky; top:0}
+td{padding:12px 14px; border-bottom:1px solid var(--line2); color:var(--ink2); vertical-align:top}
+tbody tr:nth-child(even){background:rgba(36,31,25,.022)}
+tbody tr:hover{background:var(--gold-dim)}
+td:first-child{font-weight:500; color:var(--ink)}
+
+/* ---------- notation list ---------- */
+.nota{display:grid; gap:10px}
+.nota-row{display:grid; grid-template-columns:110px 1fr auto; gap:14px; align-items:center;
+  background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:12px 16px}
+.nota-row .k{font-weight:500; color:var(--ink)}
+.nota-row .v{color:var(--ink2); font-size:15.5px}
+.nota-row .sym{font-family:var(--mono); font-size:14px; color:var(--terra); background:var(--terra-dim);
+  padding:4px 10px; border-radius:6px; white-space:nowrap}
+@media (max-width:640px){ .nota-row{grid-template-columns:1fr; gap:6px} }
+
+/* ---------- tips ---------- */
+.tips{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px}
+.tip{background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:16px 18px;
+  border-top:3px solid var(--green)}
+.tip .n{font-family:var(--mono); font-size:11px; color:var(--green); letter-spacing:.1em}
+.tip p{margin:6px 0 0; font-size:15.5px; color:var(--ink2)}
+
+/* ---------- mnemonic ---------- */
+.mnem{display:flex; flex-wrap:wrap; gap:12px; margin:22px 0 18px}
+.chip{display:flex; align-items:center; gap:10px; background:var(--surface); border:1px solid var(--line);
+  border-radius:99px; padding:9px 18px 9px 12px}
+.chip .c{width:26px; height:26px; border-radius:50%; background:var(--plum); color:#fff;
+  font-family:var(--mono); font-size:11px; display:grid; place-items:center}
+.chip .t{font-size:15.5px; color:var(--ink2)}
+.chip b{font-weight:500; color:var(--ink)}
+.mnem-line{font-family:var(--serif); font-style:italic; font-size:21px; color:var(--terra); margin:0}
+
+/* ---------- close ---------- */
+.close{margin:70px 0 40px; padding:34px; background:#201b16; color:#f0e6d6; border-radius:16px}
+.close h2{font-size:30px; color:#fff; margin-bottom:12px}
+.close p{margin:0; color:#cdbfa9; font-size:17px}
+footer{padding:26px 0 60px; border-top:1px solid var(--line); color:var(--dim);
+  font-family:var(--mono); font-size:11px; letter-spacing:.12em; text-transform:uppercase}
+
+/* ---------- reveal ---------- */
+.rv{opacity:1; transform:none}
+html.js .rv{opacity:1; transform:none}
+@media print{.rv{opacity:1!important; transform:none!important}}
+.trace{stroke-dasharray:1400; stroke-dashoffset:1400}
+.in .trace{animation:draw 1.5s cubic-bezier(.4,0,.2,1) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){
+  .rv,html.js .rv{opacity:1!important; transform:none!important; transition:none}
+  .trace{stroke-dashoffset:0; animation:none!important}
+}
+
+.curve .ln{stroke:rgba(255,255,255,.12); stroke-width:1; stroke-dasharray:3 5}
+.curve .ln.dim{stroke:rgba(255,255,255,.07)}
+.curve .trace{stroke:#e9b46a; stroke-width:2.4; fill:none; stroke-linecap:round}
+.curve .wob{stroke-width:2.6}
+.curve .chip-s rect{fill:rgba(255,255,255,.06); stroke:rgba(233,180,106,.5); stroke-width:1}
+.curve .chip-s .ct{fill:#f0e2c8; font-size:10px; text-anchor:middle; font-family:var(--mono)}
+.curve .chip-s .ct2{fill:#a2957f; font-size:8.5px; text-anchor:middle; font-family:var(--body)}
+.curve .blk-a{fill:rgba(233,180,106,.14); stroke:rgba(233,180,106,.5); stroke-width:1}
+.curve .blk-b{fill:rgba(120,150,200,.16); stroke:rgba(150,170,220,.5); stroke-width:1}
+.curve .flowt{fill:#f2e2c8; font-family:var(--mono); font-size:11px; text-anchor:middle}
+.curve .flows{fill:#a2957f; font-size:9px; text-anchor:middle; font-family:var(--body)}
+</style>
+<noscript><style>.rv{opacity:1!important;transform:none!important}.trace{stroke-dashoffset:0!important}</style></noscript>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="kicker mono"><span class="dot"></span>Class 12 · Hindustani Music · Chapter 8</div>
+    <h1>The raga of <span class="it">dawn</span></h1>
+    <p class="lede">The hour before sunrise — neither night nor day. Bhairav sits in that junction: komal Re and Dha, a slow swing, and a grave calm that lays the foundation of the whole day.</p>
+    <div class="rule"></div>
+  </header>
+
+  <section class="story rv">
+    <div class="mono">The story continues</div>
+    <h2>On the Roof, Before Sunrise</h2>
+    <p>The guru wakes Anand at four and takes him up to the roof. The sky is still deep blue; a few stars remain.</p><p>“Listen to Bhairav today,” says the guru, and plucks the tanpura — Pa Sa Sa Sa. Then he takes ‘Re’ and sways it slowly, as if a leaf were moving in the air.</p><p>“That swing is Bhairav,” he says. “Andolan on Re and Dha — without it, Bhairav is not Bhairav.”</p><p>As the sun rises he sings ‘Ga Ma Dha Dha Pa’ and stops. “See — as if the darkness were lifting. That is why Bhairav is called the raga of dawn.”</p>
+  </section>
+
+  <main>
+    
+    <section class="orn rv" id="s01">
+      <div class="orn-head">
+        <div class="n">01</div>
+        <h2>Introduction<span class="en">4–7 am</span></h2>
+        <div class="verb">the frame</div>
+      </div>
+      <div class="grid2">
+        <div>
+          <p class="quote">The guru says, “The ashraya raga of Bhairav thaat — and the thaat takes its name from it. Sampurna jati, vadi Dha, samvadi Re. Time — the first prahar of the morning.”</p>
+          <div class="card"><h3>Definition</h3><p>Raga Bhairav is the ashraya raga of Bhairav thaat, in which Rishabh and Dhaivat are komal and the rest shuddh. Its jati is sampurna-sampurna, its vadi Dhaivat and samvadi Rishabh, and its time is the first prahar of the morning (about 4–7 am).</p></div>
+          <div class="card sub" style="margin-top:12px"><h3>Note</h3><p>Bhairav is a sandhi prakash raga, because it is sung at the junction of night and day. Its character is grave, calm and tender, with devotion dominant. Some scholars call it the ‘aadi raga’.</p></div>
+          <div class="example"><b>Example</b>Thaat — Bhairav · jati — sampurna-sampurna · vadi — Dha · samvadi — Re · time — first prahar of morning</div>
+        </div>
+        <div>
+          <div class="fig">
+            <div class="cap">the ascent — a swing on Re and Dha</div>
+            <svg class="curve" viewBox="0 0 460 150" role="img" aria-label="aroha"><line x1="14" y1="18" x2="446" y2="18" class="ln" /><text x="4" y="22" class="lane">Ni</text><line x1="14" y1="36" x2="446" y2="36" class="ln" /><text x="4" y="40" class="lane">Dha</text><line x1="14" y1="54" x2="446" y2="54" class="ln" /><text x="4" y="58" class="lane">Pa</text><line x1="14" y1="72" x2="446" y2="72" class="ln" /><text x="4" y="76" class="lane">Ma</text><line x1="14" y1="90" x2="446" y2="90" class="ln" /><text x="4" y="94" class="lane">Ga</text><line x1="14" y1="108" x2="446" y2="108" class="ln" /><text x="4" y="112" class="lane">Re</text><line x1="14" y1="126" x2="446" y2="126" class="ln" /><text x="4" y="130" class="lane">Sa</text><path class="trace" d="M28 126 L70 108 q6 -7 12 0 q6 7 12 0 L150 90 L195 72 L240 54 L282 36 q6 -7 12 0 q6 7 12 0 L360 18 L430 18" /></svg>
+            <button class="replay" type="button">▶ replay</button>
+          </div>
+          <ul class="points"><li>Re and Dha are komal, everything else shuddh — the simplest formula for Bhairav.</li><li>In the Ragamala tradition Bhairav is depicted as Shiva.</li><li>In Carnatic music its equivalent is ‘Mayamalavagowla’.</li></ul>
+          <div class="exam"><span class="tag">Board</span><p>Thaat, notes, jati, vadi-samvadi and time — all five are asked in a single answer.</p></div>
+        </div>
+      </div>
+    </section>
+    <section class="orn rv" id="s02">
+      <div class="orn-head">
+        <div class="n">02</div>
+        <h2>Aroha, avaroha, pakad<span class="en">Notation</span></h2>
+        <div class="verb">the notes</div>
+      </div>
+      <div class="grid2">
+        <div>
+          <p class="quote">The guru writes in the air with a finger — “Sa Re Ga Ma Pa Dha Ni Sa&#x27;. And coming down, carefully — ‘Ma Pa Ga Ma Re Re Sa’, with Ga crooked.”</p>
+          <div class="card"><h3>Definition</h3><p>Aroha — Sa Re(k) Ga Ma Pa Dha(k) Ni Sa&#x27;; avaroha — Sa&#x27; Ni Dha(k) Pa Ma Ga Re(k) Sa. Pakad — Ga Ma Dha Dha Pa, Ma Pa Ga Ma Re Re Sa. Nyas — Sa, Re, Pa, Dha.</p></div>
+          <div class="card sub" style="margin-top:12px"><h3>Note</h3><p>The vakra use of Ga in the descent (‘Ma Pa Ga Ma Re’) identifies Bhairav. In the ascent Pa is sometimes skipped, as in ‘Ga Ma Dha Dha Pa’.</p></div>
+          <div class="example"><b>Example</b>Aroha — Sa Re Ga Ma Pa Dha Ni Sa&#x27; · avaroha — Sa&#x27; Ni Dha Pa Ma Ga Re Sa · pakad — Ga Ma Dha Dha Pa, Ma Pa Ga Ma Re Re Sa</div>
+        </div>
+        <div>
+          <div class="fig">
+            <div class="cap">the pakad — Bhairav’s stamp</div>
+            <svg class="curve" viewBox="0 0 460 150" role="img" aria-label="pakad"><line x1="14" y1="18" x2="446" y2="18" class="ln" /><text x="4" y="22" class="lane">Ni</text><line x1="14" y1="36" x2="446" y2="36" class="ln" /><text x="4" y="40" class="lane">Dha</text><line x1="14" y1="54" x2="446" y2="54" class="ln" /><text x="4" y="58" class="lane">Pa</text><line x1="14" y1="72" x2="446" y2="72" class="ln" /><text x="4" y="76" class="lane">Ma</text><line x1="14" y1="90" x2="446" y2="90" class="ln" /><text x="4" y="94" class="lane">Ga</text><line x1="14" y1="108" x2="446" y2="108" class="ln" /><text x="4" y="112" class="lane">Re</text><line x1="14" y1="126" x2="446" y2="126" class="ln" /><text x="4" y="130" class="lane">Sa</text><path class="trace" d="M28 72 L70 36 q7 -6 14 0 L150 54 L200 36 L250 72 L290 90 q7 -6 14 0 q7 6 14 0 L380 108 q6 6 12 0 L430 126" /></svg>
+            <button class="replay" type="button">▶ replay</button>
+          </div>
+          <ul class="points"><li>The nyas notes are Sa, Re, Pa and Dha — rest is taken on these.</li><li>The vakra Ga in the descent keeps Bhairav from sounding flat.</li><li>Skipping Pa brings out the importance of Dha, the vadi.</li></ul>
+          <div class="exam"><span class="tag">Board</span><p>Aroha-avaroha and the pakad — writing all three in notation earns full marks.</p></div>
+        </div>
+      </div>
+    </section>
+    <section class="orn rv" id="s03">
+      <div class="orn-head">
+        <div class="n">03</div>
+        <h2>Andolan<span class="en">The swing</span></h2>
+        <div class="verb">slow swing</div>
+      </div>
+      <div class="grid2">
+        <div>
+          <p class="quote">The guru takes ‘Re’ and sways it towards ‘Ga’, then lets it return. “This slow, wide swing is andolan. Without it Bhairav begins to sound like Kalingada.”</p>
+          <div class="card"><h3>Definition</h3><p>Andolan is the ornament in which a note is swung slowly and widely around itself, touching the note above and returning. In Bhairav, andolan on komal Rishabh and komal Dhaivat is held essential.</p></div>
+          <div class="card sub" style="margin-top:12px"><h3>Note</h3><p>Examples — ‘Ga Ma Re ऽ Re Sa’ and ‘Ga Ma Dha ऽ Dha Pa’. Andolan is what gives Bhairav its pathos and gravity, and what tells it apart from near ragas such as Kalingada.</p></div>
+          <div class="example"><b>Example</b>Ga Ma Re ऽ Re Sa · Ga Ma Dha ऽ Dha Pa</div>
+        </div>
+        <div>
+          <div class="fig">
+            <div class="cap">andolan — a slow, wide swing</div>
+            <svg class="curve" viewBox="0 0 460 150" role="img" aria-label="andolan"><line x1="20" y1="86" x2="440" y2="86" class="ln" /><line x1="20" y1="46" x2="440" y2="46" class="ln dim" /><path class="trace wob" d="M40 86 q20 -22 40 0 q20 22 40 0 q20 -22 40 0 q20 22 40 0 q20 -22 40 0 q20 22 40 0 q20 -22 40 0" /><text x="300" y="40" class="lane">touch the upper note</text><text x="300" y="104" class="lane">the main note</text></svg>
+            <button class="replay" type="button">▶ replay</button>
+          </div>
+          <ul class="points"><li>The swing must be wide and slow — hurried, it becomes a tremble, not andolan.</li><li>In Bhairav andolan is not an ornament but a mark — to drop it is to drop the raga.</li><li>It is this very feeling that makes Bhairav the ‘destroyer of fear’.</li></ul>
+          <div class="exam"><span class="tag">Board</span><p>‘The importance of andolan in Bhairav’ — the most likely long answer of this chapter.</p></div>
+        </div>
+      </div>
+    </section>
+    <section class="orn rv" id="s04">
+      <div class="orn-head">
+        <div class="n">04</div>
+        <h2>Ragas of the ang<span class="en">Six faces</span></h2>
+        <div class="verb">the family</div>
+      </div>
+      <div class="grid2">
+        <div>
+          <p class="quote">The guru says, “Bhairav is not alone — he has a whole family. Every member bears his stamp, and every one has a temperament of its own.”</p>
+          <div class="card"><h3>Definition</h3><p>Ragas in which Bhairav’s shape or movement is reflected are called ragas of the Bhairav ang — Kalingada, Ramkali, Ahir Bhairav, Bairagi Bhairav, Jogiya, Shivmat Bhairav and Nat Bhairav among others.</p></div>
+          <div class="card sub" style="margin-top:12px"><h3>Note</h3><p>The bases of difference are three — the choice of notes (tivra Ma, komal Ni, avoiding Pa), the ornament (andolan or none) and the movement (which note is rested on). These three checks give each raga its identity.</p></div>
+          <div class="example"><b>Example</b>Kalingada — no andolan · Ramkali — tivra Ma · Bairagi Bhairav — Pa avoided</div>
+        </div>
+        <div>
+          <div class="fig">
+            <div class="cap">ragas of the Bhairav ang</div>
+            <svg class="curve" viewBox="0 0 460 150" role="img" aria-label="ang"><g class="chip-s"><rect x="12" y="34" width="136" height="34" rx="8" /><text x="80" y="49" class="ct">Kalingada</text><text x="80" y="62" class="ct2">no andolan</text></g><g class="chip-s"><rect x="160" y="34" width="136" height="34" rx="8" /><text x="228" y="49" class="ct">Ramkali</text><text x="228" y="62" class="ct2">tivra Ma</text></g><g class="chip-s"><rect x="308" y="34" width="136" height="34" rx="8" /><text x="376" y="49" class="ct">Ahir Bhairav</text><text x="376" y="62" class="ct2">shuddh Dha</text></g><g class="chip-s"><rect x="12" y="80" width="136" height="34" rx="8" /><text x="80" y="95" class="ct">Bairagi Bhairav</text><text x="80" y="108" class="ct2">Pa avoided</text></g><g class="chip-s"><rect x="160" y="80" width="136" height="34" rx="8" /><text x="228" y="95" class="ct">Jogiya</text><text x="228" y="108" class="ct2">rests on Ma</text></g><g class="chip-s"><rect x="308" y="80" width="136" height="34" rx="8" /><text x="376" y="95" class="ct">Nat Bhairav</text><text x="376" y="108" class="ct2">special Ni</text></g></svg>
+            <button class="replay" type="button">▶ replay</button>
+          </div>
+          <ul class="points"><li>Kalingada is the nearest form of Bhairav — same notes, only the andolan missing.</li><li>In Ahir Bhairav Dha is shuddh and Ni is komal.</li><li>Ramkali uses tivra Ma and rests more on Pa.</li></ul>
+          <div class="exam"><span class="tag">Board</span><p>‘The ragas of the Bhairav ang and how they differ’ — answer with a table for full marks.</p></div>
+        </div>
+      </div>
+    </section>
+    <section class="orn rv" id="s05">
+      <div class="orn-head">
+        <div class="n">05</div>
+        <h2>Singing and importance<span class="en">The tradition</span></h2>
+        <div class="verb">the practice</div>
+      </div>
+      <div class="grid2">
+        <div>
+          <p class="quote">The guru says, “Thumri is not sung in Bhairav, because this is not a raga of romance. Here dhrupad, dhamar, khayal and tarana belong.”</p>
+          <div class="card"><h3>Definition</h3><p>Dhrupad, dhamar, bada and chhota khayal and tarana are sung in Bhairav; thumri is not, because the raga’s character is grave. The tanpura is tuned ‘Pa Sa Sa Sa’, since Pa is present and is a nyas note.</p></div>
+          <div class="card sub" style="margin-top:12px"><h3>Note</h3><p>Bhairav is expanded in all three saptaks and the alap usually begins on mandra Sa and rises to the tar. Morning riyaz is traditionally begun with Bhairav.</p></div>
+          <div class="example"><b>Example</b>Well-known bandish — ‘Jaago Mohan Pyare’ · tanpura — Pa Sa Sa Sa</div>
+        </div>
+        <div>
+          <div class="fig">
+            <div class="cap">Bhairav and Kalingada</div>
+            <svg class="curve" viewBox="0 0 460 150" role="img" aria-label="compare"><rect class="blk-a" x="14" y="22" width="210" height="106" rx="10" /><rect class="blk-b" x="236" y="22" width="210" height="106" rx="10" /><text x="119" y="48" class="flowt">Bhairav</text><text x="119" y="70" class="flows">komal Re-Dha</text><text x="119" y="92" class="flows">andolan present</text><text x="119" y="114" class="flows">grave, tender</text><text x="341" y="48" class="flowt">Kalingada</text><text x="341" y="70" class="flows">komal Re-Dha</text><text x="341" y="92" class="flows">no andolan</text><text x="341" y="114" class="flows">a little livelier</text></svg>
+            <button class="replay" type="button">▶ replay</button>
+          </div>
+          <ul class="points"><li>Bhairav is a raga of slow tempo — haste spoils it.</li><li>Take taans at a moderate pace and keep the sense of andolan.</li><li>Several film tunes are also based on Bhairav.</li></ul>
+          <div class="exam"><span class="tag">Board</span><p>‘Which forms are sung in Bhairav and which not, and why’ — a question that tests understanding of mood.</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <section class="sec-head rv" id="table">
+    <div class="mono">At a glance</div>
+    <h2>Bhairav and its ang-ragas</h2>
+  </section>
+  <div class="tablewrap rv">
+    <table>
+      <thead><tr><th>Raga</th><th>Chief notes</th><th>Vadi</th><th>Time</th><th>How it differs</th></tr></thead>
+      <tbody><tr><td>Bhairav</td><td>komal Re, Dha</td><td>Dha</td><td>4–7 am</td><td>the root — andolan on Re-Dha</td></tr><tr><td>Kalingada</td><td>komal Re, Dha</td><td>Re / Dha</td><td>morning</td><td>no andolan, different movement</td></tr><tr><td>Ramkali</td><td>komal Re, Dha + tivra Ma</td><td>Pa</td><td>morning</td><td>tivra Ma, rests on Pa</td></tr><tr><td>Ahir Bhairav</td><td>komal Re, Ni; shuddh Dha</td><td>Re</td><td>morning</td><td>shuddh Dha, no andolan</td></tr><tr><td>Bairagi Bhairav</td><td>komal Re, Dha; Pa avoided</td><td>Re</td><td>morning</td><td>Pa avoided, a mood of detachment</td></tr><tr><td>Jogiya</td><td>komal Re, Dha; Ga slight</td><td>Ma</td><td>morning</td><td>rests more on Ma</td></tr></tbody>
+    </table>
+  </div>
+
+  <section class="sec-head rv" id="notation">
+    <div class="mono">Answer frame</div>
+    <h2>How to write Bhairav’s introduction</h2>
+  </section>
+  <div class="nota rv"><div class="nota-row"><div class="k">First</div><div class="v">thaat and notes</div><div class="sym">Bhairav thaat; komal Re-Dha</div></div><div class="nota-row"><div class="k">Second</div><div class="v">jati, vadi, samvadi</div><div class="sym">sampurna; Dha, Re</div></div><div class="nota-row"><div class="k">Third</div><div class="v">time and character</div><div class="sym">first prahar, sandhi prakash</div></div><div class="nota-row"><div class="k">Fourth</div><div class="v">aroha-avaroha-pakad</div><div class="sym">Ga Ma Dha Dha Pa, Ma Pa Ga Ma Re Re Sa</div></div></div>
+
+  <section class="sec-head rv" id="tips">
+    <div class="mono">Exam strategy</div>
+    <h2>Where the marks actually sit</h2>
+  </section>
+  <div class="tips rv"><div class="tip"><div class="n">01</div><p>Do not get caught over vadi-samvadi — in Bhairav the vadi is Dha and samvadi Re; some books reverse them, so write ‘the accepted view’.</p></div><div class="tip"><div class="n">02</div><p>Write andolan with an example — ‘Ga Ma Re ऽ Re Sa’ instantly brings the answer alive.</p></div><div class="tip"><div class="n">03</div><p>Give the pakad in notation; a pakad written only in words is treated as incomplete.</p></div><div class="tip"><div class="n">04</div><p>Unpack the word ‘sandhi prakash’ — the meaning of its two words is half the answer.</p></div><div class="tip"><div class="n">05</div><p>In comparing ang-ragas give three bases — notes, ornament, movement.</p></div></div>
+
+  <section class="sec-head rv" id="memory">
+    <div class="mono">Memory key</div>
+    <h2>One formula, all of Bhairav</h2>
+  </section>
+  <div class="rv">
+    <div class="mnem"><div class="chip"><span class="c">1</span><span class="t"><b>komal Re-Dha</b> → andolan on both</span></div><div class="chip"><span class="c">2</span><span class="t"><b>Dha vadi</b> → Re samvadi</span></div><div class="chip"><span class="c">3</span><span class="t"><b>vakra Ga</b> → ‘Ma Pa Ga Ma’ in descent</span></div><div class="chip"><span class="c">4</span><span class="t"><b>dawn</b> → 4–7 am, sandhi prakash</span></div></div>
+    <p class="mnem-line">Komal Re-Dha — Dha vadi — vakra Ga — dawn. Four points, and Bhairav is never forgotten.</p>
+  </div>
+
+  <section class="close rv">
+    <h2>The sun comes up</h2>
+    <p>The sun was halfway up the sky. The guru stopped the tanpura and said, “Bhairav is not just a raga, it is a habit — of walking slowly, of thinking slowly.” For the first time Anand understood what morning means.</p>
+  </section>
+
+  <footer>Class 12 Music · Chapter 8 · Study Notes · English</footer>
+</div>
+
+<script>
+(function(){
+  var items = document.querySelectorAll('.rv');
+  if(!('IntersectionObserver' in window)){ items.forEach(function(e){e.classList.add('in')}); return; }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+    });
+  }, {threshold:.16, rootMargin:'0px 0px -8% 0px'});
+  items.forEach(function(e){ io.observe(e) });
+  setTimeout(function(){
+    if(document.querySelectorAll('.rv.in').length === 0){
+      items.forEach(function(e){ e.classList.add('in') });
+    }
+  }, 1400);
+
+  document.querySelectorAll('.replay').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var box = btn.closest('.fig');
+      var p = box.querySelector('.trace');
+      p.style.animation='none'; void p.offsetWidth;
+      p.style.animation='draw 1.5s cubic-bezier(.4,0,.2,1) forwards';
+    });
+  });
+})();
+</script>
+</body>
+</html>

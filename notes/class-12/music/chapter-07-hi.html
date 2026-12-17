@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>document.documentElement.className+=" js";</script>
+<title>अध्याय 7 — तानपूरे का मिलान</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f1e6; --bg2:#f2e9d9; --surface:#fffdf7; --surface2:#fbf5e9;
+  --ink:#241f19; --ink2:#4a4034; --dim:#75685a;
+  --line:rgba(36,31,25,.12); --line2:rgba(36,31,25,.07);
+  --terra:#b4451f; --terra-dim:#f2e0d5;
+  --green:#3d6b52; --green-dim:#dfe9e0;
+  --gold:#b5842b; --gold-dim:#f5e9cd;
+  --plum:#6d3550;
+  --serif:'Instrument Serif', Georgia, serif;
+  --body:'IBM Plex Sans','Tiro Devanagari Hindi', system-ui, sans-serif;
+  --mono:'IBM Plex Mono', ui-monospace, monospace;
+  --dev:'Tiro Devanagari Hindi','IBM Plex Sans', serif;
+  --maxw:1080px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:var(--body); font-size:17px; line-height:1.68; font-weight:300;
+  -webkit-font-smoothing:antialiased;
+  background-image:
+    radial-gradient(900px 420px at 12% -6%, rgba(180,69,31,.09), transparent 70%),
+    radial-gradient(760px 380px at 92% 4%, rgba(61,107,82,.08), transparent 70%),
+    repeating-linear-gradient(0deg, rgba(36,31,25,.028) 0 1px, transparent 1px 26px);
+}
+h1,h2,h3{font-family:var(--serif); font-weight:400; letter-spacing:-.01em; margin:0}
+.wrap{max-width:var(--maxw); margin:0 auto; padding:0 26px}
+.mono{font-family:var(--mono); font-size:11.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--dim)}
+
+/* ---------- hero ---------- */
+.hero{padding:74px 0 44px; position:relative}
+.hero .kicker{display:flex; gap:12px; align-items:center; margin-bottom:26px}
+.hero .kicker .dot{width:7px;height:7px;border-radius:50%;background:var(--terra);display:inline-block}
+.hero h1{font-size:clamp(44px,7.4vw,88px); line-height:.96}
+.hero h1 .it{font-style:italic; color:var(--terra)}
+.hero .lede{margin:26px 0 0; max-width:60ch; font-size:18.5px; color:var(--ink2)}
+.hero .rule{height:1px; background:linear-gradient(90deg,var(--terra),var(--gold) 42%,transparent); margin-top:40px}
+
+/* ---------- story ---------- */
+.story{margin:56px 0 0; padding:34px 34px 30px; background:var(--surface);
+  border:1px solid var(--line); border-left:4px solid var(--terra);
+  border-radius:2px 14px 14px 2px; box-shadow:0 1px 0 rgba(36,31,25,.04), 0 18px 40px -32px rgba(36,31,25,.5)}
+.story h2{font-size:30px; margin:8px 0 16px}
+.story p{margin:0 0 13px; color:var(--ink2)}
+.story p:last-child{margin-bottom:0}
+.story .who{color:var(--terra); font-weight:500}
+
+/* ---------- ornament sections ---------- */
+.orn{margin:64px 0 0; padding-top:34px; border-top:1px solid var(--line)}
+.orn-head{display:grid; grid-template-columns:auto 1fr auto; gap:18px; align-items:baseline}
+.orn-head .n{font-family:var(--mono); font-size:13px; color:var(--terra); letter-spacing:.1em}
+.orn-head h2{font-size:clamp(30px,4.6vw,46px); line-height:1.05}
+.orn-head h2 .en{font-family:var(--serif); font-style:italic; color:var(--dim); font-size:.62em; margin-left:10px}
+.orn-head .verb{font-family:var(--mono); font-size:11px; letter-spacing:.14em; text-transform:uppercase;
+  color:var(--green); background:var(--green-dim); padding:5px 10px; border-radius:99px; white-space:nowrap}
+
+.grid2{display:grid; grid-template-columns:1.15fr .85fr; gap:26px; margin-top:24px; align-items:start}
+@media (max-width:860px){ .grid2{grid-template-columns:1fr} }
+
+.quote{font-family:var(--serif); font-style:italic; font-size:20.5px; line-height:1.55;
+  color:var(--ink); padding-left:18px; border-left:2px solid var(--gold); margin:0 0 22px}
+
+.card{background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:20px 22px}
+.card h3{font-size:15px; font-family:var(--mono); letter-spacing:.13em; text-transform:uppercase;
+  color:var(--terra); margin-bottom:9px; font-weight:500}
+.card p{margin:0; color:var(--ink2); font-size:16px}
+.card.sub{background:var(--surface2); border-style:dashed}
+.card.sub h3{color:var(--green)}
+
+.example{margin-top:14px; background:var(--gold-dim); border:1px solid rgba(181,132,43,.34);
+  border-radius:10px; padding:12px 16px; font-family:var(--mono); font-size:13.5px; color:#6b4d12;
+  overflow-wrap:break-word}
+.example b{font-family:var(--mono); font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; display:block; margin-bottom:4px; color:#8a6a20}
+
+/* figure */
+.fig{background:#201b16; border-radius:14px; padding:14px 14px 8px; border:1px solid rgba(0,0,0,.3)}
+.fig .cap{font-family:var(--mono); font-size:10.5px; letter-spacing:.13em; text-transform:uppercase;
+  color:#c9b79c; margin:2px 0 8px 4px}
+.curve{width:100%; height:auto; display:block}
+.curve .grid line{stroke:rgba(255,255,255,.10); stroke-width:1; stroke-dasharray:3 5}
+.curve .lane{fill:#8d7f6c; font-family:var(--mono); font-size:9px}
+.curve .trace{fill:none; stroke:#e9b46a; stroke-width:2.6; stroke-linecap:round; stroke-linejoin:round;
+  filter:drop-shadow(0 0 5px rgba(233,180,106,.45))}
+.replay{display:inline-flex; align-items:center; gap:7px; margin:6px 4px 4px; cursor:pointer;
+  font-family:var(--mono); font-size:10.5px; letter-spacing:.13em; text-transform:uppercase;
+  color:#e9d9c4; background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.16);
+  border-radius:99px; padding:5px 12px; transition:background .2s, border-color .2s}
+.replay:hover{background:rgba(255,255,255,.14); border-color:rgba(233,180,106,.6)}
+
+.points{margin:22px 0 0; padding:0; list-style:none}
+.points li{position:relative; padding-left:22px; margin-bottom:9px; color:var(--ink2); font-size:16px}
+.points li::before{content:""; position:absolute; left:2px; top:11px; width:6px; height:6px;
+  background:var(--terra); border-radius:50%}
+
+.exam{margin-top:20px; display:flex; gap:12px; align-items:flex-start;
+  background:var(--terra-dim); border:1px solid rgba(180,69,31,.24); border-radius:10px; padding:13px 16px}
+.exam .tag{font-family:var(--mono); font-size:10px; letter-spacing:.14em; text-transform:uppercase;
+  color:#fff; background:var(--terra); padding:3px 8px; border-radius:4px; white-space:nowrap; margin-top:2px}
+.exam p{margin:0; font-size:15.5px; color:#5d2a16}
+
+/* ---------- table ---------- */
+.sec-head{margin:78px 0 22px; padding-top:32px; border-top:1px solid var(--line)}
+.sec-head h2{font-size:clamp(28px,4.4vw,42px)}
+.tablewrap{overflow-x:auto; border:1px solid var(--line); border-radius:12px; background:var(--surface)}
+table{width:100%; border-collapse:collapse; font-size:14.6px; min-width:720px}
+th{font-family:var(--mono); font-size:10.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--dim);
+  text-align:left; padding:13px 14px; border-bottom:1px solid var(--line); background:var(--surface2);
+  position:sticky; top:0}
+td{padding:12px 14px; border-bottom:1px solid var(--line2); color:var(--ink2); vertical-align:top}
+tbody tr:nth-child(even){background:rgba(36,31,25,.022)}
+tbody tr:hover{background:var(--gold-dim)}
+td:first-child{font-weight:500; color:var(--ink)}
+
+/* ---------- notation list ---------- */
+.nota{display:grid; gap:10px}
+.nota-row{display:grid; grid-template-columns:110px 1fr auto; gap:14px; align-items:center;
+  background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:12px 16px}
+.nota-row .k{font-weight:500; color:var(--ink)}
+.nota-row .v{color:var(--ink2); font-size:15.5px}
+.nota-row .sym{font-family:var(--mono); font-size:14px; color:var(--terra); background:var(--terra-dim);
+  padding:4px 10px; border-radius:6px; white-space:nowrap}
+@media (max-width:640px){ .nota-row{grid-template-columns:1fr; gap:6px} }
+
+/* ---------- tips ---------- */
+.tips{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px}
+.tip{background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:16px 18px;
+  border-top:3px solid var(--green)}
+.tip .n{font-family:var(--mono); font-size:11px; color:var(--green); letter-spacing:.1em}
+.tip p{margin:6px 0 0; font-size:15.5px; color:var(--ink2)}
+
+/* ---------- mnemonic ---------- */
+.mnem{display:flex; flex-wrap:wrap; gap:12px; margin:22px 0 18px}
+.chip{display:flex; align-items:center; gap:10px; background:var(--surface); border:1px solid var(--line);
+  border-radius:99px; padding:9px 18px 9px 12px}
+.chip .c{width:26px; height:26px; border-radius:50%; background:var(--plum); color:#fff;
+  font-family:var(--mono); font-size:11px; display:grid; place-items:center}
+.chip .t{font-size:15.5px; color:var(--ink2)}
+.chip b{font-weight:500; color:var(--ink)}
+.mnem-line{font-family:var(--serif); font-style:italic; font-size:21px; color:var(--terra); margin:0}
+
+/* ---------- close ---------- */
+.close{margin:70px 0 40px; padding:34px; background:#201b16; color:#f0e6d6; border-radius:16px}
+.close h2{font-size:30px; color:#fff; margin-bottom:12px}
+.close p{margin:0; color:#cdbfa9; font-size:17px}
+footer{padding:26px 0 60px; border-top:1px solid var(--line); color:var(--dim);
+  font-family:var(--mono); font-size:11px; letter-spacing:.12em; text-transform:uppercase}
+
+/* ---------- reveal ---------- */
+.rv{opacity:1; transform:none}
+html.js .rv{opacity:1; transform:none}
+@media print{.rv{opacity:1!important; transform:none!important}}
+.trace{stroke-dasharray:1400; stroke-dashoffset:1400}
+.in .trace{animation:draw 1.5s cubic-bezier(.4,0,.2,1) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){
+  .rv,html.js .rv{opacity:1!important; transform:none!important; transition:none}
+  .trace{stroke-dashoffset:0; animation:none!important}
+}
+
+.curve .body{fill:rgba(233,180,106,.16); stroke:rgba(233,180,106,.7); stroke-width:1.6}
+.curve .neck{fill:rgba(233,180,106,.12); stroke:rgba(233,180,106,.55); stroke-width:1.2}
+.curve .strg{stroke:rgba(246,217,168,.75); stroke-width:1}
+.curve .peg{fill:#e9b46a}
+.curve .bead{fill:#f6d9a8}
+.curve .lead{stroke:rgba(233,180,106,.4); stroke-width:1; stroke-dasharray:3 3}
+.curve .strg2{stroke:rgba(246,217,168,.45); stroke-width:1.4}
+.curve .nd{fill:#e9b46a}
+.curve .tchip rect{fill:rgba(255,255,255,.06); stroke:rgba(233,180,106,.45); stroke-width:1}
+.curve .tchip.first rect{fill:rgba(233,180,106,.25); stroke:rgba(233,180,106,.8)}
+.curve .tchip .ct{fill:#f2e2c8; font-family:var(--mono); font-size:12px; text-anchor:middle}
+.curve .stp .sc{fill:rgba(233,180,106,.2); stroke:#e9b46a; stroke-width:1.5}
+.curve .stp .sn{fill:#f6d9a8; font-family:var(--mono); font-size:12px; text-anchor:middle}
+.curve .stp .st{fill:#a2957f; font-size:9px; text-anchor:middle; font-family:var(--body)}
+.curve .arrow{stroke:#e9b46a; stroke-width:1.2; stroke-dasharray:4 3}
+.curve .blk-a{fill:rgba(233,180,106,.14); stroke:rgba(233,180,106,.5); stroke-width:1}
+.curve .blk-b{fill:rgba(120,150,200,.16); stroke:rgba(150,170,220,.5); stroke-width:1}
+.curve .flowt{fill:#f2e2c8; font-family:var(--mono); font-size:11px; text-anchor:middle}
+.curve .flows{fill:#a2957f; font-size:9px; text-anchor:middle; font-family:var(--body)}
+</style>
+<noscript><style>.rv{opacity:1!important;transform:none!important}.trace{stroke-dashoffset:0!important}</style></noscript>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="kicker mono"><span class="dot"></span>कक्षा 12 · हिंदुस्तानी संगीत · अध्याय 7</div>
+    <h1>चार तार, <span class="it">एक आधार</span></h1>
+    <p class="lede">तानपूरा कोई धुन नहीं बजाता — वह केवल ‘सा’ देता है। पर वही ‘सा’ पूरे गायन की नींव है। इस अध्याय में हम उसे मिलाना सीखेंगे।</p>
+    <div class="rule"></div>
+  </header>
+
+  <section class="story rv">
+    <div class="mono">कहानी आगे बढ़ती है</div>
+    <h2>पहली बार मिलाना</h2>
+    <p>गुरुजी ने पहली बार आनंद के हाथ में तानपूरा दिया। “आज तुम इसे मिलाओ।” आनंद ने खूँटियाँ घुमाईं और गर्व से बोला — “हो गया।”</p><p>गुरुजी ने मालकौंस गाना शुरू किया और रुक गए। “सुनो — तानपूरे पर पंचम बज रहा है, पर मालकौंस में पंचम ही नहीं आता। तुमने आधार ही गलत दे दिया।”</p><p>आनंद का चेहरा उतर गया। गुरुजी मुस्कुराए — “चिंता मत करो। तानपूरा वह ‘मौन शिक्षक’ है जो सही भी करता है और गलत भी। आज हम इसे ठीक से सीखेंगे।”</p><p>उन्होंने तानपूरा गोद में रखा और एक-एक तार छेड़ा — “पहला तार, फिर जोड़ी, फिर खरज। और अंत में मनका से वह सूक्ष्म सुधार जो कान ही पकड़ सकता है।”</p>
+  </section>
+
+  <main>
+    
+    <section class="orn rv" id="s01">
+      <div class="orn-head">
+        <div class="n">01</div>
+        <h2>तानपूरा क्या है<span class="en">What a tanpura is</span></h2>
+        <div class="verb">आधार वाद्य</div>
+      </div>
+      <div class="grid2">
+        <div>
+          <p class="quote">गुरुजी ने कहा — “देखो, इस पर कोई गीत नहीं बजता। यह सिर्फ़ एक स्वर पर टिका रहता है — और उसी एक स्वर पर तुम्हारा पूरा गायन खड़ा होता है।”</p>
+          <div class="card"><h3>परिभाषा</h3><p>तानपूरा चार तारों वाला तंत वाद्य है, जिस पर कोई गीत या सरगम नहीं बजाई जाती। यह गायक को आधार षड्ज (सा) देकर स्वर की भूमि तैयार करता है; इसे तम्बूरा, तुम्बरी, सुंबरा भी कहते हैं।</p></div>
+          <div class="card sub" style="margin-top:12px"><h3>ध्यान दें</h3><p>इसके अंग हैं — तुम्बा (गोल ध्वनि-कुंड), दंड (गर्दन), खूँटियाँ, चार तार (तीन स्टील, चौथा पीतल), घोड़ा व जावारी तथा मनके। मर्दानी तानपूरा पुरुष-स्वर के लिए बड़ा व भारी होता है, जनानी स्त्री-स्वर के लिए छोटा व हल्का।</p></div>
+          <div class="example"><b>उदाहरण</b>तुम्बा · दंड · खूँटियाँ · मनका · जावारी — पाँच मुख्य अंग</div>
+        </div>
+        <div>
+          <div class="fig">
+            <div class="cap">तानपूरे के अंग</div>
+            <svg class="curve" viewBox="0 0 460 150" role="img" aria-label="anatomy"><circle class="body" cx="86" cy="108" r="30" /><rect class="neck" x="100" y="20" width="10" height="80" rx="4" /><line class="strg" x1="101.0" y1="24" x2="101.0" y2="104" /><line class="strg" x1="103.6" y1="24" x2="103.6" y2="104" /><line class="strg" x1="106.2" y1="24" x2="106.2" y2="104" /><line class="strg" x1="108.8" y1="24" x2="108.8" y2="104" /><circle class="peg" cx="105" cy="24" r="3" /><circle class="bead" cx="105" cy="66" r="3.4" /><line class="lead" x1="106" y1="120" x2="140" y2="120" /><text x="150" y="126" class="lane">तुम्बा</text><text x="150" y="30" class="lane">दंड</text><text x="150" y="22" class="lane">खूँटियाँ</text><text x="150" y="70" class="lane">मनका</text><text x="150" y="112" class="lane">जावारी</text></svg>
+            <button class="replay" type="button">▶ फिर से देखें</button>
+          </div>
+          <ul class="points"><li>तानपूरा ‘एकल वाद्य’ नहीं, ‘आधार वाद्य’ है।</li><li>इसका नाद निरंतर चलता है, इसीलिए स्वरों की भूमि बनी रहती है।</li><li>चौथा तार सबसे मोटा और प्रायः पीतल का होता है।</li></ul>
+          <div class="exam"><span class="tag">बोर्ड</span><p>तानपूरे की परिभाषा, उसके अंग तथा ‘आधार षड्ज’ का अर्थ — तीनों सामान्य प्रश्न हैं।</p></div>
+        </div>
+      </div>
+    </section>
+    <section class="orn rv" id="s02">
+      <div class="orn-head">
+        <div class="n">02</div>
+        <h2>चार तार का मिलान<span class="en">Tuning four strings</span></h2>
+        <div class="verb">प स स स</div>
+      </div>
+      <div class="grid2">
+        <div>
+          <p class="quote">गुरुजी ने एक-एक तार छेड़ा — “पहला तार मंद्र पंचम पर, बीच के दो मध्य सा पर, और चौथा मंद्र सा पर। देखो, प स स स।”</p>
+          <div class="card"><h3>परिभाषा</h3><p>तानपूरे का सामान्य मिलान ‘प स स स’ है — पहला तार मंद्र पंचम, बीच के दो तार (जोड़ी) मध्य षड्ज तथा चौथा तार (खरज) मंद्र षड्ज पर मिलाया जाता है।</p></div>
+          <div class="card sub" style="margin-top:12px"><h3>ध्यान दें</h3><p>जोड़ी के दोनों तार एक ही स्वर पर होने चाहिए — यही मिलान की पहली शर्त है। खरज मध्य सा से ठीक एक सप्तक नीचे रहता है, जिससे ध्वनि में गहराई आती है।</p></div>
+          <div class="example"><b>उदाहरण</b>प (मंद्र पंचम) · स (मध्य) · स (मध्य) · स. (मंद्र)</div>
+        </div>
+        <div>
+          <div class="fig">
+            <div class="cap">चार तार, चार स्वर</div>
+            <svg class="curve" viewBox="0 0 460 150" role="img" aria-label="strings"><line class="strg2" x1="26" y1="34" x2="330" y2="34" /><circle class="nd" cx="26" cy="34" r="5" /><text x="10" y="38" class="lane">प</text><text x="342" y="38" class="lane">पहला तार</text><line class="strg2" x1="26" y1="60" x2="330" y2="60" /><circle class="nd" cx="26" cy="60" r="5" /><text x="10" y="64" class="lane">स</text><text x="342" y="64" class="lane">जोड़ी</text><line class="strg2" x1="26" y1="86" x2="330" y2="86" /><circle class="nd" cx="26" cy="86" r="5" /><text x="10" y="90" class="lane">स</text><text x="342" y="90" class="lane">जोड़ी</text><line class="strg2" x1="26" y1="112" x2="330" y2="112" /><circle class="nd" cx="26" cy="112" r="5" /><text x="10" y="116" class="lane">स.</text><text x="342" y="116" class="lane">खरज</text><text x="26" y="142" class="lane">प स स स — सामान्य मिलान</text></svg>
+            <button class="replay" type="button">▶ फिर से देखें</button>
+          </div>
+          <ul class="points"><li>तीन तार स्टील के और चौथा पीतल का — इससे नाद में रंग आता है।</li><li>जोड़ी के दोनों तार में ज़रा भी अंतर रहा तो ‘बीन’ जैसी धड़कन सुनाई देती है।</li><li>खरज को मध्य सा पर मिलाना गलती है — उससे गहराई समाप्त हो जाती है।</li></ul>
+          <div class="exam"><span class="tag">बोर्ड</span><p>चारों तारों के स्वर तथा जोड़ी-खरज का अर्थ — यह सबसे अधिक पूछा जाने वाला प्रश्न है।</p></div>
+        </div>
+      </div>
+    </section>
+    <section class="orn rv" id="s03">
+      <div class="orn-head">
+        <div class="n">03</div>
+        <h2>राग के अनुसार बदलाव<span class="en">Tuning by raga</span></h2>
+        <div class="verb">तीन स्थितियाँ</div>
+      </div>
+      <div class="grid2">
+        <div>
+          <p class="quote">गुरुजी ने पूछा — “अगर राग में पंचम ही न हो तो?” आनंद चुप रहा। “तब पहला तार मध्यम पर मिलाते हैं — और जहाँ मध्यम भी क्षीण हो, वहाँ निषाद पर।”</p>
+          <div class="card"><h3>परिभाषा</h3><p>तानपूरे का पहला तार राग के अनुसार बदलता है — जहाँ पंचम प्रमुख हो वहाँ ‘प स स स’; जहाँ पंचम वर्जित हो वहाँ ‘म स स स’; और जहाँ पंचम तथा शुद्ध मध्यम दोनों क्षीण हों वहाँ ‘नि स स स’।</p></div>
+          <div class="card sub" style="margin-top:12px"><h3>ध्यान दें</h3><p>जोड़ी तथा खरज कभी नहीं बदलते — केवल पहला तार बदलता है। कारण स्पष्ट है: तानपूरा राग के विरुद्ध स्वर नहीं बजा सकता, अन्यथा आधार ही बेसुरा अनुभव होगा।</p></div>
+          <div class="example"><b>उदाहरण</b>भैरव, यमन, बिलावल — प स स स · मालकौंस, बागेश्री — म स स स · मारवा, पूरिया, सोहनी — नि स स स</div>
+        </div>
+        <div>
+          <div class="fig">
+            <div class="cap">राग के अनुसार मिलान</div>
+            <svg class="curve" viewBox="0 0 460 150" role="img" aria-label="tunings"><g class="tchip first"><rect x="24" y="26" width="38" height="26" rx="6" /><text x="43" y="43" class="ct">प</text></g><g class="tchip"><rect x="70" y="26" width="38" height="26" rx="6" /><text x="89" y="43" class="ct">स</text></g><g class="tchip"><rect x="116" y="26" width="38" height="26" rx="6" /><text x="135" y="43" class="ct">स</text></g><g class="tchip"><rect x="162" y="26" width="38" height="26" rx="6" /><text x="181" y="43" class="ct">स</text></g><text x="222" y="43" class="lane">भैरव · यमन · बिलावल</text><g class="tchip first"><rect x="24" y="70" width="38" height="26" rx="6" /><text x="43" y="87" class="ct">म</text></g><g class="tchip"><rect x="70" y="70" width="38" height="26" rx="6" /><text x="89" y="87" class="ct">स</text></g><g class="tchip"><rect x="116" y="70" width="38" height="26" rx="6" /><text x="135" y="87" class="ct">स</text></g><g class="tchip"><rect x="162" y="70" width="38" height="26" rx="6" /><text x="181" y="87" class="ct">स</text></g><text x="222" y="87" class="lane">मालकौंस · बागेश्री</text><g class="tchip first"><rect x="24" y="114" width="38" height="26" rx="6" /><text x="43" y="131" class="ct">नि</text></g><g class="tchip"><rect x="70" y="114" width="38" height="26" rx="6" /><text x="89" y="131" class="ct">स</text></g><g class="tchip"><rect x="116" y="114" width="38" height="26" rx="6" /><text x="135" y="131" class="ct">स</text></g><g class="tchip"><rect x="162" y="114" width="38" height="26" rx="6" /><text x="181" y="131" class="ct">स</text></g><text x="222" y="131" class="lane">मारवा · पूरिया · सोहनी</text></svg>
+            <button class="replay" type="button">▶ फिर से देखें</button>
+          </div>
+          <ul class="points"><li>यह नियम याद रखें — जो स्वर राग में प्रमुख है, वही पहले तार पर आएगा।</li><li>मालकौंस में पंचम पर मिलाना सबसे सामान्य गलती है।</li><li>आधुनिक इलेक्ट्रॉनिक तानपूरे में भी यही तीन विकल्प होते हैं।</li></ul>
+          <div class="exam"><span class="tag">बोर्ड</span><p>‘पंचम वर्जित रागों में तानपूरा किस स्वर पर मिलाएँगे’ — यह प्रश्न लगभग हर वर्ष आता है।</p></div>
+        </div>
+      </div>
+    </section>
+    <section class="orn rv" id="s04">
+      <div class="orn-head">
+        <div class="n">04</div>
+        <h2>मिलाने का क्रम<span class="en">The order of tuning</span></h2>
+        <div class="verb">पाँच कदम</div>
+      </div>
+      <div class="grid2">
+        <div>
+          <p class="quote">गुरुजी ने कहा — “जल्दबाज़ी मत करो। पहले अपना सा तय करो, फिर जोड़ी, फिर खरज, फिर पहला तार, और अंत में मनका।”</p>
+          <div class="card"><h3>परिभाषा</h3><p>मिलाने का क्रम — (1) पहले अपने स्वर का सा तय करें, (2) जोड़ी के एक तार को मध्य सा पर मिलाएँ, फिर दूसरे को उसी पर, (3) खरज को मंद्र सा पर, (4) राग के अनुसार पहला तार, (5) मनके से सूक्ष्म सुधार।</p></div>
+          <div class="card sub" style="margin-top:12px"><h3>ध्यान दें</h3><p>सूक्ष्म सुधार मनके से होता है, झंकार जावारी के धागों को धीरे-धीरे खिसकाने से खुलती है। मिलाने के बाद चारों तार बारी-बारी छेड़कर जाँचें कि कहीं कोई बेसुरापन नहीं रह गया।</p></div>
+          <div class="example"><b>उदाहरण</b>सा तय → जोड़ी → खरज → पहला तार → मनका → जाँच</div>
+        </div>
+        <div>
+          <div class="fig">
+            <div class="cap">मिलाने का क्रम</div>
+            <svg class="curve" viewBox="0 0 460 150" role="img" aria-label="steps"><g class="stp"><circle class="sc" cx="48" cy="58" r="17" /><text x="48" y="63" class="sn">1</text><text x="48" y="96" class="st">आधार सा</text></g><line class="arrow" x1="70" y1="58" x2="114" y2="58" /><g class="stp"><circle class="sc" cx="140" cy="58" r="17" /><text x="140" y="63" class="sn">2</text><text x="140" y="96" class="st">जोड़ी</text></g><line class="arrow" x1="162" y1="58" x2="206" y2="58" /><g class="stp"><circle class="sc" cx="232" cy="58" r="17" /><text x="232" y="63" class="sn">3</text><text x="232" y="96" class="st">खरज</text></g><line class="arrow" x1="254" y1="58" x2="298" y2="58" /><g class="stp"><circle class="sc" cx="324" cy="58" r="17" /><text x="324" y="63" class="sn">4</text><text x="324" y="96" class="st">पहला तार</text></g><line class="arrow" x1="346" y1="58" x2="390" y2="58" /><g class="stp"><circle class="sc" cx="416" cy="58" r="17" /><text x="416" y="63" class="sn">5</text><text x="416" y="96" class="st">मनका</text></g></svg>
+            <button class="replay" type="button">▶ फिर से देखें</button>
+          </div>
+          <ul class="points"><li>तानपूरा गायक के सा पर मिलता है, गायक तानपूरे के सा पर नहीं ढलता।</li><li>तार को एकदम न कसें — धीरे-धीरे खूँटी घुमाएँ।</li><li>मौसम बदलने पर स्वर फिसलता है, अतः हर बैठक से पहले पुनः मिलाएँ।</li></ul>
+          <div class="exam"><span class="tag">बोर्ड</span><p>‘तानपूरा मिलाने की विधि क्रम से लिखिए’ — यह दीर्घ उत्तर का प्रश्न है; पाँचों कदम लिखें।</p></div>
+        </div>
+      </div>
+    </section>
+    <section class="orn rv" id="s05">
+      <div class="orn-head">
+        <div class="n">05</div>
+        <h2>सावधानियाँ और आज<span class="en">Care and today</span></h2>
+        <div class="verb">देखभाल</div>
+      </div>
+      <div class="grid2">
+        <div>
+          <p class="quote">गुरुजी ने तानपूरा थैले में रखा — “धूप से बचाओ, नमी से बचाओ, और तार कभी एकदम मत कसो। यह वाद्य नहीं, साथी है।”</p>
+          <div class="card"><h3>परिभाषा</h3><p>तानपूरे की देखभाल आवश्यक है — धूप, नमी तथा अत्यधिक गर्मी से बचाव, समय-समय पर तार बदलना, तुम्बे की दरार से सुरक्षा तथा बजाने के बाद धूल से सफ़ाई।</p></div>
+          <div class="card sub" style="margin-top:12px"><h3>ध्यान दें</h3><p>आज अनेक स्थानों पर इलेक्ट्रॉनिक तानपूरा (श्रुति-पेटी) प्रयुक्त होता है — वह तुरंत तैयार मिलता है, पर उसकी ध्वनि में सहायक नाद कम होते हैं। शास्त्रीय प्रस्तुति में मूल तानपूरा ही आदर्श माना जाता है।</p></div>
+          <div class="example"><b>उदाहरण</b>तानपूरा — जीवंत नाद · श्रुति-पेटी — सुविधा, पर सपाट ध्वनि</div>
+        </div>
+        <div>
+          <div class="fig">
+            <div class="cap">दो तानपूरे</div>
+            <svg class="curve" viewBox="0 0 460 150" role="img" aria-label="compare"><rect class="blk-a" x="14" y="22" width="210" height="106" rx="10" /><rect class="blk-b" x="236" y="22" width="210" height="106" rx="10" /><text x="119" y="48" class="flowt">तानपूरा</text><text x="119" y="70" class="flows">जीवंत तार-नाद</text><text x="119" y="92" class="flows">अनेक सहायक नाद</text><text x="119" y="114" class="flows">मिलान सीखना पड़ता</text><text x="341" y="48" class="flowt">इलेक्ट्रॉनिक</text><text x="341" y="70" class="flows">निर्मित ध्वनि</text><text x="341" y="92" class="flows">सीमित नाद</text><text x="341" y="114" class="flows">तुरंत तैयार</text></svg>
+            <button class="replay" type="button">▶ फिर से देखें</button>
+          </div>
+          <ul class="points"><li>नया तार पहले कुछ दिन बार-बार बिगड़ता है — यह सामान्य है।</li><li>मिलाने में सबसे बड़ा सहारा कान है, यंत्र नहीं।</li><li>मिलान सीखना स्वर-प्रशिक्षण का ही एक अंग है।</li></ul>
+          <div class="exam"><span class="tag">बोर्ड</span><p>‘तानपूरा और इलेक्ट्रॉनिक तानपूरा में अंतर’ तथा ‘देखभाल’ — दोनों प्रश्न पूछे जाते हैं।</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <section class="sec-head rv" id="table">
+    <div class="mono">एक नज़र में</div>
+    <h2>तीन मिलान, तीन स्थितियाँ</h2>
+  </section>
+  <div class="tablewrap rv">
+    <table>
+      <thead><tr><th>मिलान</th><th>कब</th><th>उदाहरण राग</th><th>पहला तार</th></tr></thead>
+      <tbody><tr><td>प स स स</td><td>पंचम प्रमुख या उपस्थित</td><td>भैरव, यमन, बिलावल, खमाज</td><td>मंद्र पंचम</td></tr><tr><td>म स स स</td><td>पंचम वर्जित</td><td>मालकौंस, बागेश्री</td><td>मंद्र मध्यम</td></tr><tr><td>नि स स स</td><td>पंचम व शुद्ध मध्यम क्षीण</td><td>मारवा, पूरिया, सोहनी</td><td>मंद्र निषाद</td></tr></tbody>
+    </table>
+  </div>
+
+  <section class="sec-head rv" id="notation">
+    <div class="mono">जाँच-सूची</div>
+    <h2>मिलाने के बाद क्या जाँचें</h2>
+  </section>
+  <div class="nota rv"><div class="nota-row"><div class="k">जोड़ी</div><div class="v">दोनों तार एक ही स्वर पर</div><div class="sym">स = स</div></div><div class="nota-row"><div class="k">खरज</div><div class="v">ठीक एक सप्तक नीचे</div><div class="sym">स. = स ÷ 2</div></div><div class="nota-row"><div class="k">पहला तार</div><div class="v">राग के अनुसार</div><div class="sym">प / म / नि</div></div><div class="nota-row"><div class="k">ध्वनि</div><div class="v">कोई ‘बीन’ जैसी धड़कन नहीं</div><div class="sym">शुद्ध नाद</div></div></div>
+
+  <section class="sec-head rv" id="tips">
+    <div class="mono">परीक्षा-रणनीति</div>
+    <h2>अंक कहाँ टिकते हैं</h2>
+  </section>
+  <div class="tips rv"><div class="tip"><div class="n">01</div><p>‘प स स स’ और उसके तीन रूप (प/म/नि) एक साथ याद करें — यही पूरा अध्याय है।</p></div><div class="tip"><div class="n">02</div><p>मिलाने का क्रम पाँच बिंदुओं में लिखें; क्रम बिगड़ा तो उत्तर अधूरा लगता है।</p></div><div class="tip"><div class="n">03</div><p>‘जोड़ी’ और ‘खरज’ शब्दों का अर्थ स्पष्ट लिखें — परीक्षक इन्हीं शब्दों पर अंक देता है।</p></div><div class="tip"><div class="n">04</div><p>मालकौंस और मारवा के उदाहरण अवश्य दें — वर्जित स्वर वाला प्रश्न इन्हीं से बनता है।</p></div><div class="tip"><div class="n">05</div><p>प्रायोगिक में तानपूरा मिलाकर दिखाएँ और साथ में कारण बताएँ — ‘क्यों इस स्वर पर’ यही असली परीक्षा है।</p></div></div>
+
+  <section class="sec-head rv" id="memory">
+    <div class="mono">याद रखने की कुंजी</div>
+    <h2>एक सूत्र, तीन मिलान</h2>
+  </section>
+  <div class="rv">
+    <div class="mnem"><div class="chip"><span class="c">1</span><span class="t"><b>प</b> → पंचम उपस्थित — प स स स</span></div><div class="chip"><span class="c">2</span><span class="t"><b>म</b> → पंचम वर्जित — म स स स</span></div><div class="chip"><span class="c">3</span><span class="t"><b>नि</b> → दोनों क्षीण — नि स स स</span></div></div>
+    <p class="mnem-line">जो स्वर राग में प्रमुख, वही पहले तार पर। बस यही एक सूत्र पूरा अध्याय समझा देता है।</p>
+  </div>
+
+  <section class="close rv">
+    <h2>तानपूरा गोद में</h2>
+    <p>शाम को आनंद ने स्वयं तानपूरा मिलाया — मालकौंस के लिए ‘म स स स’। गुरुजी ने सुना और बस सिर हिला दिया। वही सिर हिलाना आनंद के लिए पूरे दिन का सबसे बड़ा सम्मान था।</p>
+  </section>
+
+  <footer>कक्षा 12 संगीत · अध्याय 7 · अध्ययन-नोट्स · हिंदी</footer>
+</div>
+
+<script>
+(function(){
+  var items = document.querySelectorAll('.rv');
+  if(!('IntersectionObserver' in window)){ items.forEach(function(e){e.classList.add('in')}); return; }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+    });
+  }, {threshold:.16, rootMargin:'0px 0px -8% 0px'});
+  items.forEach(function(e){ io.observe(e) });
+  setTimeout(function(){
+    if(document.querySelectorAll('.rv.in').length === 0){
+      items.forEach(function(e){ e.classList.add('in') });
+    }
+  }, 1400);
+
+  document.querySelectorAll('.replay').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var box = btn.closest('.fig');
+      var p = box.querySelector('.trace');
+      p.style.animation='none'; void p.offsetWidth;
+      p.style.animation='draw 1.5s cubic-bezier(.4,0,.2,1) forwards';
+    });
+  });
+})();
+</script>
+</body>
+</html>

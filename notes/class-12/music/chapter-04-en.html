@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>document.documentElement.className+=" js";</script>
+<title>Chapter 4 — Sangeet Ratnakar and Sangeet Parijat</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f1e6; --bg2:#f2e9d9; --surface:#fffdf7; --surface2:#fbf5e9;
+  --ink:#241f19; --ink2:#4a4034; --dim:#75685a;
+  --line:rgba(36,31,25,.12); --line2:rgba(36,31,25,.07);
+  --terra:#b4451f; --terra-dim:#f2e0d5;
+  --green:#3d6b52; --green-dim:#dfe9e0;
+  --gold:#b5842b; --gold-dim:#f5e9cd;
+  --plum:#6d3550;
+  --serif:'Instrument Serif', Georgia, serif;
+  --body:'IBM Plex Sans','Tiro Devanagari Hindi', system-ui, sans-serif;
+  --mono:'IBM Plex Mono', ui-monospace, monospace;
+  --dev:'Tiro Devanagari Hindi','IBM Plex Sans', serif;
+  --maxw:1080px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:var(--body); font-size:17px; line-height:1.68; font-weight:300;
+  -webkit-font-smoothing:antialiased;
+  background-image:
+    radial-gradient(900px 420px at 12% -6%, rgba(180,69,31,.09), transparent 70%),
+    radial-gradient(760px 380px at 92% 4%, rgba(61,107,82,.08), transparent 70%),
+    repeating-linear-gradient(0deg, rgba(36,31,25,.028) 0 1px, transparent 1px 26px);
+}
+h1,h2,h3{font-family:var(--serif); font-weight:400; letter-spacing:-.01em; margin:0}
+.wrap{max-width:var(--maxw); margin:0 auto; padding:0 26px}
+.mono{font-family:var(--mono); font-size:11.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--dim)}
+
+/* ---------- hero ---------- */
+.hero{padding:74px 0 44px; position:relative}
+.hero .kicker{display:flex; gap:12px; align-items:center; margin-bottom:26px}
+.hero .kicker .dot{width:7px;height:7px;border-radius:50%;background:var(--terra);display:inline-block}
+.hero h1{font-size:clamp(44px,7.4vw,88px); line-height:.96}
+.hero h1 .it{font-style:italic; color:var(--terra)}
+.hero .lede{margin:26px 0 0; max-width:60ch; font-size:18.5px; color:var(--ink2)}
+.hero .rule{height:1px; background:linear-gradient(90deg,var(--terra),var(--gold) 42%,transparent); margin-top:40px}
+
+/* ---------- story ---------- */
+.story{margin:56px 0 0; padding:34px 34px 30px; background:var(--surface);
+  border:1px solid var(--line); border-left:4px solid var(--terra);
+  border-radius:2px 14px 14px 2px; box-shadow:0 1px 0 rgba(36,31,25,.04), 0 18px 40px -32px rgba(36,31,25,.5)}
+.story h2{font-size:30px; margin:8px 0 16px}
+.story p{margin:0 0 13px; color:var(--ink2)}
+.story p:last-child{margin-bottom:0}
+.story .who{color:var(--terra); font-weight:500}
+
+/* ---------- ornament sections ---------- */
+.orn{margin:64px 0 0; padding-top:34px; border-top:1px solid var(--line)}
+.orn-head{display:grid; grid-template-columns:auto 1fr auto; gap:18px; align-items:baseline}
+.orn-head .n{font-family:var(--mono); font-size:13px; color:var(--terra); letter-spacing:.1em}
+.orn-head h2{font-size:clamp(30px,4.6vw,46px); line-height:1.05}
+.orn-head h2 .en{font-family:var(--serif); font-style:italic; color:var(--dim); font-size:.62em; margin-left:10px}
+.orn-head .verb{font-family:var(--mono); font-size:11px; letter-spacing:.14em; text-transform:uppercase;
+  color:var(--green); background:var(--green-dim); padding:5px 10px; border-radius:99px; white-space:nowrap}
+
+.grid2{display:grid; grid-template-columns:1.15fr .85fr; gap:26px; margin-top:24px; align-items:start}
+@media (max-width:860px){ .grid2{grid-template-columns:1fr} }
+
+.quote{font-family:var(--serif); font-style:italic; font-size:20.5px; line-height:1.55;
+  color:var(--ink); padding-left:18px; border-left:2px solid var(--gold); margin:0 0 22px}
+
+.card{background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:20px 22px}
+.card h3{font-size:15px; font-family:var(--mono); letter-spacing:.13em; text-transform:uppercase;
+  color:var(--terra); margin-bottom:9px; font-weight:500}
+.card p{margin:0; color:var(--ink2); font-size:16px}
+.card.sub{background:var(--surface2); border-style:dashed}
+.card.sub h3{color:var(--green)}
+
+.example{margin-top:14px; background:var(--gold-dim); border:1px solid rgba(181,132,43,.34);
+  border-radius:10px; padding:12px 16px; font-family:var(--mono); font-size:13.5px; color:#6b4d12;
+  overflow-wrap:break-word}
+.example b{font-family:var(--mono); font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; display:block; margin-bottom:4px; color:#8a6a20}
+
+/* figure */
+.fig{background:#201b16; border-radius:14px; padding:14px 14px 8px; border:1px solid rgba(0,0,0,.3)}
+.fig .cap{font-family:var(--mono); font-size:10.5px; letter-spacing:.13em; text-transform:uppercase;
+  color:#c9b79c; margin:2px 0 8px 4px}
+.curve{width:100%; height:auto; display:block}
+.curve .grid line{stroke:rgba(255,255,255,.10); stroke-width:1; stroke-dasharray:3 5}
+.curve .lane{fill:#8d7f6c; font-family:var(--mono); font-size:9px}
+.curve .trace{fill:none; stroke:#e9b46a; stroke-width:2.6; stroke-linecap:round; stroke-linejoin:round;
+  filter:drop-shadow(0 0 5px rgba(233,180,106,.45))}
+.replay{display:inline-flex; align-items:center; gap:7px; margin:6px 4px 4px; cursor:pointer;
+  font-family:var(--mono); font-size:10.5px; letter-spacing:.13em; text-transform:uppercase;
+  color:#e9d9c4; background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.16);
+  border-radius:99px; padding:5px 12px; transition:background .2s, border-color .2s}
+.replay:hover{background:rgba(255,255,255,.14); border-color:rgba(233,180,106,.6)}
+
+.points{margin:22px 0 0; padding:0; list-style:none}
+.points li{position:relative; padding-left:22px; margin-bottom:9px; color:var(--ink2); font-size:16px}
+.points li::before{content:""; position:absolute; left:2px; top:11px; width:6px; height:6px;
+  background:var(--terra); border-radius:50%}
+
+.exam{margin-top:20px; display:flex; gap:12px; align-items:flex-start;
+  background:var(--terra-dim); border:1px solid rgba(180,69,31,.24); border-radius:10px; padding:13px 16px}
+.exam .tag{font-family:var(--mono); font-size:10px; letter-spacing:.14em; text-transform:uppercase;
+  color:#fff; background:var(--terra); padding:3px 8px; border-radius:4px; white-space:nowrap; margin-top:2px}
+.exam p{margin:0; font-size:15.5px; color:#5d2a16}
+
+/* ---------- table ---------- */
+.sec-head{margin:78px 0 22px; padding-top:32px; border-top:1px solid var(--line)}
+.sec-head h2{font-size:clamp(28px,4.4vw,42px)}
+.tablewrap{overflow-x:auto; border:1px solid var(--line); border-radius:12px; background:var(--surface)}
+table{width:100%; border-collapse:collapse; font-size:14.6px; min-width:720px}
+th{font-family:var(--mono); font-size:10.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--dim);
+  text-align:left; padding:13px 14px; border-bottom:1px solid var(--line); background:var(--surface2);
+  position:sticky; top:0}
+td{padding:12px 14px; border-bottom:1px solid var(--line2); color:var(--ink2); vertical-align:top}
+tbody tr:nth-child(even){background:rgba(36,31,25,.022)}
+tbody tr:hover{background:var(--gold-dim)}
+td:first-child{font-weight:500; color:var(--ink)}
+
+/* ---------- notation list ---------- */
+.nota{display:grid; gap:10px}
+.nota-row{display:grid; grid-template-columns:110px 1fr auto; gap:14px; align-items:center;
+  background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:12px 16px}
+.nota-row .k{font-weight:500; color:var(--ink)}
+.nota-row .v{color:var(--ink2); font-size:15.5px}
+.nota-row .sym{font-family:var(--mono); font-size:14px; color:var(--terra); background:var(--terra-dim);
+  padding:4px 10px; border-radius:6px; white-space:nowrap}
+@media (max-width:640px){ .nota-row{grid-template-columns:1fr; gap:6px} }
+
+/* ---------- tips ---------- */
+.tips{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px}
+.tip{background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:16px 18px;
+  border-top:3px solid var(--green)}
+.tip .n{font-family:var(--mono); font-size:11px; color:var(--green); letter-spacing:.1em}
+.tip p{margin:6px 0 0; font-size:15.5px; color:var(--ink2)}
+
+/* ---------- mnemonic ---------- */
+.mnem{display:flex; flex-wrap:wrap; gap:12px; margin:22px 0 18px}
+.chip{display:flex; align-items:center; gap:10px; background:var(--surface); border:1px solid var(--line);
+  border-radius:99px; padding:9px 18px 9px 12px}
+.chip .c{width:26px; height:26px; border-radius:50%; background:var(--plum); color:#fff;
+  font-family:var(--mono); font-size:11px; display:grid; place-items:center}
+.chip .t{font-size:15.5px; color:var(--ink2)}
+.chip b{font-weight:500; color:var(--ink)}
+.mnem-line{font-family:var(--serif); font-style:italic; font-size:21px; color:var(--terra); margin:0}
+
+/* ---------- close ---------- */
+.close{margin:70px 0 40px; padding:34px; background:#201b16; color:#f0e6d6; border-radius:16px}
+.close h2{font-size:30px; color:#fff; margin-bottom:12px}
+.close p{margin:0; color:#cdbfa9; font-size:17px}
+footer{padding:26px 0 60px; border-top:1px solid var(--line); color:var(--dim);
+  font-family:var(--mono); font-size:11px; letter-spacing:.12em; text-transform:uppercase}
+
+/* ---------- reveal ---------- */
+.rv{opacity:1; transform:none}
+html.js .rv{opacity:1; transform:none}
+@media print{.rv{opacity:1!important; transform:none!important}}
+.trace{stroke-dasharray:1400; stroke-dashoffset:1400}
+.in .trace{animation:draw 1.5s cubic-bezier(.4,0,.2,1) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){
+  .rv,html.js .rv{opacity:1!important; transform:none!important; transition:none}
+  .trace{stroke-dashoffset:0; animation:none!important}
+}
+
+.curve .fam{stroke:rgba(255,255,255,.22); stroke-width:1.4; fill:none}
+.curve .pg rect{fill:rgba(233,180,106,.16); stroke:rgba(233,180,106,.5); stroke-width:1}
+.curve .pg .pn{fill:#e9b46a; font-family:var(--mono); font-size:9px}
+.curve .pg .pl{fill:#f0e2c8; font-size:9.5px; font-family:var(--body)}
+.curve .chip-s rect{fill:rgba(255,255,255,.06); stroke:rgba(233,180,106,.5); stroke-width:1}
+.curve .chip-s .ct{fill:#e8d9c1; font-size:9px; text-anchor:middle; font-family:var(--body)}
+.curve .bar rect{fill:rgba(233,180,106,.28); stroke:rgba(233,180,106,.65); stroke-width:1}
+.curve .bar .bl{fill:#a2957f; font-size:8px; text-anchor:middle; font-family:var(--mono)}
+.curve .string{stroke:rgba(240,226,200,.55); stroke-width:1.6}
+.curve .fret{stroke:rgba(233,180,106,.7); stroke-width:1.2}
+.curve .sh{fill:#f6d9a8}
+.curve .blk-a{fill:rgba(233,180,106,.14); stroke:rgba(233,180,106,.5); stroke-width:1}
+.curve .blk-b{fill:rgba(120,150,200,.16); stroke:rgba(150,170,220,.5); stroke-width:1}
+.curve .flowt{fill:#f2e2c8; font-family:var(--mono); font-size:11px; text-anchor:middle}
+.curve .flows{fill:#a2957f; font-size:9px; text-anchor:middle; font-family:var(--body)}
+.in .sh{animation:pop .5s ease forwards; opacity:0}
+@keyframes pop{to{opacity:1}}
+</style>
+<noscript><style>.rv{opacity:1!important;transform:none!important}.trace{stroke-dashoffset:0!important}</style></noscript>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="kicker mono"><span class="dot"></span>Class 12 · Hindustani Music · Chapter 4</div>
+    <h1>Two <span class="it">Books</span></h1>
+    <p class="lede">One treatise from the thirteenth century, one from the seventeenth. One maps the whole of music, the other measures notes on a veena string. Together they are the spine of Indian music theory.</p>
+    <div class="rule"></div>
+  </header>
+
+  <section class="story rv">
+    <div class="mono">The story continues</div>
+    <h2>The Third Shelf</h2>
+    <p>The guru opens the one shelf that had stayed shut. Inside are two books — one heavy, written on palm leaf; the other on clean paper, a hand-made copy.</p><p>“This first one is the Sangeet Ratnakar,” says the guru, “thirteenth century, by Pandit Sharangdev. It has seven chapters, which is why it is called Saptadhyayi.”</p><p>“And this second — Sangeet Parijat, about the seventeenth century, by Pandit Ahobal. It has five sections, and in it, for the first time, notes were measured and fixed on the veena’s string.”</p><p>Anand touches both and asks, “Which of them is greater?” The guru laughs — “One is a map, the other a measure. You cannot travel without either.”</p>
+  </section>
+
+  <main>
+    
+    <section class="orn rv" id="s01">
+      <div class="orn-head">
+        <div class="n">01</div>
+        <h2>The Ratnakar<span class="en">13th century</span></h2>
+        <div class="verb">thirteenth</div>
+      </div>
+      <div class="grid2">
+        <div>
+          <p class="quote">The guru opens a folio — “See, here it is written what music is.” And he reads — ‘geetam vaadyam tatha nrityam trayam sangeetam uchyate’ — singing, playing and dance, all three together are music.</p>
+          <div class="card"><h3>Definition</h3><p>The Sangeet Ratnakar is a Sanskrit treatise composed by Pandit Sharangdev in the thirteenth century (about 1210–1247 CE). Because it has seven chapters it is called ‘Saptadhyayi’, and it is regarded as the most authoritative music text after the Natyashastra.</p></div>
+          <div class="card sub" style="margin-top:12px"><h3>Note</h3><p>Sharangdev was a scholar of Kashmiri origin, son of Sodhal; he was attached to the court of the Yadava king Singhana at Devagiri (Daulatabad). Two famous commentaries exist — Simhabhupala’s ‘Sangitasudhakara’ and Kallinatha’s ‘Kalanidhi’.</p></div>
+          <div class="example"><b>Example</b>Seven chapters — Svaragata, Ragaviveka, Prakirnaka, Prabandha, Tala, Vadya, Nartana</div>
+        </div>
+        <div>
+          <div class="fig">
+            <div class="cap">seven chapters, one book</div>
+            <svg class="curve" viewBox="0 0 460 150" role="img" aria-label="seven"><g class="pg p0"><rect x="16" y="8" width="300" height="14" rx="4" /><text x="26" y="18" class="pn">1</text><text x="44" y="18" class="pl">Svara</text></g><g class="pg p1"><rect x="16" y="27" width="292" height="14" rx="4" /><text x="26" y="37" class="pn">2</text><text x="44" y="37" class="pl">Raga</text></g><g class="pg p2"><rect x="16" y="46" width="284" height="14" rx="4" /><text x="26" y="56" class="pn">3</text><text x="44" y="56" class="pl">Prakirnaka</text></g><g class="pg p3"><rect x="16" y="65" width="276" height="14" rx="4" /><text x="26" y="75" class="pn">4</text><text x="44" y="75" class="pl">Prabandha</text></g><g class="pg p4"><rect x="16" y="84" width="268" height="14" rx="4" /><text x="26" y="94" class="pn">5</text><text x="44" y="94" class="pl">Tala</text></g><g class="pg p5"><rect x="16" y="103" width="260" height="14" rx="4" /><text x="26" y="113" class="pn">6</text><text x="44" y="113" class="pl">Vadya</text></g><g class="pg p6"><rect x="16" y="122" width="252" height="14" rx="4" /><text x="26" y="132" class="pn">7</text><text x="44" y="132" class="pl">Nartana</text></g><text x="336" y="46" class="lane">seven chapters</text><text x="336" y="62" class="lane">Saptadhyayi</text><text x="336" y="86" class="lane" style="font-size:9px">13th century</text></svg>
+            <button class="replay" type="button">▶ replay</button>
+          </div>
+          <ul class="points"><li>It is the first treatise to treat singing, playing and dance together in full.</li><li>It describes both marga and deshi — the ancient and the regional — music.</li><li>Both the Hindustani and the Carnatic traditions still respect this work.</li></ul>
+          <div class="exam"><span class="tag">Board</span><p>Author, period, the names of the seven chapters and of the commentaries — all four are commonly asked.</p></div>
+        </div>
+      </div>
+    </section>
+    <section class="orn rv" id="s02">
+      <div class="orn-head">
+        <div class="n">02</div>
+        <h2>Inside the Ratnakar<span class="en">The full map</span></h2>
+        <div class="verb">the map</div>
+      </div>
+      <div class="grid2">
+        <div>
+          <p class="quote">The guru turns the pages — “Here are twenty-two shrutis, here gram and murchhana, here fifteen gamaks, here the classification of ragas, and at the end tala, instruments and dance.”</p>
+          <div class="card"><h3>Definition</h3><p>The Sangeet Ratnakar describes in detail the 22 shrutis, the seven shuddh notes, the gram-murchhana system, alankar and varna, the fifteen gamaks, the tenfold classification of ragas, tala, and the four classes of instruments.</p></div>
+          <div class="card sub" style="margin-top:12px"><h3>Note</h3><p>Ragas are classified into six marga and four deshi ragas (ten in all); the work describes 264 ragas. In the chapter on tala, five marga talas and 120 deshi talas are mentioned, along with the ‘tala-dashaprana’.</p></div>
+          <div class="example"><b>Example</b>Four classes of instruments — tata (string), sushir (wind), avanaddha (skin), ghana (metal)</div>
+        </div>
+        <div>
+          <div class="fig">
+            <div class="cap">inside the Ratnakar</div>
+            <svg class="curve" viewBox="0 0 460 150" role="img" aria-label="contents"><g class="chip-s c0"><rect x="12" y="34" width="102" height="34" rx="8" /><text x="63" y="55" class="ct">22 shrutis</text></g><g class="chip-s c1"><rect x="122" y="34" width="102" height="34" rx="8" /><text x="173" y="55" class="ct">gram-murchhana</text></g><g class="chip-s c2"><rect x="232" y="34" width="102" height="34" rx="8" /><text x="283" y="55" class="ct">15 gamaks</text></g><g class="chip-s c3"><rect x="342" y="34" width="102" height="34" rx="8" /><text x="393" y="55" class="ct">alankar-varna</text></g><g class="chip-s c4"><rect x="12" y="80" width="102" height="34" rx="8" /><text x="63" y="101" class="ct">264 ragas</text></g><g class="chip-s c5"><rect x="122" y="80" width="102" height="34" rx="8" /><text x="173" y="101" class="ct">120 talas</text></g><g class="chip-s c6"><rect x="232" y="80" width="102" height="34" rx="8" /><text x="283" y="101" class="ct">4 instrument classes</text></g><g class="chip-s c7"><rect x="342" y="80" width="102" height="34" rx="8" /><text x="393" y="101" class="ct">dance</text></g></svg>
+            <button class="replay" type="button">▶ replay</button>
+          </div>
+          <ul class="points"><li>For settling shrutis, Sharangdev described an experiment with two veenas — a scientific approach.</li><li>The definition of gamak and its fifteen kinds come from this very work.</li><li>The fourfold classification of instruments is still the one in use.</li></ul>
+          <div class="exam"><span class="tag">Board</span><p>A long answer on ‘the contents of the Ratnakar’, and ‘the four classes of instruments’ — both matter for marks.</p></div>
+        </div>
+      </div>
+    </section>
+    <section class="orn rv" id="s03">
+      <div class="orn-head">
+        <div class="n">03</div>
+        <h2>The Parijat<span class="en">17th century</span></h2>
+        <div class="verb">seventeenth</div>
+      </div>
+      <div class="grid2">
+        <div>
+          <p class="quote">Opening the second book, the guru says, “This was written about 1650 CE by Pandit Ahobal. It has five sections — svara, gram-murchhana, svara-vistar, gamak and samay.”</p>
+          <div class="card"><h3>Definition</h3><p>The Sangeet Parijat was composed by Pandit Ahobal (son of Krishna Pandit) in the seventeenth century, and has five main sections — svara, gram-murchhana, svara-vistar, gamak and samay.</p></div>
+          <div class="card sub" style="margin-top:12px"><h3>Note</h3><p>In this work the notes were measured and fixed on the veena’s string — the first time this was done. Its 22 shrutis are divided into five classes — dipta, ayata, karuna, mridu and madhya.</p></div>
+          <div class="example"><b>Example</b>Five sections — svara, gram-murchhana, svara-vistar, gamak, samay</div>
+        </div>
+        <div>
+          <div class="fig">
+            <div class="cap">the Parijat’s five sections</div>
+            <svg class="curve" viewBox="0 0 460 150" role="img" aria-label="five"><g class="bar b0"><rect x="26" y="82" width="56" height="30" rx="6" /><text x="54" y="128" class="bl">Svara</text></g><g class="bar b1"><rect x="110" y="66" width="56" height="46" rx="6" /><text x="138" y="128" class="bl">Gram-Murchhana</text></g><g class="bar b2"><rect x="194" y="50" width="56" height="62" rx="6" /><text x="222" y="128" class="bl">Svara-vistar</text></g><g class="bar b3"><rect x="278" y="34" width="56" height="78" rx="6" /><text x="306" y="128" class="bl">Gamak</text></g><g class="bar b4"><rect x="362" y="18" width="56" height="94" rx="6" /><text x="390" y="128" class="bl">Samay</text></g><line class="fam" x1="16" y1="113" x2="444" y2="113" /></svg>
+            <button class="replay" type="button">▶ replay</button>
+          </div>
+          <ul class="points"><li>Ahobal’s shuddh scale is held to be close to today’s ‘Kafi mela’.</li><li>Some editions give it eight chapters — there is disagreement on this.</li><li>In 1724 Pandit Dinanath translated it into Persian, which made it popular in north India.</li></ul>
+          <div class="exam"><span class="tag">Board</span><p>Author, period, the number of sections, and the Persian translation — all four are common questions.</p></div>
+        </div>
+      </div>
+    </section>
+    <section class="orn rv" id="s04">
+      <div class="orn-head">
+        <div class="n">04</div>
+        <h2>Notes on the veena<span class="en">The measure</span></h2>
+        <div class="verb">measure</div>
+      </div>
+      <div class="grid2">
+        <div>
+          <p class="quote">The guru lifts a veena — “What did Ahobal do? He measured notes not by ear but by the length of the string. On twelve frets he laid out twenty-two shrutis.”</p>
+          <div class="card"><h3>Definition</h3><p>The greatest gift of the Sangeet Parijat is that it fixed the positions of the seven shuddh and five vikrit notes by measuring them on the veena’s string, making the placing of notes ‘measurable’.</p></div>
+          <div class="card sub" style="margin-top:12px"><h3>Note</h3><p>The division of the 22 shrutis is expressed as 4-3-2-4-4-3-2, and they are placed in five classes. This mathematical approach gave rise later to the idea of thaat and mel.</p></div>
+          <div class="example"><b>Example</b>Sa(4) Re(3) Ga(2) Ma(4) Pa(4) Dha(3) Ni(2) = 22 shrutis</div>
+        </div>
+        <div>
+          <div class="fig">
+            <div class="cap">fixing notes on the veena</div>
+            <svg class="curve" viewBox="0 0 460 150" role="img" aria-label="veena"><line class="string" x1="20" y1="86" x2="440" y2="86" /><line class="fret" x1="40" y1="66" x2="40" y2="106" /><line class="fret" x1="74" y1="66" x2="74" y2="106" /><line class="fret" x1="108" y1="66" x2="108" y2="106" /><line class="fret" x1="142" y1="66" x2="142" y2="106" /><line class="fret" x1="176" y1="66" x2="176" y2="106" /><line class="fret" x1="210" y1="66" x2="210" y2="106" /><line class="fret" x1="244" y1="66" x2="244" y2="106" /><line class="fret" x1="278" y1="66" x2="278" y2="106" /><line class="fret" x1="312" y1="66" x2="312" y2="106" /><line class="fret" x1="346" y1="66" x2="346" y2="106" /><line class="fret" x1="380" y1="66" x2="380" y2="106" /><line class="fret" x1="414" y1="66" x2="414" y2="106" /><circle class="sh s0" cx="30" cy="52" r="3.2" /><circle class="sh s1" cx="49" cy="52" r="3.2" /><circle class="sh s2" cx="68" cy="52" r="3.2" /><circle class="sh s3" cx="87" cy="52" r="3.2" /><circle class="sh s4" cx="106" cy="52" r="3.2" /><circle class="sh s5" cx="125" cy="52" r="3.2" /><circle class="sh s6" cx="144" cy="52" r="3.2" /><circle class="sh s7" cx="163" cy="52" r="3.2" /><circle class="sh s8" cx="182" cy="52" r="3.2" /><circle class="sh s9" cx="201" cy="52" r="3.2" /><circle class="sh s10" cx="220" cy="52" r="3.2" /><circle class="sh s11" cx="239" cy="52" r="3.2" /><circle class="sh s12" cx="258" cy="52" r="3.2" /><circle class="sh s13" cx="277" cy="52" r="3.2" /><circle class="sh s14" cx="296" cy="52" r="3.2" /><circle class="sh s15" cx="315" cy="52" r="3.2" /><circle class="sh s16" cx="334" cy="52" r="3.2" /><circle class="sh s17" cx="353" cy="52" r="3.2" /><circle class="sh s18" cx="372" cy="52" r="3.2" /><circle class="sh s19" cx="391" cy="52" r="3.2" /><circle class="sh s20" cx="410" cy="52" r="3.2" /><circle class="sh s21" cx="429" cy="52" r="3.2" /><text x="20" y="132" class="lane">twelve frets, twenty-two shrutis</text></svg>
+            <button class="replay" type="button">▶ replay</button>
+          </div>
+          <ul class="points"><li>It was the first big step from a ‘science of the ear’ to a ‘science of measure’.</li><li>Ahobal also explained vadi, samvadi, anuvadi and vivadi.</li><li>The kinds of geeti — shuddha, bhinna, gaudi, vesara, sadharani — are also found here.</li></ul>
+          <div class="exam"><span class="tag">Board</span><p>‘The Parijat’s contribution to the placing of notes’ — the most likely long-answer question.</p></div>
+        </div>
+      </div>
+    </section>
+    <section class="orn rv" id="s05">
+      <div class="orn-head">
+        <div class="n">05</div>
+        <h2>The two compared<span class="en">Map and measure</span></h2>
+        <div class="verb">both</div>
+      </div>
+      <div class="grid2">
+        <div>
+          <p class="quote">Closing both books, the guru says, “The Ratnakar asks — what all is there in music? The Parijat asks — where exactly does a note sit? Different questions, both answers necessary.”</p>
+          <div class="card"><h3>Definition</h3><p>The Sangeet Ratnakar is the largest medieval treatise in range of subject, while the Sangeet Parijat is important for the placing and measuring of notes. The two complete each other.</p></div>
+          <div class="card sub" style="margin-top:12px"><h3>Note</h3><p>Ratnakar — thirteenth century, Sharangdev, seven chapters, Sanskrit, full treatment of singing, playing and dance. Parijat — seventeenth century, Ahobal, five sections, notes fixed on the veena and the division of shrutis.</p></div>
+          <div class="example"><b>Example</b>Ratnakar = the map · Parijat = the measure · together = the spine of Indian music theory</div>
+        </div>
+        <div>
+          <div class="fig">
+            <div class="cap">two books, two centuries</div>
+            <svg class="curve" viewBox="0 0 460 150" role="img" aria-label="compare"><rect class="blk-a" x="14" y="24" width="210" height="104" rx="10" /><rect class="blk-b" x="236" y="24" width="210" height="104" rx="10" /><text x="119" y="50" class="flowt">Sangeet Ratnakar</text><text x="119" y="72" class="flows">1210–1247 CE</text><text x="119" y="94" class="flows">Sharangdev</text><text x="119" y="116" class="flows">seven chapters</text><text x="341" y="50" class="flowt">Sangeet Parijat</text><text x="341" y="72" class="flows">c. 1650 CE</text><text x="341" y="94" class="flows">Ahobal</text><text x="341" y="116" class="flows">five sections</text></svg>
+            <button class="replay" type="button">▶ replay</button>
+          </div>
+          <ul class="points"><li>The Ratnakar is an encyclopaedia, the Parijat a laboratory — each has its own place.</li><li>The Persian translation of the Parijat is what made it widely known in north India.</li><li>Today both are taught together — one gives breadth, the other precision.</li></ul>
+          <div class="exam"><span class="tag">Board</span><p>‘A comparison of the Ratnakar and the Parijat’ — write it as a table in a long answer for full marks.</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <section class="sec-head rv" id="table">
+    <div class="mono">At a glance</div>
+    <h2>The two treatises compared</h2>
+  </section>
+  <div class="tablewrap rv">
+    <table>
+      <thead><tr><th>Basis</th><th>Sangeet Ratnakar</th><th>Sangeet Parijat</th></tr></thead>
+      <tbody><tr><td>Author</td><td>Pandit Sharangdev</td><td>Pandit Ahobal</td></tr><tr><td>Period</td><td>1210–1247 CE (13th century)</td><td>about 1650 CE (17th century)</td></tr><tr><td>Structure</td><td>seven chapters (Saptadhyayi)</td><td>five sections (eight in some editions)</td></tr><tr><td>Chief contribution</td><td>a full account of song, instrument and dance</td><td>notes fixed on the veena, 22 shrutis</td></tr><tr><td>Commentary / translation</td><td>Kalanidhi, Sangitasudhakara</td><td>Persian translation by Dinanath, 1724</td></tr><tr><td>Importance</td><td>the peak of range and coverage</td><td>unique for measurement and precision</td></tr></tbody>
+    </table>
+  </div>
+
+  <section class="sec-head rv" id="notation">
+    <div class="mono">Answer frame</div>
+    <h2>How to write the long answer</h2>
+  </section>
+  <div class="nota rv"><div class="nota-row"><div class="k">First</div><div class="v">author and period</div><div class="sym">Sharangdev, 13th century</div></div><div class="nota-row"><div class="k">Second</div><div class="v">structure</div><div class="sym">seven chapters / five sections</div></div><div class="nota-row"><div class="k">Third</div><div class="v">contents</div><div class="sym">shruti, raga, tala, instruments, dance</div></div><div class="nota-row"><div class="k">Fourth</div><div class="v">importance and limit</div><div class="sym">range versus measurement</div></div></div>
+
+  <section class="sec-head rv" id="tips">
+    <div class="mono">Exam strategy</div>
+    <h2>Where the marks actually sit</h2>
+  </section>
+  <div class="tips rv"><div class="tip"><div class="n">01</div><p>Learn the seven chapter names in order — they are the spine of the answer; forget them and the marks halve.</p></div><div class="tip"><div class="n">02</div><p>Write the names of the commentaries (Kalanidhi, Sangitasudhakara) separately — they earn the ‘extra information’ mark.</p></div><div class="tip"><div class="n">03</div><p>In the Parijat always write ‘4-3-2-4-4-3-2 = 22 shrutis’ — that is its hardest contribution.</p></div><div class="tip"><div class="n">04</div><p>For a comparison question draw a two-column table — author, period, structure, contribution all become visible.</p></div><div class="tip"><div class="n">05</div><p>Write ‘about’ before dates — scholars differ on the dating of old treatises, and it keeps you safe.</p></div></div>
+
+  <section class="sec-head rv" id="memory">
+    <div class="mono">Memory key</div>
+    <h2>Four numbers, both books</h2>
+  </section>
+  <div class="rv">
+    <div class="mnem"><div class="chip"><span class="c">1</span><span class="t"><b>seven</b> → the Ratnakar’s seven chapters</span></div><div class="chip"><span class="c">2</span><span class="t"><b>five</b> → the Parijat’s five sections</span></div><div class="chip"><span class="c">3</span><span class="t"><b>twelve</b> → the veena’s twelve frets</span></div><div class="chip"><span class="c">4</span><span class="t"><b>twenty-two</b> → the twenty-two shrutis in all</span></div></div>
+    <p class="mnem-line">Seven — five — twelve — twenty-two. Four numbers, and the two books will never get mixed up.</p>
+  </div>
+
+  <section class="close rv">
+    <h2>The shelf is locked</h2>
+    <p>The guru puts both books back and turns the key. Anand asks, “Who will read them now?” The guru looks at him and says nothing. The answer was inside the question.</p>
+  </section>
+
+  <footer>Class 12 Music · Chapter 4 · Study Notes · English</footer>
+</div>
+
+<script>
+(function(){
+  var items = document.querySelectorAll('.rv');
+  if(!('IntersectionObserver' in window)){ items.forEach(function(e){e.classList.add('in')}); return; }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+    });
+  }, {threshold:.16, rootMargin:'0px 0px -8% 0px'});
+  items.forEach(function(e){ io.observe(e) });
+  setTimeout(function(){
+    if(document.querySelectorAll('.rv.in').length === 0){
+      items.forEach(function(e){ e.classList.add('in') });
+    }
+  }, 1400);
+
+  document.querySelectorAll('.replay').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var box = btn.closest('.fig');
+      var p = box.querySelector('.trace');
+      p.style.animation='none'; void p.offsetWidth;
+      p.style.animation='draw 1.5s cubic-bezier(.4,0,.2,1) forwards';
+    });
+  });
+})();
+</script>
+</body>
+</html>
