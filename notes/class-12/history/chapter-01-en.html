@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bricks, Beads and Bones — The Harappan Civilisation | Class 12 History Notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#faf6ef; --bg-2:#f3ece1; --surface:#fffdf8; --surface-2:#f8f2e8;
+  --ink:#2b211b; --ink-soft:#5b4b3f; --ink-dim:#8a7867;
+  --brick:#b04a2f; --brick-dim:rgba(176,74,47,.10); --brick-line:rgba(176,74,47,.28);
+  --sage:#5f7a3d; --sage-dim:rgba(95,122,61,.11);
+  --gold:#b58a2b; --gold-dim:rgba(181,138,43,.13);
+  --line:rgba(43,33,27,.12); --line-soft:rgba(43,33,27,.07);
+  --font-display:'Instrument Serif',Georgia,'Times New Roman',serif;
+  --font-body:'IBM Plex Sans',system-ui,sans-serif;
+  --font-mono:'JetBrains Mono',Consolas,monospace;
+  --shadow:0 2px 10px rgba(43,33,27,.07), 0 1px 2px rgba(43,33,27,.04);
+  --shadow-lg:0 10px 34px rgba(43,33,27,.10);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#191512; --bg-2:#211b16; --surface:#221c17; --surface-2:#2a221b;
+    --ink:#f0e7db; --ink-soft:#c9bcab; --ink-dim:#9b8a77;
+    --brick:#e08361; --brick-dim:rgba(224,131,97,.13); --brick-line:rgba(224,131,97,.32);
+    --sage:#a8c47e; --sage-dim:rgba(168,196,126,.13);
+    --gold:#dfb757; --gold-dim:rgba(223,183,87,.14);
+    --line:rgba(240,231,219,.14); --line-soft:rgba(240,231,219,.08);
+    --shadow:0 2px 10px rgba(0,0,0,.35); --shadow-lg:0 12px 36px rgba(0,0,0,.45);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:var(--font-body); font-size:17px; line-height:1.72;
+  overflow-wrap:break-word;
+  background-image:
+    radial-gradient(ellipse 900px 420px at 12% -6%, var(--brick-dim) 0%, transparent 62%),
+    radial-gradient(ellipse 760px 380px at 92% 8%, var(--sage-dim) 0%, transparent 60%);
+  background-attachment:fixed;
+}
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:var(--brick);z-index:60}
+nav.top{
+  position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line-soft);
+}
+nav.top .in{max-width:1080px;margin:0 auto;padding:9px 22px;display:flex;gap:6px;overflow-x:auto;align-items:center}
+nav.top .brand{font-family:var(--font-display);font-size:16px;color:var(--brick);white-space:nowrap;margin-right:10px}
+nav.top a{font-size:13.5px;color:var(--ink-soft);text-decoration:none;white-space:nowrap;padding:4px 10px;border-radius:20px;border:1px solid transparent;transition:.18s}
+nav.top a:hover{background:var(--brick-dim);color:var(--brick);border-color:var(--brick-line)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px 90px}
+.hero{padding:64px 0 30px;display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+.eyebrow{font-family:var(--font-mono);font-size:11px;letter-spacing:2.4px;text-transform:uppercase;color:var(--brick);margin-bottom:16px}
+h1{font-family:var(--font-display);font-size:clamp(38px,5.2vw,66px);line-height:1.06;margin:0 0 14px;font-weight:400;letter-spacing:-.8px}
+h1 em{font-style:italic;color:var(--brick)}
+.hero p.sub{font-size:18.5px;color:var(--ink-soft);margin:0 0 22px;max-width:42ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-family:var(--font-mono);font-size:11px;letter-spacing:.6px;padding:5px 11px;border-radius:20px;background:var(--surface);border:1px solid var(--line);color:var(--ink-soft)}
+.chip.b{background:var(--brick-dim);border-color:var(--brick-line);color:var(--brick)}
+.chip.s{background:var(--sage-dim);border-color:rgba(95,122,61,.3);color:var(--sage)}
+.wall{aspect-ratio:1/1.05;border-radius:14px;overflow:hidden;position:relative;background:linear-gradient(160deg,#c9764f,#a2452c 60%,#7d3423);box-shadow:var(--shadow-lg)}
+.wall .rows{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:7px;padding:16px}
+.wall .row{display:flex;gap:7px;opacity:0;animation:slideIn .7s cubic-bezier(.2,.7,.3,1) forwards}
+.wall .row:nth-child(1){animation-delay:.15s}
+.wall .row:nth-child(2){animation-delay:.28s}
+.wall .row:nth-child(3){animation-delay:.41s}
+.wall .row:nth-child(4){animation-delay:.54s}
+.wall .row:nth-child(5){animation-delay:.67s}
+.wall .row:nth-child(6){animation-delay:.80s}
+.wall .brick{height:34px;flex:1;border-radius:3px;background:linear-gradient(170deg,rgba(255,255,255,.16),rgba(0,0,0,.16));border:1px solid rgba(0,0,0,.18)}
+.wall .row:nth-child(even){margin-left:26px}
+.wall .glow{position:absolute;inset:0;background:radial-gradient(circle at 30% 25%,rgba(255,240,220,.28),transparent 55%)}
+.wall .cap{position:absolute;bottom:12px;left:0;right:0;text-align:center;font-family:var(--font-mono);font-size:10px;letter-spacing:2px;color:rgba(255,245,235,.75)}
+@keyframes slideIn{from{opacity:0;transform:translateX(-16px)}to{opacity:1;transform:none}}
+.scene{margin:64px 0;padding-top:8px}
+.scene-head{display:flex;gap:18px;align-items:flex-start;margin-bottom:8px}
+.scene-num{
+  flex:0 0 auto;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;
+  font-family:var(--font-mono);font-size:15px;font-weight:600;
+  background:var(--surface);border:1px solid var(--brick-line);color:var(--brick);box-shadow:var(--shadow);
+}
+.scene-head h2{font-family:var(--font-display);font-size:clamp(27px,3vw,38px);font-weight:400;margin:6px 0 0;line-height:1.18;letter-spacing:-.3px}
+.scene-head .tagline{font-family:var(--font-mono);font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:var(--ink-dim);margin-bottom:2px}
+.story{font-size:18px;line-height:1.8;color:var(--ink-soft);max-width:70ch;border-left:2px solid var(--brick-line);padding-left:20px;margin:18px 0 26px}
+.story strong{color:var(--ink);font-weight:600}
+.story .drop{font-family:var(--font-display);font-size:52px;line-height:.78;float:left;padding:8px 10px 0 0;color:var(--brick)}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(232px,1fr))}
+.grid > *{min-width:0}
+.card{background:var(--surface);border:1px solid var(--line-soft);border-radius:12px;padding:18px 20px;box-shadow:var(--shadow);transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+.card h3{font-family:var(--font-body);font-size:16.5px;font-weight:600;margin:0 0 7px;color:var(--ink)}
+.card p{margin:0;font-size:15.5px;color:var(--ink-soft);line-height:1.62}
+.card .k{font-family:var(--font-mono);font-size:10px;letter-spacing:1.4px;text-transform:uppercase;color:var(--ink-dim);display:block;margin-bottom:8px}
+.card.accent{border-left:3px solid var(--brick)}
+.card.accent2{border-left:3px solid var(--sage)}
+.card.accent3{border-left:3px solid var(--gold)}
+.callout{border-radius:12px;padding:16px 20px;margin:22px 0;font-size:16px;line-height:1.68}
+.callout .t{font-family:var(--font-mono);font-size:10.5px;letter-spacing:1.8px;text-transform:uppercase;display:block;margin-bottom:7px;font-weight:600}
+.callout.board{background:var(--brick-dim);border:1px solid var(--brick-line)}
+.callout.board .t{color:var(--brick)}
+.callout.remember{background:var(--sage-dim);border:1px solid rgba(95,122,61,.3)}
+.callout.remember .t{color:var(--sage)}
+.callout p{margin:0 0 6px}
+.callout p:last-child{margin:0}
+.tbl-wrap{background:var(--surface);border:1px solid var(--line-soft);border-radius:12px;overflow:hidden;box-shadow:var(--shadow);margin:20px 0}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px;min-width:520px}
+thead th{background:var(--surface-2);font-family:var(--font-mono);font-size:10.5px;letter-spacing:1.3px;text-transform:uppercase;color:var(--ink-dim);text-align:left;padding:11px 16px;border-bottom:1px solid var(--line);font-weight:600;white-space:nowrap}
+td{padding:11px 16px;border-bottom:1px solid var(--line-soft);vertical-align:top;color:var(--ink-soft)}
+td b{color:var(--ink);font-weight:600}
+tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--bg-2) 55%,transparent)}
+tbody tr:last-child td{border-bottom:none}
+.fig{background:var(--surface);border:1px solid var(--line-soft);border-radius:12px;padding:22px;margin:24px 0;box-shadow:var(--shadow);text-align:center}
+.fig svg{max-width:100%;height:auto;display:block;margin:0 auto}
+.fig figcaption{font-family:var(--font-mono);font-size:11px;color:var(--ink-dim);margin-top:12px;letter-spacing:.3px;line-height:1.6}
+.tl{position:relative;margin:28px 0 8px;padding-left:34px}
+.tl::before{content:'';position:absolute;left:9px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--brick-line),var(--sage-dim))}
+.tl-item{position:relative;margin-bottom:22px}
+.tl-item::before{content:'';position:absolute;left:-30px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--brick)}
+.tl-item .yr{font-family:var(--font-mono);font-size:12px;letter-spacing:1px;color:var(--brick);font-weight:600}
+.tl-item h4{font-size:16.5px;margin:2px 0 3px;font-weight:600}
+.tl-item p{margin:0;font-size:15px;color:var(--ink-soft)}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .62s cubic-bezier(.2,.7,.3,1),transform .62s cubic-bezier(.2,.7,.3,1)}
+.reveal.in{opacity:1;transform:none}
+.exam{background:var(--surface);border:1px solid var(--brick-line);border-radius:14px;padding:26px 28px;margin:40px 0;box-shadow:var(--shadow-lg)}
+.exam h2{font-family:var(--font-display);font-size:30px;margin:0 0 6px;font-weight:400;letter-spacing:-.3px}
+.exam .q{display:flex;gap:12px;padding:12px 0;border-bottom:1px dashed var(--line);font-size:16px}
+.exam .q:last-child{border-bottom:none}
+.exam .q .n{font-family:var(--font-mono);font-size:12px;color:var(--brick);flex:0 0 auto;padding-top:3px}
+.exam .q .a{color:var(--ink-soft);font-size:15.5px}
+footer{border-top:1px solid var(--line-soft);margin-top:70px;padding-top:24px;font-size:14px;color:var(--ink-dim)}
+footer b{color:var(--ink-soft);font-weight:600}
+@media (max-width:880px){
+  .hero{grid-template-columns:1fr;gap:26px;padding-top:38px}
+  .wall{max-width:340px}
+  .story{font-size:17px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .reveal{opacity:1;transform:none}
+  .wall .row{opacity:1}
+}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+
+<nav class="top"><div class="in">
+  <span class="brand">Harappan Civilisation</span>
+  <a href="#s1">Discovery</a><a href="#s2">Town plan</a><a href="#s3">Houses</a>
+  <a href="#s4">Farming</a><a href="#s5">Crafts</a><a href="#s6">Trade</a>
+  <a href="#s7">Script</a><a href="#s8">Power</a><a href="#s9">Decline</a><a href="#s10">Legacy</a>
+  <a href="#rev">Revise</a>
+</div></nav>
+
+<div class="wrap">
+
+<header class="hero">
+  <div>
+    <div class="eyebrow">Class 12 · History · Theme 1</div>
+    <h1>Bricks, Beads and <em>Bones</em></h1>
+    <p class="sub">The story of the Harappan Civilisation, told in ten scenes — a city asleep under the soil, and the archaeologists who woke it up.</p>
+    <div class="chips">
+      <span class="chip b">2600–1900 BCE</span>
+      <span class="chip">Indus Valley Civilisation</span>
+      <span class="chip s">South Asia's first urbanism</span>
+      <span class="chip">1500+ sites</span>
+    </div>
+  </div>
+  <div class="wall" aria-label="Decorative brick wall">
+    <div class="rows">
+      <div class="row"><span class="brick"></span><span class="brick"></span><span class="brick"></span></div>
+      <div class="row"><span class="brick"></span><span class="brick"></span></div>
+      <div class="row"><span class="brick"></span><span class="brick"></span><span class="brick"></span></div>
+      <div class="row"><span class="brick"></span><span class="brick"></span></div>
+      <div class="row"><span class="brick"></span><span class="brick"></span><span class="brick"></span></div>
+      <div class="row"><span class="brick"></span><span class="brick"></span></div>
+    </div>
+    <div class="glow"></div>
+    <div class="cap">4 : 2 : 1</div>
+  </div>
+</header>
+
+<!-- SCENE 1 -->
+<section class="scene" id="s1">
+  <div class="scene-head">
+    <div class="scene-num">01</div>
+    <div><div class="tagline">Scene one</div><h2>A city dug out of the ground</h2></div>
+  </div>
+
+  <div class="story reveal">
+    <span class="drop">I</span>magine 1856. A railway line is being laid across Punjab. The engineers need cheap bricks, and there is a mound nearby full of them. They had no idea they were building a railway with the bricks of a <strong>four-thousand-year-old city</strong>.
+    <br><br>
+    Then in 1921 the archaeologist <strong>Daya Ram Sahni</strong> began digging at Harappa, and the next year <strong>R. D. Banerji</strong> began at Mohenjodaro. Only then did it become clear that this was not a village but a whole <strong>civilisation</strong>. Between 1944 and 1946 <strong>R. E. M. Wheeler</strong> excavated systematically, and the town plan came into view.
+  </div>
+
+  <div class="grid">
+    <div class="card accent reveal"><span class="k">The name</span><h3>Mohenjodaro</h3><p>In Sindhi it means “the mound of the dead”. Harappa takes its name from a nearby village.</p></div>
+    <div class="card accent2 reveal"><span class="k">Spread</span><h3>Where it reached</h3><p>Punjab, Haryana, Rajasthan, Gujarat, Sindh and Baluchistan — about 1,500 sites have been found.</p></div>
+    <div class="card accent3 reveal"><span class="k">Timeline</span><h3>Three phases</h3><p>Early (c. 3500–2600 BCE), Mature/urban (2600–1900 BCE), Late Harappan (1900–1300 BCE).</p></div>
+  </div>
+
+  <div class="callout board reveal">
+    <span class="t">Board point</span>
+    <p>We know the Harappans through <b>archaeological sources</b> — there is no written history, because the script has never been deciphered. Everything is reconstructed from bricks, seals, pots, bones and beads. That is exactly why the chapter is called “Bricks, Beads and Bones”.</p>
+  </div>
+</section>
+
+<!-- SCENE 2 -->
+<section class="scene" id="s2">
+  <div class="scene-head">
+    <div class="scene-num">02</div>
+    <div><div class="tagline">Scene two</div><h2>The plan of the city — citadel above, town below</h2></div>
+  </div>
+
+  <div class="story reveal">
+    You are standing in a lane at Mohenjodaro. The streets are <strong>straight</strong>, and they cross each other at right angles — as though someone drew a plan first and laid the bricks afterwards. This is the Harappans' signature.
+    <br><br>
+    Every large city had two parts: the <strong>citadel</strong> on raised ground, with granaries, the Great Bath and large buildings; and the <strong>lower town</strong> below, where craftspeople, farmers and ordinary families lived.
+  </div>
+
+  <figure class="fig reveal">
+    <svg viewBox="0 0 620 240" role="img" aria-label="City layout and brick proportion">
+      <rect x="0" y="0" width="620" height="240" fill="none"/>
+      <rect x="30" y="34" width="230" height="82" rx="4" fill="var(--brick-dim)" stroke="var(--brick)" stroke-width="1.4"/>
+      <text x="145" y="66" text-anchor="middle" font-family="IBM Plex Sans" font-size="15" fill="var(--brick)" font-weight="600">Citadel (raised)</text>
+      <text x="145" y="88" text-anchor="middle" font-family="IBM Plex Sans" font-size="12" fill="var(--ink-dim)">granaries · Great Bath</text>
+      <text x="145" y="105" text-anchor="middle" font-family="IBM Plex Sans" font-size="12" fill="var(--ink-dim)">large buildings · fortification</text>
+      <rect x="30" y="132" width="230" height="76" rx="4" fill="var(--sage-dim)" stroke="var(--sage)" stroke-width="1.4"/>
+      <text x="145" y="160" text-anchor="middle" font-family="IBM Plex Sans" font-size="15" fill="var(--sage)" font-weight="600">Lower town</text>
+      <text x="145" y="181" text-anchor="middle" font-family="IBM Plex Sans" font-size="12" fill="var(--ink-dim)">houses · workshops · wells</text>
+      <path d="M270 121 L300 121" stroke="var(--ink-dim)" stroke-width="1.4" stroke-dasharray="4 3"/>
+      <g transform="translate(322,44)">
+        <text x="0" y="-8" font-family="JetBrains Mono" font-size="10" fill="var(--ink-dim)" letter-spacing="1.4">BRICK RATIO</text>
+        <rect x="0" y="2" width="180" height="26" rx="3" fill="var(--brick)" opacity=".85"/>
+        <text x="90" y="20" text-anchor="middle" font-family="JetBrains Mono" font-size="12" fill="#fff7f0">length 4</text>
+        <rect x="0" y="34" width="90" height="26" rx="3" fill="var(--brick)" opacity=".62"/>
+        <text x="45" y="52" text-anchor="middle" font-family="JetBrains Mono" font-size="12" fill="#fff7f0">width 2</text>
+        <rect x="0" y="66" width="45" height="26" rx="3" fill="var(--brick)" opacity=".42"/>
+        <text x="22" y="84" text-anchor="middle" font-family="JetBrains Mono" font-size="11" fill="#fff7f0">1</text>
+        <text x="0" y="118" font-family="IBM Plex Sans" font-size="12.5" fill="var(--ink-soft)">Fired bricks, always in 4:2:1 —</text>
+        <text x="0" y="136" font-family="IBM Plex Sans" font-size="12.5" fill="var(--ink-soft)">the same standard in every city.</text>
+      </g>
+    </svg>
+    <figcaption>City layout and the standardised brick ratio — together they prove deliberate planning</figcaption>
+  </figure>
+
+  <div class="grid">
+    <div class="card accent reveal"><span class="k">Signature</span><h3>Bricks, everywhere</h3><p>The Harappans' clearest mark is the fired brick — length, width and thickness in a 4:2:1 ratio, identical from site to site.</p></div>
+    <div class="card accent2 reveal"><span class="k">Planning</span><h3>Drains before houses</h3><p>The drains were laid along the streets before the houses were built — proof that the city was planned on paper first.</p></div>
+    <div class="card accent3 reveal"><span class="k">Material</span><h3>Fired, not sun-dried</h3><p>Most bricks were kiln-fired, which is why their shape has survived 4,500 years of rain and soil.</p></div>
+  </div>
+
+  <div class="callout remember reveal">
+    <span class="t">Remember this</span>
+    <p>If asked for one distinctive feature of Harappan cities, write: <b>a planned town of fired bricks with a developed drainage system</b>.</p>
+  </div>
+</section>
+
+<!-- SCENE 3 -->
+<section class="scene" id="s3">
+  <div class="scene-head">
+    <div class="scene-num">03</div>
+    <div><div class="tagline">Scene three</div><h2>Houses, courtyards and running drains</h2></div>
+  </div>
+
+  <div class="story reveal">
+    Step into an ordinary Harappan house. A <strong>courtyard</strong> in the middle, rooms around it. In one corner a <strong>bathroom</strong>, and its drain runs straight into the drain in the street. The street drains were brick-built, covered with stone or brick slabs, with <strong>manholes</strong> at intervals for cleaning and <strong>soak pits</strong> where the waste settled.
+    <br><br>
+    That small fact is a big one: no other city of that age had drainage this organised. Mackay wrote of it — “certainly the most complete ancient system as yet discovered”.
+  </div>
+
+  <figure class="fig reveal">
+    <svg viewBox="0 0 620 190" role="img" aria-label="Section through the drainage system">
+      <line x1="20" y1="60" x2="600" y2="60" stroke="var(--line)" stroke-width="1.2"/>
+      <text x="24" y="50" font-family="JetBrains Mono" font-size="10" fill="var(--ink-dim)" letter-spacing="1.2">STREET</text>
+      <rect x="40" y="60" width="150" height="70" fill="var(--surface-2)" stroke="var(--line)"/>
+      <text x="115" y="88" text-anchor="middle" font-family="IBM Plex Sans" font-size="13" fill="var(--ink-soft)">bathroom</text>
+      <text x="115" y="108" text-anchor="middle" font-family="IBM Plex Sans" font-size="11.5" fill="var(--ink-dim)">brick floor</text>
+      <path d="M190 96 L232 96" stroke="var(--sage)" stroke-width="5" stroke-linecap="round"/>
+      <path d="M240 78 L240 118 L560 118 L560 78" fill="none" stroke="var(--brick)" stroke-width="2"/>
+      <rect x="240" y="86" width="320" height="24" fill="var(--brick-dim)" stroke="var(--brick)" stroke-width="1.2"/>
+      <text x="400" y="103" text-anchor="middle" font-family="IBM Plex Sans" font-size="12.5" fill="var(--brick)">main drain — covered with bricks</text>
+      <path d="M245 98 L555 98" stroke="var(--sage)" stroke-width="3" stroke-dasharray="10 8" opacity=".9">
+        <animate attributeName="stroke-dashoffset" from="0" to="-72" dur="2.4s" repeatCount="indefinite"/>
+      </path>
+      <rect x="330" y="80" width="26" height="9" rx="2" fill="var(--surface)" stroke="var(--brick)" stroke-width="1.2"/>
+      <text x="343" y="76" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" fill="var(--ink-dim)">manhole</text>
+      <rect x="470" y="118" width="46" height="34" rx="3" fill="var(--sage-dim)" stroke="var(--sage)" stroke-width="1.2"/>
+      <text x="493" y="140" text-anchor="middle" font-family="IBM Plex Sans" font-size="10.5" fill="var(--sage)">soak pit</text>
+      <text x="40" y="166" font-family="IBM Plex Sans" font-size="13" fill="var(--ink-soft)">house drain → street drain → main channel → soak pit</text>
+    </svg>
+    <figcaption>Drains were built before the houses — the strongest single proof of town planning</figcaption>
+  </figure>
+
+  <div class="grid">
+    <div class="card accent reveal"><span class="k">Mohenjodaro</span><h3>The Great Bath</h3><p>About 11.9 × 7 m, roughly 2.4 m deep. A layer of bitumen under the brick floor made it watertight; steps led down on two sides.</p></div>
+    <div class="card accent2 reveal"><span class="k">Water</span><h3>Wells in the city</h3><p>Several wells at Mohenjodaro — some inside houses, some public, with circular brick linings still visible today.</p></div>
+    <div class="card accent3 reveal"><span class="k">Storage</span><h3>Granaries</h3><p>Large granaries in the citadel area point to a system for storing and distributing grain.</p></div>
+  </div>
+</section>
+
+<!-- SCENE 4 -->
+<section class="scene" id="s4">
+  <div class="scene-head">
+    <div class="scene-num">04</div>
+    <div><div class="tagline">Scene four</div><h2>Fields, grain and the management of water</h2></div>
+  </div>
+
+  <div class="story reveal">
+    A city needs food, and the food came from fields around it. Archaeologists sifted charred grains and seeds and found <strong>wheat, barley, lentils, chickpea, sesame and mustard</strong> — and, for the first time anywhere in the world, <strong>cotton</strong>.
+    <br><br>
+    At Kalibangan they found the furrows of a <strong>ploughed field</strong>, and at Banawali a <strong>terracotta model of a plough</strong>. So they knew how to plough. For water they used wells, tanks, canals and embankments.
+  </div>
+
+  <div class="tbl-wrap reveal"><div class="scroll">
+    <table>
+      <thead><tr><th>What was grown</th><th>Evidence from</th><th>Why it matters</th></tr></thead>
+      <tbody>
+        <tr><td><b>Wheat, barley</b></td><td>charred grains at many sites</td><td>the staple crops</td></tr>
+        <tr><td><b>Lentils, chickpea, sesame, mustard</b></td><td>studies by archaeo-botanists</td><td>a varied diet</td></tr>
+        <tr><td><b>Cotton</b></td><td>earliest evidence comes from Harappan sites</td><td>textile production — a world first</td></tr>
+        <tr><td><b>Rice</b></td><td>Lothal and Rangpur</td><td>grown in small quantities</td></tr>
+        <tr><td><b>Ploughed field</b></td><td>Kalibangan</td><td>direct proof of the plough</td></tr>
+        <tr><td><b>Terracotta plough</b></td><td>Banawali (and Cholistan)</td><td>a model of the tool itself</td></tr>
+        <tr><td><b>Water storage</b></td><td>the reservoirs at Dholavira</td><td>farming possible in a dry region</td></tr>
+      </tbody>
+    </table>
+  </div></div>
+
+  <div class="callout board reveal">
+    <span class="t">Board point</span>
+    <p><b>Archaeo-botanists</b> study charred grains and seeds to reconstruct what people grew and ate. This question is asked again and again.</p>
+  </div>
+
+  <div class="grid">
+    <div class="card accent reveal"><span class="k">Animals</span><h3>What was kept</h3><p>Cattle, buffalo, sheep, goat, pig, dog, cat, elephant, camel — but evidence for the horse is very thin.</p></div>
+    <div class="card accent2 reveal"><span class="k">Water</span><h3>Irrigation</h3><p>Wells, tanks, canals (Shortughai) and embankments; Dholavira had a series of large reservoirs.</p></div>
+    <div class="card accent3 reveal"><span class="k">Rain</span><h3>Dependent on the monsoon</h3><p>Farming relied mainly on rainfall and floods, with irrigation in some regions.</p></div>
+  </div>
+</section>
+
+<!-- SCENE 5 -->
+<section class="scene" id="s5">
+  <div class="scene-head">
+    <div class="scene-num">05</div>
+    <div><div class="tagline">Scene five</div><h2>Craftspeople — beads, metal and scales</h2></div>
+  </div>
+
+  <div class="story reveal">
+    At Chanhudaro they found a workshop where only <strong>beads</strong> were made. Cut the stone, grind it, drill it, heat it — and a small shining bead is ready. The stones were <strong>carnelian</strong>, <strong>lapis lazuli</strong> (brought from Afghanistan), turquoise, and gold and silver.
+    <br><br>
+    And the most telling find of all — the <strong>weights</strong>. Cubical, usually of chert, in a fixed series: 1, 2, 4, 8, 16, 32, 64… the same ratio in every city. Two traders a thousand kilometres apart were weighing with the same system.
+  </div>
+
+  <div class="grid">
+    <div class="card accent reveal"><span class="k">Centre</span><h3>Chanhudaro</h3><p>A major bead-making centre; a bead workshop was also found at Lothal.</p></div>
+    <div class="card accent2 reveal"><span class="k">Metal</span><h3>Copper and bronze</h3><p>Copper came from Khetri in Rajasthan and from Oman; tin was mixed in to make bronze.</p></div>
+    <div class="card accent3 reveal"><span class="k">New technique</span><h3>Faience</h3><p>An artificial, glossy material — glass-like but made from silica paste — used for beads and small ornaments.</p></div>
+    <div class="card reveal"><span class="k">Weights</span><h3>Chert weights</h3><p>Cubical weights in a binary series: one standard across the whole civilisation.</p></div>
+  </div>
+
+  <figure class="fig reveal">
+    <svg viewBox="0 0 620 150" role="img" aria-label="Binary series of weights">
+      <g font-family="JetBrains Mono" font-size="11" fill="var(--ink-dim)">
+        <rect x="26" y="96" width="16" height="16" fill="var(--brick)" opacity=".9"/>
+        <text x="34" y="130" text-anchor="middle">1</text>
+        <rect x="82" y="88" width="22" height="24" fill="var(--brick)" opacity=".85"/>
+        <text x="93" y="130" text-anchor="middle">2</text>
+        <rect x="146" y="76" width="32" height="36" fill="var(--brick)" opacity=".78"/>
+        <text x="162" y="130" text-anchor="middle">4</text>
+        <rect x="222" y="56" width="44" height="56" fill="var(--brick)" opacity=".68"/>
+        <text x="244" y="130" text-anchor="middle">8</text>
+        <rect x="312" y="36" width="62" height="76" fill="var(--brick)" opacity=".56"/>
+        <text x="343" y="130" text-anchor="middle">16</text>
+        <rect x="418" y="20" width="86" height="92" fill="var(--brick)" opacity=".44"/>
+        <text x="461" y="130" text-anchor="middle">32</text>
+        <rect x="540" y="10" width="56" height="102" fill="var(--brick)" opacity=".32"/>
+        <text x="568" y="130" text-anchor="middle">64</text>
+      </g>
+      <line x1="20" y1="112" x2="606" y2="112" stroke="var(--line)" stroke-width="1"/>
+    </svg>
+    <figcaption>The binary series of weights — one standard across the whole Harappan zone</figcaption>
+  </figure>
+</section>
+
+<!-- SCENE 6 -->
+<section class="scene" id="s6">
+  <div class="scene-head">
+    <div class="scene-num">06</div>
+    <div><div class="tagline">Scene six</div><h2>Seals, a dockyard and distant lands</h2></div>
+  </div>
+
+  <div class="story reveal">
+    At Lothal in Gujarat they found a long <strong>dockyard</strong> — boats came in, cargo was unloaded, and bales were sealed shut. Harappan <strong>seals</strong> were square, made of steatite, carved with an animal (bull, elephant, rhinoceros, tiger, and a mythical “unicorn”) and a line of signs above it.
+    <br><br>
+    Mesopotamian records mention a land called <strong>Meluhha</strong>, from which goods arrived. Many historians identify it with the Indus region — and Harappan-style beads have been found in Mesopotamia.
+  </div>
+
+  <div class="grid">
+    <div class="card accent reveal"><span class="k">Trading post</span><h3>Lothal</h3><p>A dockyard, workshops and bead-making — usually described as the civilisation's main port.</p></div>
+    <div class="card accent2 reveal"><span class="k">Far outpost</span><h3>Shortughai</h3><p>A Harappan settlement in Afghanistan, set up for lapis lazuli; a canal was found there too.</p></div>
+    <div class="card accent3 reveal"><span class="k">Coins?</span><h3>No coins at all</h3><p>No coins have been found — exchange worked by barter or by weight.</p></div>
+    <div class="card reveal"><span class="k">Seal motifs</span><h3>What was carved</h3><p>Bull, buffalo, elephant, rhinoceros, tiger, crocodile — and the “Pashupati” seal, with a figure seated in a yogic posture.</p></div>
+  </div>
+
+  <div class="callout remember reveal">
+    <span class="t">Remember this</span>
+    <p>What were the seals for? — <b>identifying and protecting goods</b>: a bale was tied and sealed, so a broken seal showed the load had been opened.</p>
+  </div>
+</section>
+
+<!-- SCENE 7 -->
+<section class="scene" id="s7">
+  <div class="scene-head">
+    <div class="scene-num">07</div>
+    <div><div class="tagline">Scene seven</div><h2>The script that has stayed silent</h2></div>
+  </div>
+
+  <div class="story reveal">
+    The Harappans did write — on seals, on pots, on tiny tablets. About <strong>375–400 signs</strong> have been listed. But there is not a single long inscription and not one bilingual text. That is why <strong>the script has never been deciphered</strong>.
+    <br><br>
+    What we do know: it was written from right to left, the signs look both pictorial and symbolic, and most inscriptions are extremely short — five or six signs.
+  </div>
+
+  <div class="grid">
+    <div class="card accent reveal"><span class="k">Count</span><h3>375–400 signs</h3><p>Too many for a simple alphabet, so the system is probably logo-syllabic — a mixture of word-signs and syllables.</p></div>
+    <div class="card accent2 reveal"><span class="k">Direction</span><h3>Right to left</h3><p>Deduced from the way the signs are turned and from their order on seals.</p></div>
+    <div class="card accent3 reveal"><span class="k">The problem</span><h3>No key</h3><p>No bilingual inscription and no long text — so there is nothing to test a reading against.</p></div>
+  </div>
+
+  <div class="callout board reveal">
+    <span class="t">Board point</span>
+    <p>“Give two features of the Harappan script” — (1) it remains undeciphered; (2) most inscriptions are short and on seals; (3) it was written from right to left.</p>
+  </div>
+</section>
+
+<!-- SCENE 8 -->
+<section class="scene" id="s8">
+  <div class="scene-head">
+    <div class="scene-num">08</div>
+    <div><div class="tagline">Scene eight</div><h2>So who was the king?</h2></div>
+  </div>
+
+  <div class="story reveal">
+    This is the most interesting question in the chapter. No royal burial has been found, no palace, no store of weapons, no king's name. And yet — the same bricks everywhere, the same weights, the same seals, the same town plan. How does such <strong>uniformity</strong> exist without a central authority?
+    <br><br>
+    Some historians therefore argue that there was no single ruler: perhaps groups of merchants and craft specialists, or city councils, ran affairs. No answer is certain — and that is the real lesson of the chapter: <strong>the conclusion can only be as strong as the evidence</strong>.
+  </div>
+
+  <div class="grid">
+    <div class="card accent reveal"><span class="k">Evidence for</span><h3>Uniformity</h3><p>Standard bricks, standard weights, identical seals — all suggesting some central regulation.</p></div>
+    <div class="card accent2 reveal"><span class="k">Evidence against</span><h3>No royal traces</h3><p>No royal graves, no clearly royal palace, no arsenal of weapons.</p></div>
+    <div class="card accent3 reveal"><span class="k">Interpretation</span><h3>Several views</h3><p>No single ruler; possibly merchant groups, religious leaders or town committees. Historians still disagree.</p></div>
+  </div>
+
+  <div class="callout remember reveal">
+    <span class="t">Remember this</span>
+    <p>“We cannot be sure how the Harappans were governed” is not a weakness — it is the <b>honest conclusion</b>. In an exam, write exactly that the evidence is insufficient.</p>
+  </div>
+</section>
+
+<!-- SCENE 9 -->
+<section class="scene" id="s9">
+  <div class="scene-head">
+    <div class="scene-num">09</div>
+    <div><div class="tagline">Scene nine</div><h2>The end of the cities — and an unsolved question</h2></div>
+  </div>
+
+  <div class="story reveal">
+    Around <strong>1900 BCE</strong> the cities began to empty. Seals stopped being made, drains fell into disrepair, trade shrank, and people moved back to smaller villages. This is called the <strong>Late Harappan</strong> phase.
+    <br><br>
+    Why? Not one cause but several together: rivers changing course (the drying of the Ghaggar-Hakra), a shift in climate, deforestation, repeated floods, earthquakes, and trade routes moving elsewhere.
+  </div>
+
+  <div class="timeline tl">
+    <div class="tl-item reveal"><div class="yr">c. 3500–2600 BCE</div><h4>Early Harappan</h4><p>Small settlements, early farming, distinct styles of pottery.</p></div>
+    <div class="tl-item reveal"><div class="yr">2600–1900 BCE</div><h4>Mature Harappan</h4><p>Large cities, fired bricks, seals, standard weights, long-distance trade — the civilisation at its height.</p></div>
+    <div class="tl-item reveal"><div class="yr">c. 1900 BCE</div><h4>Decline begins</h4><p>Cities start to empty; trade and craft shrink; population drifts back to villages.</p></div>
+    <div class="tl-item reveal"><div class="yr">1900–1300 BCE</div><h4>Late Harappan</h4><p>Smaller settlements, changed pottery styles, local cultures.</p></div>
+    <div class="tl-item reveal"><div class="yr">Modern period</div><h4>Discovery and debate</h4><p>Excavation from 1921 onwards; the old “Aryan invasion” theory is now rejected by most historians.</p></div>
+  </div>
+
+  <div class="callout board reveal">
+    <span class="t">Board point</span>
+    <p>If asked about the decline, give <b>several causes</b> — environmental, economic, political. Never present one cause as certain; that is exactly what the examiner wants.</p>
+  </div>
+</section>
+
+<!-- SCENE 10 -->
+<section class="scene" id="s10">
+  <div class="scene-head">
+    <div class="scene-num">10</div>
+    <div><div class="tagline">Scene ten</div><h2>Legacy — what is still with us</h2></div>
+  </div>
+
+  <div class="story reveal">
+    The cities ended; the habits did not. Fired bricks, covered drains, standard weights, cotton, drilled beads — and perhaps most important of all, a way of <strong>living together in a city</strong>.
+    <br><br>
+    Mohenjodaro and Dholavira are now <strong>World Heritage Sites</strong>. And every time a new site is excavated, another layer opens — because the script is still unread, the story is not finished.
+  </div>
+
+  <div class="grid">
+    <div class="card accent reveal"><span class="k">Urban legacy</span><h3>The planned city</h3><p>Streets on a grid, drainage, public wells — the first urbanism in South Asia.</p></div>
+    <div class="card accent2 reveal"><span class="k">Technology</span><h3>Standardisation</h3><p>One brick size, one weight series — an idea close to modern quality control.</p></div>
+    <div class="card accent3 reveal"><span class="k">Unfinished</span><h3>A silent script</h3><p>Until the script is read, the Harappans' names, stories and laws stay closed to us.</p></div>
+  </div>
+</section>
+
+<!-- REVISION -->
+<section id="rev" class="exam">
+  <h2>Ten questions, ten answers — the night-before revision</h2>
+  <p style="margin:0 0 12px;color:var(--ink-dim);font-size:15px">These come up most often in board papers. Keep answers short and in points.</p>
+  <div class="q"><div class="n">01</div><div class="a"><b>Dates of the civilisation?</b> Mature phase c. 2600–1900 BCE.</div></div>
+  <div class="q"><div class="n">02</div><div class="a"><b>Brick ratio?</b> Length : width : thickness = 4 : 2 : 1.</div></div>
+  <div class="q"><div class="n">03</div><div class="a"><b>Proof of town planning?</b> Drains laid before houses; straight streets; separate citadel and lower town.</div></div>
+  <div class="q"><div class="n">04</div><div class="a"><b>Where is the Great Bath?</b> In the citadel at Mohenjodaro.</div></div>
+  <div class="q"><div class="n">05</div><div class="a"><b>What do archaeo-botanists do?</b> Study charred grains and seeds to reconstruct crops and diet.</div></div>
+  <div class="q"><div class="n">06</div><div class="a"><b>Where were beads made?</b> Chanhudaro and Lothal.</div></div>
+  <div class="q"><div class="n">07</div><div class="a"><b>Where did lapis lazuli come from?</b> Afghanistan — via Shortughai.</div></div>
+  <div class="q"><div class="n">08</div><div class="a"><b>Has the script been read?</b> No — 375–400 signs, right to left, no bilingual text.</div></div>
+  <div class="q"><div class="n">09</div><div class="a"><b>How were they governed?</b> Not certain; evidence points to central regulation, but no proof of a king.</div></div>
+  <div class="q"><div class="n">10</div><div class="a"><b>Causes of decline?</b> Rivers changing course, climate, deforestation, floods, shrinking trade — several together.</div></div>
+</section>
+
+<footer>
+  <p><b>Sources:</b> NCERT, <i>Themes in Indian History — Part I</i>, Theme 1; trends in CBSE papers 2016–2026; published Archaeological Survey of India descriptions.</p>
+  <p>These notes are for reading and revision — measurements in the figures are indicative.</p>
+</footer>
+
+</div>
+
+<script>
+const bar = document.getElementById('bar');
+addEventListener('scroll', () => {
+  const h = document.documentElement;
+  bar.style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%';
+}, {passive:true});
+
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+}, {threshold: 0.12, rootMargin: '0px 0px -40px 0px'});
+document.querySelectorAll('.reveal').forEach((el, i) => {
+  el.style.transitionDelay = (Math.min(i % 4, 3) * 60) + 'ms';
+  io.observe(el);
+});
+</script>
+</body>
+</html>
