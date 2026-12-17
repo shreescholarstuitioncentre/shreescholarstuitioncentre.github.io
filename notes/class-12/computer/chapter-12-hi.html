@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Python–SQL Interface — अध्याय 12 नोट्स (कक्षा 12 CS 083)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&family=Azeret+Mono:wght@400;500&family=Noto+Serif+Devanagari:wght@400;600&family=Noto+Sans+Devanagari:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0f1a1f; --bg2:#12222a; --surface:#16242c; --surface-2:#1c2e37;
+  --ink:#eef2ee; --ink-dim:#9db0b8; --line:rgba(238,242,238,.13);
+  --amber:#e0a34a; --amber-soft:rgba(224,163,74,.14);
+  --mint:#6ec1a8; --mint-soft:rgba(110,193,168,.13);
+  --rose:#e08a8a; --rose-soft:rgba(224,138,138,.13);
+  --code-bg:#0a1216; --code-ink:#e8eeea; --code-dim:#7d9199;
+  --shadow:0 1px 2px rgba(0,0,0,.5),0 18px 40px -22px rgba(0,0,0,.9);
+  --radius:12px;
+  --font-display:'Fraunces','Noto Serif Devanagari',Georgia,serif;
+  --font-body:'IBM Plex Sans','Noto Sans Devanagari',system-ui,sans-serif;
+  --font-mono:'Azeret Mono','Noto Sans Devanagari',ui-monospace,monospace;
+}
+@media (prefers-color-scheme:light){
+  :root{
+    --bg:#f4f2ec; --bg2:#fffdf8; --surface:#fffdf8; --surface-2:#eae6db;
+    --ink:#1b2a30; --ink-dim:#5d6f76; --line:rgba(27,42,48,.14);
+    --amber:#a26a12; --amber-soft:#f8eed8;
+    --mint:#2c7a66; --mint-soft:#dfeee9;
+    --rose:#a85050; --rose-soft:#f6e2e2;
+    --code-bg:#13212a; --code-ink:#e8eeea; --code-dim:#8b9ba2;
+    --shadow:0 1px 2px rgba(27,42,48,.06),0 12px 30px -16px rgba(27,42,48,.25);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:var(--font-body);font-size:17px;line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(900px 420px at 80% -10%,var(--amber-soft),transparent 70%),
+                   radial-gradient(700px 380px at 5% 5%,var(--mint-soft),transparent 70%),
+                   linear-gradient(180deg,var(--bg),var(--bg2));
+  background-attachment:fixed;
+}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+h1,h2,h3,h4{font-family:var(--font-display);font-weight:400;line-height:1.1;letter-spacing:-.01em;margin:0}
+p{margin:0 0 14px}
+a{color:var(--amber);text-underline-offset:3px}
+code{font-family:var(--font-mono);font-size:.82em;background:var(--surface-2);padding:2px 6px;border-radius:4px;border:1px solid var(--line)}
+
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--amber),var(--mint));z-index:60}
+
+.hero{padding:78px 0 56px}
+.kicker{font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);margin-bottom:18px}
+.hero h1{font-size:clamp(40px,6.4vw,68px)}
+.hero h1 em{font-style:italic;color:var(--amber)}
+.hero .sub{font-size:clamp(17px,2.2vw,21px);color:var(--ink-dim);max-width:620px;margin-top:16px}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+@media(max-width:880px){.hero-grid{grid-template-columns:1fr;gap:30px}}
+
+.win{background:var(--code-bg);border-radius:10px;box-shadow:var(--shadow);overflow:hidden;border:1px solid rgba(255,255,255,.06)}
+.win-bar{display:flex;align-items:center;gap:8px;padding:9px 14px;border-bottom:1px solid rgba(255,255,255,.07)}
+.win-bar .dot{width:7px;height:7px;border-radius:50%;background:var(--code-dim);opacity:.45}
+.win-bar .name{font-family:var(--font-mono);font-size:10.5px;color:var(--code-dim);margin-left:6px;letter-spacing:.05em}
+.win pre{margin:0;padding:18px;overflow-x:auto}
+.win code,.win pre{font-family:var(--font-mono);font-size:11.8px;line-height:2;color:var(--code-ink);background:none;border:0;padding:0}
+.c-kw{color:#e9b46a}.c-fn{color:#8fc7a8}.c-str{color:#e6cf8a}.c-num{color:#e0a08f}.c-com{color:#7d9199;font-style:italic}
+.cursor{display:inline-block;width:8px;height:15px;background:var(--amber);vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+.toc{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.toc-in{display:flex;gap:5px;overflow-x:auto;padding:10px 24px;max-width:1040px;margin:0 auto;scrollbar-width:none}
+.toc-in::-webkit-scrollbar{display:none}
+.toc a{flex:0 0 auto;font-family:var(--font-mono);font-size:10px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-dim);text-decoration:none;padding:6px 10px;border-radius:6px;border:1px solid transparent;white-space:nowrap}
+.toc a:hover{color:var(--ink);border-color:var(--line);background:var(--surface)}
+
+.scene{padding:58px 0 10px;border-top:1px solid var(--line);margin-top:46px}
+.scene:first-of-type{border-top:0;margin-top:0}
+.scene-head{display:flex;align-items:baseline;gap:16px;margin-bottom:10px}
+.scene-num{font-family:var(--font-mono);font-size:10px;letter-spacing:.14em;color:var(--amber);text-transform:uppercase;flex:0 0 auto;padding-top:8px}
+.scene h2{font-size:clamp(28px,4vw,42px)}
+.story{font-family:var(--font-display);font-style:italic;font-size:clamp(19px,2.5vw,24px);color:var(--ink-dim);max-width:700px;margin:8px 0 24px;line-height:1.4}
+.lead{font-size:18px;max-width:720px}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;box-shadow:var(--shadow)}
+.card.soft{background:var(--surface-2);box-shadow:none}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+@media(max-width:840px){.cols{grid-template-columns:1fr}}
+.insight{border-left:3px solid var(--mint);background:var(--mint-soft);padding:14px 18px;border-radius:0 10px 10px 0;margin:20px 0}
+.insight b{color:var(--mint)}
+.warn{border-left:3px solid var(--rose);background:var(--rose-soft);padding:14px 18px;border-radius:0 10px 10px 0;margin:20px 0}
+.warn b{color:var(--rose)}
+
+ul.tick{list-style:none;padding:0;margin:0 0 6px}
+ul.tick li{position:relative;padding-left:24px;margin-bottom:10px}
+ul.tick li::before{content:"";position:absolute;left:4px;top:10px;width:8px;height:8px;border-radius:50%;background:var(--amber)}
+
+table{width:100%;border-collapse:collapse;font-size:15.5px;margin:8px 0 4px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--font-mono);font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-dim);font-weight:400}
+tbody tr:last-child td{border-bottom:0}
+td code{font-size:11.5px}
+
+.widget{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;box-shadow:var(--shadow);margin:22px 0}
+.widget h4{font-family:var(--font-mono);font-size:10px;letter-spacing:.11em;text-transform:uppercase;color:var(--ink-dim);margin-bottom:14px;font-weight:400}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+button{font-family:var(--font-mono);font-size:12px;padding:9px 13px;border-radius:6px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);cursor:pointer;transition:.18s}
+button:hover{border-color:var(--amber);color:var(--amber)}
+button.on{background:var(--amber);color:#12100c;border-color:var(--amber)}
+.term{background:var(--code-bg);border-radius:8px;padding:14px 16px;font-family:var(--font-mono);font-size:12px;line-height:1.9;color:var(--code-ink);min-height:92px;white-space:pre-wrap;overflow-x:auto}
+.term .p{color:#e9b46a}
+.term .ok{color:#8fc7a8}
+.term .bad{color:#ef9aa2}
+.term .dim{color:#7d9199}
+.note-line{font-size:14.5px;color:var(--ink-dim);margin-top:12px;min-height:42px}
+
+.dt{width:100%;border-collapse:collapse;font-family:var(--font-mono);font-size:12.5px;background:var(--surface);border:1px solid var(--line)}
+.dt th{background:var(--surface-2);color:var(--ink);font-family:var(--font-mono);text-transform:none;letter-spacing:0;font-size:11.5px;padding:8px 10px;border:1px solid var(--line)}
+.dt td{padding:7px 10px;border:1px solid var(--line);transition:.3s}
+.dt tr.seen td{opacity:.35;text-decoration:line-through}
+.dt tr.now td{background:var(--mint-soft);box-shadow:inset 0 0 0 1px var(--mint)}
+
+.errs{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:840px){.errs{grid-template-columns:1fr}}
+.err{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.err .tag{font-family:var(--font-mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--rose);display:block;margin-bottom:6px}
+.err h5{font-family:var(--font-display);font-size:19px;margin:0 0 8px}
+.err p{margin:0;font-size:15px;color:var(--ink-dim)}
+.err code{font-size:11.5px}
+
+details{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 18px;margin-bottom:10px}
+details summary{cursor:pointer;font-weight:600;font-size:16px;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"+";font-family:var(--font-mono);color:var(--amber);margin-right:10px;display:inline-block;width:12px}
+details[open] summary::before{content:"–"}
+details p{margin:12px 0 0;color:var(--ink-dim)}
+
+.rv{opacity:0;transform:translateY(14px);transition:opacity .65s cubic-bezier(.2,.7,.3,1),transform .65s cubic-bezier(.2,.7,.3,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+
+footer{margin:70px 0 0;padding:34px 0 60px;border-top:1px solid var(--line);color:var(--ink-dim);font-size:14px}
+.foot-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+@media(max-width:760px){.foot-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+
+<section class="hero"><div class="wrap"><div class="hero-grid">
+  <div>
+    <div class="kicker">कक्षा 12 · Computer Science (083) · Unit 3 · अध्याय 12</div>
+    <h1>नदी पर पुल<br><em>पायथन और एसक्यूएल की दोस्ती</em></h1>
+    <p class="sub">एक किनारे पायथन बैठा है — सोच सकता है, हिसाब कर सकता है। दूसरे किनारे MySQL है — सब याद रखता है, पर खुद कुछ नहीं सोचता। दोनों को मिलाने के लिए पुल चाहिए — वह पुल है <b>mysql.connector</b>।</p>
+  </div>
+  <div>
+    <div class="win"><div class="win-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="name">bridge.py</span></div>
+      <pre><code><span class="c-kw">import</span> mysql.connector <span class="c-kw">as</span> mc
+
+con = mc.<span class="c-fn">connect</span>(host=<span class="c-str">"localhost"</span>,
+                 user=<span class="c-str">"root"</span>,
+                 password=<span class="c-str">"tiger"</span>,
+                 database=<span class="c-str">"shop"</span>)
+cur = con.<span class="c-fn">cursor</span>()
+cur.<span class="c-fn">execute</span>(<span class="c-str">"SELECT * FROM sale"</span>)
+<span class="c-fn">print</span>(cur.<span class="c-fn">fetchall</span>())
+con.<span class="c-fn">close</span>()
+<span id="typed" data-text=""></span><span class="cursor"></span></code></pre></div>
+  </div>
+</div></div></section>
+<nav class="toc"><div class="toc-in"><a href="#story">कहानी</a><a href="#connect">connect</a><a href="#cursor">cursor</a><a href="#exec">execute</a><a href="#fetch">fetch</a><a href="#commit">commit</a><a href="#safe">सुरक्षा</a><a href="#err">गलतियाँ</a><a href="#exam">बोर्ड</a><a href="#sheet">चीट शीट</a></div></nav><section class="scene" id="story"><div class="scene-head rv"><span class="scene-num">दृश्य 1</span><h2>दो किनारे, कोई पुल नहीं</h2></div><p class="story rv">“एक सोचता है, दूसरा याद रखता है — मिलें कैसे?”</p><p class="lead rv">पायथन हिसाब लगा सकता था, पर रजिस्टर उसके पास नहीं था। MySQL के पास रजिस्टर था, पर वह खुद कोई फैसला नहीं ले सकता था।</p><div class="rv">
+<div class="cols">
+  <div class="card">
+    <h4 style="font-family:var(--font-mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-dim);margin-bottom:12px">दो किनारे</h4>
+    <div style="font-family:var(--font-mono);font-size:12.5px;line-height:2.1">
+      पायथन — सोचता है, हिसाब करता है<br>
+      MySQL — याद रखता है, जवाब देता है<br>
+      बीच में — कोई नहीं
+    </div>
+  </div>
+  <div>
+    <p><b>दिक्कत:</b> पायथन जानता है कि क्या करना है, पर डेटा उसके पास नहीं। MySQL के पास डेटा है, पर सोच नहीं। दोनों अलग-अलग रहें तो काम नहीं चलेगा।</p>
+    <ul class="tick">
+      <li><b>पुल:</b> <code>mysql.connector</code> module — दोनों को जोड़ता है।</li>
+      <li><b>पुल के चार दरवाज़े:</b> host, user, password, database।</li>
+      <li><b>नाव:</b> cursor — संदेश ले जाता है और जवाब लाता है।</li>
+    </ul>
+    <div class="insight"><b>कहानी का मोड़:</b> बेला ने कहा — “पायथन को रजिस्टर तक पहुँच चाहिए, पर बिना गड़बड़ किए।” तब पुल बना।</div>
+  </div>
+</div></div></section><section class="scene" id="connect"><div class="scene-head rv"><span class="scene-num">दृश्य 2</span><h2>पुल और चार चाबियाँ — connect()</h2></div><p class="story rv">“चार चाबियाँ, वरना दरवाज़ा बंद।”</p><p class="lead rv">पुल के दरवाज़े पर चार ताले थे। बेला ने चारों चाबियाँ दीं — कहाँ, कौन, क्या पासवर्ड, कौन-सा रजिस्टर।</p><div class="rv">
+<p><b>connect()</b> वह पुल है — और उसे चार चाबियाँ चाहिए। गलत चाबी, तो पुल खुलेगा ही नहीं।</p>
+<div class="widget">
+  <h4>पुल खोलकर देखिए</h4>
+  <div class="btns">
+    <button data-conn data-out="con = mc.connect(host=&quot;localhost&quot;,&#10;                 user=&quot;root&quot;,&#10;                 password=&quot;tiger&quot;,&#10;                 database=&quot;shop&quot;)&#10;&#10;<span class='ok'>Connected!</span>" data-note="चारों चाबियाँ सही — connection object मिल गया।">सही चाबियाँ</button>
+    <button data-conn data-out="con = mc.connect(host=&quot;localhost&quot;,&#10;                 user=&quot;root&quot;,&#10;                 password=&quot;galat&quot;,&#10;                 database=&quot;shop&quot;)&#10;&#10;<span class='bad'>mysql.connector.Error: Access denied</span>" data-note="password गलत — MySQL ने दरवाज़ा नहीं खोला।">गलत password</button>
+    <button data-conn data-out="con = mc.connect(host=&quot;localhost&quot;,&#10;                 user=&quot;root&quot;,&#10;                 password=&quot;tiger&quot;,&#10;                 database=&quot;dukaan&quot;)&#10;&#10;<span class='bad'>Unknown database 'dukaan'</span>" data-note="database का नाम गलत — ऐसी कोई database ही नहीं।">गलत database</button>
+  </div>
+  <div class="term" id="conn-out">कोई विकल्प चुनिए…</div>
+  <p class="note-line" id="conn-note"></p>
+</div>
+<div class="cols">
+  <div><div class="win"><div class="win-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="name">connect.py</span></div><pre><code><span class="c-kw">import</span> mysql.connector <span class="c-kw">as</span> mc
+
+con = mc.<span class="c-fn">connect</span>(
+    host=<span class="c-str">"localhost"</span>,      <span class="c-com"># server kahan</span>
+    user=<span class="c-str">"root"</span>,           <span class="c-com"># kaun</span>
+    password=<span class="c-str">"tiger"</span>,      <span class="c-com"># chaabi</span>
+    database=<span class="c-str">"shop"</span>        <span class="c-com"># kaunsa register</span>
+)</code></pre></div></div>
+  <div>
+    <table>
+      <thead><tr><th>चाबी</th><th>अर्थ</th></tr></thead>
+      <tbody>
+        <tr><td><code>host</code></td><td>सर्वर कहाँ है (अपने कंप्यूटर पर = localhost)</td></tr>
+        <tr><td><code>user</code></td><td>कौन जुड़ रहा है</td></tr>
+        <tr><td><code>password</code></td><td>उसका पासवर्ड</td></tr>
+        <tr><td><code>database</code></td><td>कौन-सा database खोलना है</td></tr>
+      </tbody>
+    </table>
+    <div class="warn"><b>बोर्ड में:</b> प्रश्न में दिए गए <b>user, password, host और database के नाम वैसे ही</b> लिखिए — अपना मनगढ़ंत नहीं। यही सबसे ज़्यादा अंक कटवाता है।</div>
+  </div>
+</div></div></section><section class="scene" id="cursor"><div class="scene-head rv"><span class="scene-num">दृश्य 3</span><h2>नाव तैयार — cursor()</h2></div><p class="story rv">“पुल है, पर नाव भी चाहिए।”</p><p class="lead rv">पुल से कोई खुद नहीं चलता। बेला ने एक नाव रखी — वही संदेश ले जाती और जवाब वापस लाती।</p><div class="rv">
+<p>पुल खुल गया — पर अभी कोई नाव नहीं। <b>cursor()</b> वह नाव है जो संदेश ले जाती है और जवाब लाती है।</p>
+<div class="cols">
+  <div><div class="win"><div class="win-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="name">cursor.py</span></div><pre><code><span class="c-kw">import</span> mysql.connector <span class="c-kw">as</span> mc
+
+con = mc.<span class="c-fn">connect</span>(host=<span class="c-str">"localhost"</span>,
+                 user=<span class="c-str">"root"</span>,
+                 password=<span class="c-str">"tiger"</span>,
+                 database=<span class="c-str">"shop"</span>)
+
+cur = con.<span class="c-fn">cursor</span>()      <span class="c-com"># nav tayyar</span>
+
+<span class="c-com"># kaam khatam — dono band</span>
+cur.<span class="c-fn">close</span>()
+con.<span class="c-fn">close</span>()</code></pre></div></div>
+  <div>
+    <table>
+      <thead><tr><th>वस्तु</th><th>काम</th></tr></thead>
+      <tbody>
+        <tr><td><code>con</code></td><td>पुल — पूरा connection</td></tr>
+        <tr><td><code>cur</code></td><td>नाव — query भेजती और जवाब पकड़ती है</td></tr>
+      </tbody>
+    </table>
+    <div class="insight"><b>याद रखिए:</b> एक cursor से कई queries चला सकते हैं — बार-बार बनाने की ज़रूरत नहीं। पर काम खत्म होने पर <code>close()</code> ज़रूर।</div>
+  </div>
+</div></div></section><section class="scene" id="exec"><div class="scene-head rv"><span class="scene-num">दृश्य 4</span><h2>संदेश भेजना — execute()</h2></div><p class="story rv">“नाव पर चिट्ठी रखी और पार भेजी।”</p><p class="lead rv">बेला ने चिट्ठी लिखी — “सारी बिक्री दिखाओ” — और नाव पर रखकर भेज दी। जवाब नाव में ही लौट आया।</p><div class="rv">
+<p>अब संदेश भेजने की बारी — <b>execute()</b>। इसमें SQL query जाती है, और जवाब cursor के पास जमा हो जाता है।</p>
+<div class="cols">
+  <div><div class="win"><div class="win-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="name">execute.py</span></div><pre><code><span class="c-com"># padhne wali query</span>
+cur.<span class="c-fn">execute</span>(<span class="c-str">"SELECT * FROM sale"</span>)
+
+<span class="c-com"># badlav wali query</span>
+cur.<span class="c-fn">execute</span>(<span class="c-str">"UPDATE sale SET Price=500 WHERE Code=101"</span>)
+con.<span class="c-fn">commit</span>()          <span class="c-com"># mohar — yaad rakho</span>
+
+<span class="c-com"># ek hi baar me kai panktiyan</span>
+data = [(<span class="c-num">105</span>,<span class="c-str">'Barfi'</span>,<span class="c-num">420</span>), (<span class="c-num">106</span>,<span class="c-str">'Gujiya'</span>,<span class="c-num">250</span>)]
+cur.<span class="c-fn">executemany</span>(<span class="c-str">"INSERT INTO sale VALUES (%s,%s,%s)"</span>, data)
+con.<span class="c-fn">commit</span>()</code></pre></div></div>
+  <div>
+    <ul class="tick">
+      <li><b>execute(query)</b> — एक query।</li>
+      <li><b>executemany(query, list)</b> — एक ही query कई मानों के लिए।</li>
+      <li><b>SELECT</b> का नतीजा cursor में जमा होता है — <code>fetch</code> से निकालिए।</li>
+      <li><b>INSERT/UPDATE/DELETE</b> के बाद <code>commit()</code> ज़रूरी।</li>
+    </ul>
+    <div class="warn"><b>ध्यान:</b> execute() अपने आप कुछ स्थायी नहीं करता — बदलाव तब तक लटका रहता है जब तक <code>commit()</code> न हो।</div>
+  </div>
+</div></div></section><section class="scene" id="fetch"><div class="scene-head rv"><span class="scene-num">दृश्य 5</span><h2>जवाब निकालना — fetch के तीन तरीके</h2></div><p class="story rv">“एक-एक, दो-दो, या सब एक साथ।”</p><p class="lead rv">नाव में चार चिट्ठियाँ लौटीं। बेला ने पहले एक पढ़ी, फिर दो, फिर बची हुई सब — और जो पढ़ लिया, वह दोबारा नहीं मिला।</p><div class="rv">
+<p>जवाब cursor में जमा है। उसे निकालने के तीन तरीके हैं — और <b>cursor आगे बढ़ता जाता है</b>, पीछे नहीं लौटता।</p>
+<div class="widget">
+  <h4>जवाब निकालिए — fetchone, fetchmany, fetchall</h4>
+  <div class="btns">
+    <button data-fetch="one">fetchone()</button>
+    <button data-fetch="many">fetchmany(2)</button>
+    <button data-fetch="all">fetchall()</button>
+    <button data-fetch="reset">शुरू से</button>
+  </div>
+  <div style="overflow-x:auto"><table class="dt" id="fetchtbl">
+    <thead><tr><th>Code</th><th>Item</th><th>Price</th></tr></thead>
+    <tbody>
+      <tr><td>101</td><td>Kaju</td><td>450</td></tr>
+      <tr><td>102</td><td>Besan</td><td>320</td></tr>
+      <tr><td>103</td><td>Ladoo</td><td>90</td></tr>
+      <tr><td>104</td><td>Motichoor</td><td>380</td></tr>
+    </tbody>
+  </table></div>
+  <div class="term" id="fetch-out" style="margin-top:12px">कोई बटन दबाइए…</div>
+</div>
+<div class="cols">
+  <div>
+    <table>
+      <thead><tr><th>Method</th><th>क्या लौटाता है</th></tr></thead>
+      <tbody>
+        <tr><td><code>fetchone()</code></td><td>एक tuple (या <code>None</code>)</td></tr>
+        <tr><td><code>fetchmany(n)</code></td><td>n tuples की list</td></tr>
+        <tr><td><code>fetchall()</code></td><td>सभी बची पंक्तियों की list</td></tr>
+        <tr><td><code>rowcount</code></td><td>कितनी पंक्तियाँ प्रभावित हुईं</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div>
+    <div class="insight"><b>सबसे ज़रूरी बात:</b> fetch एक बार पढ़ी पंक्ति दोबारा नहीं देता। इसीलिए <code>fetchone()</code> के बाद <code>fetchall()</code> लिखने पर पहली पंक्ति नहीं आती।</div>
+  </div>
+</div></div></section><section class="scene" id="commit"><div class="scene-head rv"><span class="scene-num">दृश्य 6</span><h2>मोहर — commit() और rollback()</h2></div><p class="story rv">“लिखा तो है, पर दर्ज हुआ या नहीं?”</p><p class="lead rv">बेला ने नया दाम लिखा, पर मोहर नहीं लगाई। शाम को रजिस्टर बंद हुआ — और दाम वापस पुराना।</p><div class="rv">
+<p>अब सबसे ज़रूरी शब्द — <b>commit()</b>। बिना इसके, बदलाव कागज़ पर लिखा तो है, पर रजिस्टर में दर्ज नहीं।</p>
+<div class="widget">
+  <h4>मोहर लगाई या नहीं</h4>
+  <div class="btns">
+    <button data-commit data-out="cur.execute(&quot;UPDATE sale SET Price=500 WHERE Code=101&quot;)&#10;con.commit()&#10;&#10;<span class='ok'>Code 101 -> 500   (sthai)</span>&#10;connection band hone par bhi bacha rahega">commit के साथ</button>
+    <button data-commit data-out="cur.execute(&quot;UPDATE sale SET Price=500 WHERE Code=101&quot;)&#10;# commit nahi kiya&#10;con.close()&#10;&#10;<span class='bad'>Code 101 -> 450   (wapas purana)</span>&#10;badlav gum ho gaya">commit के बिना</button>
+    <button data-commit data-out="cur.execute(&quot;UPDATE sale SET Price=500 WHERE Code=101&quot;)&#10;con.rollback()&#10;&#10;<span class='bad'>Code 101 -> 450</span>&#10;rollback ne badlav radd kar diya">rollback</button>
+  </div>
+  <div class="term" id="commit-out">कोई विकल्प चुनिए…</div>
+</div>
+<div class="cols">
+  <div>
+    <ul class="tick">
+      <li><b>commit()</b> — बदलाव स्थायी।</li>
+      <li><b>rollback()</b> — बदलाव रद्द।</li>
+      <li><b>close()</b> — connection बंद; बिना commit का बदलाव खो जाता है।</li>
+    </ul>
+  </div>
+  <div>
+    <div class="warn"><b>बोर्ड का सीधा प्रश्न:</b> “बदलाव स्थायी कौन करता है?” — <code>commit()</code>। यह 1 अंक का पक्का प्रश्न है।</div>
+  </div>
+</div></div></section><section class="scene" id="safe"><div class="scene-head rv"><span class="scene-num">दृश्य 7</span><h2>सील बंद लिफ़ाफ़ा — %s और सुरक्षा</h2></div><p class="story rv">“मान को डाक में डालो, कोड में मत मिलाओ।”</p><p class="lead rv">एक बार किसी ने नाम की जगह पूरा वाक्य लिख दिया — और पूरा रजिस्टर खुल गया। तब बेला ने सील बंद लिफ़ाफ़े का नियम बनाया।</p><div class="rv">
+<p>अब एक खतरा — अगर query में मान सीधे जोड़ दिए जाएँ, तो कोई गलत इनपुट पूरी query बदल सकता है। इससे बचने का तरीका है <b>%s placeholder</b>।</p>
+<div class="cols">
+  <div><div class="win"><div class="win-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="name">unsafe.py</span></div><pre><code><span class="c-com"># khatarnak — string jod kar</span>
+name = <span class="c-fn">input</span>(<span class="c-str">"naam: "</span>)
+q = <span class="c-str">"SELECT * FROM sale WHERE Item='"</span> + name + <span class="c-str">"'"</span>
+cur.<span class="c-fn">execute</span>(q)
+
+<span class="c-com"># user ne likha:  x' OR '1'='1</span>
+<span class="c-com"># query ban gayi: ... WHERE Item='x' OR '1'='1'</span>
+<span class="c-com"># poora register khul gaya</span></code></pre></div></div>
+  <div><div class="win"><div class="win-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="name">safe.py</span></div><pre><code><span class="c-com"># surakshit — placeholder ke saath</span>
+name = <span class="c-fn">input</span>(<span class="c-str">"naam: "</span>)
+cur.<span class="c-fn">execute</span>(
+    <span class="c-str">"SELECT * FROM sale WHERE Item = %s"</span>,
+    (name,)            <span class="c-com"># tuple</span>
+)
+
+<span class="c-com"># MySQL maan ko data samajhta hai,</span>
+<span class="c-com"># code nahi — injection bekaar</span></code></pre></div></div>
+</div>
+<div class="insight"><b>याद रखिए:</b> <code>%s</code> के साथ मान <b>tuple</b> में दीजिए — <code>(name,)</code>। एक ही मान हो तो भी कॉमा ज़रूरी है, वरना वह tuple नहीं रहेगा।</div></div></section><section class="scene" id="err"><div class="scene-head rv"><span class="scene-num">दृश्य 8</span><h2>छह गलतियाँ जो अंक ले जाती हैं</h2></div><p class="story rv">“पुल सही, मोहर भूल गए।”</p><p class="lead rv">इस अध्याय से हर वर्ष 4 अंक का एक प्रश्न आता है — और वह लगभग हमेशा एक ही ढाँचे में।</p><div class="rv">
+<div class="errs">
+  <div class="err"><span class="tag">गलती 1</span><h5>commit() भूल जाना</h5>
+    <p>INSERT/UPDATE/DELETE के बाद commit नहीं किया तो बदलाव स्थायी नहीं होता।</p></div>
+  <div class="err"><span class="tag">गलती 2</span><h5>cursor बनाना भूल जाना</h5>
+    <p>connection से सीधे execute नहीं चलता — पहले <code>cur = con.cursor()</code>।</p></div>
+  <div class="err"><span class="tag">गलती 3</span><h5>fetch के बाद दोबारा fetch</h5>
+    <p>cursor आगे बढ़ चुका होता है — वही पंक्ति दोबारा नहीं मिलती।</p></div>
+  <div class="err"><span class="tag">गलती 4</span><h5>%s के बजाय string जोड़ना</h5>
+    <p>SQL injection का खतरा; मान हमेशा tuple में दीजिए।</p></div>
+  <div class="err"><span class="tag">गलती 5</span><h5>connection बंद न करना</h5>
+    <p><code>con.close()</code> न लिखने से resources बँधे रहते हैं।</p></div>
+  <div class="err"><span class="tag">गलती 6</span><h5>गलत module import</h5>
+    <p><code>import mysql.connector</code> — <code>mysql</code> या <code>connector</code> अकेला नहीं।</p></div>
+</div></div></section><section class="scene" id="exam"><div class="scene-head rv"><span class="scene-num">दृश्य 9</span><h2>बोर्ड में क्या आता है</h2></div><p class="story rv">“चार अंक, छह पंक्तियाँ।”</p><p class="lead rv">यह अध्याय छोटा है पर हर वर्ष 4 अंक पक्के देता है — क्योंकि ढाँचा बदलता ही नहीं।</p><div class="rv">
+<div class="cols">
+  <div>
+    <table>
+      <thead><tr><th>वर्ष</th><th>प्रश्न</th><th>अंक</th></tr></thead>
+      <tbody>
+        <tr><td>2024</td><td>1</td><td>4</td></tr>
+        <tr><td>2025</td><td>1</td><td>4</td></tr>
+        <tr><td>2026</td><td>1</td><td>4</td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:14px;color:var(--ink-dim);margin-top:8px">CBSE 083 के मुख्य प्रश्नपत्रों का अध्याय-वार विश्लेषण — हर वर्ष एक 4 अंक वाला प्रश्न।</p>
+  </div>
+  <div>
+    <ul class="tick">
+      <li><b>1 अंक:</b> कौन-सा method क्या करता है, commit का काम।</li>
+      <li><b>2 अंक:</b> fetchone और fetchall में अंतर।</li>
+      <li><b>3 अंक:</b> दी गई शर्त पर छोटा प्रोग्राम।</li>
+      <li><b>4 अंक:</b> पूरा प्रोग्राम — connect से close तक।</li>
+    </ul>
+    <div class="insight"><b>उत्तर का ढाँचा:</b> import → connect (दिए गए नामों के साथ) → cursor → execute → fetch/commit → close। यही छह पंक्तियाँ हर बार।</div>
+  </div>
+</div></div></section><section class="scene" id="sheet"><div class="scene-head rv"><span class="scene-num">दृश्य 10</span><h2>चीट शीट और आखिरी जाँच</h2></div><p class="story rv">“पुल बना, नाव चली, मोहर लगी।”</p><p class="lead rv">पूरा अध्याय एक तालिका में — परीक्षा से एक रात पहले बस यही देख लीजिए।</p><div class="rv">
+<table>
+  <thead><tr><th>चाहिए</th><th>लिखिए</th></tr></thead>
+  <tbody>
+    <tr><td>module</td><td><code>import mysql.connector as mc</code></td></tr>
+    <tr><td>जुड़ना</td><td><code>con = mc.connect(host, user, password, database)</code></td></tr>
+    <tr><td>cursor</td><td><code>cur = con.cursor()</code></td></tr>
+    <tr><td>query चलाना</td><td><code>cur.execute(sql)</code></td></tr>
+    <tr><td>कई पंक्तियाँ डालना</td><td><code>cur.executemany(sql, data)</code></td></tr>
+    <tr><td>एक पंक्ति</td><td><code>cur.fetchone()</code></td></tr>
+    <tr><td>सब पंक्तियाँ</td><td><code>cur.fetchall()</code></td></tr>
+    <tr><td>स्थायी करना</td><td><code>con.commit()</code></td></tr>
+  </tbody>
+</table>
+<h3 style="margin:34px 0 14px;font-size:24px">पाँच छोटे प्रश्न — खुद जाँचिए</h3>
+<details><summary>1. Python और MySQL को जोड़ने वाला module कौन-सा है?</summary><p><code>mysql.connector</code> — <code>import mysql.connector</code> करके।</p></details>
+<details><summary>2. cursor() का काम क्या है?</summary><p>यह query भेजने और नतीजा पकड़ने का माध्यम है — connection से बनाया जाता है।</p></details>
+<details><summary>3. fetchone() और fetchall() में अंतर?</summary><p>fetchone एक tuple (या None) देता है; fetchall बची सभी पंक्तियों की list देता है।</p></details>
+<details><summary>4. commit() क्यों ज़रूरी है?</summary><p>INSERT/UPDATE/DELETE के बदलाव को स्थायी बनाने के लिए; बिना इसके बदलाव खो जाता है।</p></details>
+<details><summary>5. %s placeholder क्यों इस्तेमाल करते हैं?</summary><p>SQL injection से बचने के लिए — मान डेटा बनकर जाता है, query का हिस्सा नहीं।</p></details></div></section>
+<footer><div class="wrap"><div class="foot-grid">
+  <div><b>स्रोत:</b> CBSE Computer Science (083) कक्षा 12 का पाठ्यक्रम — Unit 3 में Python और SQL का interface (mysql-connector: connect, cursor, execute, fetch, commit) शामिल है। बोर्ड के आँकड़े CBSE के 2024, 2025 और 2026 मुख्य प्रश्नपत्रों के अध्याय-वार विश्लेषण से।</div>
+  <div><b>कैसे पढ़ें:</b> पहले कहानी, फिर पुल वाले बटन, फिर fetch वाला बॉक्स खुद चलाइए। अंत में चीट शीट और पाँच प्रश्न।</div>
+</div></div></footer>
+<script>
+
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var bar = document.getElementById('bar');
+  function prog(){
+    var h = document.documentElement;
+    var p = h.scrollTop / (h.scrollHeight - h.clientHeight || 1);
+    bar.style.width = (p*100).toFixed(1) + '%';
+  }
+  document.addEventListener('scroll', prog, {passive:true}); prog();
+
+  var rv = document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window && !reduce){
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+    }, {threshold:.12, rootMargin:'0px 0px -40px 0px'});
+    rv.forEach(function(el){ io.observe(el); });
+  } else { rv.forEach(function(el){ el.classList.add('in'); }); }
+
+  var tw = document.getElementById('typed');
+  if(tw){
+    var txt = tw.getAttribute('data-text');
+    if(reduce){ tw.textContent = txt; }
+    else{ var i=0; (function s(){ if(i<=txt.length){ tw.textContent = txt.slice(0,i); i++; setTimeout(s,16);} })(); }
+  }
+
+  /* ---------- connect ---------- */
+  var cOut = document.getElementById('conn-out');
+  var cNote = document.getElementById('conn-note');
+  document.querySelectorAll('[data-conn]').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('[data-conn]').forEach(function(x){x.classList.remove('on');});
+      b.classList.add('on');
+      cOut.innerHTML = b.getAttribute('data-out');
+      cNote.textContent = b.getAttribute('data-note');
+    });
+  });
+
+  /* ---------- fetch ---------- */
+  var ROWS = [[101,'Kaju',450],[102,'Besan',320],[103,'Ladoo',90],[104,'Motichoor',380]];
+  var pos = 0;
+  var fOut = document.getElementById('fetch-out');
+  var fTable = document.getElementById('fetchtbl');
+
+  function paint(){
+    if(!fTable) return;
+    var trs = fTable.querySelectorAll('tbody tr');
+    trs.forEach(function(tr, i){
+      tr.classList.remove('seen','now');
+      if(i < pos) tr.classList.add('seen');
+    });
+    if(pos > 0 && pos <= trs.length){ trs[pos-1].classList.add('now'); }
+  }
+  function show(html){ if(fOut) fOut.innerHTML = html; }
+
+  document.querySelectorAll('[data-fetch]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var k = b.getAttribute('data-fetch');
+      if(k === 'reset'){ pos = 0; paint(); show('<span class="dim">cursor wapas shuru me</span>'); return; }
+      if(pos >= ROWS.length){ show('<span class="bad">None</span>\n<span class="dim">aage kuch nahi — cursor end par hai</span>'); return; }
+      if(k === 'one'){
+        var r = ROWS[pos]; pos++;
+        show('<span class="p">&gt;&gt;&gt; cur.fetchone()</span>\n<span class="ok">(' + r[0] + ', \'' + r[1] + '\', ' + r[2] + ')</span>\n<span class="dim">ek pankti — tuple ke roop me</span>');
+      }
+      if(k === 'many'){
+        var got = ROWS.slice(pos, pos+2); pos += got.length;
+        var txt = got.map(function(r){ return '(' + r[0] + ', \'' + r[1] + '\', ' + r[2] + ')'; }).join('\n');
+        show('<span class="p">&gt;&gt;&gt; cur.fetchmany(2)</span>\n<span class="ok">' + txt + '</span>\n<span class="dim">list of tuples</span>');
+      }
+      if(k === 'all'){
+        var rest = ROWS.slice(pos); pos = ROWS.length;
+        var t2 = rest.map(function(r){ return '(' + r[0] + ', \'' + r[1] + '\', ' + r[2] + ')'; }).join('\n');
+        show('<span class="p">&gt;&gt;&gt; cur.fetchall()</span>\n<span class="ok">' + t2 + '</span>\n<span class="dim">bachi hui saari panktiyan</span>');
+      }
+      paint();
+    });
+  });
+  paint();
+
+  /* ---------- commit ---------- */
+  var kOut = document.getElementById('commit-out');
+  document.querySelectorAll('[data-commit]').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('[data-commit]').forEach(function(x){x.classList.remove('on');});
+      b.classList.add('on');
+      kOut.textContent = b.getAttribute('data-out');
+    });
+  });
+})();
+
+</script>
+</body>
+</html>

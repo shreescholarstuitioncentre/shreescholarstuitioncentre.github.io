@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Exception Handling — अध्याय 2 नोट्स (कक्षा 12 CS 083)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;600&family=Noto+Serif+Devanagari:wght@400;600&family=Noto+Sans+Devanagari:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0d131c; --bg-2:#101826; --surface:#141d2b; --surface-2:#182234;
+  --ink:#f1e9dc; --ink-dim:#9fb0c4; --line:rgba(241,233,220,.12);
+  --amber:#e2a33c; --amber-soft:rgba(226,163,60,.14);
+  --teal:#57b3aa; --teal-soft:rgba(87,179,170,.13);
+  --rose:#e07a80; --rose-soft:rgba(224,122,128,.13);
+  --code-bg:#0a1018; --code-ink:#e9e2d6; --code-dim:#7d8ea3;
+  --shadow:0 1px 2px rgba(0,0,0,.5),0 18px 40px -20px rgba(0,0,0,.9);
+  --radius:16px;
+  --font-display:'Instrument Serif','Noto Serif Devanagari',Georgia,serif;
+  --font-body:'DM Sans','Noto Sans Devanagari',system-ui,sans-serif;
+  --font-mono:'JetBrains Mono','Noto Sans Devanagari',ui-monospace,monospace;
+}
+@media (prefers-color-scheme:light){
+  :root{
+    --bg:#f7f4ee; --bg-2:#fffdf9; --surface:#fffdf9; --surface-2:#f1ece2;
+    --ink:#1a2230; --ink-dim:#5d6b7d; --line:rgba(26,34,48,.13);
+    --amber:#9a6a12; --amber-soft:#f8edd6;
+    --teal:#2c6f69; --teal-soft:#e3efed;
+    --rose:#a63f47; --rose-soft:#f7e3e4;
+    --code-bg:#131c28; --code-ink:#f1e9dc; --code-dim:#8b9bb0;
+    --shadow:0 1px 2px rgba(26,34,48,.06),0 12px 30px -16px rgba(26,34,48,.25);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:var(--font-body);font-size:17px;line-height:1.72;
+  -webkit-font-smoothing:antialiased;
+  background-image:
+    radial-gradient(900px 420px at 78% -8%,var(--amber-soft),transparent 70%),
+    radial-gradient(700px 380px at 8% 6%,var(--teal-soft),transparent 70%),
+    linear-gradient(180deg,var(--bg) 0%,var(--bg-2) 100%);
+  background-attachment:fixed;
+}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+h1,h2,h3,h4{font-family:var(--font-display);font-weight:400;line-height:1.1;letter-spacing:-.01em;margin:0}
+p{margin:0 0 14px}
+a{color:var(--amber);text-underline-offset:3px}
+code{font-family:var(--font-mono);font-size:.86em;background:var(--surface-2);padding:2px 6px;border-radius:6px;border:1px solid var(--line)}
+
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--amber),var(--teal));z-index:60}
+
+/* hero */
+.hero{padding:78px 0 56px;position:relative;overflow:hidden}
+.kicker{font-family:var(--font-mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--amber);margin-bottom:18px}
+.hero h1{font-size:clamp(42px,7vw,74px)}
+.hero h1 em{font-style:italic;color:var(--amber)}
+.hero .sub{font-size:clamp(17px,2.2vw,21px);color:var(--ink-dim);max-width:620px;margin-top:16px}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+@media(max-width:880px){.hero-grid{grid-template-columns:1fr;gap:30px}}
+
+.win{background:var(--code-bg);border-radius:14px;box-shadow:var(--shadow);overflow:hidden;border:1px solid rgba(255,255,255,.07)}
+.win-bar{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid rgba(255,255,255,.07)}
+.win-bar .dot{width:8px;height:8px;border-radius:50%;background:var(--code-dim);opacity:.45}
+.win-bar .name{font-family:var(--font-mono);font-size:11.5px;color:var(--code-dim);margin-left:6px;letter-spacing:.05em}
+.win pre{margin:0;padding:18px 18px 22px;overflow-x:auto}
+.win code,.win pre{font-family:var(--font-mono);font-size:13.5px;line-height:1.85;color:var(--code-ink);background:none;border:0;padding:0}
+.c-kw{color:#e9b46a}.c-fn{color:#8fc7a8}.c-str{color:#e6cf8a}.c-num{color:#e0a08f}.c-com{color:#7d8ea3;font-style:italic}
+.c-ex{color:#ef8f95}
+.cursor{display:inline-block;width:8px;height:15px;background:var(--amber);vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* toc */
+.toc{position:sticky;top:0;z-index:40;background:rgba(13,19,28,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+@media (prefers-color-scheme:light){.toc{background:rgba(247,244,238,.86)}}
+.toc-in{display:flex;gap:6px;overflow-x:auto;padding:10px 24px;max-width:1040px;margin:0 auto;scrollbar-width:none}
+.toc-in::-webkit-scrollbar{display:none}
+.toc a{flex:0 0 auto;font-family:var(--font-mono);font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-dim);text-decoration:none;padding:6px 10px;border-radius:8px;border:1px solid transparent;white-space:nowrap}
+.toc a:hover{color:var(--ink);border-color:var(--line);background:var(--surface)}
+
+/* scenes */
+.scene{padding:60px 0 10px;border-top:1px solid var(--line);margin-top:48px}
+.scene:first-of-type{border-top:0;margin-top:0}
+.scene-head{display:flex;align-items:baseline;gap:16px;margin-bottom:10px}
+.scene-num{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.18em;color:var(--amber);text-transform:uppercase;flex:0 0 auto;padding-top:8px}
+.scene h2{font-size:clamp(28px,4vw,42px)}
+.story{font-family:var(--font-display);font-style:italic;font-size:clamp(19px,2.4vw,24px);color:var(--ink-dim);max-width:700px;margin:8px 0 26px}
+.lead{font-size:18px;max-width:720px}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;box-shadow:var(--shadow)}
+.card.soft{background:var(--surface-2);box-shadow:none}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+@media(max-width:840px){.cols{grid-template-columns:1fr}}
+.insight{border-left:3px solid var(--teal);background:var(--teal-soft);padding:14px 18px;border-radius:0 12px 12px 0;margin:20px 0}
+.insight b{color:var(--teal)}
+.warn{border-left:3px solid var(--rose);background:var(--rose-soft);padding:14px 18px;border-radius:0 12px 12px 0;margin:20px 0}
+.warn b{color:var(--rose)}
+
+ul.tick{list-style:none;padding:0;margin:0 0 6px}
+ul.tick li{position:relative;padding-left:26px;margin-bottom:10px}
+ul.tick li::before{content:"";position:absolute;left:3px;top:11px;width:8px;height:8px;border-radius:50%;background:var(--amber)}
+
+table{width:100%;border-collapse:collapse;font-size:15.5px;margin:8px 0 4px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--font-mono);font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-dim);font-weight:400}
+tbody tr:last-child td{border-bottom:0}
+td code{font-size:12.5px}
+
+/* widgets */
+.widget{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;box-shadow:var(--shadow);margin:22px 0}
+.widget h4{font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-dim);margin-bottom:14px;font-weight:400}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+button{font-family:var(--font-mono);font-size:12.5px;padding:9px 14px;border-radius:9px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);cursor:pointer;transition:.18s}
+button:hover{border-color:var(--amber);color:var(--amber);transform:translateY(-1px)}
+button.on{background:var(--amber);color:#12100c;border-color:var(--amber)}
+.term{background:var(--code-bg);border-radius:12px;padding:14px 16px;font-family:var(--font-mono);font-size:12.8px;line-height:1.85;color:var(--code-ink);min-height:96px;white-space:pre-wrap;overflow-x:auto}
+.term .p{color:var(--amber)}
+.term .ex{color:#ef8f95}
+.term .ok{color:#8fc7a8}
+.note-line{font-size:14.5px;color:var(--ink-dim);margin-top:12px;min-height:44px}
+
+/* flow */
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:6px 0 4px}
+@media(max-width:700px){.flow{grid-template-columns:1fr 1fr}}
+.fbox{border:1px solid var(--line);border-radius:12px;padding:14px 12px;text-align:center;font-family:var(--font-mono);font-size:12.5px;color:var(--ink-dim);background:var(--surface-2);transition:.35s;position:relative}
+.fbox b{display:block;font-size:13px;color:var(--ink);margin-bottom:4px;letter-spacing:.04em}
+.fbox.lit{border-color:var(--amber);background:var(--amber-soft);color:var(--ink);box-shadow:0 0 0 1px var(--amber) inset}
+.fbox.skip{opacity:.32;filter:grayscale(1)}
+.fbox.lit::after{content:"";position:absolute;top:-4px;right:-4px;width:9px;height:9px;border-radius:50%;background:var(--amber)}
+
+/* errors */
+.errs{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:840px){.errs{grid-template-columns:1fr}}
+.err{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.err .tag{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--rose);display:block;margin-bottom:6px}
+.err h5{font-family:var(--font-display);font-size:19px;margin:0 0 8px}
+.err p{margin:0;font-size:15px;color:var(--ink-dim)}
+.err code{font-size:12px}
+
+details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:10px}
+details summary{cursor:pointer;font-weight:500;font-family:var(--font-body);font-size:16.5px;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"+";font-family:var(--font-mono);color:var(--amber);margin-right:10px;display:inline-block;width:12px}
+details[open] summary::before{content:"–"}
+details p{margin:12px 0 0;color:var(--ink-dim)}
+
+.rv{opacity:0;transform:translateY(16px);transition:opacity .7s cubic-bezier(.2,.7,.3,1),transform .7s cubic-bezier(.2,.7,.3,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+
+footer{margin:70px 0 0;padding:34px 0 60px;border-top:1px solid var(--line);color:var(--ink-dim);font-size:14px}
+.foot-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+@media(max-width:760px){.foot-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+
+<section class="hero"><div class="wrap"><div class="hero-grid">
+  <div>
+    <div class="kicker">कक्षा 12 · Computer Science (083) · Unit 1 · अध्याय 2</div>
+    <h1>Exception<br><em>रस्सी पर चलने वाली मीना</em></h1>
+    <p class="sub">मेले में मीना रस्सी पर चलती है — ऊपर रस्सी, नीचे जाली। एक फिसलन और पूरा खेल बंद? नहीं। जाली ने पकड़ लिया, और शो चलता रहा। Python में वह जाली <b>try-except</b> है।</p>
+  </div>
+  <div>
+    <div class="win"><div class="win-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="name">show.py</span></div>
+      <pre><code><span class="c-kw">try</span>:
+    cups = <span class="c-fn">int</span>(<span class="c-fn">input</span>(<span class="c-str">"kitne cup? "</span>))
+    <span class="c-fn">print</span>(<span class="c-num">100</span> / cups)
+<span class="c-kw">except</span> <span class="c-ex">ZeroDivisionError</span>:
+    <span class="c-fn">print</span>(<span class="c-str">"shunya se bhaag nahi"</span>)
+<span class="c-kw">except</span> <span class="c-ex">ValueError</span>:
+    <span class="c-fn">print</span>(<span class="c-str">"number likhiye"</span>)
+<span class="c-kw">finally</span>:
+    <span class="c-fn">print</span>(<span class="c-str">"roshni band"</span>)
+<span id="typed" data-text=""></span><span class="cursor"></span></code></pre></div>
+  </div>
+</div></div></section>
+<nav class="toc"><div class="toc-in"><a href="#story">कहानी</a><a href="#try">जाली</a><a href="#types">प्रकार</a><a href="#else">else</a><a href="#finally">finally</a><a href="#raise">raise</a><a href="#custom">अपना alarm</a><a href="#err">गलतियाँ</a><a href="#sheet">चीट शीट</a></div></nav><section class="scene" id="story"><div class="scene-head rv"><span class="scene-num">दृश्य 1</span><h2>एक गलती, पूरा खेल बंद</h2></div><p class="story rv">“एक फिसलन, और दर्शक चले गए।”</p><p class="lead rv">मेले की पहली रात। मीना रस्सी पर चढ़ी, और दूसरे ही कदम पर उसका पैर फिसला। नीचे कुछ नहीं था — न जाली, न घास। शो वहीं खत्म।</p><div class="rv">
+<div class="cols">
+  <div><div class="win"><div class="win-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="name">crash.py</span></div><pre><code><span class="c-fn">print</span>(<span class="c-str">"show shuru"</span>)
+a = <span class="c-fn">int</span>(<span class="c-fn">input</span>(<span class="c-str">"kitne cup? "</span>))   <span class="c-com"># user ne "do" likha</span>
+<span class="c-fn">print</span>(<span class="c-num">100</span> / a)
+<span class="c-fn">print</span>(<span class="c-str">"show khatam"</span>)</code></pre></div>
+    <div class="term" style="margin-top:14px"><span class="p">&gt;&gt;&gt; चलाया</span>
+<span class="ex">Traceback (most recent call last):
+  File "crash.py", line 2, in &lt;module&gt;
+ValueError: invalid literal for int() with base 10: 'do'</span></div>
+  </div>
+  <div>
+    <p><b>देखिए क्या हुआ:</b> एक गलत इनपुट — और प्रोग्राम वहीं रुक गया। न अगली पंक्ति चली, न “show khatam” छपा। दर्शक उठकर चले गए।</p>
+    <ul class="tick">
+      <li><b>Error</b> (जैसे syntax error) लिखते समय पकड़ा जाता है — प्रोग्राम शुरू ही नहीं होता।</li>
+      <li><b>Exception</b> चलते समय आता है — प्रोग्राम शुरू होता है, फिर बीच में रुक जाता है।</li>
+      <li>रुकने पर जो लाल टेक्स्ट दिखता है, उसे <b>traceback</b> कहते हैं — वह बताता है कि गलती कहाँ हुई।</li>
+    </ul>
+    <div class="warn"><b>कहानी का मोड़:</b> मीना ने कहा — “रस्सी तो रहेगी, पर नीचे जाली बिछाओ। गिरूँ तो जाली पकड़ ले, और शो चलता रहे।”</div>
+  </div>
+</div></div></section><section class="scene" id="try"><div class="scene-head rv"><span class="scene-num">दृश्य 2</span><h2>जाली बिछी — try और except</h2></div><p class="story rv">“गिरो, पर गिरकर टूटो मत।”</p><p class="lead rv">अगली रात मीना ने नीचे जाली बिछवाई। वह फिर फिसली — पर इस बार जाली ने पकड़ लिया, तालियाँ बजीं, और शो चलता रहा।</p><div class="rv">
+<div class="cols">
+  <div><div class="win"><div class="win-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="name">net.py</span></div><pre><code><span class="c-kw">try</span>:
+    a = <span class="c-fn">int</span>(<span class="c-fn">input</span>(<span class="c-str">"kitne cup? "</span>))
+    <span class="c-fn">print</span>(<span class="c-num">100</span> / a)
+<span class="c-kw">except</span> <span class="c-ex">ValueError</span>:
+    <span class="c-fn">print</span>(<span class="c-str">"number likhiye, shabd nahi"</span>)
+<span class="c-fn">print</span>(<span class="c-str">"show jaari hai"</span>)</code></pre></div>
+    <div class="term" style="margin-top:14px"><span class="p">&gt;&gt;&gt; kitne cup? do</span>
+<span class="ok">number likhiye, shabd nahi</span>
+<span class="ok">show jaari hai</span></div>
+  </div>
+  <div>
+    <p><b>जाली कैसे काम करती है:</b> <code>try</code> के अंदर जोखिम वाला कोड रखिए। अगर वहाँ exception आया, तो नियंत्रण सीधे <code>except</code> वाले हिस्से में चला जाता है — और उसके बाद की पंक्तियाँ सामान्य रूप से चलती रहती हैं।</p>
+    <table>
+      <thead><tr><th>हिस्सा</th><th>मेले में</th><th>Python में</th></tr></thead>
+      <tbody>
+        <tr><td>जोखिम</td><td>रस्सी पर चलना</td><td><code>try:</code></td></tr>
+        <tr><td>बचाव</td><td>नीचे की जाली</td><td><code>except:</code></td></tr>
+        <tr><td>गिरने का कारण</td><td>फिसलन, हवा, थकान</td><td><code>ValueError</code>, <code>ZeroDivisionError</code>…</td></tr>
+      </tbody>
+    </table>
+    <div class="insight"><b>एक बात:</b> जाली गिरने को रोकती नहीं — वह गिरने के बाद <b>सँभालती</b> है। इसीलिए try-except गलती को छिपाता नहीं, उसे <b>सँभालता</b> है।</div>
+  </div>
+</div></div></section><section class="scene" id="types"><div class="scene-head rv"><span class="scene-num">दृश्य 3</span><h2>हर गिरन का अपना जाली</h2></div><p class="story rv">“फिसलन के लिए एक जाली, हवा के लिए दूसरी।”</p><p class="lead rv">मीना ने तीन जालियाँ मँगवाईं — और तीनों को नाम दिए: फिसलन-जाली, हवा-जाली, थकान-जाली। अब हर गिरन अपनी जाली में गिरती है।</p><div class="rv">
+<p>हर गिरने का कारण एक जैसा नहीं होता। कभी पैर फिसलता है, कभी हवा तेज़ होती है, कभी रस्सी ढीली। इसीलिए हर कारण के लिए <b>अलग जाली</b> चाहिए — यानी अलग <code>except</code>।</p>
+<table>
+  <thead><tr><th>Exception</th><th>कब आता है</th><th>उदाहरण</th></tr></thead>
+  <tbody>
+    <tr><td><code>ZeroDivisionError</code></td><td>शून्य से भाग</td><td><code>10 / 0</code></td></tr>
+    <tr><td><code>ValueError</code></td><td>सही प्रकार, गलत मान</td><td><code>int("do")</code></td></tr>
+    <tr><td><code>TypeError</code></td><td>गलत प्रकार का मेल</td><td><code>"a" + 5</code></td></tr>
+    <tr><td><code>IndexError</code></td><td>सूची से बाहर का index</td><td><code>[1,2][5]</code></td></tr>
+    <tr><td><code>KeyError</code></td><td>dictionary में न मौजूद key</td><td><code>{"a":1}["b"]</code></td></tr>
+    <tr><td><code>NameError</code></td><td>नाम परिभाषित नहीं</td><td><code>print(x)</code></td></tr>
+    <tr><td><code>FileNotFoundError</code></td><td>फाइल नहीं मिली</td><td><code>open("x.txt")</code></td></tr>
+    <tr><td><code>EOFError</code></td><td>बाइनरी फाइल खत्म</td><td>loop में <code>pickle.load()</code></td></tr>
+  </tbody>
+</table>
+<div class="cols" style="margin-top:20px">
+  <div><div class="win"><div class="win-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="name">multi.py</span></div><pre><code><span class="c-kw">try</span>:
+    a = <span class="c-fn">int</span>(<span class="c-fn">input</span>())
+    <span class="c-fn">print</span>(<span class="c-num">100</span> / a)
+<span class="c-kw">except</span> <span class="c-ex">ZeroDivisionError</span>:
+    <span class="c-fn">print</span>(<span class="c-str">"shunya se nahi"</span>)
+<span class="c-kw">except</span> <span class="c-ex">ValueError</span>:
+    <span class="c-fn">print</span>(<span class="c-str">"number likhiye"</span>)</code></pre></div></div>
+  <div>
+    <div class="warn"><b>क्रम का नियम:</b> Python पहला मिलता हुआ <code>except</code> चुनता है और बाकी छोड़ देता है। इसलिए <b>विशिष्ट पहले, सामान्य बाद में</b> — जैसे <code>ZeroDivisionError</code> पहले और <code>Exception</code> सबसे अंत में।</div>
+    <p><b>एक ही जाली में कई कारण:</b> <code>except (ValueError, TypeError):</code> — कोष्ठक में लिखकर एक साथ पकड़े जा सकते हैं।</p>
+    <p><b>कारण पढ़ना:</b> <code>except ValueError as e:</code> लिखने पर <code>e</code> में संदेश आ जाता है, जिसे <code>print(e)</code> से दिखाया जा सकता है।</p>
+  </div>
+</div></div><div class="rv">
+<div class="widget">
+  <h4>पाँच गिरनें — पाँच जालियाँ</h4>
+  <div class="btns">
+    <button data-zoo data-expr="10 / 0" data-ex="ZeroDivisionError" data-msg="division by zero" data-note="शून्य से भाग — गणित की सबसे आम गिरन।">10 / 0</button>
+    <button data-zoo data-expr='int("do")' data-ex="ValueError" data-msg="invalid literal for int()" data-note="int() सिर्फ़ अंकों वाला पाठ लेता है — &quot;do&quot; नहीं।">int(&quot;do&quot;)</button>
+    <button data-zoo data-expr='[1, 2][5]' data-ex="IndexError" data-msg="list index out of range" data-note="सूची में केवल index 0 और 1 हैं — 5 नहीं।">[1,2][5]</button>
+    <button data-zoo data-expr='{"a": 1}["b"]' data-ex="KeyError" data-msg="'b'" data-note="dictionary में &quot;b&quot; नाम की कोई key ही नहीं।">{'a':1}['b']</button>
+    <button data-zoo data-expr='open("gayab.txt")' data-ex="FileNotFoundError" data-msg="No such file or directory" data-note="फाइल का नाम गलत, या फाइल उसी फ़ोल्डर में नहीं।">open(&quot;gayab.txt&quot;)</button>
+  </div>
+  <div class="term" id="zoo-out">&gt;&gt;&gt; कोई बटन दबाइए…</div>
+  <p class="note-line" id="zoo-note"></p>
+</div></div></section><section class="scene" id="else"><div class="scene-head rv"><span class="scene-num">दृश्य 4</span><h2>झंडा — else</h2></div><p class="story rv">“जो बिना गिरे पार कर गया, उसके लिए झंडा।”</p><p class="lead rv">मीना ने एक हरा झंडा लगाया — वह तभी उठता था जब वह बिना गिरे दूसरी तरफ़ पहुँच जाए। गिरी तो जाली, नहीं गिरी तो झंडा।</p><div class="rv">
+<div class="cols">
+  <div><div class="win"><div class="win-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="name">else.py</span></div><pre><code><span class="c-kw">try</span>:
+    a = <span class="c-fn">int</span>(<span class="c-fn">input</span>())
+    r = <span class="c-num">100</span> / a
+<span class="c-kw">except</span> <span class="c-ex">ZeroDivisionError</span>:
+    <span class="c-fn">print</span>(<span class="c-str">"shunya se nahi"</span>)
+<span class="c-kw">else</span>:
+    <span class="c-fn">print</span>(<span class="c-str">"sab theek, result ="</span>, r)
+<span class="c-kw">finally</span>:
+    <span class="c-fn">print</span>(<span class="c-str">"roshni band"</span>)</code></pre></div></div>
+  <div>
+    <p><b>else</b> तभी चलता है जब <code>try</code> में कोई exception न आए — यानी “सब ठीक रहा” वाला हिस्सा। इसे try के अंदर लिखने के बजाय else में लिखने का लाभ यह है कि तब पता रहता है कि कौन-सी पंक्ति जोखिम भरी थी।</p>
+    <table>
+      <thead><tr><th>ब्लॉक</th><th>कब चलता है</th></tr></thead>
+      <tbody>
+        <tr><td><code>try</code></td><td>हमेशा</td></tr>
+        <tr><td><code>except</code></td><td>exception आने पर</td></tr>
+        <tr><td><code>else</code></td><td>exception न आने पर</td></tr>
+        <tr><td><code>finally</code></td><td>हमेशा — चाहे कुछ भी हो</td></tr>
+      </tbody>
+    </table>
+    <div class="insight"><b>याद रखिए:</b> else, except के <b>बाद</b> और finally से <b>पहले</b> लिखा जाता है। क्रम बदला तो <code>SyntaxError</code>।</div>
+  </div>
+</div></div><div class="rv">
+<div class="widget">
+  <h4>देखिए कौन-सा ब्लॉक जलता है</h4>
+  <div class="btns">
+    <button data-flow="ok" data-note="कोई गलती नहीं — try, फिर else, और अंत में finally। except छूट गया।">सब ठीक चला</button>
+    <button data-flow="err" data-note="गलती आई — try से सीधे except में, else छूट गया, और finally फिर भी चला।">गलती हो गई</button>
+  </div>
+  <div class="flow" id="flow">
+    <div class="fbox" data-b="try"><b>try</b>जोखिम वाला कोड</div>
+    <div class="fbox" data-b="except"><b>except</b>जाली</div>
+    <div class="fbox" data-b="else"><b>else</b>सब ठीक</div>
+    <div class="fbox" data-b="finally"><b>finally</b>हमेशा</div>
+  </div>
+  <p class="note-line" id="flow-note"></p>
+</div></div></section><section class="scene" id="finally"><div class="scene-head rv"><span class="scene-num">दृश्य 5</span><h2>रोशनी बंद — finally</h2></div><p class="story rv">“शो अच्छा हो या बुरा, रोशनी तो बंद करनी ही है।”</p><p class="lead rv">हर शो के बाद, चाहे दर्शक तालियाँ बजाएँ या सन्नाटा छा जाए, मीना लैंप बुझाती थी। यही आदत बाद में उसकी सबसे बड़ी ताकत बनी।</p><div class="rv">
+<div class="cols">
+  <div><div class="win"><div class="win-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="name">finally.py</span></div><pre><code><span class="c-kw">def</span> <span class="c-fn">show</span>():
+    <span class="c-kw">try</span>:
+        <span class="c-kw">return</span> <span class="c-str">"kaam pura"</span>
+    <span class="c-kw">finally</span>:
+        <span class="c-fn">print</span>(<span class="c-str">"roshni band"</span>)
+
+<span class="c-fn">print</span>(<span class="c-fn">show</span>())</code></pre></div>
+    <div class="term" style="margin-top:14px"><span class="ok">roshni band</span>
+<span class="ok">kaam pura</span></div>
+  </div>
+  <div>
+    <p><b>finally</b> वह हिस्सा है जो <b>हर हाल में</b> चलता है — exception आए या न आए, return हो जाए या प्रोग्राम बंद हो जाए। मेले में शो खत्म होने पर रोशनी बंद करना — चाहे शो अच्छा गया हो या बुरा।</p>
+    <ul class="tick">
+      <li><b>फाइल बंद करना:</b> <code>finally: f.close()</code> — exception आने पर भी फाइल बंद होगी।</li>
+      <li><b>connection बंद करना:</b> डेटाबेस से जुड़े रहने पर भी यही।</li>
+      <li><b>return से पहले:</b> finally, return के बाद भी चलता है — और अगर finally में भी return हो, तो वह पहले वाले return को बदल देता है।</li>
+    </ul>
+    <div class="warn"><b>अंतर याद रखिए:</b> <code>else</code> = “कोई गलती नहीं”, <code>finally</code> = “चाहे कुछ भी हो”।</div>
+  </div>
+</div></div><div class="rv">
+<div class="widget">
+  <h4>finally कभी नहीं छूटता</h4>
+  <div class="btns">
+    <button data-fin data-out="try: return &quot;kaam pura&quot;&#10;finally: print(&quot;roshni band&quot;)&#10;&#10;output:&#10;roshni band&#10;kaam pura   ← return baad me, par chala">return वाला केस</button>
+    <button data-fin data-out="try: 10/0&#10;except ZeroDivisionError: print(&quot;pakda&quot;)&#10;finally: print(&quot;roshni band&quot;)&#10;&#10;output:&#10;pakda&#10;roshni band">exception वाला केस</button>
+  </div>
+  <div class="term" id="fin-out">कोई बटन दबाइए…</div>
+</div></div></section><section class="scene" id="raise"><div class="scene-head rv"><span class="scene-num">दृश्य 6</span><h2>खुद घंटी बजाना — raise</h2></div><p class="story rv">“अगर रस्सी ढीली है, तो मैं चढ़ूँगी ही नहीं — पहले घंटी।”</p><p class="lead rv">मीना ने तय किया कि कुछ गड़बड़ दिखे तो वह खुद शो रोक देगी। दर्शकों को लगा यह कमज़ोरी है; असल में यही समझदारी थी।</p><div class="rv">
+<div class="cols">
+  <div><div class="win"><div class="win-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="name">raise.py</span></div><pre><code><span class="c-kw">def</span> <span class="c-fn">ticket</span>(umar):
+    <span class="c-kw">if</span> umar &lt; <span class="c-num">5</span>:
+        <span class="c-kw">raise</span> <span class="c-ex">ValueError</span>(<span class="c-str">"itni chhoti umar nahi"</span>)
+    <span class="c-kw">return</span> <span class="c-str">"ticket mili"</span>
+
+<span class="c-kw">try</span>:
+    <span class="c-fn">print</span>(<span class="c-fn">ticket</span>(<span class="c-num">3</span>))
+<span class="c-kw">except</span> <span class="c-ex">ValueError</span> <span class="c-kw">as</span> e:
+    <span class="c-fn">print</span>(<span class="c-str">"ruka:"</span>, e)</code></pre></div></div>
+  <div>
+    <p>अब तक जाली <b>गिरने का इंतज़ार</b> करती थी। पर कभी-कभी हम खुद जानते हैं कि कुछ गलत है — तब हम <b>खुद अलार्म बजाते</b> हैं: <code>raise</code>।</p>
+    <ul class="tick">
+      <li><b>कब:</b> जब इनपुट नियम के खिलाफ़ हो — उमर ऋणात्मक, मात्रा शून्य, मार्क्स 100 से अधिक।</li>
+      <li><b>कैसे:</b> <code>raise ValueError("message")</code> — संदेश लिखना अच्छा अभ्यास है।</li>
+      <li><b>फिर:</b> वही exception ऊपर वाले <code>except</code> में पकड़ा जाता है — या प्रोग्राम रुक जाता है।</li>
+    </ul>
+    <div class="insight"><b>कहानी में:</b> मीना ने दरवाज़े पर एक घंटी लगाई — “अगर रस्सी ढीली दिखे, तो मैं खुद घंटी बजा दूँगी, चढ़ूँगी नहीं।”</div>
+  </div>
+</div></div><div class="rv">
+<div class="widget">
+  <h4>raise से अलार्म</h4>
+  <div class="btns">
+    <button data-raise data-out="ticket(3)&#10;&#10;Traceback ...&#10;ValueError: itni chhoti umar nahi&#10;&#10;--- except ne pakda ---&#10;ruka: itni chhoti umar nahi">ticket(3)</button>
+    <button data-raise data-out="ticket(9)&#10;&#10;ticket mili   ← koi exception nahi aaya">ticket(9)</button>
+  </div>
+  <div class="term" id="raise-out">कोई बटन दबाइए…</div>
+</div></div></section><section class="scene" id="custom"><div class="scene-head rv"><span class="scene-num">दृश्य 7</span><h2>अपना अलार्म — custom exception</h2></div><p class="story rv">“मेरे मेले का अलार्म मेरे नाम का होगा।”</p><p class="lead rv">मीना ने अपनी घंटी पर नाम लिखवाया — “मीना की घंटी”। अब भीड़ में भी पता चल जाता था कि किसकी घंटी बजी।</p><div class="rv">
+<div class="cols">
+  <div><div class="win"><div class="win-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="name">custom.py</span></div><pre><code><span class="c-kw">class</span> <span class="c-fn">UmarError</span>(<span class="c-ex">Exception</span>):
+    <span class="c-kw">pass</span>
+
+<span class="c-kw">def</span> <span class="c-fn">ticket</span>(u):
+    <span class="c-kw">if</span> u &lt; <span class="c-num">5</span> <span class="c-kw">or</span> u &gt; <span class="c-num">90</span>:
+        <span class="c-kw">raise</span> <span class="c-fn">UmarError</span>(<span class="c-str">"umar " + str(u) + " galat"</span>)
+    <span class="c-kw">return</span> <span class="c-str">"theek"</span>
+
+<span class="c-kw">try</span>:
+    <span class="c-fn">ticket</span>(<span class="c-num">120</span>)
+<span class="c-kw">except</span> <span class="c-fn">UmarError</span> <span class="c-kw">as</span> e:
+    <span class="c-fn">print</span>(<span class="c-str">"apna alarm:"</span>, e)</code></pre></div></div>
+  <div>
+    <p>जब अपने नियम के लिए अपना अलार्म चाहिए, तो हम <b>अपनी exception class</b> बना लेते हैं। बस <code>Exception</code> से inherit करना होता है — बाकी काम Python कर देता है।</p>
+    <table>
+      <thead><tr><th>कदम</th><th>कोड</th></tr></thead>
+      <tbody>
+        <tr><td>1. class बनाइए</td><td><code>class UmarError(Exception): pass</code></td></tr>
+        <tr><td>2. raise कीजिए</td><td><code>raise UmarError("...")</code></td></tr>
+        <tr><td>3. पकड़िए</td><td><code>except UmarError as e:</code></td></tr>
+      </tbody>
+    </table>
+    <div class="insight"><b>लाभ:</b> <code>except ValueError</code> से आपकी अपनी गलती अलग पहचानी जाती है — इसीलिए बड़े प्रोजेक्ट में हर मॉड्यूल की अपनी exception class होती है।</div>
+  </div>
+</div></div></section><section class="scene" id="err"><div class="scene-head rv"><span class="scene-num">दृश्य 8</span><h2>छह गलतियाँ जो अंक ले जाती हैं</h2></div><p class="story rv">“जाली बिछी थी, पर गलत जगह।”</p><p class="lead rv">इस अध्याय में प्रश्न छोटे आते हैं — इसीलिए एक-एक अंक की कीमत ज़्यादा है। ये छह गलतियाँ सबसे महँगी हैं।</p><div class="rv">
+<div class="errs">
+  <div class="err"><span class="tag">गलती 1</span><h5>गलत exception पकड़ना</h5>
+    <p><code>except ValueError:</code> लिखा, पर गिरन <code>ZeroDivisionError</code> थी — जाली चूक गई, प्रोग्राम रुका। सही exception का नाम लिखिए।</p></div>
+  <div class="err"><span class="tag">गलती 2</span><h5>खाली except</h5>
+    <p><code>except: pass</code> — गलती दब गई, कारण पता ही नहीं चला। कम से कम <code>print(e)</code> तो कीजिए।</p></div>
+  <div class="err"><span class="tag">गलती 3</span><h5>else/finally का क्रम</h5>
+    <p>क्रम है — try → except → else → finally। बदला तो <code>SyntaxError</code>।</p></div>
+  <div class="err"><span class="tag">गलती 4</span><h5>सामान्य पहले, विशिष्ट बाद में</h5>
+    <p><code>except Exception</code> ऊपर लिख दिया तो नीचे वाला कभी नहीं चलेगा — विशिष्ट पहले लिखिए।</p></div>
+  <div class="err"><span class="tag">गलती 5</span><h5>SyntaxError पकड़ने की कोशिश</h5>
+    <p>syntax error प्रोग्राम चलने से <b>पहले</b> पकड़ा जाता है, इसलिए try-except उसे नहीं पकड़ सकता।</p></div>
+  <div class="err"><span class="tag">गलती 6</span><h5>finally में return</h5>
+    <p>finally में <code>return</code> लिखने पर वह try के return को बदल देता है — उलझन पैदा होती है।</p></div>
+</div></div></section><section class="scene" id="exam"><div class="scene-head rv"><span class="scene-num">दृश्य 9</span><h2>बोर्ड में क्या आता है</h2></div><p class="story rv">“कहानी छोटी है, अंक पक्के हैं।”</p><p class="lead rv">यह अध्याय 1 अंक का है, पर इसका ज्ञान file handling के 14-15 अंकों में भी काम आता है — वहाँ EOFError और FileNotFoundError सीधे पूछे जाते हैं।</p><div class="rv">
+<div class="cols">
+  <div>
+    <table>
+      <thead><tr><th>वर्ष</th><th>प्रश्न</th><th>अंक</th></tr></thead>
+      <tbody>
+        <tr><td>2024</td><td>1</td><td>1</td></tr>
+        <tr><td>2025</td><td>1</td><td>1</td></tr>
+        <tr><td>2026</td><td>1</td><td>1</td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:14px;color:var(--ink-dim);margin-top:8px">CBSE 083 के मुख्य प्रश्नपत्रों का अध्याय-वार विश्लेषण — हर वर्ष 1 अंक का प्रश्न पक्का।</p>
+  </div>
+  <div>
+    <ul class="tick">
+      <li><b>1 अंक:</b> True/False (जैसे “logical errors try-except-finally से पकड़े जा सकते हैं?” — उत्तर <b>False</b>)।</li>
+      <li><b>2 अंक:</b> error और exception में अंतर, try-except-finally समझाइए।</li>
+      <li><b>3 अंक:</b> output बताइए, या त्रुटि सुधारिए।</li>
+      <li><b>4 अंक:</b> case-based — फाइल पढ़ना, validation, ATM जैसा प्रोग्राम।</li>
+    </ul>
+    <div class="insight"><b>उत्तर का ढाँचा:</b> कौन-सा exception → क्यों आया → कौन-सा ब्लॉक चला → आउटपुट। चारों लिखने पर पूरे अंक मिलते हैं।</div>
+  </div>
+</div></div></section><section class="scene" id="sheet"><div class="scene-head rv"><span class="scene-num">दृश्य 10</span><h2>चीट शीट और आखिरी जाँच</h2></div><p class="story rv">“जाली बिछी है, अब डर नहीं।”</p><p class="lead rv">पूरा अध्याय एक तालिका में — परीक्षा से एक रात पहले बस यही देख लीजिए।</p><div class="rv">
+<table>
+  <thead><tr><th>चाहिए</th><th>लिखिए</th></tr></thead>
+  <tbody>
+    <tr><td>जोखिम वाला कोड</td><td><code>try:</code></td></tr>
+    <tr><td>एक खास गलती पकड़ना</td><td><code>except ValueError:</code></td></tr>
+    <tr><td>कई गलतियाँ एक साथ</td><td><code>except (ValueError, TypeError):</code></td></tr>
+    <tr><td>संदेश पढ़ना</td><td><code>except ValueError as e:</code></td></tr>
+    <tr><td>सब ठीक होने पर</td><td><code>else:</code></td></tr>
+    <tr><td>हर हाल में</td><td><code>finally:</code></td></tr>
+    <tr><td>खुद गलती उठाना</td><td><code>raise ValueError("msg")</code></td></tr>
+    <tr><td>अपनी गलती</td><td><code>class MyError(Exception): pass</code></td></tr>
+  </tbody>
+</table>
+<h3 style="margin:34px 0 14px;font-size:24px">पाँच छोटे प्रश्न — खुद जाँचिए</h3>
+<details><summary>1. Error और Exception में अंतर?</summary><p>Error लिखते समय पकड़ा जाता है (जैसे SyntaxError) और प्रोग्राम शुरू ही नहीं होता; Exception चलते समय आता है और try-except से सँभाला जा सकता है।</p></details>
+<details><summary>2. <code>else</code> कब चलता है?</summary><p>जब <code>try</code> में कोई exception न आए।</p></details>
+<details><summary>3. <code>finally</code> कब नहीं चलता?</summary><p>लगभग कभी नहीं — return हो जाए, exception आए, या प्रोग्राम बंद हो, finally फिर भी चलता है।</p></details>
+<details><summary>4. <code>except:</code> खाली लिखना क्यों खतरनाक है?</summary><p>क्योंकि वह हर गलती पकड़ लेता है और असली कारण छिप जाता है — डीबग करना मुश्किल हो जाता है।</p></details>
+<details><summary>5. एक ही try में दो except हों और दोनों मेल खाएँ, तो कौन चलेगा?</summary><p>ऊपर वाला पहला — Python पहला मिलता हुआ except चुनकर बाकी छोड़ देता है।</p></details></div></section>
+<footer><div class="wrap"><div class="foot-grid">
+  <div><b>स्रोत:</b> CBSE Computer Science (083) कक्षा 12 का पाठ्यक्रम — Unit 1 में “Exception Handling: introduction, handling exceptions using try-except-finally blocks” शामिल है। बोर्ड के आँकड़े CBSE के 2024, 2025 और 2026 मुख्य प्रश्नपत्रों के अध्याय-वार विश्लेषण से।</div>
+  <div><b>कैसे पढ़ें:</b> पहले कहानी, फिर कोड, फिर “चलाकर देखिए” वाले बॉक्स। अंत में चीट शीट और पाँच प्रश्न। एक ही नियम — जोखिम वाला काम try में, बचाव except में, और सफ़ाई finally में।</div>
+</div></div></footer>
+<script>
+
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var bar = document.getElementById('bar');
+  function prog(){
+    var h = document.documentElement;
+    var p = h.scrollTop / (h.scrollHeight - h.clientHeight || 1);
+    bar.style.width = (p*100).toFixed(1) + '%';
+  }
+  document.addEventListener('scroll', prog, {passive:true}); prog();
+
+  var rv = document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window && !reduce){
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+    }, {threshold:.12, rootMargin:'0px 0px -40px 0px'});
+    rv.forEach(function(el){ io.observe(el); });
+  } else { rv.forEach(function(el){ el.classList.add('in'); }); }
+
+  var tw = document.getElementById('typed');
+  if(tw){
+    var txt = tw.getAttribute('data-text');
+    if(reduce){ tw.textContent = txt; }
+    else{
+      var i = 0;
+      (function step(){
+        if(i <= txt.length){ tw.textContent = txt.slice(0,i); i++; setTimeout(step, 16); }
+      })();
+    }
+  }
+
+  /* exception zoo */
+  var zout = document.getElementById('zoo-out');
+  var znote = document.getElementById('zoo-note');
+  document.querySelectorAll('[data-zoo]').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('[data-zoo]').forEach(function(x){x.classList.remove('on');});
+      b.classList.add('on');
+      var expr = b.getAttribute('data-expr');
+      var ex = b.getAttribute('data-ex');
+      var msg = b.getAttribute('data-msg');
+      var html = [];
+      html.push('<span class="p">&gt;&gt;&gt; ' + expr + '</span>');
+      html.push('<span class="ex">Traceback (most recent call last):</span>');
+      html.push('<span class="ex">  ...</span>');
+      html.push('<span class="ex">' + ex + ': ' + msg + '</span>');
+      html.push('<span class="ok">--- except ' + ex + ' ne pakad liya ---</span>');
+      html.push('<span class="ok">program aage chalta raha</span>');
+      zout.innerHTML = html.join('\n');
+      znote.textContent = b.getAttribute('data-note');
+    });
+  });
+
+  /* flow */
+  var boxes = document.querySelectorAll('#flow .fbox');
+  function reset(){
+    boxes.forEach(function(b){ b.classList.remove('lit','skip'); });
+  }
+  function light(sel){
+    var el = document.querySelector('#flow .fbox[data-b="' + sel + '"]');
+    if(el){ el.classList.add('lit'); el.classList.remove('skip'); }
+  }
+  function skip(sel){
+    var el = document.querySelector('#flow .fbox[data-b="' + sel + '"]');
+    if(el){ el.classList.add('skip'); el.classList.remove('lit'); }
+  }
+  var fnote = document.getElementById('flow-note');
+  document.querySelectorAll('[data-flow]').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('[data-flow]').forEach(function(x){x.classList.remove('on');});
+      b.classList.add('on');
+      reset();
+      var err = b.getAttribute('data-flow') === 'err';
+      var d = reduce ? 0 : 380;
+      light('try');
+      setTimeout(function(){
+        if(err){ light('except'); skip('else'); }
+        else { skip('except'); light('else'); }
+      }, d);
+      setTimeout(function(){ light('finally'); }, d*2);
+      fnote.textContent = b.getAttribute('data-note');
+    });
+  });
+
+  /* finally demo */
+  var fout = document.getElementById('fin-out');
+  document.querySelectorAll('[data-fin]').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('[data-fin]').forEach(function(x){x.classList.remove('on');});
+      b.classList.add('on');
+      fout.textContent = b.getAttribute('data-out');
+    });
+  });
+
+  /* raise demo */
+  var rout = document.getElementById('raise-out');
+  document.querySelectorAll('[data-raise]').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('[data-raise]').forEach(function(x){x.classList.remove('on');});
+      b.classList.add('on');
+      rout.textContent = b.getAttribute('data-out');
+    });
+  });
+})();
+
+</script>
+</body>
+</html>

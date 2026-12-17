@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Protocols and the Web — Chapter 8 Notes (Class 12 CS 083)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f8f4e9; --surface:#fffdf6; --surface-2:#efe8d5;
+  --ink:#241f14; --ink-dim:#6d6553; --line:rgba(36,31,20,.14);
+  --gold:#b9761c; --gold-soft:#f8ead3;
+  --green:#2c5a3e; --green-soft:#e3ece2;
+  --maroon:#8a3540; --maroon-soft:#f5e2e3;
+  --code-bg:#1a1710; --code-ink:#f3ecdd; --code-dim:#8d8571;
+  --shadow:0 1px 2px rgba(36,31,20,.06),0 14px 30px -18px rgba(36,31,20,.4);
+  --radius:12px;
+  --font-display:'Instrument Serif','Noto Serif Devanagari',Georgia,serif;
+  --font-body:'Plus Jakarta Sans','Noto Sans Devanagari',system-ui,sans-serif;
+  --font-mono:'IBM Plex Mono','Noto Sans Devanagari',ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#14110c; --surface:#1c1810; --surface-2:#241f15;
+    --ink:#f2ead9; --ink-dim:#a89d87; --line:rgba(242,234,217,.13);
+    --gold:#e0a855; --gold-soft:#2a2113;
+    --green:#8fbf9b; --green-soft:#16241a;
+    --maroon:#e08e96; --maroon-soft:#2a1719;
+    --code-bg:#0c0a07; --code-ink:#f3ecdd; --code-dim:#847b67;
+    --shadow:0 1px 2px rgba(0,0,0,.5),0 16px 36px -20px rgba(0,0,0,.9);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:var(--font-body);font-size:17px;line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+  background-image:linear-gradient(180deg,var(--bg),var(--surface-2) 150%);
+  background-attachment:fixed;
+}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+h1,h2,h3,h4{font-family:var(--font-display);font-weight:400;line-height:1.12;letter-spacing:-.01em;margin:0}
+p{margin:0 0 14px}
+a{color:var(--gold);text-underline-offset:3px}
+code{font-family:var(--font-mono);font-size:.84em;background:var(--surface-2);padding:2px 6px;border-radius:4px;border:1px solid var(--line)}
+
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--gold),var(--green));z-index:60}
+
+.hero{padding:76px 0 56px}
+.kicker{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:18px}
+.hero h1{font-size:clamp(40px,6.4vw,68px)}
+.hero h1 em{font-style:italic;color:var(--gold)}
+.hero .sub{font-size:clamp(17px,2.2vw,21px);color:var(--ink-dim);max-width:620px;margin-top:16px}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+@media(max-width:880px){.hero-grid{grid-template-columns:1fr;gap:30px}}
+
+.win{background:var(--code-bg);border-radius:10px;box-shadow:var(--shadow);overflow:hidden}
+.win-bar{display:flex;align-items:center;gap:8px;padding:9px 14px;border-bottom:1px solid rgba(255,255,255,.08)}
+.win-bar .dot{width:7px;height:7px;border-radius:50%;background:var(--code-dim);opacity:.45}
+.win-bar .name{font-family:var(--font-mono);font-size:10.5px;color:var(--code-dim);margin-left:6px;letter-spacing:.05em}
+.win pre{margin:0;padding:18px;overflow-x:auto}
+.win code,.win pre{font-family:var(--font-mono);font-size:12.5px;line-height:1.95;color:var(--code-ink);background:none;border:0;padding:0}
+.c-tag{color:#e0a855}.c-str{color:#e6cf8a}.c-com{color:#8d8571;font-style:italic}.c-fn{color:#8fbf9b}
+.cursor{display:inline-block;width:8px;height:15px;background:var(--gold);vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+.toc{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.toc-in{display:flex;gap:5px;overflow-x:auto;padding:10px 24px;max-width:1040px;margin:0 auto;scrollbar-width:none}
+.toc-in::-webkit-scrollbar{display:none}
+.toc a{flex:0 0 auto;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-dim);text-decoration:none;padding:6px 10px;border-radius:6px;border:1px solid transparent;white-space:nowrap}
+.toc a:hover{color:var(--ink);border-color:var(--line);background:var(--surface)}
+
+.scene{padding:58px 0 10px;border-top:1px solid var(--line);margin-top:46px}
+.scene:first-of-type{border-top:0;margin-top:0}
+.scene-head{display:flex;align-items:baseline;gap:16px;margin-bottom:10px}
+.scene-num{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.14em;color:var(--gold);text-transform:uppercase;flex:0 0 auto;padding-top:8px}
+.scene h2{font-size:clamp(28px,4vw,42px)}
+.story{font-family:var(--font-display);font-style:italic;font-size:clamp(19px,2.5vw,24px);color:var(--ink-dim);max-width:700px;margin:8px 0 24px;line-height:1.4}
+.lead{font-size:18px;max-width:720px}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;box-shadow:var(--shadow)}
+.card.soft{background:var(--surface-2);box-shadow:none}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+@media(max-width:840px){.cols{grid-template-columns:1fr}}
+.insight{border-left:3px solid var(--green);background:var(--green-soft);padding:14px 18px;border-radius:0 10px 10px 0;margin:20px 0}
+.insight b{color:var(--green)}
+.warn{border-left:3px solid var(--maroon);background:var(--maroon-soft);padding:14px 18px;border-radius:0 10px 10px 0;margin:20px 0}
+.warn b{color:var(--maroon)}
+
+ul.tick{list-style:none;padding:0;margin:0 0 6px}
+ul.tick li{position:relative;padding-left:24px;margin-bottom:10px}
+ul.tick li::before{content:"";position:absolute;left:4px;top:10px;width:8px;height:8px;border-radius:2px;background:var(--gold);transform:rotate(45deg)}
+
+table{width:100%;border-collapse:collapse;font-size:15.5px;margin:8px 0 4px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-dim);font-weight:400}
+tbody tr:last-child td{border-bottom:0}
+td code{font-size:12px}
+
+.widget{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;box-shadow:var(--shadow);margin:22px 0}
+.widget h4{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--ink-dim);margin-bottom:14px;font-weight:400}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+button{font-family:var(--font-mono);font-size:12px;padding:9px 13px;border-radius:6px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);cursor:pointer;transition:.18s}
+button:hover{border-color:var(--gold);color:var(--gold)}
+button.on{background:var(--gold);color:#fff;border-color:var(--gold)}
+.term{background:var(--code-bg);border-radius:8px;padding:14px 16px;font-family:var(--font-mono);font-size:12.5px;line-height:1.9;color:var(--code-ink);min-height:92px;white-space:pre-wrap;overflow-x:auto}
+.term .p{color:#e0a855}
+.term .ok{color:#8fbf9b}
+.term .bad{color:#ef9aa2}
+.term .dim{color:#8d8571}
+.note-line{font-size:14.5px;color:var(--ink-dim);margin-top:12px;min-height:42px}
+
+/* url dissector */
+.urlbox{font-family:var(--font-mono);font-size:15px;line-height:2;padding:16px 18px;background:var(--surface-2);border:1px solid var(--line);border-radius:8px;overflow-x:auto;white-space:nowrap}
+.urlbox span{padding:2px 3px;border-radius:4px;transition:.25s;cursor:default}
+.urlbox span.hl{background:var(--gold);color:#fff}
+.urlbox span.hl2{background:var(--green);color:#fff}
+.urlbox span.hl3{background:var(--maroon);color:#fff}
+.urlbox .slash{opacity:.45}
+
+.errs{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:840px){.errs{grid-template-columns:1fr}}
+.err{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.err .tag{font-family:var(--font-mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--maroon);display:block;margin-bottom:6px}
+.err h5{font-family:var(--font-display);font-size:19px;margin:0 0 8px}
+.err p{margin:0;font-size:15px;color:var(--ink-dim)}
+.err code{font-size:11.5px}
+
+details{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 18px;margin-bottom:10px}
+details summary{cursor:pointer;font-weight:600;font-size:16px;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"+";font-family:var(--font-mono);color:var(--gold);margin-right:10px;display:inline-block;width:12px}
+details[open] summary::before{content:"–"}
+details p{margin:12px 0 0;color:var(--ink-dim)}
+
+.rv{opacity:0;transform:translateY(14px);transition:opacity .65s cubic-bezier(.2,.7,.3,1),transform .65s cubic-bezier(.2,.7,.3,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+
+footer{margin:70px 0 0;padding:34px 0 60px;border-top:1px solid var(--line);color:var(--ink-dim);font-size:14px}
+.foot-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+@media(max-width:760px){.foot-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+
+<section class="hero"><div class="wrap"><div class="hero-grid">
+  <div>
+    <div class="kicker">Class 12 · Computer Science (083) · Unit 2 · Chapter 8</div>
+    <h1>The invitation<br><em>Meera's wedding and a web of rules</em></h1>
+    <p class="sub">Meera's father wrote the invitation — but how would it reach a relative in another city? An address, an envelope, a postman, a language, and a notice board outside the house: every step needed an agreed rule. Those rules are called <b>protocols</b>.</p>
+  </div>
+  <div>
+    <div class="win"><div class="win-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="name">invite.txt</span></div>
+      <pre><code>address    <span class="c-str">https://www.meera-wedding.in/card</span>
+envelope   <span class="c-tag">&lt;html&gt; … &lt;/html&gt;</span>
+postman    <span class="c-fn">SMTP</span>   (to send)
+receiver   <span class="c-fn">POP3</span>   (to receive)
+long road  <span class="c-fn">TCP/IP</span>
+<span id="typed" data-text=""></span><span class="cursor"></span></code></pre></div>
+  </div>
+</div></div></section>
+<nav class="toc"><div class="toc-in"><a href="#story">Story</a><a href="#url">Address</a><a href="#proto">Protocols</a><a href="#markup">Language</a><a href="#tcp">TCP/IP</a><a href="#web">Web</a><a href="#cloud">Cloud</a><a href="#iot">IoT</a><a href="#err">Mistakes</a><a href="#exam">Board</a><a href="#sheet">Cheat sheet</a></div></nav><section class="scene" id="story"><div class="scene-head rv"><span class="scene-num">Scene 1</span><h2>The card was written — who would understand it?</h2></div><p class="story rv">“No address, no language — what use is a card?”</p><p class="lead rv">Her father wrote the card and dropped it in the post. Three weeks later it came back — the address was incomplete. Only then was it decided that the rules must come first.</p><div class="rv">
+<div class="cols">
+  <div class="card">
+    <h4 style="font-family:var(--font-mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-dim);margin-bottom:12px">Without rules</h4>
+    <div style="font-family:var(--font-mono);font-size:13px;line-height:2.1">
+      “Meera's wedding, the 12th” — sent just like that<br>
+      no address · which month? · which city?<br>
+      nothing on the envelope · the post office returned it
+    </div>
+  </div>
+  <div>
+    <p><b>What is a protocol?</b> A set of agreed rules between two sides — the form in which data is sent, in what order, and how. Without them two computers cannot talk, even when they are joined.</p>
+    <ul class="tick">
+      <li><b>Address:</b> where it must go — URL and domain name.</li>
+      <li><b>Language:</b> what is written on the envelope — HTML / XML.</li>
+      <li><b>Postman:</b> who carries it — HTTP, FTP, SMTP, POP3.</li>
+      <li><b>Road:</b> how it crosses cities — TCP/IP.</li>
+    </ul>
+    <div class="insight"><b>The turn in the story:</b> Meera said — “settle the rules first, then print the cards.” Those rules return in every scene that follows.</div>
+  </div>
+</div></div></section><section class="scene" id="url"><div class="scene-head rv"><span class="scene-num">Scene 2</span><h2>How to write an address — URL and domain</h2></div><p class="story rv">“An address clear enough that the postman needs no questions.”</p><p class="lead rv">Meera wrote the address — house name, lane, city, PIN code. On the internet that address is the URL, and its name part is the domain name.</p><div class="rv">
+<p>Everything needs an address — and on the internet that address is the <b>URL</b>. Press the buttons to see its parts.</p>
+<div class="widget">
+  <h4>The four parts of a URL</h4>
+  <div class="btns">
+    <button data-url="proto" data-cls="hl" data-out="https://  ->  the protocol&#10;&#10;It says how the page will be asked for.&#10;http = ordinary, https = secure (encrypted).">https://</button>
+    <button data-url="domain" data-cls="hl2" data-out="www.meera-wedding.in  ->  the domain name&#10;&#10;The name that DNS turns into an IP address.&#10;www = the host, .in = the country part.">domain name</button>
+    <button data-url="path" data-cls="hl3" data-out="/wedding/  ->  the path (folder)&#10;&#10;Which drawer on the server to open.">path</button>
+    <button data-url="file" data-cls="hl3" data-out="card.html  ->  the file / page&#10;&#10;The actual file the browser must show.">file</button>
+  </div>
+  <div class="urlbox" id="urlbox"><span data-part="proto">https://</span><span data-part="domain">www.meera-wedding.in</span><span class="slash">/</span><span data-part="path">wedding/</span><span data-part="file">card.html</span></div>
+  <div class="term" id="url-out" style="margin-top:12px">choose a part…</div>
+</div>
+<table>
+  <thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+  <tbody>
+    <tr><td>URL</td><td>the full address of a resource</td></tr>
+    <tr><td>Domain name</td><td>the name part of the URL — such as <code>cbse.gov.in</code></td></tr>
+    <tr><td>DNS</td><td>turns a name into an IP address — the internet's phone book</td></tr>
+    <tr><td>IP address</td><td>the real address — such as <code>164.100.158.10</code></td></tr>
+  </tbody>
+</table>
+<div class="warn"><b>The board's trap:</b> “a URL and a domain name are the same” — no. The domain name is <b>one part</b> of the URL; the URL also holds the protocol, the path and the file.</div></div></section><section class="scene" id="proto"><div class="scene-head rv"><span class="scene-num">Scene 3</span><h2>Who will carry it — protocols</h2></div><p class="story rv">“A different postman for each job, and a name for each postman.”</p><p class="lead rv">Meera noticed — one postman for cards, another for parcels, a third for the telephone. Each had its own rules.</p><div class="rv">
+<p>Now — who will carry the card? Each job has its own postman, and each postman has a name.</p>
+<div class="widget">
+  <h4>Pick a job — get the protocol</h4>
+  <div class="btns">
+    <button data-proto data-out="HTTP / HTTPS&#10;&#10;Asking for and showing web pages.&#10;HTTPS is the encrypted (secure) form.">a web page</button>
+    <button data-proto data-out="FTP  (File Transfer Protocol)&#10;&#10;Sending or fetching a file from one computer to another.">a file</button>
+    <button data-proto data-out="SMTP  (Simple Mail Transfer Protocol)&#10;&#10;For sending e-mail. Remember: S = Send.">sending mail</button>
+    <button data-proto data-out="POP3 / IMAP&#10;&#10;For receiving (reading) e-mail.">reading mail</button>
+    <button data-proto data-out="VoIP  (Voice over Internet Protocol)&#10;&#10;Voice over the internet — a video call, say.">voice</button>
+    <button data-proto data-out="Telnet&#10;&#10;Logging in to a distant computer. (No encryption.)">remote login</button>
+  </div>
+  <div class="term" id="proto-out">choose a job…</div>
+</div>
+<table>
+  <thead><tr><th>Protocol</th><th>Full name</th><th>Job</th></tr></thead>
+  <tbody>
+    <tr><td>HTTP / HTTPS</td><td>HyperText Transfer Protocol (Secure)</td><td>web pages</td></tr>
+    <tr><td>FTP</td><td>File Transfer Protocol</td><td>moving files</td></tr>
+    <tr><td>SMTP</td><td>Simple Mail Transfer Protocol</td><td>sending mail</td></tr>
+    <tr><td>POP3</td><td>Post Office Protocol 3</td><td>receiving mail</td></tr>
+    <tr><td>PPP</td><td>Point-to-Point Protocol</td><td>a direct link between two devices</td></tr>
+    <tr><td>Telnet</td><td>—</td><td>remote login</td></tr>
+    <tr><td>VoIP</td><td>Voice over Internet Protocol</td><td>voice over the internet</td></tr>
+    <tr><td>TCP/IP</td><td>Transmission Control Protocol / Internet Protocol</td><td>the base of all data transfer</td></tr>
+  </tbody>
+</table>
+<div class="insight"><b>Memory hook:</b> HTTP = hypertext, FTP = file, SMTP = <b>S</b>end, POP = <b>p</b>ick up, Telnet = terminal, VoIP = voice, PPP = point-to-point.</div></div></section><section class="scene" id="markup"><div class="scene-head rv"><span class="scene-num">Scene 4</span><h2>The language on the envelope — HTML and XML</h2></div><p class="story rv">“What is written must be in the reader's language.”</p><p class="lead rv">The card carried both decoration and information — and the two did different jobs. Decoration is HTML; information is XML.</p><div class="rv">
+<p>Something must be written on the envelope too — and in an agreed language. The web's language is <b>HTML</b>; the language for sharing data is <b>XML</b>.</p>
+<div class="cols">
+  <div><div class="win"><div class="win-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="name">card.html</span></div><pre><code><span class="c-tag">&lt;html&gt;</span>
+  <span class="c-tag">&lt;body&gt;</span>
+    <span class="c-tag">&lt;h1&gt;</span>Meera's wedding<span class="c-tag">&lt;/h1&gt;</span>
+    <span class="c-tag">&lt;p&gt;</span>12 December, 7 pm<span class="c-tag">&lt;/p&gt;</span>
+  <span class="c-tag">&lt;/body&gt;</span>
+<span class="c-tag">&lt;/html&gt;</span></code></pre></div></div>
+  <div><div class="win"><div class="win-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="name">guest.xml</span></div><pre><code><span class="c-tag">&lt;guest&gt;</span>
+  <span class="c-tag">&lt;name&gt;</span>Ramesh<span class="c-tag">&lt;/name&gt;</span>
+  <span class="c-tag">&lt;city&gt;</span>Jaipur<span class="c-tag">&lt;/city&gt;</span>
+  <span class="c-tag">&lt;seats&gt;</span>2<span class="c-tag">&lt;/seats&gt;</span>
+<span class="c-tag">&lt;/guest&gt;</span></code></pre></div></div>
+</div>
+<div class="widget">
+  <h4>HTML or XML — which, when</h4>
+  <div class="btns">
+    <button data-markup data-out="HTML&#10;&#10;fixed tags (&lt;h1&gt;, &lt;p&gt;, &lt;img&gt;)&#10;job: showing a page (presentation)&#10;you cannot invent new tags">HTML</button>
+    <button data-markup data-out="XML&#10;&#10;you invent your own tags (&lt;guest&gt;, &lt;seats&gt;)&#10;job: carrying and sharing data&#10;which is why it is called self-describing">XML</button>
+    <button data-markup data-out="What they share&#10;&#10;both are markup languages (not programming languages)&#10;both open and close tags&#10;only the job and the tag rules differ">both</button>
+  </div>
+  <div class="term" id="markup-out">choose one…</div>
+</div>
+<div class="warn"><b>The board asks this directly:</b> “Is HTML a programming language?” — <b>No</b>, it is a markup language. That one line earns a mark.</div></div></section><section class="scene" id="tcp"><div class="scene-head rv"><span class="scene-num">Scene 5</span><h2>The long road — TCP/IP</h2></div><p class="story rv">“One card, four pieces, an address on each.”</p><p class="lead rv">To leave the city the card was split into pieces. Each carried the address, and the one that was lost was sent again on its own.</p><div class="rv">
+<p>Now the longest road — from one city to another. Here works <b>TCP/IP</b>, and it breaks data into small pieces called packets.</p>
+<div class="cols">
+  <div>
+    <table>
+      <thead><tr><th>Part</th><th>Job</th></tr></thead>
+      <tbody>
+        <tr><td><b>TCP</b></td><td>breaks data into packets, keeps the order, asks again for anything lost</td></tr>
+        <tr><td><b>IP</b></td><td>writes an address on every packet so it reaches the right place</td></tr>
+      </tbody>
+    </table>
+    <p style="margin-top:12px"><b>For example:</b> a large file travels in pieces — some may even take different routes — and is put back together on arrival. That is why one closed road does not stop the whole message.</p>
+  </div>
+  <div>
+    <div class="card soft">
+      <p style="margin:0 0 8px"><b>In the story:</b> the card was split into four pieces, each with the address written on it. One piece was lost on the way, so only that piece was sent again — not the whole card.</p>
+      <p style="margin:0;font-family:var(--font-mono);font-size:12.5px;color:var(--ink-dim)">packet 1 → 2 → 3 → (lost) → 3 again → 4</p>
+    </div>
+    <div class="insight"><b>Remember:</b> TCP = reliability (order and resending), IP = addressing. Together they form the base of the internet.</div>
+  </div>
+</div></div></section><section class="scene" id="web"><div class="scene-head rv"><span class="scene-num">Scene 6</span><h2>The notice board — web services</h2></div><p class="story rv">“A shop that keeps the cards, and a postman who brings one.”</p><p class="lead rv">Outside the village stood a shop that kept all the cards — and a postman who fetched them. The shop is the web server, the postman the browser.</p><div class="rv">
+<p>Now the part the board asks most — <b>web services</b>. Seven words, and each has a fixed job.</p>
+<table>
+  <thead><tr><th>Term</th><th>Meaning</th><th>In the story</th></tr></thead>
+  <tbody>
+    <tr><td><b>WWW</b></td><td>the collection of linked documents on the internet</td><td>all the invitation cards together</td></tr>
+    <tr><td><b>Web page</b></td><td>one document</td><td>one card</td></tr>
+    <tr><td><b>Website</b></td><td>a collection of pages</td><td>the whole card set</td></tr>
+    <tr><td><b>Web server</b></td><td>stores and sends pages</td><td>the shop that keeps the cards</td></tr>
+    <tr><td><b>Web browser</b></td><td>asks for and displays pages</td><td>the postman who brings one</td></tr>
+    <tr><td><b>Web hosting</b></td><td>making a site available on a server</td><td>renting shelf space in the shop</td></tr>
+    <tr><td><b>URL</b></td><td>the full address of a page</td><td>the address on the envelope</td></tr>
+  </tbody>
+</table>
+<div class="insight"><b>The chain to remember:</b> the browser asks over HTTP → the server sends the page → all the pages together are the WWW. That one line is a 2-mark answer.</div></div></section><section class="scene" id="cloud"><div class="scene-head rv"><span class="scene-num">Scene 7</span><h2>Renting the hall — cloud computing</h2></div><p class="story rv">“Building costs years; renting costs a day.”</p><p class="lead rv">Building a hall takes years; renting one takes a day. Her father rented — only as much as he needed.</p><div class="rv">
+<p>Did Meera's father build a hall or rent one? He rented — paying only for the days he needed. That is <b>cloud computing</b>.</p>
+<div class="widget">
+  <h4>What will you rent — three models</h4>
+  <div class="btns">
+    <button data-cloud data-out="IaaS  (Infrastructure as a Service)&#10;&#10;Servers, storage and network on rent.&#10;You run all your own software.&#10;Example: AWS EC2, Azure VM">IaaS</button>
+    <button data-cloud data-out="PaaS  (Platform as a Service)&#10;&#10;A ready platform to build and run apps.&#10;No server worries — only your code.&#10;Example: Google App Engine, Heroku">PaaS</button>
+    <button data-cloud data-out="SaaS  (Software as a Service)&#10;&#10;Ready software, used from the browser.&#10;Nothing to install.&#10;Example: Gmail, Zoom, Google Docs">SaaS</button>
+  </div>
+  <div class="term" id="cloud-out">choose a model…</div>
+</div>
+<div class="cols">
+  <div>
+    <p><b>Gains:</b> no servers to buy, scale up or down as needed, reachable from anywhere.</p>
+  </div>
+  <div>
+    <div class="warn"><b>Limits:</b> the data sits on someone else's server — so you need the internet, and security becomes a shared duty.</div>
+  </div>
+</div></div></section><section class="scene" id="iot"><div class="scene-head rv"><span class="scene-num">Scene 8</span><h2>Clever things at home — IoT</h2></div><p class="story rv">“The door opened itself, the fan started itself.”</p><p class="lead rv">A smart watch arrived as a wedding gift — it measured her sleep too, and set the alarm by itself in the morning.</p><div class="rv">
+<p>After the wedding a few things at home became “clever” — the door opened by itself, the fan started when the room grew warm. That is <b>IoT</b>: everyday objects that join the internet to send and receive data.</p>
+<div class="cols">
+  <div>
+    <table>
+      <thead><tr><th>Example</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td>smart bulb</td><td>switched and coloured from a phone</td></tr>
+        <tr><td>smart watch</td><td>sends your heart rate</td></tr>
+        <tr><td>smart cooler</td><td>changes speed with the temperature</td></tr>
+        <tr><td>GPS tracker</td><td>sends the vehicle's location</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div>
+    <div class="card soft">
+      <p style="margin:0 0 8px"><b>Three parts in every IoT device:</b></p>
+      <p style="margin:0;font-family:var(--font-mono);font-size:12.5px;line-height:2">
+      1. sensor — to sense<br>
+      2. network — to send<br>
+      3. action — to do something
+      </p>
+    </div>
+    <div class="insight"><b>In the board paper:</b> “give one example of IoT” — write smart bulb or smart watch, and add one line: “it joins the internet to send data.”</div>
+  </div>
+</div></div></section><section class="scene" id="err"><div class="scene-head rv"><span class="scene-num">Scene 9</span><h2>Six mistakes that cost marks</h2></div><p class="story rv">“The right name, the wrong meaning.”</p><p class="lead rv">This chapter is small but gives 3-4 marks every year — and half of what is lost goes on these six slips.</p><div class="rv">
+<div class="errs">
+  <div class="err"><span class="tag">Mistake 1</span><h5>Swapping SMTP and POP3</h5>
+    <p>SMTP <b>sends</b>, POP3 <b>receives</b>. Remember “S = Send”.</p></div>
+  <div class="err"><span class="tag">Mistake 2</span><h5>URL and domain as one thing</h5>
+    <p>The domain name is only one part of the URL — the protocol, path and file are also there.</p></div>
+  <div class="err"><span class="tag">Mistake 3</span><h5>Calling HTML a programming language</h5>
+    <p>It is a markup language — there is no logic or looping in it.</p></div>
+  <div class="err"><span class="tag">Mistake 4</span><h5>Calling HTTP secure</h5>
+    <p>Encryption belongs to HTTPS, not HTTP.</p></div>
+  <div class="err"><span class="tag">Mistake 5</span><h5>Muddling IaaS/PaaS/SaaS</h5>
+    <p>Gmail = SaaS, App Engine = PaaS, EC2 = IaaS. Decide by how much comes ready-made.</p></div>
+  <div class="err"><span class="tag">Mistake 6</span><h5>Half a full form</h5>
+    <p>Writing “Transfer Protocol” and leaving out the rest — the marking scheme wants the whole name.</p></div>
+</div></div></section><section class="scene" id="exam"><div class="scene-head rv"><span class="scene-num">Scene 10</span><h2>What the board asks</h2></div><p class="story rv">“Three marks, three words.”</p><p class="lead rv">The protocols-and-web part looks small but reliably yields 3-4 marks, because nothing is calculated — only the right name is needed.</p><div class="rv">
+<div class="cols">
+  <div>
+    <table>
+      <thead><tr><th>Year</th><th>Questions</th><th>Marks</th></tr></thead>
+      <tbody>
+        <tr><td>2024</td><td>3</td><td>4</td></tr>
+        <tr><td>2025</td><td>2</td><td>3</td></tr>
+        <tr><td>2026</td><td>2</td><td>3</td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:14px;color:var(--ink-dim);margin-top:8px">Chapter-wise analysis of the main CBSE 083 papers.</p>
+  </div>
+  <div>
+    <ul class="tick">
+      <li><b>1 mark:</b> which protocol for which job, a full form, the unit of bandwidth.</li>
+      <li><b>2 marks:</b> explain a URL, expand XML/PPP, two features.</li>
+      <li><b>3 marks:</b> three web-service terms, the cloud models.</li>
+      <li><b>In every answer:</b> the name + the full form + one line of job.</li>
+    </ul>
+    <div class="insight"><b>The shape of an answer:</b> “SMTP (Simple Mail Transfer Protocol) — used to send e-mail.” All three parts earn the full mark.</div>
+  </div>
+</div></div></section><section class="scene" id="sheet"><div class="scene-head rv"><span class="scene-num">Scene 11</span><h2>Cheat sheet and a last check</h2></div><p class="story rv">“Rules settled, card on its way.”</p><p class="lead rv">The whole chapter in one table — the night before the exam, this is all you need.</p><div class="rv">
+<table>
+  <thead><tr><th>Asked</th><th>Answer</th></tr></thead>
+  <tbody>
+    <tr><td>web pages</td><td>HTTP / HTTPS</td></tr>
+    <tr><td>files</td><td>FTP</td></tr>
+    <tr><td>sending mail</td><td>SMTP</td></tr>
+    <tr><td>receiving mail</td><td>POP3 / IMAP</td></tr>
+    <tr><td>voice</td><td>VoIP</td></tr>
+    <tr><td>remote login</td><td>Telnet</td></tr>
+    <tr><td>the base of data transfer</td><td>TCP/IP</td></tr>
+    <tr><td>name → IP</td><td>DNS</td></tr>
+  </tbody>
+</table>
+<h3 style="margin:34px 0 14px;font-size:24px">Five quick questions — test yourself</h3>
+<details><summary>1. What is a protocol?</summary><p>A set of rules for sending and receiving data, so that different devices can talk to each other.</p></details>
+<details><summary>2. The four parts of a URL?</summary><p>protocol, domain name, path and file name — as in <code>https://cbse.gov.in/exam/result.html</code>.</p></details>
+<details><summary>3. Difference between SMTP and POP3?</summary><p>SMTP is for <b>sending</b> e-mail, POP3 for <b>receiving</b> it.</p></details>
+<details><summary>4. Main difference between HTML and XML?</summary><p>HTML has fixed tags and is for displaying pages; XML lets you invent tags and is for carrying data.</p></details>
+<details><summary>5. One example of SaaS?</summary><p>Gmail or Google Docs — ready software used from the browser, nothing to install.</p></details></div></section>
+<footer><div class="wrap"><div class="foot-grid">
+  <div><b>Sources:</b> the CBSE Computer Science (083) Class XII curriculum — Unit 2 covers network protocols (TCP/IP, HTTP, FTP, SMTP, POP3, PPP), web services (WWW, HTML, XML, URL, domain names, browser, server, hosting), cloud computing and IoT. The board figures come from a chapter-wise analysis of the main CBSE papers for 2024, 2025 and 2026.</div>
+  <div><b>How to read this:</b> the story, then press through the URL parts and the protocol buttons. Finish with the cheat sheet and the five questions. One rule throughout — the name, the full form, and one line of job.</div>
+</div></div></footer>
+<script>
+
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var bar = document.getElementById('bar');
+  function prog(){
+    var h = document.documentElement;
+    var p = h.scrollTop / (h.scrollHeight - h.clientHeight || 1);
+    bar.style.width = (p*100).toFixed(1) + '%';
+  }
+  document.addEventListener('scroll', prog, {passive:true}); prog();
+
+  var rv = document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window && !reduce){
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+    }, {threshold:.12, rootMargin:'0px 0px -40px 0px'});
+    rv.forEach(function(el){ io.observe(el); });
+  } else { rv.forEach(function(el){ el.classList.add('in'); }); }
+
+  var tw = document.getElementById('typed');
+  if(tw){
+    var txt = tw.getAttribute('data-text');
+    if(reduce){ tw.textContent = txt; }
+    else{ var i=0; (function s(){ if(i<=txt.length){ tw.textContent = txt.slice(0,i); i++; setTimeout(s,16);} })(); }
+  }
+
+  /* ---------- URL dissector ---------- */
+  var urlbox = document.getElementById('urlbox');
+  var uOut = document.getElementById('url-out');
+  function clearHL(){
+    if(!urlbox) return;
+    urlbox.querySelectorAll('span[data-part]').forEach(function(s){ s.className = ''; });
+  }
+  document.querySelectorAll('[data-url]').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('[data-url]').forEach(function(x){x.classList.remove('on');});
+      b.classList.add('on');
+      var part = b.getAttribute('data-url');
+      clearHL();
+      var el = urlbox.querySelector('span[data-part="' + part + '"]');
+      if(el){ el.className = b.getAttribute('data-cls') || 'hl'; }
+      uOut.textContent = b.getAttribute('data-out');
+    });
+  });
+
+  /* ---------- protocol matcher ---------- */
+  var pOut = document.getElementById('proto-out');
+  document.querySelectorAll('[data-proto]').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('[data-proto]').forEach(function(x){x.classList.remove('on');});
+      b.classList.add('on');
+      pOut.textContent = b.getAttribute('data-out');
+    });
+  });
+
+  /* ---------- cloud ---------- */
+  var cOut = document.getElementById('cloud-out');
+  document.querySelectorAll('[data-cloud]').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('[data-cloud]').forEach(function(x){x.classList.remove('on');});
+      b.classList.add('on');
+      cOut.textContent = b.getAttribute('data-out');
+    });
+  });
+
+  /* ---------- html vs xml ---------- */
+  var xOut = document.getElementById('markup-out');
+  document.querySelectorAll('[data-markup]').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('[data-markup]').forEach(function(x){x.classList.remove('on');});
+      b.classList.add('on');
+      xOut.textContent = b.getAttribute('data-out');
+    });
+  });
+})();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>फंक्शन्स — अध्याय 1 नोट्स (कक्षा 12 CS 083)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Noto+Serif+Devanagari:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f8f3ea; --surface:#fffdf8; --surface-2:#f2ead9;
+  --ink:#2b2118; --ink-dim:#6f6153; --line:rgba(43,33,24,.12);
+  --terra:#b0451d; --terra-soft:#f6e3d8;
+  --sage:#4d6b3a; --sage-soft:#e6eddb;
+  --gold:#9a6f16; --gold-soft:#f7ecd2;
+  --code-bg:#231d17; --code-ink:#f3e9dc; --code-dim:#a99b8a;
+  --shadow:0 1px 2px rgba(43,33,24,.05),0 8px 24px -12px rgba(43,33,24,.18);
+  --radius:16px;
+  --font-display:'Fraunces','Noto Serif Devanagari',Georgia,serif;
+  --font-body:'IBM Plex Sans','Noto Sans Devanagari',system-ui,sans-serif;
+  --font-mono:'JetBrains Mono','Noto Sans Devanagari',ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#15110d; --surface:#1d1813; --surface-2:#241d16;
+    --ink:#f2e9db; --ink-dim:#a89a89; --line:rgba(242,233,219,.12);
+    --terra:#e2784f; --terra-soft:#2c1c14;
+    --sage:#9dbb7e; --sage-soft:#1f2618;
+    --gold:#d9ab52; --gold-soft:#2a2113;
+    --code-bg:#0f0c09; --code-ink:#f3e9dc; --code-dim:#8d8172;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 12px 30px -14px rgba(0,0,0,.7);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:var(--font-body); font-size:17px; line-height:1.72;
+  -webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(circle at 12% -5%,var(--terra-soft),transparent 45%),
+                   radial-gradient(circle at 92% 8%,var(--sage-soft),transparent 40%);
+  background-repeat:no-repeat;
+}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+h1,h2,h3,h4{font-family:var(--font-display);font-weight:600;line-height:1.15;letter-spacing:-.01em;margin:0}
+p{margin:0 0 14px}
+a{color:var(--terra);text-underline-offset:3px}
+code{font-family:var(--font-mono);font-size:.88em;background:var(--surface-2);padding:2px 6px;border-radius:6px;border:1px solid var(--line)}
+
+/* progress */
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--terra),var(--gold));z-index:60}
+
+/* hero */
+.hero{padding:74px 0 54px;position:relative;overflow:hidden}
+.kicker{font-family:var(--font-mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--terra);margin-bottom:18px}
+.hero h1{font-size:clamp(38px,6vw,64px);font-weight:700}
+.hero h1 em{font-style:italic;color:var(--terra)}
+.hero .sub{font-size:clamp(17px,2.2vw,21px);color:var(--ink-dim);max-width:640px;margin-top:16px}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+@media(max-width:860px){.hero-grid{grid-template-columns:1fr;gap:28px}}
+
+/* code window */
+.win{background:var(--code-bg);border-radius:14px;box-shadow:var(--shadow);overflow:hidden;border:1px solid rgba(255,255,255,.06)}
+.win-bar{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid rgba(255,255,255,.08)}
+.win-bar .dot{width:8px;height:8px;border-radius:50%;background:var(--code-dim);opacity:.5}
+.win-bar .name{font-family:var(--font-mono);font-size:11.5px;color:var(--code-dim);margin-left:6px;letter-spacing:.04em}
+.win pre{margin:0;padding:18px 18px 22px;overflow-x:auto}
+.win code,.win pre{font-family:var(--font-mono);font-size:13.5px;line-height:1.85;color:var(--code-ink);background:none;border:0;padding:0}
+.c-kw{color:#e6a06a}.c-fn{color:#9dc08b}.c-str{color:#e2c07a}.c-num{color:#d99a8b}.c-com{color:#8d8172;font-style:italic}.c-out{color:#a8c9a0}
+.cursor{display:inline-block;width:8px;height:15px;background:var(--gold);vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* toc */
+.toc{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.toc-in{display:flex;gap:6px;overflow-x:auto;padding:10px 24px;max-width:1040px;margin:0 auto;scrollbar-width:none}
+.toc-in::-webkit-scrollbar{display:none}
+.toc a{flex:0 0 auto;font-family:var(--font-mono);font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-dim);text-decoration:none;padding:6px 10px;border-radius:8px;border:1px solid transparent;white-space:nowrap}
+.toc a:hover{color:var(--ink);border-color:var(--line);background:var(--surface)}
+
+/* scenes */
+.scene{padding:56px 0 10px;border-top:1px solid var(--line);margin-top:44px}
+.scene:first-of-type{border-top:0;margin-top:0}
+.scene-head{display:flex;align-items:baseline;gap:16px;margin-bottom:10px}
+.scene-num{font-family:var(--font-mono);font-size:12px;letter-spacing:.16em;color:var(--terra);text-transform:uppercase;flex:0 0 auto;padding-top:6px}
+.scene h2{font-size:clamp(26px,3.6vw,38px)}
+.story{font-family:var(--font-display);font-style:italic;font-size:clamp(18px,2.3vw,22px);color:var(--ink-dim);max-width:720px;margin:6px 0 26px}
+.lead{font-size:18px;max-width:720px}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;box-shadow:var(--shadow)}
+.card.soft{background:var(--surface-2);box-shadow:none}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+@media(max-width:820px){.cols{grid-template-columns:1fr}}
+.insight{border-left:3px solid var(--sage);background:var(--sage-soft);padding:14px 18px;border-radius:0 12px 12px 0;margin:20px 0;font-size:16px}
+.insight b{color:var(--sage)}
+.warn{border-left:3px solid var(--terra);background:var(--terra-soft);padding:14px 18px;border-radius:0 12px 12px 0;margin:20px 0}
+.warn b{color:var(--terra)}
+
+ul.tick{list-style:none;padding:0;margin:0 0 6px}
+ul.tick li{position:relative;padding-left:26px;margin-bottom:10px}
+ul.tick li::before{content:"";position:absolute;left:2px;top:11px;width:9px;height:9px;border-radius:2px;background:var(--sage);transform:rotate(45deg)}
+
+table{width:100%;border-collapse:collapse;font-size:15.5px;margin:8px 0 4px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-dim);font-weight:500}
+tbody tr:last-child td{border-bottom:0}
+td code{font-size:12.5px}
+
+/* widgets */
+.widget{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;box-shadow:var(--shadow);margin:22px 0}
+.widget h4{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-dim);margin-bottom:14px;font-weight:500}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+button{font-family:var(--font-mono);font-size:12.5px;padding:9px 14px;border-radius:9px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);cursor:pointer;transition:.18s}
+button:hover{border-color:var(--terra);color:var(--terra);transform:translateY(-1px)}
+button:active{transform:translateY(0)}
+button.on{background:var(--terra);color:#fff;border-color:var(--terra)}
+.term{background:var(--code-bg);border-radius:12px;padding:14px 16px;font-family:var(--font-mono);font-size:13px;line-height:1.8;color:var(--code-ink);min-height:78px;white-space:pre-wrap}
+.term .p{color:var(--gold)}
+.term .r{color:#a8c9a0}
+.note-line{font-size:14.5px;color:var(--ink-dim);margin-top:12px;min-height:44px}
+
+/* recursion bars */
+.bars{display:flex;flex-direction:column;gap:7px;margin-top:6px}
+.bar-row{display:flex;align-items:center;gap:10px;font-family:var(--font-mono);font-size:12.5px;opacity:0;transform:translateX(-8px);transition:.4s}
+.bar-row.in{opacity:1;transform:none}
+.bar-fill{height:20px;border-radius:5px;background:linear-gradient(90deg,var(--sage),var(--gold));width:0;transition:width .55s cubic-bezier(.2,.7,.3,1)}
+
+/* errors */
+.errs{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:820px){.errs{grid-template-columns:1fr}}
+.err{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.err .tag{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--terra);display:block;margin-bottom:6px}
+.err h5{font-family:var(--font-display);font-size:17px;margin:0 0 8px}
+.err p{margin:0;font-size:15px;color:var(--ink-dim)}
+.err code{font-size:12px}
+
+/* quiz */
+details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:10px}
+details summary{cursor:pointer;font-weight:600;font-family:var(--font-display);font-size:17px;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"+";font-family:var(--font-mono);color:var(--terra);margin-right:10px;display:inline-block;width:12px}
+details[open] summary::before{content:"–"}
+details p{margin:12px 0 0;color:var(--ink-dim)}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(16px);transition:opacity .7s cubic-bezier(.2,.7,.3,1),transform .7s cubic-bezier(.2,.7,.3,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.bar-row{opacity:1;transform:none}}
+
+footer{margin:70px 0 0;padding:34px 0 60px;border-top:1px solid var(--line);color:var(--ink-dim);font-size:14px}
+.foot-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+@media(max-width:760px){.foot-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+
+<section class="hero"><div class="wrap"><div class="hero-grid">
+  <div>
+    <div class="kicker">कक्षा 12 · Computer Science (083) · Unit 1 · अध्याय 1</div>
+    <h1>फंक्शन्स<br><em>एक चाय की दुकान की कहानी</em></h1>
+    <p class="sub">छोटू की दुकान पर हर ग्राहक के लिए वही बारह कदम दोहराने पड़ते थे। फिर उसे एक कार्ड मिला — और पूरी दुकान बदल गई। यही कार्ड Python में <b>function</b> कहलाता है।</p>
+  </div>
+  <div>
+    <div class="win"><div class="win-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="name">chai.py</span></div>
+      <pre><code><span class="c-kw">def</span> <span class="c-fn">chai</span>(cups=<span class="c-num">1</span>, size=<span class="c-str">"chhoti"</span>):
+    <span class="c-com"># ek kaam, ek jagah likha</span>
+    <span class="c-fn">print</span>(cups, size, <span class="c-str">"chai taiyaar"</span>)
+    <span class="c-kw">return</span> cups * (<span class="c-num">15</span> <span class="c-kw">if</span> size == <span class="c-str">"chhoti"</span> <span class="c-kw">else</span> <span class="c-num">20</span>)
+
+<span class="c-fn">chai</span>(<span class="c-num">3</span>)                <span class="c-com"># 3 chhoti chai</span>
+<span class="c-fn">chai</span>(size=<span class="c-str">"badi"</span>)      <span class="c-com"># 1 badi chai</span>
+<span id="typed" data-text=""></span><span class="cursor"></span></code></pre></div>
+  </div>
+</div></div></section>
+<nav class="toc"><div class="toc-in"><a href="#story">कहानी</a><a href="#def">परिभाषा</a><a href="#args">पैरामीटर</a><a href="#ret">रिटर्न</a><a href="#scope">स्कोप</a><a href="#mut">म्यूटेबल</a><a href="#rec">रिकर्शन</a><a href="#err">गलतियाँ</a><a href="#sheet">चीट शीट</a></div></nav><section class="scene" id="story"><div class="scene-head rv"><span class="scene-num">दृश्य 1</span><h2>एक ही काम, सौ बार</h2></div><p class="story rv">“छोटू, तीन चाय और!” — और छोटू फिर वही बारह कदम दोहराने लगा।</p><p class="lead rv">सुबह छह बजे। छोटू की दुकान पर भीड़ है, और छोटू हर ग्राहक के लिए वही काम दोहरा रहा है — पानी गरम, पत्ती, दूध, चीनी, छानना। तीसरे ग्राहक तक उसकी उँगलियाँ दुखने लगीं।</p><div class="rv">
+<div class="cols">
+  <div class="card">
+    <h4 style="font-family:var(--font-mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-dim);margin-bottom:12px">बिना फंक्शन — तीन ग्राहक, तीन बार वही कोड</h4>
+    <pre style="margin:0;overflow-x:auto"><code>print("paani garam karo")
+print("chai patti daalo")
+print("doodh daalo")
+print("cheeni daalo")
+print("chhaan kar do")
+
+print("paani garam karo")
+print("chai patti daalo")
+print("doodh daalo")
+print("cheeni daalo")
+print("chhaan kar do")</code></pre>
+  </div>
+  <div>
+    <p><b>दिक्कत क्या है?</b> एक ही काम पाँच-पाँच पंक्तियों में तीन बार लिखा गया। सोचिए — अगर दादी कहें कि अब चीनी की जगह गुड़ डालना है, तो कितनी जगह बदलना पड़ेगा? हर जगह।</p>
+    <ul class="tick">
+      <li><b>दोहराव (redundancy):</b> वही कोड बार-बार — जगह बर्बाद, पढ़ने में उलझन।</li>
+      <li><b>गलती का खतरा:</b> दस जगह में एक जगह भूल जाना — और चाय का स्वाद बदल जाएगा।</li>
+      <li><b>बदलाव महँगा:</b> एक नियम बदला तो सब जगह बदलना पड़ेगा।</li>
+    </ul>
+    <div class="insight"><b>कहानी का मोड़:</b> जब एक ही काम बार-बार लिखा जा रहा हो, तो वहाँ <b>फंक्शन</b> की ज़रूरत होती है — काम एक जगह लिखिए, और जितनी बार चाहें बुलाइए।</div>
+  </div>
+</div></div></section><section class="scene" id="def"><div class="scene-head rv"><span class="scene-num">दृश्य 2</span><h2>रेसिपी कार्ड मिला</h2></div><p class="story rv">“यह कार्ड किसी को भी दे दो — चाय बन जाएगी।”</p><p class="lead rv">दादी ने एक पुराना कार्ड निकाला और छोटू के हाथ में रख दिया। कार्ड पर कदम लिखे थे — और नीचे एक नाम: <b>चाय</b>। अब छोटू को कदम याद रखने की ज़रूरत नहीं, केवल नाम बोलना है।</p><div class="rv">
+<div class="cols">
+  <div>
+    <p><b>फंक्शन क्या है?</b> कोड का एक <b>नाम वाला टुकड़ा</b> जो एक तय काम करता है, और जिसे जितनी बार चाहें बुलाया जा सकता है।</p>
+    <table>
+      <thead><tr><th>चाय की दुकान</th><th>Python में</th></tr></thead>
+      <tbody>
+        <tr><td>रेसिपी कार्ड लिखना</td><td><code>def chai():</code></td></tr>
+        <tr><td>कार्ड का नाम</td><td><code>chai</code> — फंक्शन का नाम</td></tr>
+        <tr><td>कदम (अंदर की पंक्तियाँ)</td><td>indent किया हुआ body</td></tr>
+        <tr><td>कार्ड से चाय बनाना</td><td><code>chai()</code> — कॉल करना</td></tr>
+      </tbody>
+    </table>
+    <div class="warn"><b>ध्यान:</b> कार्ड लिखने से चाय नहीं बनती — बनाने के लिए बुलाना पड़ता है। इसी तरह <code>def</code> से फंक्शन <b>बनता</b> है, और <code>chai()</code> से वह <b>चलता</b> है।</div>
+  </div>
+  <div>
+<div class="win"><div class="win-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="name">chai.py</span></div><pre><code><span class="c-kw">def</span> <span class="c-fn">chai</span>():          <span class="c-com"># 1. कार्ड बना</span>
+    <span class="c-fn">print</span>(<span class="c-str">"paani garam"</span>)
+    <span class="c-fn">print</span>(<span class="c-str">"patti + doodh"</span>)
+    <span class="c-fn">print</span>(<span class="c-str">"taiyaar!"</span>)
+
+<span class="c-fn">chai</span>()               <span class="c-com"># 2. पहली चाय</span>
+<span class="c-fn">chai</span>()               <span class="c-com"># 3. दूसरी चाय</span></code></pre></div>
+    <p style="margin-top:14px;font-size:15px;color:var(--ink-dim)">आउटपुट: तीन पंक्तियाँ, दो बार — क्योंकि फंक्शन दो बार बुलाया गया।</p>
+  </div>
+</div></div></section><section class="scene" id="args"><div class="scene-head rv"><span class="scene-num">दृश्य 3</span><h2>मसाला और कप — पैरामीटर</h2></div><p class="story rv">“भाई साहब, तीन कप — पर बड़ी वाली!”</p><p class="lead rv">अब कार्ड में खाली जगह चाहिए: कितने कप, और कैसी चाय। जब छोटू कार्ड बनाता है तो वहाँ लिखता है <code>cups</code> और <code>size</code> — ये खाली नाम हैं। जब ग्राहक बोलता है, तब उनमें असली मान भरते हैं।</p><div class="rv">
+<p>अब दिक्कत यह है — सबकी चाय एक जैसी नहीं होती। कोई एक कप कहता है, कोई तीन; कोई छोटी, कोई बड़ी। इसीलिए कार्ड में <b>खाली जगह</b> छोड़नी पड़ती है — यही <b>पैरामीटर</b> हैं।</p>
+<table>
+  <thead><tr><th>शब्द</th><th>अर्थ</th><th>उदाहरण</th></tr></thead>
+  <tbody>
+    <tr><td>Parameter</td><td>फंक्शन की परिभाषा में लिखा खाली नाम</td><td><code>def chai(cups, size):</code></td></tr>
+    <tr><td>Argument</td><td>कॉल करते समय भेजा गया असली मान</td><td><code>chai(3, "badi")</code></td></tr>
+    <tr><td>Positional</td><td>क्रम से मिलता है — पहला पहले</td><td><code>chai(3, "badi")</code></td></tr>
+    <tr><td>Default</td><td>न भेजें तो तय मान चल जाता है</td><td><code>def chai(cups=1)</code></td></tr>
+    <tr><td>Keyword</td><td>नाम लिखकर भेजना — क्रम मायने नहीं रखता</td><td><code>chai(size="badi")</code></td></tr>
+  </tbody>
+</table>
+<div class="cols" style="margin-top:20px">
+  <div><div class="win"><div class="win-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="name">chai.py</span></div><pre><code><span class="c-kw">def</span> <span class="c-fn">chai</span>(cups=<span class="c-num">1</span>, size=<span class="c-str">"chhoti"</span>):
+    <span class="c-fn">print</span>(cups, size, <span class="c-str">"chai"</span>)
+    <span class="c-kw">return</span> cups * (<span class="c-num">15</span> <span class="c-kw">if</span> size == <span class="c-str">"chhoti"</span> <span class="c-kw">else</span> <span class="c-num">20</span>)
+
+<span class="c-fn">chai</span>()                  <span class="c-com"># default</span>
+<span class="c-fn">chai</span>(<span class="c-num">3</span>)               <span class="c-com"># positional</span>
+<span class="c-fn">chai</span>(<span class="c-num">2</span>, <span class="c-str">"badi"</span>)       <span class="c-com"># positional</span>
+<span class="c-fn">chai</span>(size=<span class="c-str">"badi"</span>)      <span class="c-com"># keyword</span></code></pre></div></div>
+  <div>
+    <div class="warn"><b>नियम जो बोर्ड में पूछा जाता है:</b> default वाले पैरामीटर <b>बाद</b> में लिखिए। <code>def f(a=1, b)</code> लिखना त्रुटि है, क्योंकि Python बाएँ से दाएँ मान बाँटता है।</div>
+    <p><b>एक बात और:</b> कॉल करते समय भेजे गए मान की संख्या अगर पैरामीटर से ज़्यादा हो, तो <code>TypeError</code> आता है — "takes 2 positional arguments but 3 were given"।</p>
+    <p><b>अनिश्चित संख्या:</b> <code>*args</code> से कितने भी positional मान लिए जा सकते हैं — जैसे <code>def chai(*cups)</code>।</p>
+  </div>
+</div></div><div class="rv">
+<div class="widget">
+  <h4>चलाकर देखिए — छोटू का फंक्शन</h4>
+  <div class="btns">
+    <button data-chai data-call="chai()" data-cups="1" data-size="chhoti" data-note="कोई मान नहीं भेजा — दोनों default लागू हुए: 1 कप, छोटी।">chai()</button>
+    <button data-chai data-call="chai(3)" data-cups="3" data-size="chhoti" data-note="पहला मान positional है — cups = 3 हो गया, size default ही रहा।">chai(3)</button>
+    <button data-chai data-call='chai(2, "badi")' data-cups="2" data-size="badi" data-note="दोनों मान positional — क्रम से cups = 2, size = badi।">chai(2, &quot;badi&quot;)</button>
+    <button data-chai data-call='chai(size="badi")' data-cups="1" data-size="badi" data-note="keyword argument — नाम लिखकर भेजा, इसलिए क्रम नहीं बिगड़ा।">chai(size=&quot;badi&quot;)</button>
+  </div>
+  <div class="term" id="chai-out">&gt;&gt;&gt; कोई बटन दबाइए…</div>
+  <p class="note-line" id="chai-note"></p>
+</div></div></section><section class="scene" id="ret"><div class="scene-head rv"><span class="scene-num">दृश्य 4</span><h2>कप वापस — return</h2></div><p class="story rv">“चाय बना देना एक बात है, बिल लौटाना दूसरी।”</p><p class="lead rv">छोटू ने चाय बना दी, पर ग्राहक ने पूछा — “कितने के?” छोटू ने कहा “बन गई” और चुप हो गया। दादी हँसीं: “बनाना <code>print</code> है, बिल देना <code>return</code>।”</p><div class="rv">
+<div class="cols">
+  <div><div class="win"><div class="win-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="name">bill.py</span></div><pre><code><span class="c-kw">def</span> <span class="c-fn">bill</span>(cups):
+    <span class="c-fn">print</span>(<span class="c-str">"bill ban raha hai"</span>)   <span class="c-com"># दिखाना</span>
+    <span class="c-kw">return</span> cups * <span class="c-num">15</span>            <span class="c-com"># लौटाना</span>
+
+a = <span class="c-fn">bill</span>(<span class="c-num">3</span>)
+<span class="c-fn">print</span>(a)                     <span class="c-com"># 45</span>
+<span class="c-fn">print</span>(<span class="c-fn">bill</span>(<span class="c-num">2</span>) + <span class="c-fn">bill</span>(<span class="c-num">1</span>))   <span class="c-com"># 45</span></code></pre></div></div>
+  <div>
+    <table>
+      <thead><tr><th>प्रश्न</th><th>उत्तर</th></tr></thead>
+      <tbody>
+        <tr><td><code>print</code> क्या करता है?</td><td>स्क्रीन पर दिखाता है — बस</td></tr>
+        <tr><td><code>return</code> क्या करता है?</td><td>नतीजा लौटाता है, जिसे आगे इस्तेमाल कर सकते हैं</td></tr>
+        <tr><td>return न लिखें तो?</td><td>फंक्शन <code>None</code> लौटाता है</td></tr>
+        <tr><td>एक से अधिक मान?</td><td><code>return a, b</code> — Python उन्हें एक <b>tuple</b> बना देता है</td></tr>
+      </tbody>
+    </table>
+    <div class="insight"><b>सबसे बड़ी गलती:</b> <code>return</code> के बाद लिखी पंक्तियाँ कभी नहीं चलतीं — फंक्शन वहीं खत्म हो जाता है।</div>
+  </div>
+</div>
+<div class="card soft" style="margin-top:18px">
+  <p style="margin:0"><b>कहानी में:</b> चाय बनाना = <code>print</code> (काम हुआ, दिखा भी)। पर ग्राहक को <b>बिल</b> चाहिए — वह <code>return</code> है। बिना return, छोटू चाय बनाकर चुप खड़ा रहेगा और कुछ लौटाएगा नहीं (<code>None</code>)।</p>
+</div></div></section><section class="scene" id="scope"><div class="scene-head rv"><span class="scene-num">दृश्य 5</span><h2>रसोई के अंदर और बाहर — scope</h2></div><p class="story rv">“अंदर की बात अंदर ही रहती है।”</p><p class="lead rv">छोटू ने अंदर एक डिब्बा रखा और सोचा बाहर वाला डिब्बा भर गया। पर नहीं — अंदर का डिब्बा अलग था। यही <b>scope</b> है: चर कहाँ ज़िंदा है और कहाँ नहीं।</p><div class="rv">
+<div class="cols">
+  <div><div class="win"><div class="win-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="name">scope.py</span></div><pre><code>x = <span class="c-num">10</span>          <span class="c-com"># global — बाहर</span>
+
+<span class="c-kw">def</span> <span class="c-fn">kitchen</span>():
+    x = <span class="c-num">5</span>       <span class="c-com"># local — अंदर</span>
+    <span class="c-fn">print</span>(<span class="c-str">"andar:"</span>, x)
+
+<span class="c-fn">kitchen</span>()
+<span class="c-fn">print</span>(<span class="c-str">"bahar:"</span>, x)</code></pre></div></div>
+  <div>
+    <p>रसोई के अंदर रखी चीज़ें बाहर नहीं दिखतीं। फंक्शन के अंदर बनाया गया चर <b>local</b> है — वह केवल उसी फंक्शन में ज़िंदा रहता है। बाहर का चर <b>global</b> है — अंदर <b>पढ़ा</b> जा सकता है, पर बदलने के लिए <code>global</code> लिखना पड़ता है।</p>
+    <table>
+      <thead><tr><th>कहाँ बना</th><th>कहाँ दिखेगा</th></tr></thead>
+      <tbody>
+        <tr><td>फंक्शन के अंदर</td><td>केवल उसी फंक्शन में</td></tr>
+        <tr><td>फंक्शन के बाहर</td><td>पूरे प्रोग्राम में (पढ़ने के लिए)</td></tr>
+      </tbody>
+    </table>
+    <div class="warn"><b>ध्यान:</b> अंदर <code>x = 5</code> लिखने से बाहर का <code>x</code> नहीं बदलता — अंदर एक <b>नया</b> local चर बन जाता है। बाहर वाले को बदलना हो तो <code>global x</code> लिखिए।</div>
+  </div>
+</div></div><div class="rv">
+<div class="widget">
+  <h4>देखिए क्या छपता है</h4>
+  <div class="btns">
+    <button data-scope data-out="andar: 5&#10;bahar: 10  ← बाहर वाला x नहीं बदला">x = 5 (local)</button>
+    <button data-scope data-out="andar: 15&#10;bahar: 15  ← global की वजह से बाहर भी बदला">global x लिखकर</button>
+  </div>
+  <div class="term" id="scope-out">कोई बटन दबाइए…</div>
+</div></div></section><section class="scene" id="mut"><div class="scene-head rv"><span class="scene-num">दृश्य 6</span><h2>एक डिब्बा, दो असर — mutable</h2></div><p class="story rv">“जो डिब्बा साझा है, वह बदलेगा।”</p><p class="lead rv">छोटू ने मित्र को अपना डिब्बा दिया। मित्र ने उसमें चीनी डाल दी — और छोटू के पास भी चीनी वाला ही डिब्बा लौटा। पर जब उसने एक कागज़ पर संख्या लिखकर दी, तो मित्र ने उसे मिटाकर नई संख्या लिखी — छोटू का कागज़ वैसा ही रहा।</p><div class="rv">
+<div class="cols">
+  <div><div class="win"><div class="win-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="name">dabba.py</span></div><pre><code><span class="c-kw">def</span> <span class="c-fn">badlo</span>(n, lst):
+    n = <span class="c-num">99</span>          <span class="c-com"># immutable</span>
+    lst.append(<span class="c-num">99</span>)   <span class="c-com"># mutable</span>
+
+a = <span class="c-num">5</span>
+L = [<span class="c-num">1</span>]
+<span class="c-fn">badlo</span>(a, L)
+<span class="c-fn">print</span>(a, L)         <span class="c-com"># 5 [1, 99]</span></code></pre></div></div>
+  <div>
+    <p>एक ही डिब्बा भेजा, पर असर अलग-अलग। <b>int, float, str, tuple</b> immutable हैं — अंदर बदलने पर बाहर कुछ नहीं होता। <b>list, dict, set</b> mutable हैं — अंदर बदलते ही बाहर भी बदला हुआ दिखता है, क्योंकि दोनों जगह <b>वही वस्तु</b> है।</p>
+    <table>
+      <thead><tr><th>Immutable</th><th>Mutable</th></tr></thead>
+      <tbody>
+        <tr><td>int, float, str, tuple</td><td>list, dict, set</td></tr>
+        <tr><td>बदलाव = नई वस्तु</td><td>बदलाव = वही वस्तु, नया रूप</td></tr>
+      </tbody>
+    </table>
+    <div class="insight"><b>बोर्ड में:</b> यही प्रश्न output के रूप में आता है — “function के बाद list और int में क्या बदला?” उत्तर: list बदली, int नहीं।</div>
+  </div>
+</div></div><div class="rv">
+<div class="widget">
+  <h4>आजमाइए</h4>
+  <div class="btns">
+    <button data-mut data-out="a = 5&#10;badlo(a, L) चलाया&#10;print(a) → 5   ← नहीं बदला">int भेजिए</button>
+    <button data-mut data-out="L = [1]&#10;badlo(a, L) चलाया&#10;print(L) → [1, 99]   ← बदल गई">list भेजिए</button>
+  </div>
+  <div class="term" id="mut-out">कोई बटन दबाइए…</div>
+</div></div></section><section class="scene" id="rec"><div class="scene-head rv"><span class="scene-num">दृश्य 7</span><h2>खुद को बुलाना — recursion</h2></div><p class="story rv">“पाँच कप? पहले एक कप, फिर बाकी चार किसी और से।”</p><p class="lead rv">छोटू ने यह तरकीब निकाली — बड़ा ऑर्डर छोटे हिस्सों में बाँट दो और बाकी हिस्सा अपने ही साथी (यानी खुद) को दे दो। बस एक शर्त: शून्य कप पर रुक जाना।</p><div class="rv">
+<div class="cols">
+  <div><div class="win"><div class="win-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="name">fact.py</span></div><pre><code><span class="c-kw">def</span> <span class="c-fn">fact</span>(n):
+    <span class="c-kw">if</span> n == <span class="c-num">0</span>:        <span class="c-com"># base case</span>
+        <span class="c-kw">return</span> <span class="c-num">1</span>
+    <span class="c-kw">return</span> n * <span class="c-fn">fact</span>(n - <span class="c-num">1</span>)   <span class="c-com"># खुद को बुलाया</span>
+
+<span class="c-fn">print</span>(<span class="c-fn">fact</span>(<span class="c-num">5</span>))        <span class="c-com"># 120</span></code></pre></div></div>
+  <div>
+    <p><b>रिकर्शन</b> = फंक्शन अपने आप को बुलाए। हर बार काम थोड़ा छोटा होना चाहिए, और एक ऐसी शर्त चाहिए जहाँ वह रुक जाए — इसे <b>base case</b> कहते हैं।</p>
+    <ul class="tick">
+      <li><b>base case:</b> <code>if n == 0: return 1</code> — यहाँ रुकता है।</li>
+      <li><b>recursive step:</b> <code>n * fact(n-1)</code> — काम छोटा होता जाता है।</li>
+      <li><b>base case न हो तो:</b> <code>RecursionError</code> — प्रोग्राम अनंत बुलाता रहेगा।</li>
+    </ul>
+    <div class="insight"><b>कहानी में:</b> “पाँच कप की चाय?” — “एक कप बनाओ, और चार कप वाला काम किसी और से पूछ लो।” वह भी वही कहेगा… जब तक शून्य कप न आ जाए।</div>
+  </div>
+</div></div><div class="rv">
+<div class="widget">
+  <h4>fact(5) कैसे खुलता है</h4>
+  <div class="btns"><button id="fact-run">चलाइए</button></div>
+  <div class="bars" id="fact-bars"></div>
+  <p class="note-line">नीचे से ऊपर जवाब बनता है: 1 → 2 → 6 → 24 → 120।</p>
+</div></div></section><section class="scene" id="err"><div class="scene-head rv"><span class="scene-num">दृश्य 8</span><h2>छह गलतियाँ जो अंक ले जाती हैं</h2></div><p class="story rv">“चाय बन गई, पर बिल गलत आया।”</p><p class="lead rv">बोर्ड में इस अध्याय से हर साल 5-6 प्रश्न आते हैं — और आधे अंक इन्हीं छोटी गलतियों से कटते हैं।</p><div class="rv">
+<div class="errs">
+  <div class="err"><span class="tag">गलती 1</span><h5>कॉल पहले, परिभाषा बाद में</h5>
+    <p><code>chai()</code> लिखा पर <code>def chai()</code> नीचे है — <code>NameError</code>। फंक्शन को कॉल से पहले परिभाषित कीजिए।</p></div>
+  <div class="err"><span class="tag">गलती 2</span><h5>default पहले, non-default बाद में</h5>
+    <p><code>def f(a=1, b):</code> — <code>SyntaxError</code>। default वाले पैरामीटर सबसे बाद में लिखिए।</p></div>
+  <div class="err"><span class="tag">गलती 3</span><h5>return के बाद कोड</h5>
+    <p><code>return</code> के नीचे लिखी पंक्तियाँ कभी नहीं चलतीं — वे मृत कोड हैं।</p></div>
+  <div class="err"><span class="tag">गलती 4</span><h5>indentation गलत</h5>
+    <p>फंक्शन का body indent होना चाहिए। एक ही ब्लॉक में मिली-जुली जगह — <code>IndentationError</code>।</p></div>
+  <div class="err"><span class="tag">गलती 5</span><h5>local चर बाहर इस्तेमाल</h5>
+    <p>फंक्शन के अंदर बनाया चर बाहर मिलेगा नहीं — <code>NameError</code>। उसे <code>return</code> कीजिए।</p></div>
+  <div class="err"><span class="tag">गलती 6</span><h5>base case भूल जाना</h5>
+    <p>रिकर्शन में रुकने की शर्त न हो तो <code>RecursionError</code> आता है।</p></div>
+</div></div></section><section class="scene" id="exam"><div class="scene-head rv"><span class="scene-num">दृश्य 9</span><h2>बोर्ड में क्या आता है</h2></div><p class="story rv">“कहानी याद है, अब अंक की बात।”</p><p class="lead rv">अध्याय 1 पूरे Unit 1 (40 अंक) की नींव है — क्योंकि file handling और stack, दोनों में फंक्शन लिखने पड़ते हैं।</p><div class="rv">
+<div class="cols">
+  <div>
+    <table>
+      <thead><tr><th>वर्ष</th><th>प्रश्न</th><th>अंक</th></tr></thead>
+      <tbody>
+        <tr><td>2024</td><td>6</td><td>9</td></tr>
+        <tr><td>2025</td><td>5</td><td>10</td></tr>
+        <tr><td>2026</td><td>5</td><td>10</td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:14px;color:var(--ink-dim);margin-top:8px">CBSE 083 के मुख्य प्रश्नपत्रों का अध्याय-वार विश्लेषण।</p>
+  </div>
+  <div>
+    <ul class="tick">
+      <li><b>1 अंक:</b> default पैरामीटर, output, scope — छोटे प्रश्न।</li>
+      <li><b>2 अंक:</b> त्रुटि सुधार, छोटा फंक्शन, differentiate।</li>
+      <li><b>3 अंक:</b> output बताइए, फंक्शन लिखिए।</li>
+      <li><b>4-5 अंक:</b> दी गई table पर 4-5 फंक्शन।</li>
+    </ul>
+    <div class="insight"><b>उत्तर लिखने का ढाँचा:</b> फंक्शन हेडर → मुख्य logic → एक टेस्ट कॉल → अपेक्षित आउटपुट। चारों दिखाने पर पूरे अंक मिलते हैं।</div>
+  </div>
+</div></div></section><section class="scene" id="sheet"><div class="scene-head rv"><span class="scene-num">दृश्य 10</span><h2>चीट शीट और आखिरी जाँच</h2></div><p class="story rv">“कार्ड जेब में, चाय तैयार।”</p><p class="lead rv">पूरा अध्याय एक तालिका में — परीक्षा से एक रात पहले बस यही देख लीजिए।</p><div class="rv">
+<table>
+  <thead><tr><th>चाहिए</th><th>लिखिए</th></tr></thead>
+  <tbody>
+    <tr><td>फंक्शन बनाना</td><td><code>def name(params):</code></td></tr>
+    <tr><td>कुछ न लौटाना</td><td>return न लिखें → <code>None</code></td></tr>
+    <tr><td>कई मान लौटाना</td><td><code>return a, b</code> → tuple</td></tr>
+    <tr><td>default मान</td><td><code>def f(a, b=5):</code></td></tr>
+    <tr><td>keyword से कॉल</td><td><code>f(b=2, a=1)</code></td></tr>
+    <tr><td>अनिश्चित मान</td><td><code>def f(*args):</code></td></tr>
+    <tr><td>global बदलना</td><td><code>global x</code></td></tr>
+    <tr><td>दस्तावेज़</td><td><code>&quot;&quot;&quot;क्या करता है&quot;&quot;&quot;</code></td></tr>
+  </tbody>
+</table>
+<h3 style="margin:34px 0 14px;font-size:22px">पाँच छोटे प्रश्न — खुद जाँचिए</h3>
+<details><summary>1. <code>print</code> और <code>return</code> में अंतर?</summary><p><code>print</code> स्क्रीन पर दिखाता है और <code>None</code> लौटाता है; <code>return</code> मान लौटाता है जिसे आगे इस्तेमाल किया जा सकता है।</p></details>
+<details><summary>2. <code>def f(a=1, b)</code> क्यों गलत है?</summary><p>क्योंकि default वाले पैरामीटर बाद में आने चाहिए — Python बाएँ से दाएँ मान बाँटता है, इसलिए non-default को पहले रखना पड़ता है।</p></details>
+<details><summary>3. फंक्शन के अंदर list बदली, बाहर दिखेगी?</summary><p>हाँ — list mutable है और वही वस्तु भेजी जाती है। int/str/tuple में ऐसा नहीं होता।</p></details>
+<details><summary>4. <code>return</code> न लिखें तो फंक्शन क्या लौटाता है?</summary><p><code>None</code>।</p></details>
+<details><summary>5. रिकर्शन में base case क्यों ज़रूरी है?</summary><p>वरना फंक्शन खुद को अनंत बार बुलाता रहेगा और <code>RecursionError</code> आ जाएगा।</p></details></div></section>
+<footer><div class="wrap"><div class="foot-grid">
+  <div><b>स्रोत:</b> CBSE Computer Science (083) कक्षा 12 का पाठ्यक्रम — Unit 1 में “types of function, arguments and parameters, default parameters, positional parameters, function returning value(s), flow of execution, scope of a variable” शामिल हैं। बोर्ड के आँकड़े CBSE के 2024, 2025 और 2026 मुख्य प्रश्नपत्रों के अध्याय-वार विश्लेषण से।</div>
+  <div><b>कैसे पढ़ें:</b> पहले कहानी पढ़िए, फिर कोड, फिर “चलाकर देखिए” वाले बॉक्स। अंत में चीट शीट और पाँच प्रश्न। हर दृश्य का एक ही नियम है — काम एक जगह लिखो, बार-बार बुलाओ।</div>
+</div></div></footer>
+<script>
+var L = {"small":"chhoti","ret":"lauta:","printed":"%c %s chai taiyaar"};
+
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* progress bar */
+  var bar = document.getElementById('bar');
+  function prog(){
+    var h = document.documentElement;
+    var p = h.scrollTop / (h.scrollHeight - h.clientHeight || 1);
+    bar.style.width = (p*100).toFixed(1) + '%';
+  }
+  document.addEventListener('scroll', prog, {passive:true}); prog();
+
+  /* reveal */
+  var rv = document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window && !reduce){
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+    }, {threshold:.12, rootMargin:'0px 0px -40px 0px'});
+    rv.forEach(function(el){ io.observe(el); });
+  } else { rv.forEach(function(el){ el.classList.add('in'); }); }
+
+  /* typewriter */
+  var tw = document.getElementById('typed');
+  if(tw){
+    var txt = tw.getAttribute('data-text');
+    if(reduce){ tw.textContent = txt; }
+    else{
+      var i = 0;
+      (function step(){
+        if(i <= txt.length){ tw.textContent = txt.slice(0,i); i++; setTimeout(step, 16); }
+      })();
+    }
+  }
+
+  /* chai simulator */
+  var out = document.getElementById('chai-out');
+  var note = document.getElementById('chai-note');
+  var chips = document.querySelectorAll('[data-chai]');
+  chips.forEach(function(b){
+    b.addEventListener('click', function(){
+      chips.forEach(function(x){x.classList.remove('on');});
+      b.classList.add('on');
+      var cups = b.getAttribute('data-cups') || '1';
+      var size = b.getAttribute('data-size') || L.small;
+      var call = b.getAttribute('data-call');
+      var price = (size === L.small) ? 15 : 20;
+      var lines = [];
+      lines.push('<span class="p">&gt;&gt;&gt; ' + call + '</span>');
+      lines.push(L.printed.replace('%c', cups).replace('%s', size));
+      lines.push('<span class="r">' + L.ret + ' ₹' + (cups*price) + '</span>');
+      out.innerHTML = lines.join('\n');
+      note.textContent = b.getAttribute('data-note');
+    });
+  });
+
+  /* scope demo */
+  var sOut = document.getElementById('scope-out');
+  document.querySelectorAll('[data-scope]').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('[data-scope]').forEach(function(x){x.classList.remove('on');});
+      b.classList.add('on');
+      sOut.textContent = b.getAttribute('data-out');
+    });
+  });
+
+  /* mutable demo */
+  var mOut = document.getElementById('mut-out');
+  document.querySelectorAll('[data-mut]').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('[data-mut]').forEach(function(x){x.classList.remove('on');});
+      b.classList.add('on');
+      mOut.textContent = b.getAttribute('data-out');
+    });
+  });
+
+  /* recursion */
+  var rWrap = document.getElementById('fact-bars');
+  var rBtn = document.getElementById('fact-run');
+  if(rBtn){
+    rBtn.addEventListener('click', function(){
+      rWrap.innerHTML = '';
+      var steps = [5,4,3,2,1];
+      steps.forEach(function(n, k){
+        var row = document.createElement('div');
+        row.className = 'bar-row';
+        var lab = document.createElement('span');
+        lab.style.width = '92px';
+        lab.textContent = 'fact(' + n + ')';
+        var fill = document.createElement('div');
+        fill.className = 'bar-fill';
+        var val = document.createElement('span');
+        val.textContent = '';
+        row.appendChild(lab); row.appendChild(fill); row.appendChild(val);
+        rWrap.appendChild(row);
+        setTimeout(function(){
+          row.classList.add('in');
+          fill.style.width = (n*46) + 'px';
+          var f = 1; for(var i=2;i<=n;i++) f*=i;
+          val.textContent = '  →  ' + f;
+        }, reduce ? 0 : k*260);
+      });
+    });
+  }
+})();
+
+</script>
+</body>
+</html>

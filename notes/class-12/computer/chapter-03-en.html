@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Text Files — Chapter 3 Notes (Class 12 CS 083)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=DM+Sans:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#faf8f2; --surface:#ffffff; --surface-2:#efeade;
+  --ink:#1d2430; --ink-dim:#5f6a78; --line:rgba(29,36,48,.14);
+  --blue:#2f5d8a; --blue-soft:#e2ebf4;
+  --red:#a8414b; --red-soft:#f7e3e5;
+  --green:#3c6b4f; --green-soft:#e4ede6;
+  --code-bg:#161d26; --code-ink:#eef2f7; --code-dim:#8a97a6;
+  --shadow:0 1px 2px rgba(29,36,48,.06),0 14px 30px -18px rgba(29,36,48,.35);
+  --radius:12px;
+  --font-display:'Fraunces','Noto Serif Devanagari',Georgia,serif;
+  --font-body:'DM Sans','Noto Sans Devanagari',system-ui,sans-serif;
+  --font-mono:'IBM Plex Mono','Noto Sans Devanagari',ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#12161c; --surface:#191f27; --surface-2:#202832;
+    --ink:#eaf0f7; --ink-dim:#9aa8b8; --line:rgba(234,240,247,.13);
+    --blue:#8ab4dc; --blue-soft:#16222e;
+    --red:#e08f97; --red-soft:#2a1719;
+    --green:#8fc0a0; --green-soft:#16241b;
+    --code-bg:#0a0f14; --code-ink:#eef2f7; --code-dim:#7d8b9a;
+    --shadow:0 1px 2px rgba(0,0,0,.5),0 16px 36px -20px rgba(0,0,0,.9);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:var(--font-body);font-size:17px;line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+  background-image:repeating-linear-gradient(180deg,transparent 0 31px,var(--line) 31px 32px);
+  background-attachment:local;
+}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+h1,h2,h3,h4{font-family:var(--font-display);font-weight:600;line-height:1.1;letter-spacing:-.015em;margin:0}
+p{margin:0 0 14px}
+a{color:var(--blue);text-underline-offset:3px}
+code{font-family:var(--font-mono);font-size:.82em;background:var(--surface-2);padding:2px 6px;border-radius:4px;border:1px solid var(--line)}
+
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--blue),var(--red));z-index:60}
+
+.hero{padding:78px 0 56px}
+.kicker{font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--red);margin-bottom:18px}
+.hero h1{font-size:clamp(38px,6.2vw,66px)}
+.hero h1 em{font-style:italic;color:var(--blue)}
+.hero .sub{font-size:clamp(17px,2.2vw,21px);color:var(--ink-dim);max-width:620px;margin-top:16px}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+@media(max-width:880px){.hero-grid{grid-template-columns:1fr;gap:30px}}
+
+.win{background:var(--code-bg);border-radius:10px;box-shadow:var(--shadow);overflow:hidden}
+.win-bar{display:flex;align-items:center;gap:8px;padding:9px 14px;border-bottom:1px solid rgba(255,255,255,.08)}
+.win-bar .dot{width:7px;height:7px;border-radius:50%;background:var(--code-dim);opacity:.45}
+.win-bar .name{font-family:var(--font-mono);font-size:10.5px;color:var(--code-dim);margin-left:6px;letter-spacing:.05em}
+.win pre{margin:0;padding:18px;overflow-x:auto}
+.win code,.win pre{font-family:var(--font-mono);font-size:12px;line-height:1.95;color:var(--code-ink);background:none;border:0;padding:0}
+.c-kw{color:#e9b46a}.c-fn{color:#8fc7a8}.c-str{color:#e6cf8a}.c-num{color:#e0a08f}.c-com{color:#8a97a6;font-style:italic}
+.cursor{display:inline-block;width:8px;height:15px;background:var(--blue);vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+.toc{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.toc-in{display:flex;gap:5px;overflow-x:auto;padding:10px 24px;max-width:1040px;margin:0 auto;scrollbar-width:none}
+.toc-in::-webkit-scrollbar{display:none}
+.toc a{flex:0 0 auto;font-family:var(--font-mono);font-size:10px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-dim);text-decoration:none;padding:6px 10px;border-radius:6px;border:1px solid transparent;white-space:nowrap}
+.toc a:hover{color:var(--ink);border-color:var(--line);background:var(--surface)}
+
+.scene{padding:58px 0 10px;border-top:1px solid var(--line);margin-top:46px}
+.scene:first-of-type{border-top:0;margin-top:0}
+.scene-head{display:flex;align-items:baseline;gap:16px;margin-bottom:10px}
+.scene-num{font-family:var(--font-mono);font-size:10px;letter-spacing:.14em;color:var(--red);text-transform:uppercase;flex:0 0 auto;padding-top:8px}
+.scene h2{font-size:clamp(26px,3.8vw,40px)}
+.story{font-family:var(--font-display);font-style:italic;font-size:clamp(19px,2.4vw,23px);color:var(--ink-dim);max-width:700px;margin:8px 0 24px;line-height:1.45}
+.lead{font-size:18px;max-width:720px}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;box-shadow:var(--shadow)}
+.card.soft{background:var(--surface-2);box-shadow:none}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+@media(max-width:840px){.cols{grid-template-columns:1fr}}
+.insight{border-left:3px solid var(--green);background:var(--green-soft);padding:14px 18px;border-radius:0 10px 10px 0;margin:20px 0}
+.insight b{color:var(--green)}
+.warn{border-left:3px solid var(--red);background:var(--red-soft);padding:14px 18px;border-radius:0 10px 10px 0;margin:20px 0}
+.warn b{color:var(--red)}
+
+ul.tick{list-style:none;padding:0;margin:0 0 6px}
+ul.tick li{position:relative;padding-left:24px;margin-bottom:10px}
+ul.tick li::before{content:"";position:absolute;left:4px;top:10px;width:8px;height:8px;border-radius:2px;background:var(--blue);transform:rotate(45deg)}
+
+table{width:100%;border-collapse:collapse;font-size:15.5px;margin:8px 0 4px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--font-mono);font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-dim);font-weight:400}
+tbody tr:last-child td{border-bottom:0}
+td code{font-size:11.5px}
+
+.widget{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;box-shadow:var(--shadow);margin:22px 0}
+.widget h4{font-family:var(--font-mono);font-size:10px;letter-spacing:.11em;text-transform:uppercase;color:var(--ink-dim);margin-bottom:14px;font-weight:400}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+button{font-family:var(--font-mono);font-size:12px;padding:9px 13px;border-radius:6px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);cursor:pointer;transition:.18s}
+button:hover{border-color:var(--blue);color:var(--blue)}
+button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.term{background:var(--code-bg);border-radius:8px;padding:14px 16px;font-family:var(--font-mono);font-size:12px;line-height:1.9;color:var(--code-ink);min-height:92px;white-space:pre-wrap;overflow-x:auto}
+.term .p{color:#e9b46a}
+.term .ok{color:#8fc7a8}
+.term .bad{color:#ef9aa2}
+.term .dim{color:#8a97a6}
+.note-line{font-size:14.5px;color:var(--ink-dim);margin-top:12px;min-height:42px}
+
+/* page / pointer */
+.page{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px 18px;font-family:var(--font-mono);font-size:14px;line-height:1.9;white-space:pre;overflow-x:auto;position:relative}
+.page .ch{position:relative}
+.page .ptr{background:var(--red);color:#fff;border-radius:2px;animation:blink2 1.1s steps(1) infinite}
+@keyframes blink2{50%{opacity:.45}}
+@media (prefers-reduced-motion:reduce){.page .ptr{animation:none}}
+.posbar{margin-top:10px;font-family:var(--font-mono);font-size:11px;color:var(--ink-dim);display:flex;gap:14px;flex-wrap:wrap}
+
+.errs{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:840px){.errs{grid-template-columns:1fr}}
+.err{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.err .tag{font-family:var(--font-mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--red);display:block;margin-bottom:6px}
+.err h5{font-family:var(--font-display);font-size:18px;margin:0 0 8px}
+.err p{margin:0;font-size:15px;color:var(--ink-dim)}
+.err code{font-size:11.5px}
+
+details{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 18px;margin-bottom:10px}
+details summary{cursor:pointer;font-weight:600;font-size:16px;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"+";font-family:var(--font-mono);color:var(--blue);margin-right:10px;display:inline-block;width:12px}
+details[open] summary::before{content:"–"}
+details p{margin:12px 0 0;color:var(--ink-dim)}
+
+.rv{opacity:0;transform:translateY(14px);transition:opacity .65s cubic-bezier(.2,.7,.3,1),transform .65s cubic-bezier(.2,.7,.3,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+
+footer{margin:70px 0 0;padding:34px 0 60px;border-top:1px solid var(--line);color:var(--ink-dim);font-size:14px;background:var(--bg)}
+.foot-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+@media(max-width:760px){.foot-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+
+<section class="hero"><div class="wrap"><div class="hero-grid">
+  <div>
+    <div class="kicker">Class 12 · Computer Science (083) · Unit 1 · Chapter 3</div>
+    <h1>Chandni's notebook<br><em>a finger, a line, a page</em></h1>
+    <p class="sub">In Chandni's shop the accounts went into one notebook — one line under another. As she read, her finger moved down the page; as she wrote, a new line joined at the bottom. In Python that finger is the <b>file pointer</b> — and the whole chapter rests on it.</p>
+  </div>
+  <div>
+    <div class="win"><div class="win-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="name">notebook.txt</span></div>
+      <pre><code>f = <span class="c-fn">open</span>(<span class="c-str">"notebook.txt"</span>, <span class="c-str">"r"</span>)
+
+<span class="c-fn">print</span>(f.<span class="c-fn">read</span>(<span class="c-num">5</span>))      <span class="c-com"># Line1</span>
+<span class="c-fn">print</span>(f.<span class="c-fn">readline</span>())  <span class="c-com"># the rest of that line</span>
+<span class="c-fn">print</span>(f.<span class="c-fn">tell</span>())      <span class="c-com"># where the finger is</span>
+
+f.<span class="c-fn">close</span>()
+<span id="typed" data-text=""></span><span class="cursor"></span></code></pre></div>
+  </div>
+</div></div></section>
+<nav class="toc"><div class="toc-in"><a href="#story">Story</a><a href="#open">open</a><a href="#ptr">Pointer</a><a href="#read">Reading</a><a href="#write">Writing</a><a href="#modes">Modes</a><a href="#seek">seek</a><a href="#with">with</a><a href="#err">Mistakes</a><a href="#exam">Board</a><a href="#sheet">Cheat sheet</a></div></nav><section class="scene" id="story"><div class="scene-head rv"><span class="scene-num">Scene 1</span><h2>Opening and closing the notebook</h2></div><p class="story rv">“The reading starts wherever the finger is.”</p><p class="lead rv">Every morning Chandni opened the notebook, began at the first line, and closed it in the evening. Python follows the same order.</p><div class="rv">
+<div class="cols">
+  <div class="card">
+    <h4 style="font-family:var(--font-mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-dim);margin-bottom:12px">The rule of the notebook</h4>
+    <div style="font-family:var(--font-mono);font-size:13px;line-height:2.1">
+      1. open the notebook<br>
+      2. put the finger on line one<br>
+      3. keep reading — the finger moves on<br>
+      4. work done — close it
+    </div>
+  </div>
+  <div>
+    <p>A <b>text file</b> is a file where everything is written as <b>characters</b> — anyone can open it in Notepad and read it. At the end of every line sits a hidden <code>\n</code>.</p>
+    <ul class="tick">
+      <li><b>Open:</b> <code>open("file.txt", "r")</code>.</li>
+      <li><b>Close:</b> <code>f.close()</code> — or what you wrote may stay incomplete.</li>
+      <li><b>Remember:</b> the file does not read itself — you read from it.</li>
+    </ul>
+    <div class="insight"><b>The turn in the story:</b> Chandni said — “the reading starts wherever the finger is.” That one sentence is the whole chapter.</div>
+  </div>
+</div></div></section><section class="scene" id="open"><div class="scene-head rv"><span class="scene-num">Scene 2</span><h2>The notebook is open — open() and the file object</h2></div><p class="story rv">“The notebook is open — now where is the finger?”</p><p class="lead rv">Chandni opened the notebook. Her finger settled on the first line by itself, without her doing anything.</p><div class="rv">
+<p><b>open()</b> opens the notebook and hands back a <b>file object</b>. Attached to that object is a finger — the <b>file pointer</b>.</p>
+<div class="cols">
+  <div><div class="win"><div class="win-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="name">open.py</span></div><pre><code>f = <span class="c-fn">open</span>(<span class="c-str">"notebook.txt"</span>, <span class="c-str">"r"</span>)
+
+<span class="c-fn">print</span>(<span class="c-fn">type</span>(f))    <span class="c-com"># &lt;class '_io.TextIOWrapper'&gt;</span>
+<span class="c-fn">print</span>(f.<span class="c-fn">name</span>)    <span class="c-com"># notebook.txt</span>
+<span class="c-fn">print</span>(f.<span class="c-fn">mode</span>)    <span class="c-com"># r</span>
+
+f.<span class="c-fn">close</span>()</code></pre></div></div>
+  <div>
+    <table>
+      <thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+      <tbody>
+        <tr><td><code>f</code></td><td>the file object — the open notebook</td></tr>
+        <tr><td><code>f.name</code></td><td>the file's name</td></tr>
+        <tr><td><code>f.mode</code></td><td>the mode it was opened in</td></tr>
+        <tr><td><code>f.closed</code></td><td>closed or not (<code>True</code>/<code>False</code>)</td></tr>
+      </tbody>
+    </table>
+    <div class="warn"><b>Careful:</b> <code>open()</code> wants the <b>full name</b>. If the file is not in the same folder you get a <code>FileNotFoundError</code>.</div>
+  </div>
+</div></div></section><section class="scene" id="ptr"><div class="scene-head rv"><span class="scene-num">Scene 3</span><h2>The mark of the finger — pointer and tell()</h2></div><p class="story rv">“As far as the finger walked, that much was read.”</p><p class="lead rv">Chandni noticed — whenever she read, her finger slid forward. Next time she had to start again from the beginning.</p><div class="rv">
+<p>That finger is the most important thing here. Every time you read something, the finger moves that far forward — and the next read starts from there.</p>
+
+<div class="widget">
+  <h4>The finger and the notebook — try it yourself</h4>
+  <div class="btns">
+    <button data-ptr="read5">read(5)</button>
+    <button data-ptr="readline">readline()</button>
+    <button data-ptr="read3">read(3)</button>
+    <button data-ptr="readall">read()</button>
+    <button data-ptr="lines">readlines()</button>
+    <button data-ptr="seek0">seek(0)</button>
+    <button data-ptr="seek7">seek(7)</button>
+    <button data-ptr="tell">tell()</button>
+    <button data-ptr="reset">start again</button>
+  </div>
+  <div class="page" id="page"></div>
+  <div class="posbar"><span id="ptr-pos"></span><span>the red mark shows where the finger is</span></div>
+  <div class="term" id="ptr-out" style="margin-top:12px">press a button…</div>
+</div>
+<div class="cols">
+  <div><div class="win"><div class="win-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="name">tell.py</span></div><pre><code>f = <span class="c-fn">open</span>(<span class="c-str">"notebook.txt"</span>, <span class="c-str">"r"</span>)
+
+<span class="c-fn">print</span>(f.<span class="c-fn">tell</span>())      <span class="c-com"># 0  — at the start</span>
+f.<span class="c-fn">read</span>(<span class="c-num">5</span>)            <span class="c-com"># Line1</span>
+<span class="c-fn">print</span>(f.<span class="c-fn">tell</span>())      <span class="c-com"># 5</span>
+
+f.<span class="c-fn">close</span>()</code></pre></div></div>
+  <div>
+    <ul class="tick">
+      <li><b>At the start:</b> the pointer is always 0 — the first character.</li>
+      <li><b><code>tell()</code>:</b> says which character the finger is on.</li>
+      <li><b>On reading:</b> the pointer moves forward by exactly that much.</li>
+    </ul>
+    <div class="insight"><b>In the story:</b> Chandni read five characters — “Line1”. Her finger came to rest after the fifth, and the next read began there.</div>
+  </div>
+</div></div></section><section class="scene" id="read"><div class="scene-head rv"><span class="scene-num">Scene 4</span><h2>Four ways to read</h2></div><p class="story rv">“Five characters, then the line, then everything else.”</p><p class="lead rv">Chandni read five characters first, then the rest of that line, then the lines after it — the finger never went back.</p><div class="rv">
+<p>There are four ways to read, and each gives a different result — because the finger moves every time.</p>
+<table>
+  <thead><tr><th>Method</th><th>What it reads</th><th>Returns</th></tr></thead>
+  <tbody>
+    <tr><td><code>read()</code></td><td>everything to the end</td><td>one string</td></tr>
+    <tr><td><code>read(n)</code></td><td>the next n characters</td><td>a string</td></tr>
+    <tr><td><code>readline()</code></td><td>the next full line</td><td>a string (with <code>\n</code>)</td></tr>
+    <tr><td><code>readline(n)</code></td><td>at most n characters, or to the line end</td><td>a string</td></tr>
+    <tr><td><code>readlines()</code></td><td>all remaining lines</td><td>a list of strings</td></tr>
+  </tbody>
+</table>
+<div class="cols" style="margin-top:18px">
+  <div><div class="win"><div class="win-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="name">read.py</span></div><pre><code>f = <span class="c-fn">open</span>(<span class="c-str">"notebook.txt"</span>, <span class="c-str">"r"</span>)
+<span class="c-com"># content:  Line1\nLine2\nLine3\n</span>
+
+<span class="c-fn">print</span>(f.<span class="c-fn">read</span>(<span class="c-num">5</span>))       <span class="c-com"># Line1</span>
+<span class="c-fn">print</span>(f.<span class="c-fn">readline</span>())   <span class="c-com"># '\n'  — only the rest</span>
+<span class="c-fn">print</span>(f.<span class="c-fn">read</span>())       <span class="c-com"># Line2\nLine3\n</span>
+<span class="c-fn">print</span>(f.<span class="c-fn">read</span>())       <span class="c-com"># ''  — at the end</span>
+
+f.<span class="c-fn">close</span>()</code></pre></div></div>
+  <div>
+    <div class="warn"><b>The board's biggest trap:</b> after <code>read(5)</code>, <code>readline()</code> does not give the whole line — only what is left of it. That is what output questions test.</div>
+    <div class="insight"><b>Remember:</b> once at the end, <code>read()</code> gives the empty string <code>''</code>, not <code>None</code>.</div>
+  </div>
+</div></div></section><section class="scene" id="write"><div class="scene-head rv"><span class="scene-num">Scene 5</span><h2>Adding a new line — write() and writelines()</h2></div><p class="story rv">“The pen was lifted and a new line written below.”</p><p class="lead rv">Chandni wrote a new line. But she had to remember to come down to the next line herself — otherwise everything stuck onto one line.</p><div class="rv">
+<p>Writing has two forms — <b>write()</b> for one string and <b>writelines()</b> for a list of strings.</p>
+<div class="cols">
+  <div><div class="win"><div class="win-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="name">write.py</span></div><pre><code>f = <span class="c-fn">open</span>(<span class="c-str">"notebook.txt"</span>, <span class="c-str">"w"</span>)
+
+f.<span class="c-fn">write</span>(<span class="c-str">"Line1\n"</span>)
+f.<span class="c-fn">write</span>(<span class="c-str">"Line2\n"</span>)
+
+f.<span class="c-fn">writelines</span>([<span class="c-str">"Line3\n"</span>, <span class="c-str">"Line4\n"</span>])
+
+f.<span class="c-fn">close</span>()</code></pre></div></div>
+  <div>
+    <ul class="tick">
+      <li><b><code>write(s)</code></b> — writes one string and returns how many characters it wrote.</li>
+      <li><b><code>writelines(list)</code></b> — writes every string in the list.</li>
+      <li><b>You must add <code>\n</code> yourself</b> — write does not start a new line.</li>
+    </ul>
+    <div class="warn"><b>The commonest mistake:</b> passing a number to <code>write()</code> — <code>f.write(45)</code> fails. Convert with <code>str(45)</code> first.</div>
+  </div>
+</div></div></section><section class="scene" id="modes"><div class="scene-head rv"><span class="scene-num">Scene 6</span><h2>Three doors — r, w, a</h2></div><p class="story rv">“One door empties the pages as you open it.”</p><p class="lead rv">Once Chandni opened the wrong door by mistake — and every page of the notebook went blank. That door was meant for “wipe and write fresh”.</p><div class="rv">
+<p>The notebook has three doors, and each treats the old pages differently.</p>
+<div class="widget">
+  <h4>Choose a door</h4>
+  <div class="btns">
+    <button data-mode data-out="open(&quot;notebook.txt&quot;, &quot;r&quot;)&#10;&#10;old pages: SAFE&#10;job: read only&#10;trying to write -> io.UnsupportedOperation">r</button>
+    <button data-mode data-out="open(&quot;notebook.txt&quot;, &quot;w&quot;)&#10;&#10;old pages: WIPED&#10;job: write fresh&#10;the file empties the moment you open it">w</button>
+    <button data-mode data-out="open(&quot;notebook.txt&quot;, &quot;a&quot;)&#10;&#10;old pages: SAFE&#10;job: append at the end&#10;the pointer always sits at the end">a</button>
+    <button data-mode data-out="open(&quot;notebook.txt&quot;, &quot;r+&quot;)&#10;&#10;old pages: SAFE&#10;job: read + write&#10;the pointer starts at the beginning — writing overwrites the start">r+</button>
+  </div>
+  <div class="term" id="mode-out">choose a door…</div>
+</div>
+<table>
+  <thead><tr><th>Mode</th><th>Old data</th><th>What you can do</th></tr></thead>
+  <tbody>
+    <tr><td><code>r</code></td><td>survives</td><td>read only (default)</td></tr>
+    <tr><td><code>w</code></td><td><b>wiped</b></td><td>write fresh</td></tr>
+    <tr><td><code>a</code></td><td>survives</td><td>append at the end</td></tr>
+    <tr><td><code>r+</code></td><td>survives</td><td>read and write</td></tr>
+  </tbody>
+</table>
+<div class="warn"><b>In the board paper:</b> “add new data and keep the old” — the answer is <b><code>a</code></b>, not <code>w</code>. A guaranteed 1 mark.</div></div></section><section class="scene" id="seek"><div class="scene-head rv"><span class="scene-num">Scene 7</span><h2>The finger goes back — seek()</h2></div><p class="story rv">“Read it and the finger moves on — bring it back with seek.”</p><p class="lead rv">Chandni had read the whole notebook. Now she wanted to read it again — so she put her finger back on the first page. That is seek.</p><div class="rv">
+<p>There is only one way to move the finger back — <b>seek()</b>. And that is what makes <code>read()</code> usable a second time.</p>
+<div class="cols">
+  <div><div class="win"><div class="win-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="name">seek.py</span></div><pre><code>f = <span class="c-fn">open</span>(<span class="c-str">"notebook.txt"</span>, <span class="c-str">"r"</span>)
+
+f.<span class="c-fn">read</span>()            <span class="c-com"># read everything</span>
+f.<span class="c-fn">seek</span>(<span class="c-num">0</span>)           <span class="c-com"># finger back to the start</span>
+<span class="c-fn">print</span>(f.<span class="c-fn">read</span>(<span class="c-num">5</span>))     <span class="c-com"># Line1 again</span>
+
+f.<span class="c-fn">seek</span>(<span class="c-num">0</span>, <span class="c-num">2</span>)        <span class="c-com"># 2 = from the end of the file</span>
+f.<span class="c-fn">seek</span>(<span class="c-num">2</span>, <span class="c-num">1</span>)        <span class="c-com"># 1 = from where we are</span>
+
+f.<span class="c-fn">close</span>()</code></pre></div></div>
+  <div>
+    <table>
+      <thead><tr><th>seek(offset, from)</th><th>Counted from</th></tr></thead>
+      <tbody>
+        <tr><td><code>seek(0)</code></td><td>the start (default)</td></tr>
+        <tr><td><code>seek(n, 1)</code></td><td>the current position</td></tr>
+        <tr><td><code>seek(n, 2)</code></td><td>the end of the file</td></tr>
+      </tbody>
+    </table>
+    <div class="insight"><b>Remember:</b> after <code>seek()</code>, <code>tell()</code> reports that same position — the two work as a pair.</div>
+  </div>
+</div></div></section><section class="scene" id="with"><div class="scene-head rv"><span class="scene-num">Scene 8</span><h2>Closing the notebook — with</h2></div><p class="story rv">“Work done, notebook shut — do not forget.”</p><p class="lead rv">One day Chandni left the notebook open and walked away. Next morning half of what she had written was gone. So she made a rule — whoever opens, closes.</p><div class="rv">
+<p>Opening the notebook is easy; remembering to close it is not. <b>with</b> does that by itself.</p>
+<div class="widget">
+  <h4>With and without</h4>
+  <div class="btns">
+    <button data-with data-out="f = open(&quot;notebook.txt&quot;, &quot;r&quot;)&#10;data = f.read()&#10;f.close()      # you must remember&#10;&#10;if an error strikes midway ->&#10;close() never runs -> file stays open">without with</button>
+    <button data-with data-out="with open(&quot;notebook.txt&quot;, &quot;r&quot;) as f:&#10;    data = f.read()&#10;&#10;# block ends -> file closes itself&#10;# even if an error occurred&#10;print(f.closed)   # True">with</button>
+  </div>
+  <div class="term" id="with-out">choose an option…</div>
+</div>
+<div class="cols">
+  <div><div class="win"><div class="win-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="name">with.py</span></div><pre><code><span class="c-kw">with</span> <span class="c-fn">open</span>(<span class="c-str">"notebook.txt"</span>, <span class="c-str">"r"</span>) <span class="c-kw">as</span> f:
+    data = f.<span class="c-fn">read</span>()
+    <span class="c-fn">print</span>(data)
+
+<span class="c-com"># the moment we leave, the file is closed</span>
+<span class="c-fn">print</span>(f.closed)      <span class="c-com"># True</span></code></pre></div></div>
+  <div>
+    <ul class="tick">
+      <li><b>with</b> closes the file the moment the block ends — by itself.</li>
+      <li><b>Even on an error</b> it closes.</li>
+      <li><b>That is why</b> modern answers prefer <code>with</code>.</li>
+    </ul>
+  </div>
+</div></div></section><section class="scene" id="err"><div class="scene-head rv"><span class="scene-num">Scene 9</span><h2>Six mistakes that cost marks</h2></div><p class="story rv">“The notebook right, the finger in the wrong place.”</p><p class="lead rv">Text files are asked every year — and half the lost marks go on these six habits.</p><div class="rv">
+<div class="errs">
+  <div class="err"><span class="tag">Mistake 1</span><h5>Forgetting close()</h5>
+    <p>What you wrote may stay incomplete. Use <code>with</code>.</p></div>
+  <div class="err"><span class="tag">Mistake 2</span><h5>Reading again after read()</h5>
+    <p>The pointer is at the end — you get an empty string. Do <code>seek(0)</code> first.</p></div>
+  <div class="err"><span class="tag">Mistake 3</span><h5>Wiping data with w</h5>
+    <p>To add, use <code>a</code>; <code>w</code> empties the file.</p></div>
+  <div class="err"><span class="tag">Mistake 4</span><h5>A number in write()</h5>
+    <p><code>f.write(45)</code> fails — convert with <code>str(45)</code>.</p></div>
+  <div class="err"><span class="tag">Mistake 5</span><h5>No \n added</h5>
+    <p>write does not start a new line by itself — everything sticks together.</p></div>
+  <div class="err"><span class="tag">Mistake 6</span><h5>Opening in rb</h5>
+    <p>Text files need <code>"r"</code>; <code>"rb"</code> gives you bytes.</p></div>
+</div></div></section><section class="scene" id="exam"><div class="scene-head rv"><span class="scene-num">Scene 10</span><h2>What the board asks</h2></div><p class="story rv">“Eight marks, one skeleton.”</p><p class="lead rv">Text files are the most dependable marks in Unit 1 — because the skeleton stays the same every year.</p><div class="rv">
+<div class="cols">
+  <div>
+    <table>
+      <thead><tr><th>Year</th><th>Questions</th><th>Marks</th></tr></thead>
+      <tbody>
+        <tr><td>2024</td><td>4</td><td>8</td></tr>
+        <tr><td>2025</td><td>1</td><td>3</td></tr>
+        <tr><td>2026</td><td>1</td><td>3</td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:14px;color:var(--ink-dim);margin-top:8px">Chapter-wise analysis of the main CBSE 083 papers.</p>
+  </div>
+  <div>
+    <ul class="tick">
+      <li><b>1 mark:</b> choosing a mode, the default reference point of seek.</li>
+      <li><b>2 marks:</b> the gain of with, read versus readlines.</li>
+      <li><b>3 marks:</b> an output question, or a function for a condition.</li>
+      <li><b>4 marks:</b> a full program — counting, searching, appending.</li>
+    </ul>
+    <div class="insight"><b>The shape of an answer:</b> <code>open</code> (right mode) → loop or read → condition → <code>close()</code>. Those four steps in every question.</div>
+  </div>
+</div></div></section><section class="scene" id="sheet"><div class="scene-head rv"><span class="scene-num">Scene 11</span><h2>Cheat sheet and a last check</h2></div><p class="story rv">“Notebook shut, accounts ready.”</p><p class="lead rv">The whole chapter in one table — the night before the exam, this is all you need.</p><div class="rv">
+<table>
+  <thead><tr><th>You want</th><th>Write</th></tr></thead>
+  <tbody>
+    <tr><td>to open</td><td><code>open("f.txt", "r")</code></td></tr>
+    <tr><td>to read all</td><td><code>f.read()</code></td></tr>
+    <tr><td>one line</td><td><code>f.readline()</code></td></tr>
+    <tr><td>all lines</td><td><code>f.readlines()</code></td></tr>
+    <tr><td>to write</td><td><code>f.write("text\n")</code></td></tr>
+    <tr><td>to write a list</td><td><code>f.writelines(lst)</code></td></tr>
+    <tr><td>where the finger is</td><td><code>f.tell()</code></td></tr>
+    <tr><td>to move the finger</td><td><code>f.seek(0)</code></td></tr>
+  </tbody>
+</table>
+<h3 style="margin:34px 0 14px;font-size:23px">Five quick questions — test yourself</h3>
+<details><summary>1. Difference between read() and readlines()?</summary><p>read() gives the whole content as one string; readlines() gives a list with one string per line.</p></details>
+<details><summary>2. Difference between 'w' and 'a'?</summary><p>'w' wipes the old data and writes fresh; 'a' appends after what is already there.</p></details>
+<details><summary>3. Why call seek(0)?</summary><p>To bring the pointer back to the start — otherwise a second read() returns an empty string.</p></details>
+<details><summary>4. What does read() give at the end of the file?</summary><p>The empty string <code>''</code> — not None.</p></details>
+<details><summary>5. What is the gain of with?</summary><p>The file closes by itself when the block ends — even if an error occurred.</p></details></div></section>
+<footer><div class="wrap"><div class="foot-grid">
+  <div><b>Sources:</b> the CBSE Computer Science (083) Class XII curriculum — Unit 1 covers text files (open, close, modes, read/readline/readlines, write/writelines, seek/tell, with). The board figures come from a chapter-wise analysis of the main CBSE papers for 2024, 2025 and 2026.</div>
+  <div><b>How to read this:</b> the story, then play with the finger box one button at a time — that is where the real learning sits. Finish with the cheat sheet and the five questions.</div>
+</div></div></footer>
+<script>
+
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var bar = document.getElementById('bar');
+  function prog(){
+    var h = document.documentElement;
+    var p = h.scrollTop / (h.scrollHeight - h.clientHeight || 1);
+    bar.style.width = (p*100).toFixed(1) + '%';
+  }
+  document.addEventListener('scroll', prog, {passive:true}); prog();
+
+  var rv = document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window && !reduce){
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+    }, {threshold:.12, rootMargin:'0px 0px -40px 0px'});
+    rv.forEach(function(el){ io.observe(el); });
+  } else { rv.forEach(function(el){ el.classList.add('in'); }); }
+
+  var tw = document.getElementById('typed');
+  if(tw){
+    var txt = tw.getAttribute('data-text');
+    if(reduce){ tw.textContent = txt; }
+    else{ var i=0; (function s(){ if(i<=txt.length){ tw.textContent = txt.slice(0,i); i++; setTimeout(s,16);} })(); }
+  }
+
+  /* ---------- pointer simulator ---------- */
+  var TEXT = 'Line1\nLine2\nLine3\n';
+  var pos = 0;
+  var pageEl = document.getElementById('page');
+  var outEl = document.getElementById('ptr-out');
+  var posEl = document.getElementById('ptr-pos');
+
+  function paint(){
+    if(!pageEl) return;
+    var html = '';
+    for(var i=0;i<TEXT.length;i++){
+      var c = TEXT.charAt(i);
+      var shown = (c === '\n') ? '\n' : c;
+      if(i === pos){
+        html += '<span class="ptr">' + (c === '\n' ? '\u21b5' : c) + '</span>';
+      } else {
+        html += (c === '\n') ? '\n' : c;
+      }
+    }
+    if(pos >= TEXT.length){ html += '<span class="ptr">EOF</span>'; }
+    pageEl.innerHTML = html;
+    if(posEl){ posEl.textContent = 'position = ' + pos + ' / ' + TEXT.length; }
+  }
+
+  function slice(from, to){ return TEXT.slice(from, to); }
+
+  document.querySelectorAll('[data-ptr]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var k = b.getAttribute('data-ptr');
+      var res = '';
+
+      if(k === 'read5'){
+        var end = Math.min(pos + 5, TEXT.length);
+        res = slice(pos, end); pos = end;
+        outEl.innerHTML = '<span class="p">&gt;&gt;&gt; f.read(5)</span>\n<span class="ok">' + JSON.stringify(res) + '</span>';
+      }
+      else if(k === 'readline'){
+        var nl = TEXT.indexOf('\n', pos);
+        if(nl === -1) nl = TEXT.length; else nl = nl + 1;
+        res = slice(pos, nl); pos = nl;
+        outEl.innerHTML = '<span class="p">&gt;&gt;&gt; f.readline()</span>\n<span class="ok">' + JSON.stringify(res) + '</span>\n<span class="dim">nayi pankti tak — \\n sahit</span>';
+      }
+      else if(k === 'read3'){
+        var e2 = Math.min(pos + 3, TEXT.length);
+        res = slice(pos, e2); pos = e2;
+        outEl.innerHTML = '<span class="p">&gt;&gt;&gt; f.read(3)</span>\n<span class="ok">' + JSON.stringify(res) + '</span>';
+      }
+      else if(k === 'readall'){
+        res = slice(pos, TEXT.length); pos = TEXT.length;
+        outEl.innerHTML = '<span class="p">&gt;&gt;&gt; f.read()</span>\n<span class="ok">' + JSON.stringify(res) + '</span>\n<span class="dim">ant tak — \'\' milega agar pehle hi end par ho</span>';
+      }
+      else if(k === 'lines'){
+        var rest = slice(pos, TEXT.length);
+        var parts = rest.split('\n');
+        if(parts[parts.length-1] === '') parts.pop();
+        var arr = parts.map(function(p){ return JSON.stringify(p + '\n'); }).join(', ');
+        pos = TEXT.length;
+        outEl.innerHTML = '<span class="p">&gt;&gt;&gt; f.readlines()</span>\n<span class="ok">[' + arr + ']</span>\n<span class="dim">list of strings</span>';
+      }
+      else if(k === 'seek0'){ pos = 0;
+        outEl.innerHTML = '<span class="p">&gt;&gt;&gt; f.seek(0)</span>\n<span class="ok">ungli wapas shuru me</span>';
+      }
+      else if(k === 'seek7'){ pos = Math.min(7, TEXT.length);
+        outEl.innerHTML = '<span class="p">&gt;&gt;&gt; f.seek(7)</span>\n<span class="ok">position = 7</span>';
+      }
+      else if(k === 'tell'){
+        outEl.innerHTML = '<span class="p">&gt;&gt;&gt; f.tell()</span>\n<span class="ok">' + pos + '</span>\n<span class="dim">ungli abhi yahan hai</span>';
+      }
+      else if(k === 'reset'){ pos = 0; outEl.innerHTML = '<span class="dim">shuru se</span>'; }
+
+      paint();
+    });
+  });
+  paint();
+
+  /* ---------- modes ---------- */
+  var mOut = document.getElementById('mode-out');
+  document.querySelectorAll('[data-mode]').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('[data-mode]').forEach(function(x){x.classList.remove('on');});
+      b.classList.add('on');
+      mOut.textContent = b.getAttribute('data-out');
+    });
+  });
+
+  /* ---------- with ---------- */
+  var wOut = document.getElementById('with-out');
+  document.querySelectorAll('[data-with]').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('[data-with]').forEach(function(x){x.classList.remove('on');});
+      b.classList.add('on');
+      wOut.textContent = b.getAttribute('data-out');
+    });
+  });
+})();
+
+</script>
+</body>
+</html>

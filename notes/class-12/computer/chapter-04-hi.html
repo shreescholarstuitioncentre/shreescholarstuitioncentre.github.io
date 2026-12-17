@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Binary Files और pickle — अध्याय 4 नोट्स (कक्षा 12 CS 083)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700&family=Plus+Jakarta+Sans:wght@400;500;600&family=Fragment+Mono&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef1f3; --surface:#ffffff; --surface-2:#e6eaee;
+  --ink:#17222b; --ink-dim:#5a6b78; --line:rgba(23,34,43,.13);
+  --copper:#a5552a; --copper-soft:#f6e6db;
+  --jade:#2c6b5c; --jade-soft:#e0ece8;
+  --steel:#37505f; --steel-soft:#e3eaf0;
+  --code-bg:#131b22; --code-ink:#e9eef2; --code-dim:#8698a6;
+  --shadow:0 1px 2px rgba(23,34,43,.06),0 14px 32px -18px rgba(23,34,43,.35);
+  --radius:14px;
+  --font-display:'Bricolage Grotesque','Noto Sans Devanagari',system-ui,sans-serif;
+  --font-body:'Plus Jakarta Sans','Noto Sans Devanagari',system-ui,sans-serif;
+  --font-mono:'Fragment Mono','JetBrains Mono','Noto Sans Devanagari',ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#10171d; --surface:#172028; --surface-2:#1d2831;
+    --ink:#e8eef2; --ink-dim:#9aabb8; --line:rgba(232,238,242,.13);
+    --copper:#e08a55; --copper-soft:#2a1d15;
+    --jade:#6fb9a3; --jade-soft:#152620;
+    --steel:#8fb0c4; --steel-soft:#1a2530;
+    --code-bg:#0b1116; --code-ink:#e9eef2; --code-dim:#7d8f9c;
+    --shadow:0 1px 2px rgba(0,0,0,.5),0 18px 40px -20px rgba(0,0,0,.9);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:var(--font-body);font-size:17px;line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+  background-image:linear-gradient(180deg,var(--bg),var(--surface-2) 140%);
+  background-attachment:fixed;
+}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+h1,h2,h3,h4{font-family:var(--font-display);font-weight:700;line-height:1.08;letter-spacing:-.02em;margin:0}
+p{margin:0 0 14px}
+a{color:var(--copper);text-underline-offset:3px}
+code{font-family:var(--font-mono);font-size:.86em;background:var(--surface-2);padding:2px 6px;border-radius:5px;border:1px solid var(--line)}
+
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--copper),var(--jade));z-index:60}
+
+.hero{padding:76px 0 56px}
+.kicker{font-family:var(--font-mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--copper);margin-bottom:18px}
+.hero h1{font-size:clamp(38px,6.2vw,66px)}
+.hero h1 em{font-style:normal;color:var(--copper)}
+.hero .sub{font-size:clamp(17px,2.2vw,21px);color:var(--ink-dim);max-width:620px;margin-top:16px}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+@media(max-width:880px){.hero-grid{grid-template-columns:1fr;gap:30px}}
+
+.win{background:var(--code-bg);border-radius:12px;box-shadow:var(--shadow);overflow:hidden}
+.win-bar{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid rgba(255,255,255,.08)}
+.win-bar .dot{width:8px;height:8px;border-radius:50%;background:var(--code-dim);opacity:.45}
+.win-bar .name{font-family:var(--font-mono);font-size:11px;color:var(--code-dim);margin-left:6px;letter-spacing:.05em}
+.win pre{margin:0;padding:18px;overflow-x:auto}
+.win code,.win pre{font-family:var(--font-mono);font-size:13px;line-height:1.9;color:var(--code-ink);background:none;border:0;padding:0}
+.c-kw{color:#e9b46a}.c-fn{color:#8fc7a8}.c-str{color:#e6cf8a}.c-num{color:#e0a08f}.c-com{color:#7d8f9c;font-style:italic}
+.cursor{display:inline-block;width:8px;height:15px;background:var(--copper);vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+.toc{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.toc-in{display:flex;gap:6px;overflow-x:auto;padding:10px 24px;max-width:1040px;margin:0 auto;scrollbar-width:none}
+.toc-in::-webkit-scrollbar{display:none}
+.toc a{flex:0 0 auto;font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-dim);text-decoration:none;padding:6px 10px;border-radius:7px;border:1px solid transparent;white-space:nowrap}
+.toc a:hover{color:var(--ink);border-color:var(--line);background:var(--surface)}
+
+.scene{padding:58px 0 10px;border-top:1px solid var(--line);margin-top:46px}
+.scene:first-of-type{border-top:0;margin-top:0}
+.scene-head{display:flex;align-items:baseline;gap:16px;margin-bottom:10px}
+.scene-num{font-family:var(--font-mono);font-size:11px;letter-spacing:.16em;color:var(--copper);text-transform:uppercase;flex:0 0 auto;padding-top:7px}
+.scene h2{font-size:clamp(26px,3.8vw,40px)}
+.story{font-family:var(--font-display);font-weight:400;font-size:clamp(18px,2.3vw,23px);color:var(--ink-dim);max-width:700px;margin:8px 0 24px;line-height:1.4}
+.lead{font-size:18px;max-width:720px}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;box-shadow:var(--shadow)}
+.card.soft{background:var(--surface-2);box-shadow:none}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+@media(max-width:840px){.cols{grid-template-columns:1fr}}
+.insight{border-left:3px solid var(--jade);background:var(--jade-soft);padding:14px 18px;border-radius:0 12px 12px 0;margin:20px 0}
+.insight b{color:var(--jade)}
+.warn{border-left:3px solid var(--copper);background:var(--copper-soft);padding:14px 18px;border-radius:0 12px 12px 0;margin:20px 0}
+.warn b{color:var(--copper)}
+
+ul.tick{list-style:none;padding:0;margin:0 0 6px}
+ul.tick li{position:relative;padding-left:26px;margin-bottom:10px}
+ul.tick li::before{content:"";position:absolute;left:3px;top:10px;width:9px;height:9px;border-radius:2px;background:var(--copper);transform:rotate(45deg)}
+
+table{width:100%;border-collapse:collapse;font-size:15.5px;margin:8px 0 4px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-dim);font-weight:400}
+tbody tr:last-child td{border-bottom:0}
+td code{font-size:12.5px}
+
+.widget{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;box-shadow:var(--shadow);margin:22px 0}
+.widget h4{font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-dim);margin-bottom:14px;font-weight:400}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+button{font-family:var(--font-mono);font-size:12.5px;padding:9px 14px;border-radius:8px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);cursor:pointer;transition:.18s}
+button:hover{border-color:var(--copper);color:var(--copper);transform:translateY(-1px)}
+button.on{background:var(--copper);color:#fff;border-color:var(--copper)}
+.term{background:var(--code-bg);border-radius:10px;padding:14px 16px;font-family:var(--font-mono);font-size:12.5px;line-height:1.85;color:var(--code-ink);min-height:92px;white-space:pre-wrap;overflow-x:auto}
+.term .p{color:#e9b46a}
+.term .ok{color:#8fc7a8}
+.term .bad{color:#ef8f95}
+.term .dim{color:#7d8f9c}
+.note-line{font-size:14.5px;color:var(--ink-dim);margin-top:12px;min-height:42px}
+
+.boxes{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 4px}
+.dabba{width:104px;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--surface-2);font-family:var(--font-mono);font-size:11.5px;opacity:0;transform:scale(.9);transition:.4s}
+.dabba.in{opacity:1;transform:none}
+.dabba b{display:block;font-size:11px;color:var(--copper);margin-bottom:4px;letter-spacing:.06em}
+.dabba span{display:block;color:var(--ink-dim);line-height:1.5}
+
+.errs{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:840px){.errs{grid-template-columns:1fr}}
+.err{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.err .tag{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--copper);display:block;margin-bottom:6px}
+.err h5{font-family:var(--font-display);font-size:18px;margin:0 0 8px}
+.err p{margin:0;font-size:15px;color:var(--ink-dim)}
+.err code{font-size:12px}
+
+details{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin-bottom:10px}
+details summary{cursor:pointer;font-weight:600;font-size:16px;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"+";font-family:var(--font-mono);color:var(--copper);margin-right:10px;display:inline-block;width:12px}
+details[open] summary::before{content:"–"}
+details p{margin:12px 0 0;color:var(--ink-dim)}
+
+.rv{opacity:0;transform:translateY(16px);transition:opacity .7s cubic-bezier(.2,.7,.3,1),transform .7s cubic-bezier(.2,.7,.3,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.dabba{opacity:1;transform:none}}
+
+footer{margin:70px 0 0;padding:34px 0 60px;border-top:1px solid var(--line);color:var(--ink-dim);font-size:14px}
+.foot-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+@media(max-width:760px){.foot-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+
+<section class="hero"><div class="wrap"><div class="hero-grid">
+  <div>
+    <div class="kicker">कक्षा 12 · Computer Science (083) · Unit 1 · अध्याय 4</div>
+    <h1>बंद तिजोरी<br><em>भोला के सील-बंद डिब्बे</em></h1>
+    <p class="sub">भोला ने हिसाब कागज़ पर लिखा — किसी ने भी पढ़ लिया, किसी ने बदल भी दिया। फिर उसने हर रिकॉर्ड एक सील-बंद डिब्बे में रखा। पढ़ने के लिए चाबी चाहिए — और वह चाबी है <b>pickle</b>।</p>
+  </div>
+  <div>
+    <div class="win"><div class="win-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="name">tijori.py</span></div>
+      <pre><code><span class="c-kw">import</span> pickle
+
+f = <span class="c-fn">open</span>(<span class="c-str">"tijori.dat"</span>, <span class="c-str">"wb"</span>)      <span class="c-com"># likhne ke liye</span>
+pickle.<span class="c-fn">dump</span>([<span class="c-num">101</span>, <span class="c-str">"Amit"</span>, <span class="c-num">45000</span>], f)
+f.<span class="c-fn">close</span>()
+
+f = <span class="c-fn">open</span>(<span class="c-str">"tijori.dat"</span>, <span class="c-str">"rb"</span>)      <span class="c-com"># padhne ke liye</span>
+<span class="c-fn">print</span>(pickle.<span class="c-fn">load</span>(f))
+f.<span class="c-fn">close</span>()
+<span id="typed" data-text=""></span><span class="cursor"></span></code></pre></div>
+  </div>
+</div></div></section>
+<nav class="toc"><div class="toc-in"><a href="#story">कहानी</a><a href="#pickle">pickle</a><a href="#loop">loop</a><a href="#modes">modes</a><a href="#update">update</a><a href="#objects">objects</a><a href="#err">गलतियाँ</a><a href="#exam">बोर्ड</a><a href="#sheet">चीट शीट</a></div></nav><section class="scene" id="story"><div class="scene-head rv"><span class="scene-num">दृश्य 1</span><h2>कागज़ पर लिखा हिसाब</h2></div><p class="story rv">“जो कागज़ पर है, वह सबका है।”</p><p class="lead rv">भोला की दुकान पर हिसाब कागज़ पर लिखा जाता था। एक दिन किसी ने 45000 को 4500 कर दिया — और भोला को पता भी नहीं चला।</p><div class="rv">
+<div class="cols">
+  <div><div class="win"><div class="win-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="name">khata.txt</span></div><pre><code><span class="c-com"># text file me likha</span>
+Amit,45000
+Riya,52000</code></pre></div>
+    <div class="warn" style="margin-top:16px"><b>दिक्कत:</b> कागज़ पर लिखा हिसाब हर कोई पढ़ सकता है, और कोई भी उसे बदल सकता है। और सबसे बड़ी बात — <b>प्रकार खो जाता है</b>: <code>45000</code> अब केवल अक्षरों की कड़ी है, संख्या नहीं।</div>
+  </div>
+  <div>
+    <p><b>कागज़ की तीन कमज़ोरियाँ:</b></p>
+    <ul class="tick">
+      <li><b>पढ़ा जा सकता है:</b> Notepad में खोलकर कोई भी देख लेगा।</li>
+      <li><b>बदला जा सकता है:</b> एक अक्षर बदला और हिसाब गलत।</li>
+      <li><b>प्रकार नहीं बचता:</b> list, dictionary या tuple को कागज़ पर उसी रूप में नहीं रखा जा सकता।</li>
+    </ul>
+    <div class="insight"><b>कहानी का मोड़:</b> भोला ने एक लोहार से कहा — “ऐसे डिब्बे बनाओ जो सील बंद हों। जो सामान अंदर रखा जाए, वह जैसा था वैसा ही लौटे।”</div>
+  </div>
+</div></div></section><section class="scene" id="pickle"><div class="scene-head rv"><span class="scene-num">दृश्य 2</span><h2>सील बंद डिब्बा — dump और load</h2></div><p class="story rv">“डिब्बा सील है — चाबी वही जो सील करते समय थी।”</p><p class="lead rv">भोला ने हर रिकॉर्ड एक डिब्बे में बंद कर दिया। डिब्बे के बाहर कुछ नहीं लिखा — केवल एक सील। अब पढ़ने के लिए वही चाबी चाहिए।</p><div class="rv">
+<div class="cols">
+  <div><div class="win"><div class="win-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="name">seal.py</span></div><pre><code><span class="c-kw">import</span> pickle
+
+rec = [<span class="c-num">101</span>, <span class="c-str">"Amit"</span>, <span class="c-num">45000</span>]
+
+<span class="c-com"># 1. sील बंद करके रखो</span>
+f = <span class="c-fn">open</span>(<span class="c-str">"tijori.dat"</span>, <span class="c-str">"wb"</span>)
+pickle.<span class="c-fn">dump</span>(rec, f)
+f.<span class="c-fn">close</span>()
+
+<span class="c-com"># 2. sील kholo</span>
+f = <span class="c-fn">open</span>(<span class="c-str">"tijori.dat"</span>, <span class="c-str">"rb"</span>)
+x = pickle.<span class="c-fn">load</span>(f)
+f.<span class="c-fn">close</span>()
+<span class="c-fn">print</span>(x, <span class="c-fn">type</span>(x))</code></pre></div>
+    <div class="term" style="margin-top:14px"><span class="ok">[101, 'Amit', 45000] &lt;class 'list'&gt;</span>
+<span class="dim"># list hi list wapas mili — type bacha raha</span></div>
+  </div>
+  <div>
+    <p><b>pickle के दो ही काम हैं:</b> <code>dump()</code> से वस्तु को सील-बंद करके फाइल में रखना, और <code>load()</code> से वापस खोलना।</p>
+    <table>
+      <thead><tr><th>काम</th><th>लिखिए</th><th>याद रखने की बात</th></tr></thead>
+      <tbody>
+        <tr><td>रखना (seal)</td><td><code>pickle.dump(obj, f)</code></td><td>पहले <b>वस्तु</b>, बाद में <b>फाइल</b></td></tr>
+        <tr><td>निकालना (unseal)</td><td><code>pickle.load(f)</code></td><td>केवल फाइल — वस्तु नहीं</td></tr>
+        <tr><td>mode</td><td><code>wb</code> / <code>rb</code></td><td><code>b</code> का मतलब binary</td></tr>
+      </tbody>
+    </table>
+    <div class="warn"><b>सबसे आम गलती:</b> <code>pickle.dump(f, rec)</code> लिखना — क्रम उलटा है और <code>TypeError</code> आएगा। पहले वस्तु, फिर फाइल।</div>
+  </div>
+</div></div><div class="rv">
+<div class="widget">
+  <h4>फाइल के अंदर क्या दिखता है</h4>
+  <div class="btns">
+    <button data-view data-out="Amit,45000&#10;Riya,52000" data-note="कागज़ वाली फाइल — Notepad me kholiye, sab kuch saaf padha ja sakta hai.">text file</button>
+    <button data-view data-out="       ](Amit45000e." data-note="pickle se likhi binary file — Notepad me kachra, par pickle.load() se poora object wapas.">binary (pickle)</button>
+  </div>
+  <div class="term" id="fileview">कोई बटन दबाइए…</div>
+  <p class="note-line" id="fileview-note"></p>
+</div></div></section><section class="scene" id="loop"><div class="scene-head rv"><span class="scene-num">दृश्य 3</span><h2>एक-एक डिब्बा — loop और EOFError</h2></div><p class="story rv">“डिब्बे एक के बाद एक — हाथ खाली मिले तो बंद कर दो।”</p><p class="lead rv">भोला ने तिजोरी खोली। हाथ डाला — एक डिब्बा। फिर दूसरा, तीसरा। चौथी बार हाथ खाली लौटा — यही EOFError है।</p><div class="rv">
+<div class="cols">
+  <div><div class="win"><div class="win-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="name">loop.py</span></div><pre><code><span class="c-kw">import</span> pickle
+
+f = <span class="c-fn">open</span>(<span class="c-str">"tijori.dat"</span>, <span class="c-str">"rb"</span>)
+
+<span class="c-kw">while</span> <span class="c-kw">True</span>:
+    <span class="c-kw">try</span>:
+        rec = pickle.<span class="c-fn">load</span>(f)
+        <span class="c-fn">print</span>(rec)
+    <span class="c-kw">except</span> <span class="c-fn">EOFError</span>:
+        <span class="c-kw">break</span>
+
+f.<span class="c-fn">close</span>()</code></pre></div></div>
+  <div>
+    <p>तिजोरी में एक नहीं, कई डिब्बे हैं — एक के बाद एक। इसीलिए पढ़ते समय भी एक-एक करके <code>load()</code> करना पड़ता है।</p>
+    <ul class="tick">
+      <li><b>क्रम:</b> हर <code>load()</code> अगला डिब्बा खोलता है — वहीं से जहाँ पिछला छूटा था।</li>
+      <li><b>अंत:</b> डिब्बे खत्म होने पर <code>load()</code> <code>EOFError</code> देता है — यही संकेत है कि “अब कुछ नहीं बचा”।</li>
+      <li><b>इसीलिए:</b> <code>while True</code> के साथ <code>except EOFError: break</code> लिखा जाता है।</li>
+    </ul>
+    <div class="insight"><b>बोर्ड में:</b> यही ढाँचा हर 5 अंक वाले प्रश्न में चाहिए — <code>while True</code> + <code>try</code> + <code>pickle.load</code> + <code>except EOFError</code> + <code>break</code>।</div>
+  </div>
+</div></div><div class="rv">
+<div class="widget">
+  <h4>तिजोरी खोलिए — एक-एक डिब्बा</h4>
+  <div class="btns"><button id="load-run">load शुरू कीजिए</button></div>
+  <div class="boxes" id="dabbe"></div>
+  <div class="term" id="load-out">&gt;&gt;&gt; इंतज़ार…</div>
+</div></div></section><section class="scene" id="modes"><div class="scene-head rv"><span class="scene-num">दृश्य 4</span><h2>तीन दरवाज़े — rb, wb, ab</h2></div><p class="story rv">“एक दरवाज़ा खोलते ही तिजोरी खाली — सँभलकर।”</p><p class="lead rv">भोला ने एक बार गलती से तीसरा दरवाज़ा खोल दिया। अंदर के सारे डिब्बे गायब — क्योंकि वह दरवाज़ा “खाली करके नया भरने” वाला था।</p><div class="rv">
+<p>तिजोरी के तीन दरवाज़े हैं — और हर दरवाज़ा अंदर के सामान के साथ अलग बर्ताव करता है। यही बात बोर्ड में MCQ और output दोनों में पूछी जाती है।</p>
+<table>
+  <thead><tr><th>Mode</th><th>पुराना डेटा</th><th>क्या कर सकते हैं</th></tr></thead>
+  <tbody>
+    <tr><td><code>rb</code></td><td>बचा रहता है</td><td>केवल पढ़ना</td></tr>
+    <tr><td><code>rb+</code></td><td>बचा रहता है</td><td>पढ़ना + लिखना (जहाँ pointer है)</td></tr>
+    <tr><td><code>wb</code></td><td><b>मिट जाता है</b></td><td>नया लिखना (खाली तिजोरी)</td></tr>
+    <tr><td><code>wb+</code></td><td><b>मिट जाता है</b></td><td>लिखना + पढ़ना</td></tr>
+    <tr><td><code>ab</code></td><td>बचा रहता है</td><td>केवल अंत में जोड़ना</td></tr>
+    <tr><td><code>ab+</code></td><td>बचा रहता है</td><td>जोड़ना + पढ़ना</td></tr>
+  </tbody>
+</table>
+<div class="cols" style="margin-top:20px">
+  <div><div class="win"><div class="win-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="name">modes.py</span></div><pre><code>f = <span class="c-fn">open</span>(<span class="c-str">"tijori.dat"</span>, <span class="c-str">"ab"</span>)
+pickle.<span class="c-fn">dump</span>([<span class="c-num">104</span>, <span class="c-str">"Raj"</span>, <span class="c-num">39000</span>], f)
+f.<span class="c-fn">close</span>()
+<span class="c-com"># purane teen dabbe safe, chautha juda</span></code></pre></div></div>
+  <div>
+    <div class="warn"><b>खतरा:</b> <code>wb</code> से खोलते ही तिजोरी <b>खाली</b> हो जाती है — पुराने सारे डिब्बे मिट जाते हैं। इसीलिए नया रिकॉर्ड जोड़ने के लिए <code>ab</code> प्रयोग कीजिए, <code>wb</code> नहीं।</div>
+    <p><b>याद रखिए:</b> <code>w</code> = सब मिटाकर नया, <code>a</code> = पुराने के बाद जोड़ो, <code>r</code> = केवल पढ़ो। और <code>b</code> जोड़ने से binary बनता है।</p>
+  </div>
+</div></div><div class="rv">
+<div class="widget">
+  <h4>दरवाज़ा चुनिए</h4>
+  <div class="btns">
+    <button data-mode data-out="open(&quot;tijori.dat&quot;, &quot;rb&quot;)&#10;&#10;purane dabbe: SAFE&#10;kaam: sirf padhna&#10;likhne ki koshish -> io.UnsupportedOperation">rb</button>
+    <button data-mode data-out="open(&quot;tijori.dat&quot;, &quot;wb&quot;)&#10;&#10;purane dabbe: MIT GAYE&#10;kaam: naya likhna&#10;tijori ab khaali hai">wb</button>
+    <button data-mode data-out="open(&quot;tijori.dat&quot;, &quot;ab&quot;)&#10;&#10;purane dabbe: SAFE&#10;kaam: ant me jodna&#10;pointer hamesha end me">ab</button>
+  </div>
+  <div class="term" id="mode-out">कोई दरवाज़ा चुनिए…</div>
+</div></div></section><section class="scene" id="update"><div class="scene-head rv"><span class="scene-num">दृश्य 5</span><h2>बीच का डिब्बा — rb+ और seek</h2></div><p class="story rv">“सिर्फ़ एक डिब्बा बदलना है — पूरी तिजोरी क्यों हिलाएँ?”</p><p class="lead rv">रिया का वेतन बढ़ाना था। भोला ने पूरी तिजोरी खाली नहीं की — दूसरा डिब्बा निकाला, सील खोली, नया वेतन डाला, और वहीं दोबारा सील कर दी।</p><div class="rv">
+<div class="cols">
+  <div><div class="win"><div class="win-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="name">update.py</span></div><pre><code><span class="c-kw">import</span> pickle
+
+f = <span class="c-fn">open</span>(<span class="c-str">"tijori.dat"</span>, <span class="c-str">"rb+"</span>)
+
+<span class="c-kw">while</span> <span class="c-kw">True</span>:
+    pos = f.<span class="c-fn">tell</span>()            <span class="c-com"># dabbe ka pata</span>
+    <span class="c-kw">try</span>:
+        rec = pickle.<span class="c-fn">load</span>(f)
+    <span class="c-kw">except</span> <span class="c-fn">EOFError</span>:
+        <span class="c-kw">break</span>
+    <span class="c-kw">if</span> rec[<span class="c-num">0</span>] == <span class="c-num">102</span>:
+        rec[<span class="c-num">2</span>] = <span class="c-num">60000</span>       <span class="c-com"># naya vetan</span>
+        f.<span class="c-fn">seek</span>(pos)            <span class="c-com"># wahin wapas</span>
+        pickle.<span class="c-fn">dump</span>(rec, f)       <span class="c-com"># dobara seal</span>
+        <span class="c-kw">break</span>
+
+f.<span class="c-fn">close</span>()</code></pre></div></div>
+  <div>
+    <p>कभी पूरी तिजोरी दोबारा नहीं बनानी पड़ती — केवल <b>एक डिब्बा</b> बदलना होता है। इसके लिए <code>rb+</code> और <code>seek()</code> मिलकर काम करते हैं।</p>
+    <ul class="tick">
+      <li><b><code>tell()</code>:</b> बताता है कि अगला डिब्बा कहाँ से शुरू है — उसका पता <code>pos</code> में रख लीजिए।</li>
+      <li><b><code>seek(pos)</code>:</b> pointer को वापस उसी जगह ले जाता है।</li>
+      <li><b>फिर <code>dump()</code>:</b> उसी जगह नया डिब्बा सील हो जाता है।</li>
+    </ul>
+    <div class="insight"><b>ध्यान:</b> नया रिकॉर्ड पुराने से <b>बड़ा</b> हुआ तो आगे के डिब्बे खिसक सकते हैं — इसीलिए बोर्ड में संरचना वही रखने को कहा जाता है (केवल मान बदलिए)।</div>
+  </div>
+</div></div><div class="rv">
+<div class="widget">
+  <h4>बीच का डिब्बा बदलिए</h4>
+  <div class="btns">
+    <button data-seek data-out="pos = f.tell()      # dabba 2 ka pata&#10;rec = pickle.load(f)   # [102, &quot;Riya&quot;, 52000]&#10;rec[2] = 60000&#10;f.seek(pos)&#10;pickle.dump(rec, f)&#10;&#10;tijori: [101...] [102, &quot;Riya&quot;, 60000] [103...]">rb+ से बदलिए</button>
+    <button data-seek data-out="purane dabbe: [101] [102, 52000] [103]&#10;naya:        [101] [102, 60000] [103]&#10;&#10;baaki do dabbe waise hi — chhue nahi gaye">नतीजा देखिए</button>
+  </div>
+  <div class="term" id="seek-out">कोई बटन दबाइए…</div>
+</div></div></section><section class="scene" id="objects"><div class="scene-head rv"><span class="scene-num">दृश्य 6</span><h2>तिजोरी में क्या-क्या रखा जा सकता है</h2></div><p class="story rv">“डिब्बे में सामान नहीं, पूरा ढाँचा रखा जा सकता है।”</p><p class="lead rv">भोला ने एक डिब्बे में पूरी बहीखाता (dictionary) रख दी — और निकालने पर वह पूरी की पूरी, उसी क्रम में लौटी।</p><div class="rv">
+<div class="cols">
+  <div><div class="win"><div class="win-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="name">objects.py</span></div><pre><code><span class="c-kw">import</span> pickle
+
+d = {<span class="c-str">"101"</span>: [<span class="c-str">"Amit"</span>, <span class="c-num">45000</span>],
+     <span class="c-str">"102"</span>: [<span class="c-str">"Riya"</span>, <span class="c-num">52000</span>]}
+
+f = <span class="c-fn">open</span>(<span class="c-str">"data.dat"</span>, <span class="c-str">"wb"</span>)
+pickle.<span class="c-fn">dump</span>(d, f)        <span class="c-com"># poori dictionary</span>
+f.<span class="c-fn">close</span>()
+
+f = <span class="c-fn">open</span>(<span class="c-str">"data.dat"</span>, <span class="c-str">"rb"</span>)
+x = pickle.<span class="c-fn">load</span>(f)
+<span class="c-fn">print</span>(x[<span class="c-str">"102"</span>])       <span class="c-com"># ['Riya', 52000]</span>
+f.<span class="c-fn">close</span>()</code></pre></div></div>
+  <div>
+    <p>यही pickle की असली ताकत है — कागज़ पर आप केवल अक्षर लिख सकते हैं, पर डिब्बे में <b>कोई भी Python वस्तु</b> रखी जा सकती है: list, tuple, dictionary, nested list, यहाँ तक कि class का object।</p>
+    <table>
+      <thead><tr><th>वस्तु</th><th>dump/load</th></tr></thead>
+      <tbody>
+        <tr><td>list</td><td>जैसी थी वैसी</td></tr>
+        <tr><td>tuple</td><td>जैसा था वैसा</td></tr>
+        <tr><td>dict</td><td>जैसा था वैसा</td></tr>
+        <tr><td>nested (list के अंदर dict)</td><td>पूरा ढाँचा सुरक्षित</td></tr>
+      </tbody>
+    </table>
+    <div class="insight"><b>इसीलिए:</b> text file में सब कुछ <b>अक्षर</b> बन जाता है, पर binary file में <b>प्रकार</b> बना रहता है — <code>type(x)</code> चलाकर देख लीजिए।</div>
+  </div>
+</div></div></section><section class="scene" id="err"><div class="scene-head rv"><span class="scene-num">दृश्य 7</span><h2>छह गलतियाँ जो अंक ले जाती हैं</h2></div><p class="story rv">“डिब्बा सील था, पर चाबी गलत।”</p><p class="lead rv">इस अध्याय से हर वर्ष 6 अंक आते हैं — और आधे अंक इन्हीं छह गलतियों से कटते हैं।</p><div class="rv">
+<div class="errs">
+  <div class="err"><span class="tag">गलती 1</span><h5>dump के arguments उलटे</h5>
+    <p><code>pickle.dump(f, rec)</code> — पहले <b>वस्तु</b>, फिर <b>फाइल</b>। उलटा लिखने पर <code>TypeError</code>।</p></div>
+  <div class="err"><span class="tag">गलती 2</span><h5>mode में b भूल जाना</h5>
+    <p><code>open("d.dat", "w")</code> से dump करने पर त्रुटि। binary के लिए <code>wb</code>, <code>rb</code>, <code>ab</code>।</p></div>
+  <div class="err"><span class="tag">गलती 3</span><h5>EOFError न पकड़ना</h5>
+    <p>loop में <code>except EOFError: break</code> न लिखा तो प्रोग्राम आखिरी डिब्बे पर क्रैश हो जाएगा।</p></div>
+  <div class="err"><span class="tag">गलती 4</span><h5>wb से पुराना डेटा मिटाना</h5>
+    <p>नया रिकॉर्ड जोड़ने के लिए <code>ab</code> चाहिए; <code>wb</code> पूरी फाइल खाली कर देता है।</p></div>
+  <div class="err"><span class="tag">गलती 5</span><h5>read() से पढ़ने की कोशिश</h5>
+    <p>binary फाइल में <code>f.read()</code> bytes देता है, वस्तु नहीं। वस्तु के लिए <code>pickle.load()</code>।</p></div>
+  <div class="err"><span class="tag">गलती 6</span><h5>फाइल बंद न करना</h5>
+    <p><code>f.close()</code> या <code>with</code> न लिखा तो लिखा हुआ डेटा अधूरा रह सकता है।</p></div>
+</div></div></section><section class="scene" id="exam"><div class="scene-head rv"><span class="scene-num">दृश्य 8</span><h2>बोर्ड में क्या आता है</h2></div><p class="story rv">“कहानी छोटी, अंक पक्के।”</p><p class="lead rv">binary file Unit 1 का सबसे भरोसेमंद 6 अंक है — क्योंकि यहाँ ढाँचा हर वर्ष एक ही रहता है।</p><div class="rv">
+<div class="cols">
+  <div>
+    <table>
+      <thead><tr><th>वर्ष</th><th>प्रश्न</th><th>अंक</th></tr></thead>
+      <tbody>
+        <tr><td>2024</td><td>2</td><td>6</td></tr>
+        <tr><td>2025</td><td>2</td><td>6</td></tr>
+        <tr><td>2026</td><td>2</td><td>6</td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:14px;color:var(--ink-dim);margin-top:8px">CBSE 083 के मुख्य प्रश्नपत्रों का अध्याय-वार विश्लेषण — हर वर्ष एक 1 अंक और एक 5 अंक वाला प्रश्न।</p>
+  </div>
+  <div>
+    <ul class="tick">
+      <li><b>1 अंक:</b> mode चुनना, dump/load पहचानना, Assertion-Reason।</li>
+      <li><b>3 अंक:</b> दी गई शर्त पर फंक्शन — जैसे “25,000 से कम वेतन वाले दिखाइए”।</li>
+      <li><b>5 अंक:</b> तीन-चार फंक्शन — Create, Search, Update, Delete।</li>
+      <li><b>हर उत्तर में:</b> <code>while True</code> + <code>try</code> + <code>except EOFError</code> वाला ढाँचा।</li>
+    </ul>
+    <div class="insight"><b>उत्तर का ढाँचा:</b> import → open (सही mode) → loop → शर्त → close। यही पाँच चरण हर बड़े प्रश्न में दोहराइए।</div>
+  </div>
+</div></div></section><section class="scene" id="sheet"><div class="scene-head rv"><span class="scene-num">दृश्य 9</span><h2>चीट शीट और आखिरी जाँच</h2></div><p class="story rv">“तिजोरी बंद, चाबी जेब में।”</p><p class="lead rv">पूरा अध्याय एक तालिका में — परीक्षा से एक रात पहले बस यही देख लीजिए।</p><div class="rv">
+<table>
+  <thead><tr><th>चाहिए</th><th>लिखिए</th></tr></thead>
+  <tbody>
+    <tr><td>सील बंद करना</td><td><code>pickle.dump(obj, f)</code></td></tr>
+    <tr><td>सील खोलना</td><td><code>pickle.load(f)</code></td></tr>
+    <tr><td>नया लिखना</td><td><code>open("d.dat", "wb")</code></td></tr>
+    <tr><td>पढ़ना</td><td><code>open("d.dat", "rb")</code></td></tr>
+    <tr><td>अंत में जोड़ना</td><td><code>open("d.dat", "ab")</code></td></tr>
+    <tr><td>जगह पर बदलना</td><td><code>rb+</code> + <code>tell()</code> + <code>seek()</code></td></tr>
+    <tr><td>अंत पहचानना</td><td><code>except EOFError: break</code></td></tr>
+    <tr><td>सुरक्षित बंद करना</td><td><code>with open(...) as f:</code></td></tr>
+  </tbody>
+</table>
+<h3 style="margin:34px 0 14px;font-size:23px">पाँच छोटे प्रश्न — खुद जाँचिए</h3>
+<details><summary>1. text file और binary file में मुख्य अंतर?</summary><p>text file में डेटा अक्षरों में रहता है (पढ़ा जा सकता है), binary file में bytes में — और वहाँ वस्तु का <b>प्रकार</b> भी बचा रहता है।</p></details>
+<details><summary>2. <code>dump()</code> में पहले क्या लिखते हैं?</summary><p>पहले वस्तु, फिर फाइल — <code>pickle.dump(rec, f)</code>।</p></details>
+<details><summary>3. loop में EOFError क्यों पकड़ते हैं?</summary><p>क्योंकि आखिरी डिब्बे के बाद <code>load()</code> EOFError देता है; उसे पकड़कर <code>break</code> करने से प्रोग्राम साफ़ रुकता है।</p></details>
+<details><summary>4. <code>wb</code> और <code>ab</code> में अंतर?</summary><p><code>wb</code> पुराना डेटा मिटाकर नया लिखता है; <code>ab</code> पुराने के बाद जोड़ता है।</p></details>
+<details><summary>5. रिकॉर्ड बदलने के लिए कौन-सा mode?</summary><p><code>rb+</code> — साथ में <code>tell()</code> से पता लेकर <code>seek()</code> से वहीं लौटना पड़ता है।</p></details></div></section>
+<footer><div class="wrap"><div class="foot-grid">
+  <div><b>स्रोत:</b> CBSE Computer Science (083) कक्षा 12 का पाठ्यक्रम — Unit 1 में binary files और <code>pickle</code> module (dump, load) शामिल हैं। बोर्ड के आँकड़े CBSE के 2024, 2025 और 2026 मुख्य प्रश्नपत्रों के अध्याय-वार विश्लेषण से।</div>
+  <div><b>कैसे पढ़ें:</b> पहले कहानी, फिर कोड, फिर “चलाकर देखिए” वाले बॉक्स। अंत में चीट शीट और पाँच प्रश्न। एक ही नियम — सील बंद करने और खोलने की चाबी एक ही है।</div>
+</div></div></footer>
+<script>
+
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var bar = document.getElementById('bar');
+  function prog(){
+    var h = document.documentElement;
+    var p = h.scrollTop / (h.scrollHeight - h.clientHeight || 1);
+    bar.style.width = (p*100).toFixed(1) + '%';
+  }
+  document.addEventListener('scroll', prog, {passive:true}); prog();
+
+  var rv = document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window && !reduce){
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+    }, {threshold:.12, rootMargin:'0px 0px -40px 0px'});
+    rv.forEach(function(el){ io.observe(el); });
+  } else { rv.forEach(function(el){ el.classList.add('in'); }); }
+
+  var tw = document.getElementById('typed');
+  if(tw){
+    var txt = tw.getAttribute('data-text');
+    if(reduce){ tw.textContent = txt; }
+    else{ var i=0; (function s(){ if(i<=txt.length){ tw.textContent = txt.slice(0,i); i++; setTimeout(s,16);} })(); }
+  }
+
+  /* seal / unseal */
+  var fv = document.getElementById('fileview');
+  var fn = document.getElementById('fileview-note');
+  document.querySelectorAll('[data-view]').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('[data-view]').forEach(function(x){x.classList.remove('on');});
+      b.classList.add('on');
+      fv.textContent = b.getAttribute('data-out');
+      fn.textContent = b.getAttribute('data-note');
+    });
+  });
+
+  /* load loop */
+  var wrap = document.getElementById('dabbe');
+  var out2 = document.getElementById('load-out');
+  var runBtn = document.getElementById('load-run');
+  if(runBtn){
+    runBtn.addEventListener('click', function(){
+      wrap.innerHTML = ''; out2.textContent = '';
+      var recs = [
+        ['101', 'Amit', '45000'],
+        ['102', 'Riya', '52000'],
+        ['103', 'Neha', '61000']
+      ];
+      recs.forEach(function(r, k){
+        var d = document.createElement('div');
+        d.className = 'dabba';
+        d.innerHTML = '<b>DABBA ' + (k+1) + '</b><span>[' + r[0] + ',<br>' + r[1] + ',<br>' + r[2] + ']</span>';
+        wrap.appendChild(d);
+        setTimeout(function(){ d.classList.add('in'); }, reduce ? 0 : k*320);
+      });
+      setTimeout(function(){
+        out2.innerHTML = '<span class="p">&gt;&gt;&gt; pickle.load(f)</span>\n<span class="ok">[101, &quot;Amit&quot;, 45000]</span>\n<span class="ok">[102, &quot;Riya&quot;, 52000]</span>\n<span class="ok">[103, &quot;Neha&quot;, 61000]</span>\n<span class="bad">EOFError</span>  <span class="dim">&lt;- dabbe khatam, yahin loop rukta hai</span>';
+      }, reduce ? 0 : 320*3 + 300);
+    });
+  }
+
+  /* modes */
+  var mo = document.getElementById('mode-out');
+  document.querySelectorAll('[data-mode]').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('[data-mode]').forEach(function(x){x.classList.remove('on');});
+      b.classList.add('on');
+      mo.textContent = b.getAttribute('data-out');
+    });
+  });
+
+  /* seek / rb+ */
+  var so = document.getElementById('seek-out');
+  document.querySelectorAll('[data-seek]').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('[data-seek]').forEach(function(x){x.classList.remove('on');});
+      b.classList.add('on');
+      so.textContent = b.getAttribute('data-out');
+    });
+  });
+})();
+
+</script>
+</body>
+</html>

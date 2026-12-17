@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Python–SQL Interface — Chapter 12 Notes (Class 12 CS 083)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&family=Azeret+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0f1a1f; --bg2:#12222a; --surface:#16242c; --surface-2:#1c2e37;
+  --ink:#eef2ee; --ink-dim:#9db0b8; --line:rgba(238,242,238,.13);
+  --amber:#e0a34a; --amber-soft:rgba(224,163,74,.14);
+  --mint:#6ec1a8; --mint-soft:rgba(110,193,168,.13);
+  --rose:#e08a8a; --rose-soft:rgba(224,138,138,.13);
+  --code-bg:#0a1216; --code-ink:#e8eeea; --code-dim:#7d9199;
+  --shadow:0 1px 2px rgba(0,0,0,.5),0 18px 40px -22px rgba(0,0,0,.9);
+  --radius:12px;
+  --font-display:'Fraunces','Noto Serif Devanagari',Georgia,serif;
+  --font-body:'IBM Plex Sans','Noto Sans Devanagari',system-ui,sans-serif;
+  --font-mono:'Azeret Mono','Noto Sans Devanagari',ui-monospace,monospace;
+}
+@media (prefers-color-scheme:light){
+  :root{
+    --bg:#f4f2ec; --bg2:#fffdf8; --surface:#fffdf8; --surface-2:#eae6db;
+    --ink:#1b2a30; --ink-dim:#5d6f76; --line:rgba(27,42,48,.14);
+    --amber:#a26a12; --amber-soft:#f8eed8;
+    --mint:#2c7a66; --mint-soft:#dfeee9;
+    --rose:#a85050; --rose-soft:#f6e2e2;
+    --code-bg:#13212a; --code-ink:#e8eeea; --code-dim:#8b9ba2;
+    --shadow:0 1px 2px rgba(27,42,48,.06),0 12px 30px -16px rgba(27,42,48,.25);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:var(--font-body);font-size:17px;line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(900px 420px at 80% -10%,var(--amber-soft),transparent 70%),
+                   radial-gradient(700px 380px at 5% 5%,var(--mint-soft),transparent 70%),
+                   linear-gradient(180deg,var(--bg),var(--bg2));
+  background-attachment:fixed;
+}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+h1,h2,h3,h4{font-family:var(--font-display);font-weight:400;line-height:1.1;letter-spacing:-.01em;margin:0}
+p{margin:0 0 14px}
+a{color:var(--amber);text-underline-offset:3px}
+code{font-family:var(--font-mono);font-size:.82em;background:var(--surface-2);padding:2px 6px;border-radius:4px;border:1px solid var(--line)}
+
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--amber),var(--mint));z-index:60}
+
+.hero{padding:78px 0 56px}
+.kicker{font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);margin-bottom:18px}
+.hero h1{font-size:clamp(40px,6.4vw,68px)}
+.hero h1 em{font-style:italic;color:var(--amber)}
+.hero .sub{font-size:clamp(17px,2.2vw,21px);color:var(--ink-dim);max-width:620px;margin-top:16px}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+@media(max-width:880px){.hero-grid{grid-template-columns:1fr;gap:30px}}
+
+.win{background:var(--code-bg);border-radius:10px;box-shadow:var(--shadow);overflow:hidden;border:1px solid rgba(255,255,255,.06)}
+.win-bar{display:flex;align-items:center;gap:8px;padding:9px 14px;border-bottom:1px solid rgba(255,255,255,.07)}
+.win-bar .dot{width:7px;height:7px;border-radius:50%;background:var(--code-dim);opacity:.45}
+.win-bar .name{font-family:var(--font-mono);font-size:10.5px;color:var(--code-dim);margin-left:6px;letter-spacing:.05em}
+.win pre{margin:0;padding:18px;overflow-x:auto}
+.win code,.win pre{font-family:var(--font-mono);font-size:11.8px;line-height:2;color:var(--code-ink);background:none;border:0;padding:0}
+.c-kw{color:#e9b46a}.c-fn{color:#8fc7a8}.c-str{color:#e6cf8a}.c-num{color:#e0a08f}.c-com{color:#7d9199;font-style:italic}
+.cursor{display:inline-block;width:8px;height:15px;background:var(--amber);vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+.toc{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.toc-in{display:flex;gap:5px;overflow-x:auto;padding:10px 24px;max-width:1040px;margin:0 auto;scrollbar-width:none}
+.toc-in::-webkit-scrollbar{display:none}
+.toc a{flex:0 0 auto;font-family:var(--font-mono);font-size:10px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-dim);text-decoration:none;padding:6px 10px;border-radius:6px;border:1px solid transparent;white-space:nowrap}
+.toc a:hover{color:var(--ink);border-color:var(--line);background:var(--surface)}
+
+.scene{padding:58px 0 10px;border-top:1px solid var(--line);margin-top:46px}
+.scene:first-of-type{border-top:0;margin-top:0}
+.scene-head{display:flex;align-items:baseline;gap:16px;margin-bottom:10px}
+.scene-num{font-family:var(--font-mono);font-size:10px;letter-spacing:.14em;color:var(--amber);text-transform:uppercase;flex:0 0 auto;padding-top:8px}
+.scene h2{font-size:clamp(28px,4vw,42px)}
+.story{font-family:var(--font-display);font-style:italic;font-size:clamp(19px,2.5vw,24px);color:var(--ink-dim);max-width:700px;margin:8px 0 24px;line-height:1.4}
+.lead{font-size:18px;max-width:720px}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;box-shadow:var(--shadow)}
+.card.soft{background:var(--surface-2);box-shadow:none}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+@media(max-width:840px){.cols{grid-template-columns:1fr}}
+.insight{border-left:3px solid var(--mint);background:var(--mint-soft);padding:14px 18px;border-radius:0 10px 10px 0;margin:20px 0}
+.insight b{color:var(--mint)}
+.warn{border-left:3px solid var(--rose);background:var(--rose-soft);padding:14px 18px;border-radius:0 10px 10px 0;margin:20px 0}
+.warn b{color:var(--rose)}
+
+ul.tick{list-style:none;padding:0;margin:0 0 6px}
+ul.tick li{position:relative;padding-left:24px;margin-bottom:10px}
+ul.tick li::before{content:"";position:absolute;left:4px;top:10px;width:8px;height:8px;border-radius:50%;background:var(--amber)}
+
+table{width:100%;border-collapse:collapse;font-size:15.5px;margin:8px 0 4px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--font-mono);font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-dim);font-weight:400}
+tbody tr:last-child td{border-bottom:0}
+td code{font-size:11.5px}
+
+.widget{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;box-shadow:var(--shadow);margin:22px 0}
+.widget h4{font-family:var(--font-mono);font-size:10px;letter-spacing:.11em;text-transform:uppercase;color:var(--ink-dim);margin-bottom:14px;font-weight:400}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+button{font-family:var(--font-mono);font-size:12px;padding:9px 13px;border-radius:6px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);cursor:pointer;transition:.18s}
+button:hover{border-color:var(--amber);color:var(--amber)}
+button.on{background:var(--amber);color:#12100c;border-color:var(--amber)}
+.term{background:var(--code-bg);border-radius:8px;padding:14px 16px;font-family:var(--font-mono);font-size:12px;line-height:1.9;color:var(--code-ink);min-height:92px;white-space:pre-wrap;overflow-x:auto}
+.term .p{color:#e9b46a}
+.term .ok{color:#8fc7a8}
+.term .bad{color:#ef9aa2}
+.term .dim{color:#7d9199}
+.note-line{font-size:14.5px;color:var(--ink-dim);margin-top:12px;min-height:42px}
+
+.dt{width:100%;border-collapse:collapse;font-family:var(--font-mono);font-size:12.5px;background:var(--surface);border:1px solid var(--line)}
+.dt th{background:var(--surface-2);color:var(--ink);font-family:var(--font-mono);text-transform:none;letter-spacing:0;font-size:11.5px;padding:8px 10px;border:1px solid var(--line)}
+.dt td{padding:7px 10px;border:1px solid var(--line);transition:.3s}
+.dt tr.seen td{opacity:.35;text-decoration:line-through}
+.dt tr.now td{background:var(--mint-soft);box-shadow:inset 0 0 0 1px var(--mint)}
+
+.errs{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:840px){.errs{grid-template-columns:1fr}}
+.err{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.err .tag{font-family:var(--font-mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--rose);display:block;margin-bottom:6px}
+.err h5{font-family:var(--font-display);font-size:19px;margin:0 0 8px}
+.err p{margin:0;font-size:15px;color:var(--ink-dim)}
+.err code{font-size:11.5px}
+
+details{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 18px;margin-bottom:10px}
+details summary{cursor:pointer;font-weight:600;font-size:16px;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"+";font-family:var(--font-mono);color:var(--amber);margin-right:10px;display:inline-block;width:12px}
+details[open] summary::before{content:"–"}
+details p{margin:12px 0 0;color:var(--ink-dim)}
+
+.rv{opacity:0;transform:translateY(14px);transition:opacity .65s cubic-bezier(.2,.7,.3,1),transform .65s cubic-bezier(.2,.7,.3,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+
+footer{margin:70px 0 0;padding:34px 0 60px;border-top:1px solid var(--line);color:var(--ink-dim);font-size:14px}
+.foot-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+@media(max-width:760px){.foot-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+
+<section class="hero"><div class="wrap"><div class="hero-grid">
+  <div>
+    <div class="kicker">Class 12 · Computer Science (083) · Unit 3 · Chapter 12</div>
+    <h1>The bridge<br><em>Python and SQL, two banks</em></h1>
+    <p class="sub">On one bank sits Python — it can think and calculate. On the other sits MySQL — it remembers everything but decides nothing. They need a bridge, and that bridge is <b>mysql.connector</b>.</p>
+  </div>
+  <div>
+    <div class="win"><div class="win-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="name">bridge.py</span></div>
+      <pre><code><span class="c-kw">import</span> mysql.connector <span class="c-kw">as</span> mc
+
+con = mc.<span class="c-fn">connect</span>(host=<span class="c-str">"localhost"</span>,
+                 user=<span class="c-str">"root"</span>,
+                 password=<span class="c-str">"tiger"</span>,
+                 database=<span class="c-str">"shop"</span>)
+cur = con.<span class="c-fn">cursor</span>()
+cur.<span class="c-fn">execute</span>(<span class="c-str">"SELECT * FROM sale"</span>)
+<span class="c-fn">print</span>(cur.<span class="c-fn">fetchall</span>())
+con.<span class="c-fn">close</span>()
+<span id="typed" data-text=""></span><span class="cursor"></span></code></pre></div>
+  </div>
+</div></div></section>
+<nav class="toc"><div class="toc-in"><a href="#story">Story</a><a href="#connect">connect</a><a href="#cursor">cursor</a><a href="#exec">execute</a><a href="#fetch">fetch</a><a href="#commit">commit</a><a href="#safe">Safety</a><a href="#err">Mistakes</a><a href="#exam">Board</a><a href="#sheet">Cheat sheet</a></div></nav><section class="scene" id="story"><div class="scene-head rv"><span class="scene-num">Scene 1</span><h2>Two banks, no bridge</h2></div><p class="story rv">“One thinks, one remembers — how do they meet?”</p><p class="lead rv">Python could calculate, but the register was not with it. MySQL had the register, but could decide nothing on its own.</p><div class="rv">
+<div class="cols">
+  <div class="card">
+    <h4 style="font-family:var(--font-mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-dim);margin-bottom:12px">Two banks</h4>
+    <div style="font-family:var(--font-mono);font-size:12.5px;line-height:2.1">
+      Python — thinks and calculates<br>
+      MySQL — remembers and answers<br>
+      between them — nothing
+    </div>
+  </div>
+  <div>
+    <p><b>The problem:</b> Python knows what to do but has no data. MySQL has the data but cannot think. Kept apart, nothing gets done.</p>
+    <ul class="tick">
+      <li><b>The bridge:</b> the <code>mysql.connector</code> module joins them.</li>
+      <li><b>Four gates on the bridge:</b> host, user, password, database.</li>
+      <li><b>The boat:</b> the cursor — it carries the message and brings the reply.</li>
+    </ul>
+    <div class="insight"><b>The turn in the story:</b> Bela said — “Python must reach the register, but without making a mess.” So the bridge was built.</div>
+  </div>
+</div></div></section><section class="scene" id="connect"><div class="scene-head rv"><span class="scene-num">Scene 2</span><h2>The bridge and four keys — connect()</h2></div><p class="story rv">“Four keys, or the door stays shut.”</p><p class="lead rv">The bridge had four locks. Bela gave all four keys — where, who, which password, which register.</p><div class="rv">
+<p><b>connect()</b> is that bridge — and it needs four keys. A wrong key and the bridge will not open.</p>
+<div class="widget">
+  <h4>Try opening the bridge</h4>
+  <div class="btns">
+    <button data-conn data-out="con = mc.connect(host=&quot;localhost&quot;,&#10;                 user=&quot;root&quot;,&#10;                 password=&quot;tiger&quot;,&#10;                 database=&quot;shop&quot;)&#10;&#10;<span class='ok'>Connected!</span>" data-note="All four keys right — a connection object is returned.">correct keys</button>
+    <button data-conn data-out="con = mc.connect(host=&quot;localhost&quot;,&#10;                 user=&quot;root&quot;,&#10;                 password=&quot;wrong&quot;,&#10;                 database=&quot;shop&quot;)&#10;&#10;<span class='bad'>mysql.connector.Error: Access denied</span>" data-note="Wrong password — MySQL did not open the door.">wrong password</button>
+    <button data-conn data-out="con = mc.connect(host=&quot;localhost&quot;,&#10;                 user=&quot;root&quot;,&#10;                 password=&quot;tiger&quot;,&#10;                 database=&quot;shop2&quot;)&#10;&#10;<span class='bad'>Unknown database 'shop2'</span>" data-note="Wrong database name — no such database exists.">wrong database</button>
+  </div>
+  <div class="term" id="conn-out">choose an option…</div>
+  <p class="note-line" id="conn-note"></p>
+</div>
+<div class="cols">
+  <div><div class="win"><div class="win-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="name">connect.py</span></div><pre><code><span class="c-kw">import</span> mysql.connector <span class="c-kw">as</span> mc
+
+con = mc.<span class="c-fn">connect</span>(
+    host=<span class="c-str">"localhost"</span>,      <span class="c-com"># where the server is</span>
+    user=<span class="c-str">"root"</span>,           <span class="c-com"># who is joining</span>
+    password=<span class="c-str">"tiger"</span>,      <span class="c-com"># the key</span>
+    database=<span class="c-str">"shop"</span>        <span class="c-com"># which register</span>
+)</code></pre></div></div>
+  <div>
+    <table>
+      <thead><tr><th>Key</th><th>Meaning</th></tr></thead>
+      <tbody>
+        <tr><td><code>host</code></td><td>where the server is (on your own machine = localhost)</td></tr>
+        <tr><td><code>user</code></td><td>who is connecting</td></tr>
+        <tr><td><code>password</code></td><td>that user's password</td></tr>
+        <tr><td><code>database</code></td><td>which database to open</td></tr>
+      </tbody>
+    </table>
+    <div class="warn"><b>In the board paper:</b> copy the <b>user, password, host and database names exactly</b> as given in the question — never invent your own. That is what loses the most marks.</div>
+  </div>
+</div></div></section><section class="scene" id="cursor"><div class="scene-head rv"><span class="scene-num">Scene 3</span><h2>The boat is ready — cursor()</h2></div><p class="story rv">“A bridge is there, but you still need a boat.”</p><p class="lead rv">Nobody walks the bridge by themselves. Bela kept a boat — it carried the message across and brought the answer back.</p><div class="rv">
+<p>The bridge is open — but there is no boat yet. <b>cursor()</b> is that boat: it carries the message and brings the reply.</p>
+<div class="cols">
+  <div><div class="win"><div class="win-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="name">cursor.py</span></div><pre><code><span class="c-kw">import</span> mysql.connector <span class="c-kw">as</span> mc
+
+con = mc.<span class="c-fn">connect</span>(host=<span class="c-str">"localhost"</span>,
+                 user=<span class="c-str">"root"</span>,
+                 password=<span class="c-str">"tiger"</span>,
+                 database=<span class="c-str">"shop"</span>)
+
+cur = con.<span class="c-fn">cursor</span>()      <span class="c-com"># the boat is ready</span>
+
+<span class="c-com"># when the work is done — close both</span>
+cur.<span class="c-fn">close</span>()
+con.<span class="c-fn">close</span>()</code></pre></div></div>
+  <div>
+    <table>
+      <thead><tr><th>Object</th><th>Job</th></tr></thead>
+      <tbody>
+        <tr><td><code>con</code></td><td>the bridge — the whole connection</td></tr>
+        <tr><td><code>cur</code></td><td>the boat — sends a query, holds the reply</td></tr>
+      </tbody>
+    </table>
+    <div class="insight"><b>Remember:</b> one cursor can run many queries — no need to create it again and again. But <code>close()</code> when the work is done.</div>
+  </div>
+</div></div></section><section class="scene" id="exec"><div class="scene-head rv"><span class="scene-num">Scene 4</span><h2>Sending the message — execute()</h2></div><p class="story rv">“The letter went on the boat and across.”</p><p class="lead rv">Bela wrote the letter — “show all sales” — put it on the boat and sent it. The reply came back in the same boat.</p><div class="rv">
+<p>Now the message goes across — <b>execute()</b>. The SQL query travels in it, and the reply collects inside the cursor.</p>
+<div class="cols">
+  <div><div class="win"><div class="win-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="name">execute.py</span></div><pre><code><span class="c-com"># a query that reads</span>
+cur.<span class="c-fn">execute</span>(<span class="c-str">"SELECT * FROM sale"</span>)
+
+<span class="c-com"># a query that changes</span>
+cur.<span class="c-fn">execute</span>(<span class="c-str">"UPDATE sale SET Price=500 WHERE Code=101"</span>)
+con.<span class="c-fn">commit</span>()          <span class="c-com"># the stamp — make it permanent</span>
+
+<span class="c-com"># many rows in one go</span>
+data = [(<span class="c-num">105</span>,<span class="c-str">'Barfi'</span>,<span class="c-num">420</span>), (<span class="c-num">106</span>,<span class="c-str">'Gujiya'</span>,<span class="c-num">250</span>)]
+cur.<span class="c-fn">executemany</span>(<span class="c-str">"INSERT INTO sale VALUES (%s,%s,%s)"</span>, data)
+con.<span class="c-fn">commit</span>()</code></pre></div></div>
+  <div>
+    <ul class="tick">
+      <li><b>execute(query)</b> — one query.</li>
+      <li><b>executemany(query, list)</b> — the same query for many values.</li>
+      <li><b>SELECT</b> leaves its result in the cursor — take it out with <code>fetch</code>.</li>
+      <li><b>INSERT/UPDATE/DELETE</b> must be followed by <code>commit()</code>.</li>
+    </ul>
+    <div class="warn"><b>Careful:</b> execute() does not make anything permanent by itself — the change waits until <code>commit()</code>.</div>
+  </div>
+</div></div></section><section class="scene" id="fetch"><div class="scene-head rv"><span class="scene-num">Scene 5</span><h2>Taking out the reply — three fetches</h2></div><p class="story rv">“One at a time, two at a time, or all at once.”</p><p class="lead rv">Four letters came back in the boat. Bela read one, then two, then all the rest — and what she had read did not come again.</p><div class="rv">
+<p>The reply is sitting in the cursor. There are three ways to take it out — and the <b>cursor moves forward</b>, never back.</p>
+<div class="widget">
+  <h4>Take the reply out — fetchone, fetchmany, fetchall</h4>
+  <div class="btns">
+    <button data-fetch="one">fetchone()</button>
+    <button data-fetch="many">fetchmany(2)</button>
+    <button data-fetch="all">fetchall()</button>
+    <button data-fetch="reset">start again</button>
+  </div>
+  <div style="overflow-x:auto"><table class="dt" id="fetchtbl">
+    <thead><tr><th>Code</th><th>Item</th><th>Price</th></tr></thead>
+    <tbody>
+      <tr><td>101</td><td>Kaju</td><td>450</td></tr>
+      <tr><td>102</td><td>Besan</td><td>320</td></tr>
+      <tr><td>103</td><td>Ladoo</td><td>90</td></tr>
+      <tr><td>104</td><td>Motichoor</td><td>380</td></tr>
+    </tbody>
+  </table></div>
+  <div class="term" id="fetch-out" style="margin-top:12px">press a button…</div>
+</div>
+<div class="cols">
+  <div>
+    <table>
+      <thead><tr><th>Method</th><th>Returns</th></tr></thead>
+      <tbody>
+        <tr><td><code>fetchone()</code></td><td>one tuple (or <code>None</code>)</td></tr>
+        <tr><td><code>fetchmany(n)</code></td><td>a list of n tuples</td></tr>
+        <tr><td><code>fetchall()</code></td><td>a list of all remaining rows</td></tr>
+        <tr><td><code>rowcount</code></td><td>how many rows were affected</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div>
+    <div class="insight"><b>The key point:</b> a row once read is never given again. That is why <code>fetchall()</code> after <code>fetchone()</code> does not include the first row.</div>
+  </div>
+</div></div></section><section class="scene" id="commit"><div class="scene-head rv"><span class="scene-num">Scene 6</span><h2>The stamp — commit() and rollback()</h2></div><p class="story rv">“Written, yes — but entered?”</p><p class="lead rv">Bela wrote the new price but did not stamp it. In the evening the register was closed — and the price went back to the old one.</p><div class="rv">
+<p>Now the most important word — <b>commit()</b>. Without it the change is written on paper but not entered in the register.</p>
+<div class="widget">
+  <h4>Was the stamp applied?</h4>
+  <div class="btns">
+    <button data-commit data-out="cur.execute(&quot;UPDATE sale SET Price=500 WHERE Code=101&quot;)&#10;con.commit()&#10;&#10;<span class='ok'>Code 101 -> 500   (permanent)</span>&#10;it survives even after the connection closes">with commit</button>
+    <button data-commit data-out="cur.execute(&quot;UPDATE sale SET Price=500 WHERE Code=101&quot;)&#10;# no commit&#10;con.close()&#10;&#10;<span class='bad'>Code 101 -> 450   (back to old)</span>&#10;the change is lost">without commit</button>
+    <button data-commit data-out="cur.execute(&quot;UPDATE sale SET Price=500 WHERE Code=101&quot;)&#10;con.rollback()&#10;&#10;<span class='bad'>Code 101 -> 450</span>&#10;rollback cancelled the change">rollback</button>
+  </div>
+  <div class="term" id="commit-out">choose an option…</div>
+</div>
+<div class="cols">
+  <div>
+    <ul class="tick">
+      <li><b>commit()</b> — makes the change permanent.</li>
+      <li><b>rollback()</b> — cancels the change.</li>
+      <li><b>close()</b> — closes the connection; an uncommitted change is lost.</li>
+    </ul>
+  </div>
+  <div>
+    <div class="warn"><b>The board asks this directly:</b> “which method makes a change permanent?” — <code>commit()</code>. A guaranteed 1 mark.</div>
+  </div>
+</div></div></section><section class="scene" id="safe"><div class="scene-head rv"><span class="scene-num">Scene 7</span><h2>The sealed envelope — %s and safety</h2></div><p class="story rv">“Send the value as post, not as code.”</p><p class="lead rv">Once someone typed a whole sentence where a name belonged — and the entire register opened. So Bela made the rule of the sealed envelope.</p><div class="rv">
+<p>Now a danger — if values are pasted straight into the query, a bad input can rewrite it. The defence is the <b>%s placeholder</b>.</p>
+<div class="cols">
+  <div><div class="win"><div class="win-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="name">unsafe.py</span></div><pre><code><span class="c-com"># dangerous — string joining</span>
+name = <span class="c-fn">input</span>(<span class="c-str">"name: "</span>)
+q = <span class="c-str">"SELECT * FROM sale WHERE Item='"</span> + name + <span class="c-str">"'"</span>
+cur.<span class="c-fn">execute</span>(q)
+
+<span class="c-com"># user typed:  x' OR '1'='1</span>
+<span class="c-com"># the query became: ... WHERE Item='x' OR '1'='1'</span>
+<span class="c-com"># the whole register opened</span></code></pre></div></div>
+  <div><div class="win"><div class="win-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="name">safe.py</span></div><pre><code><span class="c-com"># safe — with a placeholder</span>
+name = <span class="c-fn">input</span>(<span class="c-str">"name: "</span>)
+cur.<span class="c-fn">execute</span>(
+    <span class="c-str">"SELECT * FROM sale WHERE Item = %s"</span>,
+    (name,)            <span class="c-com"># a tuple</span>
+)
+
+<span class="c-com"># MySQL treats the value as data,</span>
+<span class="c-com"># not as code — injection fails</span></code></pre></div></div>
+</div>
+<div class="insight"><b>Remember:</b> with <code>%s</code>, pass the values as a <b>tuple</b> — <code>(name,)</code>. Even for a single value the comma is needed, or it is not a tuple.</div></div></section><section class="scene" id="err"><div class="scene-head rv"><span class="scene-num">Scene 8</span><h2>Six mistakes that cost marks</h2></div><p class="story rv">“The bridge right, the stamp forgotten.”</p><p class="lead rv">This chapter gives one 4-mark question every year — and it comes in almost the same shape.</p><div class="rv">
+<div class="errs">
+  <div class="err"><span class="tag">Mistake 1</span><h5>Forgetting commit()</h5>
+    <p>Without it, an INSERT/UPDATE/DELETE never becomes permanent.</p></div>
+  <div class="err"><span class="tag">Mistake 2</span><h5>No cursor</h5>
+    <p>You cannot execute straight on the connection — first <code>cur = con.cursor()</code>.</p></div>
+  <div class="err"><span class="tag">Mistake 3</span><h5>Fetching twice</h5>
+    <p>The cursor has moved on — the same row will not come again.</p></div>
+  <div class="err"><span class="tag">Mistake 4</span><h5>String joining instead of %s</h5>
+    <p>That invites SQL injection; always pass values in a tuple.</p></div>
+  <div class="err"><span class="tag">Mistake 5</span><h5>Not closing the connection</h5>
+    <p>Skipping <code>con.close()</code> leaves resources held.</p></div>
+  <div class="err"><span class="tag">Mistake 6</span><h5>Wrong import</h5>
+    <p><code>import mysql.connector</code> — not <code>mysql</code> or <code>connector</code> alone.</p></div>
+</div></div></section><section class="scene" id="exam"><div class="scene-head rv"><span class="scene-num">Scene 9</span><h2>What the board asks</h2></div><p class="story rv">“Four marks, six lines.”</p><p class="lead rv">A small chapter, but a certain 4 marks every year — because the skeleton never changes.</p><div class="rv">
+<div class="cols">
+  <div>
+    <table>
+      <thead><tr><th>Year</th><th>Questions</th><th>Marks</th></tr></thead>
+      <tbody>
+        <tr><td>2024</td><td>1</td><td>4</td></tr>
+        <tr><td>2025</td><td>1</td><td>4</td></tr>
+        <tr><td>2026</td><td>1</td><td>4</td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:14px;color:var(--ink-dim);margin-top:8px">Chapter-wise analysis of the main CBSE 083 papers — one 4-mark question every year.</p>
+  </div>
+  <div>
+    <ul class="tick">
+      <li><b>1 mark:</b> which method does what, the job of commit.</li>
+      <li><b>2 marks:</b> fetchone versus fetchall.</li>
+      <li><b>3 marks:</b> a short program for a given condition.</li>
+      <li><b>4 marks:</b> a full program — from connect to close.</li>
+    </ul>
+    <div class="insight"><b>The shape of an answer:</b> import → connect (with the given names) → cursor → execute → fetch or commit → close. Those six lines, every time.</div>
+  </div>
+</div></div></section><section class="scene" id="sheet"><div class="scene-head rv"><span class="scene-num">Scene 10</span><h2>Cheat sheet and a last check</h2></div><p class="story rv">“Bridge built, boat sailed, stamp applied.”</p><p class="lead rv">The whole chapter in one table — the night before the exam, this is all you need.</p><div class="rv">
+<table>
+  <thead><tr><th>You want</th><th>Write</th></tr></thead>
+  <tbody>
+    <tr><td>the module</td><td><code>import mysql.connector as mc</code></td></tr>
+    <tr><td>to connect</td><td><code>con = mc.connect(host, user, password, database)</code></td></tr>
+    <tr><td>a cursor</td><td><code>cur = con.cursor()</code></td></tr>
+    <tr><td>to run a query</td><td><code>cur.execute(sql)</code></td></tr>
+    <tr><td>to insert many rows</td><td><code>cur.executemany(sql, data)</code></td></tr>
+    <tr><td>one row</td><td><code>cur.fetchone()</code></td></tr>
+    <tr><td>all rows</td><td><code>cur.fetchall()</code></td></tr>
+    <tr><td>to make it permanent</td><td><code>con.commit()</code></td></tr>
+  </tbody>
+</table>
+<h3 style="margin:34px 0 14px;font-size:24px">Five quick questions — test yourself</h3>
+<details><summary>1. Which module connects Python to MySQL?</summary><p><code>mysql.connector</code> — through <code>import mysql.connector</code>.</p></details>
+<details><summary>2. What is the job of cursor()?</summary><p>It is the medium that sends a query and holds the result; it is created from the connection.</p></details>
+<details><summary>3. Difference between fetchone() and fetchall()?</summary><p>fetchone gives one tuple (or None); fetchall gives a list of all remaining rows.</p></details>
+<details><summary>4. Why is commit() needed?</summary><p>To make the changes of INSERT/UPDATE/DELETE permanent; without it the change is lost.</p></details>
+<details><summary>5. Why use the %s placeholder?</summary><p>To prevent SQL injection — the value travels as data, not as part of the query.</p></details></div></section>
+<footer><div class="wrap"><div class="foot-grid">
+  <div><b>Sources:</b> the CBSE Computer Science (083) Class XII curriculum — Unit 3 covers the interface of Python with SQL (mysql-connector: connect, cursor, execute, fetch, commit). The board figures come from a chapter-wise analysis of the main CBSE papers for 2024, 2025 and 2026.</div>
+  <div><b>How to read this:</b> the story, then the bridge buttons, then the fetch box. Finish with the cheat sheet and the five questions.</div>
+</div></div></footer>
+<script>
+
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var bar = document.getElementById('bar');
+  function prog(){
+    var h = document.documentElement;
+    var p = h.scrollTop / (h.scrollHeight - h.clientHeight || 1);
+    bar.style.width = (p*100).toFixed(1) + '%';
+  }
+  document.addEventListener('scroll', prog, {passive:true}); prog();
+
+  var rv = document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window && !reduce){
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+    }, {threshold:.12, rootMargin:'0px 0px -40px 0px'});
+    rv.forEach(function(el){ io.observe(el); });
+  } else { rv.forEach(function(el){ el.classList.add('in'); }); }
+
+  var tw = document.getElementById('typed');
+  if(tw){
+    var txt = tw.getAttribute('data-text');
+    if(reduce){ tw.textContent = txt; }
+    else{ var i=0; (function s(){ if(i<=txt.length){ tw.textContent = txt.slice(0,i); i++; setTimeout(s,16);} })(); }
+  }
+
+  /* ---------- connect ---------- */
+  var cOut = document.getElementById('conn-out');
+  var cNote = document.getElementById('conn-note');
+  document.querySelectorAll('[data-conn]').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('[data-conn]').forEach(function(x){x.classList.remove('on');});
+      b.classList.add('on');
+      cOut.innerHTML = b.getAttribute('data-out');
+      cNote.textContent = b.getAttribute('data-note');
+    });
+  });
+
+  /* ---------- fetch ---------- */
+  var ROWS = [[101,'Kaju',450],[102,'Besan',320],[103,'Ladoo',90],[104,'Motichoor',380]];
+  var pos = 0;
+  var fOut = document.getElementById('fetch-out');
+  var fTable = document.getElementById('fetchtbl');
+
+  function paint(){
+    if(!fTable) return;
+    var trs = fTable.querySelectorAll('tbody tr');
+    trs.forEach(function(tr, i){
+      tr.classList.remove('seen','now');
+      if(i < pos) tr.classList.add('seen');
+    });
+    if(pos > 0 && pos <= trs.length){ trs[pos-1].classList.add('now'); }
+  }
+  function show(html){ if(fOut) fOut.innerHTML = html; }
+
+  document.querySelectorAll('[data-fetch]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var k = b.getAttribute('data-fetch');
+      if(k === 'reset'){ pos = 0; paint(); show('<span class="dim">cursor wapas shuru me</span>'); return; }
+      if(pos >= ROWS.length){ show('<span class="bad">None</span>\n<span class="dim">aage kuch nahi — cursor end par hai</span>'); return; }
+      if(k === 'one'){
+        var r = ROWS[pos]; pos++;
+        show('<span class="p">&gt;&gt;&gt; cur.fetchone()</span>\n<span class="ok">(' + r[0] + ', \'' + r[1] + '\', ' + r[2] + ')</span>\n<span class="dim">ek pankti — tuple ke roop me</span>');
+      }
+      if(k === 'many'){
+        var got = ROWS.slice(pos, pos+2); pos += got.length;
+        var txt = got.map(function(r){ return '(' + r[0] + ', \'' + r[1] + '\', ' + r[2] + ')'; }).join('\n');
+        show('<span class="p">&gt;&gt;&gt; cur.fetchmany(2)</span>\n<span class="ok">' + txt + '</span>\n<span class="dim">list of tuples</span>');
+      }
+      if(k === 'all'){
+        var rest = ROWS.slice(pos); pos = ROWS.length;
+        var t2 = rest.map(function(r){ return '(' + r[0] + ', \'' + r[1] + '\', ' + r[2] + ')'; }).join('\n');
+        show('<span class="p">&gt;&gt;&gt; cur.fetchall()</span>\n<span class="ok">' + t2 + '</span>\n<span class="dim">bachi hui saari panktiyan</span>');
+      }
+      paint();
+    });
+  });
+  paint();
+
+  /* ---------- commit ---------- */
+  var kOut = document.getElementById('commit-out');
+  document.querySelectorAll('[data-commit]').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('[data-commit]').forEach(function(x){x.classList.remove('on');});
+      b.classList.add('on');
+      kOut.textContent = b.getAttribute('data-out');
+    });
+  });
+})();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Computer Networks — Chapter 7 Notes (Class 12 CS 083)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700&family=DM+Sans:wght@400;500;700&family=Azeret+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef1f5; --surface:#ffffff; --surface-2:#e3e8ee;
+  --ink:#16202b; --ink-dim:#5c6b7a; --line:rgba(22,32,43,.13);
+  --teal:#0f766e; --teal-soft:#dcefec;
+  --coral:#b34a2f; --coral-soft:#f7e4dd;
+  --slate:#3b5468; --slate-soft:#e2eaf0;
+  --code-bg:#121a22; --code-ink:#e9eff4; --code-dim:#8195a5;
+  --shadow:0 1px 2px rgba(22,32,43,.06),0 14px 30px -18px rgba(22,32,43,.4);
+  --radius:12px;
+  --font-display:'Bricolage Grotesque','Noto Sans Devanagari',system-ui,sans-serif;
+  --font-body:'DM Sans','Noto Sans Devanagari',system-ui,sans-serif;
+  --font-mono:'Azeret Mono','Noto Sans Devanagari',ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0f151b; --surface:#161f27; --surface-2:#1d2831;
+    --ink:#e8eef4; --ink-dim:#93a3b3; --line:rgba(232,238,244,.13);
+    --teal:#4fc2b4; --teal-soft:#12241f;
+    --coral:#e08063; --coral-soft:#2a1a14;
+    --slate:#8fb0c8; --slate-soft:#18232d;
+    --code-bg:#0a0f14; --code-ink:#e9eff4; --code-dim:#7d8fa0;
+    --shadow:0 1px 2px rgba(0,0,0,.5),0 16px 36px -20px rgba(0,0,0,.9);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:var(--font-body);font-size:17px;line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+  background-image:linear-gradient(180deg,var(--bg),var(--surface-2) 150%);
+  background-attachment:fixed;
+}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+h1,h2,h3,h4{font-family:var(--font-display);font-weight:700;line-height:1.1;letter-spacing:-.02em;margin:0}
+p{margin:0 0 14px}
+a{color:var(--teal);text-underline-offset:3px}
+code{font-family:var(--font-mono);font-size:.84em;background:var(--surface-2);padding:2px 6px;border-radius:4px;border:1px solid var(--line)}
+
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--teal),var(--coral));z-index:60}
+
+.hero{padding:76px 0 56px}
+.kicker{font-family:var(--font-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);margin-bottom:18px}
+.hero h1{font-size:clamp(38px,6vw,64px)}
+.hero h1 em{font-style:normal;color:var(--teal)}
+.hero .sub{font-size:clamp(17px,2.2vw,21px);color:var(--ink-dim);max-width:620px;margin-top:16px}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+@media(max-width:880px){.hero-grid{grid-template-columns:1fr;gap:30px}}
+
+.win{background:var(--code-bg);border-radius:10px;box-shadow:var(--shadow);overflow:hidden}
+.win-bar{display:flex;align-items:center;gap:8px;padding:9px 14px;border-bottom:1px solid rgba(255,255,255,.08)}
+.win-bar .dot{width:7px;height:7px;border-radius:50%;background:var(--code-dim);opacity:.45}
+.win-bar .name{font-family:var(--font-mono);font-size:11px;color:var(--code-dim);margin-left:6px;letter-spacing:.05em}
+.win pre{margin:0;padding:18px;overflow-x:auto}
+.win code,.win pre{font-family:var(--font-mono);font-size:12.5px;line-height:1.95;color:var(--code-ink);background:none;border:0;padding:0}
+.c-kw{color:#e9b46a}.c-fn{color:#8fd0c4}.c-str{color:#e6cf8a}.c-num{color:#e0a08f}.c-com{color:#8195a5;font-style:italic}
+.cursor{display:inline-block;width:8px;height:15px;background:var(--teal);vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+.toc{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.toc-in{display:flex;gap:5px;overflow-x:auto;padding:10px 24px;max-width:1040px;margin:0 auto;scrollbar-width:none}
+.toc-in::-webkit-scrollbar{display:none}
+.toc a{flex:0 0 auto;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-dim);text-decoration:none;padding:6px 10px;border-radius:6px;border:1px solid transparent;white-space:nowrap}
+.toc a:hover{color:var(--ink);border-color:var(--line);background:var(--surface)}
+
+.scene{padding:58px 0 10px;border-top:1px solid var(--line);margin-top:46px}
+.scene:first-of-type{border-top:0;margin-top:0}
+.scene-head{display:flex;align-items:baseline;gap:16px;margin-bottom:10px}
+.scene-num{font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;color:var(--teal);text-transform:uppercase;flex:0 0 auto;padding-top:7px}
+.scene h2{font-size:clamp(26px,3.8vw,40px)}
+.story{font-size:clamp(18px,2.3vw,22px);color:var(--ink-dim);max-width:700px;margin:8px 0 24px;line-height:1.45;border-left:2px solid var(--teal);padding-left:16px}
+.lead{font-size:18px;max-width:720px}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;box-shadow:var(--shadow)}
+.card.soft{background:var(--surface-2);box-shadow:none}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+@media(max-width:840px){.cols{grid-template-columns:1fr}}
+.insight{border-left:3px solid var(--teal);background:var(--teal-soft);padding:14px 18px;border-radius:0 10px 10px 0;margin:20px 0}
+.insight b{color:var(--teal)}
+.warn{border-left:3px solid var(--coral);background:var(--coral-soft);padding:14px 18px;border-radius:0 10px 10px 0;margin:20px 0}
+.warn b{color:var(--coral)}
+
+ul.tick{list-style:none;padding:0;margin:0 0 6px}
+ul.tick li{position:relative;padding-left:24px;margin-bottom:10px}
+ul.tick li::before{content:"";position:absolute;left:4px;top:10px;width:8px;height:8px;border-radius:2px;background:var(--teal);transform:rotate(45deg)}
+
+table{width:100%;border-collapse:collapse;font-size:15.5px;margin:8px 0 4px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-dim);font-weight:400}
+tbody tr:last-child td{border-bottom:0}
+td code{font-size:12px}
+
+.widget{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;box-shadow:var(--shadow);margin:22px 0}
+.widget h4{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--ink-dim);margin-bottom:14px;font-weight:400}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+button{font-family:var(--font-mono);font-size:12px;padding:9px 13px;border-radius:6px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);cursor:pointer;transition:.18s}
+button:hover{border-color:var(--teal);color:var(--teal)}
+button.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.term{background:var(--code-bg);border-radius:8px;padding:14px 16px;font-family:var(--font-mono);font-size:12px;line-height:1.9;color:var(--code-ink);min-height:92px;white-space:pre-wrap;overflow-x:auto}
+.term .p{color:#e9b46a}
+.term .ok{color:#8fd0c4}
+.term .bad{color:#ef8f95}
+.term .dim{color:#8195a5}
+.note-line{font-size:14.5px;color:var(--ink-dim);margin-top:12px;min-height:42px}
+
+/* topology stage */
+.topo{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center}
+@media(max-width:720px){.topo{grid-template-columns:1fr}}
+#toposvg{width:100%;height:230px;background:var(--surface-2);border-radius:10px;border:1px solid var(--line)}
+#toposvg .link{stroke:var(--teal);stroke-width:2.5;fill:none;stroke-dasharray:220;stroke-dashoffset:220;animation:draw .7s ease-out forwards}
+#toposvg .node{fill:var(--surface);stroke:var(--slate);stroke-width:2;animation:pop .35s ease-out both}
+#toposvg .lbl{font-family:var(--font-mono);font-size:9px;fill:var(--ink-dim)}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){#toposvg .link{animation:none;stroke-dashoffset:0}#toposvg .node{animation:none}}
+
+.errs{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:840px){.errs{grid-template-columns:1fr}}
+.err{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.err .tag{font-family:var(--font-mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--coral);display:block;margin-bottom:6px}
+.err h5{font-family:var(--font-display);font-size:17px;margin:0 0 8px}
+.err p{margin:0;font-size:15px;color:var(--ink-dim)}
+.err code{font-size:11.5px}
+
+details{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 18px;margin-bottom:10px}
+details summary{cursor:pointer;font-weight:600;font-size:16px;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"+";font-family:var(--font-mono);color:var(--teal);margin-right:10px;display:inline-block;width:12px}
+details[open] summary::before{content:"–"}
+details p{margin:12px 0 0;color:var(--ink-dim)}
+
+.rv{opacity:0;transform:translateY(14px);transition:opacity .65s cubic-bezier(.2,.7,.3,1),transform .65s cubic-bezier(.2,.7,.3,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+
+footer{margin:70px 0 0;padding:34px 0 60px;border-top:1px solid var(--line);color:var(--ink-dim);font-size:14px}
+.foot-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+@media(max-width:760px){.foot-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+
+<section class="hero"><div class="wrap"><div class="hero-grid">
+  <div>
+    <div class="kicker">Class 12 · Computer Science (083) · Unit 2 · Chapter 7</div>
+    <h1>Kaveri's message<br><em>joining two villages</em></h1>
+    <p class="sub">Kaveri had to send a message to her brother's village. First a rope was tied, then drums were beaten, then a lamp was flashed — and each time a new question: how far, by which road, in which language? All of it together is a <b>computer network</b>.</p>
+  </div>
+  <div>
+    <div class="win"><div class="win-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="name">network.txt</span></div>
+      <pre><code>2 computers + 1 cable      = <span class="c-fn">network</span>
+how far?     10 m / 1 km / 30 km / country
+how joined?  bus / star / ring / tree / mesh
+by what?     cable / radio / fibre
+which language?  <span class="c-str">TCP/IP, HTTP, FTP, SMTP</span>
+<span id="typed" data-text=""></span><span class="cursor"></span></code></pre></div>
+  </div>
+</div></div></section>
+<nav class="toc"><div class="toc-in"><a href="#story">Story</a><a href="#topo">Topology</a><a href="#types">Types</a><a href="#devices">Devices</a><a href="#media">Media</a><a href="#case">Case</a><a href="#err">Mistakes</a><a href="#exam">Board</a><a href="#sheet">Cheat sheet</a></div></nav><section class="scene" id="story"><div class="scene-head rv"><span class="scene-num">Scene 1</span><h2>Two villages, one message</h2></div><p class="story rv">“One message — many roads.”</p><p class="lead rv">Her brother’s village was three kilometres away. Someone first tied knots in a rope to carry the message — and the rope snapped. Only then did it become clear that the road must be chosen with care.</p><div class="rv">
+<div class="cols">
+  <div class="card">
+    <h4 style="font-family:var(--font-mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-dim);margin-bottom:12px">Kaveri's three questions</h4>
+    <div style="font-family:var(--font-mono);font-size:12.5px;line-height:2.1">
+      1. by which road? (media)<br>
+      2. who handles it midway? (devices)<br>
+      3. in which language do both speak? (protocol)
+    </div>
+  </div>
+  <div>
+    <p><b>What is a network?</b> Two or more computers joined so they can share data — that is all. Each computer needs a <b>NIC</b> (network interface card), and something in between to carry the signal.</p>
+    <ul class="tick">
+      <li><b>Gains:</b> shared files and printers, instant messages, one copy of data for everyone.</li>
+      <li><b>Costs:</b> one fault can affect many; security becomes a worry.</li>
+      <li><b>Words:</b> a node is a connected computer, a link is the path between them.</li>
+    </ul>
+    <div class="insight"><b>The turn in the story:</b> Kaveri said — “the message is one, but the road must be chosen.” Choosing that road is the whole chapter.</div>
+  </div>
+</div></div></section><section class="scene" id="topo"><div class="scene-head rv"><span class="scene-num">Scene 2</span><h2>In what shape — topology</h2></div><p class="story rv">“One rope, five ways to lay it.”</p><p class="lead rv">The village drew five maps — one straight rope, one square, one circle, one like a tree, and one from every house to every house. Each had its own price and its own risk.</p><div class="rv">
+<p>Then came the question — in what <b>shape</b> should the houses be joined? That shape is the <b>topology</b>. Press the buttons below to see all five.</p>
+<div class="widget">
+  <h4>Five topologies — one at a time</h4>
+  <div class="btns">
+    <button data-topo="bus" data-note="Bus: one backbone rope, everything hangs off it. Cheapest, but if the backbone snaps the whole village stops.">bus</button>
+    <button data-topo="star" class="on" data-note="Star: one central square (switch), every house joins it. One house failing does not stop the rest, but if the centre fails everything stops.">star</button>
+    <button data-topo="ring" data-note="Ring: a closed loop — each house joins two neighbours. Data travels one way round; one broken link breaks the loop.">ring</button>
+    <button data-topo="tree" data-note="Tree: hierarchical — a main square, then branches, then houses. Good for a large campus, but if the top fails that branch is cut off.">tree</button>
+    <button data-topo="mesh" data-note="Mesh: every house joins every other directly. Most reliable (one road fails, another works), but the costliest — many ropes.">mesh</button>
+  </div>
+  <div class="topo">
+    <svg id="toposvg" viewBox="0 0 440 240" preserveAspectRatio="xMidYMid meet"></svg>
+    <div>
+      <div class="term" id="topo-term" style="min-height:0;padding:0;background:none"></div>
+      <p class="note-line" id="topo-note"></p>
+    </div>
+  </div>
+</div>
+<table>
+  <thead><tr><th>Topology</th><th>Shape</th><th>Gain</th><th>Cost</th></tr></thead>
+  <tbody>
+    <tr><td>Bus</td><td>one backbone</td><td>least cable, cheapest</td><td>backbone fails, all stop</td></tr>
+    <tr><td>Star</td><td>central switch</td><td>one node's failure does not stop the network</td><td>centre fails, all stop</td></tr>
+    <tr><td>Ring</td><td>closed loop</td><td>no collisions, fixed order</td><td>one broken link can stop it</td></tr>
+    <tr><td>Tree</td><td>hierarchical star</td><td>easy to extend on a large campus</td><td>depends on the main switch</td></tr>
+    <tr><td>Mesh</td><td>every node to every node</td><td>most reliable</td><td>much cable, expensive</td></tr>
+  </tbody>
+</table></div></section><section class="scene" id="types"><div class="scene-head rv"><span class="scene-num">Scene 3</span><h2>How far — types of networks</h2></div><p class="story rv">“The distance grew, and the name changed.”</p><p class="lead rv">Her brother’s village was three kilometres away — but her cousin lived in another state. One rope cannot serve both.</p><div class="rv">
+<p>Now the question of distance. From one room to another country — the name changes as you go.</p>
+<div class="widget">
+  <h4>Change the distance, the name changes</h4>
+  <div class="btns">
+    <button data-dist data-out="10 metres&#10;&#10;PAN  (Personal Area Network)&#10;example: Bluetooth earphones, phone hotspot">10 m</button>
+    <button data-dist data-out="500 metres - 1 kilometre&#10;&#10;LAN  (Local Area Network)&#10;example: the school computer lab, one building">1 km</button>
+    <button data-dist data-out="30 - 40 kilometres&#10;&#10;MAN  (Metropolitan Area Network)&#10;example: a city's cable TV service">30 km</button>
+    <button data-dist data-out="country - across the world&#10;&#10;WAN  (Wide Area Network)&#10;example: the internet (the largest WAN)">3000 km</button>
+  </div>
+  <div class="term" id="dist-out">choose a distance…</div>
+</div>
+<table>
+  <thead><tr><th>Type</th><th>Span</th><th>Speed</th><th>Example</th></tr></thead>
+  <tbody>
+    <tr><td>PAN</td><td>~10 metres</td><td>low</td><td>Bluetooth earphones</td></tr>
+    <tr><td>LAN</td><td>a building or campus</td><td>very fast</td><td>the school lab</td></tr>
+    <tr><td>MAN</td><td>a city</td><td>moderate</td><td>city cable service</td></tr>
+    <tr><td>WAN</td><td>countries, the world</td><td>depends on distance</td><td>the internet</td></tr>
+  </tbody>
+</table>
+<div class="insight"><b>In the board paper:</b> “joining two cities” — the answer is <b>WAN</b>; “within one building” — <b>LAN</b>. Read the distance, then name it, and add the reason.</div></div></section><section class="scene" id="devices"><div class="scene-head rv"><span class="scene-num">Scene 4</span><h2>The officials on the road — devices</h2></div><p class="story rv">“A guard at every turn.”</p><p class="lead rv">On the way Kaveri met several people — one repeated her call, one delivered the letter to the right door, and one opened the gate between two different districts.</p><div class="rv">
+<p>Along the road sit a few <b>officials</b> — one repeats a weak signal, one knows the address, one joins two villages together.</p>
+<table>
+  <thead><tr><th>Device</th><th>Job</th><th>Remember it as</th></tr></thead>
+  <tbody>
+    <tr><td><b>NIC</b></td><td>joins a computer to the link</td><td>one in every computer</td></tr>
+    <tr><td><b>Hub</b></td><td>sends data to everyone</td><td>the shouter — all hear it</td></tr>
+    <tr><td><b>Switch</b></td><td>sends data only to the intended computer</td><td>the postman — by address</td></tr>
+    <tr><td><b>Router</b></td><td>joins two different networks, picks a path</td><td>the guard between two villages</td></tr>
+    <tr><td><b>Repeater</b></td><td>strengthens a weak signal</td><td>needed beyond 100 m</td></tr>
+    <tr><td><b>Gateway</b></td><td>doorway between two unlike networks</td><td>the network's entry and exit</td></tr>
+    <tr><td><b>Modem</b></td><td>digital ↔ analog</td><td>internet over a telephone line</td></tr>
+  </tbody>
+</table>
+<div class="warn"><b>The pair to remember:</b> a hub broadcasts, a switch chooses by address. A router joins two <b>networks</b>, while a switch works inside one network.</div></div></section><section class="scene" id="media"><div class="scene-head rv"><span class="scene-num">Scene 5</span><h2>By wire or through air — media</h2></div><p class="story rv">“A rope, and also a drum.”</p><p class="lead rv">Kaveri tried both — knots in a rope (wired) and the beat of a drum (wireless). As the distance grew the rope grew heavy, and across the mountain the drum could not be heard at all.</p><div class="rv">
+<p>Now the most important question — <b>by what</b> does the message travel? Two ways: <b>by wire</b> (guided) and <b>through the air</b> (unguided).</p>
+<div class="widget">
+  <h4>Four media — compare them</h4>
+  <div class="btns">
+    <button data-media data-out="Twisted pair (UTP/STP)&#10;&#10;cheap, easy to lay&#10;fine up to about 100 metres&#10;the commonest cable in a LAN">twisted pair</button>
+    <button data-media data-out="Coaxial cable&#10;&#10;better shielding than twisted pair&#10;used in older cable TV networks&#10;now largely replaced by fibre">coaxial</button>
+    <button data-media data-out="Optical fibre&#10;&#10;data as light — very fast&#10;immune to EMI&#10;long distance, but costly">optical fibre</button>
+    <button data-media data-out="Radio / Microwave / Infrared&#10;&#10;no wires at all&#10;radio: all directions, through walls&#10;microwave: needs line of sight&#10;infrared: very short range">wireless</button>
+  </div>
+  <div class="term" id="media-out">choose a medium…</div>
+</div>
+<table>
+  <thead><tr><th>Medium</th><th>Type</th><th>Feature</th></tr></thead>
+  <tbody>
+    <tr><td>Twisted pair</td><td>guided</td><td>cheap, ~100 m, common in LANs</td></tr>
+    <tr><td>Coaxial</td><td>guided</td><td>better shielding, older TV networks</td></tr>
+    <tr><td>Optical fibre</td><td>guided</td><td>data as light, very fast, immune to EMI, costly</td></tr>
+    <tr><td>Radio waves</td><td>unguided</td><td>all directions, through walls, long range</td></tr>
+    <tr><td>Microwaves</td><td>unguided</td><td>need line of sight</td></tr>
+    <tr><td>Infrared</td><td>unguided</td><td>very short range, like a remote</td></tr>
+  </tbody>
+</table>
+<div class="insight"><b>The board's favourite answer:</b> long distance + high speed + immunity from EMI = <b>optical fibre</b>. And if a river or road lies between two buildings, suggest a <b>wireless</b> medium.</div></div></section><section class="scene" id="case"><div class="scene-head rv"><span class="scene-num">Scene 6</span><h2>The campus map — the board question</h2></div><p class="story rv">“Choose the biggest house, run the shortest rope.”</p><p class="lead rv">The village did the same — the square was built where most people passed, and the ropes were pulled from there.</p><div class="rv">
+<p>This is the question that carries 5 marks — a campus, four blocks and a set of distances. You must choose <b>where the server goes</b> and <b>how much cable</b> it needs.</p>
+<div class="card soft" style="margin-bottom:18px">
+  <p style="margin:0 0 8px"><b>Campus:</b> ADMIN (25 computers), ACADEMIC (600), HOSTEL (120), SPORTS (50)</p>
+  <p style="margin:0;font-family:var(--font-mono);font-size:13px">
+  ADMIN–ACADEMIC 60 m · ADMIN–HOSTEL 160 m · ADMIN–SPORTS 80 m<br>
+  ACADEMIC–HOSTEL 40 m · ACADEMIC–SPORTS 120 m · HOSTEL–SPORTS 150 m</p>
+</div>
+<div class="widget">
+  <h4>Where should the server go? How much cable?</h4>
+  <div class="btns">
+    <button data-cable data-out="Server: ACADEMIC (the most computers — 600)&#10;&#10;star layout:&#10;  ACADEMIC-ADMIN   60&#10;  ACADEMIC-HOSTEL  40&#10;  ACADEMIC-SPORTS 120&#10;&#10;total cable = 220 metres   &lt;- the least">ACADEMIC</button>
+    <button data-cable data-out="Server: ADMIN (25 computers)&#10;&#10;star layout:&#10;  60 + 160 + 80&#10;&#10;total cable = 300 metres   &lt;- more cable, smaller server">ADMIN</button>
+    <button data-cable data-out="Server: HOSTEL (120 computers)&#10;&#10;star layout:&#10;  160 + 40 + 150&#10;&#10;total cable = 350 metres   &lt;- the costliest">HOSTEL</button>
+  </div>
+  <div class="term" id="cable-out">choose a block…</div>
+  <p class="note-line">Rule: put the server where most computers are and where the rest are closest.</p>
+</div>
+<div class="cols">
+  <div>
+    <p><b>The shape of a 5-mark answer:</b></p>
+    <ul class="tick">
+      <li><b>(i)</b> server location + reason — “most computers, least distance”.</li>
+      <li><b>(ii)</b> cable layout — write each link's distance and add them.</li>
+      <li><b>(iii)</b> two wired media — twisted pair, coaxial, optical fibre.</li>
+      <li><b>(iv)</b> devices — switch (inside a block), router (between blocks).</li>
+      <li><b>(v)</b> any link over 100 m needs a <b>repeater</b>.</li>
+    </ul>
+  </div>
+  <div>
+    <div class="warn"><b>The trap here:</b> ACADEMIC–SPORTS is 120 m — more than 100 — so a <b>repeater</b> is needed on that link. That one sentence earns a mark, and most students leave it out.</div>
+    <div class="insight"><b>In the story:</b> Kaveri did the same — she chose the biggest house and ran the shortest ropes from there.</div>
+  </div>
+</div></div></section><section class="scene" id="err"><div class="scene-head rv"><span class="scene-num">Scene 7</span><h2>Six mistakes that cost marks</h2></div><p class="story rv">“The right road, the wrong name.”</p><p class="lead rv">Network answers are short — so every sentence earns a mark, and every missing sentence loses one.</p><div class="rv">
+<div class="errs">
+  <div class="err"><span class="tag">Mistake 1</span><h5>Hub and switch treated as one</h5>
+    <p>A hub sends to everyone, a switch only to the intended computer. For “secure and fast”, choose the switch.</p></div>
+  <div class="err"><span class="tag">Mistake 2</span><h5>A router inside one building</h5>
+    <p>A router joins two <b>networks</b> — between blocks or cities. Inside one block you need a switch.</p></div>
+  <div class="err"><span class="tag">Mistake 3</span><h5>Forgetting the 100 m rule</h5>
+    <p>In Ethernet a link longer than 100 m weakens the signal — put a <b>repeater</b> there.</p></div>
+  <div class="err"><span class="tag">Mistake 4</span><h5>Naming without a reason</h5>
+    <p>Writing only “WAN” is half a mark — add “because the two cities are far apart”.</p></div>
+  <div class="err"><span class="tag">Mistake 5</span><h5>Not naming the centre in star</h5>
+    <p>When you write star topology, say the centre is a switch or hub, or the answer looks incomplete.</p></div>
+  <div class="err"><span class="tag">Mistake 6</span><h5>No reason for the medium</h5>
+    <p>After “optical fibre”, add “because it is fast, long-range and immune to EMI” — that is the mark.</p></div>
+</div></div></section><section class="scene" id="exam"><div class="scene-head rv"><span class="scene-num">Scene 8</span><h2>What the board asks</h2></div><p class="story rv">“Five marks, five sentences.”</p><p class="lead rv">The biggest question in Unit 2 is this campus case — and it arrives in almost the same shape every year.</p><div class="rv">
+<div class="cols">
+  <div>
+    <table>
+      <thead><tr><th>Year</th><th>Questions</th><th>Marks</th></tr></thead>
+      <tbody>
+        <tr><td>2024</td><td>1</td><td>5</td></tr>
+        <tr><td>2025</td><td>2</td><td>6</td></tr>
+        <tr><td>2026</td><td>4</td><td>9</td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:14px;color:var(--ink-dim);margin-top:8px">Chapter-wise analysis of the main CBSE 083 papers. The whole of Unit 2 carries ten marks.</p>
+  </div>
+  <div>
+    <ul class="tick">
+      <li><b>1 mark:</b> identifying a device (gateway, repeater), naming a topology.</li>
+      <li><b>2 marks:</b> one gain and one drawback of a topology, difference between two media.</li>
+      <li><b>5 marks:</b> the campus case — server, cable, medium, devices, repeater.</li>
+      <li><b>In every answer:</b> the name plus one line of reason.</li>
+    </ul>
+    <div class="insight"><b>The shape of an answer:</b> (i) location, (ii) distances added into a total, (iii) two media, (iv) devices, (v) the 100 m rule. All five parts — each carries its own mark.</div>
+  </div>
+</div></div></section><section class="scene" id="sheet"><div class="scene-head rv"><span class="scene-num">Scene 9</span><h2>Cheat sheet and a last check</h2></div><p class="story rv">“Road chosen, message sent.”</p><p class="lead rv">The whole chapter in one table — the night before the exam, this is all you need.</p><div class="rv">
+<table>
+  <thead><tr><th>Asked</th><th>Answer</th></tr></thead>
+  <tbody>
+    <tr><td>cheapest way to join two computers</td><td>twisted pair + NIC</td></tr>
+    <tr><td>a network inside one building</td><td>LAN</td></tr>
+    <tr><td>a network across two cities</td><td>WAN (MAN if within one city)</td></tr>
+    <tr><td>device inside a block</td><td>switch</td></tr>
+    <tr><td>device between blocks or cities</td><td>router</td></tr>
+    <tr><td>a link longer than 100 m</td><td>repeater</td></tr>
+    <tr><td>fastest and immune to EMI</td><td>optical fibre</td></tr>
+    <tr><td>wireless, line of sight</td><td>microwave</td></tr>
+  </tbody>
+</table>
+<h3 style="margin:34px 0 14px;font-size:23px">Five quick questions — test yourself</h3>
+<details><summary>1. Difference between a hub and a switch?</summary><p>A hub sends data to every device (broadcast); a switch sends it only to the intended computer, so it is faster and safer.</p></details>
+<details><summary>2. One gain and one drawback of star topology?</summary><p>Gain — one computer's failure does not stop the network; drawback — if the central switch fails, everything stops.</p></details>
+<details><summary>3. Why is optical fibre preferred?</summary><p>Because it carries data as light — very fast, over long distances, and unaffected by EMI.</p></details>
+<details><summary>4. When is a repeater used?</summary><p>When the cable runs beyond about 100 metres and the signal weakens; the repeater regenerates it.</p></details>
+<details><summary>5. What is a protocol?</summary><p>A set of rules for sending and receiving data — such as HTTP (web), FTP (files), SMTP (mail).</p></details></div></section>
+<footer><div class="wrap"><div class="foot-grid">
+  <div><b>Sources:</b> the CBSE Computer Science (083) Class XII curriculum — Unit 2 (Computer Networks) covers types of networks, topologies, devices, media and protocols. The board figures come from a chapter-wise analysis of the main CBSE papers for 2024, 2025 and 2026.</div>
+  <div><b>How to read this:</b> the story, then press through all five topologies, then solve the campus case yourself. Finish with the cheat sheet and the five questions.</div>
+</div></div></footer>
+<script>
+
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var bar = document.getElementById('bar');
+  function prog(){
+    var h = document.documentElement;
+    var p = h.scrollTop / (h.scrollHeight - h.clientHeight || 1);
+    bar.style.width = (p*100).toFixed(1) + '%';
+  }
+  document.addEventListener('scroll', prog, {passive:true}); prog();
+
+  var rv = document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window && !reduce){
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+    }, {threshold:.12, rootMargin:'0px 0px -40px 0px'});
+    rv.forEach(function(el){ io.observe(el); });
+  } else { rv.forEach(function(el){ el.classList.add('in'); }); }
+
+  var tw = document.getElementById('typed');
+  if(tw){
+    var txt = tw.getAttribute('data-text');
+    if(reduce){ tw.textContent = txt; }
+    else{ var i=0; (function s(){ if(i<=txt.length){ tw.textContent = txt.slice(0,i); i++; setTimeout(s,16);} })(); }
+  }
+
+  /* ---------------- topology switcher ---------------- */
+  var svg = document.getElementById('toposvg');
+  var note = document.getElementById('topo-note');
+
+  var POS = {
+    bus:    [[70,150],[170,150],[270,150],[370,150]],
+    star:   [[220,115],[110,60],[330,60],[110,170],[330,170]],
+    ring:   [[220,45],[330,115],[330,185],[220,205],[110,185],[110,115]],
+    tree:   [[220,40],[130,105],[310,105],[70,170],[190,170]],
+    mesh:   [[110,60],[330,60],[110,190],[330,190]]
+  };
+  var LINKS = {
+    bus:  [[[40,150],[400,150]], [[70,150],[70,150]], [[170,150],[170,150]], [[270,150],[270,150]], [[370,150],[370,150]]],
+    star: [[[220,115],[110,60]], [[220,115],[330,60]], [[220,115],[110,170]], [[220,115],[330,170]]],
+    ring: [[[220,45],[330,115]], [[330,115],[330,185]], [[330,185],[220,205]], [[220,205],[110,185]], [[110,185],[110,115]], [[110,115],[220,45]]],
+    tree: [[[220,40],[130,105]], [[220,40],[310,105]], [[130,105],[70,170]], [[130,105],[190,170]]],
+    mesh: [[[110,60],[330,60]], [[110,60],[110,190]], [[110,60],[330,190]], [[330,60],[110,190]], [[330,60],[330,190]], [[110,190],[330,190]]]
+  };
+
+  function draw(kind){
+    if(!svg) return;
+    var links = LINKS[kind] || [];
+    var nodes = POS[kind] || [];
+    var s = '';
+    links.forEach(function(l, i){
+      s += '<line class="link" x1="' + l[0][0] + '" y1="' + l[0][1] + '" x2="' + l[1][0] + '" y2="' + l[1][1] + '" style="animation-delay:' + (i*90) + 'ms"/>';
+    });
+    nodes.forEach(function(p, i){
+      var isCenter = (kind === 'star' && i === 0) || (kind === 'tree' && i === 0);
+      s += '<circle class="node" cx="' + p[0] + '" cy="' + p[1] + '" r="13" style="animation-delay:' + (i*70) + 'ms;' + (isCenter ? 'stroke:var(--teal);stroke-width:3;' : '') + '"/>';
+      s += '<text class="lbl" x="' + (p[0]-9) + '" y="' + (p[1]+26) + '">' + (isCenter ? 'C' : 'N' + (i+1)) + '</text>';
+    });
+    svg.innerHTML = s;
+  }
+
+  document.querySelectorAll('[data-topo]').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('[data-topo]').forEach(function(x){x.classList.remove('on');});
+      b.classList.add('on');
+      draw(b.getAttribute('data-topo'));
+      note.textContent = b.getAttribute('data-note');
+    });
+  });
+  if(svg){ draw('star'); }
+
+  /* ---------------- distance -> type ---------------- */
+  var dOut = document.getElementById('dist-out');
+  document.querySelectorAll('[data-dist]').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('[data-dist]').forEach(function(x){x.classList.remove('on');});
+      b.classList.add('on');
+      dOut.textContent = b.getAttribute('data-out');
+    });
+  });
+
+  /* ---------------- campus cable ---------------- */
+  var cOut = document.getElementById('cable-out');
+  document.querySelectorAll('[data-cable]').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('[data-cable]').forEach(function(x){x.classList.remove('on');});
+      b.classList.add('on');
+      cOut.textContent = b.getAttribute('data-out');
+    });
+  });
+
+  /* ---------------- media ---------------- */
+  var mOut = document.getElementById('media-out');
+  document.querySelectorAll('[data-media]').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('[data-media]').forEach(function(x){x.classList.remove('on');});
+      b.classList.add('on');
+      mOut.textContent = b.getAttribute('data-out');
+    });
+  });
+})();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Database Concepts — अध्याय 9 नोट्स (कक्षा 12 CS 083)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Sans:wght@400;500;600&family=Azeret+Mono:wght@400;500&family=Noto+Serif+Devanagari:wght@400;600&family=Noto+Sans+Devanagari:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f3ec; --surface:#fffdf8; --surface-2:#ece7db;
+  --ink:#1c2530; --ink-dim:#5f6b76; --line:rgba(28,37,48,.14);
+  --verm:#bf4128; --verm-soft:#f8e3dd;
+  --blue:#2a5d86; --blue-soft:#e0eaf3;
+  --sage:#4f6b4a; --sage-soft:#e6ece2;
+  --code-bg:#171f27; --code-ink:#eef2f6; --code-dim:#8595a3;
+  --shadow:0 1px 2px rgba(28,37,48,.06),0 14px 30px -18px rgba(28,37,48,.4);
+  --radius:12px;
+  --font-display:'Instrument Serif','Noto Serif Devanagari',Georgia,serif;
+  --font-body:'IBM Plex Sans','Noto Sans Devanagari',system-ui,sans-serif;
+  --font-mono:'Azeret Mono','Noto Sans Devanagari',ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#101519; --surface:#181f25; --surface-2:#1f282f;
+    --ink:#eaf0f5; --ink-dim:#94a3b0; --line:rgba(234,240,245,.13);
+    --verm:#e07f65; --verm-soft:#2a1713;
+    --blue:#8ab6d9; --blue-soft:#152430;
+    --sage:#9dbb92; --sage-soft:#1a241a;
+    --code-bg:#0a0f13; --code-ink:#eef2f6; --code-dim:#7d8d9a;
+    --shadow:0 1px 2px rgba(0,0,0,.5),0 16px 36px -20px rgba(0,0,0,.9);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:var(--font-body);font-size:17px;line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+  background-image:linear-gradient(180deg,var(--bg),var(--surface-2) 150%);
+  background-attachment:fixed;
+}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+h1,h2,h3,h4{font-family:var(--font-display);font-weight:400;line-height:1.12;letter-spacing:-.01em;margin:0}
+p{margin:0 0 14px}
+a{color:var(--verm);text-underline-offset:3px}
+code{font-family:var(--font-mono);font-size:.83em;background:var(--surface-2);padding:2px 6px;border-radius:4px;border:1px solid var(--line)}
+
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--verm),var(--blue));z-index:60}
+
+.hero{padding:76px 0 56px}
+.kicker{font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--verm);margin-bottom:18px}
+.hero h1{font-size:clamp(40px,6.4vw,68px)}
+.hero h1 em{font-style:italic;color:var(--verm)}
+.hero .sub{font-size:clamp(17px,2.2vw,21px);color:var(--ink-dim);max-width:620px;margin-top:16px}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+@media(max-width:880px){.hero-grid{grid-template-columns:1fr;gap:30px}}
+
+.win{background:var(--code-bg);border-radius:10px;box-shadow:var(--shadow);overflow:hidden}
+.win-bar{display:flex;align-items:center;gap:8px;padding:9px 14px;border-bottom:1px solid rgba(255,255,255,.08)}
+.win-bar .dot{width:7px;height:7px;border-radius:50%;background:var(--code-dim);opacity:.45}
+.win-bar .name{font-family:var(--font-mono);font-size:10.5px;color:var(--code-dim);margin-left:6px;letter-spacing:.05em}
+.win pre{margin:0;padding:18px;overflow-x:auto}
+.win code,.win pre{font-family:var(--font-mono);font-size:12px;line-height:1.95;color:var(--code-ink);background:none;border:0;padding:0}
+.c-kw{color:#e9b46a}.c-fn{color:#8fc7a8}.c-str{color:#e6cf8a}.c-num{color:#e0a08f}.c-com{color:#8595a3;font-style:italic}
+.cursor{display:inline-block;width:8px;height:15px;background:var(--verm);vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+.toc{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.toc-in{display:flex;gap:5px;overflow-x:auto;padding:10px 24px;max-width:1040px;margin:0 auto;scrollbar-width:none}
+.toc-in::-webkit-scrollbar{display:none}
+.toc a{flex:0 0 auto;font-family:var(--font-mono);font-size:10px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-dim);text-decoration:none;padding:6px 10px;border-radius:6px;border:1px solid transparent;white-space:nowrap}
+.toc a:hover{color:var(--ink);border-color:var(--line);background:var(--surface)}
+
+.scene{padding:58px 0 10px;border-top:1px solid var(--line);margin-top:46px}
+.scene:first-of-type{border-top:0;margin-top:0}
+.scene-head{display:flex;align-items:baseline;gap:16px;margin-bottom:10px}
+.scene-num{font-family:var(--font-mono);font-size:10px;letter-spacing:.14em;color:var(--verm);text-transform:uppercase;flex:0 0 auto;padding-top:8px}
+.scene h2{font-size:clamp(28px,4vw,42px)}
+.story{font-family:var(--font-display);font-style:italic;font-size:clamp(19px,2.5vw,24px);color:var(--ink-dim);max-width:700px;margin:8px 0 24px;line-height:1.4}
+.lead{font-size:18px;max-width:720px}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;box-shadow:var(--shadow)}
+.card.soft{background:var(--surface-2);box-shadow:none}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+@media(max-width:840px){.cols{grid-template-columns:1fr}}
+.insight{border-left:3px solid var(--sage);background:var(--sage-soft);padding:14px 18px;border-radius:0 10px 10px 0;margin:20px 0}
+.insight b{color:var(--sage)}
+.warn{border-left:3px solid var(--verm);background:var(--verm-soft);padding:14px 18px;border-radius:0 10px 10px 0;margin:20px 0}
+.warn b{color:var(--verm)}
+
+ul.tick{list-style:none;padding:0;margin:0 0 6px}
+ul.tick li{position:relative;padding-left:24px;margin-bottom:10px}
+ul.tick li::before{content:"";position:absolute;left:4px;top:10px;width:8px;height:8px;border-radius:2px;background:var(--verm);transform:rotate(45deg)}
+
+table{width:100%;border-collapse:collapse;font-size:15.5px;margin:8px 0 4px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--font-mono);font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-dim);font-weight:400}
+tbody tr:last-child td{border-bottom:0}
+td code{font-size:12px}
+
+.widget{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;box-shadow:var(--shadow);margin:22px 0}
+.widget h4{font-family:var(--font-mono);font-size:10px;letter-spacing:.11em;text-transform:uppercase;color:var(--ink-dim);margin-bottom:14px;font-weight:400}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+button{font-family:var(--font-mono);font-size:12px;padding:9px 13px;border-radius:6px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);cursor:pointer;transition:.18s}
+button:hover{border-color:var(--verm);color:var(--verm)}
+button.on{background:var(--verm);color:#fff;border-color:var(--verm)}
+.term{background:var(--code-bg);border-radius:8px;padding:14px 16px;font-family:var(--font-mono);font-size:12px;line-height:1.9;color:var(--code-ink);min-height:92px;white-space:pre-wrap;overflow-x:auto}
+.term .p{color:#e9b46a}
+.term .ok{color:#8fc7a8}
+.term .bad{color:#ef9aa2}
+.term .dim{color:#8595a3}
+.note-line{font-size:14.5px;color:var(--ink-dim);margin-top:12px;min-height:42px}
+
+/* register table */
+.reg{width:100%;border-collapse:collapse;font-family:var(--font-mono);font-size:12.5px;background:var(--surface);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.reg th{background:var(--surface-2);color:var(--ink);font-family:var(--font-mono);text-transform:none;letter-spacing:0;font-size:12px;padding:9px 10px;border-bottom:1px solid var(--line);transition:.25s}
+.reg td{padding:8px 10px;border-bottom:1px solid var(--line);transition:.25s}
+.reg tr:last-child td{border-bottom:0}
+.reg th.hl{background:var(--verm);color:#fff}
+.reg td.hl{background:var(--verm-soft)}
+.reg th.hl2{background:var(--blue);color:#fff}
+.reg td.hl2{background:var(--blue-soft)}
+.reg th.hl3{background:var(--sage);color:#fff}
+.reg td.hl3{background:var(--sage-soft)}
+
+.dnc{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.dncard{background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:14px;text-align:center}
+.dncard b{display:block;font-family:var(--font-mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-dim);margin-bottom:6px;font-weight:400}
+.dncard span{font-family:var(--font-display);font-size:34px;line-height:1}
+
+.errs{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:840px){.errs{grid-template-columns:1fr}}
+.err{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.err .tag{font-family:var(--font-mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--verm);display:block;margin-bottom:6px}
+.err h5{font-family:var(--font-display);font-size:19px;margin:0 0 8px}
+.err p{margin:0;font-size:15px;color:var(--ink-dim)}
+.err code{font-size:11.5px}
+
+details{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 18px;margin-bottom:10px}
+details summary{cursor:pointer;font-weight:600;font-size:16px;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"+";font-family:var(--font-mono);color:var(--verm);margin-right:10px;display:inline-block;width:12px}
+details[open] summary::before{content:"–"}
+details p{margin:12px 0 0;color:var(--ink-dim)}
+
+.rv{opacity:0;transform:translateY(14px);transition:opacity .65s cubic-bezier(.2,.7,.3,1),transform .65s cubic-bezier(.2,.7,.3,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+
+footer{margin:70px 0 0;padding:34px 0 60px;border-top:1px solid var(--line);color:var(--ink-dim);font-size:14px}
+.foot-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+@media(max-width:760px){.foot-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+
+<section class="hero"><div class="wrap"><div class="hero-grid">
+  <div>
+    <div class="kicker">कक्षा 12 · Computer Science (083) · Unit 3 · अध्याय 9</div>
+    <h1>एक रजिस्टर<br><em>सुल्तान के आरक्षण काउंटर की कहानी</em></h1>
+    <p class="sub">स्टेशन पर चार काउंटर थे और चारों अपनी-अपनी कॉपी रखते थे। एक यात्री का पता बदला, तो तीन काउंटर पुराना पता बोलते रहे। फिर सुल्तान ने सबको एक रजिस्टर पर ला बैठाया — यही <b>DBMS</b> है।</p>
+  </div>
+  <div>
+    <div class="win"><div class="win-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="name">register.txt</span></div>
+      <pre><code><span class="c-fn">TICKET</span>(PNR, Yatri, Aadhaar, TrainNo, Seat)
+  4501  Amit   1111-2222  12951  S4-12
+  4502  Riya   3333-4444  12951  S4-13
+
+PNR      = <span class="c-kw">primary key</span>
+Aadhaar  = <span class="c-str">alternate key</span>
+TrainNo  = <span class="c-com">foreign key -&gt; TRAIN</span>
+<span id="typed" data-text=""></span><span class="cursor"></span></code></pre></div>
+  </div>
+</div></div></section>
+<nav class="toc"><div class="toc-in"><a href="#story">कहानी</a><a href="#dbms">DBMS</a><a href="#terms">शब्दावली</a><a href="#pk">primary</a><a href="#cand">candidate</a><a href="#fk">foreign</a><a href="#cons">constraints</a><a href="#view">view</a><a href="#err">गलतियाँ</a><a href="#exam">बोर्ड</a><a href="#sheet">चीट शीट</a></div></nav><section class="scene" id="story"><div class="scene-head rv"><span class="scene-num">दृश्य 1</span><h2>चार काउंटर, चार कॉपियाँ</h2></div><p class="story rv">“एक यात्री, चार पते — कौन सच बोल रहा है?”</p><p class="lead rv">स्टेशन पर चार काउंटर थे। हर काउंटर अपनी कॉपी रखता था। अमित का पता बदला, पर तीन कॉपियों में पुराना पता ही रहा — और टिकट गलत पते पर जाने लगा।</p><div class="rv">
+<div class="widget">
+  <h4>एक ही जानकारी, दो तरीके</h4>
+  <div class="btns">
+    <button data-fd="file" class="on">चार अलग कॉपियाँ (file system)</button>
+    <button data-fd="dbms">एक रजिस्टर (DBMS)</button>
+  </div>
+  <div id="filebox">
+    <div class="term">counter1.txt  ->  Amit, Delhi, 9811...
+counter2.txt  ->  Amit, Delhi, 9811...   (wahi data, doosri copy)
+counter3.txt  ->  Amit, Jaipur, 9811...  (purana data!)
+counter4.txt  ->  Amit, Delhi, 9811...
+
+&#10;ek jagah badla, teen jagah purana rah gaya</div>
+  </div>
+  <div id="dbmsbox" style="display:none">
+    <div class="term">TICKET table  ->  ek hi jagah, ek hi sach
+&#10;PNR 4501 | Amit | Delhi | 9811...
+&#10;badla to sab jagah badla</div>
+  </div>
+  <p class="note-line">यही अंतर है — file system में डेटा दोहराया जाता है, DBMS में एक बार रखा जाता है।</p>
+</div>
+<div class="cols">
+  <div>
+    <p><b>दिक्कत के तीन नाम:</b></p>
+    <ul class="tick">
+      <li><b>Redundancy:</b> एक ही डेटा कई जगह — जगह बर्बाद।</li>
+      <li><b>Inconsistency:</b> एक जगह बदला, बाकी जगह पुराना — हिसाब गड़बड़।</li>
+      <li><b>असुरक्षा:</b> हर कॉपी किसी के पास — कौन क्या देख रहा है, पता नहीं।</li>
+    </ul>
+  </div>
+  <div>
+    <div class="insight"><b>कहानी का मोड़:</b> सुल्तान ने चारों काउंटर की कॉपियाँ जला दीं और एक रजिस्टर बनवाया — “अब सच एक ही जगह रहेगा।”</div>
+  </div>
+</div></div></section><section class="scene" id="dbms"><div class="scene-head rv"><span class="scene-num">दृश्य 2</span><h2>एक रजिस्टर — DBMS</h2></div><p class="story rv">“सच एक ही जगह रहेगा।”</p><p class="lead rv">नए रजिस्टर में हर पंक्ति एक टिकट थी और हर खाना एक जानकारी। अब कुछ बदलना हो तो एक ही जगह बदलना पड़ता था।</p><div class="rv">
+<div class="cols">
+  <div>
+    <p><b>DBMS</b> = Database Management System — वह सॉफ़्टवेयर जो डेटा को एक जगह रखता है, खोजता है, बदलता है और सुरक्षित रखता है। जब डेटा <b>tables</b> में रहे और tables keys से जुड़ी हों, तो उसे <b>RDBMS</b> कहते हैं।</p>
+    <table>
+      <thead><tr><th>लाभ</th><th>क्यों</th></tr></thead>
+      <tbody>
+        <tr><td>redundancy कम</td><td>डेटा एक जगह, दोहराना नहीं पड़ता</td></tr>
+        <tr><td>inconsistency कम</td><td>एक बदलाव सब जगह लागू</td></tr>
+        <tr><td>साझा उपयोग</td><td>कई users एक साथ, अलग-अलग अधिकार</td></tr>
+        <tr><td>सुरक्षा</td><td>किसको क्या दिखे — तय किया जा सकता है</td></tr>
+        <tr><td>backup</td><td>एक जगह से पूरा बैकअप</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div><div class="win"><div class="win-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="name">register.sql</span></div><pre><code><span class="c-kw">CREATE TABLE</span> TICKET (
+    PNR      <span class="c-kw">INT</span> <span class="c-kw">PRIMARY KEY</span>,
+    Yatri    <span class="c-kw">VARCHAR</span>(<span class="c-num">30</span>),
+    Aadhaar  <span class="c-kw">CHAR</span>(<span class="c-num">9</span>) <span class="c-kw">UNIQUE</span>,
+    TrainNo  <span class="c-kw">INT</span>,
+    Seat     <span class="c-kw">CHAR</span>(<span class="c-num">6</span>)
+);</code></pre></div>
+    <div class="insight" style="margin-top:16px"><b>याद रखिए:</b> table बनाना = एक रजिस्टर बनाना। एक बार ढाँचा तय, फिर हज़ारों प्रविष्टियाँ उसी ढाँचे में।</div>
+  </div>
+</div></div></section><section class="scene" id="terms"><div class="scene-head rv"><span class="scene-num">दृश्य 3</span><h2>रजिस्टर की भाषा — शब्दावली</h2></div><p class="story rv">“हर खाने का नाम, हर पंक्ति का नाम।”</p><p class="lead rv">सुल्तान ने रजिस्टर के ऊपर खानों के नाम लिखे और नीचे हर यात्री की एक पंक्ति। बस इतना — और पूरी database की भाषा बन गई।</p><div class="rv">
+<p>रजिस्टर की अपनी भाषा है। यही पाँच शब्द हर 1 अंक वाले प्रश्न का आधार हैं।</p>
+<table class="reg" id="reg">
+<thead><tr>
+<th data-col="pnr">PNR</th>
+<th data-col="name">Yatri</th>
+<th data-col="aad">Aadhaar</th>
+<th data-col="train">TrainNo</th>
+<th data-col="seat">Seat</th>
+</tr></thead>
+<tbody>
+<tr><td data-col="pnr">4501</td><td data-col="name">Amit</td><td data-col="aad">1111-2222</td><td data-col="train">12951</td><td data-col="seat">S4-12</td></tr>
+<tr><td data-col="pnr">4502</td><td data-col="name">Riya</td><td data-col="aad">3333-4444</td><td data-col="train">12951</td><td data-col="seat">S4-13</td></tr>
+<tr><td data-col="pnr">4503</td><td data-col="name">Amit</td><td data-col="aad">5555-6666</td><td data-col="train">12301</td><td data-col="seat">B2-07</td></tr>
+</tbody></table>
+<div class="widget">
+  <h4>degree और cardinality — खुद बदलकर देखिए</h4>
+  <div class="btns">
+    <button data-dn="row+">+ पंक्ति (row)</button>
+    <button data-dn="row-">− पंक्ति</button>
+    <button data-dn="col+">+ column</button>
+    <button data-dn="col-">− column</button>
+    <button data-dn="reset">शुरू से</button>
+  </div>
+  <div class="dnc">
+    <div class="dncard"><b>degree</b><span id="deg-val">5</span></div>
+    <div class="dncard"><b>cardinality</b><span id="car-val">3</span></div>
+  </div>
+  <p class="note-line" id="dn-msg"></p>
+</div>
+<table>
+  <thead><tr><th>शब्द</th><th>अर्थ</th><th>यहाँ</th></tr></thead>
+  <tbody>
+    <tr><td>Relation</td><td>पूरी table</td><td>TICKET</td></tr>
+    <tr><td>Tuple</td><td>एक पंक्ति (record)</td><td>4501, Amit, …</td></tr>
+    <tr><td>Attribute</td><td>एक column (field)</td><td>Yatri</td></tr>
+    <tr><td>Domain</td><td>उस column के स्वीकार्य मान</td><td>Seat = S4-12 जैसा</td></tr>
+    <tr><td>Degree</td><td>columns की संख्या</td><td>5</td></tr>
+    <tr><td>Cardinality</td><td>rows की संख्या</td><td>3</td></tr>
+  </tbody>
+</table>
+<div class="warn"><b>सबसे आम गलती:</b> degree और cardinality उलट देना। <b>degree = columns</b>, <b>cardinality = rows</b>। यही जोड़ी हर वर्ष पूछी जाती है।</div></div></section><section class="scene" id="pk"><div class="scene-head rv"><span class="scene-num">दृश्य 4</span><h2>टिकट की पहचान — primary key</h2></div><p class="story rv">“हर टिकट का अपना नंबर, वरना भीड़ में कौन किसका?”</p><p class="lead rv">सुल्तान ने हर टिकट पर एक नंबर लगाया — PNR। अब किसी भी टिकट को उसके नंबर से पहचाना जा सकता था, नाम से नहीं।</p><div class="rv">
+<p>हर टिकट की एक पहचान चाहिए — और वह है <b>PNR</b>। ऐसी पहचान को <b>primary key</b> कहते हैं।</p>
+<div class="widget">
+  <h4>कौन-सा column कौन-सी key है</h4>
+  <div class="btns">
+    <button data-key="pnr" data-cls="hl" data-out="PNR  ->  PRIMARY KEY&#10;&#10;हर टिकट के लिए अलग।&#10;NULL नहीं हो सकता।&#10;इसी से पंक्ति पहचानी जाती है।">PNR</button>
+    <button data-key="aad" data-cls="hl2" data-out="Aadhaar  ->  ALTERNATE KEY&#10;&#10;यह भी हर यात्री के लिए अलग है,&#10;इसलिए primary बन सकता था —&#10;पर PNR चुना गया, तो यह alternate रह गया।">Aadhaar</button>
+    <button data-key="train" data-cls="hl3" data-out="TrainNo  ->  FOREIGN KEY&#10;&#10;यह TRAIN table की primary key की ओर जाता है।&#10;यहाँ यह दोहरा सकता है (एक ही गाड़ी में कई यात्री)।">TrainNo</button>
+    <button data-key="name" data-cls="hl" data-out="Yatri  ->  key नहीं&#10;&#10;दो यात्रियों का नाम एक जैसा हो सकता है (यहाँ Amit दो बार है),&#10;इसलिए यह पंक्ति नहीं पहचान सकता।">Yatri</button>
+  </div>
+  <table class="reg" id="reg">
+<thead><tr>
+<th data-col="pnr">PNR</th>
+<th data-col="name">Yatri</th>
+<th data-col="aad">Aadhaar</th>
+<th data-col="train">TrainNo</th>
+<th data-col="seat">Seat</th>
+</tr></thead>
+<tbody>
+<tr><td data-col="pnr">4501</td><td data-col="name">Amit</td><td data-col="aad">1111-2222</td><td data-col="train">12951</td><td data-col="seat">S4-12</td></tr>
+<tr><td data-col="pnr">4502</td><td data-col="name">Riya</td><td data-col="aad">3333-4444</td><td data-col="train">12951</td><td data-col="seat">S4-13</td></tr>
+<tr><td data-col="pnr">4503</td><td data-col="name">Amit</td><td data-col="aad">5555-6666</td><td data-col="train">12301</td><td data-col="seat">B2-07</td></tr>
+</tbody></table>
+  <div class="term" id="key-out" style="margin-top:12px">कोई column चुनिए…</div>
+</div>
+<div class="cols">
+  <div>
+    <p><b>primary key के दो नियम:</b></p>
+    <ul class="tick">
+      <li><b>अद्वितीय:</b> एक ही मान दो पंक्तियों में नहीं।</li>
+      <li><b>NULL नहीं:</b> खाली पहचान, पहचान नहीं होती।</li>
+    </ul>
+  </div>
+  <div>
+    <div class="insight"><b>एक table में एक ही primary key</b> होती है — पर वह एक column की हो या कई columns का समूह (composite key)।</div>
+  </div>
+</div></div></section><section class="scene" id="cand"><div class="scene-head rv"><span class="scene-num">दृश्य 5</span><h2>दो पहचान, एक चुनाव — candidate और alternate</h2></div><p class="story rv">“दो नंबर थे, पर टिकट पर एक ही लिखा।”</p><p class="lead rv">रजिस्टर में Aadhaar भी लिखा था — पर टिकट पहचानने के लिए PNR ही चुना गया, क्योंकि वह छोटा और स्थायी था। बाकी वाला नंबर “alternate” रह गया।</p><div class="rv">
+<p>अब सोचिए — Aadhaar भी तो हर यात्री का अलग है। फिर PNR ही क्यों चुना गया? यहीं <b>candidate</b> और <b>alternate</b> key का खेल है।</p>
+<table>
+  <thead><tr><th>Key</th><th>अर्थ</th><th>यहाँ</th></tr></thead>
+  <tbody>
+    <tr><td><b>Candidate key</b></td><td>हर वह column जो पंक्ति को अद्वितीय पहचान सके</td><td>PNR और Aadhaar</td></tr>
+    <tr><td><b>Primary key</b></td><td>candidate keys में से चुनी गई एक</td><td>PNR</td></tr>
+    <tr><td><b>Alternate key</b></td><td>जो candidate key primary नहीं बनी</td><td>Aadhaar</td></tr>
+    <tr><td><b>Composite key</b></td><td>दो या अधिक columns मिलकर पहचानें</td><td>(PNR, Seat) — ज़रूरत पड़ने पर</td></tr>
+  </tbody>
+</table>
+<div class="card soft" style="margin-top:16px">
+  <p style="margin:0"><b>सूत्र याद रखिए:</b> <b>candidate keys = primary key + alternate keys</b>। इसीलिए यदि 2 candidate keys हैं और 1 primary चुनी गई, तो alternate key = 1। यही प्रश्न 2026 में सीधे पूछा गया था।</p>
+</div>
+<div class="warn" style="margin-top:16px"><b>ध्यान:</b> table में primary key हमेशा <b>एक</b>, candidate keys <b>कई</b>, और alternate keys = candidate − 1।</div></div></section><section class="scene" id="fk"><div class="scene-head rv"><span class="scene-num">दृश्य 6</span><h2>दो रजिस्टर, एक कड़ी — foreign key</h2></div><p class="story rv">“यह नंबर किसी और रजिस्टर का पता है।”</p><p class="lead rv">सुल्तान ने देखा — टिकट पर लिखा TrainNo असल में दूसरे रजिस्टर (गाड़ियों की सूची) की ओर इशारा कर रहा था। वही कड़ी दो रजिस्टरों को जोड़ती थी।</p><div class="rv">
+<p>अब सबसे ज़रूरी जोड़ — <b>TrainNo</b>। यह अकेला कुछ नहीं बताता, पर वह एक <b>दूसरी table</b> की ओर इशारा करता है।</p>
+<div class="cols">
+  <div>
+    <h4 style="font-family:var(--font-mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-dim);margin-bottom:8px">TICKET</h4>
+    <table class="reg" id="reg">
+<thead><tr>
+<th data-col="pnr">PNR</th>
+<th data-col="name">Yatri</th>
+<th data-col="aad">Aadhaar</th>
+<th data-col="train">TrainNo</th>
+<th data-col="seat">Seat</th>
+</tr></thead>
+<tbody>
+<tr><td data-col="pnr">4501</td><td data-col="name">Amit</td><td data-col="aad">1111-2222</td><td data-col="train">12951</td><td data-col="seat">S4-12</td></tr>
+<tr><td data-col="pnr">4502</td><td data-col="name">Riya</td><td data-col="aad">3333-4444</td><td data-col="train">12951</td><td data-col="seat">S4-13</td></tr>
+<tr><td data-col="pnr">4503</td><td data-col="name">Amit</td><td data-col="aad">5555-6666</td><td data-col="train">12301</td><td data-col="seat">B2-07</td></tr>
+</tbody></table>
+  </div>
+  <div>
+    <h4 style="font-family:var(--font-mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-dim);margin-bottom:8px">TRAIN</h4>
+    <table class="reg">
+      <thead><tr><th>TrainNo</th><th>Name</th><th>From</th></tr></thead>
+      <tbody>
+        <tr><td>12951</td><td>Rajdhani</td><td>Delhi</td></tr>
+        <tr><td>12301</td><td>Howrah Exp</td><td>Kolkata</td></tr>
+      </tbody>
+    </table>
+    <div class="insight" style="margin-top:14px"><b>संबंध:</b> TICKET का TrainNo = TRAIN की primary key। इसीलिए TICKET में वही गाड़ी-नंबर आ सकता है जो TRAIN में मौजूद हो — यही <b>referential integrity</b> है।</div>
+  </div>
+</div>
+<table style="margin-top:16px">
+  <thead><tr><th>आधार</th><th>Primary key</th><th>Foreign key</th></tr></thead>
+  <tbody>
+    <tr><td>काम</td><td>अपनी table में पंक्ति पहचानती है</td><td>दूसरी table से संबंध बनाती है</td></tr>
+    <tr><td>दोहराव</td><td>नहीं</td><td>हाँ (एक गाड़ी, कई यात्री)</td></tr>
+    <tr><td>NULL</td><td>नहीं</td><td>हाँ (टिकट पर गाड़ी तय न हो)</td></tr>
+  </tbody>
+</table></div></section><section class="scene" id="cons"><div class="scene-head rv"><span class="scene-num">दृश्य 7</span><h2>रजिस्टर के नियम — constraints</h2></div><p class="story rv">“जो गाड़ी है ही नहीं, उसका टिकट कैसा?”</p><p class="lead rv">सुल्तान ने तीन नियम बोर्ड पर टाँग दिए — पहचान कभी खाली नहीं, गाड़ी-नंबर असली हो, और खाने में उसी तरह का मान।</p><div class="rv">
+<p>रजिस्टर में कोई भी मनमानी प्रविष्टि नहीं चल सकती — कुछ नियम हैं, जिन्हें <b>constraints</b> कहते हैं।</p>
+<table>
+  <thead><tr><th>Constraint</th><th>नियम</th><th>उदाहरण</th></tr></thead>
+  <tbody>
+    <tr><td><b>Entity integrity</b></td><td>primary key न NULL, न दोहराव</td><td>PNR हमेशा भरा और अलग</td></tr>
+    <tr><td><b>Referential integrity</b></td><td>foreign key का मान या NULL हो, या दूसरी table में मौजूद</td><td>TrainNo 12951 TRAIN में होना चाहिए</td></tr>
+    <tr><td><b>Domain</b></td><td>मान उसी प्रकार का हो जो तय है</td><td>Seat में केवल अक्षर-अंक</td></tr>
+    <tr><td><b>NOT NULL</b></td><td>खाली न छोड़ें</td><td>Yatri NOT NULL</td></tr>
+    <tr><td><b>UNIQUE</b></td><td>दोहराव नहीं (NULL चल सकता है)</td><td>Aadhaar UNIQUE</td></tr>
+    <tr><td><b>CHECK</b></td><td>शर्त पूरी हो</td><td>Seat में “-” ज़रूर हो</td></tr>
+  </tbody>
+</table>
+<div class="insight"><b>कहानी में:</b> एक बार किसी ने टिकट पर गाड़ी-नंबर 99999 लिख दिया, जो किसी भी रजिस्टर में नहीं था। सुल्तान ने वह टिकट लौटा दिया — “जो गाड़ी है ही नहीं, उसका टिकट कैसा?”</div></div></section><section class="scene" id="view"><div class="scene-head rv"><span class="scene-num">दृश्य 8</span><h2>खिड़की से झाँकना — view</h2></div><p class="story rv">“पूरा रजिस्टर नहीं, बस एक खिड़की।”</p><p class="lead rv">बाहर लगे बोर्ड पर सिर्फ़ गाड़ी और सीट लिखी थी। रजिस्टर वहीं अंदर था, पर हर किसी को पूरा दिखाने की ज़रूरत नहीं पड़ी।</p><div class="rv">
+<p>कभी-कभी पूरा रजिस्टर दिखाना ठीक नहीं होता — जैसे किसी को केवल “कौन-सी गाड़ी कितने बजे” देखना हो, यात्रियों का पता नहीं। इसके लिए <b>view</b> होता है।</p>
+<div class="cols">
+  <div><div class="win"><div class="win-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="name">view.sql</span></div><pre><code><span class="c-kw">CREATE VIEW</span> seat_list <span class="c-kw">AS</span>
+<span class="c-kw">SELECT</span> TrainNo, Seat
+<span class="c-kw">FROM</span> TICKET;
+
+<span class="c-com">-- ab sirf itna dikhega</span>
+<span class="c-kw">SELECT</span> * <span class="c-kw">FROM</span> seat_list;</code></pre></div></div>
+  <div>
+    <p><b>view</b> एक <b>virtual table</b> है — यह अपना डेटा नहीं रखती, बल्कि मूल table से हर बार निकालकर दिखाती है।</p>
+    <ul class="tick">
+      <li><b>सुरक्षा:</b> संवेदनशील columns छिप जाते हैं (जैसे Aadhaar)।</li>
+      <li><b>सरलता:</b> जटिल query एक नाम में सिमट जाती है।</li>
+      <li><b>ध्यान:</b> view में डेटा स्वयं नहीं होता — इसलिए उसे table मत समझिए।</li>
+    </ul>
+    <div class="insight"><b>कहानी में:</b> सुल्तान ने दरवाज़े पर एक छोटा बोर्ड लगाया — “केवल गाड़ी और सीट”। पूरा रजिस्टर किसी को दिखाना नहीं पड़ा।</div>
+  </div>
+</div></div></section><section class="scene" id="err"><div class="scene-head rv"><span class="scene-num">दृश्य 9</span><h2>छह गलतियाँ जो अंक ले जाती हैं</h2></div><p class="story rv">“रजिस्टर सही, गिनती गलत।”</p><p class="lead rv">यह अध्याय छोटा है, पर Unit 3 का पहला हिस्सा है — और यहीं की शब्दावली आगे SQL में काम आती है।</p><div class="rv">
+<div class="errs">
+  <div class="err"><span class="tag">गलती 1</span><h5>degree और cardinality उलटना</h5>
+    <p>degree = columns, cardinality = rows। “2 tuples और 3 attributes” में cardinality 2 है, 3 नहीं।</p></div>
+  <div class="err"><span class="tag">गलती 2</span><h5>alternate की गिनती</h5>
+    <p>alternate = candidate − primary। दो candidate और एक primary पर alternate <b>1</b> होगी, 2 नहीं।</p></div>
+  <div class="err"><span class="tag">गलती 3</span><h5>foreign key में दोहराव को गलत मानना</h5>
+    <p>एक ही गाड़ी में कई यात्री — दोहराव वहाँ बिलकुल वैध है।</p></div>
+  <div class="err"><span class="tag">गलती 4</span><h5>primary key में NULL मानना</h5>
+    <p>primary key कभी NULL नहीं हो सकती — यही entity integrity है।</p></div>
+  <div class="err"><span class="tag">गलती 5</span><h5>view को table समझना</h5>
+    <p>view virtual है — उसका अपना डेटा नहीं होता।</p></div>
+  <div class="err"><span class="tag">गलती 6</span><h5>परिभाषा बिना उदाहरण</h5>
+    <p>keys वाले उत्तर में उदाहरण ज़रूरी है — वरना आधा अंक कटता है।</p></div>
+</div></div></section><section class="scene" id="exam"><div class="scene-head rv"><span class="scene-num">दृश्य 10</span><h2>बोर्ड में क्या आता है</h2></div><p class="story rv">“एक अंक, पर पक्का।”</p><p class="lead rv">2026 में इस अध्याय से तीन प्रश्न आए — सब 1 अंक के। यही शब्दावली आगे SQL और keys के प्रश्नों में लौटती है।</p><div class="rv">
+<div class="cols">
+  <div>
+    <table>
+      <thead><tr><th>वर्ष</th><th>प्रश्न</th><th>अंक</th></tr></thead>
+      <tbody>
+        <tr><td>2024</td><td>—</td><td>—</td></tr>
+        <tr><td>2025</td><td>1</td><td>1</td></tr>
+        <tr><td>2026</td><td>3</td><td>3</td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:14px;color:var(--ink-dim);margin-top:8px">CBSE 083 के मुख्य प्रश्नपत्रों का अध्याय-वार विश्लेषण। पूरा Unit 3 बीस अंक का है।</p>
+  </div>
+  <div>
+    <ul class="tick">
+      <li><b>1 अंक:</b> alternate keys की गिनती, degree/cardinality, Assertion-Reason।</li>
+      <li><b>2 अंक:</b> alternate key या primary key परिभाषा + उदाहरण।</li>
+      <li><b>3 अंक:</b> तीन keys समझाइए, table देखकर key पहचानिए।</li>
+      <li><b>हर उत्तर में:</b> परिभाषा + उदाहरण + कारण।</li>
+    </ul>
+    <div class="insight"><b>उत्तर का ढाँचा:</b> “alternate key = candidate keys − primary key; जैसे यहाँ PNR primary है तो Aadhaar alternate।” — संख्या, सूत्र और उदाहरण, तीनों।</div>
+  </div>
+</div></div></section><section class="scene" id="sheet"><div class="scene-head rv"><span class="scene-num">दृश्य 11</span><h2>चीट शीट और आखिरी जाँच</h2></div><p class="story rv">“रजिस्टर बना, नियम टँगे।”</p><p class="lead rv">पूरा अध्याय एक तालिका में — परीक्षा से एक रात पहले बस यही देख लीजिए।</p><div class="rv">
+<table>
+  <thead><tr><th>पूछा गया</th><th>उत्तर</th></tr></thead>
+  <tbody>
+    <tr><td>table को क्या कहते हैं</td><td>relation</td></tr>
+    <tr><td>row को</td><td>tuple</td></tr>
+    <tr><td>column को</td><td>attribute</td></tr>
+    <tr><td>columns की संख्या</td><td>degree</td></tr>
+    <tr><td>rows की संख्या</td><td>cardinality</td></tr>
+    <tr><td>primary बनने योग्य key</td><td>candidate key</td></tr>
+    <tr><td>primary न बनी candidate</td><td>alternate key</td></tr>
+    <tr><td>दूसरी table से जोड़ने वाली</td><td>foreign key</td></tr>
+  </tbody>
+</table>
+<h3 style="margin:34px 0 14px;font-size:24px">पाँच छोटे प्रश्न — खुद जाँचिए</h3>
+<details><summary>1. DBMS का पूरा नाम?</summary><p>Database Management System — वह सॉफ़्टवेयर जो डेटा एक जगह रखता, खोजता और सुरक्षित रखता है।</p></details>
+<details><summary>2. degree और cardinality में अंतर?</summary><p>degree = columns की संख्या; cardinality = rows (tuples) की संख्या।</p></details>
+<details><summary>3. दो candidate keys और एक primary — alternate कितनी?</summary><p>एक — क्योंकि alternate = candidate − primary = 2 − 1 = 1।</p></details>
+<details><summary>4. primary key में NULL क्यों नहीं?</summary><p>क्योंकि पहचान खाली नहीं हो सकती — यही entity integrity का नियम है।</p></details>
+<details><summary>5. foreign key में दोहराव क्यों चलता है?</summary><p>क्योंकि वह संबंध बताती है, पहचान नहीं — एक ही गाड़ी में कई यात्री हो सकते हैं।</p></details></div></section>
+<footer><div class="wrap"><div class="foot-grid">
+  <div><b>स्रोत:</b> CBSE Computer Science (083) कक्षा 12 का पाठ्यक्रम — Unit 3 में database concepts, relational model, relation/tuple/attribute, degree, cardinality, keys (primary, candidate, alternate, foreign) और integrity constraints शामिल हैं। बोर्ड के आँकड़े CBSE के 2024, 2025 और 2026 मुख्य प्रश्नपत्रों के अध्याय-वार विश्लेषण से।</div>
+  <div><b>कैसे पढ़ें:</b> पहले कहानी, फिर degree/cardinality वाला बटन दबाकर खुद बदलिए, फिर key वाले बटन से columns पहचानिए। अंत में चीट शीट और पाँच प्रश्न।</div>
+</div></div></footer>
+<script>
+var L = {"dn":"अभी %r पंक्तियाँ और %c columns हैं — cardinality = %r, degree = %c।"};
+
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var bar = document.getElementById('bar');
+  function prog(){
+    var h = document.documentElement;
+    var p = h.scrollTop / (h.scrollHeight - h.clientHeight || 1);
+    bar.style.width = (p*100).toFixed(1) + '%';
+  }
+  document.addEventListener('scroll', prog, {passive:true}); prog();
+
+  var rv = document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window && !reduce){
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+    }, {threshold:.12, rootMargin:'0px 0px -40px 0px'});
+    rv.forEach(function(el){ io.observe(el); });
+  } else { rv.forEach(function(el){ el.classList.add('in'); }); }
+
+  var tw = document.getElementById('typed');
+  if(tw){
+    var txt = tw.getAttribute('data-text');
+    if(reduce){ tw.textContent = txt; }
+    else{ var i=0; (function s(){ if(i<=txt.length){ tw.textContent = txt.slice(0,i); i++; setTimeout(s,16);} })(); }
+  }
+
+  /* ---------- key highlighter ---------- */
+  var reg = document.getElementById('reg');
+  var kOut = document.getElementById('key-out');
+  document.querySelectorAll('[data-key]').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('[data-key]').forEach(function(x){x.classList.remove('on');});
+      b.classList.add('on');
+      var col = b.getAttribute('data-key');
+      var cls = b.getAttribute('data-cls');
+      if(reg){
+        reg.querySelectorAll('th,td').forEach(function(c){ c.classList.remove('hl','hl2','hl3'); });
+        reg.querySelectorAll('[data-col="' + col + '"]').forEach(function(c){ c.classList.add(cls); });
+      }
+      kOut.textContent = b.getAttribute('data-out');
+    });
+  });
+
+  /* ---------- degree / cardinality ---------- */
+  var rows = 3, cols = 5;
+  var dDeg = document.getElementById('deg-val');
+  var dCar = document.getElementById('car-val');
+  var dMsg = document.getElementById('dn-msg');
+  function paint(){
+    if(dDeg) dDeg.textContent = cols;
+    if(dCar) dCar.textContent = rows;
+    if(dMsg){
+      dMsg.textContent = L.dn.replace('%r', rows).replace('%c', cols);
+    }
+  }
+  document.querySelectorAll('[data-dn]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var k = b.getAttribute('data-dn');
+      if(k === 'row+') rows++;
+      if(k === 'row-') rows = Math.max(1, rows-1);
+      if(k === 'col+') cols++;
+      if(k === 'col-') cols = Math.max(1, cols-1);
+      if(k === 'reset'){ rows = 3; cols = 5; }
+      paint();
+    });
+  });
+  if(dDeg) paint();
+
+  /* ---------- file vs dbms ---------- */
+  var fv = document.getElementById('filebox');
+  var dv = document.getElementById('dbmsbox');
+  document.querySelectorAll('[data-fd]').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('[data-fd]').forEach(function(x){x.classList.remove('on');});
+      b.classList.add('on');
+      var v = b.getAttribute('data-fd');
+      fv.style.display = (v === 'file') ? 'block' : 'none';
+      dv.style.display = (v === 'dbms') ? 'block' : 'none';
+    });
+  });
+})();
+
+</script>
+</body>
+</html>

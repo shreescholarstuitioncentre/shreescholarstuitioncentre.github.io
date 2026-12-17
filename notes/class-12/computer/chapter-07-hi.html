@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Computer Networks — अध्याय 7 नोट्स (कक्षा 12 CS 083)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700&family=DM+Sans:wght@400;500;700&family=Azeret+Mono:wght@400;500&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef1f5; --surface:#ffffff; --surface-2:#e3e8ee;
+  --ink:#16202b; --ink-dim:#5c6b7a; --line:rgba(22,32,43,.13);
+  --teal:#0f766e; --teal-soft:#dcefec;
+  --coral:#b34a2f; --coral-soft:#f7e4dd;
+  --slate:#3b5468; --slate-soft:#e2eaf0;
+  --code-bg:#121a22; --code-ink:#e9eff4; --code-dim:#8195a5;
+  --shadow:0 1px 2px rgba(22,32,43,.06),0 14px 30px -18px rgba(22,32,43,.4);
+  --radius:12px;
+  --font-display:'Bricolage Grotesque','Noto Sans Devanagari',system-ui,sans-serif;
+  --font-body:'DM Sans','Noto Sans Devanagari',system-ui,sans-serif;
+  --font-mono:'Azeret Mono','Noto Sans Devanagari',ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0f151b; --surface:#161f27; --surface-2:#1d2831;
+    --ink:#e8eef4; --ink-dim:#93a3b3; --line:rgba(232,238,244,.13);
+    --teal:#4fc2b4; --teal-soft:#12241f;
+    --coral:#e08063; --coral-soft:#2a1a14;
+    --slate:#8fb0c8; --slate-soft:#18232d;
+    --code-bg:#0a0f14; --code-ink:#e9eff4; --code-dim:#7d8fa0;
+    --shadow:0 1px 2px rgba(0,0,0,.5),0 16px 36px -20px rgba(0,0,0,.9);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:var(--font-body);font-size:17px;line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+  background-image:linear-gradient(180deg,var(--bg),var(--surface-2) 150%);
+  background-attachment:fixed;
+}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+h1,h2,h3,h4{font-family:var(--font-display);font-weight:700;line-height:1.1;letter-spacing:-.02em;margin:0}
+p{margin:0 0 14px}
+a{color:var(--teal);text-underline-offset:3px}
+code{font-family:var(--font-mono);font-size:.84em;background:var(--surface-2);padding:2px 6px;border-radius:4px;border:1px solid var(--line)}
+
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--teal),var(--coral));z-index:60}
+
+.hero{padding:76px 0 56px}
+.kicker{font-family:var(--font-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);margin-bottom:18px}
+.hero h1{font-size:clamp(38px,6vw,64px)}
+.hero h1 em{font-style:normal;color:var(--teal)}
+.hero .sub{font-size:clamp(17px,2.2vw,21px);color:var(--ink-dim);max-width:620px;margin-top:16px}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+@media(max-width:880px){.hero-grid{grid-template-columns:1fr;gap:30px}}
+
+.win{background:var(--code-bg);border-radius:10px;box-shadow:var(--shadow);overflow:hidden}
+.win-bar{display:flex;align-items:center;gap:8px;padding:9px 14px;border-bottom:1px solid rgba(255,255,255,.08)}
+.win-bar .dot{width:7px;height:7px;border-radius:50%;background:var(--code-dim);opacity:.45}
+.win-bar .name{font-family:var(--font-mono);font-size:11px;color:var(--code-dim);margin-left:6px;letter-spacing:.05em}
+.win pre{margin:0;padding:18px;overflow-x:auto}
+.win code,.win pre{font-family:var(--font-mono);font-size:12.5px;line-height:1.95;color:var(--code-ink);background:none;border:0;padding:0}
+.c-kw{color:#e9b46a}.c-fn{color:#8fd0c4}.c-str{color:#e6cf8a}.c-num{color:#e0a08f}.c-com{color:#8195a5;font-style:italic}
+.cursor{display:inline-block;width:8px;height:15px;background:var(--teal);vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+.toc{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.toc-in{display:flex;gap:5px;overflow-x:auto;padding:10px 24px;max-width:1040px;margin:0 auto;scrollbar-width:none}
+.toc-in::-webkit-scrollbar{display:none}
+.toc a{flex:0 0 auto;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-dim);text-decoration:none;padding:6px 10px;border-radius:6px;border:1px solid transparent;white-space:nowrap}
+.toc a:hover{color:var(--ink);border-color:var(--line);background:var(--surface)}
+
+.scene{padding:58px 0 10px;border-top:1px solid var(--line);margin-top:46px}
+.scene:first-of-type{border-top:0;margin-top:0}
+.scene-head{display:flex;align-items:baseline;gap:16px;margin-bottom:10px}
+.scene-num{font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;color:var(--teal);text-transform:uppercase;flex:0 0 auto;padding-top:7px}
+.scene h2{font-size:clamp(26px,3.8vw,40px)}
+.story{font-size:clamp(18px,2.3vw,22px);color:var(--ink-dim);max-width:700px;margin:8px 0 24px;line-height:1.45;border-left:2px solid var(--teal);padding-left:16px}
+.lead{font-size:18px;max-width:720px}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;box-shadow:var(--shadow)}
+.card.soft{background:var(--surface-2);box-shadow:none}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+@media(max-width:840px){.cols{grid-template-columns:1fr}}
+.insight{border-left:3px solid var(--teal);background:var(--teal-soft);padding:14px 18px;border-radius:0 10px 10px 0;margin:20px 0}
+.insight b{color:var(--teal)}
+.warn{border-left:3px solid var(--coral);background:var(--coral-soft);padding:14px 18px;border-radius:0 10px 10px 0;margin:20px 0}
+.warn b{color:var(--coral)}
+
+ul.tick{list-style:none;padding:0;margin:0 0 6px}
+ul.tick li{position:relative;padding-left:24px;margin-bottom:10px}
+ul.tick li::before{content:"";position:absolute;left:4px;top:10px;width:8px;height:8px;border-radius:2px;background:var(--teal);transform:rotate(45deg)}
+
+table{width:100%;border-collapse:collapse;font-size:15.5px;margin:8px 0 4px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-dim);font-weight:400}
+tbody tr:last-child td{border-bottom:0}
+td code{font-size:12px}
+
+.widget{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;box-shadow:var(--shadow);margin:22px 0}
+.widget h4{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--ink-dim);margin-bottom:14px;font-weight:400}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+button{font-family:var(--font-mono);font-size:12px;padding:9px 13px;border-radius:6px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);cursor:pointer;transition:.18s}
+button:hover{border-color:var(--teal);color:var(--teal)}
+button.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.term{background:var(--code-bg);border-radius:8px;padding:14px 16px;font-family:var(--font-mono);font-size:12px;line-height:1.9;color:var(--code-ink);min-height:92px;white-space:pre-wrap;overflow-x:auto}
+.term .p{color:#e9b46a}
+.term .ok{color:#8fd0c4}
+.term .bad{color:#ef8f95}
+.term .dim{color:#8195a5}
+.note-line{font-size:14.5px;color:var(--ink-dim);margin-top:12px;min-height:42px}
+
+/* topology stage */
+.topo{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center}
+@media(max-width:720px){.topo{grid-template-columns:1fr}}
+#toposvg{width:100%;height:230px;background:var(--surface-2);border-radius:10px;border:1px solid var(--line)}
+#toposvg .link{stroke:var(--teal);stroke-width:2.5;fill:none;stroke-dasharray:220;stroke-dashoffset:220;animation:draw .7s ease-out forwards}
+#toposvg .node{fill:var(--surface);stroke:var(--slate);stroke-width:2;animation:pop .35s ease-out both}
+#toposvg .lbl{font-family:var(--font-mono);font-size:9px;fill:var(--ink-dim)}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){#toposvg .link{animation:none;stroke-dashoffset:0}#toposvg .node{animation:none}}
+
+.errs{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:840px){.errs{grid-template-columns:1fr}}
+.err{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.err .tag{font-family:var(--font-mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--coral);display:block;margin-bottom:6px}
+.err h5{font-family:var(--font-display);font-size:17px;margin:0 0 8px}
+.err p{margin:0;font-size:15px;color:var(--ink-dim)}
+.err code{font-size:11.5px}
+
+details{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 18px;margin-bottom:10px}
+details summary{cursor:pointer;font-weight:600;font-size:16px;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"+";font-family:var(--font-mono);color:var(--teal);margin-right:10px;display:inline-block;width:12px}
+details[open] summary::before{content:"–"}
+details p{margin:12px 0 0;color:var(--ink-dim)}
+
+.rv{opacity:0;transform:translateY(14px);transition:opacity .65s cubic-bezier(.2,.7,.3,1),transform .65s cubic-bezier(.2,.7,.3,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+
+footer{margin:70px 0 0;padding:34px 0 60px;border-top:1px solid var(--line);color:var(--ink-dim);font-size:14px}
+.foot-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+@media(max-width:760px){.foot-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+
+<section class="hero"><div class="wrap"><div class="hero-grid">
+  <div>
+    <div class="kicker">कक्षा 12 · Computer Science (083) · Unit 2 · अध्याय 7</div>
+    <h1>कावेरी का संदेश<br><em>दो गाँवों को जोड़ने की कहानी</em></h1>
+    <p class="sub">कावेरी को अपने भाई के गाँव एक संदेश भेजना था। पहले रस्सी बाँधी गई, फिर डंडे बजे, फिर बिजली की रोशनी — और हर बार एक नया सवाल: कितनी दूर, किस रास्ते से, किस भाषा में? यही सब मिलकर <b>कंप्यूटर नेटवर्क</b> है।</p>
+  </div>
+  <div>
+    <div class="win"><div class="win-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="name">network.txt</span></div>
+      <pre><code>2 computers + 1 cable      = <span class="c-fn">network</span>
+kitni door?  10 m / 1 km / 30 km / desh
+kaise jude?  bus / star / ring / tree / mesh
+kis raaste?  cable / radio / fibre
+kis bhasha?  <span class="c-str">TCP/IP, HTTP, FTP, SMTP</span>
+<span id="typed" data-text=""></span><span class="cursor"></span></code></pre></div>
+  </div>
+</div></div></section>
+<nav class="toc"><div class="toc-in"><a href="#story">कहानी</a><a href="#topo">टोपोलॉजी</a><a href="#types">प्रकार</a><a href="#devices">उपकरण</a><a href="#media">मीडिया</a><a href="#case">केस</a><a href="#err">गलतियाँ</a><a href="#exam">बोर्ड</a><a href="#sheet">चीट शीट</a></div></nav><section class="scene" id="story"><div class="scene-head rv"><span class="scene-num">दृश्य 1</span><h2>दो गाँव, एक संदेश</h2></div><p class="story rv">“संदेश एक है — रास्ते अनेक।”</p><p class="lead rv">कावेरी के गाँव से भाई का गाँव तीन किलोमीटर दूर था। पहले किसी ने रस्सी पर गाँठें बाँधकर संदेश भेजा — पर रस्सी टूट गई। तब समझ आया कि रास्ता सोच-समझकर चुनना पड़ता है।</p><div class="rv">
+<div class="cols">
+  <div class="card">
+    <h4 style="font-family:var(--font-mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-dim);margin-bottom:12px">कावेरी के तीन सवाल</h4>
+    <div style="font-family:var(--font-mono);font-size:12.5px;line-height:2.1">
+      1. किस रास्ते से जाए? (media)<br>
+      2. बीच में कौन सँभाले? (devices)<br>
+      3. दोनों किस भाषा में बोलें? (protocol)
+    </div>
+  </div>
+  <div>
+    <p><b>नेटवर्क क्या है?</b> दो या अधिक कंप्यूटर जो आपस में जुड़े हों और डेटा बाँट सकें — बस इतना। जुड़ने के लिए हर कंप्यूटर में एक <b>NIC</b> (network interface card) होता है, और बीच में कोई माध्यम।</p>
+    <ul class="tick">
+      <li><b>लाभ:</b> फाइलें और प्रिंटर साझा, संदेश तुरंत, और एक जगह रखा डेटा सबको।</li>
+      <li><b>हानि:</b> एक जगह गड़बड़ हुई तो कई जगह असर; सुरक्षा की चिंता।</li>
+      <li><b>शब्द:</b> node = जुड़ा हुआ कंप्यूटर, link = उनके बीच का रास्ता।</li>
+    </ul>
+    <div class="insight"><b>कहानी का मोड़:</b> कावेरी ने कहा — “संदेश तो एक है, पर रास्ता चुनना पड़ेगा।” यही रास्ता चुनना पूरा अध्याय है।</div>
+  </div>
+</div></div></section><section class="scene" id="topo"><div class="scene-head rv"><span class="scene-num">दृश्य 2</span><h2>घर किस आकार में जुड़ें — टोपोलॉजी</h2></div><p class="story rv">“रस्सी एक, पर बिछाने के पाँच तरीके।”</p><p class="lead rv">गाँव वालों ने पाँच नक्शे बनाए — एक सीधी रस्सी, एक चौक, एक घेरा, एक पेड़ जैसा, और हर घर से हर घर। हर नक्शे का अपना दाम और अपना जोखिम था।</p><div class="rv">
+<p>अब सवाल यह उठा — गाँव के घर <b>किस आकार</b> में जुड़ें? इसी आकार को <b>टोपोलॉजी</b> कहते हैं। नीचे बटन दबाकर पाँचों देखिए।</p>
+<div class="widget">
+  <h4>पाँच टोपोलॉजी — एक-एक करके देखिए</h4>
+  <div class="btns">
+    <button data-topo="bus" data-note="Bus: एक ही रीढ़ की रस्सी, सब उससे जुड़े। सबसे सस्ता, पर रस्सी टूटी तो पूरा गाँव ठप।">bus</button>
+    <button data-topo="star" class="on" data-note="Star: बीच में एक चौक (switch), हर घर उससे जुड़ा। एक घर की गड़बड़ से बाकी नहीं रुकते, पर चौक बंद हुआ तो सब बंद।">star</button>
+    <button data-topo="ring" data-note="Ring: बंद घेरा — हर घर दो पड़ोसियों से जुड़ा। डेटा एक दिशा में घूमता है; एक कड़ी टूटी तो घेरा टूटा।">ring</button>
+    <button data-topo="tree" data-note="Tree: श्रेणीबद्ध — मुख्य चौक, फिर शाखाएँ, फिर घर। बड़े परिसर के लिए अच्छा, पर ऊपर वाला बंद हुआ तो नीचे का हिस्सा अलग।">tree</button>
+    <button data-topo="mesh" data-note="Mesh: हर घर सीधे हर घर से जुड़ा। सबसे भरोसेमंद (एक रास्ता टूटे तो दूसरा), पर सबसे महँगा — बहुत सारी रस्सियाँ।">mesh</button>
+  </div>
+  <div class="topo">
+    <svg id="toposvg" viewBox="0 0 440 240" preserveAspectRatio="xMidYMid meet"></svg>
+    <div>
+      <div class="term" id="topo-term" style="min-height:0;padding:0;background:none"></div>
+      <p class="note-line" id="topo-note"></p>
+    </div>
+  </div>
+</div>
+<table>
+  <thead><tr><th>टोपोलॉजी</th><th>बनावट</th><th>लाभ</th><th>हानि</th></tr></thead>
+  <tbody>
+    <tr><td>Bus</td><td>एक backbone</td><td>सबसे कम केबल, सस्ता</td><td>backbone टूटे तो सब ठप</td></tr>
+    <tr><td>Star</td><td>केंद्रीय switch</td><td>एक नोड की खराबी से नेटवर्क नहीं रुकता</td><td>केंद्र खराब हो तो सब ठप</td></tr>
+    <tr><td>Ring</td><td>बंद घेरा</td><td>कोई टकराव नहीं, क्रम तय</td><td>एक कड़ी टूटे तो रुक सकता है</td></tr>
+    <tr><td>Tree</td><td>श्रेणीबद्ध star</td><td>बड़े परिसर में विस्तार आसान</td><td>मुख्य switch पर निर्भर</td></tr>
+    <tr><td>Mesh</td><td>हर नोड हर नोड से</td><td>सबसे भरोसेमंद</td><td>बहुत केबल, महँगा</td></tr>
+  </tbody>
+</table></div></section><section class="scene" id="types"><div class="scene-head rv"><span class="scene-num">दृश्य 3</span><h2>कितनी दूर — नेटवर्क के प्रकार</h2></div><p class="story rv">“दूरी बढ़ी, तो नाम बदल गया।”</p><p class="lead rv">कावेरी के भाई का गाँव तीन किलोमीटर था — पर उसका चचेरा भाई दूसरे राज्य में। एक ही रस्सी दोनों जगह काम नहीं करती।</p><div class="rv">
+<p>अब दूरी का सवाल। एक ही कमरे से लेकर दूसरे देश तक — नाम बदलता जाता है।</p>
+<div class="widget">
+  <h4>दूरी बदलिए, नाम बदलेगा</h4>
+  <div class="btns">
+    <button data-dist data-out="10 metre&#10;&#10;PAN  (Personal Area Network)&#10;udaharan: Bluetooth earphone, mobile ka hotspot">10 m</button>
+    <button data-dist data-out="500 metre - 1 kilometre&#10;&#10;LAN  (Local Area Network)&#10;udaharan: school ka computer lab, ek building">1 km</button>
+    <button data-dist data-out="30 - 40 kilometre&#10;&#10;MAN  (Metropolitan Area Network)&#10;udaharan: ek shehar ki cable TV seva">30 km</button>
+    <button data-dist data-out="desh - videsh&#10;&#10;WAN  (Wide Area Network)&#10;udaharan: internet (sabse bada WAN)">3000 km</button>
+  </div>
+  <div class="term" id="dist-out">कोई दूरी चुनिए…</div>
+</div>
+<table>
+  <thead><tr><th>प्रकार</th><th>विस्तार</th><th>गति</th><th>उदाहरण</th></tr></thead>
+  <tbody>
+    <tr><td>PAN</td><td>~10 मीटर</td><td>कम</td><td>Bluetooth ईयरफ़ोन</td></tr>
+    <tr><td>LAN</td><td>भवन या परिसर</td><td>बहुत तेज़</td><td>विद्यालय का लैब</td></tr>
+    <tr><td>MAN</td><td>शहर</td><td>मध्यम</td><td>शहर की केबल सेवा</td></tr>
+    <tr><td>WAN</td><td>देश-विदेश</td><td>दूरी पर निर्भर</td><td>इंटरनेट</td></tr>
+  </tbody>
+</table>
+<div class="insight"><b>बोर्ड में:</b> “दो शहरों को जोड़ना है” — उत्तर <b>WAN</b>; “एक ही भवन में” — <b>LAN</b>। दूरी देखकर नाम तय कीजिए, और साथ में कारण लिखिए।</div></div></section><section class="scene" id="devices"><div class="scene-head rv"><span class="scene-num">दृश्य 4</span><h2>रास्ते के अधिकारी — उपकरण</h2></div><p class="story rv">“हर मोड़ पर एक चौकीदार।”</p><p class="lead rv">रास्ते में कावेरी को कई लोग मिले — एक ने आवाज़ दोहराई, एक ने चिट्ठी पते पर पहुँचाई, और एक ने दो अलग इलाकों का दरवाज़ा खोला।</p><div class="rv">
+<p>रास्ते के बीच कुछ <b>अधिकारी</b> बैठे — कोई सिग्नल दोहराता है, कोई पता बताता है, कोई दो गाँवों को जोड़ता है।</p>
+<table>
+  <thead><tr><th>उपकरण</th><th>काम</th><th>याद रखने की बात</th></tr></thead>
+  <tbody>
+    <tr><td><b>NIC</b></td><td>कंप्यूटर को रास्ते से जोड़ता है</td><td>हर कंप्यूटर में एक</td></tr>
+    <tr><td><b>Hub</b></td><td>सबको सबका डेटा भेजता है</td><td>“चिल्लाने वाला” — सब सुनते हैं</td></tr>
+    <tr><td><b>Switch</b></td><td>डेटा केवल इच्छित कंप्यूटर तक</td><td>“चिट्ठी देने वाला” — पते पर</td></tr>
+    <tr><td><b>Router</b></td><td>दो अलग नेटवर्क जोड़ता है, रास्ता चुनता है</td><td>दो गाँवों के बीच का चौकीदार</td></tr>
+    <tr><td><b>Repeater</b></td><td>कमज़ोर सिग्नल दोबारा मज़बूत करता है</td><td>100 मीटर के बाद ज़रूरत</td></tr>
+    <tr><td><b>Gateway</b></td><td>दो अलग प्रकार के नेटवर्क का दरवाज़ा</td><td>नेटवर्क का entry/exit</td></tr>
+    <tr><td><b>Modem</b></td><td>डिजिटल ↔ एनालॉग बदलता है</td><td>टेलीफ़ोन लाइन पर इंटरनेट</td></tr>
+  </tbody>
+</table>
+<div class="warn"><b>जोड़ी याद रखिए:</b> Hub बाँटता है (broadcast), Switch चुनता है (पते पर)। Router दो <b>नेटवर्क</b> जोड़ता है, Switch एक ही नेटवर्क के अंदर काम करता है।</div></div></section><section class="scene" id="media"><div class="scene-head rv"><span class="scene-num">दृश्य 5</span><h2>तार से या हवा से — माध्यम</h2></div><p class="story rv">“रस्सी भी, ढोल भी।”</p><p class="lead rv">कावेरी ने दो तरीके आज़माए — रस्सी पर गाँठें (तार वाला) और ढोल की आवाज़ (हवा वाला)। दूरी बढ़ी तो रस्सी भारी पड़ी, और पहाड़ के पार ढोल सुनाई ही नहीं दिया।</p><div class="rv">
+<p>अब सबसे ज़रूरी सवाल — संदेश <b>किस चीज़ से</b> जाएगा? दो रास्ते हैं: <b>तार से</b> (guided) और <b>हवा से</b> (unguided)।</p>
+<div class="widget">
+  <h4>चार माध्यम — तुलना कीजिए</h4>
+  <div class="btns">
+    <button data-media data-out="Twisted pair (UTP/STP)&#10;&#10;sasta, lagane me aasan&#10;~100 metre tak theek&#10;LAN me sabse aam">twisted pair</button>
+    <button data-media data-out="Coaxial cable&#10;&#10;twisted pair se behtar shielding&#10;purane cable TV network me&#10;ab fibre ne jagah le li">coaxial</button>
+    <button data-media data-out="Optical fibre&#10;&#10;roshni se data — bahut tez&#10;EMI ka asar nahi&#10;lamba raasta, par mehnga">optical fibre</button>
+    <button data-media data-out="Radio / Microwave / Infrared&#10;&#10;bina taar ke&#10;radio: har taraf, deewar paar&#10;microwave: seedhi line (line of sight)&#10;infrared: bahut kam doori">wireless</button>
+  </div>
+  <div class="term" id="media-out">कोई माध्यम चुनिए…</div>
+</div>
+<table>
+  <thead><tr><th>माध्यम</th><th>प्रकार</th><th>विशेषता</th></tr></thead>
+  <tbody>
+    <tr><td>Twisted pair</td><td>guided</td><td>सस्ता, ~100 मीटर, LAN में सामान्य</td></tr>
+    <tr><td>Coaxial</td><td>guided</td><td>बेहतर shielding, पुराने TV नेटवर्क</td></tr>
+    <tr><td>Optical fibre</td><td>guided</td><td>प्रकाश से डेटा, बहुत तेज़, EMI-मुक्त, महँगा</td></tr>
+    <tr><td>Radio waves</td><td>unguided</td><td>हर दिशा, दीवार पार, दूरी अधिक</td></tr>
+    <tr><td>Microwaves</td><td>unguided</td><td>सीधी दृष्टि (line of sight) चाहिए</td></tr>
+    <tr><td>Infrared</td><td>unguided</td><td>बहुत कम दूरी, रिमोट जैसा</td></tr>
+  </tbody>
+</table>
+<div class="insight"><b>बोर्ड का पसंदीदा उत्तर:</b> लंबी दूरी + तेज़ गति + EMI से बचाव = <b>optical fibre</b>। और अगर दो भवनों के बीच नदी/सड़क है तो “बिना तार” वाला माध्यम सुझाइए।</div></div></section><section class="scene" id="case"><div class="scene-head rv"><span class="scene-num">दृश्य 6</span><h2>परिसर का नक्शा — बोर्ड वाला प्रश्न</h2></div><p class="story rv">“सबसे बड़ा घर चुनो, और सबसे छोटी रस्सी।”</p><p class="lead rv">गाँव में भी यही हुआ — चौक वहाँ बना जहाँ सबसे ज़्यादा लोग आते थे, और रस्सियाँ वहीं से खींची गईं।</p><div class="rv">
+<p>यही वह प्रश्न है जो बोर्ड में 5 अंक का आता है — एक परिसर, चार भवन, और दूरियाँ। आपको चुनना होता है: <b>सर्वर कहाँ</b>, और <b>केबल कितनी</b>।</p>
+<div class="card soft" style="margin-bottom:18px">
+  <p style="margin:0 0 8px"><b>परिसर:</b> ADMIN (25 कंप्यूटर), ACADEMIC (600), HOSTEL (120), SPORTS (50)</p>
+  <p style="margin:0;font-family:var(--font-mono);font-size:13px">
+  ADMIN–ACADEMIC 60 m · ADMIN–HOSTEL 160 m · ADMIN–SPORTS 80 m<br>
+  ACADEMIC–HOSTEL 40 m · ACADEMIC–SPORTS 120 m · HOSTEL–SPORTS 150 m</p>
+</div>
+<div class="widget">
+  <h4>सर्वर कहाँ रखें? कुल केबल कितनी?</h4>
+  <div class="btns">
+    <button data-cable data-out="Server: ACADEMIC (sabse zyada computer — 600)&#10;&#10;star layout:&#10;  ACADEMIC-ADMIN   60&#10;  ACADEMIC-HOSTEL  40&#10;  ACADEMIC-SPORTS 120&#10;&#10;kुल keble = 220 metre   &lt;- sabse kam">ACADEMIC</button>
+    <button data-cable data-out="Server: ADMIN (25 computer)&#10;&#10;star layout:&#10;  60 + 160 + 80&#10;&#10;kुल keble = 300 metre   &lt;- zyada, aur server bhi chhota">ADMIN</button>
+    <button data-cable data-out="Server: HOSTEL (120 computer)&#10;&#10;star layout:&#10;  160 + 40 + 150&#10;&#10;kुल keble = 350 metre   &lt;- sabse mehnga">HOSTEL</button>
+  </div>
+  <div class="term" id="cable-out">कोई भवन चुनिए…</div>
+  <p class="note-line">नियम: सर्वर वहाँ जहाँ सबसे ज़्यादा कंप्यूटर हों और जहाँ से बाकी सबसे कम दूर हों।</p>
+</div>
+<div class="cols">
+  <div>
+    <p><b>उत्तर का ढाँचा (5 अंक):</b></p>
+    <ul class="tick">
+      <li><b>(i)</b> सर्वर की जगह + कारण — “सबसे अधिक कंप्यूटर, कम दूरी”।</li>
+      <li><b>(ii)</b> केबल layout — हर जोड़ की दूरी लिखकर जोड़िए।</li>
+      <li><b>(iii)</b> दो तार वाले माध्यम — twisted pair, coaxial, optical fibre।</li>
+      <li><b>(iv)</b> उपकरण — switch (भवन के अंदर), router (भवनों के बीच)।</li>
+      <li><b>(v)</b> 100 मीटर से लंबा जोड़ = <b>repeater</b>।</li>
+    </ul>
+  </div>
+  <div>
+    <div class="warn"><b>यहाँ का जाल:</b> ACADEMIC–SPORTS = 120 मीटर, यानी 100 से ज़्यादा — इसलिए वहाँ <b>repeater</b> चाहिए। यह एक वाक्य 1 अंक दिलाता है, और ज़्यादातर विद्यार्थी इसे छोड़ देते हैं।</div>
+    <div class="insight"><b>कहानी में:</b> कावेरी ने भी यही किया — सबसे बड़ा घर चुना, और वहाँ से सब तक सबसे छोटी रस्सी।</div>
+  </div>
+</div></div></section><section class="scene" id="err"><div class="scene-head rv"><span class="scene-num">दृश्य 7</span><h2>छह गलतियाँ जो अंक ले जाती हैं</h2></div><p class="story rv">“रास्ता सही, नाम गलत।”</p><p class="lead rv">नेटवर्क के प्रश्न लंबे नहीं होते — इसलिए हर वाक्य अंक देता है, और हर छूटा वाक्य अंक ले जाता है।</p><div class="rv">
+<div class="errs">
+  <div class="err"><span class="tag">गलती 1</span><h5>Hub और Switch एक समझना</h5>
+    <p>Hub सबको भेजता है, Switch केवल इच्छित कंप्यूटर को। “डेटा सुरक्षित और तेज़” चाहिए तो Switch।</p></div>
+  <div class="err"><span class="tag">गलती 2</span><h5>Router को भवन के अंदर लगाना</h5>
+    <p>Router दो <b>नेटवर्क</b> जोड़ता है — भवनों/शहरों के बीच। एक ही भवन में Switch चाहिए।</p></div>
+  <div class="err"><span class="tag">गलती 3</span><h5>100 मीटर का नियम भूलना</h5>
+    <p>Ethernet में 100 मीटर से लंबे जोड़ पर signal कमज़ोर पड़ता है — वहाँ <b>repeater</b>।</p></div>
+  <div class="err"><span class="tag">गलती 4</span><h5>दूरी से नाम न बताना</h5>
+    <p>केवल “WAN” लिखना आधा अंक है — साथ में “क्योंकि दो शहरों/देशों की दूरी है” लिखिए।</p></div>
+  <div class="err"><span class="tag">गलती 5</span><h5>Star में केंद्र न बताना</h5>
+    <p>Star topology लिखते समय यह ज़रूर लिखिए कि केंद्र switch/hub है, वरना उत्तर अधूरा माना जाता है।</p></div>
+  <div class="err"><span class="tag">गलती 6</span><h5>माध्यम में कारण न देना</h5>
+    <p>“Optical fibre” लिखने के बाद “क्योंकि तेज़, लंबी दूरी, EMI-मुक्त” जोड़िए — यही अंक है।</p></div>
+</div></div></section><section class="scene" id="exam"><div class="scene-head rv"><span class="scene-num">दृश्य 8</span><h2>बोर्ड में क्या आता है</h2></div><p class="story rv">“पाँच अंक, पाँच वाक्य।”</p><p class="lead rv">Unit 2 का सबसे बड़ा प्रश्न यही परिसर वाला केस है — और वह हर वर्ष लगभग एक जैसा आता है।</p><div class="rv">
+<div class="cols">
+  <div>
+    <table>
+      <thead><tr><th>वर्ष</th><th>प्रश्न</th><th>अंक</th></tr></thead>
+      <tbody>
+        <tr><td>2024</td><td>1</td><td>5</td></tr>
+        <tr><td>2025</td><td>2</td><td>6</td></tr>
+        <tr><td>2026</td><td>4</td><td>9</td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:14px;color:var(--ink-dim);margin-top:8px">CBSE 083 के मुख्य प्रश्नपत्रों का अध्याय-वार विश्लेषण। पूरा Unit 2 दस अंक का है।</p>
+  </div>
+  <div>
+    <ul class="tick">
+      <li><b>1 अंक:</b> device पहचानना (gateway, repeater), topology का नाम।</li>
+      <li><b>2 अंक:</b> topology का लाभ-हानि, दो माध्यमों में अंतर।</li>
+      <li><b>5 अंक:</b> परिसर वाला केस — सर्वर, केबल, माध्यम, उपकरण, repeater।</li>
+      <li><b>हर उत्तर में:</b> नाम + एक पंक्ति का कारण।</li>
+    </ul>
+    <div class="insight"><b>उत्तर का ढाँचा:</b> (i) जगह, (ii) दूरियाँ जोड़कर कुल केबल, (iii) दो माध्यम, (iv) उपकरण, (v) 100 मीटर नियम। पाँचों हिस्से लिखिए — हर एक का अलग अंक है।</div>
+  </div>
+</div></div></section><section class="scene" id="sheet"><div class="scene-head rv"><span class="scene-num">दृश्य 9</span><h2>चीट शीट और आखिरी जाँच</h2></div><p class="story rv">“रास्ता तय, संदेश रवाना।”</p><p class="lead rv">पूरा अध्याय एक तालिका में — परीक्षा से एक रात पहले बस यही देख लीजिए।</p><div class="rv">
+<table>
+  <thead><tr><th>पूछा गया</th><th>उत्तर</th></tr></thead>
+  <tbody>
+    <tr><td>2 कंप्यूटर जोड़ने का सबसे सस्ता तरीका</td><td>twisted pair + NIC</td></tr>
+    <tr><td>एक भवन का नेटवर्क</td><td>LAN</td></tr>
+    <tr><td>दो शहरों का नेटवर्क</td><td>WAN (दूरी के हिसाब से MAN)</td></tr>
+    <tr><td>भवन के अंदर उपकरण</td><td>switch</td></tr>
+    <tr><td>भवनों/शहरों के बीच उपकरण</td><td>router</td></tr>
+    <tr><td>100 मीटर से लंबा जोड़</td><td>repeater</td></tr>
+    <tr><td>सबसे तेज़ और EMI-मुक्त</td><td>optical fibre</td></tr>
+    <tr><td>बिना तार, सीधी दृष्टि</td><td>microwave</td></tr>
+  </tbody>
+</table>
+<h3 style="margin:34px 0 14px;font-size:23px">पाँच छोटे प्रश्न — खुद जाँचिए</h3>
+<details><summary>1. Hub और Switch में अंतर?</summary><p>Hub डेटा सभी को भेजता है (broadcast), Switch केवल इच्छित कंप्यूटर को — इसलिए Switch तेज़ और सुरक्षित है।</p></details>
+<details><summary>2. Star topology का एक लाभ और एक हानि?</summary><p>लाभ — एक कंप्यूटर की खराबी से पूरा नेटवर्क नहीं रुकता; हानि — केंद्रीय switch खराब हो तो सब ठप।</p></details>
+<details><summary>3. Optical fibre क्यों पसंद किया जाता है?</summary><p>क्योंकि वह प्रकाश से डेटा भेजता है — बहुत तेज़, लंबी दूरी तक, और EMI का असर नहीं होता।</p></details>
+<details><summary>4. Repeater कब लगाते हैं?</summary><p>जब केबल की लंबाई 100 मीटर से बढ़ जाए और signal कमज़ोर पड़ने लगे — repeater उसे दोबारा मज़बूत करता है।</p></details>
+<details><summary>5. प्रोटोकॉल क्या है?</summary><p>डेटा भेजने-पाने के नियमों का समूह — जैसे HTTP (वेब), FTP (फाइल), SMTP (मेल)।</p></details></div></section>
+<footer><div class="wrap"><div class="foot-grid">
+  <div><b>स्रोत:</b> CBSE Computer Science (083) कक्षा 12 का पाठ्यक्रम — Unit 2 (Computer Networks) में नेटवर्क के प्रकार, टोपोलॉजी, उपकरण, माध्यम और प्रोटोकॉल शामिल हैं। बोर्ड के आँकड़े CBSE के 2024, 2025 और 2026 मुख्य प्रश्नपत्रों के अध्याय-वार विश्लेषण से।</div>
+  <div><b>कैसे पढ़ें:</b> पहले कहानी, फिर टोपोलॉजी के बटन दबाकर पाँचों नक्शे देखिए, फिर परिसर वाला केस खुद हल कीजिए। अंत में चीट शीट और पाँच प्रश्न।</div>
+</div></div></footer>
+<script>
+
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var bar = document.getElementById('bar');
+  function prog(){
+    var h = document.documentElement;
+    var p = h.scrollTop / (h.scrollHeight - h.clientHeight || 1);
+    bar.style.width = (p*100).toFixed(1) + '%';
+  }
+  document.addEventListener('scroll', prog, {passive:true}); prog();
+
+  var rv = document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window && !reduce){
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+    }, {threshold:.12, rootMargin:'0px 0px -40px 0px'});
+    rv.forEach(function(el){ io.observe(el); });
+  } else { rv.forEach(function(el){ el.classList.add('in'); }); }
+
+  var tw = document.getElementById('typed');
+  if(tw){
+    var txt = tw.getAttribute('data-text');
+    if(reduce){ tw.textContent = txt; }
+    else{ var i=0; (function s(){ if(i<=txt.length){ tw.textContent = txt.slice(0,i); i++; setTimeout(s,16);} })(); }
+  }
+
+  /* ---------------- topology switcher ---------------- */
+  var svg = document.getElementById('toposvg');
+  var note = document.getElementById('topo-note');
+
+  var POS = {
+    bus:    [[70,150],[170,150],[270,150],[370,150]],
+    star:   [[220,115],[110,60],[330,60],[110,170],[330,170]],
+    ring:   [[220,45],[330,115],[330,185],[220,205],[110,185],[110,115]],
+    tree:   [[220,40],[130,105],[310,105],[70,170],[190,170]],
+    mesh:   [[110,60],[330,60],[110,190],[330,190]]
+  };
+  var LINKS = {
+    bus:  [[[40,150],[400,150]], [[70,150],[70,150]], [[170,150],[170,150]], [[270,150],[270,150]], [[370,150],[370,150]]],
+    star: [[[220,115],[110,60]], [[220,115],[330,60]], [[220,115],[110,170]], [[220,115],[330,170]]],
+    ring: [[[220,45],[330,115]], [[330,115],[330,185]], [[330,185],[220,205]], [[220,205],[110,185]], [[110,185],[110,115]], [[110,115],[220,45]]],
+    tree: [[[220,40],[130,105]], [[220,40],[310,105]], [[130,105],[70,170]], [[130,105],[190,170]]],
+    mesh: [[[110,60],[330,60]], [[110,60],[110,190]], [[110,60],[330,190]], [[330,60],[110,190]], [[330,60],[330,190]], [[110,190],[330,190]]]
+  };
+
+  function draw(kind){
+    if(!svg) return;
+    var links = LINKS[kind] || [];
+    var nodes = POS[kind] || [];
+    var s = '';
+    links.forEach(function(l, i){
+      s += '<line class="link" x1="' + l[0][0] + '" y1="' + l[0][1] + '" x2="' + l[1][0] + '" y2="' + l[1][1] + '" style="animation-delay:' + (i*90) + 'ms"/>';
+    });
+    nodes.forEach(function(p, i){
+      var isCenter = (kind === 'star' && i === 0) || (kind === 'tree' && i === 0);
+      s += '<circle class="node" cx="' + p[0] + '" cy="' + p[1] + '" r="13" style="animation-delay:' + (i*70) + 'ms;' + (isCenter ? 'stroke:var(--teal);stroke-width:3;' : '') + '"/>';
+      s += '<text class="lbl" x="' + (p[0]-9) + '" y="' + (p[1]+26) + '">' + (isCenter ? 'C' : 'N' + (i+1)) + '</text>';
+    });
+    svg.innerHTML = s;
+  }
+
+  document.querySelectorAll('[data-topo]').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('[data-topo]').forEach(function(x){x.classList.remove('on');});
+      b.classList.add('on');
+      draw(b.getAttribute('data-topo'));
+      note.textContent = b.getAttribute('data-note');
+    });
+  });
+  if(svg){ draw('star'); }
+
+  /* ---------------- distance -> type ---------------- */
+  var dOut = document.getElementById('dist-out');
+  document.querySelectorAll('[data-dist]').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('[data-dist]').forEach(function(x){x.classList.remove('on');});
+      b.classList.add('on');
+      dOut.textContent = b.getAttribute('data-out');
+    });
+  });
+
+  /* ---------------- campus cable ---------------- */
+  var cOut = document.getElementById('cable-out');
+  document.querySelectorAll('[data-cable]').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('[data-cable]').forEach(function(x){x.classList.remove('on');});
+      b.classList.add('on');
+      cOut.textContent = b.getAttribute('data-out');
+    });
+  });
+
+  /* ---------------- media ---------------- */
+  var mOut = document.getElementById('media-out');
+  document.querySelectorAll('[data-media]').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('[data-media]').forEach(function(x){x.classList.remove('on');});
+      b.classList.add('on');
+      mOut.textContent = b.getAttribute('data-out');
+    });
+  });
+})();
+
+</script>
+</body>
+</html>

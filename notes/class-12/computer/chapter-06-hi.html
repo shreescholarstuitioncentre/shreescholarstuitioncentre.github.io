@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stack — अध्याय 6 नोट्स (कक्षा 12 CS 083)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fira+Code:wght@400;500&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f3f1e6; --surface:#fffefa; --surface-2:#e9e6d5;
+  --ink:#22261a; --ink-dim:#676a52; --line:rgba(34,38,26,.14);
+  --brass:#8a6a1f; --brass-soft:#f6eed6;
+  --olive:#4c5f24; --olive-soft:#e8eeda;
+  --rust:#a4452a; --rust-soft:#f7e3db;
+  --code-bg:#1b1f16; --code-ink:#f0eee0; --code-dim:#8b8f78;
+  --shadow:0 1px 2px rgba(34,38,26,.06),0 12px 28px -16px rgba(34,38,26,.4);
+  --radius:12px;
+  --font-display:'DM Sans','Noto Sans Devanagari',system-ui,sans-serif;
+  --font-body:'DM Sans','Noto Sans Devanagari',system-ui,sans-serif;
+  --font-mono:'Fira Code','Noto Sans Devanagari',ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#13150f; --surface:#1a1d14; --surface-2:#22261a;
+    --ink:#efeee0; --ink-dim:#a3a78d; --line:rgba(239,238,224,.13);
+    --brass:#d9b25c; --brass-soft:#2a2413;
+    --olive:#a3c26a; --olive-soft:#1c2314;
+    --rust:#e0876b; --rust-soft:#2a1a14;
+    --code-bg:#0c0e08; --code-ink:#efeee0; --code-dim:#7f846b;
+    --shadow:0 1px 2px rgba(0,0,0,.5),0 16px 36px -20px rgba(0,0,0,.9);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:var(--font-body);font-size:17px;line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+  background-image:linear-gradient(180deg,var(--bg),var(--surface-2) 150%);
+  background-attachment:fixed;
+}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+h1,h2,h3,h4{font-family:var(--font-display);font-weight:700;line-height:1.1;letter-spacing:-.025em;margin:0}
+p{margin:0 0 14px}
+a{color:var(--brass);text-underline-offset:3px}
+code{font-family:var(--font-mono);font-size:.85em;background:var(--surface-2);padding:2px 6px;border-radius:4px;border:1px solid var(--line)}
+
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--brass),var(--olive));z-index:60}
+
+.hero{padding:76px 0 56px}
+.kicker{font-family:var(--font-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--brass);margin-bottom:18px}
+.hero h1{font-size:clamp(38px,6vw,64px)}
+.hero h1 em{font-style:normal;color:var(--brass)}
+.hero .sub{font-size:clamp(17px,2.2vw,21px);color:var(--ink-dim);max-width:620px;margin-top:16px}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+@media(max-width:880px){.hero-grid{grid-template-columns:1fr;gap:30px}}
+
+.win{background:var(--code-bg);border-radius:10px;box-shadow:var(--shadow);overflow:hidden}
+.win-bar{display:flex;align-items:center;gap:8px;padding:9px 14px;border-bottom:1px solid rgba(255,255,255,.08)}
+.win-bar .dot{width:7px;height:7px;border-radius:50%;background:var(--code-dim);opacity:.45}
+.win-bar .name{font-family:var(--font-mono);font-size:11px;color:var(--code-dim);margin-left:6px;letter-spacing:.05em}
+.win pre{margin:0;padding:18px;overflow-x:auto}
+.win code,.win pre{font-family:var(--font-mono);font-size:13px;line-height:1.9;color:var(--code-ink);background:none;border:0;padding:0}
+.c-kw{color:#e9b46a}.c-fn{color:#9dc08b}.c-str{color:#e6cf8a}.c-num{color:#e0a08f}.c-com{color:#8b8f78;font-style:italic}
+.cursor{display:inline-block;width:8px;height:15px;background:var(--brass);vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+.toc{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.toc-in{display:flex;gap:5px;overflow-x:auto;padding:10px 24px;max-width:1040px;margin:0 auto;scrollbar-width:none}
+.toc-in::-webkit-scrollbar{display:none}
+.toc a{flex:0 0 auto;font-family:var(--font-mono);font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-dim);text-decoration:none;padding:6px 10px;border-radius:6px;border:1px solid transparent;white-space:nowrap}
+.toc a:hover{color:var(--ink);border-color:var(--line);background:var(--surface)}
+
+.scene{padding:58px 0 10px;border-top:1px solid var(--line);margin-top:46px}
+.scene:first-of-type{border-top:0;margin-top:0}
+.scene-head{display:flex;align-items:baseline;gap:16px;margin-bottom:10px}
+.scene-num{font-family:var(--font-mono);font-size:11px;letter-spacing:.15em;color:var(--brass);text-transform:uppercase;flex:0 0 auto;padding-top:7px}
+.scene h2{font-size:clamp(26px,3.8vw,40px)}
+.story{font-size:clamp(18px,2.3vw,22px);color:var(--ink-dim);max-width:700px;margin:8px 0 24px;line-height:1.45;border-left:2px solid var(--brass);padding-left:16px}
+.lead{font-size:18px;max-width:720px}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;box-shadow:var(--shadow)}
+.card.soft{background:var(--surface-2);box-shadow:none}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+@media(max-width:840px){.cols{grid-template-columns:1fr}}
+.insight{border-left:3px solid var(--olive);background:var(--olive-soft);padding:14px 18px;border-radius:0 10px 10px 0;margin:20px 0}
+.insight b{color:var(--olive)}
+.warn{border-left:3px solid var(--rust);background:var(--rust-soft);padding:14px 18px;border-radius:0 10px 10px 0;margin:20px 0}
+.warn b{color:var(--rust)}
+
+ul.tick{list-style:none;padding:0;margin:0 0 6px}
+ul.tick li{position:relative;padding-left:24px;margin-bottom:10px}
+ul.tick li::before{content:"";position:absolute;left:4px;top:11px;width:7px;height:7px;border-radius:50%;background:var(--brass)}
+
+table{width:100%;border-collapse:collapse;font-size:15.5px;margin:8px 0 4px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--font-mono);font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-dim);font-weight:400}
+tbody tr:last-child td{border-bottom:0}
+td code{font-size:12.5px}
+
+.widget{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;box-shadow:var(--shadow);margin:22px 0}
+.widget h4{font-family:var(--font-mono);font-size:11px;letter-spacing:.11em;text-transform:uppercase;color:var(--ink-dim);margin-bottom:14px;font-weight:400}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+button{font-family:var(--font-mono);font-size:12.5px;padding:9px 14px;border-radius:6px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);cursor:pointer;transition:.18s}
+button:hover{border-color:var(--brass);color:var(--brass)}
+button.on{background:var(--brass);color:#fff;border-color:var(--brass)}
+.term{background:var(--code-bg);border-radius:8px;padding:14px 16px;font-family:var(--font-mono);font-size:12.5px;line-height:1.9;color:var(--code-ink);min-height:92px;white-space:pre-wrap;overflow-x:auto}
+.term .p{color:#e9b46a}
+.term .ok{color:#9dc08b}
+.term .bad{color:#ef8f95}
+.term .dim{color:#8b8f78}
+.note-line{font-size:14.5px;color:var(--ink-dim);margin-top:12px;min-height:42px}
+
+/* plate stack */
+.stage{display:grid;grid-template-columns:200px 1fr;gap:22px;align-items:start}
+@media(max-width:720px){.stage{grid-template-columns:1fr}}
+.stackbox{position:relative;height:250px;display:flex;flex-direction:column-reverse;gap:5px;padding:8px;border:1px dashed var(--line);border-radius:10px;background:var(--surface-2)}
+.slot{height:24px;border-radius:50%;border:1px dashed var(--line);opacity:.5}
+.plate{height:24px;border-radius:50%;background:linear-gradient(180deg,#f6f1e2,#d9cfae);border:1px solid #b8a878;box-shadow:0 2px 3px rgba(0,0,0,.12);display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:10.5px;color:#4a442f;animation:drop .32s ease-out}
+.plate.top{outline:2px solid var(--brass);outline-offset:1px}
+@keyframes drop{from{opacity:0;transform:translateY(-16px) scale(.94)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.plate{animation:none}}
+
+.errs{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:840px){.errs{grid-template-columns:1fr}}
+.err{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.err .tag{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--rust);display:block;margin-bottom:6px}
+.err h5{font-family:var(--font-display);font-size:17.5px;margin:0 0 8px;font-weight:700}
+.err p{margin:0;font-size:15px;color:var(--ink-dim)}
+.err code{font-size:12px}
+
+details{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 18px;margin-bottom:10px}
+details summary{cursor:pointer;font-weight:600;font-size:16px;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"+";font-family:var(--font-mono);color:var(--brass);margin-right:10px;display:inline-block;width:12px}
+details[open] summary::before{content:"–"}
+details p{margin:12px 0 0;color:var(--ink-dim)}
+
+.rv{opacity:0;transform:translateY(14px);transition:opacity .65s cubic-bezier(.2,.7,.3,1),transform .65s cubic-bezier(.2,.7,.3,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+
+footer{margin:70px 0 0;padding:34px 0 60px;border-top:1px solid var(--line);color:var(--ink-dim);font-size:14px}
+.foot-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+@media(max-width:760px){.foot-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+
+<section class="hero"><div class="wrap"><div class="hero-grid">
+  <div>
+    <div class="kicker">कक्षा 12 · Computer Science (083) · Unit 1 · अध्याय 6</div>
+    <h1>थालियों का ढेर<br><em>रामू के भोज की कहानी</em></h1>
+    <p class="sub">भोज में थालियाँ ऊपर रखी जाती हैं और ऊपर से ही उठाई जाती हैं। जो सबसे बाद में आई, वह सबसे पहले निकली। इसी एक नियम का नाम है <b>Stack</b> — और पूरा अध्याय इसी पर टिका है।</p>
+  </div>
+  <div>
+    <div class="win"><div class="win-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="name">thali.py</span></div>
+      <pre><code>st = []
+
+st.<span class="c-fn">append</span>(<span class="c-str">"thali 1"</span>)     <span class="c-com"># push</span>
+st.<span class="c-fn">append</span>(<span class="c-str">"thali 2"</span>)     <span class="c-com"># push</span>
+st.<span class="c-fn">append</span>(<span class="c-str">"thali 3"</span>)     <span class="c-com"># push</span>
+
+<span class="c-fn">print</span>(st.<span class="c-fn">pop</span>())          <span class="c-com"># thali 3 — sabse upar wali</span>
+<span class="c-fn">print</span>(st[<span class="c-num">-1</span>])           <span class="c-com"># thali 2 — peek</span>
+<span id="typed" data-text=""></span><span class="cursor"></span></code></pre></div>
+  </div>
+</div></div></section>
+<nav class="toc"><div class="toc-in"><a href="#story">कहानी</a><a href="#push">push/pop</a><a href="#peek">peek</a><a href="#empty">खाली</a><a href="#full">भरा</a><a href="#disp">दिखाना</a><a href="#uses">उपयोग</a><a href="#err">गलतियाँ</a><a href="#exam">बोर्ड</a><a href="#sheet">चीट शीट</a></div></nav><section class="scene" id="story"><div class="scene-head rv"><span class="scene-num">दृश्य 1</span><h2>भोज का नियम — LIFO</h2></div><p class="story rv">“जो सबसे बाद में आई, वह सबसे पहले निकली।”</p><p class="lead rv">रामू के भोज में दो सौ थालियाँ जमा हुईं। धोने वाले ने सबसे ऊपर वाली उठाई — वह आखिरी मेहमान की थी। नीचे की थाली तक पहुँचने के लिए ऊपर की सब उठानी पड़ीं।</p><div class="rv">
+<div class="cols">
+  <div class="card">
+    <h4 style="font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-dim);margin-bottom:12px">भोज का नियम</h4>
+    <div style="font-family:var(--font-mono);font-size:13px;line-height:2">
+      1. नई थाली <b>ऊपर</b> रखो<br>
+      2. थाली <b>ऊपर से</b> उठाओ<br>
+      3. बीच से कोई थाली नहीं निकलती
+    </div>
+  </div>
+  <div>
+    <p><b>LIFO</b> — Last In, First Out। जो सबसे बाद में आया, वह सबसे पहले जाता है। रामू ने भोज में यही देखा: आखिरी मेहमान की थाली सबसे ऊपर थी, इसलिए धोने वाले के हाथ में सबसे पहले वही आई।</p>
+    <ul class="tick">
+      <li><b>top</b> — ढेर का सबसे ऊपरी हिस्सा; सारा काम वहीं होता है।</li>
+      <li><b>push</b> — नई थाली ऊपर रखना।</li>
+      <li><b>pop</b> — ऊपर वाली थाली उठाना (और वह लौटती भी है)।</li>
+    </ul>
+    <div class="insight"><b>याद रखिए:</b> queue में पहले आया पहले जाता है (FIFO), पर stack में उल्टा — बाद में आया पहले जाता है। यही अंतर बोर्ड में सीधे पूछा जाता है।</div>
+  </div>
+</div></div></section><section class="scene" id="push"><div class="scene-head rv"><span class="scene-num">दृश्य 2</span><h2>थाली रखना और उठाना — push और pop</h2></div><p class="story rv">“ऊपर रखो, ऊपर से उठाओ।”</p><p class="lead rv">रामू ने तीन थालियाँ ऊपर रखीं। धोने वाले ने एक उठाई — तीसरी निकली, पहली नहीं। यही push और pop है।</p><div class="rv">
+<div class="cols">
+  <div><div class="win"><div class="win-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="name">push.py</span></div><pre><code>st = []                  <span class="c-com"># khali dher</span>
+
+st.<span class="c-fn">append</span>(<span class="c-num">10</span>)          <span class="c-com"># push</span>
+st.<span class="c-fn">append</span>(<span class="c-num">20</span>)          <span class="c-com"># push</span>
+st.<span class="c-fn">append</span>(<span class="c-num">30</span>)          <span class="c-com"># push</span>
+<span class="c-fn">print</span>(st)              <span class="c-com"># [10, 20, 30]</span>
+
+x = st.<span class="c-fn">pop</span>()             <span class="c-com"># pop — 30</span>
+<span class="c-fn">print</span>(x, st)           <span class="c-com"># 30 [10, 20]</span></code></pre></div></div>
+  <div>
+    <p>Python में stack के लिए अलग से कुछ नहीं चाहिए — <b>list</b> ही काफ़ी है। <code>append()</code> ऊपर जोड़ता है और <code>pop()</code> ऊपर से हटाता है।</p>
+    <table>
+      <thead><tr><th>काम</th><th>Python</th><th>क्या होता है</th></tr></thead>
+      <tbody>
+        <tr><td>push</td><td><code>st.append(x)</code></td><td>अंत में जुड़ता है (वही top)</td></tr>
+        <tr><td>pop</td><td><code>st.pop()</code></td><td>अंतिम मान हटता है और लौटता है</td></tr>
+        <tr><td>size</td><td><code>len(st)</code></td><td>कितनी थालियाँ हैं</td></tr>
+        <tr><td>top</td><td><code>st[-1]</code></td><td>अंतिम मान (हटाए बिना)</td></tr>
+      </tbody>
+    </table>
+    <div class="warn"><b>ध्यान:</b> <code>pop()</code> मान <b>लौटाता</b> भी है — इसीलिए <code>x = st.pop()</code> लिखा जाता है। केवल <code>st.pop()</code> लिखने पर मान कहीं जाता नहीं, बस हट जाता है।</div>
+  </div>
+</div></div><div class="rv">
+<div class="widget">
+  <h4>थालियों का ढेर — खुद चलाकर देखिए</h4>
+  <div class="btns">
+    <button id="st-push">push (थाली रखो)</button>
+    <button id="st-pop">pop (थाली उठाओ)</button>
+    <button id="st-peek">peek (देखो)</button>
+    <button id="st-reset">खाली करो</button>
+  </div>
+  <div class="stage">
+    <div class="stackbox" id="stackbox"></div>
+    <div>
+      <div class="term" id="stack-out"><span class="dim">देखिए — ऊपर वाली थाली हमेशा पहले जाती है</span></div>
+      <p class="note-line" id="stack-note"></p>
+    </div>
+  </div>
+</div></div></section><section class="scene" id="peek"><div class="scene-head rv"><span class="scene-num">दृश्य 3</span><h2>झाँकना — peek / top</h2></div><p class="story rv">“देखो, पर उठाओ मत।”</p><p class="lead rv">धोने वाले ने पहले झाँका — ऊपर वाली थाली कैसी है? देखकर रख दी। ढेर वैसा ही रहा।</p><div class="rv">
+<div class="cols">
+  <div><div class="win"><div class="win-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="name">peek.py</span></div><pre><code>st = [<span class="c-num">10</span>, <span class="c-num">20</span>, <span class="c-num">30</span>]
+
+<span class="c-fn">print</span>(st[<span class="c-num">-1</span>])      <span class="c-com"># 30 — top</span>
+<span class="c-fn">print</span>(<span class="c-fn">len</span>(st))     <span class="c-com"># 3 — size nahi badla</span>
+<span class="c-fn">print</span>(st)           <span class="c-com"># [10, 20, 30]</span></code></pre></div></div>
+  <div>
+    <p><b>peek</b> (या top) का काम है — ऊपर वाली थाली <b>देखना</b>, उठाना नहीं। इसीलिए इसके बाद ढेर ज्यों का त्यों रहता है।</p>
+    <ul class="tick">
+      <li><b>Python में:</b> <code>st[-1]</code> — अंतिम मान।</li>
+      <li><b>फ़र्क:</b> <code>pop()</code> हटाता है, <code>st[-1]</code> केवल दिखाता है।</li>
+      <li><b>खाली ढेर पर:</b> <code>st[-1]</code> भी <code>IndexError</code> देगा — इसलिए पहले <code>if st:</code> जाँचिए।</li>
+    </ul>
+    <div class="insight"><b>कहानी में:</b> रामू ने झाँककर देखा — “ऊपर वाली थाली गंदी है या साफ़?” देखा, पर उठाई नहीं। यही peek है।</div>
+  </div>
+</div></div></section><section class="scene" id="empty"><div class="scene-head rv"><span class="scene-num">दृश्य 4</span><h2>खाली ढेर — isEmpty और underflow</h2></div><p class="story rv">“खाली ढेर से थाली नहीं निकलती।”</p><p class="lead rv">दोपहर के बाद ढेर खाली हो गया। एक नए सहायक ने बिना देखे हाथ डाला — और हवा में ही हाथ लौट आया।</p><div class="rv">
+<div class="cols">
+  <div><div class="win"><div class="win-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="name">empty.py</span></div><pre><code>st = []
+
+<span class="c-kw">if</span> <span class="c-fn">len</span>(st) == <span class="c-num">0</span>:          <span class="c-com"># isEmpty</span>
+    <span class="c-fn">print</span>(<span class="c-str">"dher khali hai"</span>)
+<span class="c-kw">else</span>:
+    <span class="c-fn">print</span>(st.<span class="c-fn">pop</span>())
+
+<span class="c-com"># bina jaanch:</span>
+<span class="c-com"># st.pop()  ->  IndexError: pop from empty list</span></code></pre></div></div>
+  <div>
+    <p>खाली ढेर से थाली उठाने की कोशिश को <b>underflow</b> कहते हैं। Python में यह <code>IndexError</code> बनकर आता है, इसलिए पहले जाँच ज़रूरी है।</p>
+    <table>
+      <thead><tr><th>स्थिति</th><th>जाँच</th><th>नतीजा</th></tr></thead>
+      <tbody>
+        <tr><td>खाली है?</td><td><code>len(st) == 0</code> या <code>not st</code></td><td>True / False</td></tr>
+        <tr><td>खाली पर pop</td><td>—</td><td><code>IndexError</code> (underflow)</td></tr>
+        <tr><td>सुरक्षित pop</td><td><code>if st:</code></td><td>कोई त्रुटि नहीं</td></tr>
+      </tbody>
+    </table>
+    <div class="warn"><b>बोर्ड में:</b> “pop करने से पहले जाँच कीजिए” — यही एक पंक्ति कई 3 अंक वाले प्रश्नों में अलग अंक देती है।</div>
+  </div>
+</div></div></section><section class="scene" id="full"><div class="scene-head rv"><span class="scene-num">दृश्य 5</span><h2>भरा हुआ ढेर — overflow</h2></div><p class="story rv">“जगह खत्म — अब नई थाली नहीं।”</p><p class="lead rv">शाम को ढेर इतना ऊँचा हो गया कि छत छूने लगा। रामू ने कहा — “बस, अब और नहीं।” यही overflow है।</p><div class="rv">
+<div class="cols">
+  <div><div class="win"><div class="win-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="name">full.py</span></div><pre><code>MAX = <span class="c-num">5</span>                 <span class="c-com"># dher ki seema</span>
+st = [<span class="c-num">1</span>, <span class="c-num">2</span>, <span class="c-num">3</span>, <span class="c-num">4</span>, <span class="c-num">5</span>]
+
+<span class="c-kw">def</span> <span class="c-fn">push</span>(x):
+    <span class="c-kw">if</span> <span class="c-fn">len</span>(st) &gt;= MAX:
+        <span class="c-fn">print</span>(<span class="c-str">"Overflow"</span>)      <span class="c-com"># jagah nahi</span>
+    <span class="c-kw">else</span>:
+        st.<span class="c-fn">append</span>(x)
+
+<span class="c-fn">push</span>(<span class="c-num">6</span>)                 <span class="c-com"># Overflow</span></code></pre></div></div>
+  <div>
+    <p>जब ढेर की एक तय सीमा हो और वह भर जाए, तो नई थाली रखने की कोशिश <b>overflow</b> कहलाती है। Python की list में सीमा नहीं होती, इसलिए यह जाँच हमें खुद लिखनी पड़ती है।</p>
+    <ul class="tick">
+      <li><b>सीमा तय कीजिए:</b> <code>MAX = 5</code></li>
+      <li><b>जाँचिए:</b> <code>if len(st) &gt;= MAX: print("Overflow")</code></li>
+      <li><b>वरना:</b> <code>st.append(x)</code></li>
+    </ul>
+    <div class="insight"><b>याद रखिए:</b> underflow = <b>pop</b> पर खाली मिलना, overflow = <b>push</b> पर जगह न मिलना। दोनों की जाँच अलग-अलग जगह होती है।</div>
+  </div>
+</div></div></section><section class="scene" id="disp"><div class="scene-head rv"><span class="scene-num">दृश्य 6</span><h2>ढेर दिखाना — दो क्रम</h2></div><p class="story rv">“ऊपर से देखो, या नीचे से — पर ढेर हिलाओ मत।”</p><p class="lead rv">रामू ने गिनती की — “ऊपर से तीन, नीचे से तीन।” दोनों तरीके सही थे, पर एक बात तय थी: गिनते समय थालियाँ हटानी नहीं।</p><div class="rv">
+<div class="cols">
+  <div><div class="win"><div class="win-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="name">disp.py</span></div><pre><code>st = [<span class="c-num">10</span>, <span class="c-num">20</span>, <span class="c-num">30</span>]
+
+<span class="c-com"># upar se neeche (stack ke hisaab se sahi)</span>
+<span class="c-kw">for</span> i <span class="c-kw">in</span> <span class="c-fn">range</span>(<span class="c-fn">len</span>(st)<span class="c-num">-1</span>, <span class="c-num">-1</span>, <span class="c-num">-1</span>):
+    <span class="c-fn">print</span>(st[i])
+
+<span class="c-com"># ya seedha:</span>
+<span class="c-kw">for</span> x <span class="c-kw">in</span> <span class="c-fn">reversed</span>(st):
+    <span class="c-fn">print</span>(x)</code></pre></div>
+    <div class="term" style="margin-top:14px"><span class="ok">30</span>
+<span class="ok">20</span>
+<span class="ok">10</span></div>
+  </div>
+  <div>
+    <p>ढेर दिखाने के दो तरीके हैं, और बोर्ड दोनों पूछता है — <b>ऊपर से नीचे</b> (top to bottom) और <b>नीचे से ऊपर</b> (bottom to top)।</p>
+    <table>
+      <thead><tr><th>क्रम</th><th>कोड</th><th>नतीजा</th></tr></thead>
+      <tbody>
+        <tr><td>ऊपर से नीचे</td><td><code>for i in range(len(st)-1,-1,-1)</code></td><td>30, 20, 10</td></tr>
+        <tr><td>नीचे से ऊपर</td><td><code>for x in st</code></td><td>10, 20, 30</td></tr>
+      </tbody>
+    </table>
+    <div class="warn"><b>सबसे आम गलती:</b> display के लिए <code>pop()</code> का प्रयोग करना — इससे ढेर <b>खाली</b> हो जाता है! दिखाने के लिए केवल loop चलाइए, pop नहीं।</div>
+  </div>
+</div></div><div class="rv">
+<div class="widget">
+  <h4>दिखाने का क्रम</h4>
+  <div class="btns">
+    <button data-disp data-out="for i in range(len(st)-1, -1, -1):&#10;    print(st[i])&#10;&#10;30&#10;20&#10;10     &lt;- upar se neeche (sahi)">ऊपर से नीचे</button>
+    <button data-disp data-out="for x in st:&#10;    print(x)&#10;&#10;10&#10;20&#10;30     &lt;- neeche se upar">नीचे से ऊपर</button>
+    <button data-disp data-out="while st:&#10;    print(st.pop())&#10;&#10;30&#10;20&#10;10&#10;&#10;dhyan: dher ab KHAALI ho gaya!">pop से दिखाना (गलत)</button>
+  </div>
+  <div class="term" id="disp-out">कोई बटन दबाइए…</div>
+</div></div></section><section class="scene" id="uses"><div class="scene-head rv"><span class="scene-num">दृश्य 7</span><h2>कहाँ-कहाँ काम आता है</h2></div><p class="story rv">“जहाँ वापस जाना हो, वहाँ ढेर होता है।”</p><p class="lead rv">रामू ने देखा — भोज की थालियाँ, Undo, ब्राउज़र का Back — सब एक ही नियम पर चलते हैं।</p><div class="rv">
+<div class="cols">
+  <div>
+    <p>stack कहीं भी काम आता है जहाँ “वापस” जाना हो — यानी सबसे बाद वाली चीज़ पहले सँभालनी हो।</p>
+    <table>
+      <thead><tr><th>जगह</th><th>कैसे</th></tr></thead>
+      <tbody>
+        <tr><td>Undo (Ctrl+Z)</td><td>हर क्रिया ढेर में जुड़ती है; Undo अंतिम क्रिया हटाता है</td></tr>
+        <tr><td>ब्राउज़र का Back</td><td>जो पेज सबसे बाद में खुला, वह पहले लौटता है</td></tr>
+        <tr><td>कोष्ठक जाँचना</td><td><code>( [ { </code> ढेर में, बंद होने पर ऊपर वाला मिलाया जाता है</td></tr>
+        <tr><td>Function calls</td><td>जो function सबसे बाद में बुलाया गया, वह पहले पूरा होता है</td></tr>
+      </tbody>
+    </table>
+    <div class="insight"><b>कहानी में:</b> भोज खत्म, थालियाँ धुलीं — और रामू ने कहा, “अब समझ आया, कंप्यूटर में Undo भी यही करता है।”</div>
+  </div>
+  <div><div class="win"><div class="win-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="name">brackets.py</span></div><pre><code><span class="c-kw">def</span> <span class="c-fn">check</span>(expr):
+    st = []
+    pairs = {<span class="c-str">")"</span>: <span class="c-str">"("</span>, <span class="c-str">"]"</span>: <span class="c-str">"["</span>, <span class="c-str">"}"</span>: <span class="c-str">"{"</span>}
+    <span class="c-kw">for</span> ch <span class="c-kw">in</span> expr:
+        <span class="c-kw">if</span> ch <span class="c-kw">in</span> <span class="c-str">"([{"</span>:
+            st.<span class="c-fn">append</span>(ch)
+        <span class="c-kw">elif</span> ch <span class="c-kw">in</span> <span class="c-str">")]}"</span>:
+            <span class="c-kw">if</span> <span class="c-kw">not</span> st <span class="c-kw">or</span> st.<span class="c-fn">pop</span>() != pairs[ch]:
+                <span class="c-kw">return</span> <span class="c-kw">False</span>
+    <span class="c-kw">return</span> <span class="c-kw">not</span> st</code></pre></div></div>
+</div></div><div class="rv">
+<div class="widget">
+  <h4>कोष्ठकों की जाँच — stack से</h4>
+  <div class="btns">
+    <button data-br data-out="(a + b)&#10;&#10;push ( → pop (&#10;dher khali -> sahi (balanced)">(a + b)</button>
+    <button data-br data-out="(a + b&#10;&#10;push (&#10;dher me ( bacha -> GALAT (unbalanced)">(a + b</button>
+    <button data-br data-out="([)]&#10;&#10;push ( push [&#10;pop -> '[' mila, par ')' chahiye tha -> GALAT">([)]</button>
+  </div>
+  <div class="term" id="br-out">कोई बटन दबाइए…</div>
+</div></div></section><section class="scene" id="err"><div class="scene-head rv"><span class="scene-num">दृश्य 8</span><h2>छह गलतियाँ जो अंक ले जाती हैं</h2></div><p class="story rv">“थाली सही उठाई, पर गिनती गलत।”</p><p class="lead rv">इस अध्याय से हर वर्ष 3 अंक आते हैं — और आधे अंक इन्हीं छह गलतियों से कटते हैं।</p><div class="rv">
+<div class="errs">
+  <div class="err"><span class="tag">गलती 1</span><h5>खाली ढेर पर pop</h5>
+    <p><code>st.pop()</code> बिना जाँच — <code>IndexError</code>। पहले <code>if st:</code> लिखिए।</p></div>
+  <div class="err"><span class="tag">गलती 2</span><h5>display में pop का प्रयोग</h5>
+    <p><code>while st: print(st.pop())</code> — ढेर खाली हो जाता है। दिखाने के लिए loop चलाइए।</p></div>
+  <div class="err"><span class="tag">गलती 3</span><h5>push में insert(0, x)</h5>
+    <p><code>st.insert(0, x)</code> से नया मान नीचे चला जाता है — LIFO टूट जाता है। <code>append()</code> ही सही है।</p></div>
+  <div class="err"><span class="tag">गलती 4</span><h5>overflow न जाँचना</h5>
+    <p>तय सीमा वाले प्रश्न में <code>len(st) &gt;= MAX</code> की जाँच न लिखने पर अंक कटते हैं।</p></div>
+  <div class="err"><span class="tag">गलती 5</span><h5>top के लिए st[0] लिखना</h5>
+    <p><code>st[0]</code> सबसे <b>नीचे</b> वाला मान है। top के लिए <code>st[-1]</code>।</p></div>
+  <div class="err"><span class="tag">गलती 6</span><h5>return भूल जाना</h5>
+    <p>pop वाले फंक्शन में <code>return st.pop()</code> लिखिए, वरना हटा हुआ मान कहीं जाता नहीं।</p></div>
+</div></div></section><section class="scene" id="exam"><div class="scene-head rv"><span class="scene-num">दृश्य 9</span><h2>बोर्ड में क्या आता है</h2></div><p class="story rv">“ढेर छोटा, अंक पक्के।”</p><p class="lead rv">stack का प्रश्न हर वर्ष लगभग एक ही ढाँचे में आता है — तीन फंक्शन, एक शर्त, और एक display।</p><div class="rv">
+<div class="cols">
+  <div>
+    <table>
+      <thead><tr><th>वर्ष</th><th>प्रश्न</th><th>अंक</th></tr></thead>
+      <tbody>
+        <tr><td>2024</td><td>1</td><td>3</td></tr>
+        <tr><td>2025</td><td>1</td><td>3</td></tr>
+        <tr><td>2026</td><td>1</td><td>3</td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:14px;color:var(--ink-dim);margin-top:8px">CBSE 083 के मुख्य प्रश्नपत्रों का अध्याय-वार विश्लेषण — हर वर्ष तीन फंक्शन वाला 3 अंक का प्रश्न।</p>
+  </div>
+  <div>
+    <ul class="tick">
+      <li><b>1 अंक:</b> LIFO, underflow/overflow, कोई एक operation।</li>
+      <li><b>3 अंक:</b> तीन फंक्शन — push, pop, display (शर्त के साथ)।</li>
+      <li><b>4-5 अंक:</b> table पर आधारित — dictionary/tuple वाले records का ढेर।</li>
+      <li><b>हर उत्तर में:</b> global list, शर्त की जाँच, और साफ़ message।</li>
+    </ul>
+    <div class="insight"><b>उत्तर का ढाँचा:</b> <code>st = []</code> (global) → <code>def push(x)</code> → <code>def pop()</code> → <code>def display()</code>। यही तीन फंक्शन हर वर्ष दोहराए जाते हैं।</div>
+  </div>
+</div></div></section><section class="scene" id="sheet"><div class="scene-head rv"><span class="scene-num">दृश्य 10</span><h2>चीट शीट और आखिरी जाँच</h2></div><p class="story rv">“ढेर जमा, नियम याद।”</p><p class="lead rv">पूरा अध्याय एक तालिका में — परीक्षा से एक रात पहले बस यही देख लीजिए।</p><div class="rv">
+<table>
+  <thead><tr><th>चाहिए</th><th>लिखिए</th></tr></thead>
+  <tbody>
+    <tr><td>ढेर बनाना</td><td><code>st = []</code></td></tr>
+    <tr><td>जोड़ना (push)</td><td><code>st.append(x)</code></td></tr>
+    <tr><td>हटाना (pop)</td><td><code>st.pop()</code></td></tr>
+    <tr><td>ऊपर देखना (peek)</td><td><code>st[-1]</code></td></tr>
+    <tr><td>खाली जाँचना</td><td><code>if not st:</code></td></tr>
+    <tr><td>भरा जाँचना</td><td><code>if len(st) &gt;= MAX:</code></td></tr>
+    <tr><td>ऊपर से दिखाना</td><td><code>for i in range(len(st)-1,-1,-1)</code></td></tr>
+    <tr><td>नीचे से दिखाना</td><td><code>for x in st:</code></td></tr>
+  </tbody>
+</table>
+<h3 style="margin:34px 0 14px;font-size:23px">पाँच छोटे प्रश्न — खुद जाँचिए</h3>
+<details><summary>1. Stack किस नियम पर चलता है?</summary><p><b>LIFO</b> — Last In, First Out। जो सबसे बाद में आया, वह सबसे पहले निकलता है।</p></details>
+<details><summary>2. <code>pop()</code> और <code>st[-1]</code> में अंतर?</summary><p><code>pop()</code> ऊपर वाला मान <b>हटाकर</b> लौटाता है; <code>st[-1]</code> केवल दिखाता है, ढेर वैसा ही रहता है।</p></details>
+<details><summary>3. Underflow कब होता है?</summary><p>जब ढेर खाली हो और <code>pop()</code> चलाया जाए — Python में <code>IndexError</code> आता है।</p></details>
+<details><summary>4. Overflow कब होता है?</summary><p>जब तय सीमा वाला ढेर भर जाए और फिर push किया जाए।</p></details>
+<details><summary>5. Display के लिए pop क्यों नहीं?</summary><p>क्योंकि pop ढेर खाली कर देता है; दिखाने के लिए केवल loop चलाइए।</p></details></div></section>
+<footer><div class="wrap"><div class="foot-grid">
+  <div><b>स्रोत:</b> CBSE Computer Science (083) कक्षा 12 का पाठ्यक्रम — Unit 1 में “Stack — operations on stack (push and pop), implementation of stack using list” शामिल है। बोर्ड के आँकड़े CBSE के 2024, 2025 और 2026 मुख्य प्रश्नपत्रों के अध्याय-वार विश्लेषण से।</div>
+  <div><b>कैसे पढ़ें:</b> पहले कहानी, फिर कोड, फिर थालियों वाला बॉक्स खुद चलाइए। अंत में चीट शीट और पाँच प्रश्न। एक ही नियम — ऊपर रखो, ऊपर से उठाओ।</div>
+</div></div></footer>
+<script>
+var L = {"pushed":"ऊपर रखी — अब यही top है।","popped":"ऊपर वाली उठाई — वही LIFO है।","peeked":"सिर्फ़ देखा, हटाया नहीं।","underflow":"खाली ढेर से थाली नहीं निकलती — यही underflow है।","overflow":"ढेर भर गया — यही overflow है।"};
+
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var bar = document.getElementById('bar');
+  function prog(){
+    var h = document.documentElement;
+    var p = h.scrollTop / (h.scrollHeight - h.clientHeight || 1);
+    bar.style.width = (p*100).toFixed(1) + '%';
+  }
+  document.addEventListener('scroll', prog, {passive:true}); prog();
+
+  var rv = document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window && !reduce){
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+    }, {threshold:.12, rootMargin:'0px 0px -40px 0px'});
+    rv.forEach(function(el){ io.observe(el); });
+  } else { rv.forEach(function(el){ el.classList.add('in'); }); }
+
+  var tw = document.getElementById('typed');
+  if(tw){
+    var txt = tw.getAttribute('data-text');
+    if(reduce){ tw.textContent = txt; }
+    else{ var i=0; (function s(){ if(i<=txt.length){ tw.textContent = txt.slice(0,i); i++; setTimeout(s,16);} })(); }
+  }
+
+  /* ---------- plate stack ---------- */
+  var MAX = 6;
+  var st = [];
+  var box = document.getElementById('stackbox');
+  var out = document.getElementById('stack-out');
+  var note = document.getElementById('stack-note');
+
+  function render(topOnly){
+    box.innerHTML = '';
+    var blanks = MAX - st.length;
+    for(var b=0;b<blanks;b++){
+      var s = document.createElement('div'); s.className = 'slot'; box.appendChild(s);
+    }
+    st.forEach(function(v, i){
+      var p = document.createElement('div');
+      p.className = 'plate' + (i === st.length-1 ? ' top' : '');
+      p.textContent = 'thali ' + v;
+      box.appendChild(p);
+    });
+    if(topOnly && st.length){
+      var last = box.lastElementChild;
+      if(last) last.classList.add('top');
+    }
+  }
+  function show(html){ out.innerHTML = html; }
+
+  var pushBtn = document.getElementById('st-push');
+  if(pushBtn){
+    pushBtn.addEventListener('click', function(){
+      if(st.length >= MAX){
+        show('<span class="p">&gt;&gt;&gt; st.append(x)</span>\n<span class="bad">Overflow!</span> <span class="dim">dher bhara hua hai (MAX = 6)</span>');
+        note.textContent = L.overflow;
+        return;
+      }
+      var v = st.length ? st[st.length-1] + 1 : 1;
+      st.push(v); render();
+      show('<span class="p">&gt;&gt;&gt; st.append(' + v + ')</span>\n<span class="ok">top par nayi thali — ab size ' + st.length + '</span>');
+      note.textContent = L.pushed;
+    });
+  }
+  var popBtn = document.getElementById('st-pop');
+  if(popBtn){
+    popBtn.addEventListener('click', function(){
+      if(!st.length){
+        show('<span class="p">&gt;&gt;&gt; st.pop()</span>\n<span class="bad">IndexError: pop from empty list</span>\n<span class="dim">underflow — dher khali hai</span>');
+        note.textContent = L.underflow;
+        return;
+      }
+      var v = st.pop(); render();
+      show('<span class="p">&gt;&gt;&gt; st.pop()</span>\n<span class="ok">lauta: ' + v + '</span>\n<span class="dim">size ab ' + st.length + '</span>');
+      note.textContent = L.popped;
+    });
+  }
+  var peekBtn = document.getElementById('st-peek');
+  if(peekBtn){
+    peekBtn.addEventListener('click', function(){
+      if(!st.length){
+        show('<span class="p">&gt;&gt;&gt; st[-1]</span>\n<span class="bad">IndexError: list index out of range</span>');
+        note.textContent = L.underflow;
+        return;
+      }
+      render(true);
+      show('<span class="p">&gt;&gt;&gt; st[-1]</span>\n<span class="ok">' + st[st.length-1] + '</span>\n<span class="dim">thali hatayi nahi — sirf dekhi</span>');
+      note.textContent = L.peeked;
+    });
+  }
+  var resetBtn = document.getElementById('st-reset');
+  if(resetBtn){
+    resetBtn.addEventListener('click', function(){
+      st = []; render();
+      show('<span class="dim">dher khali — ab push kijiye</span>');
+      note.textContent = '';
+    });
+  }
+  if(box){ render(); }
+
+  /* ---------- display order ---------- */
+  var dOut = document.getElementById('disp-out');
+  document.querySelectorAll('[data-disp]').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('[data-disp]').forEach(function(x){x.classList.remove('on');});
+      b.classList.add('on');
+      dOut.textContent = b.getAttribute('data-out');
+    });
+  });
+
+  /* ---------- brackets ---------- */
+  var bOut = document.getElementById('br-out');
+  document.querySelectorAll('[data-br]').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('[data-br]').forEach(function(x){x.classList.remove('on');});
+      b.classList.add('on');
+      bOut.textContent = b.getAttribute('data-out');
+    });
+  });
+})();
+
+</script>
+</body>
+</html>

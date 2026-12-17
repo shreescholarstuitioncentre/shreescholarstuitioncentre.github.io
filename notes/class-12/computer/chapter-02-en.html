@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Exception Handling — Chapter 2 Notes (Class 12 CS 083)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0d131c; --bg-2:#101826; --surface:#141d2b; --surface-2:#182234;
+  --ink:#f1e9dc; --ink-dim:#9fb0c4; --line:rgba(241,233,220,.12);
+  --amber:#e2a33c; --amber-soft:rgba(226,163,60,.14);
+  --teal:#57b3aa; --teal-soft:rgba(87,179,170,.13);
+  --rose:#e07a80; --rose-soft:rgba(224,122,128,.13);
+  --code-bg:#0a1018; --code-ink:#e9e2d6; --code-dim:#7d8ea3;
+  --shadow:0 1px 2px rgba(0,0,0,.5),0 18px 40px -20px rgba(0,0,0,.9);
+  --radius:16px;
+  --font-display:'Instrument Serif','Noto Serif Devanagari',Georgia,serif;
+  --font-body:'DM Sans','Noto Sans Devanagari',system-ui,sans-serif;
+  --font-mono:'JetBrains Mono','Noto Sans Devanagari',ui-monospace,monospace;
+}
+@media (prefers-color-scheme:light){
+  :root{
+    --bg:#f7f4ee; --bg-2:#fffdf9; --surface:#fffdf9; --surface-2:#f1ece2;
+    --ink:#1a2230; --ink-dim:#5d6b7d; --line:rgba(26,34,48,.13);
+    --amber:#9a6a12; --amber-soft:#f8edd6;
+    --teal:#2c6f69; --teal-soft:#e3efed;
+    --rose:#a63f47; --rose-soft:#f7e3e4;
+    --code-bg:#131c28; --code-ink:#f1e9dc; --code-dim:#8b9bb0;
+    --shadow:0 1px 2px rgba(26,34,48,.06),0 12px 30px -16px rgba(26,34,48,.25);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:var(--font-body);font-size:17px;line-height:1.72;
+  -webkit-font-smoothing:antialiased;
+  background-image:
+    radial-gradient(900px 420px at 78% -8%,var(--amber-soft),transparent 70%),
+    radial-gradient(700px 380px at 8% 6%,var(--teal-soft),transparent 70%),
+    linear-gradient(180deg,var(--bg) 0%,var(--bg-2) 100%);
+  background-attachment:fixed;
+}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+h1,h2,h3,h4{font-family:var(--font-display);font-weight:400;line-height:1.1;letter-spacing:-.01em;margin:0}
+p{margin:0 0 14px}
+a{color:var(--amber);text-underline-offset:3px}
+code{font-family:var(--font-mono);font-size:.86em;background:var(--surface-2);padding:2px 6px;border-radius:6px;border:1px solid var(--line)}
+
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--amber),var(--teal));z-index:60}
+
+/* hero */
+.hero{padding:78px 0 56px;position:relative;overflow:hidden}
+.kicker{font-family:var(--font-mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--amber);margin-bottom:18px}
+.hero h1{font-size:clamp(42px,7vw,74px)}
+.hero h1 em{font-style:italic;color:var(--amber)}
+.hero .sub{font-size:clamp(17px,2.2vw,21px);color:var(--ink-dim);max-width:620px;margin-top:16px}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+@media(max-width:880px){.hero-grid{grid-template-columns:1fr;gap:30px}}
+
+.win{background:var(--code-bg);border-radius:14px;box-shadow:var(--shadow);overflow:hidden;border:1px solid rgba(255,255,255,.07)}
+.win-bar{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid rgba(255,255,255,.07)}
+.win-bar .dot{width:8px;height:8px;border-radius:50%;background:var(--code-dim);opacity:.45}
+.win-bar .name{font-family:var(--font-mono);font-size:11.5px;color:var(--code-dim);margin-left:6px;letter-spacing:.05em}
+.win pre{margin:0;padding:18px 18px 22px;overflow-x:auto}
+.win code,.win pre{font-family:var(--font-mono);font-size:13.5px;line-height:1.85;color:var(--code-ink);background:none;border:0;padding:0}
+.c-kw{color:#e9b46a}.c-fn{color:#8fc7a8}.c-str{color:#e6cf8a}.c-num{color:#e0a08f}.c-com{color:#7d8ea3;font-style:italic}
+.c-ex{color:#ef8f95}
+.cursor{display:inline-block;width:8px;height:15px;background:var(--amber);vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* toc */
+.toc{position:sticky;top:0;z-index:40;background:rgba(13,19,28,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+@media (prefers-color-scheme:light){.toc{background:rgba(247,244,238,.86)}}
+.toc-in{display:flex;gap:6px;overflow-x:auto;padding:10px 24px;max-width:1040px;margin:0 auto;scrollbar-width:none}
+.toc-in::-webkit-scrollbar{display:none}
+.toc a{flex:0 0 auto;font-family:var(--font-mono);font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-dim);text-decoration:none;padding:6px 10px;border-radius:8px;border:1px solid transparent;white-space:nowrap}
+.toc a:hover{color:var(--ink);border-color:var(--line);background:var(--surface)}
+
+/* scenes */
+.scene{padding:60px 0 10px;border-top:1px solid var(--line);margin-top:48px}
+.scene:first-of-type{border-top:0;margin-top:0}
+.scene-head{display:flex;align-items:baseline;gap:16px;margin-bottom:10px}
+.scene-num{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.18em;color:var(--amber);text-transform:uppercase;flex:0 0 auto;padding-top:8px}
+.scene h2{font-size:clamp(28px,4vw,42px)}
+.story{font-family:var(--font-display);font-style:italic;font-size:clamp(19px,2.4vw,24px);color:var(--ink-dim);max-width:700px;margin:8px 0 26px}
+.lead{font-size:18px;max-width:720px}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;box-shadow:var(--shadow)}
+.card.soft{background:var(--surface-2);box-shadow:none}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+@media(max-width:840px){.cols{grid-template-columns:1fr}}
+.insight{border-left:3px solid var(--teal);background:var(--teal-soft);padding:14px 18px;border-radius:0 12px 12px 0;margin:20px 0}
+.insight b{color:var(--teal)}
+.warn{border-left:3px solid var(--rose);background:var(--rose-soft);padding:14px 18px;border-radius:0 12px 12px 0;margin:20px 0}
+.warn b{color:var(--rose)}
+
+ul.tick{list-style:none;padding:0;margin:0 0 6px}
+ul.tick li{position:relative;padding-left:26px;margin-bottom:10px}
+ul.tick li::before{content:"";position:absolute;left:3px;top:11px;width:8px;height:8px;border-radius:50%;background:var(--amber)}
+
+table{width:100%;border-collapse:collapse;font-size:15.5px;margin:8px 0 4px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--font-mono);font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-dim);font-weight:400}
+tbody tr:last-child td{border-bottom:0}
+td code{font-size:12.5px}
+
+/* widgets */
+.widget{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;box-shadow:var(--shadow);margin:22px 0}
+.widget h4{font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-dim);margin-bottom:14px;font-weight:400}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+button{font-family:var(--font-mono);font-size:12.5px;padding:9px 14px;border-radius:9px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);cursor:pointer;transition:.18s}
+button:hover{border-color:var(--amber);color:var(--amber);transform:translateY(-1px)}
+button.on{background:var(--amber);color:#12100c;border-color:var(--amber)}
+.term{background:var(--code-bg);border-radius:12px;padding:14px 16px;font-family:var(--font-mono);font-size:12.8px;line-height:1.85;color:var(--code-ink);min-height:96px;white-space:pre-wrap;overflow-x:auto}
+.term .p{color:var(--amber)}
+.term .ex{color:#ef8f95}
+.term .ok{color:#8fc7a8}
+.note-line{font-size:14.5px;color:var(--ink-dim);margin-top:12px;min-height:44px}
+
+/* flow */
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:6px 0 4px}
+@media(max-width:700px){.flow{grid-template-columns:1fr 1fr}}
+.fbox{border:1px solid var(--line);border-radius:12px;padding:14px 12px;text-align:center;font-family:var(--font-mono);font-size:12.5px;color:var(--ink-dim);background:var(--surface-2);transition:.35s;position:relative}
+.fbox b{display:block;font-size:13px;color:var(--ink);margin-bottom:4px;letter-spacing:.04em}
+.fbox.lit{border-color:var(--amber);background:var(--amber-soft);color:var(--ink);box-shadow:0 0 0 1px var(--amber) inset}
+.fbox.skip{opacity:.32;filter:grayscale(1)}
+.fbox.lit::after{content:"";position:absolute;top:-4px;right:-4px;width:9px;height:9px;border-radius:50%;background:var(--amber)}
+
+/* errors */
+.errs{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:840px){.errs{grid-template-columns:1fr}}
+.err{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.err .tag{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--rose);display:block;margin-bottom:6px}
+.err h5{font-family:var(--font-display);font-size:19px;margin:0 0 8px}
+.err p{margin:0;font-size:15px;color:var(--ink-dim)}
+.err code{font-size:12px}
+
+details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:10px}
+details summary{cursor:pointer;font-weight:500;font-family:var(--font-body);font-size:16.5px;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"+";font-family:var(--font-mono);color:var(--amber);margin-right:10px;display:inline-block;width:12px}
+details[open] summary::before{content:"–"}
+details p{margin:12px 0 0;color:var(--ink-dim)}
+
+.rv{opacity:0;transform:translateY(16px);transition:opacity .7s cubic-bezier(.2,.7,.3,1),transform .7s cubic-bezier(.2,.7,.3,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+
+footer{margin:70px 0 0;padding:34px 0 60px;border-top:1px solid var(--line);color:var(--ink-dim);font-size:14px}
+.foot-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+@media(max-width:760px){.foot-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+
+<section class="hero"><div class="wrap"><div class="hero-grid">
+  <div>
+    <div class="kicker">Class 12 · Computer Science (083) · Unit 1 · Chapter 2</div>
+    <h1>Exceptions<br><em>Meena on the tightrope</em></h1>
+    <p class="sub">At the fair, Meena walks the rope — rope above, net below. One slip and the show is over? Not any more. The net caught her and the show went on. In Python, that net is <b>try-except</b>.</p>
+  </div>
+  <div>
+    <div class="win"><div class="win-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="name">show.py</span></div>
+      <pre><code><span class="c-kw">try</span>:
+    cups = <span class="c-fn">int</span>(<span class="c-fn">input</span>(<span class="c-str">"how many cups? "</span>))
+    <span class="c-fn">print</span>(<span class="c-num">100</span> / cups)
+<span class="c-kw">except</span> <span class="c-ex">ZeroDivisionError</span>:
+    <span class="c-fn">print</span>(<span class="c-str">"cannot divide by zero"</span>)
+<span class="c-kw">except</span> <span class="c-ex">ValueError</span>:
+    <span class="c-fn">print</span>(<span class="c-str">"please type a number"</span>)
+<span class="c-kw">finally</span>:
+    <span class="c-fn">print</span>(<span class="c-str">"lights off"</span>)
+<span id="typed" data-text=""></span><span class="cursor"></span></code></pre></div>
+  </div>
+</div></div></section>
+<nav class="toc"><div class="toc-in"><a href="#story">Story</a><a href="#try">The net</a><a href="#types">Types</a><a href="#else">else</a><a href="#finally">finally</a><a href="#raise">raise</a><a href="#custom">Own alarm</a><a href="#err">Mistakes</a><a href="#sheet">Cheat sheet</a></div></nav><section class="scene" id="story"><div class="scene-head rv"><span class="scene-num">Scene 1</span><h2>One slip and the whole show stops</h2></div><p class="story rv">“One slip, and the audience walked out.”</p><p class="lead rv">The first night of the fair. Meena climbed onto the rope and slipped on her second step. Below her there was nothing — no net, no grass. The show ended there.</p><div class="rv">
+<div class="cols">
+  <div><div class="win"><div class="win-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="name">crash.py</span></div><pre><code><span class="c-fn">print</span>(<span class="c-str">"show begins"</span>)
+a = <span class="c-fn">int</span>(<span class="c-fn">input</span>(<span class="c-str">"how many cups? "</span>))   <span class="c-com"># user typed "two"</span>
+<span class="c-fn">print</span>(<span class="c-num">100</span> / a)
+<span class="c-fn">print</span>(<span class="c-str">"show ends"</span>)</code></pre></div>
+    <div class="term" style="margin-top:14px"><span class="p">&gt;&gt;&gt; run</span>
+<span class="ex">Traceback (most recent call last):
+  File "crash.py", line 2, in &lt;module&gt;
+ValueError: invalid literal for int() with base 10: 'two'</span></div>
+  </div>
+  <div>
+    <p><b>Look what happened:</b> one wrong input and the program stopped dead. The next line never ran, and “show ends” was never printed. The audience got up and left.</p>
+    <ul class="tick">
+      <li><b>Error</b> (a syntax error, say) is caught while writing — the program never starts.</li>
+      <li><b>Exception</b> happens while running — the program starts, then stops midway.</li>
+      <li>The red text you see is the <b>traceback</b>: it tells you where the fault is.</li>
+    </ul>
+    <div class="warn"><b>The turn in the story:</b> Meena said — “Keep the rope, but spread a net below. If I fall, the net catches me, and the show goes on.”</div>
+  </div>
+</div></div></section><section class="scene" id="try"><div class="scene-head rv"><span class="scene-num">Scene 2</span><h2>The net goes up — try and except</h2></div><p class="story rv">“Fall, but don’t break.”</p><p class="lead rv">The next night Meena had a net spread below. She slipped again — but this time the net caught her, the crowd clapped, and the show went on.</p><div class="rv">
+<div class="cols">
+  <div><div class="win"><div class="win-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="name">net.py</span></div><pre><code><span class="c-kw">try</span>:
+    a = <span class="c-fn">int</span>(<span class="c-fn">input</span>(<span class="c-str">"how many cups? "</span>))
+    <span class="c-fn">print</span>(<span class="c-num">100</span> / a)
+<span class="c-kw">except</span> <span class="c-ex">ValueError</span>:
+    <span class="c-fn">print</span>(<span class="c-str">"type a number, not a word"</span>)
+<span class="c-fn">print</span>(<span class="c-str">"the show goes on"</span>)</code></pre></div>
+    <div class="term" style="margin-top:14px"><span class="p">&gt;&gt;&gt; how many cups? two</span>
+<span class="ok">type a number, not a word</span>
+<span class="ok">the show goes on</span></div>
+  </div>
+  <div>
+    <p><b>How the net works:</b> put the risky code inside <code>try</code>. If an exception occurs there, control jumps straight to the <code>except</code> part — and the lines after it run normally.</p>
+    <table>
+      <thead><tr><th>Part</th><th>At the fair</th><th>In Python</th></tr></thead>
+      <tbody>
+        <tr><td>the risk</td><td>walking the rope</td><td><code>try:</code></td></tr>
+        <tr><td>the safety</td><td>the net below</td><td><code>except:</code></td></tr>
+        <tr><td>why she fell</td><td>slip, wind, tiredness</td><td><code>ValueError</code>, <code>ZeroDivisionError</code>…</td></tr>
+      </tbody>
+    </table>
+    <div class="insight"><b>One thing to hold on to:</b> the net does not stop the fall — it <b>catches</b> you after it. That is why try-except does not hide the error, it <b>handles</b> it.</div>
+  </div>
+</div></div></section><section class="scene" id="types"><div class="scene-head rv"><span class="scene-num">Scene 3</span><h2>Every fall has its own net</h2></div><p class="story rv">“One net for a slip, another for the wind.”</p><p class="lead rv">Meena ordered three nets and gave each a name: the slip net, the wind net, the tiredness net. Now every fall lands in the net made for it.</p><div class="rv">
+<p>Not every fall has the same cause. Sometimes a foot slips, sometimes the wind picks up, sometimes the rope is loose. So each cause needs its <b>own net</b> — its own <code>except</code>.</p>
+<table>
+  <thead><tr><th>Exception</th><th>When it comes</th><th>Example</th></tr></thead>
+  <tbody>
+    <tr><td><code>ZeroDivisionError</code></td><td>dividing by zero</td><td><code>10 / 0</code></td></tr>
+    <tr><td><code>ValueError</code></td><td>right type, wrong value</td><td><code>int("two")</code></td></tr>
+    <tr><td><code>TypeError</code></td><td>wrong type mixed in</td><td><code>"a" + 5</code></td></tr>
+    <tr><td><code>IndexError</code></td><td>index outside the list</td><td><code>[1,2][5]</code></td></tr>
+    <tr><td><code>KeyError</code></td><td>key missing in a dict</td><td><code>{"a":1}["b"]</code></td></tr>
+    <tr><td><code>NameError</code></td><td>name not defined</td><td><code>print(x)</code></td></tr>
+    <tr><td><code>FileNotFoundError</code></td><td>file missing</td><td><code>open("x.txt")</code></td></tr>
+    <tr><td><code>EOFError</code></td><td>binary file exhausted</td><td><code>pickle.load()</code> in a loop</td></tr>
+  </tbody>
+</table>
+<div class="cols" style="margin-top:20px">
+  <div><div class="win"><div class="win-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="name">multi.py</span></div><pre><code><span class="c-kw">try</span>:
+    a = <span class="c-fn">int</span>(<span class="c-fn">input</span>())
+    <span class="c-fn">print</span>(<span class="c-num">100</span> / a)
+<span class="c-kw">except</span> <span class="c-ex">ZeroDivisionError</span>:
+    <span class="c-fn">print</span>(<span class="c-str">"not by zero"</span>)
+<span class="c-kw">except</span> <span class="c-ex">ValueError</span>:
+    <span class="c-fn">print</span>(<span class="c-str">"type a number"</span>)</code></pre></div></div>
+  <div>
+    <div class="warn"><b>The rule of order:</b> Python takes the first matching <code>except</code> and skips the rest. So write the <b>specific first and the general last</b> — <code>ZeroDivisionError</code> above, <code>Exception</code> at the very end.</div>
+    <p><b>Several causes in one net:</b> <code>except (ValueError, TypeError):</code> catches them together.</p>
+    <p><b>Reading the reason:</b> <code>except ValueError as e:</code> puts the message in <code>e</code>, and <code>print(e)</code> shows it.</p>
+  </div>
+</div></div><div class="rv">
+<div class="widget">
+  <h4>Five falls — five nets</h4>
+  <div class="btns">
+    <button data-zoo data-expr="10 / 0" data-ex="ZeroDivisionError" data-msg="division by zero" data-note="Dividing by zero — the commonest fall of all.">10 / 0</button>
+    <button data-zoo data-expr='int("two")' data-ex="ValueError" data-msg="invalid literal for int()" data-note="int() accepts only digits — &quot;two&quot; is not a number.">int(&quot;two&quot;)</button>
+    <button data-zoo data-expr='[1, 2][5]' data-ex="IndexError" data-msg="list index out of range" data-note="The list has only indexes 0 and 1 — not 5.">[1,2][5]</button>
+    <button data-zoo data-expr='{"a": 1}["b"]' data-ex="KeyError" data-msg="'b'" data-note="There is no key &quot;b&quot; in the dictionary at all.">{'a':1}['b']</button>
+    <button data-zoo data-expr='open("missing.txt")' data-ex="FileNotFoundError" data-msg="No such file or directory" data-note="Wrong file name, or the file is not in this folder.">open(&quot;missing.txt&quot;)</button>
+  </div>
+  <div class="term" id="zoo-out">&gt;&gt;&gt; press a button…</div>
+  <p class="note-line" id="zoo-note"></p>
+</div></div></section><section class="scene" id="else"><div class="scene-head rv"><span class="scene-num">Scene 4</span><h2>The flag — else</h2></div><p class="story rv">“For the one who crossed without falling, a flag.”</p><p class="lead rv">Meena hung a green flag — it went up only when she reached the far side without falling. If she fell, the net; if not, the flag.</p><div class="rv">
+<div class="cols">
+  <div><div class="win"><div class="win-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="name">else.py</span></div><pre><code><span class="c-kw">try</span>:
+    a = <span class="c-fn">int</span>(<span class="c-fn">input</span>())
+    r = <span class="c-num">100</span> / a
+<span class="c-kw">except</span> <span class="c-ex">ZeroDivisionError</span>:
+    <span class="c-fn">print</span>(<span class="c-str">"not by zero"</span>)
+<span class="c-kw">else</span>:
+    <span class="c-fn">print</span>(<span class="c-str">"all fine, result ="</span>, r)
+<span class="c-kw">finally</span>:
+    <span class="c-fn">print</span>(<span class="c-str">"lights off"</span>)</code></pre></div></div>
+  <div>
+    <p><b>else</b> runs only when no exception occurred in <code>try</code> — the “all went well” part. Keeping it out of the try block also makes clear which lines were the risky ones.</p>
+    <table>
+      <thead><tr><th>Block</th><th>When it runs</th></tr></thead>
+      <tbody>
+        <tr><td><code>try</code></td><td>always</td></tr>
+        <tr><td><code>except</code></td><td>when an exception occurs</td></tr>
+        <tr><td><code>else</code></td><td>when no exception occurs</td></tr>
+        <tr><td><code>finally</code></td><td>always — no matter what</td></tr>
+      </tbody>
+    </table>
+    <div class="insight"><b>Remember:</b> else goes <b>after</b> except and <b>before</b> finally. Change the order and you get a <code>SyntaxError</code>.</div>
+  </div>
+</div></div><div class="rv">
+<div class="widget">
+  <h4>Watch which block lights up</h4>
+  <div class="btns">
+    <button data-flow="ok" data-note="No fault — try, then else, then finally. except was skipped.">All went well</button>
+    <button data-flow="err" data-note="A fault occurred — try jumps to except, else is skipped, and finally still runs.">Something went wrong</button>
+  </div>
+  <div class="flow" id="flow">
+    <div class="fbox" data-b="try"><b>try</b>the risky code</div>
+    <div class="fbox" data-b="except"><b>except</b>the net</div>
+    <div class="fbox" data-b="else"><b>else</b>all went well</div>
+    <div class="fbox" data-b="finally"><b>finally</b>always</div>
+  </div>
+  <p class="note-line" id="flow-note"></p>
+</div></div></section><section class="scene" id="finally"><div class="scene-head rv"><span class="scene-num">Scene 5</span><h2>Lights off — finally</h2></div><p class="story rv">“Good show or bad, the lamps still go out.”</p><p class="lead rv">After every show, whether the crowd clapped or sat silent, Meena put the lamps out. That habit became her greatest strength later.</p><div class="rv">
+<div class="cols">
+  <div><div class="win"><div class="win-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="name">finally.py</span></div><pre><code><span class="c-kw">def</span> <span class="c-fn">show</span>():
+    <span class="c-kw">try</span>:
+        <span class="c-kw">return</span> <span class="c-str">"work done"</span>
+    <span class="c-kw">finally</span>:
+        <span class="c-fn">print</span>(<span class="c-str">"lights off"</span>)
+
+<span class="c-fn">print</span>(<span class="c-fn">show</span>())</code></pre></div>
+    <div class="term" style="margin-top:14px"><span class="ok">lights off</span>
+<span class="ok">work done</span></div>
+  </div>
+  <div>
+    <p><b>finally</b> is the part that runs <b>whatever happens</b> — exception or not, return or not, even as the program shuts down. At the fair: switching the lamps off after the show, whether it went well or badly.</p>
+    <ul class="tick">
+      <li><b>Closing a file:</b> <code>finally: f.close()</code> — closed even if an exception struck.</li>
+      <li><b>Closing a connection:</b> the same for a database link.</li>
+      <li><b>Before return:</b> finally runs even after a return — and a return inside finally overrides the earlier one.</li>
+    </ul>
+    <div class="warn"><b>Keep the difference clear:</b> <code>else</code> means “no error happened”; <code>finally</code> means “no matter what”.</div>
+  </div>
+</div></div><div class="rv">
+<div class="widget">
+  <h4>finally never misses</h4>
+  <div class="btns">
+    <button data-fin data-out="try: return &quot;work done&quot;&#10;finally: print(&quot;lights off&quot;)&#10;&#10;output:&#10;lights off&#10;work done   ← return came after, but it ran">the return case</button>
+    <button data-fin data-out="try: 10/0&#10;except ZeroDivisionError: print(&quot;caught&quot;)&#10;finally: print(&quot;lights off&quot;)&#10;&#10;output:&#10;caught&#10;lights off">the exception case</button>
+  </div>
+  <div class="term" id="fin-out">press a button…</div>
+</div></div></section><section class="scene" id="raise"><div class="scene-head rv"><span class="scene-num">Scene 6</span><h2>Ringing the bell yourself — raise</h2></div><p class="story rv">“If the rope is loose, I won’t climb — I ring first.”</p><p class="lead rv">Meena decided that if anything looked wrong she would stop the show herself. The crowd thought it was weakness; it was good sense.</p><div class="rv">
+<div class="cols">
+  <div><div class="win"><div class="win-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="name">raise.py</span></div><pre><code><span class="c-kw">def</span> <span class="c-fn">ticket</span>(age):
+    <span class="c-kw">if</span> age &lt; <span class="c-num">5</span>:
+        <span class="c-kw">raise</span> <span class="c-ex">ValueError</span>(<span class="c-str">"too young for this"</span>)
+    <span class="c-kw">return</span> <span class="c-str">"ticket issued"</span>
+
+<span class="c-kw">try</span>:
+    <span class="c-fn">print</span>(<span class="c-fn">ticket</span>(<span class="c-num">3</span>))
+<span class="c-kw">except</span> <span class="c-ex">ValueError</span> <span class="c-kw">as</span> e:
+    <span class="c-fn">print</span>(<span class="c-str">"stopped:"</span>, e)</code></pre></div></div>
+  <div>
+    <p>Until now the net <b>waited for a fall</b>. But sometimes we know something is wrong — then we <b>raise the alarm ourselves</b>: <code>raise</code>.</p>
+    <ul class="tick">
+      <li><b>When:</b> input breaks a rule — negative age, zero quantity, marks above 100.</li>
+      <li><b>How:</b> <code>raise ValueError("message")</code> — always write a message.</li>
+      <li><b>Then:</b> that exception is caught by the <code>except</code> above it — or the program stops.</li>
+    </ul>
+    <div class="insight"><b>In the story:</b> Meena hung a bell at the gate — “if the rope looks loose, I ring it myself and don’t climb.”</div>
+  </div>
+</div></div><div class="rv">
+<div class="widget">
+  <h4>Raise the alarm</h4>
+  <div class="btns">
+    <button data-raise data-out="ticket(3)&#10;&#10;Traceback ...&#10;ValueError: too young for this&#10;&#10;--- caught by except ---&#10;stopped: too young for this">ticket(3)</button>
+    <button data-raise data-out="ticket(9)&#10;&#10;ticket issued   ← no exception at all">ticket(9)</button>
+  </div>
+  <div class="term" id="raise-out">press a button…</div>
+</div></div></section><section class="scene" id="custom"><div class="scene-head rv"><span class="scene-num">Scene 7</span><h2>Your own alarm — custom exception</h2></div><p class="story rv">“My fair’s bell will carry my name.”</p><p class="lead rv">Meena had her bell engraved — “Meena’s bell”. Now, even in a crowd, everyone knew whose bell had rung.</p><div class="rv">
+<div class="cols">
+  <div><div class="win"><div class="win-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="name">custom.py</span></div><pre><code><span class="c-kw">class</span> <span class="c-fn">AgeError</span>(<span class="c-ex">Exception</span>):
+    <span class="c-kw">pass</span>
+
+<span class="c-kw">def</span> <span class="c-fn">ticket</span>(a):
+    <span class="c-kw">if</span> a &lt; <span class="c-num">5</span> <span class="c-kw">or</span> a &gt; <span class="c-num">90</span>:
+        <span class="c-kw">raise</span> <span class="c-fn">AgeError</span>(<span class="c-str">"age " + str(a) + " not allowed"</span>)
+    <span class="c-kw">return</span> <span class="c-str">"ok"</span>
+
+<span class="c-kw">try</span>:
+    <span class="c-fn">ticket</span>(<span class="c-num">120</span>)
+<span class="c-kw">except</span> <span class="c-fn">AgeError</span> <span class="c-kw">as</span> e:
+    <span class="c-fn">print</span>(<span class="c-str">"our alarm:"</span>, e)</code></pre></div></div>
+  <div>
+    <p>When your own rule needs its own alarm, you build <b>your own exception class</b>. It only has to inherit from <code>Exception</code> — Python does the rest.</p>
+    <table>
+      <thead><tr><th>Step</th><th>Code</th></tr></thead>
+      <tbody>
+        <tr><td>1. make the class</td><td><code>class AgeError(Exception): pass</code></td></tr>
+        <tr><td>2. raise it</td><td><code>raise AgeError("...")</code></td></tr>
+        <tr><td>3. catch it</td><td><code>except AgeError as e:</code></td></tr>
+      </tbody>
+    </table>
+    <div class="insight"><b>Why bother:</b> <code>except ValueError</code> could catch someone else’s error too; your own class identifies your rule precisely — which is why large projects give each module its own exceptions.</div>
+  </div>
+</div></div></section><section class="scene" id="err"><div class="scene-head rv"><span class="scene-num">Scene 8</span><h2>Six mistakes that cost marks</h2></div><p class="story rv">“The net was there — in the wrong place.”</p><p class="lead rv">The questions on this chapter are short, so every single mark counts. These six slips are the expensive ones.</p><div class="rv">
+<div class="errs">
+  <div class="err"><span class="tag">Mistake 1</span><h5>Catching the wrong exception</h5>
+    <p><code>except ValueError:</code> written, but the fall was a <code>ZeroDivisionError</code> — the net missed and the program stopped. Name the right one.</p></div>
+  <div class="err"><span class="tag">Mistake 2</span><h5>An empty except</h5>
+    <p><code>except: pass</code> swallows the error and the cause is lost. At least <code>print(e)</code>.</p></div>
+  <div class="err"><span class="tag">Mistake 3</span><h5>Wrong order of else/finally</h5>
+    <p>The order is try → except → else → finally. Change it and you get a <code>SyntaxError</code>.</p></div>
+  <div class="err"><span class="tag">Mistake 4</span><h5>General before specific</h5>
+    <p>Put <code>except Exception</code> first and the ones below never run. Specific first.</p></div>
+  <div class="err"><span class="tag">Mistake 5</span><h5>Trying to catch a SyntaxError</h5>
+    <p>A syntax error is caught <b>before</b> the program runs, so try-except can never catch it.</p></div>
+  <div class="err"><span class="tag">Mistake 6</span><h5>return inside finally</h5>
+    <p>A return in finally overrides the try’s return — confusing and best avoided.</p></div>
+</div></div></section><section class="scene" id="exam"><div class="scene-head rv"><span class="scene-num">Scene 9</span><h2>What the board asks</h2></div><p class="story rv">“The story is short; the marks are certain.”</p><p class="lead rv">This chapter carries one mark, but the same knowledge earns its keep in the 14-15 marks of file handling, where EOFError and FileNotFoundError are asked directly.</p><div class="rv">
+<div class="cols">
+  <div>
+    <table>
+      <thead><tr><th>Year</th><th>Questions</th><th>Marks</th></tr></thead>
+      <tbody>
+        <tr><td>2024</td><td>1</td><td>1</td></tr>
+        <tr><td>2025</td><td>1</td><td>1</td></tr>
+        <tr><td>2026</td><td>1</td><td>1</td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:14px;color:var(--ink-dim);margin-top:8px">Chapter-wise analysis of the main CBSE 083 papers — one guaranteed mark every year.</p>
+  </div>
+  <div>
+    <ul class="tick">
+      <li><b>1 mark:</b> True/False (e.g. “logical errors can be handled with try-except-finally” — the answer is <b>False</b>).</li>
+      <li><b>2 marks:</b> error versus exception, explain try-except-finally.</li>
+      <li><b>3 marks:</b> predict the output, or fix the faulty code.</li>
+      <li><b>4 marks:</b> case-based — reading a file, validation, an ATM-style program.</li>
+    </ul>
+    <div class="insight"><b>The shape of a full-mark answer:</b> which exception → why it came → which block ran → the output. All four, and the marks are yours.</div>
+  </div>
+</div></div></section><section class="scene" id="sheet"><div class="scene-head rv"><span class="scene-num">Scene 10</span><h2>Cheat sheet and a last check</h2></div><p class="story rv">“The net is up — nothing to fear.”</p><p class="lead rv">The whole chapter in one table — the night before the exam, this is all you need.</p><div class="rv">
+<table>
+  <thead><tr><th>You want</th><th>Write</th></tr></thead>
+  <tbody>
+    <tr><td>the risky code</td><td><code>try:</code></td></tr>
+    <tr><td>one specific error</td><td><code>except ValueError:</code></td></tr>
+    <tr><td>several at once</td><td><code>except (ValueError, TypeError):</code></td></tr>
+    <tr><td>the message</td><td><code>except ValueError as e:</code></td></tr>
+    <tr><td>when nothing failed</td><td><code>else:</code></td></tr>
+    <tr><td>no matter what</td><td><code>finally:</code></td></tr>
+    <tr><td>to raise one yourself</td><td><code>raise ValueError("msg")</code></td></tr>
+    <tr><td>your own error type</td><td><code>class MyError(Exception): pass</code></td></tr>
+  </tbody>
+</table>
+<h3 style="margin:34px 0 14px;font-size:24px">Five quick questions — test yourself</h3>
+<details><summary>1. Difference between an error and an exception?</summary><p>An error (a SyntaxError) is caught while writing and the program never starts; an exception happens while running and can be handled with try-except.</p></details>
+<details><summary>2. When does <code>else</code> run?</summary><p>When no exception occurred inside <code>try</code>.</p></details>
+<details><summary>3. When does <code>finally</code> not run?</summary><p>Practically never — it runs after a return, after an exception, even as the program exits.</p></details>
+<details><summary>4. Why is a bare <code>except:</code> dangerous?</summary><p>It catches every error, so the real cause is hidden and debugging becomes hard.</p></details>
+<details><summary>5. Two excepts match — which runs?</summary><p>The first one. Python takes the first matching except and skips the rest.</p></details></div></section>
+<footer><div class="wrap"><div class="foot-grid">
+  <div><b>Sources:</b> the CBSE Computer Science (083) Class XII curriculum — Unit 1 includes “Exception Handling: introduction, handling exceptions using try-except-finally blocks”. The board figures come from a chapter-wise analysis of the main CBSE papers for 2024, 2025 and 2026.</div>
+  <div><b>How to read this:</b> the story, then the code, then the “try it” boxes. Finish with the cheat sheet and the five questions. One rule throughout — risky work in try, rescue in except, clean-up in finally.</div>
+</div></div></footer>
+<script>
+
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var bar = document.getElementById('bar');
+  function prog(){
+    var h = document.documentElement;
+    var p = h.scrollTop / (h.scrollHeight - h.clientHeight || 1);
+    bar.style.width = (p*100).toFixed(1) + '%';
+  }
+  document.addEventListener('scroll', prog, {passive:true}); prog();
+
+  var rv = document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window && !reduce){
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+    }, {threshold:.12, rootMargin:'0px 0px -40px 0px'});
+    rv.forEach(function(el){ io.observe(el); });
+  } else { rv.forEach(function(el){ el.classList.add('in'); }); }
+
+  var tw = document.getElementById('typed');
+  if(tw){
+    var txt = tw.getAttribute('data-text');
+    if(reduce){ tw.textContent = txt; }
+    else{
+      var i = 0;
+      (function step(){
+        if(i <= txt.length){ tw.textContent = txt.slice(0,i); i++; setTimeout(step, 16); }
+      })();
+    }
+  }
+
+  /* exception zoo */
+  var zout = document.getElementById('zoo-out');
+  var znote = document.getElementById('zoo-note');
+  document.querySelectorAll('[data-zoo]').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('[data-zoo]').forEach(function(x){x.classList.remove('on');});
+      b.classList.add('on');
+      var expr = b.getAttribute('data-expr');
+      var ex = b.getAttribute('data-ex');
+      var msg = b.getAttribute('data-msg');
+      var html = [];
+      html.push('<span class="p">&gt;&gt;&gt; ' + expr + '</span>');
+      html.push('<span class="ex">Traceback (most recent call last):</span>');
+      html.push('<span class="ex">  ...</span>');
+      html.push('<span class="ex">' + ex + ': ' + msg + '</span>');
+      html.push('<span class="ok">--- except ' + ex + ' ne pakad liya ---</span>');
+      html.push('<span class="ok">program aage chalta raha</span>');
+      zout.innerHTML = html.join('\n');
+      znote.textContent = b.getAttribute('data-note');
+    });
+  });
+
+  /* flow */
+  var boxes = document.querySelectorAll('#flow .fbox');
+  function reset(){
+    boxes.forEach(function(b){ b.classList.remove('lit','skip'); });
+  }
+  function light(sel){
+    var el = document.querySelector('#flow .fbox[data-b="' + sel + '"]');
+    if(el){ el.classList.add('lit'); el.classList.remove('skip'); }
+  }
+  function skip(sel){
+    var el = document.querySelector('#flow .fbox[data-b="' + sel + '"]');
+    if(el){ el.classList.add('skip'); el.classList.remove('lit'); }
+  }
+  var fnote = document.getElementById('flow-note');
+  document.querySelectorAll('[data-flow]').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('[data-flow]').forEach(function(x){x.classList.remove('on');});
+      b.classList.add('on');
+      reset();
+      var err = b.getAttribute('data-flow') === 'err';
+      var d = reduce ? 0 : 380;
+      light('try');
+      setTimeout(function(){
+        if(err){ light('except'); skip('else'); }
+        else { skip('except'); light('else'); }
+      }, d);
+      setTimeout(function(){ light('finally'); }, d*2);
+      fnote.textContent = b.getAttribute('data-note');
+    });
+  });
+
+  /* finally demo */
+  var fout = document.getElementById('fin-out');
+  document.querySelectorAll('[data-fin]').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('[data-fin]').forEach(function(x){x.classList.remove('on');});
+      b.classList.add('on');
+      fout.textContent = b.getAttribute('data-out');
+    });
+  });
+
+  /* raise demo */
+  var rout = document.getElementById('raise-out');
+  document.querySelectorAll('[data-raise]').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('[data-raise]').forEach(function(x){x.classList.remove('on');});
+      b.classList.add('on');
+      rout.textContent = b.getAttribute('data-out');
+    });
+  });
+})();
+
+</script>
+</body>
+</html>

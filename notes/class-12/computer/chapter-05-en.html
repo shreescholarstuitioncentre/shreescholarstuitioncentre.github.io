@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSV Files — Chapter 5 Notes (Class 12 CS 083)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4efe3; --surface:#fffdf7; --surface-2:#ebe4d3;
+  --ink:#221f18; --ink-dim:#6b6353; --line:rgba(34,31,24,.14);
+  --saffron:#b5641b; --saffron-soft:#f8e8d5;
+  --forest:#2e5b46; --forest-soft:#e2ece5;
+  --clay:#8c4a3c; --clay-soft:#f4e3de;
+  --code-bg:#1d1a14; --code-ink:#f0e9dc; --code-dim:#8f8676;
+  --shadow:0 1px 2px rgba(34,31,24,.06),0 12px 28px -16px rgba(34,31,24,.4);
+  --radius:12px;
+  --font-display:'IBM Plex Sans','Noto Sans Devanagari',system-ui,sans-serif;
+  --font-body:'IBM Plex Sans','Noto Sans Devanagari',system-ui,sans-serif;
+  --font-mono:'IBM Plex Mono','Noto Sans Devanagari',ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#14130f; --surface:#1c1a15; --surface-2:#24211a;
+    --ink:#f0e9dc; --ink-dim:#a89e8c; --line:rgba(240,233,220,.13);
+    --saffron:#e39a4e; --saffron-soft:#2a2013;
+    --forest:#7fb493; --forest-soft:#16231b;
+    --clay:#d98878; --clay-soft:#2a1a17;
+    --code-bg:#0d0c09; --code-ink:#f0e9dc; --code-dim:#847b6c;
+    --shadow:0 1px 2px rgba(0,0,0,.5),0 16px 36px -20px rgba(0,0,0,.9);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:var(--font-body);font-size:17px;line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+  background-image:linear-gradient(180deg,var(--bg),var(--surface-2) 150%);
+  background-attachment:fixed;
+}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+h1,h2,h3,h4{font-family:var(--font-display);font-weight:600;line-height:1.12;letter-spacing:-.02em;margin:0}
+p{margin:0 0 14px}
+a{color:var(--saffron);text-underline-offset:3px}
+code{font-family:var(--font-mono);font-size:.85em;background:var(--surface-2);padding:2px 6px;border-radius:4px;border:1px solid var(--line)}
+
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--saffron),var(--forest));z-index:60}
+
+.hero{padding:76px 0 56px}
+.kicker{font-family:var(--font-mono);font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:var(--saffron);margin-bottom:18px}
+.hero h1{font-size:clamp(38px,6vw,64px);font-weight:700}
+.hero h1 em{font-style:normal;color:var(--saffron)}
+.hero .sub{font-size:clamp(17px,2.2vw,21px);color:var(--ink-dim);max-width:620px;margin-top:16px}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+@media(max-width:880px){.hero-grid{grid-template-columns:1fr;gap:30px}}
+
+.win{background:var(--code-bg);border-radius:10px;box-shadow:var(--shadow);overflow:hidden}
+.win-bar{display:flex;align-items:center;gap:8px;padding:9px 14px;border-bottom:1px solid rgba(255,255,255,.08)}
+.win-bar .dot{width:7px;height:7px;border-radius:50%;background:var(--code-dim);opacity:.45}
+.win-bar .name{font-family:var(--font-mono);font-size:11px;color:var(--code-dim);margin-left:6px;letter-spacing:.05em}
+.win pre{margin:0;padding:18px;overflow-x:auto}
+.win code,.win pre{font-family:var(--font-mono);font-size:13px;line-height:1.9;color:var(--code-ink);background:none;border:0;padding:0}
+.c-kw{color:#e9b46a}.c-fn{color:#8fc7a8}.c-str{color:#e6cf8a}.c-num{color:#e0a08f}.c-com{color:#8f8676;font-style:italic}
+.cursor{display:inline-block;width:8px;height:15px;background:var(--saffron);vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+.toc{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.toc-in{display:flex;gap:5px;overflow-x:auto;padding:10px 24px;max-width:1040px;margin:0 auto;scrollbar-width:none}
+.toc-in::-webkit-scrollbar{display:none}
+.toc a{flex:0 0 auto;font-family:var(--font-mono);font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-dim);text-decoration:none;padding:6px 10px;border-radius:6px;border:1px solid transparent;white-space:nowrap}
+.toc a:hover{color:var(--ink);border-color:var(--line);background:var(--surface)}
+
+.scene{padding:58px 0 10px;border-top:1px solid var(--line);margin-top:46px}
+.scene:first-of-type{border-top:0;margin-top:0}
+.scene-head{display:flex;align-items:baseline;gap:16px;margin-bottom:10px}
+.scene-num{font-family:var(--font-mono);font-size:11px;letter-spacing:.15em;color:var(--saffron);text-transform:uppercase;flex:0 0 auto;padding-top:7px}
+.scene h2{font-size:clamp(26px,3.8vw,40px)}
+.story{font-size:clamp(18px,2.3vw,22px);color:var(--ink-dim);max-width:700px;margin:8px 0 24px;line-height:1.45;border-left:2px solid var(--saffron);padding-left:16px}
+.lead{font-size:18px;max-width:720px}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;box-shadow:var(--shadow)}
+.card.soft{background:var(--surface-2);box-shadow:none}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+@media(max-width:840px){.cols{grid-template-columns:1fr}}
+.insight{border-left:3px solid var(--forest);background:var(--forest-soft);padding:14px 18px;border-radius:0 10px 10px 0;margin:20px 0}
+.insight b{color:var(--forest)}
+.warn{border-left:3px solid var(--clay);background:var(--clay-soft);padding:14px 18px;border-radius:0 10px 10px 0;margin:20px 0}
+.warn b{color:var(--clay)}
+
+ul.tick{list-style:none;padding:0;margin:0 0 6px}
+ul.tick li{position:relative;padding-left:24px;margin-bottom:10px}
+ul.tick li::before{content:"";position:absolute;left:4px;top:11px;width:7px;height:7px;border-radius:50%;background:var(--saffron)}
+
+table{width:100%;border-collapse:collapse;font-size:15.5px;margin:8px 0 4px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--font-mono);font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-dim);font-weight:400}
+tbody tr:last-child td{border-bottom:0}
+td code{font-size:12.5px}
+
+.widget{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;box-shadow:var(--shadow);margin:22px 0}
+.widget h4{font-family:var(--font-mono);font-size:11px;letter-spacing:.11em;text-transform:uppercase;color:var(--ink-dim);margin-bottom:14px;font-weight:400}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+button{font-family:var(--font-mono);font-size:12.5px;padding:9px 14px;border-radius:6px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);cursor:pointer;transition:.18s}
+button:hover{border-color:var(--saffron);color:var(--saffron)}
+button.on{background:var(--saffron);color:#fff;border-color:var(--saffron)}
+.term{background:var(--code-bg);border-radius:8px;padding:14px 16px;font-family:var(--font-mono);font-size:12.5px;line-height:1.9;color:var(--code-ink);min-height:96px;white-space:pre-wrap;overflow-x:auto}
+.term .p{color:#e9b46a}
+.term .ok{color:#8fc7a8}
+.term .bad{color:#ef8f95}
+.term .dim{color:#8f8676}
+.note-line{font-size:14.5px;color:var(--ink-dim);margin-top:12px;min-height:42px}
+
+/* csv table */
+.csvtbl{width:100%;border-collapse:collapse;font-family:var(--font-mono);font-size:13px;margin:4px 0 0}
+.csvtbl th{background:var(--saffron-soft);color:var(--ink);font-family:var(--font-mono);text-transform:none;letter-spacing:0;font-size:12.5px}
+.csvtbl td,.csvtbl th{border:1px solid var(--line);padding:7px 10px}
+.csvtbl tr:last-child td{border-bottom:1px solid var(--line)}
+
+.errs{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:840px){.errs{grid-template-columns:1fr}}
+.err{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.err .tag{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--clay);display:block;margin-bottom:6px}
+.err h5{font-family:var(--font-display);font-size:17.5px;margin:0 0 8px;font-weight:600}
+.err p{margin:0;font-size:15px;color:var(--ink-dim)}
+.err code{font-size:12px}
+
+details{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 18px;margin-bottom:10px}
+details summary{cursor:pointer;font-weight:600;font-size:16px;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"+";font-family:var(--font-mono);color:var(--saffron);margin-right:10px;display:inline-block;width:12px}
+details[open] summary::before{content:"–"}
+details p{margin:12px 0 0;color:var(--ink-dim)}
+
+.rv{opacity:0;transform:translateY(14px);transition:opacity .65s cubic-bezier(.2,.7,.3,1),transform .65s cubic-bezier(.2,.7,.3,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+
+footer{margin:70px 0 0;padding:34px 0 60px;border-top:1px solid var(--line);color:var(--ink-dim);font-size:14px}
+.foot-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+@media(max-width:760px){.foot-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+
+<section class="hero"><div class="wrap"><div class="hero-grid">
+  <div>
+    <div class="kicker">Class 12 · Computer Science (083) · Unit 1 · Chapter 5</div>
+    <h1>The comma scroll<br><em>Nandu's sweet shop</em></h1>
+    <p class="sub">Nandu wrote every order on one long scroll — with a comma between each thing. That was all. The same scroll opened in Excel, could be read in Notepad, and arrived in Python as one list per line. Its name is <b>CSV</b>.</p>
+  </div>
+  <div>
+    <div class="win"><div class="win-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="name">scroll.csv</span></div>
+      <pre><code>Code,Mithai,Rate
+<span class="c-num">101</span>,Kaju,<span class="c-num">450</span>
+<span class="c-num">102</span>,Motichoor,<span class="c-num">380</span>
+<span class="c-num">103</span>,Besan,<span class="c-num">320</span>
+<span id="typed" data-text=""></span><span class="cursor"></span></code></pre></div>
+  </div>
+</div></div></section>
+<nav class="toc"><div class="toc-in"><a href="#story">Story</a><a href="#what">What is CSV</a><a href="#read">Reading</a><a href="#write">Writing</a><a href="#header">Header</a><a href="#string">Strings</a><a href="#delim">Delimiter</a><a href="#err">Mistakes</a><a href="#exam">Board</a><a href="#sheet">Cheat sheet</a></div></nav><section class="scene" id="story"><div class="scene-head rv"><span class="scene-num">Scene 1</span><h2>Every shop keeps its own paper</h2></div><p class="story rv">“Three shops, three habits — where do the accounts meet?”</p><p class="lead rv">Nandu’s sweet shop wrote orders on paper — sometimes this way, sometimes that. One day he said, “From now on we all write the same way.”</p><div class="rv">
+<div class="cols">
+  <div class="card">
+    <h4 style="font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-dim);margin-bottom:12px">Three shops, three habits</h4>
+    <pre style="margin:0;font-family:var(--font-mono);font-size:13px;line-height:1.9">Shop A:  Kaju — 450
+Shop B:  Kaju : 450
+Shop C:  Kaju  |  450</pre>
+  </div>
+  <div>
+    <p><b>The problem:</b> every shop writes its own way. If Nandu wants all the accounts in one place, there has to be a <b>common format</b> that any program can read.</p>
+    <ul class="tick">
+      <li><b>Excel</b> wants a table — rows and cells.</li>
+      <li><b>Python</b> wants a list — one list per row.</li>
+      <li>One file can serve both, if each value is separated by a <b>comma</b>.</li>
+    </ul>
+    <div class="insight"><b>The turn in the story:</b> Nandu made a rule — “one order per line, and a comma between every item. That is all.”</div>
+  </div>
+</div></div></section><section class="scene" id="what"><div class="scene-head rv"><span class="scene-num">Scene 2</span><h2>The comma scroll — what CSV is</h2></div><p class="story rv">“One line per order, one comma per wall.”</p><p class="lead rv">Nandu set the rule — the first line holds the names of the columns, and every order after it goes on its own line with a comma between each item.</p><div class="rv">
+<div class="cols">
+  <div>
+    <p><b>CSV</b> stands for <b>Comma Separated Values</b> — values kept apart by commas. It is a plain text file, so anyone can open it.</p>
+    <table>
+      <thead><tr><th>Part</th><th>Meaning</th></tr></thead>
+      <tbody>
+        <tr><td>the first line</td><td>the header — names of the columns</td></tr>
+        <tr><td>every line after</td><td>one record (a row)</td></tr>
+        <tr><td>the comma</td><td>the wall between one column and the next</td></tr>
+        <tr><td>values in a row</td><td>as many as there are names in the header</td></tr>
+      </tbody>
+    </table>
+    <div class="warn"><b>Careful:</b> every value arrives as <b>text (a string)</b> — even <code>450</code> comes as <code>'450'</code>. To add or compare, convert with <code>int()</code>.</div>
+  </div>
+  <div>
+    <h4 style="font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-dim);margin-bottom:10px">Inside the file</h4>
+    <div class="term">Code,Mithai,Rate
+101,Kaju,450
+102,Motichoor,380
+103,Besan,320</div>
+    <h4 style="font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-dim);margin:18px 0 10px">Opened in Excel</h4>
+    <table class="csvtbl">
+<thead><tr><th>Code</th><th>Mithai</th><th>Rate</th></tr></thead>
+<tbody>
+<tr><td>101</td><td>Kaju</td><td>450</td></tr>
+<tr><td>102</td><td>Motichoor</td><td>380</td></tr>
+<tr><td>103</td><td>Besan</td><td>320</td></tr>
+</tbody></table>
+  </div>
+</div></div><div class="rv">
+<div class="widget">
+  <h4>One file, two faces</h4>
+  <div class="btns">
+    <button data-view="raw" class="on">the raw file (Notepad)</button>
+    <button data-view="table">the table (Excel)</button>
+  </div>
+  <div id="rawbox" style="display:block"><div class="term">Code,Mithai,Rate
+101,Kaju,450
+102,Motichoor,380
+103,Besan,320</div></div>
+  <div id="tblbox" style="display:none"><table class="csvtbl">
+<thead><tr><th>Code</th><th>Mithai</th><th>Rate</th></tr></thead>
+<tbody>
+<tr><td>101</td><td>Kaju</td><td>450</td></tr>
+<tr><td>102</td><td>Motichoor</td><td>380</td></tr>
+<tr><td>103</td><td>Besan</td><td>320</td></tr>
+</tbody></table></div>
+  <p class="note-line">The comma is the one thing joining these two faces — remove it and both fall apart.</p>
+</div></div></section><section class="scene" id="read"><div class="scene-head rv"><span class="scene-num">Scene 3</span><h2>Reading the scroll — csv.reader</h2></div><p class="story rv">“Open the scroll and read it line by line.”</p><p class="lead rv">Nandu opened the scroll. Names on the first line, then one order at a time. Each line arrived as a list.</p><div class="rv">
+<div class="cols">
+  <div><div class="win"><div class="win-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="name">read.py</span></div><pre><code><span class="c-kw">import</span> csv
+
+f = <span class="c-fn">open</span>(<span class="c-str">"scroll.csv"</span>, <span class="c-str">"r"</span>, newline=<span class="c-str">""</span>)
+rows = <span class="c-fn">list</span>(csv.<span class="c-fn">reader</span>(f))
+
+<span class="c-kw">for</span> row <span class="c-kw">in</span> rows:
+    <span class="c-fn">print</span>(row)
+
+f.<span class="c-fn">close</span>()</code></pre></div>
+    <div class="term" style="margin-top:14px"><span class="ok">['Code', 'Mithai', 'Rate']</span>
+<span class="ok">['101', 'Kaju', '450']</span>
+<span class="ok">['102', 'Motichoor', '380']</span>
+<span class="ok">['103', 'Besan', '320']</span></div>
+  </div>
+  <div>
+    <p><b><code>csv.reader()</code></b> reads the file line by line and turns each line into a <b>list</b>. It returns an iterator, so you wrap it in <code>list()</code> or run it directly in a <code>for</code>.</p>
+    <ul class="tick">
+      <li><b>Each line is one list</b> — <code>['101', 'Kaju', '450']</code></li>
+      <li><b>Each value is a string</b> — even <code>450</code> is <code>'450'</code></li>
+      <li><b>Open in text mode</b> (<code>"r"</code>), never <code>"rb"</code></li>
+    </ul>
+    <div class="warn"><b>A small habit, a big difference:</b> never forget <code>newline=""</code> — without it some systems put a blank line between every row.</div>
+  </div>
+</div></div><div class="rv">
+<div class="widget">
+  <h4>Read the scroll — one line, one list</h4>
+  <div class="btns">
+    <button id="read-next">press next()</button>
+    <button id="read-reset">start again</button>
+  </div>
+  <div class="term" id="read-out">&gt;&gt;&gt; import csv</div>
+  <p class="note-line" id="read-note"></p>
+</div></div></section><section class="scene" id="write"><div class="scene-head rv"><span class="scene-num">Scene 4</span><h2>Writing a new scroll — writerow and writerows</h2></div><p class="story rv">“One order, or the whole day?”</p><p class="lead rv">Nandu started a fresh scroll. First the header, then a single order, then the whole day’s orders at once.</p><div class="rv">
+<div class="cols">
+  <div><div class="win"><div class="win-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="name">write.py</span></div><pre><code><span class="c-kw">import</span> csv
+
+f = <span class="c-fn">open</span>(<span class="c-str">"new.csv"</span>, <span class="c-str">"w"</span>, newline=<span class="c-str">""</span>)
+w = csv.<span class="c-fn">writer</span>(f)
+
+w.<span class="c-fn">writerow</span>([<span class="c-str">"Code"</span>, <span class="c-str">"Mithai"</span>, <span class="c-str">"Rate"</span>])   <span class="c-com"># one row</span>
+
+w.<span class="c-fn">writerows</span>([
+    [<span class="c-str">"101"</span>, <span class="c-str">"Kaju"</span>, <span class="c-str">"450"</span>],
+    [<span class="c-str">"102"</span>, <span class="c-str">"Motichoor"</span>, <span class="c-str">"380"</span>]
+])                                     <span class="c-com"># many rows</span>
+
+f.<span class="c-fn">close</span>()</code></pre></div></div>
+  <div>
+    <p>Writing needs <code>csv.writer()</code>. It has just two hands — <b><code>writerow()</code></b> for one row and <b><code>writerows()</code></b> for many (give it a list of lists).</p>
+    <table>
+      <thead><tr><th>You want</th><th>Write</th></tr></thead>
+      <tbody>
+        <tr><td>one row</td><td><code>w.writerow(["101","Kaju","450"])</code></td></tr>
+        <tr><td>many rows</td><td><code>w.writerows([[...],[...]])</code></td></tr>
+        <tr><td>no blank lines</td><td><code>newline=""</code></td></tr>
+      </tbody>
+    </table>
+    <div class="insight"><b>Keep them apart:</b> <code>writerow</code> takes one list; <code>writerows</code> takes a list of lists. Hand the second a single list and every character lands in its own row.</div>
+  </div>
+</div></div><div class="rv">
+<div class="widget">
+  <h4>Write and see what lands in the file</h4>
+  <div class="btns">
+    <button data-w data-out="w.writerow([&quot;101&quot;, &quot;Kaju&quot;, &quot;450&quot;])&#10;&#10;file:&#10;101,Kaju,450">writerow</button>
+    <button data-w data-out="w.writerows([[&quot;101&quot;, &quot;Kaju&quot;, &quot;450&quot;],&#10;            [&quot;102&quot;, &quot;Motichoor&quot;, &quot;380&quot;]])&#10;&#10;file:&#10;101,Kaju,450&#10;102,Motichoor,380">writerows</button>
+    <button data-w data-out="open(&quot;f.csv&quot;, &quot;w&quot;)   # newline=&quot;&quot; missing&#10;&#10;file:&#10;101,Kaju,450&#10;&#10;102,Motichoor,380&#10;&#10;103,Besan,320&#10;&#10;a blank line after every row">forgot newline</button>
+  </div>
+  <div class="term" id="write-out">press a button…</div>
+</div></div></section><section class="scene" id="header"><div class="scene-head rv"><span class="scene-num">Scene 5</span><h2>The name strip — header</h2></div><p class="story rv">“The first line names things; it is not an order.”</p><p class="lead rv">Across the top of the scroll Nandu pasted a strip — Code, Mithai, Rate. It was not an order, only names.</p><div class="rv">
+<div class="cols">
+  <div><div class="win"><div class="win-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="name">header.py</span></div><pre><code><span class="c-kw">import</span> csv
+
+f = <span class="c-fn">open</span>(<span class="c-str">"scroll.csv"</span>, <span class="c-str">"r"</span>, newline=<span class="c-str">""</span>)
+r = csv.<span class="c-fn">reader</span>(f)
+
+head = <span class="c-fn">next</span>(r)          <span class="c-com"># header kept apart</span>
+<span class="c-fn">print</span>(<span class="c-str">"columns:"</span>, head)
+
+<span class="c-kw">for</span> row <span class="c-kw">in</span> r:          <span class="c-com"># now data only</span>
+    <span class="c-fn">print</span>(row)
+
+f.<span class="c-fn">close</span>()</code></pre></div></div>
+  <div>
+    <p>In a CSV the header is nothing special — it is simply <b>the first row</b>. So if you want it out of the way, you must move it yourself.</p>
+    <ul class="tick">
+      <li><b>How:</b> <code>next(reader)</code> — read the first row and keep it aside.</li>
+      <li><b>Safer:</b> <code>next(reader, None)</code> — no error on an empty file.</li>
+      <li><b>Remember:</b> if you do not skip it, the header is counted as data — totals and averages go wrong.</li>
+    </ul>
+    <div class="insight"><b>In the board paper:</b> “how many records are there?” — do not count the header. Use <code>len(rows) - 1</code>, or count after <code>next()</code>.</div>
+  </div>
+</div></div></section><section class="scene" id="string"><div class="scene-head rv"><span class="scene-num">Scene 6</span><h2>Everything is text — the need for int()</h2></div><p class="story rv">“450 is written on the scroll — but it is text, not a number.”</p><p class="lead rv">Nandu tried to add the rates and hit an error. Only then did he see that everything on the scroll is in letters, not numbers.</p><div class="rv">
+<div class="cols">
+  <div><div class="win"><div class="win-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="name">sum.py</span></div><pre><code><span class="c-kw">import</span> csv
+
+f = <span class="c-fn">open</span>(<span class="c-str">"scroll.csv"</span>, <span class="c-str">"r"</span>, newline=<span class="c-str">""</span>)
+r = csv.<span class="c-fn">reader</span>(f)
+<span class="c-fn">next</span>(r)                     <span class="c-com"># skip header</span>
+
+total = <span class="c-num">0</span>
+<span class="c-kw">for</span> row <span class="c-kw">in</span> r:
+    total = total + <span class="c-fn">int</span>(row[<span class="c-num">2</span>])   <span class="c-com"># string -> int</span>
+
+<span class="c-fn">print</span>(<span class="c-str">"total rate:"</span>, total)
+f.<span class="c-fn">close</span>()</code></pre></div>
+    <div class="term" style="margin-top:14px"><span class="dim"># without int():</span>
+<span class="bad">TypeError: unsupported operand type(s) for +: 'int' and 'str'</span></div>
+  </div>
+  <div>
+    <p>Everything on the scroll is <b>text</b>. Until you call <code>int()</code> or <code>float()</code>, nothing adds up.</p>
+    <table>
+      <thead><tr><th>You want</th><th>Do</th></tr></thead>
+      <tbody>
+        <tr><td>a total or average</td><td><code>int(row[2])</code></td></tr>
+        <tr><td>a decimal value</td><td><code>float(row[2])</code></td></tr>
+        <tr><td>a comparison</td><td><code>int(row[2]) &gt; 400</code></td></tr>
+        <tr><td>to check</td><td><code>type(row[0])</code> → <code>str</code></td></tr>
+      </tbody>
+    </table>
+    <div class="warn"><b>The commonest mistake:</b> writing <code>"450" &gt; 400</code> — Python refuses to compare a string with a number. Convert first.</div>
+  </div>
+</div></div></section><section class="scene" id="delim"><div class="scene-head rv"><span class="scene-num">Scene 7</span><h2>Why a comma? — the delimiter</h2></div><p class="story rv">“Every market has its own wall.”</p><p class="lead rv">The scroll from the neighbouring market used semicolons instead of commas. Nandu first thought the scroll was faulty — then understood that the wall itself had changed.</p><div class="rv">
+<div class="cols">
+  <div><div class="win"><div class="win-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="name">delim.py</span></div><pre><code><span class="c-kw">import</span> csv
+
+<span class="c-com"># a scroll that uses semicolons</span>
+f = <span class="c-fn">open</span>(<span class="c-str">"data.csv"</span>, <span class="c-str">"r"</span>, newline=<span class="c-str">""</span>)
+r = csv.<span class="c-fn">reader</span>(f, delimiter=<span class="c-str">";"</span>)
+
+<span class="c-kw">for</span> row <span class="c-kw">in</span> r:
+    <span class="c-fn">print</span>(row)</code></pre></div></div>
+  <div>
+    <p>The comma is not compulsory. Some countries use a semicolon (<code>;</code>), others a tab. Change the <b>delimiter</b> and the same file reads fine.</p>
+    <table>
+      <thead><tr><th>delimiter</th><th>Where</th></tr></thead>
+      <tbody>
+        <tr><td><code>","</code></td><td>ordinary CSV (default)</td></tr>
+        <tr><td><code>";"</code></td><td>several European countries</td></tr>
+        <tr><td><code>"\t"</code></td><td>tab-separated (TSV)</td></tr>
+      </tbody>
+    </table>
+    <div class="insight"><b>One thing:</b> get the delimiter wrong and the whole row lands in one cell — <code>['101;Kaju;450']</code>. That is the trap in output questions.</div>
+  </div>
+</div></div><div class="rv">
+<div class="widget">
+  <h4>Change the delimiter</h4>
+  <div class="btns">
+    <button data-d data-out="csv.reader(f)                    # default&#10;file: 101,Kaju,450&#10;row : ['101', 'Kaju', '450']">default ,</button>
+    <button data-d data-out="csv.reader(f, delimiter=&quot;;&quot;)&#10;file: 101;Kaju;450&#10;row : ['101', 'Kaju', '450']">semicolon ;</button>
+    <button data-d data-out="csv.reader(f)          # wrong delimiter&#10;file: 101;Kaju;450&#10;row : ['101;Kaju;450']   &lt;- one single cell">wrong delimiter</button>
+  </div>
+  <div class="term" id="delim-out">press a button…</div>
+</div></div></section><section class="scene" id="err"><div class="scene-head rv"><span class="scene-num">Scene 8</span><h2>Six mistakes that cost marks</h2></div><p class="story rv">“The scroll was right; the rule was wrong.”</p><p class="lead rv">CSV questions are short but they carry 4-5 marks every year — so each mark matters.</p><div class="rv">
+<div class="errs">
+  <div class="err"><span class="tag">Mistake 1</span><h5>Forgetting newline=""</h5>
+    <p>Blank lines appear between rows. Write <code>open(..., "w", newline="")</code>.</p></div>
+  <div class="err"><span class="tag">Mistake 2</span><h5>Forgetting int()</h5>
+    <p>Every value from a CSV is a string — convert with <code>int()</code> or <code>float()</code> before adding.</p></div>
+  <div class="err"><span class="tag">Mistake 3</span><h5>Counting the header as data</h5>
+    <p>Skip the first row with <code>next(reader)</code>, or the count comes out one too high.</p></div>
+  <div class="err"><span class="tag">Mistake 4</span><h5>A single list into writerows</h5>
+    <p><code>writerows(["101","Kaju"])</code> writes each character as a row. It needs a list of lists.</p></div>
+  <div class="err"><span class="tag">Mistake 5</span><h5>Opening in rb</h5>
+    <p>A CSV is a text file — open with <code>"r"</code>. In <code>"rb"</code> the reader gets bytes and fails.</p></div>
+  <div class="err"><span class="tag">Mistake 6</span><h5>Wrong delimiter</h5>
+    <p>The file uses <code>;</code> but the reader assumes <code>,</code> — the whole row becomes one cell.</p></div>
+</div></div></section><section class="scene" id="exam"><div class="scene-head rv"><span class="scene-num">Scene 9</span><h2>What the board asks</h2></div><p class="story rv">“A short scroll, certain marks.”</p><p class="lead rv">CSV gives 4-5 marks every year, and the skeleton barely changes.</p><div class="rv">
+<div class="cols">
+  <div>
+    <table>
+      <thead><tr><th>Year</th><th>Questions</th><th>Marks</th></tr></thead>
+      <tbody>
+        <tr><td>2024</td><td>2</td><td>5</td></tr>
+        <tr><td>2025</td><td>1</td><td>4</td></tr>
+        <tr><td>2026</td><td>1</td><td>4</td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:14px;color:var(--ink-dim);margin-top:8px">Chapter-wise analysis of the main CBSE 083 papers.</p>
+  </div>
+  <div>
+    <ul class="tick">
+      <li><b>1 mark:</b> Assertion-Reason, or “which function reads”.</li>
+      <li><b>3 marks:</b> a function for a condition — “only Cancer records”.</li>
+      <li><b>4 marks:</b> two or three functions — add, count, show by condition.</li>
+      <li><b>In every answer:</b> <code>import csv</code> → <code>open</code> → reader/writer → loop → close.</li>
+    </ul>
+    <div class="insight"><b>The shape of an answer:</b> skip the header, loop, apply the condition, then <code>close()</code> — those five steps in every large question.</div>
+  </div>
+</div></div></section><section class="scene" id="sheet"><div class="scene-head rv"><span class="scene-num">Scene 10</span><h2>Cheat sheet and a last check</h2></div><p class="story rv">“Scroll rolled up, accounts ready.”</p><p class="lead rv">The whole chapter in one table — the night before the exam, this is all you need.</p><div class="rv">
+<table>
+  <thead><tr><th>You want</th><th>Write</th></tr></thead>
+  <tbody>
+    <tr><td>the module</td><td><code>import csv</code></td></tr>
+    <tr><td>to read</td><td><code>csv.reader(f)</code></td></tr>
+    <tr><td>to write one row</td><td><code>w.writerow([...])</code></td></tr>
+    <tr><td>to write many rows</td><td><code>w.writerows([[...],[...]])</code></td></tr>
+    <tr><td>no blank lines</td><td><code>newline=""</code></td></tr>
+    <tr><td>to skip the header</td><td><code>next(reader)</code></td></tr>
+    <tr><td>to make a number</td><td><code>int(row[2])</code></td></tr>
+    <tr><td>another delimiter</td><td><code>delimiter=";"</code></td></tr>
+  </tbody>
+</table>
+<h3 style="margin:34px 0 14px;font-size:23px">Five quick questions — test yourself</h3>
+<details><summary>1. What does CSV stand for, and what is its basic rule?</summary><p>Comma Separated Values — one record per line, values separated by commas.</p></details>
+<details><summary>2. What does <code>csv.reader()</code> return?</summary><p>An iterator whose every value is a <b>list</b> — such as <code>['101', 'Kaju', '450']</code>.</p></details>
+<details><summary>3. What type is a value read from a CSV?</summary><p>Always a <b>string</b> — which is why <code>int()</code> is needed before adding.</p></details>
+<details><summary>4. writerow versus writerows?</summary><p><code>writerow</code> takes one list (one row); <code>writerows</code> takes a list of lists (many rows).</p></details>
+<details><summary>5. Why write <code>newline=""</code>?</summary><p>So that no blank line appears after each row when writing.</p></details></div></section>
+<footer><div class="wrap"><div class="foot-grid">
+  <div><b>Sources:</b> the CBSE Computer Science (083) Class XII curriculum — Unit 1 covers working with CSV files (import csv, open/close, <code>writer()</code>, <code>writerow()</code>, <code>writerows()</code>, <code>reader()</code>). The board figures come from a chapter-wise analysis of the main CBSE papers for 2024, 2025 and 2026.</div>
+  <div><b>How to read this:</b> the story, then the code, then the “try it” boxes. Finish with the cheat sheet and the five questions. One rule throughout — every line is a list, every value is a string.</div>
+</div></div></footer>
+<script>
+var L = {"readerNote":"%n row(s) read — each row is a list, and every value is a string.","empty":"… nothing read yet"};
+
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var bar = document.getElementById('bar');
+  function prog(){
+    var h = document.documentElement;
+    var p = h.scrollTop / (h.scrollHeight - h.clientHeight || 1);
+    bar.style.width = (p*100).toFixed(1) + '%';
+  }
+  document.addEventListener('scroll', prog, {passive:true}); prog();
+
+  var rv = document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window && !reduce){
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+    }, {threshold:.12, rootMargin:'0px 0px -40px 0px'});
+    rv.forEach(function(el){ io.observe(el); });
+  } else { rv.forEach(function(el){ el.classList.add('in'); }); }
+
+  var tw = document.getElementById('typed');
+  if(tw){
+    var txt = tw.getAttribute('data-text');
+    if(reduce){ tw.textContent = txt; }
+    else{ var i=0; (function s(){ if(i<=txt.length){ tw.textContent = txt.slice(0,i); i++; setTimeout(s,16);} })(); }
+  }
+
+  /* view: raw vs table */
+  var raw = document.getElementById('rawbox');
+  var tbl = document.getElementById('tblbox');
+  document.querySelectorAll('[data-view]').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('[data-view]').forEach(function(x){x.classList.remove('on');});
+      b.classList.add('on');
+      var v = b.getAttribute('data-view');
+      raw.style.display = (v === 'raw') ? 'block' : 'none';
+      tbl.style.display = (v === 'table') ? 'block' : 'none';
+    });
+  });
+
+  /* reader walk */
+  var rOut = document.getElementById('read-out');
+  var rNote = document.getElementById('read-note');
+  var rows = [
+    "['101', 'Kaju', '450']",
+    "['102', 'Motichoor', '380']",
+    "['103', 'Besan', '320']"
+  ];
+  var ri = 0;
+  var nextBtn = document.getElementById('read-next');
+  var resetBtn = document.getElementById('read-reset');
+  function paint(){
+    var lines = ['<span class="p">&gt;&gt;&gt; import csv</span>',
+                 '<span class="p">&gt;&gt;&gt; rows = list(csv.reader(f))</span>',
+                 '<span class="dim"># har line ek list hai</span>'];
+    for(var k=0;k<ri;k++){ lines.push('<span class="ok">' + rows[k] + '</span>'); }
+    if(ri === 0){ lines.push('<span class="dim">' + L.empty + '</span>'); }
+    rOut.innerHTML = lines.join('\n');
+    if(ri > 0){
+      rNote.textContent = L.readerNote.replace('%n', ri);
+    } else { rNote.textContent = ''; }
+  }
+  if(nextBtn){
+    nextBtn.addEventListener('click', function(){
+      if(ri < rows.length){ ri++; paint(); }
+      else {
+        rOut.innerHTML += '\n<span class="bad">StopIteration</span> <span class="dim">&lt;- parchi khatam</span>';
+      }
+    });
+  }
+  if(resetBtn){
+    resetBtn.addEventListener('click', function(){ ri = 0; paint(); });
+  }
+  paint();
+
+  /* writer demo */
+  var wOut = document.getElementById('write-out');
+  document.querySelectorAll('[data-w]').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('[data-w]').forEach(function(x){x.classList.remove('on');});
+      b.classList.add('on');
+      wOut.textContent = b.getAttribute('data-out');
+    });
+  });
+
+  /* delimiter */
+  var dOut = document.getElementById('delim-out');
+  document.querySelectorAll('[data-d]').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('[data-d]').forEach(function(x){x.classList.remove('on');});
+      b.classList.add('on');
+      dOut.textContent = b.getAttribute('data-out');
+    });
+  });
+})();
+
+</script>
+</body>
+</html>

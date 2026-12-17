@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stack — Chapter 6 Notes (Class 12 CS 083)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f3f1e6; --surface:#fffefa; --surface-2:#e9e6d5;
+  --ink:#22261a; --ink-dim:#676a52; --line:rgba(34,38,26,.14);
+  --brass:#8a6a1f; --brass-soft:#f6eed6;
+  --olive:#4c5f24; --olive-soft:#e8eeda;
+  --rust:#a4452a; --rust-soft:#f7e3db;
+  --code-bg:#1b1f16; --code-ink:#f0eee0; --code-dim:#8b8f78;
+  --shadow:0 1px 2px rgba(34,38,26,.06),0 12px 28px -16px rgba(34,38,26,.4);
+  --radius:12px;
+  --font-display:'DM Sans','Noto Sans Devanagari',system-ui,sans-serif;
+  --font-body:'DM Sans','Noto Sans Devanagari',system-ui,sans-serif;
+  --font-mono:'Fira Code','Noto Sans Devanagari',ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#13150f; --surface:#1a1d14; --surface-2:#22261a;
+    --ink:#efeee0; --ink-dim:#a3a78d; --line:rgba(239,238,224,.13);
+    --brass:#d9b25c; --brass-soft:#2a2413;
+    --olive:#a3c26a; --olive-soft:#1c2314;
+    --rust:#e0876b; --rust-soft:#2a1a14;
+    --code-bg:#0c0e08; --code-ink:#efeee0; --code-dim:#7f846b;
+    --shadow:0 1px 2px rgba(0,0,0,.5),0 16px 36px -20px rgba(0,0,0,.9);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:var(--font-body);font-size:17px;line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+  background-image:linear-gradient(180deg,var(--bg),var(--surface-2) 150%);
+  background-attachment:fixed;
+}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+h1,h2,h3,h4{font-family:var(--font-display);font-weight:700;line-height:1.1;letter-spacing:-.025em;margin:0}
+p{margin:0 0 14px}
+a{color:var(--brass);text-underline-offset:3px}
+code{font-family:var(--font-mono);font-size:.85em;background:var(--surface-2);padding:2px 6px;border-radius:4px;border:1px solid var(--line)}
+
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--brass),var(--olive));z-index:60}
+
+.hero{padding:76px 0 56px}
+.kicker{font-family:var(--font-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--brass);margin-bottom:18px}
+.hero h1{font-size:clamp(38px,6vw,64px)}
+.hero h1 em{font-style:normal;color:var(--brass)}
+.hero .sub{font-size:clamp(17px,2.2vw,21px);color:var(--ink-dim);max-width:620px;margin-top:16px}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+@media(max-width:880px){.hero-grid{grid-template-columns:1fr;gap:30px}}
+
+.win{background:var(--code-bg);border-radius:10px;box-shadow:var(--shadow);overflow:hidden}
+.win-bar{display:flex;align-items:center;gap:8px;padding:9px 14px;border-bottom:1px solid rgba(255,255,255,.08)}
+.win-bar .dot{width:7px;height:7px;border-radius:50%;background:var(--code-dim);opacity:.45}
+.win-bar .name{font-family:var(--font-mono);font-size:11px;color:var(--code-dim);margin-left:6px;letter-spacing:.05em}
+.win pre{margin:0;padding:18px;overflow-x:auto}
+.win code,.win pre{font-family:var(--font-mono);font-size:13px;line-height:1.9;color:var(--code-ink);background:none;border:0;padding:0}
+.c-kw{color:#e9b46a}.c-fn{color:#9dc08b}.c-str{color:#e6cf8a}.c-num{color:#e0a08f}.c-com{color:#8b8f78;font-style:italic}
+.cursor{display:inline-block;width:8px;height:15px;background:var(--brass);vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+.toc{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.toc-in{display:flex;gap:5px;overflow-x:auto;padding:10px 24px;max-width:1040px;margin:0 auto;scrollbar-width:none}
+.toc-in::-webkit-scrollbar{display:none}
+.toc a{flex:0 0 auto;font-family:var(--font-mono);font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-dim);text-decoration:none;padding:6px 10px;border-radius:6px;border:1px solid transparent;white-space:nowrap}
+.toc a:hover{color:var(--ink);border-color:var(--line);background:var(--surface)}
+
+.scene{padding:58px 0 10px;border-top:1px solid var(--line);margin-top:46px}
+.scene:first-of-type{border-top:0;margin-top:0}
+.scene-head{display:flex;align-items:baseline;gap:16px;margin-bottom:10px}
+.scene-num{font-family:var(--font-mono);font-size:11px;letter-spacing:.15em;color:var(--brass);text-transform:uppercase;flex:0 0 auto;padding-top:7px}
+.scene h2{font-size:clamp(26px,3.8vw,40px)}
+.story{font-size:clamp(18px,2.3vw,22px);color:var(--ink-dim);max-width:700px;margin:8px 0 24px;line-height:1.45;border-left:2px solid var(--brass);padding-left:16px}
+.lead{font-size:18px;max-width:720px}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;box-shadow:var(--shadow)}
+.card.soft{background:var(--surface-2);box-shadow:none}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+@media(max-width:840px){.cols{grid-template-columns:1fr}}
+.insight{border-left:3px solid var(--olive);background:var(--olive-soft);padding:14px 18px;border-radius:0 10px 10px 0;margin:20px 0}
+.insight b{color:var(--olive)}
+.warn{border-left:3px solid var(--rust);background:var(--rust-soft);padding:14px 18px;border-radius:0 10px 10px 0;margin:20px 0}
+.warn b{color:var(--rust)}
+
+ul.tick{list-style:none;padding:0;margin:0 0 6px}
+ul.tick li{position:relative;padding-left:24px;margin-bottom:10px}
+ul.tick li::before{content:"";position:absolute;left:4px;top:11px;width:7px;height:7px;border-radius:50%;background:var(--brass)}
+
+table{width:100%;border-collapse:collapse;font-size:15.5px;margin:8px 0 4px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--font-mono);font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-dim);font-weight:400}
+tbody tr:last-child td{border-bottom:0}
+td code{font-size:12.5px}
+
+.widget{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;box-shadow:var(--shadow);margin:22px 0}
+.widget h4{font-family:var(--font-mono);font-size:11px;letter-spacing:.11em;text-transform:uppercase;color:var(--ink-dim);margin-bottom:14px;font-weight:400}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+button{font-family:var(--font-mono);font-size:12.5px;padding:9px 14px;border-radius:6px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);cursor:pointer;transition:.18s}
+button:hover{border-color:var(--brass);color:var(--brass)}
+button.on{background:var(--brass);color:#fff;border-color:var(--brass)}
+.term{background:var(--code-bg);border-radius:8px;padding:14px 16px;font-family:var(--font-mono);font-size:12.5px;line-height:1.9;color:var(--code-ink);min-height:92px;white-space:pre-wrap;overflow-x:auto}
+.term .p{color:#e9b46a}
+.term .ok{color:#9dc08b}
+.term .bad{color:#ef8f95}
+.term .dim{color:#8b8f78}
+.note-line{font-size:14.5px;color:var(--ink-dim);margin-top:12px;min-height:42px}
+
+/* plate stack */
+.stage{display:grid;grid-template-columns:200px 1fr;gap:22px;align-items:start}
+@media(max-width:720px){.stage{grid-template-columns:1fr}}
+.stackbox{position:relative;height:250px;display:flex;flex-direction:column-reverse;gap:5px;padding:8px;border:1px dashed var(--line);border-radius:10px;background:var(--surface-2)}
+.slot{height:24px;border-radius:50%;border:1px dashed var(--line);opacity:.5}
+.plate{height:24px;border-radius:50%;background:linear-gradient(180deg,#f6f1e2,#d9cfae);border:1px solid #b8a878;box-shadow:0 2px 3px rgba(0,0,0,.12);display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:10.5px;color:#4a442f;animation:drop .32s ease-out}
+.plate.top{outline:2px solid var(--brass);outline-offset:1px}
+@keyframes drop{from{opacity:0;transform:translateY(-16px) scale(.94)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.plate{animation:none}}
+
+.errs{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:840px){.errs{grid-template-columns:1fr}}
+.err{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.err .tag{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--rust);display:block;margin-bottom:6px}
+.err h5{font-family:var(--font-display);font-size:17.5px;margin:0 0 8px;font-weight:700}
+.err p{margin:0;font-size:15px;color:var(--ink-dim)}
+.err code{font-size:12px}
+
+details{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 18px;margin-bottom:10px}
+details summary{cursor:pointer;font-weight:600;font-size:16px;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"+";font-family:var(--font-mono);color:var(--brass);margin-right:10px;display:inline-block;width:12px}
+details[open] summary::before{content:"–"}
+details p{margin:12px 0 0;color:var(--ink-dim)}
+
+.rv{opacity:0;transform:translateY(14px);transition:opacity .65s cubic-bezier(.2,.7,.3,1),transform .65s cubic-bezier(.2,.7,.3,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+
+footer{margin:70px 0 0;padding:34px 0 60px;border-top:1px solid var(--line);color:var(--ink-dim);font-size:14px}
+.foot-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+@media(max-width:760px){.foot-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+
+<section class="hero"><div class="wrap"><div class="hero-grid">
+  <div>
+    <div class="kicker">Class 12 · Computer Science (083) · Unit 1 · Chapter 6</div>
+    <h1>Stack of plates<br><em>Ramu's feast</em></h1>
+    <p class="sub">At the feast, plates are put on top and taken from the top. The one that came last leaves first. That single rule is a <b>stack</b> — and this whole chapter rests on it.</p>
+  </div>
+  <div>
+    <div class="win"><div class="win-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="name">plates.py</span></div>
+      <pre><code>st = []
+
+st.<span class="c-fn">append</span>(<span class="c-str">"plate 1"</span>)     <span class="c-com"># push</span>
+st.<span class="c-fn">append</span>(<span class="c-str">"plate 2"</span>)     <span class="c-com"># push</span>
+st.<span class="c-fn">append</span>(<span class="c-str">"plate 3"</span>)     <span class="c-com"># push</span>
+
+<span class="c-fn">print</span>(st.<span class="c-fn">pop</span>())          <span class="c-com"># plate 3 — the top one</span>
+<span class="c-fn">print</span>(st[<span class="c-num">-1</span>])           <span class="c-com"># plate 2 — peek</span>
+<span id="typed" data-text=""></span><span class="cursor"></span></code></pre></div>
+  </div>
+</div></div></section>
+<nav class="toc"><div class="toc-in"><a href="#story">Story</a><a href="#push">push/pop</a><a href="#peek">peek</a><a href="#empty">Empty</a><a href="#full">Full</a><a href="#disp">Display</a><a href="#uses">Uses</a><a href="#err">Mistakes</a><a href="#exam">Board</a><a href="#sheet">Cheat sheet</a></div></nav><section class="scene" id="story"><div class="scene-head rv"><span class="scene-num">Scene 1</span><h2>The rule of the feast — LIFO</h2></div><p class="story rv">“The one that came last left first.”</p><p class="lead rv">Two hundred plates piled up at Ramu’s feast. The washer lifted the top one — it belonged to the last guest. To reach the bottom plate, every plate above it had to be lifted first.</p><div class="rv">
+<div class="cols">
+  <div class="card">
+    <h4 style="font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-dim);margin-bottom:12px">The rule of the feast</h4>
+    <div style="font-family:var(--font-mono);font-size:13px;line-height:2">
+      1. a new plate goes <b>on top</b><br>
+      2. a plate is taken <b>from the top</b><br>
+      3. no plate ever comes out of the middle
+    </div>
+  </div>
+  <div>
+    <p><b>LIFO</b> — Last In, First Out. The one that arrived last leaves first. Ramu saw exactly this at the feast: the last guest's plate sat on top, so it was the first into the washer's hands.</p>
+    <ul class="tick">
+      <li><b>top</b> — the upper end of the pile; all the work happens there.</li>
+      <li><b>push</b> — placing a new plate on top.</li>
+      <li><b>pop</b> — lifting the top plate (and it is handed back to you).</li>
+    </ul>
+    <div class="insight"><b>Hold on to this:</b> a queue serves the first one first (FIFO), while a stack does the opposite — the last one first. That single difference is asked directly in the board paper.</div>
+  </div>
+</div></div></section><section class="scene" id="push"><div class="scene-head rv"><span class="scene-num">Scene 2</span><h2>Putting and taking — push and pop</h2></div><p class="story rv">“Put it on top, take it from the top.”</p><p class="lead rv">Ramu put three plates on the pile. The washer took one — the third came out, not the first. That is push and pop.</p><div class="rv">
+<div class="cols">
+  <div><div class="win"><div class="win-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="name">push.py</span></div><pre><code>st = []                  <span class="c-com"># an empty pile</span>
+
+st.<span class="c-fn">append</span>(<span class="c-num">10</span>)          <span class="c-com"># push</span>
+st.<span class="c-fn">append</span>(<span class="c-num">20</span>)          <span class="c-com"># push</span>
+st.<span class="c-fn">append</span>(<span class="c-num">30</span>)          <span class="c-com"># push</span>
+<span class="c-fn">print</span>(st)              <span class="c-com"># [10, 20, 30]</span>
+
+x = st.<span class="c-fn">pop</span>()             <span class="c-com"># pop — 30</span>
+<span class="c-fn">print</span>(x, st)           <span class="c-com"># 30 [10, 20]</span></code></pre></div></div>
+  <div>
+    <p>A stack needs nothing special in Python — a <b>list</b> is enough. <code>append()</code> adds at the top and <code>pop()</code> removes from the top.</p>
+    <table>
+      <thead><tr><th>Job</th><th>Python</th><th>What happens</th></tr></thead>
+      <tbody>
+        <tr><td>push</td><td><code>st.append(x)</code></td><td>added at the end (that is the top)</td></tr>
+        <tr><td>pop</td><td><code>st.pop()</code></td><td>the last value is removed and returned</td></tr>
+        <tr><td>size</td><td><code>len(st)</code></td><td>how many plates</td></tr>
+        <tr><td>top</td><td><code>st[-1]</code></td><td>the last value, without removing</td></tr>
+      </tbody>
+    </table>
+    <div class="warn"><b>Careful:</b> <code>pop()</code> also <b>returns</b> the value — which is why we write <code>x = st.pop()</code>. Writing only <code>st.pop()</code> discards the value.</div>
+  </div>
+</div></div><div class="rv">
+<div class="widget">
+  <h4>The pile of plates — try it yourself</h4>
+  <div class="btns">
+    <button id="st-push">push (add a plate)</button>
+    <button id="st-pop">pop (take a plate)</button>
+    <button id="st-peek">peek (look)</button>
+    <button id="st-reset">empty it</button>
+  </div>
+  <div class="stage">
+    <div class="stackbox" id="stackbox"></div>
+    <div>
+      <div class="term" id="stack-out"><span class="dim">watch — the top plate always goes first</span></div>
+      <p class="note-line" id="stack-note"></p>
+    </div>
+  </div>
+</div></div></section><section class="scene" id="peek"><div class="scene-head rv"><span class="scene-num">Scene 3</span><h2>Peering in — peek / top</h2></div><p class="story rv">“Look, but don’t lift.”</p><p class="lead rv">The washer first peered in — what is the top plate like? He looked, then left it. The pile stayed exactly as it was.</p><div class="rv">
+<div class="cols">
+  <div><div class="win"><div class="win-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="name">peek.py</span></div><pre><code>st = [<span class="c-num">10</span>, <span class="c-num">20</span>, <span class="c-num">30</span>]
+
+<span class="c-fn">print</span>(st[<span class="c-num">-1</span>])      <span class="c-com"># 30 — the top</span>
+<span class="c-fn">print</span>(<span class="c-fn">len</span>(st))     <span class="c-com"># 3 — size unchanged</span>
+<span class="c-fn">print</span>(st)           <span class="c-com"># [10, 20, 30]</span></code></pre></div></div>
+  <div>
+    <p><b>peek</b> (or top) means <b>looking</b> at the top plate without lifting it. That is why the pile is untouched afterwards.</p>
+    <ul class="tick">
+      <li><b>In Python:</b> <code>st[-1]</code> — the last value.</li>
+      <li><b>The difference:</b> <code>pop()</code> removes, <code>st[-1]</code> only shows.</li>
+      <li><b>On an empty pile:</b> <code>st[-1]</code> also raises <code>IndexError</code> — so check <code>if st:</code> first.</li>
+    </ul>
+    <div class="insight"><b>In the story:</b> Ramu peered in — “is the top plate dirty or clean?” He looked and put it back. That is peek.</div>
+  </div>
+</div></div></section><section class="scene" id="empty"><div class="scene-head rv"><span class="scene-num">Scene 4</span><h2>The empty pile — isEmpty and underflow</h2></div><p class="story rv">“No plate comes out of an empty pile.”</p><p class="lead rv">By afternoon the pile was empty. A new helper reached in without looking — and his hand came back holding air.</p><div class="rv">
+<div class="cols">
+  <div><div class="win"><div class="win-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="name">empty.py</span></div><pre><code>st = []
+
+<span class="c-kw">if</span> <span class="c-fn">len</span>(st) == <span class="c-num">0</span>:          <span class="c-com"># isEmpty</span>
+    <span class="c-fn">print</span>(<span class="c-str">"the pile is empty"</span>)
+<span class="c-kw">else</span>:
+    <span class="c-fn">print</span>(st.<span class="c-fn">pop</span>())
+
+<span class="c-com"># without the check:</span>
+<span class="c-com"># st.pop()  ->  IndexError: pop from empty list</span></code></pre></div></div>
+  <div>
+    <p>Trying to take a plate from an empty pile is called <b>underflow</b>. In Python it arrives as an <code>IndexError</code>, so the check must come first.</p>
+    <table>
+      <thead><tr><th>Situation</th><th>Check</th><th>Result</th></tr></thead>
+      <tbody>
+        <tr><td>is it empty?</td><td><code>len(st) == 0</code> or <code>not st</code></td><td>True / False</td></tr>
+        <tr><td>pop on empty</td><td>—</td><td><code>IndexError</code> (underflow)</td></tr>
+        <tr><td>safe pop</td><td><code>if st:</code></td><td>no error</td></tr>
+      </tbody>
+    </table>
+    <div class="warn"><b>In the board paper:</b> “check before you pop” — that one line earns separate marks in many 3-mark questions.</div>
+  </div>
+</div></div></section><section class="scene" id="full"><div class="scene-head rv"><span class="scene-num">Scene 5</span><h2>A full pile — overflow</h2></div><p class="story rv">“No room left — no more plates.”</p><p class="lead rv">By evening the pile had grown so tall it touched the roof. Ramu said, “That’s it, no more.” That is overflow.</p><div class="rv">
+<div class="cols">
+  <div><div class="win"><div class="win-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="name">full.py</span></div><pre><code>MAX = <span class="c-num">5</span>                 <span class="c-com"># the pile's limit</span>
+st = [<span class="c-num">1</span>, <span class="c-num">2</span>, <span class="c-num">3</span>, <span class="c-num">4</span>, <span class="c-num">5</span>]
+
+<span class="c-kw">def</span> <span class="c-fn">push</span>(x):
+    <span class="c-kw">if</span> <span class="c-fn">len</span>(st) &gt;= MAX:
+        <span class="c-fn">print</span>(<span class="c-str">"Overflow"</span>)      <span class="c-com"># no room</span>
+    <span class="c-kw">else</span>:
+        st.<span class="c-fn">append</span>(x)
+
+<span class="c-fn">push</span>(<span class="c-num">6</span>)                 <span class="c-com"># Overflow</span></code></pre></div></div>
+  <div>
+    <p>When the pile has a fixed limit and is already full, trying to add another plate is <b>overflow</b>. A Python list has no limit, so this check is ours to write.</p>
+    <ul class="tick">
+      <li><b>Fix a limit:</b> <code>MAX = 5</code></li>
+      <li><b>Check:</b> <code>if len(st) &gt;= MAX: print("Overflow")</code></li>
+      <li><b>Otherwise:</b> <code>st.append(x)</code></li>
+    </ul>
+    <div class="insight"><b>Keep them apart:</b> underflow is an empty pile met by <b>pop</b>; overflow is no room met by <b>push</b>. The two checks sit in different places.</div>
+  </div>
+</div></div></section><section class="scene" id="disp"><div class="scene-head rv"><span class="scene-num">Scene 6</span><h2>Showing the pile — two orders</h2></div><p class="story rv">“From the top or from the bottom — but don’t disturb the pile.”</p><p class="lead rv">Ramu counted — “three from the top, three from the bottom.” Both were right, but one thing was fixed: counting does not lift plates.</p><div class="rv">
+<div class="cols">
+  <div><div class="win"><div class="win-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="name">disp.py</span></div><pre><code>st = [<span class="c-num">10</span>, <span class="c-num">20</span>, <span class="c-num">30</span>]
+
+<span class="c-com"># top to bottom (the stack's own order)</span>
+<span class="c-kw">for</span> i <span class="c-kw">in</span> <span class="c-fn">range</span>(<span class="c-fn">len</span>(st)<span class="c-num">-1</span>, <span class="c-num">-1</span>, <span class="c-num">-1</span>):
+    <span class="c-fn">print</span>(st[i])
+
+<span class="c-com"># or simply:</span>
+<span class="c-kw">for</span> x <span class="c-kw">in</span> <span class="c-fn">reversed</span>(st):
+    <span class="c-fn">print</span>(x)</code></pre></div>
+    <div class="term" style="margin-top:14px"><span class="ok">30</span>
+<span class="ok">20</span>
+<span class="ok">10</span></div>
+  </div>
+  <div>
+    <p>There are two ways to show a stack, and the board asks for both — <b>top to bottom</b> and <b>bottom to top</b>.</p>
+    <table>
+      <thead><tr><th>Order</th><th>Code</th><th>Result</th></tr></thead>
+      <tbody>
+        <tr><td>top to bottom</td><td><code>for i in range(len(st)-1,-1,-1)</code></td><td>30, 20, 10</td></tr>
+        <tr><td>bottom to top</td><td><code>for x in st</code></td><td>10, 20, 30</td></tr>
+      </tbody>
+    </table>
+    <div class="warn"><b>The commonest mistake:</b> using <code>pop()</code> to display — that <b>empties</b> the stack. To show it, just loop; never pop.</div>
+  </div>
+</div></div><div class="rv">
+<div class="widget">
+  <h4>The order of display</h4>
+  <div class="btns">
+    <button data-disp data-out="for i in range(len(st)-1, -1, -1):&#10;    print(st[i])&#10;&#10;30&#10;20&#10;10     &lt;- top to bottom (correct)">top to bottom</button>
+    <button data-disp data-out="for x in st:&#10;    print(x)&#10;&#10;10&#10;20&#10;30     &lt;- bottom to top">bottom to top</button>
+    <button data-disp data-out="while st:&#10;    print(st.pop())&#10;&#10;30&#10;20&#10;10&#10;&#10;careful: the stack is now EMPTY!">display with pop (wrong)</button>
+  </div>
+  <div class="term" id="disp-out">press a button…</div>
+</div></div></section><section class="scene" id="uses"><div class="scene-head rv"><span class="scene-num">Scene 7</span><h2>Where it is used</h2></div><p class="story rv">“Wherever you must go back, there is a stack.”</p><p class="lead rv">Ramu noticed — the feast plates, Undo, the browser’s Back button: all follow the same rule.</p><div class="rv">
+<div class="cols">
+  <div>
+    <p>A stack turns up wherever you need to go <b>back</b> — that is, wherever the most recent thing must be handled first.</p>
+    <table>
+      <thead><tr><th>Where</th><th>How</th></tr></thead>
+      <tbody>
+        <tr><td>Undo (Ctrl+Z)</td><td>every action is pushed; Undo pops the last one</td></tr>
+        <tr><td>Browser Back</td><td>the page opened last returns first</td></tr>
+        <tr><td>Bracket checking</td><td><code>( [ { </code> go on the stack and are matched when closed</td></tr>
+        <tr><td>Function calls</td><td>the function called last finishes first</td></tr>
+      </tbody>
+    </table>
+    <div class="insight"><b>In the story:</b> the feast ended and the plates were washed — and Ramu said, “Now I see it: Undo on a computer does the same thing.”</div>
+  </div>
+  <div><div class="win"><div class="win-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="name">brackets.py</span></div><pre><code><span class="c-kw">def</span> <span class="c-fn">check</span>(expr):
+    st = []
+    pairs = {<span class="c-str">")"</span>: <span class="c-str">"("</span>, <span class="c-str">"]"</span>: <span class="c-str">"["</span>, <span class="c-str">"}"</span>: <span class="c-str">"{"</span>}
+    <span class="c-kw">for</span> ch <span class="c-kw">in</span> expr:
+        <span class="c-kw">if</span> ch <span class="c-kw">in</span> <span class="c-str">"([{"</span>:
+            st.<span class="c-fn">append</span>(ch)
+        <span class="c-kw">elif</span> ch <span class="c-kw">in</span> <span class="c-str">")]}"</span>:
+            <span class="c-kw">if</span> <span class="c-kw">not</span> st <span class="c-kw">or</span> st.<span class="c-fn">pop</span>() != pairs[ch]:
+                <span class="c-kw">return</span> <span class="c-kw">False</span>
+    <span class="c-kw">return</span> <span class="c-kw">not</span> st</code></pre></div></div>
+</div></div><div class="rv">
+<div class="widget">
+  <h4>Checking brackets — with a stack</h4>
+  <div class="btns">
+    <button data-br data-out="(a + b)&#10;&#10;push ( -> pop (&#10;stack empty -> correct (balanced)">(a + b)</button>
+    <button data-br data-out="(a + b&#10;&#10;push (&#10;( still left on the stack -> WRONG (unbalanced)">(a + b</button>
+    <button data-br data-out="([)]&#10;&#10;push ( push [&#10;pop -> '[' found, but ')' was needed -> WRONG">([)]</button>
+  </div>
+  <div class="term" id="br-out">press a button…</div>
+</div></div></section><section class="scene" id="err"><div class="scene-head rv"><span class="scene-num">Scene 8</span><h2>Six mistakes that cost marks</h2></div><p class="story rv">“The right plate, the wrong count.”</p><p class="lead rv">This chapter gives three marks every year, and half of what is lost goes on these six slips.</p><div class="rv">
+<div class="errs">
+  <div class="err"><span class="tag">Mistake 1</span><h5>pop on an empty stack</h5>
+    <p><code>st.pop()</code> with no check — <code>IndexError</code>. Write <code>if st:</code> first.</p></div>
+  <div class="err"><span class="tag">Mistake 2</span><h5>Using pop to display</h5>
+    <p><code>while st: print(st.pop())</code> empties the stack. To show it, loop.</p></div>
+  <div class="err"><span class="tag">Mistake 3</span><h5>insert(0, x) for push</h5>
+    <p><code>st.insert(0, x)</code> puts the new value at the bottom — LIFO breaks. Use <code>append()</code>.</p></div>
+  <div class="err"><span class="tag">Mistake 4</span><h5>No overflow check</h5>
+    <p>With a fixed limit, skipping <code>len(st) &gt;= MAX</code> costs marks.</p></div>
+  <div class="err"><span class="tag">Mistake 5</span><h5>st[0] for the top</h5>
+    <p><code>st[0]</code> is the <b>bottom</b>. The top is <code>st[-1]</code>.</p></div>
+  <div class="err"><span class="tag">Mistake 6</span><h5>Forgetting return</h5>
+    <p>In a pop function write <code>return st.pop()</code>, or the removed value is lost.</p></div>
+</div></div></section><section class="scene" id="exam"><div class="scene-head rv"><span class="scene-num">Scene 9</span><h2>What the board asks</h2></div><p class="story rv">“A small pile, certain marks.”</p><p class="lead rv">The stack question arrives in almost the same shape every year — three functions, one condition, one display.</p><div class="rv">
+<div class="cols">
+  <div>
+    <table>
+      <thead><tr><th>Year</th><th>Questions</th><th>Marks</th></tr></thead>
+      <tbody>
+        <tr><td>2024</td><td>1</td><td>3</td></tr>
+        <tr><td>2025</td><td>1</td><td>3</td></tr>
+        <tr><td>2026</td><td>1</td><td>3</td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:14px;color:var(--ink-dim);margin-top:8px">Chapter-wise analysis of the main CBSE 083 papers — a three-function, 3-mark question every year.</p>
+  </div>
+  <div>
+    <ul class="tick">
+      <li><b>1 mark:</b> LIFO, underflow/overflow, a single operation.</li>
+      <li><b>3 marks:</b> three functions — push, pop, display (with a condition).</li>
+      <li><b>4-5 marks:</b> table-based — a stack of dictionaries or tuples.</li>
+      <li><b>In every answer:</b> a global list, the condition check, and a clear message.</li>
+    </ul>
+    <div class="insight"><b>The shape of an answer:</b> <code>st = []</code> (global) → <code>def push(x)</code> → <code>def pop()</code> → <code>def display()</code>. Those three functions return every year.</div>
+  </div>
+</div></div></section><section class="scene" id="sheet"><div class="scene-head rv"><span class="scene-num">Scene 10</span><h2>Cheat sheet and a last check</h2></div><p class="story rv">“Pile stacked, rule remembered.”</p><p class="lead rv">The whole chapter in one table — the night before the exam, this is all you need.</p><div class="rv">
+<table>
+  <thead><tr><th>You want</th><th>Write</th></tr></thead>
+  <tbody>
+    <tr><td>to make a stack</td><td><code>st = []</code></td></tr>
+    <tr><td>to add (push)</td><td><code>st.append(x)</code></td></tr>
+    <tr><td>to remove (pop)</td><td><code>st.pop()</code></td></tr>
+    <tr><td>to look (peek)</td><td><code>st[-1]</code></td></tr>
+    <tr><td>to check empty</td><td><code>if not st:</code></td></tr>
+    <tr><td>to check full</td><td><code>if len(st) &gt;= MAX:</code></td></tr>
+    <tr><td>to show top-down</td><td><code>for i in range(len(st)-1,-1,-1)</code></td></tr>
+    <tr><td>to show bottom-up</td><td><code>for x in st:</code></td></tr>
+  </tbody>
+</table>
+<h3 style="margin:34px 0 14px;font-size:23px">Five quick questions — test yourself</h3>
+<details><summary>1. Which rule does a stack follow?</summary><p><b>LIFO</b> — Last In, First Out: the one that came last leaves first.</p></details>
+<details><summary>2. Difference between <code>pop()</code> and <code>st[-1]</code>?</summary><p><code>pop()</code> removes the top value and returns it; <code>st[-1]</code> only shows it and the stack is untouched.</p></details>
+<details><summary>3. When does underflow happen?</summary><p>When the stack is empty and <code>pop()</code> is called — Python raises <code>IndexError</code>.</p></details>
+<details><summary>4. When does overflow happen?</summary><p>When a stack with a fixed limit is already full and another push is attempted.</p></details>
+<details><summary>5. Why not use pop to display?</summary><p>Because pop empties the stack; to show it, just loop.</p></details></div></section>
+<footer><div class="wrap"><div class="foot-grid">
+  <div><b>Sources:</b> the CBSE Computer Science (083) Class XII curriculum — Unit 1 covers “Stack — operations on stack (push and pop), implementation of stack using list”. The board figures come from a chapter-wise analysis of the main CBSE papers for 2024, 2025 and 2026.</div>
+  <div><b>How to read this:</b> the story, then the code, then the plate-stack box to try yourself. Finish with the cheat sheet and the five questions. One rule throughout — put it on top, take it from the top.</div>
+</div></div></footer>
+<script>
+var L = {"pushed":"placed on top — this is now the top.","popped":"the top plate was lifted — that is LIFO.","peeked":"looked only, nothing removed.","underflow":"no plate comes out of an empty pile — that is underflow.","overflow":"the pile is full — that is overflow."};
+
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var bar = document.getElementById('bar');
+  function prog(){
+    var h = document.documentElement;
+    var p = h.scrollTop / (h.scrollHeight - h.clientHeight || 1);
+    bar.style.width = (p*100).toFixed(1) + '%';
+  }
+  document.addEventListener('scroll', prog, {passive:true}); prog();
+
+  var rv = document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window && !reduce){
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+    }, {threshold:.12, rootMargin:'0px 0px -40px 0px'});
+    rv.forEach(function(el){ io.observe(el); });
+  } else { rv.forEach(function(el){ el.classList.add('in'); }); }
+
+  var tw = document.getElementById('typed');
+  if(tw){
+    var txt = tw.getAttribute('data-text');
+    if(reduce){ tw.textContent = txt; }
+    else{ var i=0; (function s(){ if(i<=txt.length){ tw.textContent = txt.slice(0,i); i++; setTimeout(s,16);} })(); }
+  }
+
+  /* ---------- plate stack ---------- */
+  var MAX = 6;
+  var st = [];
+  var box = document.getElementById('stackbox');
+  var out = document.getElementById('stack-out');
+  var note = document.getElementById('stack-note');
+
+  function render(topOnly){
+    box.innerHTML = '';
+    var blanks = MAX - st.length;
+    for(var b=0;b<blanks;b++){
+      var s = document.createElement('div'); s.className = 'slot'; box.appendChild(s);
+    }
+    st.forEach(function(v, i){
+      var p = document.createElement('div');
+      p.className = 'plate' + (i === st.length-1 ? ' top' : '');
+      p.textContent = 'thali ' + v;
+      box.appendChild(p);
+    });
+    if(topOnly && st.length){
+      var last = box.lastElementChild;
+      if(last) last.classList.add('top');
+    }
+  }
+  function show(html){ out.innerHTML = html; }
+
+  var pushBtn = document.getElementById('st-push');
+  if(pushBtn){
+    pushBtn.addEventListener('click', function(){
+      if(st.length >= MAX){
+        show('<span class="p">&gt;&gt;&gt; st.append(x)</span>\n<span class="bad">Overflow!</span> <span class="dim">dher bhara hua hai (MAX = 6)</span>');
+        note.textContent = L.overflow;
+        return;
+      }
+      var v = st.length ? st[st.length-1] + 1 : 1;
+      st.push(v); render();
+      show('<span class="p">&gt;&gt;&gt; st.append(' + v + ')</span>\n<span class="ok">top par nayi thali — ab size ' + st.length + '</span>');
+      note.textContent = L.pushed;
+    });
+  }
+  var popBtn = document.getElementById('st-pop');
+  if(popBtn){
+    popBtn.addEventListener('click', function(){
+      if(!st.length){
+        show('<span class="p">&gt;&gt;&gt; st.pop()</span>\n<span class="bad">IndexError: pop from empty list</span>\n<span class="dim">underflow — dher khali hai</span>');
+        note.textContent = L.underflow;
+        return;
+      }
+      var v = st.pop(); render();
+      show('<span class="p">&gt;&gt;&gt; st.pop()</span>\n<span class="ok">lauta: ' + v + '</span>\n<span class="dim">size ab ' + st.length + '</span>');
+      note.textContent = L.popped;
+    });
+  }
+  var peekBtn = document.getElementById('st-peek');
+  if(peekBtn){
+    peekBtn.addEventListener('click', function(){
+      if(!st.length){
+        show('<span class="p">&gt;&gt;&gt; st[-1]</span>\n<span class="bad">IndexError: list index out of range</span>');
+        note.textContent = L.underflow;
+        return;
+      }
+      render(true);
+      show('<span class="p">&gt;&gt;&gt; st[-1]</span>\n<span class="ok">' + st[st.length-1] + '</span>\n<span class="dim">thali hatayi nahi — sirf dekhi</span>');
+      note.textContent = L.peeked;
+    });
+  }
+  var resetBtn = document.getElementById('st-reset');
+  if(resetBtn){
+    resetBtn.addEventListener('click', function(){
+      st = []; render();
+      show('<span class="dim">dher khali — ab push kijiye</span>');
+      note.textContent = '';
+    });
+  }
+  if(box){ render(); }
+
+  /* ---------- display order ---------- */
+  var dOut = document.getElementById('disp-out');
+  document.querySelectorAll('[data-disp]').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('[data-disp]').forEach(function(x){x.classList.remove('on');});
+      b.classList.add('on');
+      dOut.textContent = b.getAttribute('data-out');
+    });
+  });
+
+  /* ---------- brackets ---------- */
+  var bOut = document.getElementById('br-out');
+  document.querySelectorAll('[data-br]').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('[data-br]').forEach(function(x){x.classList.remove('on');});
+      b.classList.add('on');
+      bOut.textContent = b.getAttribute('data-out');
+    });
+  });
+})();
+
+</script>
+</body>
+</html>

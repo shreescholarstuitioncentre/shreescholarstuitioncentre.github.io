@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Protocols और वेब — अध्याय 8 नोट्स (कक्षा 12 CS 083)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Noto+Serif+Devanagari:wght@400;600&family=Noto+Sans+Devanagari:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f8f4e9; --surface:#fffdf6; --surface-2:#efe8d5;
+  --ink:#241f14; --ink-dim:#6d6553; --line:rgba(36,31,20,.14);
+  --gold:#b9761c; --gold-soft:#f8ead3;
+  --green:#2c5a3e; --green-soft:#e3ece2;
+  --maroon:#8a3540; --maroon-soft:#f5e2e3;
+  --code-bg:#1a1710; --code-ink:#f3ecdd; --code-dim:#8d8571;
+  --shadow:0 1px 2px rgba(36,31,20,.06),0 14px 30px -18px rgba(36,31,20,.4);
+  --radius:12px;
+  --font-display:'Instrument Serif','Noto Serif Devanagari',Georgia,serif;
+  --font-body:'Plus Jakarta Sans','Noto Sans Devanagari',system-ui,sans-serif;
+  --font-mono:'IBM Plex Mono','Noto Sans Devanagari',ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#14110c; --surface:#1c1810; --surface-2:#241f15;
+    --ink:#f2ead9; --ink-dim:#a89d87; --line:rgba(242,234,217,.13);
+    --gold:#e0a855; --gold-soft:#2a2113;
+    --green:#8fbf9b; --green-soft:#16241a;
+    --maroon:#e08e96; --maroon-soft:#2a1719;
+    --code-bg:#0c0a07; --code-ink:#f3ecdd; --code-dim:#847b67;
+    --shadow:0 1px 2px rgba(0,0,0,.5),0 16px 36px -20px rgba(0,0,0,.9);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:var(--font-body);font-size:17px;line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+  background-image:linear-gradient(180deg,var(--bg),var(--surface-2) 150%);
+  background-attachment:fixed;
+}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+h1,h2,h3,h4{font-family:var(--font-display);font-weight:400;line-height:1.12;letter-spacing:-.01em;margin:0}
+p{margin:0 0 14px}
+a{color:var(--gold);text-underline-offset:3px}
+code{font-family:var(--font-mono);font-size:.84em;background:var(--surface-2);padding:2px 6px;border-radius:4px;border:1px solid var(--line)}
+
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--gold),var(--green));z-index:60}
+
+.hero{padding:76px 0 56px}
+.kicker{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:18px}
+.hero h1{font-size:clamp(40px,6.4vw,68px)}
+.hero h1 em{font-style:italic;color:var(--gold)}
+.hero .sub{font-size:clamp(17px,2.2vw,21px);color:var(--ink-dim);max-width:620px;margin-top:16px}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+@media(max-width:880px){.hero-grid{grid-template-columns:1fr;gap:30px}}
+
+.win{background:var(--code-bg);border-radius:10px;box-shadow:var(--shadow);overflow:hidden}
+.win-bar{display:flex;align-items:center;gap:8px;padding:9px 14px;border-bottom:1px solid rgba(255,255,255,.08)}
+.win-bar .dot{width:7px;height:7px;border-radius:50%;background:var(--code-dim);opacity:.45}
+.win-bar .name{font-family:var(--font-mono);font-size:10.5px;color:var(--code-dim);margin-left:6px;letter-spacing:.05em}
+.win pre{margin:0;padding:18px;overflow-x:auto}
+.win code,.win pre{font-family:var(--font-mono);font-size:12.5px;line-height:1.95;color:var(--code-ink);background:none;border:0;padding:0}
+.c-tag{color:#e0a855}.c-str{color:#e6cf8a}.c-com{color:#8d8571;font-style:italic}.c-fn{color:#8fbf9b}
+.cursor{display:inline-block;width:8px;height:15px;background:var(--gold);vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+.toc{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.toc-in{display:flex;gap:5px;overflow-x:auto;padding:10px 24px;max-width:1040px;margin:0 auto;scrollbar-width:none}
+.toc-in::-webkit-scrollbar{display:none}
+.toc a{flex:0 0 auto;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-dim);text-decoration:none;padding:6px 10px;border-radius:6px;border:1px solid transparent;white-space:nowrap}
+.toc a:hover{color:var(--ink);border-color:var(--line);background:var(--surface)}
+
+.scene{padding:58px 0 10px;border-top:1px solid var(--line);margin-top:46px}
+.scene:first-of-type{border-top:0;margin-top:0}
+.scene-head{display:flex;align-items:baseline;gap:16px;margin-bottom:10px}
+.scene-num{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.14em;color:var(--gold);text-transform:uppercase;flex:0 0 auto;padding-top:8px}
+.scene h2{font-size:clamp(28px,4vw,42px)}
+.story{font-family:var(--font-display);font-style:italic;font-size:clamp(19px,2.5vw,24px);color:var(--ink-dim);max-width:700px;margin:8px 0 24px;line-height:1.4}
+.lead{font-size:18px;max-width:720px}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;box-shadow:var(--shadow)}
+.card.soft{background:var(--surface-2);box-shadow:none}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+@media(max-width:840px){.cols{grid-template-columns:1fr}}
+.insight{border-left:3px solid var(--green);background:var(--green-soft);padding:14px 18px;border-radius:0 10px 10px 0;margin:20px 0}
+.insight b{color:var(--green)}
+.warn{border-left:3px solid var(--maroon);background:var(--maroon-soft);padding:14px 18px;border-radius:0 10px 10px 0;margin:20px 0}
+.warn b{color:var(--maroon)}
+
+ul.tick{list-style:none;padding:0;margin:0 0 6px}
+ul.tick li{position:relative;padding-left:24px;margin-bottom:10px}
+ul.tick li::before{content:"";position:absolute;left:4px;top:10px;width:8px;height:8px;border-radius:2px;background:var(--gold);transform:rotate(45deg)}
+
+table{width:100%;border-collapse:collapse;font-size:15.5px;margin:8px 0 4px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-dim);font-weight:400}
+tbody tr:last-child td{border-bottom:0}
+td code{font-size:12px}
+
+.widget{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;box-shadow:var(--shadow);margin:22px 0}
+.widget h4{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--ink-dim);margin-bottom:14px;font-weight:400}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+button{font-family:var(--font-mono);font-size:12px;padding:9px 13px;border-radius:6px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);cursor:pointer;transition:.18s}
+button:hover{border-color:var(--gold);color:var(--gold)}
+button.on{background:var(--gold);color:#fff;border-color:var(--gold)}
+.term{background:var(--code-bg);border-radius:8px;padding:14px 16px;font-family:var(--font-mono);font-size:12.5px;line-height:1.9;color:var(--code-ink);min-height:92px;white-space:pre-wrap;overflow-x:auto}
+.term .p{color:#e0a855}
+.term .ok{color:#8fbf9b}
+.term .bad{color:#ef9aa2}
+.term .dim{color:#8d8571}
+.note-line{font-size:14.5px;color:var(--ink-dim);margin-top:12px;min-height:42px}
+
+/* url dissector */
+.urlbox{font-family:var(--font-mono);font-size:15px;line-height:2;padding:16px 18px;background:var(--surface-2);border:1px solid var(--line);border-radius:8px;overflow-x:auto;white-space:nowrap}
+.urlbox span{padding:2px 3px;border-radius:4px;transition:.25s;cursor:default}
+.urlbox span.hl{background:var(--gold);color:#fff}
+.urlbox span.hl2{background:var(--green);color:#fff}
+.urlbox span.hl3{background:var(--maroon);color:#fff}
+.urlbox .slash{opacity:.45}
+
+.errs{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:840px){.errs{grid-template-columns:1fr}}
+.err{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.err .tag{font-family:var(--font-mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--maroon);display:block;margin-bottom:6px}
+.err h5{font-family:var(--font-display);font-size:19px;margin:0 0 8px}
+.err p{margin:0;font-size:15px;color:var(--ink-dim)}
+.err code{font-size:11.5px}
+
+details{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 18px;margin-bottom:10px}
+details summary{cursor:pointer;font-weight:600;font-size:16px;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"+";font-family:var(--font-mono);color:var(--gold);margin-right:10px;display:inline-block;width:12px}
+details[open] summary::before{content:"–"}
+details p{margin:12px 0 0;color:var(--ink-dim)}
+
+.rv{opacity:0;transform:translateY(14px);transition:opacity .65s cubic-bezier(.2,.7,.3,1),transform .65s cubic-bezier(.2,.7,.3,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+
+footer{margin:70px 0 0;padding:34px 0 60px;border-top:1px solid var(--line);color:var(--ink-dim);font-size:14px}
+.foot-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+@media(max-width:760px){.foot-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+
+<section class="hero"><div class="wrap"><div class="hero-grid">
+  <div>
+    <div class="kicker">कक्षा 12 · Computer Science (083) · Unit 2 · अध्याय 8</div>
+    <h1>निमंत्रण<br><em>मीरा की शादी और नियमों का जाल</em></h1>
+    <p class="sub">मीरा के पिता ने निमंत्रण लिखा — पर शहर के बाहर रिश्तेदार तक वह पहुँचे कैसे? पता, लिफ़ाफ़ा, डाकिया, भाषा, और घर के बाहर का सूचना-पट्ट — हर कदम पर एक नियम चाहिए था। इन्हीं नियमों का नाम है <b>protocol</b>।</p>
+  </div>
+  <div>
+    <div class="win"><div class="win-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="name">nimantran.txt</span></div>
+      <pre><code>पता        <span class="c-str">https://www.meera-wedding.in/card</span>
+लिफ़ाफ़ा    <span class="c-tag">&lt;html&gt; … &lt;/html&gt;</span>
+डाकिया     <span class="c-fn">SMTP</span>  (भेजना)
+पढ़ने वाला  <span class="c-fn">POP3</span>  (पाना)
+बड़ा रास्ता  <span class="c-fn">TCP/IP</span>
+<span id="typed" data-text=""></span><span class="cursor"></span></code></pre></div>
+  </div>
+</div></div></section>
+<nav class="toc"><div class="toc-in"><a href="#story">कहानी</a><a href="#url">पता</a><a href="#proto">protocol</a><a href="#markup">भाषा</a><a href="#tcp">TCP/IP</a><a href="#web">वेब</a><a href="#cloud">cloud</a><a href="#iot">IoT</a><a href="#err">गलतियाँ</a><a href="#exam">बोर्ड</a><a href="#sheet">चीट शीट</a></div></nav><section class="scene" id="story"><div class="scene-head rv"><span class="scene-num">दृश्य 1</span><h2>निमंत्रण लिखा, पर कौन समझेगा</h2></div><p class="story rv">“पता नहीं, भाषा नहीं — तो कार्ड किस काम का?”</p><p class="lead rv">मीरा के पिता ने कार्ड लिखा और डाक में डाल दिया। तीन हफ़्ते बाद वही कार्ड लौट आया — पता अधूरा था। तब तय हुआ कि पहले नियम बनेंगे।</p><div class="rv">
+<div class="cols">
+  <div class="card">
+    <h4 style="font-family:var(--font-mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-dim);margin-bottom:12px">बिना नियम के</h4>
+    <div style="font-family:var(--font-mono);";font-size:13px;line-height:2.1">
+      “मीरा की शादी, 12 तारीख” — बस इतना लिखकर भेज दिया<br>
+      पता नहीं · तारीख किस महीने की? · किस शहर में?<br>
+      लिफ़ाफ़े पर कुछ नहीं · डाकघर ने लौटा दिया
+    </div>
+  </div>
+  <div>
+    <p><b>Protocol क्या है?</b> दो पक्षों के बीच तय किए हुए नियमों का समूह — कि डेटा किस रूप में, किस क्रम में और कैसे भेजा जाएगा। बिना इन नियमों के दो कंप्यूटर आपस में बात नहीं कर सकते, चाहे दोनों जुड़े हुए हों।</p>
+    <ul class="tick">
+      <li><b>पता:</b> कहाँ जाना है — URL और domain name।</li>
+      <li><b>भाषा:</b> लिफ़ाफ़े पर क्या लिखा है — HTML / XML।</li>
+      <li><b>डाकिया:</b> कौन पहुँचाएगा — HTTP, FTP, SMTP, POP3।</li>
+      <li><b>रास्ता:</b> शहरों के बीच कैसे — TCP/IP।</li>
+    </ul>
+    <div class="insight"><b>कहानी का मोड़:</b> मीरा ने कहा — “पहले नियम तय करो, फिर कार्ड छपवाओ।” यही नियम आगे के हर दृश्य में लौटेंगे।</div>
+  </div>
+</div></div></section><section class="scene" id="url"><div class="scene-head rv"><span class="scene-num">दृश्य 2</span><h2>पता लिखने का तरीका — URL और domain</h2></div><p class="story rv">“पता ऐसा हो कि डाकिया बिना पूछे पहुँचा दे।”</p><p class="lead rv">मीरा ने पता लिखा — घर का नाम, गली, शहर, पिन कोड। इंटरनेट पर इसी पते का नाम URL है, और उसका नाम वाला हिस्सा domain name।</p><div class="rv">
+<p>हर चीज़ का एक पता चाहिए — और इंटरनेट पर वह पता <b>URL</b> कहलाता है। नीचे बटन दबाकर इसके हिस्से देखिए।</p>
+<div class="widget">
+  <h4>URL के चार हिस्से</h4>
+  <div class="btns">
+    <button data-url="proto" data-cls="hl" data-out="https://  ->  protocol&#10;&#10;यह बताता है कि पेज कैसे माँगा जाएगा।&#10;http = सामान्य, https = सुरक्षित (एन्क्रिप्टेड)।">https://</button>
+    <button data-url="domain" data-cls="hl2" data-out="www.meera-wedding.in  ->  domain name&#10;&#10;यह वह नाम है जो DNS से IP पते में बदला जाता है।&#10;www = होस्ट, .in = देश का हिस्सा।">domain name</button>
+    <button data-url="path" data-cls="hl3" data-out="/wedding/  ->  path (फ़ोल्डर)&#10;&#10;सर्वर पर कौन-सी डिबिया (folder) खोलनी है।">path</button>
+    <button data-url="file" data-cls="hl3" data-out="card.html  ->  file / page&#10;&#10;वह असली फाइल जो browser को दिखानी है।">file</button>
+  </div>
+  <div class="urlbox" id="urlbox"><span data-part="proto">https://</span><span data-part="domain">www.meera-wedding.in</span><span class="slash">/</span><span data-part="path">wedding/</span><span data-part="file">card.html</span></div>
+  <div class="term" id="url-out" style="margin-top:12px">कोई हिस्सा चुनिए…</div>
+</div>
+<table>
+  <thead><tr><th>शब्द</th><th>अर्थ</th></tr></thead>
+  <tbody>
+    <tr><td>URL</td><td>किसी संसाधन का पूरा पता</td></tr>
+    <tr><td>Domain name</td><td>URL का नाम वाला हिस्सा — जैसे <code>cbse.gov.in</code></td></tr>
+    <tr><td>DNS</td><td>नाम को IP पते में बदलता है — इंटरनेट की “नाम-सूची”</td></tr>
+    <tr><td>IP address</td><td>असली पता — जैसे <code>164.100.158.10</code></td></tr>
+  </tbody>
+</table>
+<div class="warn"><b>बोर्ड का जाल:</b> “URL और domain name एक ही हैं” — नहीं। domain name URL का <b>एक हिस्सा</b> है; URL में protocol, path और फाइल भी होते हैं।</div></div></section><section class="scene" id="proto"><div class="scene-head rv"><span class="scene-num">दृश्य 3</span><h2>कौन पहुँचाएगा — protocol</h2></div><p class="story rv">“हर काम के लिए अलग डाकिया, और हर डाकिये का अपना नाम।”</p><p class="lead rv">मीरा ने देखा — कार्ड के लिए एक डाकिया, पार्सल के लिए दूसरा, और फोन के लिए तीसरा। हर एक के नियम अलग थे।</p><div class="rv">
+<p>अब सवाल — कार्ड कौन पहुँचाएगा? हर काम के लिए अलग “डाकिया” है, और हर डाकिये का अपना नाम।</p>
+<div class="widget">
+  <h4>काम चुनिए — डाकिया मिलेगा</h4>
+  <div class="btns">
+    <button data-proto data-out="HTTP / HTTPS&#10;&#10;वेब पेज माँगना और दिखाना।&#10;HTTPS = एन्क्रिप्टेड (सुरक्षित) रूप।">वेब पेज</button>
+    <button data-proto data-out="FTP  (File Transfer Protocol)&#10;&#10;एक कंप्यूटर से दूसरे तक फाइल भेजना या लाना।">फाइल भेजना</button>
+    <button data-proto data-out="SMTP  (Simple Mail Transfer Protocol)&#10;&#10;ई-मेल भेजने के लिए। याद रखिए: S = Send।">मेल भेजना</button>
+    <button data-proto data-out="POP3 / IMAP&#10;&#10;ई-मेल पढ़ने (प्राप्त करने) के लिए।">मेल पढ़ना</button>
+    <button data-proto data-out="VoIP  (Voice over Internet Protocol)&#10;&#10;इंटरनेट पर आवाज़ — जैसे वीडियो कॉल।">आवाज़ भेजना</button>
+    <button data-proto data-out="Telnet&#10;&#10;दूर बैठे कंप्यूटर में लॉगिन करना। (एन्क्रिप्शन नहीं होता।)">दूर से लॉगिन</button>
+  </div>
+  <div class="term" id="proto-out">कोई काम चुनिए…</div>
+</div>
+<table>
+  <thead><tr><th>Protocol</th><th>पूरा नाम</th><th>काम</th></tr></thead>
+  <tbody>
+    <tr><td>HTTP / HTTPS</td><td>HyperText Transfer Protocol (Secure)</td><td>वेब पेज</td></tr>
+    <tr><td>FTP</td><td>File Transfer Protocol</td><td>फाइल स्थानांतरण</td></tr>
+    <tr><td>SMTP</td><td>Simple Mail Transfer Protocol</td><td>मेल भेजना</td></tr>
+    <tr><td>POP3</td><td>Post Office Protocol 3</td><td>मेल पाना</td></tr>
+    <tr><td>PPP</td><td>Point-to-Point Protocol</td><td>दो devices के बीच सीधा संपर्क</td></tr>
+    <tr><td>Telnet</td><td>—</td><td>दूर से लॉगिन</td></tr>
+    <tr><td>VoIP</td><td>Voice over Internet Protocol</td><td>इंटरनेट पर आवाज़</td></tr>
+    <tr><td>TCP/IP</td><td>Transmission Control Protocol / Internet Protocol</td><td>डेटा संचार का आधार</td></tr>
+  </tbody>
+</table>
+<div class="insight"><b>याद रखने का तरीका:</b> HTTP = hypertext, FTP = file, SMTP = <b>S</b>end, POP = <b>p</b>ick up, Telnet = terminal, VoIP = voice, PPP = point-to-point।</div></div></section><section class="scene" id="markup"><div class="scene-head rv"><span class="scene-num">दृश्य 4</span><h2>लिफ़ाफ़े की भाषा — HTML और XML</h2></div><p class="story rv">“जो लिखा है, वह पढ़ने वाले की भाषा में हो।”</p><p class="lead rv">कार्ड पर सजावट भी थी और जानकारी भी — पर दोनों अलग काम करती थीं। सजावट HTML है, जानकारी XML।</p><div class="rv">
+<p>लिफ़ाफ़े पर कुछ लिखा भी तो होना चाहिए — और वह भी तय भाषा में। वेब की भाषा है <b>HTML</b>, और डेटा बाँटने की भाषा <b>XML</b>।</p>
+<div class="cols">
+  <div><div class="win"><div class="win-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="name">card.html</span></div><pre><code><span class="c-tag">&lt;html&gt;</span>
+  <span class="c-tag">&lt;body&gt;</span>
+    <span class="c-tag">&lt;h1&gt;</span>मीरा का निमंत्रण<span class="c-tag">&lt;/h1&gt;</span>
+    <span class="c-tag">&lt;p&gt;</span>12 दिसंबर, शाम 7 बजे<span class="c-tag">&lt;/p&gt;</span>
+  <span class="c-tag">&lt;/body&gt;</span>
+<span class="c-tag">&lt;/html&gt;</span></code></pre></div></div>
+  <div><div class="win"><div class="win-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="name">guest.xml</span></div><pre><code><span class="c-tag">&lt;guest&gt;</span>
+  <span class="c-tag">&lt;name&gt;</span>रमेश<span class="c-tag">&lt;/name&gt;</span>
+  <span class="c-tag">&lt;city&gt;</span>जयपुर<span class="c-tag">&lt;/city&gt;</span>
+  <span class="c-tag">&lt;seats&gt;</span>2<span class="c-tag">&lt;/seats&gt;</span>
+<span class="c-tag">&lt;/guest&gt;</span></code></pre></div></div>
+</div>
+<div class="widget">
+  <h4>HTML या XML — कब कौन</h4>
+  <div class="btns">
+    <button data-markup data-out="HTML&#10;&#10;तय किए हुए tags (&lt;h1&gt;, &lt;p&gt;, &lt;img&gt;)&#10;काम: पेज को दिखाना (presentation)&#10;tags पहले से तय हैं — नए नहीं बना सकते">HTML</button>
+    <button data-markup data-out="XML&#10;&#10;अपने tags खुद बनाइए (&lt;guest&gt;, &lt;seats&gt;)&#10;काम: डेटा ढोना और बाँटना (data)&#10;इसीलिए इसे “self-describing” कहते हैं">XML</button>
+    <button data-markup data-out="दोनों में समान&#10;&#10;दोनों markup languages हैं (प्रोग्रामिंग भाषा नहीं)&#10;दोनों में tags खुलते और बंद होते हैं&#10;फ़र्क सिर्फ़ काम और tags के नियम का है">दोनों</button>
+  </div>
+  <div class="term" id="markup-out">कोई चुनिए…</div>
+</div>
+<div class="warn"><b>बोर्ड में सीधा पूछा जाता है:</b> “HTML प्रोग्रामिंग भाषा है?” — <b>नहीं</b>, वह markup language है। यही एक पंक्ति 1 अंक दिलाती है।</div></div></section><section class="scene" id="tcp"><div class="scene-head rv"><span class="scene-num">दृश्य 5</span><h2>लंबा रास्ता — TCP/IP</h2></div><p class="story rv">“एक कार्ड, चार टुकड़े, हर टुकड़े पर पता।”</p><p class="lead rv">शहर के बाहर कार्ड भेजने के लिए उसे टुकड़ों में बाँटा गया। हर टुकड़े पर पता लिखा, और जो खो गया वही दोबारा भेजा गया।</p><div class="rv">
+<p>अब सबसे लंबा रास्ता — एक शहर से दूसरे शहर तक। यहाँ काम करता है <b>TCP/IP</b>, और वह डेटा को छोटे-छोटे टुकड़ों (packets) में बाँट देता है।</p>
+<div class="cols">
+  <div>
+    <table>
+      <thead><tr><th>हिस्सा</th><th>काम</th></tr></thead>
+      <tbody>
+        <tr><td><b>TCP</b></td><td>डेटा को packets में बाँटता है, क्रम बनाए रखता है, खोई चीज़ दोबारा मँगाता है</td></tr>
+        <tr><td><b>IP</b></td><td>हर packet पर पता लिखता है ताकि वह सही जगह पहुँचे</td></tr>
+      </tbody>
+    </table>
+    <p style="margin-top:12px"><b>उदाहरण:</b> एक बड़ी फाइल भेजने पर वह टुकड़ों में जाती है — कुछ टुकड़े अलग रास्ते से भी जा सकते हैं — और पहुँचकर फिर जुड़ जाती है। इसीलिए किसी एक रास्ते के बंद होने से पूरा संदेश नहीं रुकता।</p>
+  </div>
+  <div>
+    <div class="card soft">
+      <p style="margin:0 0 8px"><b>कहानी में:</b> कार्ड को चार टुकड़ों में बाँटकर भेजा गया — हर टुकड़े पर पता लिखा था। एक टुकड़ा रास्ते में खो गया, तो केवल वही दोबारा मँगाया गया — पूरा कार्ड नहीं।</p>
+      <p style="margin:0;font-family:var(--font-mono);font-size:12.5px;color:var(--ink-dim)">packet 1 → 2 → 3 → (खो गया) → 3 दोबारा → 4</p>
+    </div>
+    <div class="insight"><b>याद रखिए:</b> TCP = भरोसेमंद (क्रम + दोबारा भेजना), IP = पता। दोनों मिलकर इंटरनेट का आधार बनते हैं।</div>
+  </div>
+</div></div></section><section class="scene" id="web"><div class="scene-head rv"><span class="scene-num">दृश्य 6</span><h2>सूचना-पट्ट — वेब सेवाएँ</h2></div><p class="story rv">“कार्ड रखने की दुकान, और कार्ड लाने वाला।”</p><p class="lead rv">गाँव के बाहर एक दुकान थी जहाँ सारे कार्ड रखे थे — और एक डाकिया जो वहाँ से लाकर देता था। दुकान = web server, डाकिया = browser।</p><div class="rv">
+<p>अब वह हिस्सा जो बोर्ड में सबसे ज़्यादा पूछा जाता है — <b>वेब सेवाएँ</b>। सात शब्द, और हर शब्द का एक तय काम।</p>
+<table>
+  <thead><tr><th>शब्द</th><th>अर्थ</th><th>कहानी में</th></tr></thead>
+  <tbody>
+    <tr><td><b>WWW</b></td><td>इंटरनेट पर जुड़े दस्तावेज़ों का संग्रह</td><td>सारे निमंत्रण कार्ड मिलकर</td></tr>
+    <tr><td><b>Web page</b></td><td>एक दस्तावेज़</td><td>एक कार्ड</td></tr>
+    <tr><td><b>Website</b></td><td>कई पेजों का संग्रह</td><td>पूरा कार्ड-सेट</td></tr>
+    <tr><td><b>Web server</b></td><td>पेज रखता और भेजता है</td><td>वह दुकान जहाँ कार्ड रखे हैं</td></tr>
+    <tr><td><b>Web browser</b></td><td>पेज माँगता और दिखाता है</td><td>वह डाकिया जो लाकर देता है</td></tr>
+    <tr><td><b>Web hosting</b></td><td>साइट को सर्वर पर उपलब्ध कराना</td><td>दुकान में जगह किराए पर लेना</td></tr>
+    <tr><td><b>URL</b></td><td>पेज का पूरा पता</td><td>लिफ़ाफ़े पर लिखा पता</td></tr>
+  </tbody>
+</table>
+<div class="insight"><b>श्रृंखला याद रखिए:</b> browser → HTTP से माँगता है → server पेज भेजता है → सारे पेज मिलकर WWW। यही एक पंक्ति 2 अंक का उत्तर है।</div></div></section><section class="scene" id="cloud"><div class="scene-head rv"><span class="scene-num">दृश्य 7</span><h2>हॉल किराए पर — cloud computing</h2></div><p class="story rv">“बनवाना महँगा, किराए पर लेना समझदारी।”</p><p class="lead rv">हॉल बनवाने में साल लगते; किराए पर लेने में एक दिन। मीरा के पिता ने किराए पर लिया — जितना चाहिए, उतना ही।</p><div class="rv">
+<p>मीरा के पिता ने शादी का हॉल बनवाया या किराए पर लिया? किराए पर — जितने दिन चाहिए, उतने का पैसा। यही <b>cloud computing</b> है।</p>
+<div class="widget">
+  <h4>किराए पर क्या लें — तीन मॉडल</h4>
+  <div class="btns">
+    <button data-cloud data-out="IaaS  (Infrastructure as a Service)&#10;&#10;सर्वर, स्टोरेज, नेटवर्क किराए पर।&#10;आप अपना सारा सॉफ़्टवेयर खुद चलाते हैं।&#10;उदाहरण: AWS EC2, Azure VM">IaaS</button>
+    <button data-cloud data-out="PaaS  (Platform as a Service)&#10;&#10;ऐप बनाने और चलाने का तैयार मंच।&#10;सर्वर की चिंता नहीं — केवल अपना कोड।&#10;उदाहरण: Google App Engine, Heroku">PaaS</button>
+    <button data-cloud data-out="SaaS  (Software as a Service)&#10;&#10;तैयार सॉफ़्टवेयर, browser से चलाइए।&#10;कुछ स्थापित नहीं करना पड़ता।&#10;उदाहरण: Gmail, Zoom, Google Docs">SaaS</button>
+  </div>
+  <div class="term" id="cloud-out">कोई मॉडल चुनिए…</div>
+</div>
+<div class="cols">
+  <div>
+    <p><b>लाभ:</b> सर्वर खरीदने की ज़रूरत नहीं, ज़रूरत के हिसाब से बढ़ाइए-घटाइए, और कहीं से भी पहुँच।</p>
+  </div>
+  <div>
+    <div class="warn"><b>सीमा:</b> डेटा किसी और के सर्वर पर रहता है — इसलिए इंटरनेट चाहिए और सुरक्षा की ज़िम्मेदारी साझा होती है।</div>
+  </div>
+</div></div></section><section class="scene" id="iot"><div class="scene-head rv"><span class="scene-num">दृश्य 8</span><h2>घर के समझदार सामान — IoT</h2></div><p class="story rv">“दरवाज़ा खुद खुला, पंखा खुद चला।”</p><p class="lead rv">शादी के तोहफ़े में मिली स्मार्ट घड़ी ने मीरा की नींद भी नाप ली — और सुबह अलार्म खुद बजा दिया।</p><div class="rv">
+<p>शादी के बाद घर में कुछ चीज़ें “समझदार” हो गईं — दरवाज़ा खुद खुलने लगा, पंखा तापमान देखकर चलने लगा। यही <b>IoT</b> है: रोज़मर्रा की चीज़ें जो इंटरनेट से जुड़कर डेटा भेजती और लेती हैं।</p>
+<div class="cols">
+  <div>
+    <table>
+      <thead><tr><th>उदाहरण</th><th>क्या करता है</th></tr></thead>
+      <tbody>
+        <tr><td>स्मार्ट बल्ब</td><td>मोबाइल से चालू/बंद, रंग बदलना</td></tr>
+        <tr><td>स्मार्ट घड़ी</td><td>दिल की धड़कन भेजती है</td></tr>
+        <tr><td>स्मार्ट कूलर</td><td>तापमान देखकर गति बदलता है</td></tr>
+        <tr><td>GPS ट्रैकर</td><td>गाड़ी की जगह भेजता है</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div>
+    <div class="card soft">
+      <p style="margin:0 0 8px"><b>तीन हिस्से हर IoT में:</b></p>
+      <p style="margin:0;font-family:var(--font-mono);font-size:12.5px;line-height:2">
+      1. sensor — महसूस करना<br>
+      2. network — डेटा भेजना<br>
+      3. action — कुछ करना
+      </p>
+    </div>
+    <div class="insight"><b>बोर्ड में:</b> “IoT का एक उदाहरण दीजिए” — स्मार्ट बल्ब या स्मार्ट घड़ी लिखिए, और साथ में एक पंक्ति: “इंटरनेट से जुड़कर डेटा भेजता है।”</div>
+  </div>
+</div></div></section><section class="scene" id="err"><div class="scene-head rv"><span class="scene-num">दृश्य 9</span><h2>छह गलतियाँ जो अंक ले जाती हैं</h2></div><p class="story rv">“नाम सही, अर्थ उलटा।”</p><p class="lead rv">यह अध्याय छोटा है पर हर वर्ष 3-4 अंक देता है — और आधे अंक इन्हीं छह गलतियों से कटते हैं।</p><div class="rv">
+<div class="errs">
+  <div class="err"><span class="tag">गलती 1</span><h5>SMTP और POP3 उलट देना</h5>
+    <p>SMTP <b>भेजता</b> है, POP3 <b>पाता</b> है। “S = Send” याद रखिए।</p></div>
+  <div class="err"><span class="tag">गलती 2</span><h5>URL और domain एक समझना</h5>
+    <p>domain name URL का केवल एक हिस्सा है — protocol, path और फाइल भी उसमें हैं।</p></div>
+  <div class="err"><span class="tag">गलती 3</span><h5>HTML को प्रोग्रामिंग भाषा कहना</h5>
+    <p>वह markup language है — उसमें logic या loop नहीं होते।</p></div>
+  <div class="err"><span class="tag">गलती 4</span><h5>HTTP को सुरक्षित कहना</h5>
+    <p>एन्क्रिप्शन HTTPS में है; HTTP में नहीं।</p></div>
+  <div class="err"><span class="tag">गलती 5</span><h5>IaaS/PaaS/SaaS में उलझना</h5>
+    <p>Gmail = SaaS, App Engine = PaaS, EC2 = IaaS। “कितना तैयार मिल रहा है” से तय कीजिए।</p></div>
+  <div class="err"><span class="tag">गलती 6</span><h5>पूरा नाम अधूरा लिखना</h5>
+    <p>“Transfer Protocol” लिखकर HTTP का पूरा नाम छोड़ देना — marking scheme में पूरा नाम चाहिए।</p></div>
+</div></div></section><section class="scene" id="exam"><div class="scene-head rv"><span class="scene-num">दृश्य 10</span><h2>बोर्ड में क्या आता है</h2></div><p class="story rv">“तीन अंक, तीन शब्द।”</p><p class="lead rv">protocols और web services का भाग छोटा दिखता है, पर हर वर्ष 3-4 अंक पक्के देता है — क्योंकि यहाँ गणना नहीं, केवल सही नाम चाहिए।</p><div class="rv">
+<div class="cols">
+  <div>
+    <table>
+      <thead><tr><th>वर्ष</th><th>प्रश्न</th><th>अंक</th></tr></thead>
+      <tbody>
+        <tr><td>2024</td><td>3</td><td>4</td></tr>
+        <tr><td>2025</td><td>2</td><td>3</td></tr>
+        <tr><td>2026</td><td>2</td><td>3</td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:14px;color:var(--ink-dim);margin-top:8px">CBSE 083 के मुख्य प्रश्नपत्रों का अध्याय-वार विश्लेषण।</p>
+  </div>
+  <div>
+    <ul class="tick">
+      <li><b>1 अंक:</b> कौन-सा protocol किस काम का, पूरा नाम, bandwidth की इकाई।</li>
+      <li><b>2 अंक:</b> URL समझाइए, XML/PPP का पूरा नाम, दो features।</li>
+      <li><b>3 अंक:</b> web services के तीन शब्द, cloud के मॉडल।</li>
+      <li><b>हर उत्तर में:</b> नाम + पूरा नाम + एक पंक्ति का काम।</li>
+    </ul>
+    <div class="insight"><b>उत्तर का ढाँचा:</b> “SMTP (Simple Mail Transfer Protocol) — ई-मेल भेजने के लिए।” तीनों हिस्से लिखने पर पूरा अंक।</div>
+  </div>
+</div></div></section><section class="scene" id="sheet"><div class="scene-head rv"><span class="scene-num">दृश्य 11</span><h2>चीट शीट और आखिरी जाँच</h2></div><p class="story rv">“नियम तय, कार्ड रवाना।”</p><p class="lead rv">पूरा अध्याय एक तालिका में — परीक्षा से एक रात पहले बस यही देख लीजिए।</p><div class="rv">
+<table>
+  <thead><tr><th>पूछा गया</th><th>उत्तर</th></tr></thead>
+  <tbody>
+    <tr><td>वेब पेज</td><td>HTTP / HTTPS</td></tr>
+    <tr><td>फाइल</td><td>FTP</td></tr>
+    <tr><td>मेल भेजना</td><td>SMTP</td></tr>
+    <tr><td>मेल पाना</td><td>POP3 / IMAP</td></tr>
+    <tr><td>आवाज़</td><td>VoIP</td></tr>
+    <tr><td>दूर से लॉगिन</td><td>Telnet</td></tr>
+    <tr><td>डेटा का आधार</td><td>TCP/IP</td></tr>
+    <tr><td>नाम → IP</td><td>DNS</td></tr>
+  </tbody>
+</table>
+<h3 style="margin:34px 0 14px;font-size:24px">पाँच छोटे प्रश्न — खुद जाँचिए</h3>
+<details><summary>1. Protocol क्या है?</summary><p>डेटा भेजने-पाने के नियमों का समूह, जिससे अलग-अलग उपकरण आपस में बात कर पाते हैं।</p></details>
+<details><summary>2. URL के चार हिस्से?</summary><p>protocol, domain name, path और फाइल का नाम — जैसे <code>https://cbse.gov.in/exam/result.html</code>।</p></details>
+<details><summary>3. SMTP और POP3 में अंतर?</summary><p>SMTP ई-मेल <b>भेजने</b> के लिए, POP3 उसे <b>प्राप्त</b> करने के लिए।</p></details>
+<details><summary>4. HTML और XML में मुख्य अंतर?</summary><p>HTML में tags तय हैं और वह पेज दिखाने के लिए है; XML में अपने tags बनाते हैं और वह डेटा ढोने के लिए है।</p></details>
+<details><summary>5. SaaS का एक उदाहरण?</summary><p>Gmail या Google Docs — तैयार सॉफ़्टवेयर, browser से चलता है, कुछ स्थापित नहीं करना पड़ता।</p></details></div></section>
+<footer><div class="wrap"><div class="foot-grid">
+  <div><b>स्रोत:</b> CBSE Computer Science (083) कक्षा 12 का पाठ्यक्रम — Unit 2 में network protocols (TCP/IP, HTTP, FTP, SMTP, POP3, PPP), web services (WWW, HTML, XML, URL, domain name, browser, server, hosting), cloud computing और IoT शामिल हैं। बोर्ड के आँकड़े CBSE के 2024, 2025 और 2026 मुख्य प्रश्नपत्रों के अध्याय-वार विश्लेषण से।</div>
+  <div><b>कैसे पढ़ें:</b> पहले कहानी, फिर URL के हिस्से और protocol वाले बटन दबाइए। अंत में चीट शीट और पाँच प्रश्न। एक ही नियम — नाम, पूरा नाम, और एक पंक्ति का काम।</div>
+</div></div></footer>
+<script>
+
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var bar = document.getElementById('bar');
+  function prog(){
+    var h = document.documentElement;
+    var p = h.scrollTop / (h.scrollHeight - h.clientHeight || 1);
+    bar.style.width = (p*100).toFixed(1) + '%';
+  }
+  document.addEventListener('scroll', prog, {passive:true}); prog();
+
+  var rv = document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window && !reduce){
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+    }, {threshold:.12, rootMargin:'0px 0px -40px 0px'});
+    rv.forEach(function(el){ io.observe(el); });
+  } else { rv.forEach(function(el){ el.classList.add('in'); }); }
+
+  var tw = document.getElementById('typed');
+  if(tw){
+    var txt = tw.getAttribute('data-text');
+    if(reduce){ tw.textContent = txt; }
+    else{ var i=0; (function s(){ if(i<=txt.length){ tw.textContent = txt.slice(0,i); i++; setTimeout(s,16);} })(); }
+  }
+
+  /* ---------- URL dissector ---------- */
+  var urlbox = document.getElementById('urlbox');
+  var uOut = document.getElementById('url-out');
+  function clearHL(){
+    if(!urlbox) return;
+    urlbox.querySelectorAll('span[data-part]').forEach(function(s){ s.className = ''; });
+  }
+  document.querySelectorAll('[data-url]').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('[data-url]').forEach(function(x){x.classList.remove('on');});
+      b.classList.add('on');
+      var part = b.getAttribute('data-url');
+      clearHL();
+      var el = urlbox.querySelector('span[data-part="' + part + '"]');
+      if(el){ el.className = b.getAttribute('data-cls') || 'hl'; }
+      uOut.textContent = b.getAttribute('data-out');
+    });
+  });
+
+  /* ---------- protocol matcher ---------- */
+  var pOut = document.getElementById('proto-out');
+  document.querySelectorAll('[data-proto]').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('[data-proto]').forEach(function(x){x.classList.remove('on');});
+      b.classList.add('on');
+      pOut.textContent = b.getAttribute('data-out');
+    });
+  });
+
+  /* ---------- cloud ---------- */
+  var cOut = document.getElementById('cloud-out');
+  document.querySelectorAll('[data-cloud]').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('[data-cloud]').forEach(function(x){x.classList.remove('on');});
+      b.classList.add('on');
+      cOut.textContent = b.getAttribute('data-out');
+    });
+  });
+
+  /* ---------- html vs xml ---------- */
+  var xOut = document.getElementById('markup-out');
+  document.querySelectorAll('[data-markup]').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('[data-markup]').forEach(function(x){x.classList.remove('on');});
+      b.classList.add('on');
+      xOut.textContent = b.getAttribute('data-out');
+    });
+  });
+})();
+
+</script>
+</body>
+</html>
