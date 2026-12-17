@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>दो ध्रुवीयता का अंत — कक्षा 12 राजनीति विज्ञान, अध्याय 1 (नोट्स)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:ital@0;1&family=Mukta:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f1e7; --bg2:#efe7d8; --surface:#fffdf7; --surface2:#fbf6ea;
+  --ink:#1b2430; --ink2:#2c3846; --muted:#5e6a76; --line:rgba(27,36,48,.13);
+  --rust:#a8451b; --rust-dim:rgba(168,69,27,.10);
+  --teal:#0e5c58; --teal-dim:rgba(14,92,88,.10);
+  --gold:#8a6a13; --gold-dim:rgba(138,106,19,.12);
+  --shadow:0 18px 40px -28px rgba(27,36,48,.45);
+  --maxw:1060px;
+  --font-head:'Instrument Serif',Georgia,serif;
+  --font-body:'IBM Plex Sans',system-ui,sans-serif;
+  --font-mono:'IBM Plex Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; color:var(--ink); font-family:var(--font-body); font-weight:400;
+  line-height:1.72; font-size:17px; letter-spacing:.005em;
+  background:
+    radial-gradient(1200px 500px at 12% -8%, rgba(168,69,27,.10), transparent 60%),
+    radial-gradient(900px 460px at 92% 4%, rgba(14,92,88,.10), transparent 62%),
+    repeating-linear-gradient(0deg, rgba(27,36,48,.022) 0 1px, transparent 1px 26px),
+    linear-gradient(180deg,var(--bg),var(--bg2) 60%,var(--bg));
+  background-attachment:fixed;
+}
+img,svg{max-width:100%}
+.wrap{max-width:var(--maxw); margin:0 auto; padding:0 24px}
+
+/* progress */
+.progress{position:fixed; inset:0 auto auto 0; height:3px; width:0%;
+  background:linear-gradient(90deg,var(--rust),var(--gold),var(--teal)); z-index:60}
+
+/* nav */
+.nav{position:sticky; top:0; z-index:50; backdrop-filter:blur(9px);
+  background:rgba(246,241,231,.82); border-bottom:1px solid var(--line)}
+.nav__in{max-width:var(--maxw); margin:0 auto; padding:10px 24px; display:flex; gap:8px;
+  align-items:center; overflow-x:auto; scrollbar-width:none}
+.nav__in::-webkit-scrollbar{display:none}
+.nav__brand{font-family:var(--font-mono); font-size:11px; letter-spacing:.18em;
+  text-transform:uppercase; color:var(--rust); white-space:nowrap; margin-right:8px}
+.nav a{font-family:var(--font-mono); font-size:11.5px; letter-spacing:.08em; text-transform:uppercase;
+  color:var(--muted); text-decoration:none; padding:6px 10px; border-radius:999px;
+  border:1px solid transparent; white-space:nowrap; transition:.25s}
+.nav a:hover{color:var(--ink); border-color:var(--line); background:var(--surface)}
+.nav a.on{color:var(--teal); border-color:rgba(14,92,88,.35); background:var(--teal-dim)}
+
+/* hero */
+.hero{padding:64px 0 40px; position:relative; overflow:hidden}
+.eyebrow{font-family:var(--font-mono); font-size:11px; letter-spacing:.24em; text-transform:uppercase;
+  color:var(--rust); display:flex; align-items:center; gap:10px}
+.eyebrow::after{content:""; height:1px; flex:1; background:linear-gradient(90deg,var(--rust),transparent)}
+.hero h1{font-family:var(--font-head); font-weight:400; font-size:clamp(44px,8vw,96px);
+  line-height:.96; letter-spacing:-.02em; margin:18px 0 0}
+.hero h1 em{font-style:italic; color:var(--rust)}
+.hero__sub{max-width:640px; font-size:clamp(16px,2.1vw,19px); color:var(--ink2); margin:18px 0 0}
+.hero__meta{display:flex; flex-wrap:wrap; gap:10px; margin-top:26px}
+.chip{font-family:var(--font-mono); font-size:11px; letter-spacing:.1em; text-transform:uppercase;
+  padding:7px 12px; border-radius:999px; border:1px solid var(--line); background:var(--surface);
+  color:var(--muted)}
+.chip b{color:var(--ink); font-weight:500}
+
+/* the split wall */
+.split{margin:44px 0 8px; height:190px; position:relative; display:flex; align-items:stretch;
+  border-radius:16px; overflow:hidden; border:1px solid var(--line); background:var(--surface);
+  box-shadow:var(--shadow)}
+.split__side{flex:1; position:relative; display:flex; align-items:center; justify-content:center;
+  font-family:var(--font-mono); font-size:11px; letter-spacing:.18em; text-transform:uppercase}
+.split__side.l{background:linear-gradient(180deg,rgba(14,92,88,.16),rgba(14,92,88,.05)); color:var(--teal);
+  animation:slideL 1.5s cubic-bezier(.2,.7,.2,1) .2s both}
+.split__side.r{background:linear-gradient(180deg,rgba(168,69,27,.16),rgba(168,69,27,.05)); color:var(--rust);
+  animation:slideR 1.5s cubic-bezier(.2,.7,.2,1) .2s both}
+.split__crack{width:3px; background:var(--ink); opacity:.55; position:relative}
+.split__crack::before,.split__crack::after{content:""; position:absolute; left:50%; transform:translateX(-50%);
+  width:9px; height:9px; border-radius:50%; background:var(--ink)}
+.split__crack::before{top:-4px} .split__crack::after{bottom:-4px}
+.split__year{position:absolute; inset:auto 0 12px 0; text-align:center; font-family:var(--font-mono);
+  font-size:10.5px; letter-spacing:.3em; color:var(--muted); text-transform:uppercase}
+@keyframes slideL{from{transform:translateX(16%); opacity:.2} to{transform:translateX(0); opacity:1}}
+@keyframes slideR{from{transform:translateX(-16%); opacity:.2} to{transform:translateX(0); opacity:1}}
+
+/* sections */
+section{padding:56px 0}
+.sec__label{font-family:var(--font-mono); font-size:11px; letter-spacing:.24em; text-transform:uppercase;
+  color:var(--muted); display:flex; align-items:center; gap:12px; margin-bottom:8px}
+.sec__label i{width:7px; height:7px; border-radius:50%; background:var(--rust); display:inline-block}
+h2.sec__title{font-family:var(--font-head); font-weight:400; font-size:clamp(28px,4.4vw,46px);
+  line-height:1.06; margin:0 0 10px; letter-spacing:-.015em}
+.sec__sub{color:var(--muted); max-width:640px; margin:0 0 30px}
+
+/* chapters */
+.chapter{position:relative; padding:34px 0 30px; border-top:1px solid var(--line)}
+.chapter:first-of-type{border-top:0}
+.chapter__num{position:absolute; right:0; top:12px; font-family:var(--font-head); font-size:clamp(64px,12vw,150px);
+  line-height:.8; color:rgba(27,36,48,.055); pointer-events:none; user-select:none}
+.chapter__kicker{font-family:var(--font-mono); font-size:11px; letter-spacing:.2em; text-transform:uppercase;
+  color:var(--rust)}
+.chapter h3{font-family:var(--font-head); font-weight:400; font-size:clamp(26px,3.6vw,38px);
+  line-height:1.1; margin:8px 0 10px; letter-spacing:-.01em; max-width:760px}
+.chapter__lede{font-size:clamp(17px,2vw,20px); color:var(--ink2); max-width:720px; margin:0 0 16px;
+  font-style:italic}
+.chapter p{max-width:720px; color:var(--ink2); margin:0 0 14px}
+.chapter p strong{color:var(--ink); font-weight:600}
+.chapter p em{color:var(--teal); font-style:italic}
+
+/* facts */
+.facts{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin:22px 0 6px;
+  max-width:760px}
+.fact{background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:12px 14px;
+  border-left:3px solid var(--gold)}
+.fact__k{font-family:var(--font-mono); font-size:10px; letter-spacing:.14em; text-transform:uppercase;
+  color:var(--muted); display:block; margin-bottom:3px}
+.fact__v{font-size:14.5px; color:var(--ink); font-weight:500; line-height:1.35}
+
+/* quote */
+.quote{margin:26px 0 0; max-width:720px; padding:18px 22px; background:var(--surface2);
+  border-left:3px solid var(--rust); border-radius:0 12px 12px 0; color:var(--ink2); font-style:italic;
+  font-size:17.5px}
+
+/* flow chain */
+.flow{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:8px}
+.flow__box{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:16px 16px 14px;
+  position:relative}
+.flow__box::after{content:""; position:absolute; right:-12px; top:50%; width:12px; height:1px; background:var(--line)}
+.flow__box:last-child::after{display:none}
+.flow__box h4{margin:0 0 8px; font-family:var(--font-mono); font-size:10.5px; letter-spacing:.16em;
+  text-transform:uppercase; color:var(--rust)}
+.flow__box ul{margin:0; padding-left:16px; color:var(--ink2); font-size:14.5px; line-height:1.6}
+.flow__box li{margin-bottom:4px}
+
+/* timeline */
+.tl{position:relative; margin-top:10px; padding-left:26px}
+.tl::before{content:""; position:absolute; left:7px; top:6px; bottom:6px; width:2px;
+  background:linear-gradient(180deg,var(--rust),var(--gold),var(--teal))}
+.tl__item{position:relative; padding:0 0 22px 12px}
+.tl__item::before{content:""; position:absolute; left:-25px; top:6px; width:11px; height:11px; border-radius:50%;
+  background:var(--surface); border:2px solid var(--rust)}
+.tl__year{font-family:var(--font-mono); font-size:12px; letter-spacing:.08em; color:var(--rust);
+  font-weight:500}
+.tl__text{color:var(--ink2); font-size:15.5px; max-width:680px}
+.tl__text b{color:var(--ink)}
+
+/* glossary */
+.gloss{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px}
+.gcard{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:16px 16px 14px;
+  transition:transform .25s ease, box-shadow .25s ease, border-color .25s}
+.gcard:hover{transform:translateY(-3px); box-shadow:var(--shadow); border-color:rgba(168,69,27,.35)}
+.gcard h4{margin:0 0 6px; font-family:var(--font-head); font-size:21px; font-weight:400; letter-spacing:-.01em}
+.gcard p{margin:0; color:var(--muted); font-size:14.5px; line-height:1.55}
+
+/* exam */
+.qa{display:grid; gap:12px; margin-top:6px}
+.q{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:0; overflow:hidden}
+.q summary{cursor:pointer; list-style:none; padding:16px 18px; display:flex; gap:12px; align-items:flex-start;
+  font-weight:500; color:var(--ink); font-size:16px}
+.q summary::-webkit-details-marker{display:none}
+.q summary .mk{font-family:var(--font-mono); font-size:10.5px; letter-spacing:.1em; color:var(--rust);
+  border:1px solid rgba(168,69,27,.3); border-radius:999px; padding:2px 8px; white-space:nowrap; margin-top:2px}
+.q[open] summary{border-bottom:1px solid var(--line); background:var(--surface2)}
+.q__a{padding:14px 18px 18px; color:var(--ink2); font-size:15.5px}
+.q__a ol,.q__a ul{margin:0; padding-left:20px}
+.q__a li{margin-bottom:6px}
+.q__a b{color:var(--ink)}
+
+/* mnemonic */
+.mnem{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px}
+.mnem__card{background:linear-gradient(180deg,var(--surface),var(--surface2)); border:1px solid var(--line);
+  border-radius:14px; padding:16px}
+.mnem__word{font-family:var(--font-head); font-size:34px; letter-spacing:.08em; color:var(--teal); line-height:1}
+.mnem__use{font-family:var(--font-mono); font-size:10px; letter-spacing:.14em; text-transform:uppercase;
+  color:var(--muted); margin:6px 0 10px}
+.mnem__list{margin:0; padding-left:0; list-style:none; font-size:14px; color:var(--ink2)}
+.mnem__list li{padding-left:20px; position:relative; margin-bottom:4px}
+.mnem__list li::before{content:attr(data-l); position:absolute; left:0; top:0; font-family:var(--font-mono);
+  font-weight:500; color:var(--rust); font-size:12px}
+
+/* notes strip */
+.strip{background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:20px 22px;
+  margin-top:6px}
+.strip ol{margin:0; padding-left:20px; color:var(--ink2); font-size:15.5px}
+.strip li{margin-bottom:8px}
+.strip b{color:var(--ink)}
+
+footer{border-top:1px solid var(--line); padding:34px 0 60px; margin-top:30px; color:var(--muted);
+  font-size:13px}
+footer .row{display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap;
+  font-family:var(--font-mono); font-size:11px; letter-spacing:.12em; text-transform:uppercase}
+
+/* reveal */
+.reveal{opacity:0; transform:translateY(20px); transition:opacity .7s cubic-bezier(.2,.7,.2,1),
+  transform .7s cubic-bezier(.2,.7,.2,1); transition-delay:var(--d,0s)}
+.reveal.in{opacity:1; transform:none}
+
+@media (max-width:760px){
+  .flow{grid-template-columns:1fr}
+  .flow__box::after{display:none}
+  .chapter__num{font-size:80px; top:4px; opacity:.7}
+  body{font-size:16px}
+  section{padding:42px 0}
+  .split{height:140px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important; transition:none!important}
+  .reveal{opacity:1; transform:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<div class="progress" id="bar"></div>
+<nav class="nav"><div class="nav__in">
+  <span class="nav__brand">राजनीति · अध्याय 1</span>
+  <a href="#story">कहानी</a><a href="#map">माइंड मैप</a><a href="#timeline">समय-रेखा</a><a href="#glossary">शब्दावली</a><a href="#exam">परीक्षा कोना</a>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div class="eyebrow">कक्षा 12 · समकालीन विश्व राजनीति · अध्याय 1</div>
+  <h1>दो ध्रुवीयता<br><em>का अंत</em></h1>
+  <p class="hero__sub">दो खेमों में बँटी दुनिया कैसे एक महाशक्ति वाली दुनिया बनी — छह दृश्यों की कहानी के रूप में, साथ में वे सारे तथ्य जो बोर्ड में पूछे जाते हैं।</p>
+  <div class="hero__meta"><span class="chip"><b>अंक</b> प्रति पेपर 6–8</span><span class="chip"><b>समय</b> 25 मिनट</span><span class="chip"><b>स्तर</b> बोर्ड + एनसीईआरटी</span></div>
+  <div class="split">
+    <div class="split__side l">पश्चिमी गठबंधन · अमेरिका</div>
+    <div class="split__crack"></div>
+    <div class="split__side r">पूर्वी गठबंधन · सोवियत संघ</div>
+    <div class="split__year">1945 — 1991</div>
+  </div>
+</div></header>
+
+<section id="story"><div class="wrap">
+  <div class="sec__label"><i></i>कहानी</div>
+  <h2 class="sec__title">एक खो चुकी दुनिया के छह दृश्य</h2>
+  <p class="sec__sub">इसे कहानी की तरह पढ़िए: हर दृश्य एक नई परत जोड़ता है। परीक्षा के उत्तर इन्हीं दृश्यों में छिपे हैं — आखिरी भाग उन्हें अलग से निकालकर देता है।</p>
+  <article class="chapter reveal"><div class="chapter__num">01</div><div class="chapter__kicker">दृश्य 1 · 1945</div><h3>एक ग्रह, दो खेमे</h3><p class="chapter__lede">दूसरा विश्वयुद्ध खत्म हुआ — और लगभग उसी क्षण एक नई प्रतिस्पर्धा शुरू हो गई। यह रॉकेट, जासूसी, सहायता और डर से लड़ी गई, पर दोनों बड़ी शक्तियों के बीच सीधी गोलीबारी कभी नहीं हुई।</p><p>1945 में <strong>संयुक्त राज्य अमेरिका</strong> और <strong>सोवियत संघ</strong> दो महाशक्तियों के रूप में उभरे। दोनों के चारों ओर एक-एक खेमा बन गया: अमेरिका के नेतृत्व में <strong>पश्चिमी गठबंधन</strong> और सोवियत संघ के नेतृत्व में <strong>पूर्वी गठबंधन</strong>। दुनिया <strong>दो ध्रुवीय</strong> हो गई — सत्ता के दो ध्रुव, और लगभग हर देश किसी एक से जुड़ गया।</p><p>इस प्रतिस्पर्धा को <strong>शीतयुद्ध</strong> कहा गया, क्योंकि दोनों पक्ष आमने-सामने कभी नहीं लड़े। उन्होंने सैन्य गठबंधनों (नाटो, 1949; वारसा संधि, 1955), परमाणु हथियारों की होड़, अंतरिक्ष की होड़, प्रचार और कोरिया, वियतनाम, क्यूबा तथा अफ़ग़ानिस्तान जैसे परोक्ष युद्धों से एक-दूसरे को घेरा।</p><p>1961 में <strong>बर्लिन की दीवार</strong> बनी, जिसने एक ही शहर को दो हिस्सों में काट दिया। अट्ठाईस वर्ष तक वह बँटी दुनिया का सबसे दिखाई देने वाला प्रतीक रही — और नवंबर 1989 में भीड़ ने उसे गिरा दिया।</p><div class="facts"><div class="fact"><span class="fact__k">महाशक्तियाँ</span><span class="fact__v">अमेरिका · सोवियत संघ</span></div><div class="fact"><span class="fact__k">पश्चिमी खेमा</span><span class="fact__v">नाटो, 1949</span></div><div class="fact"><span class="fact__k">पूर्वी खेमा</span><span class="fact__v">वारसा संधि, 1955</span></div><div class="fact"><span class="fact__k">प्रतीक</span><span class="fact__v">बर्लिन की दीवार, 1961–89</span></div></div><div class="quote">शीतयुद्ध डर का युद्ध था: हर पक्ष दूसरे से डरकर हथियार जुटाता रहा।</div></article><article class="chapter reveal"><div class="chapter__num">02</div><div class="chapter__kicker">दृश्य 2 · 1917–1985</div><h3>सोवियत व्यवस्था असल में क्या थी?</h3><p class="chapter__lede">जो गिरा है, उसे जाने बिना गिरने का कारण समझ में नहीं आता। इसलिए दूसरे ध्रुव के भीतर चलिए।</p><p>सोवियत संघ रूस की <strong>1917 की समाजवादी क्रांति</strong> से जन्मा। 1950 के दशक तक यह <strong>पंद्रह गणराज्यों</strong> का संघ था, जिसके केंद्र में रूस था, और क्षेत्रफल में यह दुनिया का सबसे बड़ा देश था।</p><p>इसकी अर्थव्यवस्था ऊपर से नियोजित थी। <strong>उद्योग और भूमि राज्य के स्वामित्व</strong> में थे, राज्य तय करता था कि क्या और कितना उत्पादन होगा, और कीमतें भी वही तय करता था। निजी संपत्ति लगभग समाप्त कर दी गई और कृषि को सामूहिक फार्मों में बाँट दिया गया।</p><p>राजनीति <strong>एक ही दल</strong> चलाता था। सोवियत संघ की कम्युनिस्ट पार्टी एकमात्र अनुमत दल थी और वह सरकार, मीडिया, अदालतों तथा सार्वजनिक जीवन को नियंत्रित करती थी। आलोचना की अनुमति नहीं थी और गुप्त पुलिस निगरानी रखती थी।</p><p>व्यवस्था की उपलब्धियाँ भी वास्तविक थीं: इसने एक पिछड़े साम्राज्य को औद्योगिक शक्ति बनाया, मुफ्त शिक्षा और स्वास्थ्य सेवा दी, और परमाणु हथियार, पहला उपग्रह (<em>स्पुतनिक</em>, 1957) तथा अंतरिक्ष में पहला मानव (<em>यूरी गागरिन</em>, 1961) दिया। पर कमज़ोरियाँ भी गहरी थीं: वास्तविक लोकतंत्र नहीं, कड़ी सेंसरशिप, विशाल नौकरशाही, और ऐसी अर्थव्यवस्था जो उपभोक्ता वस्तुएँ पर्याप्त नहीं बना सकती थी।</p><div class="facts"><div class="fact"><span class="fact__k">संघ की स्थापना</span><span class="fact__v">सोवियत संघ, 1922</span></div><div class="fact"><span class="fact__k">गणराज्य</span><span class="fact__v">15</span></div><div class="fact"><span class="fact__k">अर्थव्यवस्था</span><span class="fact__v">राज्य-नियोजित</span></div><div class="fact"><span class="fact__k">राजनीति</span><span class="fact__v">एकदलीय शासन</span></div><div class="fact"><span class="fact__k">अंतरिक्ष</span><span class="fact__v">स्पुतनिक 1957 · गागरिन 1961</span></div></div><div class="quote">वह उपग्रह कक्षा में भेज सकता था, पर अपनी दुकानें भरी नहीं रख सकता था।</div></article><article class="chapter reveal"><div class="chapter__num">03</div><div class="chapter__kicker">दृश्य 3 · 1970–1980 का दशक</div><h3>एक महाशक्ति डगमगाने क्यों लगी?</h3><p class="chapter__lede">बड़ी शक्तियाँ एक दिन में नहीं गिरतीं। वे तब गिरती हैं जब खर्च, वादे और धैर्य — तीनों एक साथ खत्म हो जाते हैं।</p><p><strong>आर्थिक ठहराव।</strong> नियोजित अर्थव्यवस्था भारी उद्योग और सेना को प्राथमिकता देती रही, जबकि कृषि और उपभोक्ता वस्तुओं की उपेक्षा हुई। वृद्धि धीमी पड़ गई, तकनीक पश्चिम से पीछे रह गई, और दुकानों के बाहर लंबी कतारें आम जीवन बन गईं।</p><p><strong>प्रतिस्पर्धा की कीमत।</strong> परमाणु हथियारों और अंतरिक्ष में अमेरिका के मुकाबले में — जिसमें रीगन की 'स्टार वॉर्स' योजना भी शामिल थी — संसाधन खिंचते गए। फिर आया <strong>अफ़ग़ानिस्तान</strong>: 1979 में सोवियत सैनिक वहाँ पहुँचे और युद्ध दस वर्ष का ऐसा बोझ बन गया जिसमें जीत कहीं नहीं थी।</p><p><strong>गोर्बाचोव के सुधार।</strong> 1985 में मिखाइल गोर्बाचोव महासचिव बने। उन्होंने <em>ग्लासनोस्त</em> (खुलापन — सेंसरशिप में ढील) और <em>पेरेस्त्रोइका</em> (पुनर्गठन — आर्थिक सुधार) शुरू किए, लोकतंत्रीकरण की ओर कदम बढ़ाया और अफ़ग़ानिस्तान से सेना वापस बुलाई।</p><p><strong>ढक्कन खुल गया।</strong> जब लोग बोल सके, तो उन्होंने कठिन प्रश्न पूछे। गणराज्यों में राष्ट्रवादी आंदोलन उठे, विशेषकर बाल्टिक राज्यों में, और 1989 में पूर्वी यूरोप की कम्युनिस्ट सरकारें एक के बाद एक गिर गईं — पोलैंड, हंगरी, पूर्वी जर्मनी, चेकोस्लोवाकिया, रोमानिया।</p><div class="facts"><div class="fact"><span class="fact__k">1979</span><span class="fact__v">अफ़ग़ानिस्तान पर आक्रमण</span></div><div class="fact"><span class="fact__k">1985</span><span class="fact__v">गोर्बाचोव सत्ता में</span></div><div class="fact"><span class="fact__k">ग्लासनोस्त</span><span class="fact__v">खुलापन</span></div><div class="fact"><span class="fact__k">पेरेस्त्रोइका</span><span class="fact__v">पुनर्गठन</span></div><div class="fact"><span class="fact__k">1989</span><span class="fact__v">दीवार गिरी</span></div></div><div class="quote">सुधार ने व्यवस्था को बचाया नहीं। उसने लोगों को दिखा दिया कि उनसे कितना कुछ छीना गया था।</div></article><article class="chapter reveal"><div class="chapter__num">04</div><div class="chapter__kicker">दृश्य 4 · 1991</div><h3>संघ कैसे टूटा</h3><p class="chapter__lede">अंत में दो वर्ष से भी कम लगे — और शुरुआत उन लोगों ने की जिन्होंने अपना भविष्य खुद तय करने का अधिकार माँगा।</p><p>1990–91 में <strong>बाल्टिक गणराज्यों</strong> — एस्टोनिया, लातविया और लिथुआनिया — ने स्वतंत्रता की माँग का नेतृत्व किया, और दूसरे गणराज्यों ने अपने संसाधनों तथा कानूनों पर संप्रभुता का दावा उठाया।</p><p><strong>अगस्त 1991</strong> में कट्टरपंथी कम्युनिस्टों ने बदलाव रोकने के लिए तख्तापलट का प्रयास किया। उन्होंने गोर्बाचोव को घर में नज़रबंद कर दिया, पर रूस के निर्वाचित नेता <strong>बोरिस येल्तसिन</strong> ने मॉस्को में प्रतिरोध का नेतृत्व किया और तख्तापलट कुछ ही दिनों में विफल हो गया। इसके बाद कम्युनिस्ट पार्टी पर प्रतिबंध लगा।</p><p><strong>दिसम्बर 1991</strong> में रूस, यूक्रेन और बेलारूस के नेताओं ने मिलकर घोषित किया कि सोवियत संघ भंग किया जाता है, और उन्होंने <strong>स्वतंत्र राज्यों का राष्ट्रमंडल (सीआईएस)</strong> बनाया। 25 दिसम्बर 1991 को गोर्बाचोव ने इस्तीफा दिया और सोवियत संघ अस्तित्व में नहीं रहा।</p><p><strong>रूस उत्तराधिकारी राज्य बना।</strong> उसने सोवियत संघ की संयुक्त राष्ट्र सुरक्षा परिषद की सीट और परमाणु हथियारों का भंडार संभाला — इसीलिए रूस को, किसी अन्य गणराज्य की जगह, सोवियत संघ का कानूनी उत्तराधिकारी माना जाता है।</p><div class="facts"><div class="fact"><span class="fact__k">अगस्त 1991</span><span class="fact__v">तख्तापलट विफल</span></div><div class="fact"><span class="fact__k">दिसम्बर 1991</span><span class="fact__v">सीआईएस का गठन</span></div><div class="fact"><span class="fact__k">25 दिसम्बर 1991</span><span class="fact__v">गोर्बाचोव का इस्तीफा</span></div><div class="fact"><span class="fact__k">नए राज्य</span><span class="fact__v">15</span></div></div><div class="quote">साम्राज्य किसी आक्रमणकारी से नहीं गिरा। वह अपनी ही अंतर्विरोधों से गिरा — और अपने ही नागरिकों से।</div></article><article class="chapter reveal"><div class="chapter__num">05</div><div class="chapter__kicker">दृश्य 5 · 1992 के बाद</div><h3>शॉक थेरेपी और उसकी कीमत</h3><p class="chapter__lede">स्वतंत्रता के साथ एक बिल भी आया, और वह बिल तुरंत चुकाना पड़ा।</p><p>नए राज्यों को राज्य-संचालित अर्थव्यवस्था से बाज़ार अर्थव्यवस्था की ओर लगभग रातों-रात जाना पड़ा। <strong>आईएमएफ और विश्व बैंक</strong> द्वारा थोपे गए इस प्रतिमान को <strong>शॉक थेरेपी</strong> कहा गया: कीमतों को खोल देना, सरकारी उद्योगों का निजीकरण, सब्सिडी में कटौती और अर्थव्यवस्था को खोल देना — सब एक साथ, बिना धीमे संक्रमण के।</p><p>नतीजे कठोर थे। कीमतें आसमान छू गईं, बचत का मूल्य खत्म हो गया, कारखाने बंद हुए, बेरोज़गारी बढ़ी और कल्याणकारी व्यवस्थाएँ ढह गईं। रूस में सरकारी संपत्ति बहुत कम कीमत पर बेचे जाने को बाद में <em>इतिहास की सबसे बड़ी गैराज सेल</em> कहा गया, और कुछ ही व्यापारियों — <strong>ओलिगार्क</strong> — के हाथ में अपार संपत्ति आ गई।</p><p>दुनिया <strong>एकध्रुवीय</strong> हो गई: अमेरिका ही एकमात्र महाशक्ति बचा। नाटो पूर्व की ओर बढ़ता गया, रूस का प्रभाव सिकुड़ा, और कई नए राज्यों को सशस्त्र संघर्षों का सामना करना पड़ा — चेचन्या, ताजिकिस्तान का गृहयुद्ध, नागोर्नो-काराबाख, ट्रांसनिस्ट्रिया।</p><p>पर यह कहानी केवल पतन की नहीं है। 2000 के बाद रूस ने तेल और गैस की आय से खुद को संभाला, चीन के उदय ने शक्ति-संतुलन बदलना शुरू किया, और 'नई विश्व व्यवस्था' उतनी व्यवस्थित निकली जितना वादा किया गया था, उससे कहीं कम।</p><div class="facts"><div class="fact"><span class="fact__k">प्रतिमान</span><span class="fact__v">उदारीकरण · निजीकरण · विनियमन-मुक्ति</span></div><div class="fact"><span class="fact__k">किसने थोपा</span><span class="fact__v">आईएमएफ · विश्व बैंक</span></div><div class="fact"><span class="fact__k">विश्व व्यवस्था</span><span class="fact__v">एकध्रुवीय (अमेरिका)</span></div><div class="fact"><span class="fact__k">2000 के बाद रूस</span><span class="fact__v">तेल-आधारित सुधार</span></div></div><div class="quote">पूँजीवाद धीमे सुधार के रूप में नहीं, झटके के रूप में आया — और सबसे पहले कीमत गरीबों ने चुकाई।</div></article><article class="chapter reveal"><div class="chapter__num">06</div><div class="chapter__kicker">दृश्य 6 · 1991 से आज तक</div><h3>नई दुनिया में भारत का पुराना मित्र</h3><p class="chapter__lede">भारत के लिए सोवियत संघ का टूटना कोई दूर की खबर नहीं थी। वह पहले एक क्षति थी, और फिर एक अवसर।</p><p>भारत और सोवियत संघ 1950 के दशक से निकट थे, और <strong>1971 की शांति, मैत्री और सहयोग संधि</strong> बांग्लादेश युद्ध में भारत के साथ खड़ी रही। सोवियत संघ भारत का सबसे बड़ा हथियार आपूर्तिकर्ता और संयुक्त राष्ट्र में भरोसेमंद आवाज़ था।</p><p>संघ टूटने पर भारत को नए रूस के साथ संबंध फिर से खड़े करने पड़े — और उसने ऐसा किया। दोनों देशों ने <strong>1993 में मैत्री संधि</strong> और <strong>2001 में सामरिक साझेदारी की घोषणा</strong> पर हस्ताक्षर किए।</p><p>आज यह साझेदारी रक्षा (सुखोई-30एमकेआई विमान, टी-90 टैंक, एस-400 प्रणाली), परमाणु ऊर्जा (कुडनकुलम), तेल-गैस, अंतरिक्ष और आतंकवाद-रोधी सहयोग तक फैली है। दोनों ब्रिक्स, शंघाई सहयोग संगठन और संयुक्त राष्ट्र में साथ काम करते हैं, और रूस सुरक्षा परिषद में भारत की स्थायी सीट के दावे का समर्थन करता है।</p><p>भारत के लिए सामरिक सीख स्पष्ट थी: किसी देश को केवल एक मित्र पर निर्भर नहीं रहना चाहिए। भारत ने अपनी विदेश नीति विविध बनाई — अमेरिका, यूरोपीय संघ, जापान और खाड़ी देशों के साथ संबंध सुधारे, और रूस को भी करीब रखा। इस दृष्टिकोण को अक्सर <strong>बहु-संरेखण</strong> कहा जाता है।</p><div class="facts"><div class="fact"><span class="fact__k">1971</span><span class="fact__v">भारत-सोवियत संधि</span></div><div class="fact"><span class="fact__k">1993</span><span class="fact__v">मैत्री संधि</span></div><div class="fact"><span class="fact__k">2001</span><span class="fact__v">सामरिक साझेदारी</span></div><div class="fact"><span class="fact__k">रक्षा</span><span class="fact__v">एस-400 · सुखोई-30 · टी-90</span></div></div><div class="quote">भारत ने एक संरक्षक खोया और एक साझेदार पाया — और एक से अधिक पैरों पर खड़ा होना सीख लिया।</div></article>
+</div></section>
+
+<section id="map"><div class="wrap">
+  <div class="sec__label"><i></i>एक पृष्ठ का तर्क</div>
+  <h2 class="sec__title">कारण → पतन → परिणाम</h2>
+  <p class="sec__sub">अगर यह एक श्रृंखला याद रहे, तो परीक्षा में लगभग हर उत्तर आप खुद बना सकेंगे।</p>
+  <div class="flow reveal"><div class="flow__box"><h4>क्यों कमज़ोर पड़ा</h4><ul><li>आर्थिक ठहराव और कमी</li><li>हथियार तथा अंतरिक्ष होड़ का खर्च</li><li>अफ़ग़ानिस्तान युद्ध, 1979</li><li>कठोर एकदलीय शासन और सेंसरशिप</li></ul></div><div class="flow__box"><h4>क्या टूटा</h4><ul><li>ग्लासनोस्त और पेरेस्त्रोइका, 1985</li><li>गणराज्यों में राष्ट्रवादी आंदोलन</li><li>1989 में कम्युनिस्ट सरकारों का पतन</li><li>अगस्त 1991 का विफल तख्तापलट</li></ul></div><div class="flow__box"><h4>आगे क्या हुआ</h4><ul><li>15 नए राज्य; सीआईएस का गठन</li><li>रूस उत्तराधिकारी राज्य</li><li>शॉक थेरेपी और उसकी सामाजिक कीमत</li><li>अमेरिका के नेतृत्व में एकध्रुवीय विश्व</li></ul></div></div>
+</div></section>
+
+<section id="timeline"><div class="wrap">
+  <div class="sec__label"><i></i>समय-रेखा</div>
+  <h2 class="sec__title">वे तारीखें जो अंक दिलाती हैं</h2>
+  <p class="sec__sub">बोर्ड में तारीखें बहुत पूछी जाती हैं। इन चौदह को याद कर लिया तो आसान अंक कभी नहीं जाएँगे।</p>
+  <div class="tl"><div class="tl__item reveal"><div class="tl__year">1917</div><div class="tl__text">रूस में समाजवादी क्रांति — सोवियत राज्य की शुरुआत।</div></div><div class="tl__item reveal"><div class="tl__year">1922</div><div class="tl__text">सोवियत समाजवादी गणराज्यों का संघ (यूएसएसआर) औपचारिक रूप से बना।</div></div><div class="tl__item reveal"><div class="tl__year">1945</div><div class="tl__text">दूसरा विश्वयुद्ध समाप्त; अमेरिका और सोवियत संघ महाशक्तियों के रूप में उभरे।</div></div><div class="tl__item reveal"><div class="tl__year">1949</div><div class="tl__text">नाटो का गठन — पश्चिमी गठबंधन।</div></div><div class="tl__item reveal"><div class="tl__year">1955</div><div class="tl__text">वारसा संधि पर हस्ताक्षर — पूर्वी गठबंधन।</div></div><div class="tl__item reveal"><div class="tl__year">1961</div><div class="tl__text">बर्लिन की दीवार बनी; दुनिया का बँटवारा ठोस रूप ले चुका था।</div></div><div class="tl__item reveal"><div class="tl__year">1979</div><div class="tl__text">सोवियत संघ ने अफ़ग़ानिस्तान में सैनिक भेजे।</div></div><div class="tl__item reveal"><div class="tl__year">1985</div><div class="tl__text">मिखाइल गोर्बाचोव महासचिव बने और सुधार शुरू किए।</div></div><div class="tl__item reveal"><div class="tl__year">1989</div><div class="tl__text">पूर्वी यूरोप में कम्युनिस्ट सरकारें गिरीं; नवंबर में बर्लिन की दीवार खुली।</div></div><div class="tl__item reveal"><div class="tl__year">अगस्त 1991</div><div class="tl__text">कट्टरपंथियों का तख्तापलट विफल; येल्तसिन का प्रतिरोध; कम्युनिस्ट पार्टी पर प्रतिबंध।</div></div><div class="tl__item reveal"><div class="tl__year">दिसम्बर 1991</div><div class="tl__text">रूस, यूक्रेन और बेलारूस ने सोवियत संघ भंग करने की घोषणा की और सीआईएस बनाया।</div></div><div class="tl__item reveal"><div class="tl__year">25 दिसम्बर 1991</div><div class="tl__text">गोर्बाचोव का इस्तीफा — सोवियत संघ अस्तित्व में नहीं रहा।</div></div><div class="tl__item reveal"><div class="tl__year">1992 से</div><div class="tl__text">पूर्व सोवियत खेमे में शॉक थेरेपी शुरू।</div></div><div class="tl__item reveal"><div class="tl__year">2001</div><div class="tl__text">भारत और रूस के बीच सामरिक साझेदारी की घोषणा।</div></div></div>
+</div></section>
+
+<section id="glossary"><div class="wrap">
+  <div class="sec__label"><i></i>शब्दावली</div>
+  <h2 class="sec__title">वे शब्द जो परीक्षक ढूँढता है</h2>
+  <p class="sec__sub">उत्तर में इन शब्दों का सही प्रयोग करें, तो आपकी भाषा अंक-योजना से मिलने लगेगी।</p>
+  <div class="gloss"><div class="gcard reveal"><h4>दो ध्रुवीयता</h4><p>वह विश्व व्यवस्था जिसमें दो महाशक्तियाँ अपने-अपने खेमों के साथ अंतर्राष्ट्रीय राजनीति पर हावी हों।</p></div><div class="gcard reveal"><h4>शीतयुद्ध</h4><p>अमेरिका और सोवियत संघ की प्रतिस्पर्धा, जो गठबंधन, हथियारों की होड़, प्रचार और परोक्ष युद्धों से लड़ी गई, सीधे युद्ध से नहीं।</p></div><div class="gcard reveal"><h4>पूर्वी गठबंधन</h4><p>सोवियत नेतृत्व वाला समाजवादी राज्यों का खेमा, जो 1955 की वारसा संधि से औपचारिक बना।</p></div><div class="gcard reveal"><h4>पश्चिमी गठबंधन</h4><p>अमेरिकी नेतृत्व वाला पूँजीवादी राज्यों का खेमा, जो 1949 से नाटो के माध्यम से संगठित था।</p></div><div class="gcard reveal"><h4>ग्लासनोस्त</h4><p>खुलापन: गोर्बाचोव की वह नीति जिसने सेंसरशिप ढीली की और आलोचना की अनुमति दी।</p></div><div class="gcard reveal"><h4>पेरेस्त्रोइका</h4><p>पुनर्गठन: गोर्बाचोव की आर्थिक और राजनीतिक सुधार की नीति।</p></div><div class="gcard reveal"><h4>शॉक थेरेपी</h4><p>राज्य-अर्थव्यवस्था से बाज़ार अर्थव्यवस्था में अचानक बदलाव: उदारीकरण, निजीकरण, विनियमन-मुक्ति।</p></div><div class="gcard reveal"><h4>सीआईएस</h4><p>स्वतंत्र राज्यों का राष्ट्रमंडल — दिसम्बर 1991 में पूर्व सोवियत गणराज्यों द्वारा गठित।</p></div><div class="gcard reveal"><h4>उत्तराधिकारी राज्य</h4><p>वह राज्य जो भंग हुए राज्य की कानूनी पहचान, संधियाँ, संयुक्त राष्ट्र की सीट और परमाणु हथियार संभालता है — यहाँ रूस।</p></div><div class="gcard reveal"><h4>एकध्रुवीयता</h4><p>एक ही प्रभावी महाशक्ति वाली विश्व व्यवस्था — 1991 के बाद अमेरिका।</p></div><div class="gcard reveal"><h4>ओलिगार्क</h4><p>वे थोड़े से व्यापारी जिन्होंने निजीकरण के दौरान सरकारी संपत्ति बहुत सस्ते में हासिल की।</p></div><div class="gcard reveal"><h4>बहु-संरेखण</h4><p>एक खेमे में शामिल होने की जगह कई बड़ी शक्तियों के साथ एक साथ अच्छे संबंध बनाए रखने की रणनीति।</p></div></div>
+</div></section>
+
+<section id="exam"><div class="wrap">
+  <div class="sec__label"><i></i>परीक्षा कोना</div>
+  <h2 class="sec__title">चार उत्तर, पूरा अध्याय</h2>
+  <p class="sec__sub">प्रश्न पर दबाइए और आदर्श उत्तर खुल जाएगा। ये चार उत्तर अध्याय 1 के लगभग हर प्रश्न को कवर करते हैं।</p>
+  <div class="qa"><details class="q reveal"><summary><span class="mk">6 अंक</span><span>सोवियत संघ का विघटन क्यों हुआ? कोई छह कारण स्पष्ट कीजिए।</span></summary><div class="q__a"><ol><li><b>आर्थिक ठहराव:</b> नियोजित अर्थव्यवस्था भारी उद्योग और रक्षा को प्राथमिकता देती रही, उपभोक्ता वस्तुएँ और कृषि उपेक्षित रहीं, और तकनीक में पश्चिम से पीछे रह गई।</li><li><b>हथियार और अंतरिक्ष होड़ का बोझ:</b> परमाणु हथियारों तथा अंतरिक्ष में अमेरिका के मुकाबले ने संसाधन खत्म किए और अर्थव्यवस्था को विकृत किया।</li><li><b>अफ़ग़ानिस्तान युद्ध:</b> 1979 का आक्रमण दस वर्ष का दलदल बन गया, जिसमें धन, सैनिक और अंतर्राष्ट्रीय साख तीनों गए।</li><li><b>राजनीतिक कठोरता:</b> एकदलीय शासन, सेंसरशिप और भारी नौकरशाही के कारण गलतियाँ सुधारने का कोई कानूनी रास्ता नहीं था।</li><li><b>राष्ट्रवादी आंदोलन:</b> पंद्रह गणराज्यों, विशेषकर एस्टोनिया, लातविया और लिथुआनिया, ने स्वतंत्रता या संप्रभुता की माँग उठाई।</li><li><b>गोर्बाचोव के सुधार:</b> ग्लासनोस्त और पेरेस्त्रोइका ने नियंत्रण व्यवस्था की ग्रहणशीलता से तेज़ ढीला किया, और अगस्त 1991 का विफल तख्तापलट अंतिम झटका बना।</li></ol></div></details><details class="q reveal"><summary><span class="mk">4/6 अंक</span><span>शॉक थेरेपी क्या है? उसके परिणाम क्या हुए?</span></summary><div class="q__a"><p><b>अर्थ:</b> राज्य-नियंत्रित अर्थव्यवस्था से बाज़ार अर्थव्यवस्था में अचानक परिवर्तन, जिसे आईएमएफ और विश्व बैंक ने थोपा — कीमतें खोलना, सरकारी उद्योगों का निजीकरण, सब्सिडी में कटौती और व्यापार खोलना, सब एक साथ।</p><p><b>परिणाम:</b></p><ul><li>कीमतें तेज़ी से बढ़ीं, बचत का मूल्य खत्म हुआ और मुद्रास्फीति ने आय को खा लिया।</li><li>कारखाने बंद हुए, बेरोज़गारी बढ़ी और गरीबी फैली।</li><li>कल्याणकारी व्यवस्थाएँ ढह गईं, इसलिए बुज़ुर्गों और गरीबों का सहारा छिन गया।</li><li>सरकारी संपत्ति सस्ते में बिकी, जिससे ओलिगार्कों का वर्ग बना ('इतिहास की सबसे बड़ी गैराज सेल')।</li><li>असमानता गहरी हुई और शुरुआती वर्षों में लोकतंत्र पर भरोसा कमज़ोर पड़ा।</li></ul></div></details><details class="q reveal"><summary><span class="mk">4 अंक</span><span>सोवियत संघ के विघटन का भारत पर क्या प्रभाव पड़ा?</span></summary><div class="q__a"><ul><li><b>सामरिक क्षति:</b> भारत ने अपना सबसे भरोसेमंद साझेदार खो दिया — 1971 की संधि का मित्र और सबसे बड़ा हथियार आपूर्तिकर्ता।</li><li><b>नए सिरे से संबंध:</b> भारत ने 1993 में रूस के साथ मैत्री संधि और 2001 में सामरिक साझेदारी की।</li><li><b>रक्षा में निरंतरता:</b> रूस हथियार और तकनीक का मुख्य स्रोत बना रहा — सुखोई-30एमकेआई, टी-90, एस-400 प्रणाली।</li><li><b>नए क्षेत्र:</b> परमाणु ऊर्जा (कुडनकुलम), तेल-गैस, अंतरिक्ष और आतंकवाद-रोधी सहयोग।</li><li><b>सीख:</b> भारत ने विदेश नीति विविध बनाई — अमेरिका, यूरोपीय संघ और जापान के साथ बहु-संरेखण, और रूस के साथ निकटता।</li></ul></div></details><details class="q reveal"><summary><span class="mk">2/4 अंक</span><span>दो ध्रुवीयता का अर्थ क्या है, और दुनिया एकध्रुवीय कैसे बनी?</span></summary><div class="q__a"><p><b>दो ध्रुवीयता</b> का अर्थ है वह विश्व व्यवस्था जिसमें दो महाशक्तियाँ और उनके खेमे हावी हों — अमेरिका नाटो के साथ और सोवियत संघ वारसा संधि के साथ — जैसा 1945 से 1991 तक था।</p><p>1991 में सोवियत संघ के विघटन से एक ध्रुव ही समाप्त हो गया। अमेरिका अकेली महाशक्ति बची — सबसे बड़ी अर्थव्यवस्था, सबसे मज़बूत सेना और सबसे व्यापक गठबंधन प्रणाली के साथ। इसे <b>एकध्रुवीय</b> विश्व कहा जाता है। पर व्यवहार में यह कभी पूर्ण नहीं रहा: रूस ने अपना परमाणु भंडार और वीटो बनाए रखा, चीन तेज़ी से बढ़ा, और भारत तथा यूरोपीय संघ जैसी क्षेत्रीय शक्तियों का प्रभाव बढ़ा — इसीलिए अब कई विद्वान <b>बहुध्रुवीय</b> विश्व की बात करते हैं।</p></div></details></div>
+  <h2 class="sec__title" style="font-size:clamp(22px,3vw,30px); margin:38px 0 12px">याद रखने के आसान तरीके</h2>
+  <div class="mnem"><div class="mnem__card reveal"><div class="mnem__word">SPEAR</div><div class="mnem__use">विघटन के छह कारण</div><ul class="mnem__list"><li data-l="S">Stagnant economy — आर्थिक ठहराव</li><li data-l="P">Political rigidity — एकदलीय कठोरता</li><li data-l="E">Expensive arms race — महँगी होड़</li><li data-l="A">Afghanistan war — अफ़ग़ानिस्तान</li><li data-l="R">Republics + Reforms — गणराज्य और सुधार</li></ul></div><div class="mnem__card reveal"><div class="mnem__word">STAR</div><div class="mnem__use">सोवियत व्यवस्था की विशेषताएँ</div><ul class="mnem__list"><li data-l="S">State ownership — राज्य का स्वामित्व</li><li data-l="T">Total planning — पूर्ण नियोजन</li><li data-l="A">Authoritarian one party — एकदलीय शासन</li><li data-l="R">Republics under Moscow — मॉस्को का नियंत्रण</li></ul></div><div class="mnem__card reveal"><div class="mnem__word">PIP</div><div class="mnem__use">शॉक थेरेपी की कीमत</div><ul class="mnem__list"><li data-l="P">Prices up — कीमतें बढ़ीं</li><li data-l="I">Inequality — असमानता</li><li data-l="P">Privatisation sold cheap — सस्ता निजीकरण</li></ul></div></div>
+  <div class="strip reveal"><ol><li><b>एक-अंक तथ्य:</b> सोवियत संघ 1922 में बना · 15 गणराज्य · वारसा संधि 1955 · बर्लिन की दीवार 1961–89 · गोर्बाचोव 1985 · अफ़ग़ानिस्तान 1979 · सीआईएस दिसम्बर 1991 · गोर्बाचोव का इस्तीफा 25 दिसम्बर 1991 · रूस उत्तराधिकारी राज्य।</li><li><b>कहानी नहीं, शब्द लिखिए:</b> <i>ग्लासनोस्त</i>, <i>पेरेस्त्रोइका</i>, <i>शॉक थेरेपी</i>, <i>एकध्रुवीयता</i>, <i>उत्तराधिकारी राज्य</i> — अंक-योजना इन्हीं शब्दों को पहचानती है।</li><li><b>सामान्य गलती:</b> यह मत लिखिए कि अमेरिका ने सोवियत संघ को तोड़ा, या शीतयुद्ध केवल 1991 में खत्म हुआ — शीतयुद्ध 1989–91 में सोवियत खेमे के ढहने से खत्म हुआ, और सोवियत संघ को उसके ही गणराज्यों ने भंग किया।</li></ol></div>
+</div></section>
+
+<footer><div class="wrap"><div class="row">
+  <span>कक्षा 12 राजनीति विज्ञान · भाग 1, अध्याय 1</span><span>नोट्स · हिंदी संस्करण</span>
+</div></div></footer>
+
+<script>
+(function(){
+  var bar=document.getElementById('bar');
+  var links=[].slice.call(document.querySelectorAll('.nav a'));
+  var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'));});
+  function onScroll(){
+    var h=document.documentElement;
+    var p=h.scrollTop/(h.scrollHeight-h.clientHeight||1)*100;
+    if(bar) bar.style.width=Math.min(100,p)+'%';
+    var y=h.scrollTop+140, idx=-1;
+    secs.forEach(function(s,i){ if(s && s.offsetTop<=y) idx=i; });
+    links.forEach(function(a,i){ a.classList.toggle('on', i===idx); });
+  }
+  document.addEventListener('scroll',onScroll,{passive:true});
+  onScroll();
+
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var els=[].slice.call(document.querySelectorAll('.reveal'));
+  if(reduce || !('IntersectionObserver' in window)){
+    els.forEach(function(e){e.classList.add('in');});
+    return;
+  }
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+    });
+  },{rootMargin:'0px 0px -8% 0px', threshold:.12});
+  els.forEach(function(e,i){
+    if(!e.style.getPropertyValue('--d')) e.style.setProperty('--d', (Math.min(i,6)*0.06)+'s');
+    io.observe(e);
+  });
+})();
+</script>
+</body>
+</html>
