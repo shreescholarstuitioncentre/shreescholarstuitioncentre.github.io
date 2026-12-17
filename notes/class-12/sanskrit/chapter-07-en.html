@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Madalasa — Class 12 Sanskrit · Animated Notes</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,400&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{ --font-display:'Instrument Serif', Georgia, serif; --font-body:'Crimson Pro', Georgia, serif; }
+
+
+:root{
+  --bg:#faf7f5; --surface:#ffffff; --surface2:#f4ece3; --surface3:#efe4d7;
+  --border:rgba(60,40,20,.13); --border2:rgba(60,40,20,.22);
+  --text:#2b2118; --text-dim:#6f5f4d; --text-faint:#9a8874;
+  --terra:#c2410c; --terra-dim:#fbe7dc; --terra-line:rgba(194,65,12,.28);
+  --sage:#4d7c0f; --sage-dim:#eef4de; --sage-line:rgba(77,124,15,.28);
+  --gold:#a9791f; --gold-dim:#f8eed6;
+  --shadow:0 1px 2px rgba(60,40,20,.05), 0 8px 24px -12px rgba(60,40,20,.18);
+  --shadow-lg:0 2px 4px rgba(60,40,20,.06), 0 24px 48px -20px rgba(60,40,20,.28);
+  --font-display:'Instrument Serif', Georgia, serif;
+  --font-body:'Crimson Pro', Georgia, 'Times New Roman', serif;
+  --font-mono:'JetBrains Mono', ui-monospace, monospace;
+  --radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#171310; --surface:#211b16; --surface2:#2a231d; --surface3:#332a22;
+    --border:rgba(255,235,210,.10); --border2:rgba(255,235,210,.20);
+    --text:#f2e9dc; --text-dim:#b3a291; --text-faint:#8a7a69;
+    --terra:#e8825a; --terra-dim:#3a2419; --terra-line:rgba(232,130,90,.32);
+    --sage:#a3c463; --sage-dim:#252d18; --sage-line:rgba(163,196,99,.30);
+    --gold:#d8ac5c; --gold-dim:#33290f;
+    --shadow:0 1px 2px rgba(0,0,0,.3), 0 8px 24px -12px rgba(0,0,0,.6);
+    --shadow-lg:0 2px 4px rgba(0,0,0,.35), 0 24px 48px -20px rgba(0,0,0,.7);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--text);
+  font-family:var(--font-body); font-size:17px; line-height:1.72;
+  -webkit-font-smoothing:antialiased;
+  background-image:
+    radial-gradient(900px 420px at 82% -8%, var(--terra-dim), transparent 70%),
+    radial-gradient(700px 380px at 8% 4%, var(--sage-dim), transparent 72%);
+  background-attachment:fixed;
+}
+body::before{
+  content:""; position:fixed; inset:0; pointer-events:none; z-index:0; opacity:.5;
+  background-image:repeating-linear-gradient(0deg, transparent 0 27px, var(--border) 27px 28px);
+  mask-image:linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
+}
+.progress{position:fixed; top:0; left:0; right:0; height:3px; background:transparent; z-index:300}
+.progress-bar{height:100%; width:0; background:linear-gradient(90deg,var(--sage),var(--terra)); transition:width .1s linear}
+.wrap{max-width:1360px; margin:0 auto; padding:44px 40px 80px; position:relative; z-index:1;
+  display:grid; grid-template-columns:186px 1fr; gap:0 48px}
+.main{min-width:0}
+
+/* ---------- TOC ---------- */
+.toc{position:sticky; top:26px; align-self:start; padding:14px 0; grid-row:1 / -1;
+  max-height:calc(100dvh - 52px); overflow-y:auto}
+.toc::-webkit-scrollbar{width:3px}
+.toc::-webkit-scrollbar-thumb{background:var(--border2); border-radius:2px}
+.toc-title{font-family:var(--font-mono); font-size:9px; font-weight:700; text-transform:uppercase;
+  letter-spacing:2.2px; color:var(--text-faint); padding:0 0 10px; margin-bottom:10px;
+  border-bottom:1px solid var(--border)}
+.toc a{display:block; font-size:11.5px; color:var(--text-dim); text-decoration:none;
+  padding:5px 9px; border-radius:6px; border-left:2px solid transparent;
+  transition:color .15s, background .15s, border-color .15s; line-height:1.45; margin-bottom:1px}
+.toc a:hover{color:var(--text); background:var(--surface2)}
+.toc a.active{color:var(--text); background:var(--surface); border-left-color:var(--terra); font-weight:600}
+
+/* ---------- Hero ---------- */
+.hero{padding:8px 0 54px}
+.kicker{font-family:var(--font-mono); font-size:10px; letter-spacing:2.4px; text-transform:uppercase;
+  color:var(--terra); font-weight:700; margin:0 0 18px}
+.hero h1{font-family:var(--font-display); font-weight:400; font-size:clamp(46px,7.4vw,92px);
+  line-height:.98; margin:0 0 6px; letter-spacing:-.02em}
+.hero .lat{font-family:var(--font-mono); font-size:12px; letter-spacing:3px; text-transform:uppercase;
+  color:var(--text-faint); margin:0 0 24px}
+.hero .lede{font-size:clamp(18px,2vw,22px); line-height:1.6; color:var(--text-dim); max-width:62ch; margin:0 0 30px}
+.hero .lede strong{color:var(--text); font-weight:600}
+.chips{display:flex; flex-wrap:wrap; gap:10px; margin-bottom:8px}
+.chip{display:inline-flex; align-items:center; gap:8px; padding:9px 15px; border-radius:999px;
+  background:var(--surface); border:1px solid var(--border); font-family:var(--font-mono);
+  font-size:11px; letter-spacing:.4px; color:var(--text-dim); box-shadow:var(--shadow)}
+.chip b{color:var(--text); font-weight:700}
+.dot{width:6px; height:6px; border-radius:50%; background:var(--terra); flex:0 0 auto}
+.dot.s{background:var(--sage)}
+.dot.g{background:var(--gold)}
+
+/* ---------- Sections ---------- */
+.sec{padding:52px 0 8px; scroll-margin-top:64px; border-top:1px solid var(--border)}
+.sec:first-of-type{border-top:none; padding-top:24px}
+.sec-head{display:flex; align-items:baseline; gap:14px; margin-bottom:8px}
+.sec-num{font-family:var(--font-mono); font-size:11px; font-weight:700; letter-spacing:1.6px;
+  color:var(--surface); background:var(--terra); padding:4px 9px; border-radius:5px; flex:0 0 auto;
+  transform:translateY(-2px)}
+.sec h2{font-family:var(--font-display); font-weight:400; font-size:clamp(27px,3.4vw,40px);
+  line-height:1.1; margin:0; letter-spacing:-.01em}
+.sec .sub{color:var(--text-faint); font-family:var(--font-mono); font-size:11px; letter-spacing:1.4px;
+  text-transform:uppercase; margin:0 0 26px}
+.sec p{margin:0 0 18px; max-width:74ch}
+.sec p.wide{max-width:none}
+
+/* ---------- Reveal ---------- */
+.rv{opacity:0; transform:translateY(20px); transition:opacity .7s cubic-bezier(.2,.7,.3,1), transform .7s cubic-bezier(.2,.7,.3,1)}
+.rv.in{opacity:1; transform:none}
+.rv-s{opacity:0; transform:scale(.94); transition:opacity .6s ease, transform .6s cubic-bezier(.2,.8,.3,1)}
+.rv-s.in{opacity:1; transform:none}
+
+/* ---------- Scene: guru & student ---------- */
+.scene{display:flex; align-items:center; justify-content:center; gap:clamp(28px,7vw,90px);
+  padding:38px 20px; margin:6px 0 26px; background:var(--surface2); border:1px solid var(--border);
+  border-radius:var(--radius); position:relative; overflow:hidden}
+.scene::after{content:""; position:absolute; inset:auto 0 0 0; height:1px; background:var(--border)}
+.fig{display:flex; flex-direction:column; align-items:center; gap:12px}
+.fig .body{width:74px; height:74px; border-radius:50%; background:var(--terra);
+  box-shadow:inset 0 -10px 0 rgba(0,0,0,.10); position:relative}
+.fig.st .body{width:52px; height:52px; background:var(--sage)}
+.fig .body::before{content:""; position:absolute; left:50%; top:-20px; width:32px; height:32px;
+  margin-left:-16px; border-radius:50%; background:inherit; box-shadow:inset 0 -6px 0 rgba(0,0,0,.10)}
+.fig.st .body::before{width:24px; height:24px; margin-left:-12px; top:-15px}
+.fig .lbl{font-family:var(--font-mono); font-size:10px; letter-spacing:1.4px; text-transform:uppercase;
+  color:var(--text-dim); text-align:center}
+.fig.guru{animation:settle 5s ease-in-out infinite}
+.fig.stu{animation:settle 5s ease-in-out infinite .8s}
+@keyframes settle{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.link{height:2px; width:clamp(40px,9vw,120px); background:linear-gradient(90deg,var(--terra),var(--sage));
+  border-radius:2px; opacity:.5}
+
+/* ---------- Etymology ---------- */
+.ety{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin:22px 0 8px}
+.ety .part{background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:16px 18px;
+  box-shadow:var(--shadow)}
+.ety .sk{font-family:var(--font-display); font-size:24px; color:var(--terra); line-height:1.2}
+.ety .mn{font-size:14.5px; color:var(--text-dim); margin-top:4px}
+
+/* ---------- Verse ---------- */
+.verse{background:var(--surface); border:1px solid var(--border); border-left:3px solid var(--terra);
+  border-radius:12px; padding:24px 26px; margin:20px 0 24px; box-shadow:var(--shadow); position:relative}
+.verse .sk{font-family:var(--font-display); font-size:clamp(19px,2.3vw,25px); line-height:1.75;
+  color:var(--text); margin:0 0 12px}
+.verse .tr{font-size:16px; color:var(--text-dim); margin:0; padding-top:12px; border-top:1px dashed var(--border2)}
+.verse .tag{position:absolute; top:-10px; left:20px; background:var(--terra); color:#fff;
+  font-family:var(--font-mono); font-size:9px; letter-spacing:1.6px; text-transform:uppercase;
+  padding:3px 9px; border-radius:4px}
+.verse.sage{border-left-color:var(--sage)}
+.verse.sage .tag{background:var(--sage)}
+
+/* ---------- Cards ---------- */
+.grid{display:grid; gap:14px; margin:22px 0 10px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(215px,1fr))}
+.card{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius);
+  padding:20px 22px; box-shadow:var(--shadow); transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+  min-width:0; overflow-wrap:break-word}
+.card:hover{transform:translateY(-3px); box-shadow:var(--shadow-lg); border-color:var(--border2)}
+.card .n{font-family:var(--font-mono); font-size:10px; font-weight:700; letter-spacing:1.4px;
+  color:var(--terra); margin-bottom:9px; display:block}
+.card .sk{font-family:var(--font-display); font-size:20px; line-height:1.35; margin-bottom:7px; display:block}
+.card .mn{font-size:15.5px; color:var(--text-dim); line-height:1.62}
+.card.sage .n{color:var(--sage)}
+.card.gold .n{color:var(--gold)}
+
+/* ---------- Ladder (five devas) ---------- */
+.ladder{position:relative; margin:26px 0 10px; padding-left:38px}
+.ladder::before{content:""; position:absolute; left:13px; top:14px; bottom:14px; width:2px;
+  background:linear-gradient(180deg,var(--terra),var(--sage)); opacity:.35; border-radius:2px}
+.ladder .step{position:relative; margin-bottom:14px}
+.ladder .step::before{content:""; position:absolute; left:-32px; top:22px; width:12px; height:12px;
+  border-radius:50%; background:var(--surface); border:2.5px solid var(--terra); box-sizing:border-box}
+.ladder .step:nth-child(2)::before{border-color:var(--gold)}
+.ladder .step:nth-child(3)::before{border-color:var(--sage)}
+.ladder .step:nth-child(4)::before{border-color:var(--terra)}
+.ladder .card{margin:0}
+
+/* ---------- Seal ---------- */
+.seals{display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:16px; margin:26px 0 12px}
+.seal{text-align:center; padding:26px 16px; border-radius:12px; border:2px solid var(--terra-line);
+  background:var(--terra-dim); color:var(--terra); transform:scale(1.35); opacity:0;
+  transition:transform .5s cubic-bezier(.2,.9,.3,1.3), opacity .45s ease}
+.seal.in{transform:scale(1) rotate(-1.2deg); opacity:1}
+.seal .sk{font-family:var(--font-display); font-size:19px; line-height:1.4; display:block; margin-bottom:5px}
+.seal .mn{font-family:var(--font-mono); font-size:10px; letter-spacing:1.2px; text-transform:uppercase; opacity:.85}
+
+/* ---------- Flow (three tests) ---------- */
+.flow{display:grid; gap:12px; margin:22px 0 10px}
+.flow .row{display:grid; grid-template-columns:44px 1fr; gap:16px; align-items:start;
+  background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:18px 20px;
+  box-shadow:var(--shadow); transition:border-color .2s, transform .2s}
+.flow .row:hover{border-color:var(--border2); transform:translateX(2px)}
+.flow .idx{font-family:var(--font-mono); font-size:13px; font-weight:700; color:var(--surface);
+  background:var(--sage); width:32px; height:32px; border-radius:8px; display:grid; place-items:center}
+.flow .row:nth-child(2) .idx{background:var(--gold)}
+.flow .row:nth-child(3) .idx{background:var(--terra)}
+.flow .sk{font-family:var(--font-display); font-size:18px; display:block; margin-bottom:5px}
+.flow .mn{font-size:15.5px; color:var(--text-dim); margin:0}
+
+/* ---------- Tables ---------- */
+.tbl-wrap{overflow-x:auto; margin:20px 0 12px; border:1px solid var(--border); border-radius:12px;
+  background:var(--surface); box-shadow:var(--shadow)}
+table{border-collapse:collapse; width:100%; font-size:15px; min-width:520px}
+thead th{position:sticky; top:0; background:var(--surface2); text-align:left; padding:12px 16px;
+  font-family:var(--font-mono); font-size:10px; letter-spacing:1.3px; text-transform:uppercase;
+  color:var(--text-dim); font-weight:700; border-bottom:1px solid var(--border2); white-space:nowrap}
+tbody td{padding:11px 16px; border-bottom:1px solid var(--border); vertical-align:top}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:nth-child(even){background:color-mix(in srgb, var(--surface2) 55%, transparent)}
+tbody tr:hover{background:var(--surface3)}
+td .sk{font-family:var(--font-display); font-size:17px; color:var(--text)}
+td.mono{font-family:var(--font-mono); font-size:12px; color:var(--text-faint); white-space:nowrap}
+.num{text-align:right; font-variant-numeric:tabular-nums}
+
+/* ---------- Callout ---------- */
+.note{border:1px solid var(--sage-line); background:var(--sage-dim); border-radius:12px;
+  padding:18px 22px; margin:22px 0; font-size:16px; color:var(--text)}
+.note b{font-weight:700}
+.note.warn{border-color:var(--terra-line); background:var(--terra-dim)}
+.note .lb{font-family:var(--font-mono); font-size:9.5px; letter-spacing:1.6px; text-transform:uppercase;
+  color:var(--sage); display:block; margin-bottom:6px; font-weight:700}
+.note.warn .lb{color:var(--terra)}
+
+/* ---------- Footer ---------- */
+footer{margin-top:64px; padding-top:26px; border-top:1px solid var(--border); color:var(--text-faint);
+  font-size:13.5px; line-height:1.7}
+footer b{color:var(--text-dim)}
+
+@media (max-width:1000px){
+  .wrap{grid-template-columns:1fr; padding:0 22px 64px}
+  .toc{position:sticky; top:0; z-index:200; max-height:none; display:flex; gap:5px; align-items:center;
+    overflow-x:auto; background:var(--bg); border-bottom:1px solid var(--border);
+    padding:11px 22px; margin:0 -22px; grid-row:auto}
+  .toc::-webkit-scrollbar{display:none}
+  .toc-title{display:none}
+  .toc a{white-space:nowrap; flex-shrink:0; border-left:none; border-bottom:2px solid transparent;
+    border-radius:6px 6px 0 0; padding:6px 11px; font-size:11px; margin-bottom:0}
+  .toc a.active{border-left:none; border-bottom-color:var(--terra); background:var(--surface)}
+  .main{padding-top:26px}
+  .sec{scroll-margin-top:56px}
+  .hero{padding-bottom:34px}
+}
+@media (max-width:560px){
+  body{font-size:16px}
+  .scene{gap:22px; padding:28px 12px}
+  .fig .body{width:58px; height:58px}
+  .fig.st .body{width:44px; height:44px}
+  .sec-num{display:none}
+  .flow .row{grid-template-columns:1fr; gap:10px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important; transition:none!important}
+  .rv,.rv-s,.seal{opacity:1!important; transform:none!important}
+}
+
+
+</style>
+</head>
+<body>
+<div class="progress"><div class="progress-bar" id="bar"></div></div>
+<div class="wrap">
+  <nav class="toc" id="toc">
+    <div class="toc-title">Contents</div>
+    <a href="#s1">The Play's Doorway</a><a href="#s2">Learning and Humility</a><a href="#s3">Creeper and Tree</a><a href="#s4">A Way Through Solitude</a><a href="#s5">The Bitter Truth at Home</a><a href="#s6">Home as Laboratory</a><a href="#s7">Ritadhvaj Enters</a><a href="#s8">Final Scene and Lullaby</a><a href="#s9">Glossary & Recap</a>
+  </nav>
+  <div class="main">
+    <header class="hero">
+      <p class="kicker rv">CLASS 12 SANSKRIT · BHASWATI · LESSON SEVEN</p>
+      <h1 class="rv" data-d="60">Madalasa</h1>
+      <p class="lat rv" data-d="120">मदालसा · THE WOMAN WHO WOULD NOT DANCE</p>
+      <p class="lede rv" data-d="180">From Dr. Vedakumari Ghai's ‘Purandhripanchakam’. A scholar who refuses marriage, a friend who tells her to make the home a <strong>laboratory</strong>, and a suitor willing to be tested himself.</p>
+      <div class="chips rv" data-d="240"><span class="chip"><span class="dot "></span>Passages <b>5</b></span><span class="chip"><span class="dot s"></span>Characters <b>3</b></span><span class="chip"><span class="dot g"></span>Verses <b>1</b></span><span class="chip"><span class="dot "></span>Glossary <b>44</b></span></div>
+    </header>
+    <section class="sec" id="s1"><div class="sec-head rv"><span class="sec-num">01</span><h2>The Play's Doorway</h2></div>
+<p class="rv">Kundala asks her friend Madalasa — the daughter of a gandharva king — "How long will you only study? When will you marry?" And Madalasa's answer changes the direction of the whole play: <strong>"I shall become a brahmavadini."</strong></p>
+<div class="scene rv">
+  <div class="fig guru"><div class="body"></div><div class="lbl">Madalasa<br>the scholar</div></div>
+  <div class="link"></div>
+  <div class="fig st"><div class="body"></div><div class="lbl">Kundala<br>her friend</div></div>
+</div>
+<p class="rv">This lesson is the third play of <strong>‘Purandhripanchakam’</strong> by Dr. <strong>Vedakumari Ghai</strong> — five one-act plays, each raising a question about a woman's life. This excerpt is a <strong>natyansh</strong>, a dialogue-driven dramatic passage.</p>
+<div class="grid g3">
+  <div class="card rv-s"><span class="n">WORK</span><span class="sk">पुरन्ध्रीपञ्चकम्</span><span class="mn">Five plays; ‘Madalasa’ is the third. It centres on women's education, self-respect and independence.</span></div>
+  <div class="card sage rv-s" data-d="90"><span class="n">AUTHOR</span><span class="sk">वेदकुमारी घई</span><span class="mn">A modern Sanskrit playwright who gave her women characters argument and dignity.</span></div>
+  <div class="card gold rv-s" data-d="180"><span class="n">FORM</span><span class="sk">नाट्यांश</span><span class="mn">Dialogue with svagatam, prakasham and stage directions — the full machinery of drama.</span></div>
+</div>
+<div class="note rv"><span class="lb">The characters</span>
+<b>Madalasa</b> — daughter of the gandharva king Vishvavasu, learned in every science. <b>Kundala</b> — her friend, practical and affectionate. <b>Ritadhvaj</b> — son of Shatrujit, who in the end becomes her husband.</div>
+</section><section class="sec" id="s2"><div class="sec-head rv"><span class="sec-num">02</span><h2>Learning and Humility</h2></div>
+<p class="rv">Now the first exchange — in which Madalasa ties her learning to <strong>humility</strong>:</p>
+<div class="verse rv"><span class="tag">Passage 2</span>
+  <p class="sk">कुण्डला — सखि मदालसे! त्वं तु केवलं विद्याध्ययने एव रता, कियन्तं कालं यावत् ब्रह्मचर्यव्रतं धारयिष्यसि?<br>मदालसा — ज्ञानोदधिस्तु अनन्तपारो गभीरश्च। मया सागरतटे स्थित्वा कतिपयबिन्दव एव प्राप्ता अद्यावधि।<br>कुण्डला — विनयशीले! विद्या ददाति विनयम्, अत एव एवं भणसि।</p>
+  <p class="tr">Kundala — Friend Madalasa! You are devoted only to study; how long will you keep the vow of celibacy? · Madalasa — The ocean of knowledge has no far shore and is deep. Standing on the shore I have gathered only a few drops so far. · Kundala — O humble one! Learning gives humility, which is why you speak so.</p>
+</div>
+<div class="grid g3">
+  <div class="card rv-s"><span class="n">01</span><span class="sk">ज्ञानोदधि</span><span class="mn">Knowledge as an ocean — no far shore, unfathomable. No one crosses it.</span></div>
+  <div class="card rv-s" data-d="80"><span class="n">02</span><span class="sk">कतिपयबिन्दवः</span><span class="mn">A few drops gathered at the shore — she calls her learning a <em>drop</em>.</span></div>
+  <div class="card sage rv-s" data-d="160"><span class="n">03</span><span class="sk">विद्या ददाति विनयम्</span><span class="mn">Learning gives humility — the more she knows, the smaller she speaks.</span></div>
+</div>
+<div class="note rv"><span class="lb">Why this reply is beautiful</span>
+Kundala asks, <b>‘how long will you keep studying?’</b> — and Madalasa does not say ‘I will never stop’. She says: <em>knowledge is an ocean, I have gathered drops.</em> Her answer is not ‘I will keep studying’ but <strong>‘study never ends’</strong>. That is real scholarship.</div>
+<p class="rv">And then she states her decision — <strong>‘I shall become a brahmavadini’</strong> — that is, before marriage she wants knowledge to be her path.</p>
+</section><section class="sec" id="s3"><div class="sec-head rv"><span class="sec-num">03</span><h2>Creeper and Tree</h2></div>
+<p class="rv">Now Kundala offers a lovely image — and Madalasa <strong>breaks</strong> it:</p>
+<div class="verse sage rv"><span class="tag">Passage 3</span>
+  <p class="sk">कुण्डला — परं यथा लतेयं सहकारमवलम्बते तथैव नारी जीवनयात्रायां कमपि सहचरम् अपेक्षते यः तस्याः अवलम्बनं स्यात्।<br>मदालसा — नास्ति मत्कृते आवश्यकता अवलम्बनस्य। स्वयं समर्था जीवनपथे चलितुम् अहं न कस्यापि सङ्केतैः नर्तितुं पारयामि।</p>
+  <p class="tr">Kundala — As this creeper leans on the mango tree, so a woman on life's journey needs some companion to be her support. · Madalasa — For me there is no need of support. I am able to walk life's path myself — I cannot dance to anyone's signals.</p>
+</div>
+<div class="grid g2">
+  <div class="card rv-s"><span class="n">KUNDALA'S IMAGE</span><span class="sk">Creeper and tree</span><span class="mn">A creeper needs a tree to hold it — so too a woman needs a companion. This is <strong>society's usual view</strong>.</span></div>
+  <div class="card sage rv-s" data-d="90"><span class="n">MADALASA'S REPLY</span><span class="sk">‘I will not dance’</span><span class="mn">‘I cannot dance to anyone's signals’ — meaning <em>support</em> and <em>control</em> are different things. Support is fine; dancing to signals is not.</span></div>
+</div>
+<div class="note warn rv"><span class="lb">Why remember this line</span>
+<b>‘I cannot dance to anyone's signals’</b> is the most famous line of the lesson. Note carefully — she does not say ‘I need no one’. She says she cannot be <em>moved by another's gesture</em>. The question is not about support but about <strong>freedom</strong>. That is the heart of the modern debate too.</div>
+</section><section class="sec" id="s4"><div class="sec-head rv"><span class="sec-num">04</span><h2>A Way Through Solitude</h2></div>
+<p class="rv">Kundala makes a sharp point — "then you will dance alone?" — and Madalasa's answer shows she offers not just <strong>protest but a solution</strong>:</p>
+<div class="verse rv"><span class="tag">Passage 3 (continued)</span>
+  <p class="sk">कुण्डला — नर्तिष्यसि तदा एकाकिनी एव।<br>मदालसा — (विहस्य) यदि त्वं शीघ्रमेव पतिगृहं गमिष्यसि तदा एकाकिनी भविष्यामि, परं एकः उपायः अपि चिन्तितः मया।<br>कुण्डला — कः उपायः?<br>मदालसा — सङ्गीतसाहित्यमाध्यमेन ब्रह्मविद्यां सरसां विधाय बहुभ्यः शिशुभ्यः शिक्षणं प्रदास्यामि।</p>
+  <p class="tr">Kundala — Then you will dance alone. · Madalasa — (laughing) If you go off to your husband's house soon, I will be alone — but I have thought of a way. · Kundala — What way? · Madalasa — Making the knowledge of Brahman sweet through music and literature, I shall teach many children.</p>
+</div>
+<div class="flow">
+  <div class="row rv"><div class="idx">1</div><div><span class="sk">The problem</span><p class="mn">‘You will dance alone’ — freedom's price is solitude. Kundala names that fear.</p></div></div>
+  <div class="row rv" data-d="90"><div class="idx">2</div><div><span class="sk">The laugh</span><p class="mn">Madalasa <strong>laughs</strong> — she does not take the fear seriously. That is confidence.</p></div></div>
+  <div class="row rv" data-d="180"><div class="idx">3</div><div><span class="sk">The way</span><p class="mn">She turns solitude into an opportunity — teaching children. Freedom is filled with <strong>work</strong>.</p></div></div>
+</div>
+<div class="note rv"><span class="lb">The real point here</span>
+Madalasa does not merely say ‘no’ — she offers an <b>alternative</b>. That is the strength of her character: <em>anyone can object; only the strong can propose.</em> And her proposal is beautiful — to make the knowledge of Brahman <strong>sweet through music and literature</strong> and give it to children, that is, to make wisdom lovable rather than difficult.</div>
+</section><section class="sec" id="s5"><div class="sec-head rv"><span class="sec-num">05</span><h2>The Bitter Truth at Home</h2></div>
+<p class="rv">Now Kundala raises the question of married life — and Madalasa gives two hard examples:</p>
+<div class="verse rv"><span class="tag">Passage 4</span>
+  <p class="sk">कुण्डला — गृहस्थाश्रमं प्रविश्य स्वशिशूनां चरित्रनिर्माणं मातुरधीनम्। तत्र का विचारणा?<br>मदालसा — यथाहं पश्यामि पुरुषः भार्यायां स्वाधिपत्यं स्थापयति। द्रौपदीं स्वीयां सम्पत्तिं मन्यमानः युधिष्ठिरः तां द्यूते हारितवान्, यथा सा निर्जीवं वस्तु आसीत्।</p>
+  <p class="tr">Kundala — Entering married life, the building of one's children's character rests with the mother. What is there to deliberate about? · Madalasa — As I see it, a man establishes his mastery over his wife. Yudhishthira, counting Draupadi as his own property, lost her at dice — as though she were an inert thing.</p>
+</div>
+<div class="grid g2">
+  <div class="card rv-s"><span class="n">KUNDALA'S ARGUMENT</span><span class="sk">The mother's place</span><span class="mn">In a household it is the mother who shapes the children — so what is there to fear in marriage?</span></div>
+  <div class="card sage rv-s" data-d="90"><span class="n">MADALASA'S ARGUMENT</span><span class="sk">‘Mastery’</span><span class="mn">A man asserts <em>ownership</em> over his wife — that is the fear. The question is not about raising children but about <strong>a woman's status</strong>.</span></div>
+</div>
+<p class="rv">And then a second example — harder than the first:</p>
+<div class="verse sage rv"><span class="tag">Passage 4 (continued)</span>
+  <p class="sk">मदालसा — हरिश्चन्द्रः स्वपत्नीं शैव्यां, पुत्रं रोहितं च जनसङ्कुले आपणे विक्रीतवान्। नास्ति मे मनोरथः ईदृशं पत्नीपदमङ्गीकर्तुम्।</p>
+  <p class="tr">Harishchandra sold his wife Shaivya and his son Rohita in a crowded marketplace. I have no wish to accept such a position of wifehood.</p>
+</div>
+<div class="note warn rv"><span class="lb">Two examples, one question</span>
+Yudhishthira <b>staked</b> his wife; Harishchandra <b>sold</b> her. Both are counted among the righteous — and that is Madalasa's question: <em>if even the best of men treat a woman as property, what does ‘wifehood’ mean?</em> She is not accusing individuals; she is questioning an <strong>institution</strong>.</div>
+</section><section class="sec" id="s6"><div class="sec-head rv"><span class="sec-num">06</span><h2>Home as Laboratory</h2></div>
+<p class="rv">Kundala does not retreat here — she answers by showing Madalasa <strong>her own strength</strong>:</p>
+<div class="verse rv"><span class="tag">Kundala's reply</span>
+  <p class="sk">कुण्डला — कटुसत्यं खल्वेतत्। परं सखि! अस्मिन् संसारे विभिन्नप्रकृतिकाः पुरुषा वसन्ति। स्वप्रकृत्यनुकूलः वरः अपि प्राप्यते। त्वं तु नवनवोन्मेषशालिन्या प्रतिभया विहितैः नूतनैः प्रयोगैः अस्मान् सर्वान् विस्मापयसि। गृहस्थाश्रमोऽपि एका प्रयोगशाला…</p>
+  <p class="tr">Kundala — This is indeed a bitter truth. But friend! In this world live men of many different natures. A husband suited to one's own nature can also be found. You astonish us all with new experiments made by your ever-fresh genius. Household life too is a laboratory…</p>
+</div>
+<div class="grid g3">
+  <div class="card rv-s"><span class="n">01</span><span class="sk">कटुसत्यम्</span><span class="mn">‘This is a bitter truth’ — Kundala <em>concedes</em> Madalasa's point. That is the mark of a good argument.</span></div>
+  <div class="card sage rv-s" data-d="90"><span class="n">02</span><span class="sk">विभिन्नप्रकृतिकाः</span><span class="mn">Not all men are alike — a husband of one's own nature can be found. Not despair, but search.</span></div>
+  <div class="card gold rv-s" data-d="180"><span class="n">03</span><span class="sk">प्रयोगशाला</span><span class="mn">Household life is a <strong>laboratory</strong> — where life is experimented with, not merely bound.</span></div>
+</div>
+<div class="note rv"><span class="lb">This sentence is the great turn of the lesson</span>
+<b>‘Household life too is a laboratory.’</b> Madalasa's fear was never of marriage itself but of its <em>form</em> — and a form can be changed, experimented with. That is Kundala's answer: <em>if you are a genius, make the home your laboratory too.</em></div>
+</section><section class="sec" id="s7"><div class="sec-head rv"><span class="sec-num">07</span><h2>Ritadhvaj Enters</h2></div>
+<p class="rv">Now a new character enters — <strong>Ritadhvaj</strong>. His entrance is theatrical: he speaks first in <em>svagatam</em> (to himself), then in <em>prakasham</em> (aloud):</p>
+<div class="verse rv"><span class="tag">Passage 5</span>
+  <p class="sk">ऋतध्वजः — (स्वगतम्) अवसरोऽयमात्मानं प्रकाशयितुम्। (प्रकाशम्) उपस्थितोऽहं शत्रुजितः पुत्रः ऋतध्वजः। आज्ञा चेत् अहमपि अस्यां परिचर्चायां सम्मिलितो भवेयम्।<br>कुण्डला — स्वागतम् अतिथये। अपि श्रुताः भवद्भिः मम सखीविचाराः?<br>ऋतध्वजः — आम्! अत एव प्रष्टुमुत्सहे — किं गन्धर्वराजविश्वावसुमहाभागाः अपि स्वपत्नीं युधिष्ठिर इव हारितवन्तः, हरिश्चन्द्र इव विक्रीतवन्तः?</p>
+  <p class="tr">Ritadhvaj — (to himself) This is the moment to reveal myself. (aloud) I am here — Ritadhvaj, son of Shatrujit. If I may, I too would join this discussion. · Kundala — Welcome to our guest. Have you heard my friend's views? · Ritadhvaj — Yes! And that is why I wish to ask — did the great gandharva king Vishvavasu too lose his wife at dice like Yudhishthira, or sell her like Harishchandra?</p>
+</div>
+<div class="note warn rv"><span class="lb">Ritadhvaj's argument — and its flaw</span>
+He says — <b>‘one man's fault should not make the whole community punishable; that is strange justice.’</b> That is, <em>do not judge all men by Yudhishthira and Harishchandra.</em> The argument is strong — but Madalasa turns it neatly: <strong>‘what do you say about women's independence?’</strong> Leave the question of blame, she says; answer the question of remedy.</div>
+<p class="rv">And his answer — the one that proves him worthy of Madalasa:</p>
+<div class="verse sage rv"><span class="tag">Ritadhvaj's principle</span>
+  <p class="sk">ऋतध्वजः — माता एव प्रथमा आचार्या इत्यस्ति मे अवधारणा। नारी एव समस्तसृष्टेः निर्मात्री। परं कथनेन किम्? परीक्ष्य एव ज्ञास्यति अत्र भवती। परीक्षार्थमुद्यतोऽस्मि गृहस्थाश्रमप्रयोगशालायाम्।<br>मदालसा — स्वीकृतः प्रस्तावः।</p>
+  <p class="tr">Ritadhvaj — It is my firm conviction that the mother is the first teacher. Woman alone is the maker of the whole creation. But what is the use of mere words? She here will know only by testing. I am ready for the test, in the laboratory of household life. · Madalasa — The proposal is accepted.</p>
+</div>
+<div class="note rv"><span class="lb">A character in three lines</span>
+Ritadhvaj says <b>three things</b>, and all three prove him: (1) <em>the mother is the first teacher</em> — he accepts woman's primacy; (2) <em>what is the use of mere words?</em> — he wants proof, not slogans; (3) <em>I am ready for the test</em> — he offers to be examined himself. This is the man Madalasa was looking for — and that is why she says <strong>‘the proposal is accepted.’</strong></div>
+</section><section class="sec" id="s8"><div class="sec-head rv"><span class="sec-num">08</span><h2>Final Scene and Lullaby</h2></div>
+<p class="rv">The final scene — and here Madalasa states her greatest condition:</p>
+<div class="verse rv"><span class="tag">Passage 7</span>
+  <p class="sk">ऋतध्वजः — लक्ष्म्याः रक्षार्थं पत्न्याः सहयोगः अनिवार्यः।<br>मदालसा — कुण्डले! लक्ष्मीपूजायां न मे प्रवृत्तिः। यदि लक्ष्मीः पूज्या प्रिया च अतिथिवर्यस्य, तदा इदानीमेव मे नमस्कारः।<br>ऋतध्वजः — स्वाभिमानिनि प्रिये! समक्षं ते कथं कापि सपत्नी स्थातुं शक्नोति? लक्ष्मीस्तु तव दासी भविष्यति नैव सपत्नी। मद्गार्हस्थ्यं तु त्वदधीनं भविष्यति।</p>
+  <p class="tr">Ritadhvaj — To guard wealth, a wife's cooperation is essential. · Madalasa — Kundala! I have no inclination for the worship of Lakshmi. If Lakshmi is this noble guest's beloved deity, then I bow to her right now. · Ritadhvaj — My proud beloved! How could any rival stand before you? Lakshmi shall be your <strong>handmaid</strong>, never a rival wife. My household shall be under your authority.</p>
+</div>
+<div class="grid g2">
+  <div class="card rv-s"><span class="n">MADALASA'S CONDITION</span><span class="sk">‘Not a rival’</span><span class="mn">In older stories Lakshmi was treated as a king's ‘second wife’. Madalasa makes it clear: <em>I will not accept that.</em></span></div>
+  <div class="card sage rv-s" data-d="90"><span class="n">RITADHVAJ'S WORD</span><span class="sk">‘Handmaid, not rival’</span><span class="mn">Lakshmi will be your <strong>handmaid</strong> — wealth will be subject to you, not your competitor.</span></div>
+</div>
+<div class="note rv"><span class="lb">Why this exchange matters</span>
+The word ‘rival wife’ is a <b>metaphor</b> here. In old tales a king's wealth was imagined as his ‘other woman’ — and the cause of discord at home. Madalasa asks: <em>will property become my rival?</em> And Ritadhvaj answers: <strong>no — property will be under you, not beside you.</strong> He separates the place of <em>wealth</em> from the place of the <em>wife</em>.</div>
+<p class="rv">And at the very end, the <strong>lullaby</strong> — the essence of the whole lesson:</p>
+<div class="verse sage rv"><span class="tag">From the appendix</span>
+  <p class="sk">शुद्धोऽसि, बुद्धोऽसि, निरञ्जनोऽसि संसारमायापरिवर्जितोऽसि।<br>संसारस्वप्नं त्यज मोहनिद्रां मदालसा वाक्यमुवाच पुत्रम्॥</p>
+  <p class="tr">You are pure, you are awakened, you are stainless, you are free of the world's illusion. Seeing the world as a dream, give up the sleep of delusion — such were the words Madalasa spoke to her son.</p>
+</div>
+<div class="note warn rv"><span class="lb">An Upanishad inside a lullaby</span>
+This is no ordinary lullaby — <b>‘you are pure, you are awakened’</b> is the very truth of Vedanta: <em>you are pure by nature; your awareness is already there.</em> As she puts the child to sleep, Madalasa does not say ‘grow up and become something’ — she says <strong>‘recognise what you already are.’</strong> That is the last and highest note of the lesson.</div>
+</section><section class="sec" id="s9"><div class="sec-head rv"><span class="sec-num">09</span><h2>Glossary & Recap</h2></div>
+<p class="rv">These are the words the board paper asks about. The full glossary:</p>
+<div class="tbl-wrap rv">
+<table>
+<thead><tr><th>Word</th><th>Meaning</th><th>Derivation / note</th></tr></thead>
+<tbody>
+<tr><td class="sk">पुरन्ध्री</td><td>a wise woman, a wife</td><td class="mono">—</td></tr>
+<tr><td class="sk">ब्रह्मवादिनी</td><td>a woman devoted to the knowledge of Brahman</td><td class="mono">brahman + vad + nini</td></tr>
+<tr><td class="sk">ब्रह्मचर्यव्रत</td><td>the vow of chastity and study</td><td class="mono">shashthi tatpurusha</td></tr>
+<tr><td class="sk">ज्ञानोदधि</td><td>the ocean of knowledge</td><td class="mono">shashthi tatpurusha</td></tr>
+<tr><td class="sk">अनन्तपार</td><td>having no far shore</td><td class="mono">bahuvrihi</td></tr>
+<tr><td class="sk">बिन्दु</td><td>a drop</td><td class="mono">—</td></tr>
+<tr><td class="sk">विनयशील</td><td>naturally humble</td><td class="mono">bahuvrihi</td></tr>
+<tr><td class="sk">तुम्बरु</td><td>the gandharva preceptor</td><td class="mono">—</td></tr>
+<tr><td class="sk">सर्वविद्यानिष्णाता</td><td>adept in every science</td><td class="mono">saptami tatpurusha</td></tr>
+<tr><td class="sk">अन्वेषण</td><td>a search</td><td class="mono">anu + ish + lyut</td></tr>
+<tr><td class="sk">विवाहबन्धन</td><td>the bond of marriage</td><td class="mono">shashthi tatpurusha</td></tr>
+<tr><td class="sk">आचार्येतिपद</td><td>the title ‘Acharya’</td><td class="mono">—</td></tr>
+<tr><td class="sk">लता</td><td>a creeper</td><td class="mono">—</td></tr>
+<tr><td class="sk">सहकार</td><td>the mango tree</td><td class="mono">—</td></tr>
+<tr><td class="sk">अवलम्बन</td><td>support</td><td class="mono">ava + lamb + lyut</td></tr>
+<tr><td class="sk">सहचर</td><td>a companion</td><td class="mono">saha + chara</td></tr>
+<tr><td class="sk">सङ्केत</td><td>a signal, a gesture</td><td class="mono">sam + kit + ghan</td></tr>
+<tr><td class="sk">एकाकिनी</td><td>alone (feminine)</td><td class="mono">eka + akini</td></tr>
+<tr><td class="sk">पतिगृह</td><td>her husband's home</td><td class="mono">shashthi tatpurusha</td></tr>
+<tr><td class="sk">सरस</td><td>savoury, delightful</td><td class="mono">sa + rasa</td></tr>
+<tr><td class="sk">चरित्रनिर्माण</td><td>the building of character</td><td class="mono">shashthi tatpurusha</td></tr>
+<tr><td class="sk">स्वाधिपत्य</td><td>one's own mastery</td><td class="mono">sva + adhipatya</td></tr>
+<tr><td class="sk">द्यूत</td><td>gambling, dice</td><td class="mono">—</td></tr>
+<tr><td class="sk">निर्जीव वस्तु</td><td>an inert thing</td><td class="mono">karmadharaya</td></tr>
+<tr><td class="sk">आपण</td><td>market</td><td class="mono">—</td></tr>
+<tr><td class="sk">विक्रीत</td><td>sold</td><td class="mono">vi + kri + kta</td></tr>
+<tr><td class="sk">पत्नीपद</td><td>the position of a wife</td><td class="mono">shashthi tatpurusha</td></tr>
+<tr><td class="sk">कटुसत्य</td><td>a bitter truth</td><td class="mono">karmadharaya</td></tr>
+<tr><td class="sk">प्रकृति</td><td>nature, disposition</td><td class="mono">pra + kri + ktin</td></tr>
+<tr><td class="sk">उन्मेष</td><td>unfolding, freshness</td><td class="mono">ud + mish + ghan</td></tr>
+<tr><td class="sk">प्रयोगशाला</td><td>a laboratory</td><td class="mono">—</td></tr>
+<tr><td class="sk">स्वगतम्</td><td>spoken to oneself (aside)</td><td class="mono">—</td></tr>
+<tr><td class="sk">प्रकाशम्</td><td>spoken aloud</td><td class="mono">—</td></tr>
+<tr><td class="sk">विचित्रन्याय</td><td>strange justice</td><td class="mono">karmadharaya</td></tr>
+<tr><td class="sk">नारीस्वाधीनता</td><td>women's independence</td><td class="mono">shashthi tatpurusha</td></tr>
+<tr><td class="sk">अवधारणा</td><td>a firm conviction</td><td class="mono">ava + dhri + nich + a</td></tr>
+<tr><td class="sk">उद्यत</td><td>ready, prepared</td><td class="mono">ud + yam + kta</td></tr>
+<tr><td class="sk">सपत्नी</td><td>a rival wife</td><td class="mono">sa + patni</td></tr>
+<tr><td class="sk">दासी</td><td>handmaid</td><td class="mono">—</td></tr>
+<tr><td class="sk">त्वदधीन</td><td>subject to you</td><td class="mono">tvat + adhina</td></tr>
+<tr><td class="sk">ज्ञानविज्ञानानुसन्धात्री</td><td>one who unites knowledge and science</td><td class="mono">—</td></tr>
+<tr><td class="sk">निरञ्जन</td><td>stainless</td><td class="mono">nir + anjana</td></tr>
+<tr><td class="sk">माया</td><td>illusion</td><td class="mono">—</td></tr>
+<tr><td class="sk">मोहनिद्रा</td><td>the sleep of delusion</td><td class="mono">shashthi tatpurusha</td></tr>
+</tbody>
+</table>
+</div>
+
+<p class="rv" style="margin-top:30px">And finally — the whole lesson at a glance:</p>
+<div class="tbl-wrap rv">
+<table>
+<thead><tr><th>Point</th><th>Detail</th></tr></thead>
+<tbody>
+<tr><td><b>Source</b></td><td>Purandhripanchakam — the third play</td></tr>
+<tr><td><b>Author</b></td><td>Dr. Vedakumari Ghai</td></tr>
+<tr><td><b>Form</b></td><td>Natyansh — dialogue-driven</td></tr>
+<tr><td><b>Characters</b></td><td>Madalasa, Kundala, Ritadhvaj</td></tr>
+<tr><td><b>Subject</b></td><td>Women's education, self-respect, independence and marriage</td></tr>
+<tr><td><b>Key line</b></td><td>I cannot dance to anyone's signals</td></tr>
+<tr><td><b>The friend's line</b></td><td>Household life too is a laboratory</td></tr>
+<tr><td><b>Two examples</b></td><td>Yudhishthira (the dice) · Harishchandra (the sale)</td></tr>
+<tr><td><b>Ritadhvaj's principle</b></td><td>The mother is the first teacher</td></tr>
+<tr><td><b>The lullaby</b></td><td>You are pure, you are awakened, you are stainless</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+    <footer><b>Source:</b> Dr. Vedakumari Ghai, ‘Purandhripanchakam’ — third play, ‘Madalasa’ · NCERT ‘Bhaswati’, Lesson 7. The Sanskrit dialogue is quoted verbatim from the lesson.</footer>
+  </div>
+</div>
+<script>
+(function(){
+  var bar=document.getElementById('bar');
+  function onScroll(){
+    var h=document.documentElement;
+    var p=h.scrollTop/(h.scrollHeight-h.clientHeight||1);
+    bar.style.width=(p*100)+'%';
+  }
+  document.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  },{threshold:.14, rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.rv,.rv-s,.seal').forEach(function(el,i){
+    el.style.transitionDelay=(el.dataset.d||(i%5)*60)+'ms';
+    io.observe(el);
+  });
+
+  var toc=document.getElementById('toc');
+  var links=toc.querySelectorAll('a');
+  var secs=[];
+  links.forEach(function(l){
+    var el=document.getElementById(l.getAttribute('href').slice(1));
+    if(el) secs.push({el:el,link:l});
+  });
+  var spy=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting){
+        links.forEach(function(l){l.classList.remove('active');});
+        var m=secs.filter(function(s){return s.el===e.target;})[0];
+        if(m){
+          m.link.classList.add('active');
+          if(window.innerWidth<=1000){
+            m.link.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});
+          }
+        }
+      }
+    });
+  },{rootMargin:'-8% 0px -78% 0px'});
+  secs.forEach(function(s){spy.observe(s.el);});
+
+  links.forEach(function(l){
+    l.addEventListener('click',function(ev){
+      ev.preventDefault();
+      var el=document.getElementById(l.getAttribute('href').slice(1));
+      if(el){ el.scrollIntoView({behavior:'smooth',block:'start'}); history.replaceState(null,'','#'+l.getAttribute('href').slice(1)); }
+    });
+  });
+})();
+</script>
+</body>
+</html>

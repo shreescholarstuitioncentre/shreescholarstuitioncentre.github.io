@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maturajna Gariyasi — Class 12 Sanskrit · Animated Notes</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,400&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{ --font-display:'Instrument Serif', Georgia, serif; --font-body:'Crimson Pro', Georgia, serif; }
+
+
+:root{
+  --bg:#faf7f5; --surface:#ffffff; --surface2:#f4ece3; --surface3:#efe4d7;
+  --border:rgba(60,40,20,.13); --border2:rgba(60,40,20,.22);
+  --text:#2b2118; --text-dim:#6f5f4d; --text-faint:#9a8874;
+  --terra:#c2410c; --terra-dim:#fbe7dc; --terra-line:rgba(194,65,12,.28);
+  --sage:#4d7c0f; --sage-dim:#eef4de; --sage-line:rgba(77,124,15,.28);
+  --gold:#a9791f; --gold-dim:#f8eed6;
+  --shadow:0 1px 2px rgba(60,40,20,.05), 0 8px 24px -12px rgba(60,40,20,.18);
+  --shadow-lg:0 2px 4px rgba(60,40,20,.06), 0 24px 48px -20px rgba(60,40,20,.28);
+  --font-display:'Instrument Serif', Georgia, serif;
+  --font-body:'Crimson Pro', Georgia, 'Times New Roman', serif;
+  --font-mono:'JetBrains Mono', ui-monospace, monospace;
+  --radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#171310; --surface:#211b16; --surface2:#2a231d; --surface3:#332a22;
+    --border:rgba(255,235,210,.10); --border2:rgba(255,235,210,.20);
+    --text:#f2e9dc; --text-dim:#b3a291; --text-faint:#8a7a69;
+    --terra:#e8825a; --terra-dim:#3a2419; --terra-line:rgba(232,130,90,.32);
+    --sage:#a3c463; --sage-dim:#252d18; --sage-line:rgba(163,196,99,.30);
+    --gold:#d8ac5c; --gold-dim:#33290f;
+    --shadow:0 1px 2px rgba(0,0,0,.3), 0 8px 24px -12px rgba(0,0,0,.6);
+    --shadow-lg:0 2px 4px rgba(0,0,0,.35), 0 24px 48px -20px rgba(0,0,0,.7);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--text);
+  font-family:var(--font-body); font-size:17px; line-height:1.72;
+  -webkit-font-smoothing:antialiased;
+  background-image:
+    radial-gradient(900px 420px at 82% -8%, var(--terra-dim), transparent 70%),
+    radial-gradient(700px 380px at 8% 4%, var(--sage-dim), transparent 72%);
+  background-attachment:fixed;
+}
+body::before{
+  content:""; position:fixed; inset:0; pointer-events:none; z-index:0; opacity:.5;
+  background-image:repeating-linear-gradient(0deg, transparent 0 27px, var(--border) 27px 28px);
+  mask-image:linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
+}
+.progress{position:fixed; top:0; left:0; right:0; height:3px; background:transparent; z-index:300}
+.progress-bar{height:100%; width:0; background:linear-gradient(90deg,var(--sage),var(--terra)); transition:width .1s linear}
+.wrap{max-width:1360px; margin:0 auto; padding:44px 40px 80px; position:relative; z-index:1;
+  display:grid; grid-template-columns:186px 1fr; gap:0 48px}
+.main{min-width:0}
+
+/* ---------- TOC ---------- */
+.toc{position:sticky; top:26px; align-self:start; padding:14px 0; grid-row:1 / -1;
+  max-height:calc(100dvh - 52px); overflow-y:auto}
+.toc::-webkit-scrollbar{width:3px}
+.toc::-webkit-scrollbar-thumb{background:var(--border2); border-radius:2px}
+.toc-title{font-family:var(--font-mono); font-size:9px; font-weight:700; text-transform:uppercase;
+  letter-spacing:2.2px; color:var(--text-faint); padding:0 0 10px; margin-bottom:10px;
+  border-bottom:1px solid var(--border)}
+.toc a{display:block; font-size:11.5px; color:var(--text-dim); text-decoration:none;
+  padding:5px 9px; border-radius:6px; border-left:2px solid transparent;
+  transition:color .15s, background .15s, border-color .15s; line-height:1.45; margin-bottom:1px}
+.toc a:hover{color:var(--text); background:var(--surface2)}
+.toc a.active{color:var(--text); background:var(--surface); border-left-color:var(--terra); font-weight:600}
+
+/* ---------- Hero ---------- */
+.hero{padding:8px 0 54px}
+.kicker{font-family:var(--font-mono); font-size:10px; letter-spacing:2.4px; text-transform:uppercase;
+  color:var(--terra); font-weight:700; margin:0 0 18px}
+.hero h1{font-family:var(--font-display); font-weight:400; font-size:clamp(46px,7.4vw,92px);
+  line-height:.98; margin:0 0 6px; letter-spacing:-.02em}
+.hero .lat{font-family:var(--font-mono); font-size:12px; letter-spacing:3px; text-transform:uppercase;
+  color:var(--text-faint); margin:0 0 24px}
+.hero .lede{font-size:clamp(18px,2vw,22px); line-height:1.6; color:var(--text-dim); max-width:62ch; margin:0 0 30px}
+.hero .lede strong{color:var(--text); font-weight:600}
+.chips{display:flex; flex-wrap:wrap; gap:10px; margin-bottom:8px}
+.chip{display:inline-flex; align-items:center; gap:8px; padding:9px 15px; border-radius:999px;
+  background:var(--surface); border:1px solid var(--border); font-family:var(--font-mono);
+  font-size:11px; letter-spacing:.4px; color:var(--text-dim); box-shadow:var(--shadow)}
+.chip b{color:var(--text); font-weight:700}
+.dot{width:6px; height:6px; border-radius:50%; background:var(--terra); flex:0 0 auto}
+.dot.s{background:var(--sage)}
+.dot.g{background:var(--gold)}
+
+/* ---------- Sections ---------- */
+.sec{padding:52px 0 8px; scroll-margin-top:64px; border-top:1px solid var(--border)}
+.sec:first-of-type{border-top:none; padding-top:24px}
+.sec-head{display:flex; align-items:baseline; gap:14px; margin-bottom:8px}
+.sec-num{font-family:var(--font-mono); font-size:11px; font-weight:700; letter-spacing:1.6px;
+  color:var(--surface); background:var(--terra); padding:4px 9px; border-radius:5px; flex:0 0 auto;
+  transform:translateY(-2px)}
+.sec h2{font-family:var(--font-display); font-weight:400; font-size:clamp(27px,3.4vw,40px);
+  line-height:1.1; margin:0; letter-spacing:-.01em}
+.sec .sub{color:var(--text-faint); font-family:var(--font-mono); font-size:11px; letter-spacing:1.4px;
+  text-transform:uppercase; margin:0 0 26px}
+.sec p{margin:0 0 18px; max-width:74ch}
+.sec p.wide{max-width:none}
+
+/* ---------- Reveal ---------- */
+.rv{opacity:0; transform:translateY(20px); transition:opacity .7s cubic-bezier(.2,.7,.3,1), transform .7s cubic-bezier(.2,.7,.3,1)}
+.rv.in{opacity:1; transform:none}
+.rv-s{opacity:0; transform:scale(.94); transition:opacity .6s ease, transform .6s cubic-bezier(.2,.8,.3,1)}
+.rv-s.in{opacity:1; transform:none}
+
+/* ---------- Scene: guru & student ---------- */
+.scene{display:flex; align-items:center; justify-content:center; gap:clamp(28px,7vw,90px);
+  padding:38px 20px; margin:6px 0 26px; background:var(--surface2); border:1px solid var(--border);
+  border-radius:var(--radius); position:relative; overflow:hidden}
+.scene::after{content:""; position:absolute; inset:auto 0 0 0; height:1px; background:var(--border)}
+.fig{display:flex; flex-direction:column; align-items:center; gap:12px}
+.fig .body{width:74px; height:74px; border-radius:50%; background:var(--terra);
+  box-shadow:inset 0 -10px 0 rgba(0,0,0,.10); position:relative}
+.fig.st .body{width:52px; height:52px; background:var(--sage)}
+.fig .body::before{content:""; position:absolute; left:50%; top:-20px; width:32px; height:32px;
+  margin-left:-16px; border-radius:50%; background:inherit; box-shadow:inset 0 -6px 0 rgba(0,0,0,.10)}
+.fig.st .body::before{width:24px; height:24px; margin-left:-12px; top:-15px}
+.fig .lbl{font-family:var(--font-mono); font-size:10px; letter-spacing:1.4px; text-transform:uppercase;
+  color:var(--text-dim); text-align:center}
+.fig.guru{animation:settle 5s ease-in-out infinite}
+.fig.stu{animation:settle 5s ease-in-out infinite .8s}
+@keyframes settle{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.link{height:2px; width:clamp(40px,9vw,120px); background:linear-gradient(90deg,var(--terra),var(--sage));
+  border-radius:2px; opacity:.5}
+
+/* ---------- Etymology ---------- */
+.ety{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin:22px 0 8px}
+.ety .part{background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:16px 18px;
+  box-shadow:var(--shadow)}
+.ety .sk{font-family:var(--font-display); font-size:24px; color:var(--terra); line-height:1.2}
+.ety .mn{font-size:14.5px; color:var(--text-dim); margin-top:4px}
+
+/* ---------- Verse ---------- */
+.verse{background:var(--surface); border:1px solid var(--border); border-left:3px solid var(--terra);
+  border-radius:12px; padding:24px 26px; margin:20px 0 24px; box-shadow:var(--shadow); position:relative}
+.verse .sk{font-family:var(--font-display); font-size:clamp(19px,2.3vw,25px); line-height:1.75;
+  color:var(--text); margin:0 0 12px}
+.verse .tr{font-size:16px; color:var(--text-dim); margin:0; padding-top:12px; border-top:1px dashed var(--border2)}
+.verse .tag{position:absolute; top:-10px; left:20px; background:var(--terra); color:#fff;
+  font-family:var(--font-mono); font-size:9px; letter-spacing:1.6px; text-transform:uppercase;
+  padding:3px 9px; border-radius:4px}
+.verse.sage{border-left-color:var(--sage)}
+.verse.sage .tag{background:var(--sage)}
+
+/* ---------- Cards ---------- */
+.grid{display:grid; gap:14px; margin:22px 0 10px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(215px,1fr))}
+.card{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius);
+  padding:20px 22px; box-shadow:var(--shadow); transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+  min-width:0; overflow-wrap:break-word}
+.card:hover{transform:translateY(-3px); box-shadow:var(--shadow-lg); border-color:var(--border2)}
+.card .n{font-family:var(--font-mono); font-size:10px; font-weight:700; letter-spacing:1.4px;
+  color:var(--terra); margin-bottom:9px; display:block}
+.card .sk{font-family:var(--font-display); font-size:20px; line-height:1.35; margin-bottom:7px; display:block}
+.card .mn{font-size:15.5px; color:var(--text-dim); line-height:1.62}
+.card.sage .n{color:var(--sage)}
+.card.gold .n{color:var(--gold)}
+
+/* ---------- Ladder (five devas) ---------- */
+.ladder{position:relative; margin:26px 0 10px; padding-left:38px}
+.ladder::before{content:""; position:absolute; left:13px; top:14px; bottom:14px; width:2px;
+  background:linear-gradient(180deg,var(--terra),var(--sage)); opacity:.35; border-radius:2px}
+.ladder .step{position:relative; margin-bottom:14px}
+.ladder .step::before{content:""; position:absolute; left:-32px; top:22px; width:12px; height:12px;
+  border-radius:50%; background:var(--surface); border:2.5px solid var(--terra); box-sizing:border-box}
+.ladder .step:nth-child(2)::before{border-color:var(--gold)}
+.ladder .step:nth-child(3)::before{border-color:var(--sage)}
+.ladder .step:nth-child(4)::before{border-color:var(--terra)}
+.ladder .card{margin:0}
+
+/* ---------- Seal ---------- */
+.seals{display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:16px; margin:26px 0 12px}
+.seal{text-align:center; padding:26px 16px; border-radius:12px; border:2px solid var(--terra-line);
+  background:var(--terra-dim); color:var(--terra); transform:scale(1.35); opacity:0;
+  transition:transform .5s cubic-bezier(.2,.9,.3,1.3), opacity .45s ease}
+.seal.in{transform:scale(1) rotate(-1.2deg); opacity:1}
+.seal .sk{font-family:var(--font-display); font-size:19px; line-height:1.4; display:block; margin-bottom:5px}
+.seal .mn{font-family:var(--font-mono); font-size:10px; letter-spacing:1.2px; text-transform:uppercase; opacity:.85}
+
+/* ---------- Flow (three tests) ---------- */
+.flow{display:grid; gap:12px; margin:22px 0 10px}
+.flow .row{display:grid; grid-template-columns:44px 1fr; gap:16px; align-items:start;
+  background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:18px 20px;
+  box-shadow:var(--shadow); transition:border-color .2s, transform .2s}
+.flow .row:hover{border-color:var(--border2); transform:translateX(2px)}
+.flow .idx{font-family:var(--font-mono); font-size:13px; font-weight:700; color:var(--surface);
+  background:var(--sage); width:32px; height:32px; border-radius:8px; display:grid; place-items:center}
+.flow .row:nth-child(2) .idx{background:var(--gold)}
+.flow .row:nth-child(3) .idx{background:var(--terra)}
+.flow .sk{font-family:var(--font-display); font-size:18px; display:block; margin-bottom:5px}
+.flow .mn{font-size:15.5px; color:var(--text-dim); margin:0}
+
+/* ---------- Tables ---------- */
+.tbl-wrap{overflow-x:auto; margin:20px 0 12px; border:1px solid var(--border); border-radius:12px;
+  background:var(--surface); box-shadow:var(--shadow)}
+table{border-collapse:collapse; width:100%; font-size:15px; min-width:520px}
+thead th{position:sticky; top:0; background:var(--surface2); text-align:left; padding:12px 16px;
+  font-family:var(--font-mono); font-size:10px; letter-spacing:1.3px; text-transform:uppercase;
+  color:var(--text-dim); font-weight:700; border-bottom:1px solid var(--border2); white-space:nowrap}
+tbody td{padding:11px 16px; border-bottom:1px solid var(--border); vertical-align:top}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:nth-child(even){background:color-mix(in srgb, var(--surface2) 55%, transparent)}
+tbody tr:hover{background:var(--surface3)}
+td .sk{font-family:var(--font-display); font-size:17px; color:var(--text)}
+td.mono{font-family:var(--font-mono); font-size:12px; color:var(--text-faint); white-space:nowrap}
+.num{text-align:right; font-variant-numeric:tabular-nums}
+
+/* ---------- Callout ---------- */
+.note{border:1px solid var(--sage-line); background:var(--sage-dim); border-radius:12px;
+  padding:18px 22px; margin:22px 0; font-size:16px; color:var(--text)}
+.note b{font-weight:700}
+.note.warn{border-color:var(--terra-line); background:var(--terra-dim)}
+.note .lb{font-family:var(--font-mono); font-size:9.5px; letter-spacing:1.6px; text-transform:uppercase;
+  color:var(--sage); display:block; margin-bottom:6px; font-weight:700}
+.note.warn .lb{color:var(--terra)}
+
+/* ---------- Footer ---------- */
+footer{margin-top:64px; padding-top:26px; border-top:1px solid var(--border); color:var(--text-faint);
+  font-size:13.5px; line-height:1.7}
+footer b{color:var(--text-dim)}
+
+@media (max-width:1000px){
+  .wrap{grid-template-columns:1fr; padding:0 22px 64px}
+  .toc{position:sticky; top:0; z-index:200; max-height:none; display:flex; gap:5px; align-items:center;
+    overflow-x:auto; background:var(--bg); border-bottom:1px solid var(--border);
+    padding:11px 22px; margin:0 -22px; grid-row:auto}
+  .toc::-webkit-scrollbar{display:none}
+  .toc-title{display:none}
+  .toc a{white-space:nowrap; flex-shrink:0; border-left:none; border-bottom:2px solid transparent;
+    border-radius:6px 6px 0 0; padding:6px 11px; font-size:11px; margin-bottom:0}
+  .toc a.active{border-left:none; border-bottom-color:var(--terra); background:var(--surface)}
+  .main{padding-top:26px}
+  .sec{scroll-margin-top:56px}
+  .hero{padding-bottom:34px}
+}
+@media (max-width:560px){
+  body{font-size:16px}
+  .scene{gap:22px; padding:28px 12px}
+  .fig .body{width:58px; height:58px}
+  .fig.st .body{width:44px; height:44px}
+  .sec-num{display:none}
+  .flow .row{grid-template-columns:1fr; gap:10px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important; transition:none!important}
+  .rv,.rv-s,.seal{opacity:1!important; transform:none!important}
+}
+
+
+</style>
+</head>
+<body>
+<div class="progress"><div class="progress-bar" id="bar"></div></div>
+<div class="wrap">
+  <nav class="toc" id="toc">
+    <div class="toc-title">Contents</div>
+    <a href="#s1">The Stage</a><a href="#s2">The First Verse</a><a href="#s3">Kaikeyi's Word</a><a href="#s4">Is a Kingdom for Sale?</a><a href="#s5">Lakshmana's Anger</a><a href="#s6">Sita's Claim</a><a href="#s7">The Final Scene</a><a href="#s8">Four Characters</a><a href="#s9">Glossary & Recap</a>
+  </nav>
+  <div class="main">
+    <header class="hero">
+      <p class="kicker rv">CLASS 12 SANSKRIT · BHASWATI · LESSON TWO</p>
+      <h1 class="rv" data-d="60">Maturajna Gariyasi</h1>
+      <p class="lat rv" data-d="120">मातुराज्ञा गरीयसी · MOTHER'S COMMAND IS WEIGHTER</p>
+      <p class="lede rv" data-d="180">From Bhasa's ‘Pratimanatakam’. In a single day a coronation turns into exile — and in that same day four people show how <strong>duty, anger, love and truth</strong> can all stand together.</p>
+      <div class="chips rv" data-d="240"><span class="chip"><span class="dot "></span>Play <b>1</b></span><span class="chip"><span class="dot s"></span>Verses <b>13</b></span><span class="chip"><span class="dot g"></span>Characters <b>4</b></span><span class="chip"><span class="dot "></span>Glossary <b>31</b></span></div>
+    </header>
+    <section class="sec" id="s1"><div class="sec-head rv"><span class="sec-num">01</span><h2>The Stage</h2></div>
+<p class="rv">The stage is set. In Ayodhya the city is preparing for a festival — Rama is to be crowned. Within a few hours that same Ayodhya will fall silent. This play is the story of <strong>that one day</strong>.</p>
+<div class="scene rv">
+  <div class="fig guru"><div class="body"></div><div class="lbl">Rama<br>the hero</div></div>
+  <div class="link"></div>
+  <div class="fig st"><div class="body"></div><div class="lbl">Kanchukiy<br>the attendant</div></div>
+</div>
+<p class="rv">This excerpt comes from <strong>‘Pratimanatakam’</strong> by the great poet <strong>Bhasa</strong>. Bhasa is regarded as the earliest master of Sanskrit drama, and the mark of his plays is that they show us <strong>human beings</strong>, not gods.</p>
+<div class="grid g2">
+  <div class="card rv-s"><span class="n">CHARACTER 01</span><span class="sk">राम</span><span class="mn">The hero. He has lost a kingdom, yet feels no anger. In every situation he looks for what is <em>good</em> — that is simply his nature.</span></div>
+  <div class="card rv-s" data-d="80"><span class="n">CHARACTER 02</span><span class="sk">काञ्चुकीय</span><span class="mn">A palace attendant who wears the <em>kanchuka</em> (robe). Loyal, practical and outspoken — he is not afraid to say the bitter truth.</span></div>
+  <div class="card sage rv-s" data-d="160"><span class="n">CHARACTER 03</span><span class="sk">लक्ष्मण</span><span class="mn">Rama's brother. Quick to anger, proud, devoted. His anger is for Rama, never for himself — and that is what makes him tender.</span></div>
+  <div class="card gold rv-s" data-d="240"><span class="n">CHARACTER 04</span><span class="sk">सीता</span><span class="mn">Rama's wife. Intelligent, resolute, a true partner in dharma. She does not weep — she wins by <em>argument</em>.</span></div>
+</div>
+<div class="note rv"><span class="lb">Behind the curtain</span>
+<b>The characters who never appear are also driving the plot</b> — Dasharatha (who gave his word), Kaikeyi (who claimed her boons), Manthara (who poisoned Kaikeyi's mind) and Bharata (who is not even in Ayodhya). This is the great art of drama: <em>absent characters still feel present</em>.</div>
+</section><section class="sec" id="s2"><div class="sec-head rv"><span class="sec-num">02</span><h2>The First Verse</h2></div>
+<p class="rv">The play opens with a cry — the Kanchukiy rushes in, hands raised:</p>
+<div class="verse rv"><span class="tag">Opening dialogue</span>
+  <p class="sk">काञ्चुकीयः — परित्रायतां परित्रायतां कुमारः।<br>रामः — आर्य! कः परित्रातव्यः।<br>काञ्चुकीयः — महाराज!<br>रामः — महाराजः इति। आर्य! ननु वक्तव्यम्। एकशरीरसंक्षिप्ता पृथिवी रक्षितव्येति। अथ कुत उत्पन्नोऽयं दोषः?<br>काञ्चुकीयः — स्वजनात्।<br>रामः — स्वजनादिति। हन्त! नास्ति प्रतीकारः।</p>
+  <p class="tr">Kanchukiy — Save the prince, save him! · Rama — Sir, who is to be saved? · Kanchukiy — The great king! · Rama — ‘The great king’? Sir, it should indeed be said: the whole earth is gathered in one body, and that must be protected. But where did this injury come from? · Kanchukiy — From his own people. · Rama — From his own! Alas, there is no remedy.</p>
+</div>
+<p class="rv">Notice — Rama does not grieve for the <em>kingdom</em>. He asks: <strong>“Who is to be saved?”</strong> When the Kanchukiy says ‘the king’, Rama explains that a king's body <em>is</em> the earth, and it should have been protected. Then he asks the real question: <em>where did this wound come from?</em></p>
+<div class="verse sage rv"><span class="tag">Verse 1</span>
+  <p class="sk">शरीरेऽरिः प्रहरति हृदये स्वजनस्तथा। कस्य स्वजनशब्दो मे लज्जामुत्पादयिष्यति॥</p>
+  <p class="tr">An enemy strikes the body, but one's own people strike the heart. In such a state, from whose mouth shall the word ‘kinsman’ not bring me shame?</p>
+</div>
+<div class="note warn rv"><span class="lb">Two wounds</span>
+<b>An enemy outside cuts the body — that wound heals. Your own cut the heart — that wound never heals.</b> That is why Rama says ‘there is no remedy’. You can fight an enemy; but against the blow of your own, there is no medicine.</div>
+</section><section class="sec" id="s3"><div class="sec-head rv"><span class="sec-num">03</span><h2>Kaikeyi's Word</h2></div>
+<p class="rv">Now the root of the story surfaces. The Kanchukiy reminds Rama that the coronation was stopped by <strong>Kaikeyi's word</strong> — and warns him not to place his straightforwardness in a mind that has gone crooked.</p>
+<div class="verse rv"><span class="tag">The Kanchukiy speaks</span>
+  <p class="sk">अलमुपहतासु स्त्रीबुद्धिषु स्वमार्जवमुपनिक्षेप्तुम्। तस्या एव खलु वचनात् भवदभिषेको निवृत्तः।</p>
+  <p class="tr">Enough of placing your own honesty in a woman's corrupted understanding. It was by her word that your consecration was stopped.</p>
+</div>
+<p class="rv">Rama's answer is startling — he says: <strong>“गुणाः खल्वत्र”</strong> — ‘there are merits here too.’ And then he counts them:</p>
+<div class="verse sage rv"><span class="tag">Verse 3</span>
+  <p class="sk">वनगमननिवृत्तिः पार्थिवस्यैव तावन्मम पितृपरवत्ता बालभावः स एव।<br>नवनृपतिविमर्शे नास्ति शङ्का प्रजानामथ च न परिभोगैर्वञ्चिता भ्रातरो मे॥</p>
+  <p class="tr">First, the king has returned from the forest; second, my dependence on my father is simply the same childhood; third, the people have no doubt about the new king; and fourth, my brothers have not been deprived of their enjoyments.</p>
+</div>
+<div class="grid g3">
+  <div class="card rv-s"><span class="n">MERIT 01</span><span class="sk">The father returned</span><span class="mn">Dasharatha came back from the forest — meaning his word was kept. For Rama, that is the greatest gain of all.</span></div>
+  <div class="card rv-s" data-d="80"><span class="n">MERIT 02</span><span class="sk">Childhood</span><span class="mn">My dependence on my father is no fault — it is a child's natural state. Obeying my father is simply what I am.</span></div>
+  <div class="card sage rv-s" data-d="160"><span class="n">MERIT 03</span><span class="sk">The people are sure</span><span class="mn">The people have no doubt about the new king (Bharata) — the kingdom has a worthy ruler.</span></div>
+  <div class="card gold rv-s" data-d="240"><span class="n">MERIT 04</span><span class="sk">Brothers not deprived</span><span class="mn">My brothers have not been denied their enjoyments — their good is safe.</span></div>
+</div>
+<div class="note rv"><span class="lb">This is the soul of the play</span>
+Rama <b>never counts his own loss</b> — he sees benefit on all four sides. That is not passivity; it is a <em>way of seeing</em>: judging an event not by what it costs me but by what it does for everyone. The Kanchukiy warns him, and Rama answers with merits.</div>
+</section><section class="sec" id="s4"><div class="sec-head rv"><span class="sec-num">04</span><h2>Is a Kingdom for Sale?</h2></div>
+<p class="rv">Now Rama says something hard — and in Kaikeyi's pretext the whole politics of the moment is exposed:</p>
+<div class="verse rv"><span class="tag">Verse 4</span>
+  <p class="sk">शुल्के विपणितं राज्यं पुत्रार्थे यदि याच्यते। तस्या लोभोऽत्र नास्माकं भ्रातृराज्यापहारिणाम्॥</p>
+  <p class="tr">If the kingdom is being asked for, on behalf of a son, then it was already sold for a price. The greed in this is hers — not ours, who would be the robbers of a brother's kingdom.</p>
+</div>
+<p class="rv">Rama's argument moves in three steps — and this is his <strong>mastery of speech</strong>:</p>
+<div class="flow">
+  <div class="row rv"><div class="idx">1</div><div><span class="sk">The kingdom is already ‘sold’</span><p class="mn">Dasharatha had granted Kaikeyi two boons — that was the <strong>price</strong>. So what is being demanded now is not a request but the collection of a debt already paid.</p></div></div>
+  <div class="row rv" data-d="100"><div class="idx">2</div><div><span class="sk">Whose greed is it?</span><p class="mn">Rama says the greed is <strong>hers</strong>, not ours. He refuses to see himself as coveting a throne.</p></div></div>
+  <div class="row rv" data-d="200"><div class="idx">3</div><div><span class="sk">‘We are not robbers of a brother's kingdom’</span><p class="mn">This is the sharpest line — <strong>भ्रातृराज्यापहारिणाम्</strong>. Rama states plainly: we will not take Bharata's kingdom. With that one line the whole play is decided.</p></div></div>
+</div>
+<div class="note warn rv"><span class="lb">The power of irony</span>
+Rama is not raging here — he is being <b>ironic</b>. By saying ‘the kingdom is already sold’ he exposes the futility of the situation: to fight for a thing already sold is pointless. This is the beauty of Sanskrit drama — hard truth in <em>civilised speech</em>.</div>
+</section><section class="sec" id="s5"><div class="sec-head rv"><span class="sec-num">05</span><h2>Lakshmana's Anger</h2></div>
+<p class="rv">Just then Sita enters — and her very first sentence is startling. She does not weep, she does not complain about her fate; she complains about <strong>Lakshmana's behaviour</strong>:</p>
+<div class="verse rv"><span class="tag">Sita enters</span>
+  <p class="sk">सीता — आर्यपुत्र! रोदितव्ये काले सौमित्रिणा धनुर्गृहीतम्। अपूर्वः खल्वस्यायासः।</p>
+  <p class="tr">My lord! At the very hour when one should weep, Lakshmana has taken up his bow. His effort is quite unheard of!</p>
+</div>
+<p class="rv">Now Lakshmana's verse — the sharpest line in the play:</p>
+<div class="verse sage rv"><span class="tag">Verse 8</span>
+  <p class="sk">कथं कथं किमिदं नाम। क्रमप्राप्ते हृते राज्ये भुवि शोच्यासने नृपे।<br>इदानीमपि सन्देहः किं क्षमा निर्मनस्विता॥</p>
+  <p class="tr">‘What? What is this you say?’ When the kingdom that came by right has been taken, and the king sits on a pitiable seat on the bare ground, is there still doubt? Is forgiveness then mere spiritlessness?</p>
+</div>
+<div class="grid g2">
+  <div class="card rv-s"><span class="n">Lakshmana's case</span><span class="sk">Forgiveness = weakness</span><span class="mn">Where injustice is being borne, silence is not forgiveness but <strong>spiritlessness</strong>. His argument: forgiveness is a virtue only when one has power; to call powerlessness forgiveness is delusion.</span></div>
+  <div class="card sage rv-s" data-d="90"><span class="n">Rama's case</span><span class="sk">Anger is useless</span><span class="mn">‘Why should anger be pleasing in a matter of three sins?’ Anger mends nothing; and to take revenge on one's own is not dharma.</span></div>
+</div>
+<div class="note warn rv"><span class="lb">The play refuses to decide for you</span>
+This exchange is beautiful because <b>both are right</b>. For Lakshmana, to bear injustice is dishonour; for Rama, to take revenge is violence. The play judges neither — it leaves the question with the reader. That is Bhasa's greatness.</div>
+</section><section class="sec" id="s6"><div class="sec-head rv"><span class="sec-num">06</span><h2>Sita's Claim</h2></div>
+<p class="rv">Now comes the loveliest scene in the play. Rama is about to leave for the forest and tries to reason Sita out of coming — raising objection after objection. And she answers every one of them with <strong>argument</strong>, not sentiment:</p>
+<div class="flow">
+  <div class="row rv"><div class="idx">1</div><div><span class="sk">Rama — मयैकाकिना किल गन्तव्यम्</span><p class="mn">‘I must go alone.’ · <b>Sita — अतो नु खल्वनुगच्छामि</b> — ‘That is precisely why I shall follow you.’ The reply is so simple that Rama has no answer left.</p></div></div>
+  <div class="row rv" data-d="100"><div class="idx">2</div><div><span class="sk">Rama — वने खलु वस्तव्यम्</span><p class="mn">‘We shall have to live in the forest.’ · <b>Sita — तत् खलु मे प्रासादः</b> — ‘That indeed is my palace.’ A home is made by companionship, not by walls.</p></div></div>
+  <div class="row rv" data-d="200"><div class="idx">3</div><div><span class="sk">Rama — श्वश्रूश्वशुरशुश्रूषापि ते निर्वर्तयितव्या</span><p class="mn">‘You also have to serve my parents.’ · <b>Sita — एनामुद्दिश्य देवतानां प्रणामः क्रियते</b> — ‘It is for this very purpose that I bow to the gods.’</p></div></div>
+</div>
+<div class="verse sage rv"><span class="tag">Sita's words</span>
+  <p class="sk">ननु सहधर्मचारिणी खल्वहम्।</p>
+  <p class="tr">Am I not your partner in dharma?</p>
+</div>
+<p class="rv">This single sentence is the whole play in miniature. Sita does not say ‘I love you’ — she says <strong>‘I am your partner in dharma.’</strong> Marriage, for her, is not merely feeling but a <em>shared dharma</em> — and sharing it is both her right and her duty.</p>
+<div class="note rv"><span class="lb">Three objections, three victories</span>
+Rama gave three arguments — solitude, hardship in the forest, and duty at home. Sita <b>turned all three around</b>: being alone is exactly the reason to come; the forest <em>is</em> the palace; and the gods themselves are saluted for this very service. This is not insistence — it is <em>discernment</em>.</div>
+</section><section class="sec" id="s7"><div class="sec-head rv"><span class="sec-num">07</span><h2>The Final Scene</h2></div>
+<p class="rv">The final scene. Rama turns to Lakshmana — ‘stop her.’ And Lakshmana's reply is the moment the whole play reaches its peak:</p>
+<div class="verse rv"><span class="tag">Final exchange</span>
+  <p class="sk">रामः — लक्ष्मण! वार्यतामियम्।<br>लक्ष्मणः — आर्य! नोत्सहे श्लाघनीये काले वारयितुमत्र भवतीम्।</p>
+  <p class="tr">Rama — Lakshmana! Restrain her. · Lakshmana — Sir, in a hour so worthy of praise, I have not the heart to restrain her.</p>
+</div>
+<p class="rv">Remember — this is the same Lakshmana who a moment ago was seizing his bow in anger. Now he bows before Sita's decision. Why? Because he has seen that her decision is <strong>in accord with dharma</strong>, and therefore ‘praiseworthy’.</p>
+<div class="verse sage rv"><span class="tag">Verse 9</span>
+  <p class="sk">भरतो वा भवेद् राजा वयं वा ननु तत् समम्।</p>
+  <p class="tr">Let Bharata be king, or let it be we — is there any difference at all? The two are equal.</p>
+</div>
+<div class="note rv"><span class="lb">The whole play in one line</span>
+<b>‘Let Bharata be king, or let it be we — the two are equal.’</b> This is Rama's last and greatest statement. It shows he has no attachment to a throne: his brother's kingdom is, to him, exactly the same as his own. <em>That is the message of the Pratimanatakam — not the statue, but the character, is what is real.</em></div>
+<p class="rv">And at the very end Sita asks for the forest garments — the <strong>valkala</strong>. ‘Bring the bark robes that were given for the auspicious rite.’ A princess is ready to wear bark — that is her final answer.</p>
+</section><section class="sec" id="s8"><div class="sec-head rv"><span class="sec-num">08</span><h2>Four Characters</h2></div>
+<p class="rv">Now look at the four characters together — each unlike the others, and each with a lesson:</p>
+<div class="grid g2">
+  <div class="card rv-s"><span class="n">RAMA</span><span class="sk">The ideal of vision</span><span class="mn">He loses a kingdom and feels no anger. In every event he sees <em>benefit on all sides</em> — ‘there are merits here’, ‘let Bharata be king or let it be we — the two are equal’. <b>Lesson:</b> change the way you see, not the situation.</span></div>
+  <div class="card sage rv-s" data-d="80"><span class="n">LAKSHMANA</span><span class="sk">The protest against injustice</span><span class="mn">Hot-tempered, but his anger is for Rama. By asking ‘is forgiveness spiritlessness?’ he probes its limits — and in the end bows before Sita. <b>Lesson:</b> protest, but stay humble before truth.</span></div>
+  <div class="card gold rv-s" data-d="160"><span class="n">SITA</span><span class="sk">The companion in dharma</span><span class="mn">She does not weep, she argues. ‘Partner in dharma’, ‘that is my palace’, ‘in a praiseworthy hour’ — every sentence defines her own place. <b>Lesson:</b> standing with someone is a right, not only a duty.</span></div>
+  <div class="card rv-s" data-d="240"><span class="n">KANCHUKIY</span><span class="sk">The courage to tell the truth</span><span class="mn">He is loyal to the king but not blindly so. ‘Do not place your honesty in a corrupted mind’ — he says the bitter thing. <b>Lesson:</b> a true servant is one who can speak the truth.</span></div>
+</div>
+<div class="note rv"><span class="lb">In today's life</span>
+<b>The blow from one's own is still the deepest wound</b> — humiliation at home, betrayal by a friend, a team that lets you down. Rama's answer still works: win by <em>vision</em>, not by anger. And Sita's answer — <b>‘I am your partner in dharma’</b> — is still the ideal of an equal marriage.</div>
+</section><section class="sec" id="s9"><div class="sec-head rv"><span class="sec-num">09</span><h2>Glossary & Recap</h2></div>
+<p class="rv">These are the words the board paper asks about. Below is the full glossary of the lesson's key terms.</p>
+<div class="tbl-wrap rv">
+<table>
+<thead><tr><th>Word</th><th>Meaning</th><th>Derivation / note</th></tr></thead>
+<tbody>
+<tr><td class="sk">अरि</td><td>enemy</td><td class="mono">—</td></tr>
+<tr><td class="sk">स्वजन</td><td>one's own people, kinsman</td><td class="mono">sva + jana</td></tr>
+<tr><td class="sk">प्रतीकार</td><td>remedy, counter-measure</td><td class="mono">prati + kri + ghan</td></tr>
+<tr><td class="sk">लज्जा</td><td>shame</td><td class="mono">—</td></tr>
+<tr><td class="sk">परित्रातव्य</td><td>to be protected</td><td class="mono">pari + trai + tavya</td></tr>
+<tr><td class="sk">एकशरीरसंक्षिप्ता</td><td>gathered into one body (the earth)</td><td class="mono">saptami tatpurusha</td></tr>
+<tr><td class="sk">दोष</td><td>fault, injury</td><td class="mono">—</td></tr>
+<tr><td class="sk">मार्जव</td><td>straightforwardness, honesty</td><td class="mono">mriju + an</td></tr>
+<tr><td class="sk">उपहत</td><td>corrupted, damaged</td><td class="mono">upa + han + kta</td></tr>
+<tr><td class="sk">निवृत्त</td><td>stopped, withdrawn</td><td class="mono">ni + vrit + kta</td></tr>
+<tr><td class="sk">पार्थिव</td><td>king, lord of the earth</td><td class="mono">prithivi + an</td></tr>
+<tr><td class="sk">पितृपरवत्ता</td><td>subjection to one's father</td><td class="mono">—</td></tr>
+<tr><td class="sk">विमर्श</td><td>deliberation, counsel</td><td class="mono">vi + mrish + ghan</td></tr>
+<tr><td class="sk">परिभोग</td><td>enjoyment</td><td class="mono">pari + bhuj + ghan</td></tr>
+<tr><td class="sk">वञ्चित</td><td>deprived of</td><td class="mono">vanch + kta</td></tr>
+<tr><td class="sk">विपणित</td><td>sold</td><td class="mono">vi + pan + kta</td></tr>
+<tr><td class="sk">शुल्क</td><td>price</td><td class="mono">—</td></tr>
+<tr><td class="sk">याच्यते</td><td>is asked for</td><td class="mono">yach + passive</td></tr>
+<tr><td class="sk">अपहारिन्</td><td>one who takes away, a robber</td><td class="mono">apa + hri + nini</td></tr>
+<tr><td class="sk">लोभ</td><td>greed</td><td class="mono">lubh + ghan</td></tr>
+<tr><td class="sk">विसर्जित</td><td>sent away, dismissed</td><td class="mono">vi + srij + kta</td></tr>
+<tr><td class="sk">मोह</td><td>delusion, bewilderment</td><td class="mono">muh + ghan</td></tr>
+<tr><td class="sk">धैर्यसागर</td><td>ocean of fortitude</td><td class="mono">shashthi tatpurusha</td></tr>
+<tr><td class="sk">क्षोभित</td><td>shaken, agitated</td><td class="mono">kshubh + nich + kta</td></tr>
+<tr><td class="sk">क्रमप्राप्त</td><td>obtained by succession</td><td class="mono">tritiya tatpurusha</td></tr>
+<tr><td class="sk">शोच्यासन</td><td>a pitiable seat</td><td class="mono">karmadharaya</td></tr>
+<tr><td class="sk">निर्मनस्विता</td><td>spiritlessness, loss of nerve</td><td class="mono">nir + manas + tva</td></tr>
+<tr><td class="sk">सहधर्मचारिणी</td><td>a woman who walks with one in dharma</td><td class="mono">saptami tatpurusha</td></tr>
+<tr><td class="sk">प्रासाद</td><td>palace</td><td class="mono">pra + sad + ghan</td></tr>
+<tr><td class="sk">श्लाघनीय</td><td>worthy of praise</td><td class="mono">shlagh + aniyar</td></tr>
+<tr><td class="sk">वल्कल</td><td>garment of tree bark</td><td class="mono">—</td></tr>
+</tbody>
+</table>
+</div>
+
+<p class="rv" style="margin-top:30px">And finally — the whole lesson at a glance:</p>
+<div class="tbl-wrap rv">
+<table>
+<thead><tr><th>Point</th><th>Detail</th></tr></thead>
+<tbody>
+<tr><td><b>Source</b></td><td>Pratimanatakam</td></tr>
+<tr><td><b>Author</b></td><td>The great poet Bhasa (earliest master of Sanskrit drama)</td></tr>
+<tr><td><b>Form</b></td><td>Dramatic excerpt — dialogue-driven</td></tr>
+<tr><td><b>Characters</b></td><td>Rama, Sita, Lakshmana, the Kanchukiy</td></tr>
+<tr><td><b>Referred to</b></td><td>Dasharatha, Kaikeyi, Manthara, Bharata</td></tr>
+<tr><td><b>Central event</b></td><td>The coronation stopped and Rama's departure for the forest</td></tr>
+<tr><td><b>Key verse</b></td><td>शरीरेऽरिः प्रहरति हृदये स्वजनस्तथा (verse 1)</td></tr>
+<tr><td><b>Sharpest line</b></td><td>किं क्षमा निर्मनस्विता (verse 8)</td></tr>
+<tr><td><b>Sita's line</b></td><td>ननु सहधर्मचारिणी खल्वहम्</td></tr>
+<tr><td><b>Rama's line</b></td><td>भरतो वा भवेद् राजा वयं वा ननु तत् समम्</td></tr>
+<tr><td><b>Central themes</b></td><td>Duty, forgiveness, partnership in dharma, renunciation</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+    <footer><b>Source:</b> Bhasa, ‘Pratimanatakam’ · NCERT ‘Bhaswati’, Lesson 2. All Sanskrit lines are quoted verbatim from the lesson; explanations are simplified.</footer>
+  </div>
+</div>
+<script>
+(function(){
+  var bar=document.getElementById('bar');
+  function onScroll(){
+    var h=document.documentElement;
+    var p=h.scrollTop/(h.scrollHeight-h.clientHeight||1);
+    bar.style.width=(p*100)+'%';
+  }
+  document.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  },{threshold:.14, rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.rv,.rv-s,.seal').forEach(function(el,i){
+    el.style.transitionDelay=(el.dataset.d||(i%5)*60)+'ms';
+    io.observe(el);
+  });
+
+  var toc=document.getElementById('toc');
+  var links=toc.querySelectorAll('a');
+  var secs=[];
+  links.forEach(function(l){
+    var el=document.getElementById(l.getAttribute('href').slice(1));
+    if(el) secs.push({el:el,link:l});
+  });
+  var spy=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting){
+        links.forEach(function(l){l.classList.remove('active');});
+        var m=secs.filter(function(s){return s.el===e.target;})[0];
+        if(m){
+          m.link.classList.add('active');
+          if(window.innerWidth<=1000){
+            m.link.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});
+          }
+        }
+      }
+    });
+  },{rootMargin:'-8% 0px -78% 0px'});
+  secs.forEach(function(s){spy.observe(s.el);});
+
+  links.forEach(function(l){
+    l.addEventListener('click',function(ev){
+      ev.preventDefault();
+      var el=document.getElementById(l.getAttribute('href').slice(1));
+      if(el){ el.scrollIntoView({behavior:'smooth',block:'start'}); history.replaceState(null,'','#'+l.getAttribute('href').slice(1)); }
+    });
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Naikenapi Samam Gata Vasumati — Class 12 Sanskrit · Animated Notes</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,400&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{ --font-display:'Instrument Serif', Georgia, serif; --font-body:'Crimson Pro', Georgia, serif; }
+
+
+:root{
+  --bg:#faf7f5; --surface:#ffffff; --surface2:#f4ece3; --surface3:#efe4d7;
+  --border:rgba(60,40,20,.13); --border2:rgba(60,40,20,.22);
+  --text:#2b2118; --text-dim:#6f5f4d; --text-faint:#9a8874;
+  --terra:#c2410c; --terra-dim:#fbe7dc; --terra-line:rgba(194,65,12,.28);
+  --sage:#4d7c0f; --sage-dim:#eef4de; --sage-line:rgba(77,124,15,.28);
+  --gold:#a9791f; --gold-dim:#f8eed6;
+  --shadow:0 1px 2px rgba(60,40,20,.05), 0 8px 24px -12px rgba(60,40,20,.18);
+  --shadow-lg:0 2px 4px rgba(60,40,20,.06), 0 24px 48px -20px rgba(60,40,20,.28);
+  --font-display:'Instrument Serif', Georgia, serif;
+  --font-body:'Crimson Pro', Georgia, 'Times New Roman', serif;
+  --font-mono:'JetBrains Mono', ui-monospace, monospace;
+  --radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#171310; --surface:#211b16; --surface2:#2a231d; --surface3:#332a22;
+    --border:rgba(255,235,210,.10); --border2:rgba(255,235,210,.20);
+    --text:#f2e9dc; --text-dim:#b3a291; --text-faint:#8a7a69;
+    --terra:#e8825a; --terra-dim:#3a2419; --terra-line:rgba(232,130,90,.32);
+    --sage:#a3c463; --sage-dim:#252d18; --sage-line:rgba(163,196,99,.30);
+    --gold:#d8ac5c; --gold-dim:#33290f;
+    --shadow:0 1px 2px rgba(0,0,0,.3), 0 8px 24px -12px rgba(0,0,0,.6);
+    --shadow-lg:0 2px 4px rgba(0,0,0,.35), 0 24px 48px -20px rgba(0,0,0,.7);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--text);
+  font-family:var(--font-body); font-size:17px; line-height:1.72;
+  -webkit-font-smoothing:antialiased;
+  background-image:
+    radial-gradient(900px 420px at 82% -8%, var(--terra-dim), transparent 70%),
+    radial-gradient(700px 380px at 8% 4%, var(--sage-dim), transparent 72%);
+  background-attachment:fixed;
+}
+body::before{
+  content:""; position:fixed; inset:0; pointer-events:none; z-index:0; opacity:.5;
+  background-image:repeating-linear-gradient(0deg, transparent 0 27px, var(--border) 27px 28px);
+  mask-image:linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
+}
+.progress{position:fixed; top:0; left:0; right:0; height:3px; background:transparent; z-index:300}
+.progress-bar{height:100%; width:0; background:linear-gradient(90deg,var(--sage),var(--terra)); transition:width .1s linear}
+.wrap{max-width:1360px; margin:0 auto; padding:44px 40px 80px; position:relative; z-index:1;
+  display:grid; grid-template-columns:186px 1fr; gap:0 48px}
+.main{min-width:0}
+
+/* ---------- TOC ---------- */
+.toc{position:sticky; top:26px; align-self:start; padding:14px 0; grid-row:1 / -1;
+  max-height:calc(100dvh - 52px); overflow-y:auto}
+.toc::-webkit-scrollbar{width:3px}
+.toc::-webkit-scrollbar-thumb{background:var(--border2); border-radius:2px}
+.toc-title{font-family:var(--font-mono); font-size:9px; font-weight:700; text-transform:uppercase;
+  letter-spacing:2.2px; color:var(--text-faint); padding:0 0 10px; margin-bottom:10px;
+  border-bottom:1px solid var(--border)}
+.toc a{display:block; font-size:11.5px; color:var(--text-dim); text-decoration:none;
+  padding:5px 9px; border-radius:6px; border-left:2px solid transparent;
+  transition:color .15s, background .15s, border-color .15s; line-height:1.45; margin-bottom:1px}
+.toc a:hover{color:var(--text); background:var(--surface2)}
+.toc a.active{color:var(--text); background:var(--surface); border-left-color:var(--terra); font-weight:600}
+
+/* ---------- Hero ---------- */
+.hero{padding:8px 0 54px}
+.kicker{font-family:var(--font-mono); font-size:10px; letter-spacing:2.4px; text-transform:uppercase;
+  color:var(--terra); font-weight:700; margin:0 0 18px}
+.hero h1{font-family:var(--font-display); font-weight:400; font-size:clamp(46px,7.4vw,92px);
+  line-height:.98; margin:0 0 6px; letter-spacing:-.02em}
+.hero .lat{font-family:var(--font-mono); font-size:12px; letter-spacing:3px; text-transform:uppercase;
+  color:var(--text-faint); margin:0 0 24px}
+.hero .lede{font-size:clamp(18px,2vw,22px); line-height:1.6; color:var(--text-dim); max-width:62ch; margin:0 0 30px}
+.hero .lede strong{color:var(--text); font-weight:600}
+.chips{display:flex; flex-wrap:wrap; gap:10px; margin-bottom:8px}
+.chip{display:inline-flex; align-items:center; gap:8px; padding:9px 15px; border-radius:999px;
+  background:var(--surface); border:1px solid var(--border); font-family:var(--font-mono);
+  font-size:11px; letter-spacing:.4px; color:var(--text-dim); box-shadow:var(--shadow)}
+.chip b{color:var(--text); font-weight:700}
+.dot{width:6px; height:6px; border-radius:50%; background:var(--terra); flex:0 0 auto}
+.dot.s{background:var(--sage)}
+.dot.g{background:var(--gold)}
+
+/* ---------- Sections ---------- */
+.sec{padding:52px 0 8px; scroll-margin-top:64px; border-top:1px solid var(--border)}
+.sec:first-of-type{border-top:none; padding-top:24px}
+.sec-head{display:flex; align-items:baseline; gap:14px; margin-bottom:8px}
+.sec-num{font-family:var(--font-mono); font-size:11px; font-weight:700; letter-spacing:1.6px;
+  color:var(--surface); background:var(--terra); padding:4px 9px; border-radius:5px; flex:0 0 auto;
+  transform:translateY(-2px)}
+.sec h2{font-family:var(--font-display); font-weight:400; font-size:clamp(27px,3.4vw,40px);
+  line-height:1.1; margin:0; letter-spacing:-.01em}
+.sec .sub{color:var(--text-faint); font-family:var(--font-mono); font-size:11px; letter-spacing:1.4px;
+  text-transform:uppercase; margin:0 0 26px}
+.sec p{margin:0 0 18px; max-width:74ch}
+.sec p.wide{max-width:none}
+
+/* ---------- Reveal ---------- */
+.rv{opacity:0; transform:translateY(20px); transition:opacity .7s cubic-bezier(.2,.7,.3,1), transform .7s cubic-bezier(.2,.7,.3,1)}
+.rv.in{opacity:1; transform:none}
+.rv-s{opacity:0; transform:scale(.94); transition:opacity .6s ease, transform .6s cubic-bezier(.2,.8,.3,1)}
+.rv-s.in{opacity:1; transform:none}
+
+/* ---------- Scene: guru & student ---------- */
+.scene{display:flex; align-items:center; justify-content:center; gap:clamp(28px,7vw,90px);
+  padding:38px 20px; margin:6px 0 26px; background:var(--surface2); border:1px solid var(--border);
+  border-radius:var(--radius); position:relative; overflow:hidden}
+.scene::after{content:""; position:absolute; inset:auto 0 0 0; height:1px; background:var(--border)}
+.fig{display:flex; flex-direction:column; align-items:center; gap:12px}
+.fig .body{width:74px; height:74px; border-radius:50%; background:var(--terra);
+  box-shadow:inset 0 -10px 0 rgba(0,0,0,.10); position:relative}
+.fig.st .body{width:52px; height:52px; background:var(--sage)}
+.fig .body::before{content:""; position:absolute; left:50%; top:-20px; width:32px; height:32px;
+  margin-left:-16px; border-radius:50%; background:inherit; box-shadow:inset 0 -6px 0 rgba(0,0,0,.10)}
+.fig.st .body::before{width:24px; height:24px; margin-left:-12px; top:-15px}
+.fig .lbl{font-family:var(--font-mono); font-size:10px; letter-spacing:1.4px; text-transform:uppercase;
+  color:var(--text-dim); text-align:center}
+.fig.guru{animation:settle 5s ease-in-out infinite}
+.fig.stu{animation:settle 5s ease-in-out infinite .8s}
+@keyframes settle{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.link{height:2px; width:clamp(40px,9vw,120px); background:linear-gradient(90deg,var(--terra),var(--sage));
+  border-radius:2px; opacity:.5}
+
+/* ---------- Etymology ---------- */
+.ety{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin:22px 0 8px}
+.ety .part{background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:16px 18px;
+  box-shadow:var(--shadow)}
+.ety .sk{font-family:var(--font-display); font-size:24px; color:var(--terra); line-height:1.2}
+.ety .mn{font-size:14.5px; color:var(--text-dim); margin-top:4px}
+
+/* ---------- Verse ---------- */
+.verse{background:var(--surface); border:1px solid var(--border); border-left:3px solid var(--terra);
+  border-radius:12px; padding:24px 26px; margin:20px 0 24px; box-shadow:var(--shadow); position:relative}
+.verse .sk{font-family:var(--font-display); font-size:clamp(19px,2.3vw,25px); line-height:1.75;
+  color:var(--text); margin:0 0 12px}
+.verse .tr{font-size:16px; color:var(--text-dim); margin:0; padding-top:12px; border-top:1px dashed var(--border2)}
+.verse .tag{position:absolute; top:-10px; left:20px; background:var(--terra); color:#fff;
+  font-family:var(--font-mono); font-size:9px; letter-spacing:1.6px; text-transform:uppercase;
+  padding:3px 9px; border-radius:4px}
+.verse.sage{border-left-color:var(--sage)}
+.verse.sage .tag{background:var(--sage)}
+
+/* ---------- Cards ---------- */
+.grid{display:grid; gap:14px; margin:22px 0 10px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(215px,1fr))}
+.card{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius);
+  padding:20px 22px; box-shadow:var(--shadow); transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+  min-width:0; overflow-wrap:break-word}
+.card:hover{transform:translateY(-3px); box-shadow:var(--shadow-lg); border-color:var(--border2)}
+.card .n{font-family:var(--font-mono); font-size:10px; font-weight:700; letter-spacing:1.4px;
+  color:var(--terra); margin-bottom:9px; display:block}
+.card .sk{font-family:var(--font-display); font-size:20px; line-height:1.35; margin-bottom:7px; display:block}
+.card .mn{font-size:15.5px; color:var(--text-dim); line-height:1.62}
+.card.sage .n{color:var(--sage)}
+.card.gold .n{color:var(--gold)}
+
+/* ---------- Ladder (five devas) ---------- */
+.ladder{position:relative; margin:26px 0 10px; padding-left:38px}
+.ladder::before{content:""; position:absolute; left:13px; top:14px; bottom:14px; width:2px;
+  background:linear-gradient(180deg,var(--terra),var(--sage)); opacity:.35; border-radius:2px}
+.ladder .step{position:relative; margin-bottom:14px}
+.ladder .step::before{content:""; position:absolute; left:-32px; top:22px; width:12px; height:12px;
+  border-radius:50%; background:var(--surface); border:2.5px solid var(--terra); box-sizing:border-box}
+.ladder .step:nth-child(2)::before{border-color:var(--gold)}
+.ladder .step:nth-child(3)::before{border-color:var(--sage)}
+.ladder .step:nth-child(4)::before{border-color:var(--terra)}
+.ladder .card{margin:0}
+
+/* ---------- Seal ---------- */
+.seals{display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:16px; margin:26px 0 12px}
+.seal{text-align:center; padding:26px 16px; border-radius:12px; border:2px solid var(--terra-line);
+  background:var(--terra-dim); color:var(--terra); transform:scale(1.35); opacity:0;
+  transition:transform .5s cubic-bezier(.2,.9,.3,1.3), opacity .45s ease}
+.seal.in{transform:scale(1) rotate(-1.2deg); opacity:1}
+.seal .sk{font-family:var(--font-display); font-size:19px; line-height:1.4; display:block; margin-bottom:5px}
+.seal .mn{font-family:var(--font-mono); font-size:10px; letter-spacing:1.2px; text-transform:uppercase; opacity:.85}
+
+/* ---------- Flow (three tests) ---------- */
+.flow{display:grid; gap:12px; margin:22px 0 10px}
+.flow .row{display:grid; grid-template-columns:44px 1fr; gap:16px; align-items:start;
+  background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:18px 20px;
+  box-shadow:var(--shadow); transition:border-color .2s, transform .2s}
+.flow .row:hover{border-color:var(--border2); transform:translateX(2px)}
+.flow .idx{font-family:var(--font-mono); font-size:13px; font-weight:700; color:var(--surface);
+  background:var(--sage); width:32px; height:32px; border-radius:8px; display:grid; place-items:center}
+.flow .row:nth-child(2) .idx{background:var(--gold)}
+.flow .row:nth-child(3) .idx{background:var(--terra)}
+.flow .sk{font-family:var(--font-display); font-size:18px; display:block; margin-bottom:5px}
+.flow .mn{font-size:15.5px; color:var(--text-dim); margin:0}
+
+/* ---------- Tables ---------- */
+.tbl-wrap{overflow-x:auto; margin:20px 0 12px; border:1px solid var(--border); border-radius:12px;
+  background:var(--surface); box-shadow:var(--shadow)}
+table{border-collapse:collapse; width:100%; font-size:15px; min-width:520px}
+thead th{position:sticky; top:0; background:var(--surface2); text-align:left; padding:12px 16px;
+  font-family:var(--font-mono); font-size:10px; letter-spacing:1.3px; text-transform:uppercase;
+  color:var(--text-dim); font-weight:700; border-bottom:1px solid var(--border2); white-space:nowrap}
+tbody td{padding:11px 16px; border-bottom:1px solid var(--border); vertical-align:top}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:nth-child(even){background:color-mix(in srgb, var(--surface2) 55%, transparent)}
+tbody tr:hover{background:var(--surface3)}
+td .sk{font-family:var(--font-display); font-size:17px; color:var(--text)}
+td.mono{font-family:var(--font-mono); font-size:12px; color:var(--text-faint); white-space:nowrap}
+.num{text-align:right; font-variant-numeric:tabular-nums}
+
+/* ---------- Callout ---------- */
+.note{border:1px solid var(--sage-line); background:var(--sage-dim); border-radius:12px;
+  padding:18px 22px; margin:22px 0; font-size:16px; color:var(--text)}
+.note b{font-weight:700}
+.note.warn{border-color:var(--terra-line); background:var(--terra-dim)}
+.note .lb{font-family:var(--font-mono); font-size:9.5px; letter-spacing:1.6px; text-transform:uppercase;
+  color:var(--sage); display:block; margin-bottom:6px; font-weight:700}
+.note.warn .lb{color:var(--terra)}
+
+/* ---------- Footer ---------- */
+footer{margin-top:64px; padding-top:26px; border-top:1px solid var(--border); color:var(--text-faint);
+  font-size:13.5px; line-height:1.7}
+footer b{color:var(--text-dim)}
+
+@media (max-width:1000px){
+  .wrap{grid-template-columns:1fr; padding:0 22px 64px}
+  .toc{position:sticky; top:0; z-index:200; max-height:none; display:flex; gap:5px; align-items:center;
+    overflow-x:auto; background:var(--bg); border-bottom:1px solid var(--border);
+    padding:11px 22px; margin:0 -22px; grid-row:auto}
+  .toc::-webkit-scrollbar{display:none}
+  .toc-title{display:none}
+  .toc a{white-space:nowrap; flex-shrink:0; border-left:none; border-bottom:2px solid transparent;
+    border-radius:6px 6px 0 0; padding:6px 11px; font-size:11px; margin-bottom:0}
+  .toc a.active{border-left:none; border-bottom-color:var(--terra); background:var(--surface)}
+  .main{padding-top:26px}
+  .sec{scroll-margin-top:56px}
+  .hero{padding-bottom:34px}
+}
+@media (max-width:560px){
+  body{font-size:16px}
+  .scene{gap:22px; padding:28px 12px}
+  .fig .body{width:58px; height:58px}
+  .fig.st .body{width:44px; height:44px}
+  .sec-num{display:none}
+  .flow .row{grid-template-columns:1fr; gap:10px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important; transition:none!important}
+  .rv,.rv-s,.seal{opacity:1!important; transform:none!important}
+}
+
+
+</style>
+</head>
+<body>
+<div class="progress"><div class="progress-bar" id="bar"></div></div>
+<div class="wrap">
+  <nav class="toc" id="toc">
+    <div class="toc-title">Contents</div>
+    <a href="#s1">The Novel's Doorway</a><a href="#s2">Sindhul's Decision</a><a href="#s3">Munja's Fear</a><a href="#s4">The Order to Kill</a><a href="#s5">Vatsaraja's Reply</a><a href="#s6">Saving Bhoja</a><a href="#s7">The Closing Verse</a><a href="#s8">Four Characters</a><a href="#s9">Glossary & Recap</a>
+  </nav>
+  <div class="main">
+    <header class="hero">
+      <p class="kicker rv">CLASS 12 SANSKRIT · BHASWATI · LESSON SIX</p>
+      <h1 class="rv" data-d="60">Naikenapi Samam Gata Vasumati</h1>
+      <p class="lat rv" data-d="120">नैकेनापि समं गता वसुमती · THE EARTH GOES WITH NO ONE</p>
+      <p class="lede rv" data-d="180">From Ballala Sena's ‘Bhojaprabandha’. An old king's hard decision, an uncle's greed, a servant's conscience — and finally the verse that rises from <strong>the mouth of death</strong>.</p>
+      <div class="chips rv" data-d="240"><span class="chip"><span class="dot "></span>Passages <b>3</b></span><span class="chip"><span class="dot s"></span>Verses <b>2</b></span><span class="chip"><span class="dot g"></span>Characters <b>5</b></span><span class="chip"><span class="dot "></span>Glossary <b>49</b></span></div>
+    </header>
+    <section class="sec" id="s1"><div class="sec-head rv"><span class="sec-num">01</span><h2>The Novel's Doorway</h2></div>
+<p class="rv">Sindhul, the king of Dhara, has grown old. He has a small son — Bhoja, five years old. And he has a powerful younger brother — Munja. The king must decide who inherits the kingdom. It is a decision that turns the whole story.</p>
+<div class="scene rv">
+  <div class="fig guru"><div class="body"></div><div class="lbl">Sindhul<br>the father</div></div>
+  <div class="link"></div>
+  <div class="fig st"><div class="body"></div><div class="lbl">Bhoja<br>the child</div></div>
+</div>
+<p class="rv">This lesson comes from <strong>‘Bhojaprabandha’</strong> by <strong>Ballala Sena</strong> — a collection of tales about King Bhoja and the poets of his court. This excerpt is titled <em>‘Bhojarajasya Rajyapraptiprabandha’</em> — how Bhoja came to the throne.</p>
+<div class="grid g3">
+  <div class="card rv-s"><span class="n">WORK</span><span class="sk">भोजप्रबन्ध</span><span class="mn">Tales of King Bhoja of Dhara and his court — one of the most popular story-collections in Sanskrit.</span></div>
+  <div class="card sage rv-s" data-d="90"><span class="n">AUTHOR</span><span class="sk">बल्लाल सेन</span><span class="mn">A sixteenth-century poet. His storytelling is simple, lively and full of dialogue.</span></div>
+  <div class="card gold rv-s" data-d="180"><span class="n">FORM</span><span class="sk">Prose + 2 verses</span><span class="mn">Mainly prose narrative, with two verses — one at the turning point, one carrying the moral.</span></div>
+</div>
+<div class="note rv"><span class="lb">The characters</span>
+<b>Sindhul</b> — the aged king of Dhara. <b>Bhoja</b> — his son. <b>Munja</b> — Sindhul's younger brother, immensely strong. <b>Buddhisagara</b> — the chief minister. <b>The brahmin</b> — an astrologer. <b>Vatsaraja</b> — king of Bengal. <b>The kapalika</b> — a yogi.</div>
+</section><section class="sec" id="s2"><div class="sec-head rv"><span class="sec-num">02</span><h2>Sindhul's Decision</h2></div>
+<p class="rv">Now the mind of King Sindhul — and it is one of the most <strong>honest pieces of political reasoning</strong> in Sanskrit literature:</p>
+<div class="verse rv"><span class="tag">Passage 1</span>
+  <p class="sk">पुरा धाराराज्ये सिन्धुल-संज्ञो राजा चिरं प्रजाः पर्यपालयत्। तस्य वार्धक्ये भोज इति पुत्रः समजनि। सः यदा पञ्चवार्षिकस्तदा पिता ह्यात्मनो जरां ज्ञात्वा मुख्यामात्यानाहूय अनुजं मुञ्जं महाबलमालोक्य पुत्रं च बालं संवीक्ष्य विचारयामास — यद्यहं राज्यलक्ष्मीभारधारणसमर्थं सहोदरमपहाय राज्यं पुत्राय प्रयच्छामि, तदा लोकापवादः। अथ वा बालं मे पुत्रं मुञ्जो राज्यलोभाद् विषादिना मारयिष्यति, तदा दत्तमपि राज्यं वृथा। पुत्रहानिर्वंशोच्छेदश्च इति विचार्य राज्यं मुञ्जाय दत्त्वा तदुत्सङ्गे भोजम् आत्मानं मुमोच।</p>
+  <p class="tr">Long ago in the kingdom of Dhara a king named Sindhul tended his people for many years. In his old age a son named Bhoja was born to him. When the boy was five, the father, knowing his own age, called his chief ministers, looked at his mighty younger brother Munja and at his small son, and reasoned thus — if I set aside my capable brother and give the kingdom to my son, there will be public blame. Or else Munja, out of greed for the kingdom, will kill my child by poison, and then the kingdom given will be useless — the loss of a son and the end of the line. Thinking this, he gave the kingdom to Munja, placed Bhoja in his lap, and gave up his own body.</p>
+</div>
+<div class="flow">
+  <div class="row rv"><div class="idx">1</div><div><span class="sk">First fear — public blame</span><p class="mn">If I pass over a capable brother for a child, <strong>people will condemn it</strong>. The king cares what his subjects think.</p></div></div>
+  <div class="row rv" data-d="90"><div class="idx">2</div><div><span class="sk">Second fear — the child's death</span><p class="mn">If Bhoja gets the throne, <strong>Munja will kill him</strong>. This is not suspicion — it is knowledge of human nature.</p></div></div>
+  <div class="row rv" data-d="180"><div class="idx">3</div><div><span class="sk">Third fear — the end of the line</span><p class="mn">If the son dies, <strong>the dynasty ends</strong> — and the kingdom given away will have bought nothing.</p></div></div>
+</div>
+<div class="note warn rv"><span class="lb">Why this decision is great</span>
+Sindhul did <b>not</b> give the kingdom to his own son — and that was not injustice but <em>discernment</em>. He saw that giving the throne would kill the boy and waste the kingdom too. So he <strong>saved the son</strong>, not the throne. The rest of the story proves him right.</div>
+</section><section class="sec" id="s3"><div class="sec-head rv"><span class="sec-num">03</span><h2>Munja's Fear</h2></div>
+<p class="rv">Now <strong>Munja</strong> enters — a man who has the kingdom and still cannot rest. And with him comes the <strong>brahmin</strong> who makes a prediction:</p>
+<div class="verse sage rv"><span class="tag">Passage 4 (opening)</span>
+  <p class="sk">भोजविषयिणीम् इमां भविष्यवाणीं निशम्य मुञ्जो विच्छायवदनोऽभूत्। ततो राजा ब्राह्मणं सम्प्रेष्य निशीथे शयनमासाद्य व्यचिन्तयत् — यदि राजलक्ष्मीर्भोजकुमारं गमिष्यति, तदाहं जीवन्नपि मृतः।</p>
+  <p class="tr">Hearing this prophecy about Bhoja, Munja's face lost its colour. Then the king sent the brahmin away and, lying down at midnight, thought — if the fortune of royalty is to go to the boy Bhoja, then even while alive I am dead.</p>
+</div>
+<div class="grid g2">
+  <div class="card rv-s"><span class="n">THE PROPHECY</span><span class="sk">The throne will go to Bhoja</span><span class="mn">The astrologer said royal fortune would pass to Bhoja — that is, Munja's rule would not last.</span></div>
+  <div class="card sage rv-s" data-d="90"><span class="n">MUNJA'S REACTION</span><span class="sk">‘Alive, yet dead’</span><span class="mn">‘Dead even while living’ — life without the throne feels worthless. <strong>This is where greed begins.</strong></span></div>
+</div>
+<div class="note warn rv"><span class="lb">The first step of greed</span>
+Munja already had the kingdom — and was still dissatisfied. Why? Because he had learned it would not last. This is greed's first step: <b>no joy in what one holds, only anxiety about what comes next.</b> And that anxiety carries him all the way to murder.</div>
+</section><section class="sec" id="s4"><div class="sec-head rv"><span class="sec-num">04</span><h2>The Order to Kill</h2></div>
+<p class="rv">Now Munja gives a terrible order — and the order is for his own nephew:</p>
+<div class="verse rv"><span class="tag">Passage 4 (continued)</span>
+  <p class="sk">ततश्च अभुक्त एव सः एकाकी किमपि चिन्तयित्वा बङ्गदेशाधीश्वरं वत्सराजं समाकारितवान्। वत्सराजश्च धारानगरीं सम्प्राप्य राजानं प्रणिपत्योपविष्टः। राजा च सौधं निर्जनं विधाय वत्सराजं प्राह — त्वया भोजो भुवनेश्वरी-विपिने रात्रौ हन्तव्यः, छिन्नं च तस्य शिरः मत्पार्श्वे अन्तःपुरम् आनेतव्यम्।</p>
+  <p class="tr">Then, without having eaten, alone, having thought something over, he summoned Vatsaraja, the lord of Bengal. Vatsaraja came to Dhara, saluted the king and sat down. The king, making the palace deserted, said to him — you must kill Bhoja at night in the Bhuvaneshwari forest, and bring his severed head to me in the inner apartments.</p>
+</div>
+<div class="grid g3">
+  <div class="card rv-s"><span class="n">01</span><span class="sk">अभुक्त एव</span><span class="mn">Without eating — anxiety has taken his appetite. Greed's second step: <em>the loss of ordinary joy</em>.</span></div>
+  <div class="card rv-s" data-d="80"><span class="n">02</span><span class="sk">सौधं निर्जनं विधाय</span><span class="mn">Making the palace empty — no witnesses wanted. The third mark of a plot: <em>secrecy</em>.</span></div>
+  <div class="card sage rv-s" data-d="160"><span class="n">03</span><span class="sk">छिन्नं शिरः आनेतव्यम्</span><span class="mn">Bring the severed head — this is not just murder but a demand for <strong>proof</strong>. The depth of distrust.</span></div>
+</div>
+<div class="note warn rv"><span class="lb">Why ‘the Bhuvaneshwari forest’?</span>
+The forest of the goddess Bhuvaneshwari — a <b>sacred place</b>. Munja deliberately chose a religious site for the killing, because no one comes there at night. It is the clearest sign that greed turns even dharma into a tool — and that is what seals his own fate.</div>
+</section><section class="sec" id="s5"><div class="sec-head rv"><span class="sec-num">05</span><h2>Vatsaraja's Reply</h2></div>
+<p class="rv">Now comes <strong>Vatsaraja's reply</strong> — the bravest line in the lesson. He accepts the order, but <em>first</em> says one thing:</p>
+<div class="verse sage rv"><span class="tag">Vatsaraja speaks</span>
+  <p class="sk">एतन्निशम्य वत्सराजः उत्थाय नृपं नत्वा प्रावोचत् — यद्यपि देवादेशः प्रमाणम्, पुनरपि किञ्चिद् वक्तुकामोऽस्मि, सापराधमपि मे वचः क्षन्तव्यम्। देव! पुत्रवधो न कदापि हिताय भवतीति।</p>
+  <p class="tr">Hearing this, Vatsaraja rose, bowed to the king and said — though your command is itself the authority, still I wish to say something; my words, though blameworthy, should be forgiven. Sire! The killing of a son never leads to any good.</p>
+</div>
+<div class="grid g2">
+  <div class="card rv-s"><span class="n">FIRST — HUMILITY</span><span class="sk">देवादेशः प्रमाणम्</span><span class="mn">‘Your command is the authority’ — he accepts the right to command before speaking. That is why he is heard.</span></div>
+  <div class="card sage rv-s" data-d="90"><span class="n">THEN — TRUTH</span><span class="sk">सापराधमपि मे वचः</span><span class="mn">‘Though my words be a fault, forgive them’ — he knows the advice is bitter, and says it anyway.</span></div>
+</div>
+<div class="note rv"><span class="lb">There is a whole method here</span>
+Vatsaraja refuses to separate <b>protest</b> from <b>respect</b>. He first accepts the command, then says his word — and says it in a single sentence: <em>‘the killing of a son never leads to any good.’</em> <strong>Advice is only advice when it is given with respect.</strong> The one who speaks without respect is not heard.</div>
+</section><section class="sec" id="s6"><div class="sec-head rv"><span class="sec-num">06</span><h2>Saving Bhoja</h2></div>
+<p class="rv">Now the most dramatic stretch — <strong>Vatsaraja saves Bhoja</strong>:</p>
+<div class="verse rv"><span class="tag">Passage 5</span>
+  <p class="sk">वत्सराजस्य इदं वचनमाकर्ण्य कुपितो राजा प्राह — त्वं मम सेवकोऽसि, मया यत्कथ्यते त्वया तद् विधेयम्। पुनः वत्सराजः राजाज्ञा पालनीयैवेति मत्वा तूष्णीं बभूव। अनन्तरम् अनिच्छन्नपि वत्सराजः भोजं रथे निवेश्य रात्रौ वनं नीतवान्। तत्र आत्मनो वधयोजनां ज्ञात्वा भोजः किमपि वत्सराजं कथितवान्। तद्वचनैः वैराग्यमापन्नो वत्सराजः तं न हतवान्, अपितु गृहमागत्य भोजं गृहाभ्यन्तरे भूमौ निक्षिप्य ररक्ष।</p>
+  <p class="tr">Hearing this, the angry king said — you are my servant; what I say, you must do. Again Vatsaraja, thinking that the king's command must indeed be obeyed, fell silent. Then, though unwilling, he placed Bhoja in a chariot and took him to the forest at night. There, learning of the plan for his death, Bhoja said something to Vatsaraja; and by those words Vatsaraja was moved to detachment — he did not kill him, but returning home, hid Bhoja in the ground inside the house and protected him.</p>
+</div>
+<div class="flow">
+  <div class="row rv"><div class="idx">1</div><div><span class="sk">The weight of the order</span><p class="mn">‘You are my servant’ — the king presses his authority. Vatsaraja falls silent.</p></div></div>
+  <div class="row rv" data-d="90"><div class="idx">2</div><div><span class="sk">Chariot and forest</span><p class="mn">He takes Bhoja along — <em>unwillingly</em>. Caught between duty and conscience.</p></div></div>
+  <div class="row rv" data-d="180"><div class="idx">3</div><div><span class="sk">Bhoja's words</span><p class="mn">Knowing he is to die, Bhoja says something — and that very thing changes Vatsaraja's mind.</p></div></div>
+  <div class="row rv" data-d="270"><div class="idx">4</div><div><span class="sk">Detachment, then protection</span><p class="mn"><strong>Vairagya</strong> arose — the sense of how fleeting everything is. He did not kill Bhoja but <em>hid him and saved him</em>.</p></div></div>
+</div>
+<div class="note warn rv"><span class="lb">Compassion comes from detachment</span>
+Notice — Vatsaraja did not spare Bhoja out of fear, nor for profit. He spared him out of <b>vairagya</b> — the understanding that throne, rank and life are all fleeting, so why kill an innocent? <strong>Only one who is free of the world can be kind to it.</strong></div>
+<p class="rv">Then he has a <strong>counterfeit head</strong> made and takes it to the king — and from that moment the closing verse is born.</p>
+</section><section class="sec" id="s7"><div class="sec-head rv"><span class="sec-num">07</span><h2>The Closing Verse</h2></div>
+<p class="rv">Now the verse that gives the lesson its name — and carries the whole story. The king asks, ‘what did he say as he died?’ — and the answer comes as a verse:</p>
+<div class="verse sage rv"><span class="tag">Verse 2</span>
+  <p class="sk">मान्धाता च महीपतिः कृतयुगालङ्कारभूतो गतः सेतुर्येन महोदधौ विरचितः क्वासौ दशास्यान्तकः॥<br>अन्ये वापि युधिष्ठिरप्रभृतयो याता दिवं भूपते! नैकेनापि समं गता वसुमती नूनं त्वया यास्यति॥</p>
+  <p class="tr">King Mandhata — the ornament of the golden age — is gone; where is he who built a bridge across the ocean, the destroyer of the ten-headed Ravana? Others too, Yudhishthira and the rest, have departed to heaven. O king! This earth has not gone with any one man — surely it will go with you too.</p>
+</div>
+<div class="grid g3">
+  <div class="card rv-s"><span class="n">EXAMPLE 01</span><span class="sk">मान्धाता</span><span class="mn">The ideal king of the golden age — <em>gone</em>.</span></div>
+  <div class="card rv-s" data-d="80"><span class="n">EXAMPLE 02</span><span class="sk">राम</span><span class="mn">Who bridged the ocean and destroyed Ravana — <em>where is he now?</em></span></div>
+  <div class="card sage rv-s" data-d="160"><span class="n">EXAMPLE 03</span><span class="sk">युधिष्ठिर and others</span><span class="mn">Even Dharmaraja departed for heaven — no one stayed.</span></div>
+</div>
+<div class="note warn rv"><span class="lb">The real argument of the verse</span>
+Bhoja says — <b>‘the earth has not gone with any one man’</b>. The greatest kings in history departed; the earth remained. So, Munja: what you took from my father will not go with you either — <strong>you will go, and it will stay.</strong> The verse is not a curse but a <em>fact</em> — and it is that fact which breaks Munja.</div>
+<p class="rv">This is why the lesson is titled <strong>‘Naikenapi Samam Gata Vasumati’</strong> — the earth goes with no one. The line is both the title of the lesson and its answer.</p>
+</section><section class="sec" id="s8"><div class="sec-head rv"><span class="sec-num">08</span><h2>Four Characters</h2></div>
+<p class="rv">Now look at the four characters together — and the lesson each one carries:</p>
+<div class="grid g2">
+  <div class="card rv-s"><span class="n">SINDHUL</span><span class="sk">The discerning father</span><span class="mn">He saved the <em>son</em>, not the throne, after counting three dangers. <b>Lesson:</b> take a large decision by looking at consequences, not feelings.</span></div>
+  <div class="card sage rv-s" data-d="80"><span class="n">MUNJA</span><span class="sk">The fall through greed</span><span class="mn">He had the kingdom and was still unfulfilled — ‘dead while alive’. He lost his appetite, cleared the witnesses, ordered his nephew killed. <b>Lesson:</b> greed, once begun, does not stop.</span></div>
+  <div class="card gold rv-s" data-d="160"><span class="n">VATSARAJA</span><span class="sk">Conscience wins</span><span class="mn">He obeyed but spoke the truth; then, moved by detachment, he saved an innocent. <b>Lesson:</b> an order and an injustice are not the same thing.</span></div>
+  <div class="card rv-s" data-d="240"><span class="n">BHOJA</span><span class="sk">Fearless understanding</span><span class="mn">Facing death, he still spoke a verse — not fear, but <em>insight</em>. <b>Lesson:</b> true knowledge holds even at the edge of death.</span></div>
+</div>
+<div class="note rv"><span class="lb">In today's life</span>
+<b>‘The earth goes with no one’</b> — as true now as then. Rank, money and property that we pile up do not travel with us. That is why the story speaks in two directions: <em>greed yields nothing</em>, and <em>those in power must protect the innocent</em> — whatever the order may say.</div>
+</section><section class="sec" id="s9"><div class="sec-head rv"><span class="sec-num">09</span><h2>Glossary & Recap</h2></div>
+<p class="rv">These are the words the board paper asks about. The full glossary:</p>
+<div class="tbl-wrap rv">
+<table>
+<thead><tr><th>Word</th><th>Meaning</th><th>Derivation / note</th></tr></thead>
+<tbody>
+<tr><td class="sk">प्रबन्ध</td><td>a tale, a connected narrative</td><td class="mono">pra + bandh + ghan</td></tr>
+<tr><td class="sk">पर्यपालयत्</td><td>tended, protected</td><td class="mono">pari + pal + lan</td></tr>
+<tr><td class="sk">वार्धक्य</td><td>old age</td><td class="mono">vriddha + shyan</td></tr>
+<tr><td class="sk">समजनि</td><td>was born</td><td class="mono">sam + jan + lan</td></tr>
+<tr><td class="sk">जरा</td><td>old age, decay</td><td class="mono">—</td></tr>
+<tr><td class="sk">मुख्यामात्य</td><td>chief minister</td><td class="mono">karmadharaya</td></tr>
+<tr><td class="sk">अनुज</td><td>younger brother</td><td class="mono">anu + jan + da</td></tr>
+<tr><td class="sk">सहोदर</td><td>own brother</td><td class="mono">samana + udara</td></tr>
+<tr><td class="sk">लोकापवाद</td><td>public blame</td><td class="mono">shashthi tatpurusha</td></tr>
+<tr><td class="sk">विषादि</td><td>poison and the like</td><td class="mono">—</td></tr>
+<tr><td class="sk">वृथा</td><td>in vain</td><td class="mono">—</td></tr>
+<tr><td class="sk">पुत्रहानि</td><td>loss of a son</td><td class="mono">shashthi tatpurusha</td></tr>
+<tr><td class="sk">वंशोच्छेद</td><td>the end of the line</td><td class="mono">shashthi tatpurusha</td></tr>
+<tr><td class="sk">उत्सङ्ग</td><td>lap</td><td class="mono">—</td></tr>
+<tr><td class="sk">मुमोच</td><td>released, gave up</td><td class="mono">much + lan</td></tr>
+<tr><td class="sk">भविष्यवाणी</td><td>prophecy</td><td class="mono">—</td></tr>
+<tr><td class="sk">विच्छायवदन</td><td>with a pale face</td><td class="mono">bahuvrihi</td></tr>
+<tr><td class="sk">सम्प्रेष्य</td><td>having sent away</td><td class="mono">sam + pra + ish + lyap</td></tr>
+<tr><td class="sk">निशीथ</td><td>midnight</td><td class="mono">—</td></tr>
+<tr><td class="sk">शयन</td><td>bed</td><td class="mono">shi + ach</td></tr>
+<tr><td class="sk">अभुक्त</td><td>having not eaten</td><td class="mono">nan tatpurusha</td></tr>
+<tr><td class="sk">एकाकी</td><td>alone</td><td class="mono">eka + aki</td></tr>
+<tr><td class="sk">समाकारितवान्</td><td>summoned</td><td class="mono">sam + a + kri + nich</td></tr>
+<tr><td class="sk">प्रणिपत्य</td><td>having bowed</td><td class="mono">pra + ni + pat + lyap</td></tr>
+<tr><td class="sk">सौध</td><td>palace</td><td class="mono">—</td></tr>
+<tr><td class="sk">निर्जन</td><td>deserted</td><td class="mono">nir + jana</td></tr>
+<tr><td class="sk">अन्तःपुर</td><td>inner apartments</td><td class="mono">—</td></tr>
+<tr><td class="sk">देवादेश</td><td>the king's command</td><td class="mono">shashthi tatpurusha</td></tr>
+<tr><td class="sk">प्रमाण</td><td>authority, proof</td><td class="mono">pra + ma + lyut</td></tr>
+<tr><td class="sk">सापराध</td><td>with a fault</td><td class="mono">sa + aparadha</td></tr>
+<tr><td class="sk">क्षन्तव्य</td><td>to be forgiven</td><td class="mono">ksham + tavya</td></tr>
+<tr><td class="sk">पुत्रवध</td><td>killing of a son</td><td class="mono">shashthi tatpurusha</td></tr>
+<tr><td class="sk">आकर्ण्य</td><td>having heard</td><td class="mono">a + karna + lyap</td></tr>
+<tr><td class="sk">विधेय</td><td>to be done</td><td class="mono">vi + dha + yat</td></tr>
+<tr><td class="sk">तूष्णीम्</td><td>silently</td><td class="mono">—</td></tr>
+<tr><td class="sk">अनिच्छन्</td><td>unwilling</td><td class="mono">nan + ichchhat</td></tr>
+<tr><td class="sk">निवेश्य</td><td>having seated, placed</td><td class="mono">ni + vish + nich + lyap</td></tr>
+<tr><td class="sk">वधयोजना</td><td>plan of killing</td><td class="mono">shashthi tatpurusha</td></tr>
+<tr><td class="sk">वैराग्य</td><td>detachment</td><td class="mono">vi + raga + shyan</td></tr>
+<tr><td class="sk">निक्षिप्य</td><td>having laid down, hidden</td><td class="mono">ni + kship + lyap</td></tr>
+<tr><td class="sk">कृत्रिमरूप</td><td>a counterfeit form</td><td class="mono">karmadharaya</td></tr>
+<tr><td class="sk">खड्गप्रहार</td><td>sword-stroke</td><td class="mono">shashthi tatpurusha</td></tr>
+<tr><td class="sk">कृतयुग</td><td>the golden age</td><td class="mono">karmadharaya</td></tr>
+<tr><td class="sk">अलङ्कारभूत</td><td>serving as an ornament</td><td class="mono">—</td></tr>
+<tr><td class="sk">महोदधि</td><td>the great ocean</td><td class="mono">karmadharaya</td></tr>
+<tr><td class="sk">दशास्यान्तक</td><td>the destroyer of the ten-headed one</td><td class="mono">shashthi tatpurusha</td></tr>
+<tr><td class="sk">दिवम्</td><td>heaven</td><td class="mono">—</td></tr>
+<tr><td class="sk">वसुमती</td><td>the earth</td><td class="mono">vasumat + ip</td></tr>
+<tr><td class="sk">नूनम्</td><td>surely</td><td class="mono">—</td></tr>
+</tbody>
+</table>
+</div>
+
+<p class="rv" style="margin-top:30px">And finally — the whole lesson at a glance:</p>
+<div class="tbl-wrap rv">
+<table>
+<thead><tr><th>Point</th><th>Detail</th></tr></thead>
+<tbody>
+<tr><td><b>Source</b></td><td>Bhojaprabandha</td></tr>
+<tr><td><b>Author</b></td><td>Ballala Sena</td></tr>
+<tr><td><b>Form</b></td><td>Prose with two verses</td></tr>
+<tr><td><b>Section</b></td><td>Bhojarajasya Rajyapraptiprabandha</td></tr>
+<tr><td><b>Characters</b></td><td>Sindhul, Bhoja, Munja, Buddhisagara, Vatsaraja</td></tr>
+<tr><td><b>Central event</b></td><td>The succession to the throne and the saving of Bhoja</td></tr>
+<tr><td><b>Key verse</b></td><td>मान्धाता च महीपतिः… (verse 2)</td></tr>
+<tr><td><b>Key line</b></td><td>नैकेनापि समं गता वसुमती</td></tr>
+<tr><td><b>Vatsaraja's line</b></td><td>पुत्रवधो न कदापि हिताय भवति</td></tr>
+<tr><td><b>Central themes</b></td><td>The fall through greed, protection of the innocent, the transience of the world</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+    <footer><b>Source:</b> Ballala Sena, ‘Bhojaprabandha’ — Bhojarajasya Rajyapraptiprabandha · NCERT ‘Bhaswati’, Lesson 6. The Sanskrit passages and verses are quoted verbatim from the lesson.</footer>
+  </div>
+</div>
+<script>
+(function(){
+  var bar=document.getElementById('bar');
+  function onScroll(){
+    var h=document.documentElement;
+    var p=h.scrollTop/(h.scrollHeight-h.clientHeight||1);
+    bar.style.width=(p*100)+'%';
+  }
+  document.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  },{threshold:.14, rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.rv,.rv-s,.seal').forEach(function(el,i){
+    el.style.transitionDelay=(el.dataset.d||(i%5)*60)+'ms';
+    io.observe(el);
+  });
+
+  var toc=document.getElementById('toc');
+  var links=toc.querySelectorAll('a');
+  var secs=[];
+  links.forEach(function(l){
+    var el=document.getElementById(l.getAttribute('href').slice(1));
+    if(el) secs.push({el:el,link:l});
+  });
+  var spy=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting){
+        links.forEach(function(l){l.classList.remove('active');});
+        var m=secs.filter(function(s){return s.el===e.target;})[0];
+        if(m){
+          m.link.classList.add('active');
+          if(window.innerWidth<=1000){
+            m.link.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});
+          }
+        }
+      }
+    });
+  },{rootMargin:'-8% 0px -78% 0px'});
+  secs.forEach(function(s){spy.observe(s.el);});
+
+  links.forEach(function(l){
+    l.addEventListener('click',function(ev){
+      ev.preventDefault();
+      var el=document.getElementById(l.getAttribute('href').slice(1));
+      if(el){ el.scrollIntoView({behavior:'smooth',block:'start'}); history.replaceState(null,'','#'+l.getAttribute('href').slice(1)); }
+    });
+  });
+})();
+</script>
+</body>
+</html>

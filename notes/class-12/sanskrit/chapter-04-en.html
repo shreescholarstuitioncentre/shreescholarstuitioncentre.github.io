@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dauvarikasya Nishtha — Class 12 Sanskrit · Animated Notes</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,400&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{ --font-display:'Instrument Serif', Georgia, serif; --font-body:'Crimson Pro', Georgia, serif; }
+
+
+:root{
+  --bg:#faf7f5; --surface:#ffffff; --surface2:#f4ece3; --surface3:#efe4d7;
+  --border:rgba(60,40,20,.13); --border2:rgba(60,40,20,.22);
+  --text:#2b2118; --text-dim:#6f5f4d; --text-faint:#9a8874;
+  --terra:#c2410c; --terra-dim:#fbe7dc; --terra-line:rgba(194,65,12,.28);
+  --sage:#4d7c0f; --sage-dim:#eef4de; --sage-line:rgba(77,124,15,.28);
+  --gold:#a9791f; --gold-dim:#f8eed6;
+  --shadow:0 1px 2px rgba(60,40,20,.05), 0 8px 24px -12px rgba(60,40,20,.18);
+  --shadow-lg:0 2px 4px rgba(60,40,20,.06), 0 24px 48px -20px rgba(60,40,20,.28);
+  --font-display:'Instrument Serif', Georgia, serif;
+  --font-body:'Crimson Pro', Georgia, 'Times New Roman', serif;
+  --font-mono:'JetBrains Mono', ui-monospace, monospace;
+  --radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#171310; --surface:#211b16; --surface2:#2a231d; --surface3:#332a22;
+    --border:rgba(255,235,210,.10); --border2:rgba(255,235,210,.20);
+    --text:#f2e9dc; --text-dim:#b3a291; --text-faint:#8a7a69;
+    --terra:#e8825a; --terra-dim:#3a2419; --terra-line:rgba(232,130,90,.32);
+    --sage:#a3c463; --sage-dim:#252d18; --sage-line:rgba(163,196,99,.30);
+    --gold:#d8ac5c; --gold-dim:#33290f;
+    --shadow:0 1px 2px rgba(0,0,0,.3), 0 8px 24px -12px rgba(0,0,0,.6);
+    --shadow-lg:0 2px 4px rgba(0,0,0,.35), 0 24px 48px -20px rgba(0,0,0,.7);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--text);
+  font-family:var(--font-body); font-size:17px; line-height:1.72;
+  -webkit-font-smoothing:antialiased;
+  background-image:
+    radial-gradient(900px 420px at 82% -8%, var(--terra-dim), transparent 70%),
+    radial-gradient(700px 380px at 8% 4%, var(--sage-dim), transparent 72%);
+  background-attachment:fixed;
+}
+body::before{
+  content:""; position:fixed; inset:0; pointer-events:none; z-index:0; opacity:.5;
+  background-image:repeating-linear-gradient(0deg, transparent 0 27px, var(--border) 27px 28px);
+  mask-image:linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
+}
+.progress{position:fixed; top:0; left:0; right:0; height:3px; background:transparent; z-index:300}
+.progress-bar{height:100%; width:0; background:linear-gradient(90deg,var(--sage),var(--terra)); transition:width .1s linear}
+.wrap{max-width:1360px; margin:0 auto; padding:44px 40px 80px; position:relative; z-index:1;
+  display:grid; grid-template-columns:186px 1fr; gap:0 48px}
+.main{min-width:0}
+
+/* ---------- TOC ---------- */
+.toc{position:sticky; top:26px; align-self:start; padding:14px 0; grid-row:1 / -1;
+  max-height:calc(100dvh - 52px); overflow-y:auto}
+.toc::-webkit-scrollbar{width:3px}
+.toc::-webkit-scrollbar-thumb{background:var(--border2); border-radius:2px}
+.toc-title{font-family:var(--font-mono); font-size:9px; font-weight:700; text-transform:uppercase;
+  letter-spacing:2.2px; color:var(--text-faint); padding:0 0 10px; margin-bottom:10px;
+  border-bottom:1px solid var(--border)}
+.toc a{display:block; font-size:11.5px; color:var(--text-dim); text-decoration:none;
+  padding:5px 9px; border-radius:6px; border-left:2px solid transparent;
+  transition:color .15s, background .15s, border-color .15s; line-height:1.45; margin-bottom:1px}
+.toc a:hover{color:var(--text); background:var(--surface2)}
+.toc a.active{color:var(--text); background:var(--surface); border-left-color:var(--terra); font-weight:600}
+
+/* ---------- Hero ---------- */
+.hero{padding:8px 0 54px}
+.kicker{font-family:var(--font-mono); font-size:10px; letter-spacing:2.4px; text-transform:uppercase;
+  color:var(--terra); font-weight:700; margin:0 0 18px}
+.hero h1{font-family:var(--font-display); font-weight:400; font-size:clamp(46px,7.4vw,92px);
+  line-height:.98; margin:0 0 6px; letter-spacing:-.02em}
+.hero .lat{font-family:var(--font-mono); font-size:12px; letter-spacing:3px; text-transform:uppercase;
+  color:var(--text-faint); margin:0 0 24px}
+.hero .lede{font-size:clamp(18px,2vw,22px); line-height:1.6; color:var(--text-dim); max-width:62ch; margin:0 0 30px}
+.hero .lede strong{color:var(--text); font-weight:600}
+.chips{display:flex; flex-wrap:wrap; gap:10px; margin-bottom:8px}
+.chip{display:inline-flex; align-items:center; gap:8px; padding:9px 15px; border-radius:999px;
+  background:var(--surface); border:1px solid var(--border); font-family:var(--font-mono);
+  font-size:11px; letter-spacing:.4px; color:var(--text-dim); box-shadow:var(--shadow)}
+.chip b{color:var(--text); font-weight:700}
+.dot{width:6px; height:6px; border-radius:50%; background:var(--terra); flex:0 0 auto}
+.dot.s{background:var(--sage)}
+.dot.g{background:var(--gold)}
+
+/* ---------- Sections ---------- */
+.sec{padding:52px 0 8px; scroll-margin-top:64px; border-top:1px solid var(--border)}
+.sec:first-of-type{border-top:none; padding-top:24px}
+.sec-head{display:flex; align-items:baseline; gap:14px; margin-bottom:8px}
+.sec-num{font-family:var(--font-mono); font-size:11px; font-weight:700; letter-spacing:1.6px;
+  color:var(--surface); background:var(--terra); padding:4px 9px; border-radius:5px; flex:0 0 auto;
+  transform:translateY(-2px)}
+.sec h2{font-family:var(--font-display); font-weight:400; font-size:clamp(27px,3.4vw,40px);
+  line-height:1.1; margin:0; letter-spacing:-.01em}
+.sec .sub{color:var(--text-faint); font-family:var(--font-mono); font-size:11px; letter-spacing:1.4px;
+  text-transform:uppercase; margin:0 0 26px}
+.sec p{margin:0 0 18px; max-width:74ch}
+.sec p.wide{max-width:none}
+
+/* ---------- Reveal ---------- */
+.rv{opacity:0; transform:translateY(20px); transition:opacity .7s cubic-bezier(.2,.7,.3,1), transform .7s cubic-bezier(.2,.7,.3,1)}
+.rv.in{opacity:1; transform:none}
+.rv-s{opacity:0; transform:scale(.94); transition:opacity .6s ease, transform .6s cubic-bezier(.2,.8,.3,1)}
+.rv-s.in{opacity:1; transform:none}
+
+/* ---------- Scene: guru & student ---------- */
+.scene{display:flex; align-items:center; justify-content:center; gap:clamp(28px,7vw,90px);
+  padding:38px 20px; margin:6px 0 26px; background:var(--surface2); border:1px solid var(--border);
+  border-radius:var(--radius); position:relative; overflow:hidden}
+.scene::after{content:""; position:absolute; inset:auto 0 0 0; height:1px; background:var(--border)}
+.fig{display:flex; flex-direction:column; align-items:center; gap:12px}
+.fig .body{width:74px; height:74px; border-radius:50%; background:var(--terra);
+  box-shadow:inset 0 -10px 0 rgba(0,0,0,.10); position:relative}
+.fig.st .body{width:52px; height:52px; background:var(--sage)}
+.fig .body::before{content:""; position:absolute; left:50%; top:-20px; width:32px; height:32px;
+  margin-left:-16px; border-radius:50%; background:inherit; box-shadow:inset 0 -6px 0 rgba(0,0,0,.10)}
+.fig.st .body::before{width:24px; height:24px; margin-left:-12px; top:-15px}
+.fig .lbl{font-family:var(--font-mono); font-size:10px; letter-spacing:1.4px; text-transform:uppercase;
+  color:var(--text-dim); text-align:center}
+.fig.guru{animation:settle 5s ease-in-out infinite}
+.fig.stu{animation:settle 5s ease-in-out infinite .8s}
+@keyframes settle{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.link{height:2px; width:clamp(40px,9vw,120px); background:linear-gradient(90deg,var(--terra),var(--sage));
+  border-radius:2px; opacity:.5}
+
+/* ---------- Etymology ---------- */
+.ety{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin:22px 0 8px}
+.ety .part{background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:16px 18px;
+  box-shadow:var(--shadow)}
+.ety .sk{font-family:var(--font-display); font-size:24px; color:var(--terra); line-height:1.2}
+.ety .mn{font-size:14.5px; color:var(--text-dim); margin-top:4px}
+
+/* ---------- Verse ---------- */
+.verse{background:var(--surface); border:1px solid var(--border); border-left:3px solid var(--terra);
+  border-radius:12px; padding:24px 26px; margin:20px 0 24px; box-shadow:var(--shadow); position:relative}
+.verse .sk{font-family:var(--font-display); font-size:clamp(19px,2.3vw,25px); line-height:1.75;
+  color:var(--text); margin:0 0 12px}
+.verse .tr{font-size:16px; color:var(--text-dim); margin:0; padding-top:12px; border-top:1px dashed var(--border2)}
+.verse .tag{position:absolute; top:-10px; left:20px; background:var(--terra); color:#fff;
+  font-family:var(--font-mono); font-size:9px; letter-spacing:1.6px; text-transform:uppercase;
+  padding:3px 9px; border-radius:4px}
+.verse.sage{border-left-color:var(--sage)}
+.verse.sage .tag{background:var(--sage)}
+
+/* ---------- Cards ---------- */
+.grid{display:grid; gap:14px; margin:22px 0 10px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(215px,1fr))}
+.card{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius);
+  padding:20px 22px; box-shadow:var(--shadow); transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+  min-width:0; overflow-wrap:break-word}
+.card:hover{transform:translateY(-3px); box-shadow:var(--shadow-lg); border-color:var(--border2)}
+.card .n{font-family:var(--font-mono); font-size:10px; font-weight:700; letter-spacing:1.4px;
+  color:var(--terra); margin-bottom:9px; display:block}
+.card .sk{font-family:var(--font-display); font-size:20px; line-height:1.35; margin-bottom:7px; display:block}
+.card .mn{font-size:15.5px; color:var(--text-dim); line-height:1.62}
+.card.sage .n{color:var(--sage)}
+.card.gold .n{color:var(--gold)}
+
+/* ---------- Ladder (five devas) ---------- */
+.ladder{position:relative; margin:26px 0 10px; padding-left:38px}
+.ladder::before{content:""; position:absolute; left:13px; top:14px; bottom:14px; width:2px;
+  background:linear-gradient(180deg,var(--terra),var(--sage)); opacity:.35; border-radius:2px}
+.ladder .step{position:relative; margin-bottom:14px}
+.ladder .step::before{content:""; position:absolute; left:-32px; top:22px; width:12px; height:12px;
+  border-radius:50%; background:var(--surface); border:2.5px solid var(--terra); box-sizing:border-box}
+.ladder .step:nth-child(2)::before{border-color:var(--gold)}
+.ladder .step:nth-child(3)::before{border-color:var(--sage)}
+.ladder .step:nth-child(4)::before{border-color:var(--terra)}
+.ladder .card{margin:0}
+
+/* ---------- Seal ---------- */
+.seals{display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:16px; margin:26px 0 12px}
+.seal{text-align:center; padding:26px 16px; border-radius:12px; border:2px solid var(--terra-line);
+  background:var(--terra-dim); color:var(--terra); transform:scale(1.35); opacity:0;
+  transition:transform .5s cubic-bezier(.2,.9,.3,1.3), opacity .45s ease}
+.seal.in{transform:scale(1) rotate(-1.2deg); opacity:1}
+.seal .sk{font-family:var(--font-display); font-size:19px; line-height:1.4; display:block; margin-bottom:5px}
+.seal .mn{font-family:var(--font-mono); font-size:10px; letter-spacing:1.2px; text-transform:uppercase; opacity:.85}
+
+/* ---------- Flow (three tests) ---------- */
+.flow{display:grid; gap:12px; margin:22px 0 10px}
+.flow .row{display:grid; grid-template-columns:44px 1fr; gap:16px; align-items:start;
+  background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:18px 20px;
+  box-shadow:var(--shadow); transition:border-color .2s, transform .2s}
+.flow .row:hover{border-color:var(--border2); transform:translateX(2px)}
+.flow .idx{font-family:var(--font-mono); font-size:13px; font-weight:700; color:var(--surface);
+  background:var(--sage); width:32px; height:32px; border-radius:8px; display:grid; place-items:center}
+.flow .row:nth-child(2) .idx{background:var(--gold)}
+.flow .row:nth-child(3) .idx{background:var(--terra)}
+.flow .sk{font-family:var(--font-display); font-size:18px; display:block; margin-bottom:5px}
+.flow .mn{font-size:15.5px; color:var(--text-dim); margin:0}
+
+/* ---------- Tables ---------- */
+.tbl-wrap{overflow-x:auto; margin:20px 0 12px; border:1px solid var(--border); border-radius:12px;
+  background:var(--surface); box-shadow:var(--shadow)}
+table{border-collapse:collapse; width:100%; font-size:15px; min-width:520px}
+thead th{position:sticky; top:0; background:var(--surface2); text-align:left; padding:12px 16px;
+  font-family:var(--font-mono); font-size:10px; letter-spacing:1.3px; text-transform:uppercase;
+  color:var(--text-dim); font-weight:700; border-bottom:1px solid var(--border2); white-space:nowrap}
+tbody td{padding:11px 16px; border-bottom:1px solid var(--border); vertical-align:top}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:nth-child(even){background:color-mix(in srgb, var(--surface2) 55%, transparent)}
+tbody tr:hover{background:var(--surface3)}
+td .sk{font-family:var(--font-display); font-size:17px; color:var(--text)}
+td.mono{font-family:var(--font-mono); font-size:12px; color:var(--text-faint); white-space:nowrap}
+.num{text-align:right; font-variant-numeric:tabular-nums}
+
+/* ---------- Callout ---------- */
+.note{border:1px solid var(--sage-line); background:var(--sage-dim); border-radius:12px;
+  padding:18px 22px; margin:22px 0; font-size:16px; color:var(--text)}
+.note b{font-weight:700}
+.note.warn{border-color:var(--terra-line); background:var(--terra-dim)}
+.note .lb{font-family:var(--font-mono); font-size:9.5px; letter-spacing:1.6px; text-transform:uppercase;
+  color:var(--sage); display:block; margin-bottom:6px; font-weight:700}
+.note.warn .lb{color:var(--terra)}
+
+/* ---------- Footer ---------- */
+footer{margin-top:64px; padding-top:26px; border-top:1px solid var(--border); color:var(--text-faint);
+  font-size:13.5px; line-height:1.7}
+footer b{color:var(--text-dim)}
+
+@media (max-width:1000px){
+  .wrap{grid-template-columns:1fr; padding:0 22px 64px}
+  .toc{position:sticky; top:0; z-index:200; max-height:none; display:flex; gap:5px; align-items:center;
+    overflow-x:auto; background:var(--bg); border-bottom:1px solid var(--border);
+    padding:11px 22px; margin:0 -22px; grid-row:auto}
+  .toc::-webkit-scrollbar{display:none}
+  .toc-title{display:none}
+  .toc a{white-space:nowrap; flex-shrink:0; border-left:none; border-bottom:2px solid transparent;
+    border-radius:6px 6px 0 0; padding:6px 11px; font-size:11px; margin-bottom:0}
+  .toc a.active{border-left:none; border-bottom-color:var(--terra); background:var(--surface)}
+  .main{padding-top:26px}
+  .sec{scroll-margin-top:56px}
+  .hero{padding-bottom:34px}
+}
+@media (max-width:560px){
+  body{font-size:16px}
+  .scene{gap:22px; padding:28px 12px}
+  .fig .body{width:58px; height:58px}
+  .fig.st .body{width:44px; height:44px}
+  .sec-num{display:none}
+  .flow .row{grid-template-columns:1fr; gap:10px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important; transition:none!important}
+  .rv,.rv-s,.seal{opacity:1!important; transform:none!important}
+}
+
+
+</style>
+</head>
+<body>
+<div class="progress"><div class="progress-bar" id="bar"></div></div>
+<div class="wrap">
+  <nav class="toc" id="toc">
+    <div class="toc-title">Contents</div>
+    <a href="#s1">The Novel's Doorway</a><a href="#s2">A Step in the Dark</a><a href="#s3">The Unseen Guest</a><a href="#s4">Rule versus Exemption</a><a href="#s5">The Test of a Bribe</a><a href="#s6">Refusal</a><a href="#s7">Recognition</a><a href="#s8">Four Characters</a><a href="#s9">Glossary & Recap</a>
+  </nav>
+  <div class="main">
+    <header class="hero">
+      <p class="kicker rv">CLASS 12 SANSKRIT · BHASWATI · LESSON FOUR</p>
+      <h1 class="rv" data-d="60">Dauvarikasya Nishtha</h1>
+      <p class="lat rv" data-d="120">दौवारिकस्य निष्ठा · THE GATEKEEPER'S LOYALTY</p>
+      <p class="lede rv" data-d="180">From Pt. Ambikadatta Vyasa's ‘Shivarajavijaya’ — the first Sanskrit novel. One night, one gatekeeper, one sannyasi's disguise, and a test in which <strong>costume, wealth and power</strong> arrive together as temptations.</p>
+      <div class="chips rv" data-d="240"><span class="chip"><span class="dot "></span>Novel <b>1</b></span><span class="chip"><span class="dot s"></span>Tests <b>3</b></span><span class="chip"><span class="dot g"></span>Characters <b>4</b></span><span class="chip"><span class="dot "></span>Glossary <b>36</b></span></div>
+    </header>
+    <section class="sec" id="s1"><div class="sec-head rv"><span class="sec-num">01</span><h2>The Novel's Doorway</h2></div>
+<p class="rv">Night. The gate of a fort. A watchman stands alone — a musket on his shoulder, eyes in the dark. He does not know that tonight his <strong>honesty is going to be tested</strong>.</p>
+<div class="scene rv">
+  <div class="fig guru"><div class="body"></div><div class="lbl">Dauvarik<br>the gatekeeper</div></div>
+  <div class="link"></div>
+  <div class="fig st"><div class="body"></div><div class="lbl">Sannyasi<br>a guest?</div></div>
+</div>
+<p class="rv">This lesson comes from <strong>‘Shivarajavijaya’</strong>, the novel by Pt. <strong>Ambikadatta Vyasa</strong> — regarded as <strong>the first Sanskrit novel</strong>. Its background is the struggle between Shivaji and Aurangzeb.</p>
+<div class="grid g3">
+  <div class="card rv-s"><span class="n">WORK</span><span class="sk">शिवराजविजय</span><span class="mn">The first Sanskrit novel. Historical setting — seventeenth century, the Maratha kingdom.</span></div>
+  <div class="card sage rv-s" data-d="90"><span class="n">AUTHOR</span><span class="sk">अम्बिकादत्त व्यास</span><span class="mn">A nineteenth-century scholar who gave Sanskrit prose the shape of the novel.</span></div>
+  <div class="card gold rv-s" data-d="180"><span class="n">FORM</span><span class="sk">गद्य + संवाद</span><span class="mn">Narration and dialogue together — which is why it reads like a play.</span></div>
+</div>
+<div class="note rv"><span class="lb">The characters</span>
+<b>Dauvarik</b> — gatekeeper of Pratapadurg, the hero of the tale. <b>Sannyasi</b> — ochre robes, a gourd bowl, a noble figure — who turns out to be <em>Gaurasimha</em>. <b>Durgadhyaksha</b> — the fort officer. <b>Maharaja Shivavira</b> — Shivaji.</div>
+</section><section class="sec" id="s2"><div class="sec-head rv"><span class="sec-num">02</span><h2>A Step in the Dark</h2></div>
+<p class="rv">The story opens with a description — and the description itself tells us how this man does his duty:</p>
+<div class="verse rv"><span class="tag">Original text</span>
+  <p class="sk">संवृत्ते किञ्चिदन्धकारे भुशुण्डीं स्कन्धे निधाय निपुणं निरीक्षमाणः, आगत-प्रत्यागतं च विदधानः, प्रतापदुर्गदौवारिकः कस्यापि पादक्षेपध्वनिमिवाश्रौषीत्। ततः स्थिरीभूय पुरतः पश्यन् सत्यपि दीपप्रकाशे कमप्यनवलोकयन् गम्भीरस्वरेणैवम् अवादीत् — “कः कोऽत्र भोः? कः कोऽत्र भोः?” इति।</p>
+  <p class="tr">As darkness gathered, the gatekeeper of Pratapadurg — musket on shoulder, watching keenly, noting everyone who came and went — heard what seemed the sound of a footstep. Then, standing still and looking ahead, seeing no one though the lamp was burning, he said in a deep voice: “Who is there? Who is there?”</p>
+</div>
+<div class="grid g3">
+  <div class="card rv-s"><span class="n">01</span><span class="sk">भुशुण्डी</span><span class="mn">A musket, resting on his shoulder — the weapon is ready, but <em>warning comes first</em>.</span></div>
+  <div class="card rv-s" data-d="80"><span class="n">02</span><span class="sk">निपुणं निरीक्षमाणः</span><span class="mn">‘Watching keenly’ — no carelessness. This is the first proof of his integrity.</span></div>
+  <div class="card sage rv-s" data-d="160"><span class="n">03</span><span class="sk">कः कोऽत्र भोः?</span><span class="mn">‘Who is there?’ — <strong>twice</strong>. The first asking is duty; the second is a <em>warning</em>.</span></div>
+</div>
+<div class="note warn rv"><span class="lb">Why twice?</span>
+This small detail is the key to the whole lesson. In the first call he <b>asks</b>; in the second he <b>warns</b> that excuses are over. The gatekeeper is not harsh — he moves <em>in order</em>: first ask, then warn, then act.</div>
+</section><section class="sec" id="s3"><div class="sec-head rv"><span class="sec-num">03</span><h2>The Unseen Guest</h2></div>
+<p class="rv">By the lamp we see — a sannyasi is standing there. But he does <strong>not introduce himself</strong>. And right there the argument begins:</p>
+<div class="verse rv"><span class="tag">Dialogue</span>
+  <p class="sk">संन्यासी — कथमस्मान् संन्यासिनोऽपि कठोरभाषणैस्तिरस्करोषि?<br>दौवारिकः — भगवन्! संन्यासी तुरीयाश्रमसेवीति प्रणम्यते, परन्तु प्रभूणामाज्ञामुल्लङ्घ्य निजपरिचयमदददेवाऽऽयातीत्याक्रुश्यते।</p>
+  <p class="tr">Sannyasi — Why do you scold even a sannyasi with harsh words? · Gatekeeper — Sir! A sannyasi, being a follower of the fourth ashrama, is saluted; but one who breaks the master's order and arrives without giving his identity is reprimanded.</p>
+</div>
+<div class="grid g2">
+  <div class="card rv-s"><span class="n">THE SANNYASI'S CASE</span><span class="sk">A right to respect</span><span class="mn">‘I am a sannyasi — I should be honoured, not scolded.’ This is a claim to respect <strong>on the basis of status</strong>.</span></div>
+  <div class="card sage rv-s" data-d="90"><span class="n">THE GATEKEEPER'S CASE</span><span class="sk">One rule for all</span><span class="mn">‘A sannyasi is saluted — but <strong>the order applies to everyone</strong>.’ This is equality <strong>on the basis of rule</strong>.</span></div>
+</div>
+<div class="note rv"><span class="lb">Two kinds of respect collide</span>
+The gatekeeper is saying: <b>I am not taking away your honour; I am only applying the rule.</b> Notice that he puts ‘is saluted’ and ‘is reprimanded’ in the same sentence. The <em>person is honoured; the rule is still enforced</em>. That is his integrity.</div>
+</section><section class="sec" id="s4"><div class="sec-head rv"><span class="sec-num">04</span><h2>Rule versus Exemption</h2></div>
+<p class="rv">Now the sannyasi makes his strongest case — and reading it, even the reader is inclined to agree:</p>
+<div class="verse sage rv"><span class="tag">The sannyasi speaks</span>
+  <p class="sk">सत्यं, क्षान्तोऽयमपराधः, परं संन्यासिनो, ब्रह्मचारिणः, पण्डिताः, स्त्रियो बालाश्च न किमपि प्रष्टव्याः। आत्मानम् अपरिचाययन्तोऽपि प्रवेष्टव्याः।</p>
+  <p class="tr">True, this fault is forgiven — but from sannyasis, students, scholars, women and children nothing should be asked. They may enter even without declaring who they are.</p>
+</div>
+<div class="grid g3">
+  <div class="card rv-s"><span class="n">THE LIST</span><span class="sk">Five exceptions</span><span class="mn">Sannyasis, brahmacharins, scholars, women and children — no questions from these.</span></div>
+  <div class="card sage rv-s" data-d="90"><span class="n">THE REASON</span><span class="sk">They are harmless</span><span class="mn">Presumably because such people do no harm themselves — to question them would be an insult.</span></div>
+  <div class="card gold rv-s" data-d="180"><span class="n">THE ARGUMENT</span><span class="sk">An exception to the rule</span><span class="mn">This is a ‘rule with an exemption’ — and every system has exemptions.</span></div>
+</div>
+<p class="rv">But the gatekeeper does not bend. He holds his ground — and here the real question of the lesson appears:</p>
+<div class="note warn rv"><span class="lb">The real question</span>
+<b>Can a gatekeeper decide exemptions on his own?</b> The sannyasi says ‘we are exempt’ — but who has the authority to grant the exemption? The gatekeeper's answer is clear: <em>I am not the one who makes the rule; I am the one who keeps it</em>. If he grants an exemption today by his own wish, tomorrow anyone can walk in saying ‘I am a sannyasi’.</div>
+</section><section class="sec" id="s5"><div class="sec-head rv"><span class="sec-num">05</span><h2>The Test of a Bribe</h2></div>
+<p class="rv">Now comes the <strong>test</strong> — and it is administered cleverly. Instead of breaking the rule, the sannyasi changes tack: he offers a <strong>bribe</strong>.</p>
+<div class="verse rv"><span class="tag">The temptation</span>
+  <p class="sk">परिष्कृतपारदभस्म … गुञ्जामात्रेण द्वापञ्चाशत् तुलाः ताम्रं विधातुं समर्थम् …</p>
+  <p class="tr">Refined mercury-ash — a single grain of which can turn fifty-two tolas of copper into gold.</p>
+</div>
+<div class="grid g2">
+  <div class="card rv-s"><span class="n">WHAT IS OFFERED</span><span class="sk">पारदभस्म</span><span class="mn">In old India refined mercury-ash was believed to transmute copper into gold — that is, <strong>unlimited wealth</strong>.</span></div>
+  <div class="card sage rv-s" data-d="90"><span class="n">WHY</span><span class="sk">To buy a way in</span><span class="mn">The rule did not open the door, so he tries to buy the door with money. This is corruption in its ancient form.</span></div>
+</div>
+<div class="note warn rv"><span class="lb">Why this is the hardest test</span>
+Fighting a thief is easy — he comes from the front. But <b>one who wears the dress of dharma, speaks the language of wisdom, and still tries to slip inside</b> — that one is hard to recognise. The sannyasi offers three things at once: a <em>costume</em>, an <em>argument</em> and <em>wealth</em>. Together they could break most gatekeepers. This one does not break.</div>
+</section><section class="sec" id="s6"><div class="sec-head rv"><span class="sec-num">06</span><h2>Refusal</h2></div>
+<p class="rv">The gatekeeper's reply is the sharpest speech in the lesson — and he <strong>names</strong> the sannyasi for what he is:</p>
+<div class="verse rv"><span class="tag">The gatekeeper's verdict</span>
+  <p class="sk">कपटी … विश्वासघात … स्वामिवञ्चन … अन्धतमसि पातयन्ति …</p>
+  <p class="tr">‘A deceiver … a breaker of trust … a cheat of his own master … such men cast others into utter darkness …’</p>
+</div>
+<div class="grid g3">
+  <div class="card rv-s"><span class="n">CHARGE 01</span><span class="sk">कपटी</span><span class="mn">A fraud — he has come in disguise.</span></div>
+  <div class="card rv-s" data-d="80"><span class="n">CHARGE 02</span><span class="sk">विश्वासघात</span><span class="mn">A betrayal of trust — he used a sannyasi's robes to win confidence.</span></div>
+  <div class="card sage rv-s" data-d="160"><span class="n">CHARGE 03</span><span class="sk">स्वामिवञ्चन</span><span class="mn">Cheating his master — entering the fort to harm the kingdom.</span></div>
+</div>
+<p class="rv">And then he does exactly what a disciplined guard should do — <strong>he takes him to his officer</strong>:</p>
+<div class="verse sage rv"><span class="tag">Before the fort officer</span>
+  <p class="sk">आकृष्य … प्रचलितः … दीपः … प्रत्यभिजानासि? … पर्यचिनोत् …</p>
+  <p class="tr">Dragging him along … he set out … the lamp … ‘Do you recognise me?’ … and he recognised him.</p>
+</div>
+<div class="note rv"><span class="lb">Here is the greatest proof of his integrity</span>
+The gatekeeper <b>does not punish on his own</b> — he takes the accused before his officer. He refuses to become the judge; he follows <em>procedure</em>. That is real discipline: to hold a loaded musket and still keep it as the last resort.</div>
+</section><section class="sec" id="s7"><div class="sec-head rv"><span class="sec-num">07</span><h2>Recognition</h2></div>
+<p class="rv">And now the moment the whole story turns. In the lamplight the sannyasi says — <strong>‘do you recognise me?’</strong> — and the gatekeeper does.</p>
+<div class="verse rv"><span class="tag">Recognition</span>
+  <p class="sk">प्रत्यभिजानासि? … पर्यचिनोत् …</p>
+  <p class="tr">‘Do you recognise me?’ … and he recognised him.</p>
+</div>
+<p class="rv">The sannyasi was no thief — he was <strong>Gaurasimha</strong>, testing the gatekeeper in disguise. And the result? The man took <em>no bribe, broke no rule, and inflicted no punishment himself</em> — he passed all three.</p>
+<div class="grid g3">
+  <div class="card rv-s"><span class="n">TEST 01</span><span class="sk">The lure of costume</span><span class="mn">Would he bow to ochre robes? — <strong>No.</strong></span></div>
+  <div class="card sage rv-s" data-d="90"><span class="n">TEST 02</span><span class="sk">The lure of wealth</span><span class="mn">Would he take the mercury-ash (endless gold)? — <strong>No.</strong></span></div>
+  <div class="card gold rv-s" data-d="180"><span class="n">TEST 03</span><span class="sk">The lure of power</span><span class="mn">Would he punish with his musket? — <strong>No</strong>; he took him to the officer.</span></div>
+</div>
+<div class="note rv"><span class="lb">The title opens up</span>
+<b>‘Dauvarikasya Nishtha’ — the gatekeeper's loyalty.</b> ‘Nishtha’ does not mean mere honesty; it means <em>steady devotion to something</em>. To what was this man devoted? <strong>To his duty</strong> — not to a person, not to money, not to a costume. That is the highest loyalty.</div>
+<p class="rv">And at the end Gaurasimha praises him — because he has seen this gatekeeper do what no one expects of a <strong>‘gramya-varaka’</strong> (a poor rustic): something extraordinary from someone ordinary.</p>
+</section><section class="sec" id="s8"><div class="sec-head rv"><span class="sec-num">08</span><h2>Four Characters</h2></div>
+<p class="rv">Now look at the four characters together — and the lesson each one carries:</p>
+<div class="grid g2">
+  <div class="card rv-s"><span class="n">DAUVARIK</span><span class="sk">Loyalty to duty</span><span class="mn">Alone, at night, musket in hand — yet he <em>asks first</em>, <em>warns next</em>, <em>acts last</em>. He refuses three lures: costume, argument and money. <b>Lesson:</b> a rule is a rule only if it stays the same in every situation.</span></div>
+  <div class="card sage rv-s" data-d="80"><span class="n">SANNYASI / GAURASIMHA</span><span class="sk">The examiner's intelligence</span><span class="mn">He is not a thief but a tester. He did not merely punish — he <em>looked for merit</em>. <b>Lesson:</b> a good leader tests people and then gives them their place.</span></div>
+  <div class="card gold rv-s" data-d="160"><span class="n">DURGADHYAKSHA</span><span class="sk">Guardian of the system</span><span class="mn">He stands for procedure — the gatekeeper does not punish but brings the accused to him. <b>Lesson:</b> in a sound system every action has a level.</span></div>
+  <div class="card rv-s" data-d="240"><span class="n">SHIVAVIRA</span><span class="sk">The source of inspiration</span><span class="mn">Not on stage, yet felt everywhere — ‘the master's order’. <b>Lesson:</b> a good ruler's people are themselves disciplined.</span></div>
+</div>
+<div class="note rv"><span class="lb">In today's life</span>
+<b>This lesson is about corruption — but three hundred years old.</b> Even now someone tries to bend the rules with a <em>costume</em>, an <em>argument</em> or <em>money</em>. The gatekeeper's answer still works: <em>I am not the one who makes the rule; I am the one who keeps it</em>. And the second point — <b>the right use of power</b>: he had a musket but spoke first; he could have punished but went to his officer. That is the mark of a civilised society.</div>
+</section><section class="sec" id="s9"><div class="sec-head rv"><span class="sec-num">09</span><h2>Glossary & Recap</h2></div>
+<p class="rv">These are the words the board paper asks about. The full glossary:</p>
+<div class="tbl-wrap rv">
+<table>
+<thead><tr><th>Word</th><th>Meaning</th><th>Derivation / note</th></tr></thead>
+<tbody>
+<tr><td class="sk">दौवारिक</td><td>gatekeeper</td><td class="mono">dvara + sthaka</td></tr>
+<tr><td class="sk">निष्ठा</td><td>steady devotion, integrity</td><td class="mono">ni + stha + a</td></tr>
+<tr><td class="sk">संवृत्त</td><td>come about, passed</td><td class="mono">sam + vrit + kta</td></tr>
+<tr><td class="sk">भुशुण्डी</td><td>musket</td><td class="mono">—</td></tr>
+<tr><td class="sk">स्कन्ध</td><td>shoulder</td><td class="mono">—</td></tr>
+<tr><td class="sk">निधाय</td><td>having placed</td><td class="mono">ni + dha + lyap</td></tr>
+<tr><td class="sk">निपुणम्</td><td>keenly, skilfully</td><td class="mono">ni + pun + kta</td></tr>
+<tr><td class="sk">निरीक्षमाण</td><td>watching</td><td class="mono">nir + iksh + shanach</td></tr>
+<tr><td class="sk">आगत-प्रत्यागत</td><td>those coming and going</td><td class="mono">—</td></tr>
+<tr><td class="sk">पादक्षेपध्वनि</td><td>sound of a footstep</td><td class="mono">shashthi tatpurusha</td></tr>
+<tr><td class="sk">अश्रौषीत्</td><td>heard</td><td class="mono">shru + lan</td></tr>
+<tr><td class="sk">स्थिरीभूय</td><td>having stood still</td><td class="mono">sthira + bhu + lyap</td></tr>
+<tr><td class="sk">अनवलोकयन्</td><td>not seeing</td><td class="mono">an + ava + lok + shatri</td></tr>
+<tr><td class="sk">गम्भीरस्वर</td><td>a deep voice</td><td class="mono">karmadharaya</td></tr>
+<tr><td class="sk">तुरीयाश्रम</td><td>the fourth ashrama — renunciation</td><td class="mono">karmadharaya</td></tr>
+<tr><td class="sk">प्रणम्यते</td><td>is saluted</td><td class="mono">pra + nam + passive</td></tr>
+<tr><td class="sk">उल्लङ्घ्य</td><td>having transgressed</td><td class="mono">ud + langh + lyap</td></tr>
+<tr><td class="sk">आक्रुश्यते</td><td>is reprimanded</td><td class="mono">a + krush + passive</td></tr>
+<tr><td class="sk">क्षान्त</td><td>forgiven</td><td class="mono">ksham + kta</td></tr>
+<tr><td class="sk">ब्रह्मचारिन्</td><td>a student under vow</td><td class="mono">brahma + char + nini</td></tr>
+<tr><td class="sk">अपरिचाययत्</td><td>not making oneself known</td><td class="mono">an + pari + chi + nich</td></tr>
+<tr><td class="sk">परिष्कृत</td><td>refined, purified</td><td class="mono">pari + kri + kta</td></tr>
+<tr><td class="sk">पारदभस्म</td><td>mercury-ash</td><td class="mono">shashthi tatpurusha</td></tr>
+<tr><td class="sk">गुञ्जा</td><td>a tiny weight (ratti)</td><td class="mono">—</td></tr>
+<tr><td class="sk">तुला</td><td>a tola</td><td class="mono">—</td></tr>
+<tr><td class="sk">ताम्र</td><td>copper</td><td class="mono">—</td></tr>
+<tr><td class="sk">विधातुम्</td><td>to make, to turn into</td><td class="mono">vi + dha + tumun</td></tr>
+<tr><td class="sk">कपटी</td><td>a deceiver</td><td class="mono">kapata + ini</td></tr>
+<tr><td class="sk">विश्वासघात</td><td>betrayal of trust</td><td class="mono">shashthi tatpurusha</td></tr>
+<tr><td class="sk">स्वामिवञ्चन</td><td>cheating one's master</td><td class="mono">shashthi tatpurusha</td></tr>
+<tr><td class="sk">अन्धतमस्</td><td>utter darkness</td><td class="mono">karmadharaya</td></tr>
+<tr><td class="sk">आकृष्य</td><td>having dragged</td><td class="mono">a + krish + lyap</td></tr>
+<tr><td class="sk">प्रत्यभिजानासि</td><td>do you recognise</td><td class="mono">prati + abhi + jna + lat</td></tr>
+<tr><td class="sk">पर्यचिनोत्</td><td>recognised</td><td class="mono">pari + chi + lan</td></tr>
+<tr><td class="sk">ग्राम्यवराक</td><td>a poor rustic</td><td class="mono">karmadharaya</td></tr>
+<tr><td class="sk">दुर्गाध्यक्ष</td><td>fort officer</td><td class="mono">shashthi tatpurusha</td></tr>
+</tbody>
+</table>
+</div>
+
+<p class="rv" style="margin-top:30px">And finally — the whole lesson at a glance:</p>
+<div class="tbl-wrap rv">
+<table>
+<thead><tr><th>Point</th><th>Detail</th></tr></thead>
+<tbody>
+<tr><td><b>Source</b></td><td>Shivarajavijaya — the first Sanskrit novel</td></tr>
+<tr><td><b>Author</b></td><td>Pt. Ambikadatta Vyasa</td></tr>
+<tr><td><b>Form</b></td><td>Prose + dialogue (a novel excerpt)</td></tr>
+<tr><td><b>Background</b></td><td>The struggle between Shivaji and Aurangzeb</td></tr>
+<tr><td><b>Characters</b></td><td>Dauvarik, the sannyasi (Gaurasimha), the fort officer, Shivavira</td></tr>
+<tr><td><b>Setting</b></td><td>The gate of Pratapadurg, at night</td></tr>
+<tr><td><b>Three tests</b></td><td>costume · wealth (mercury-ash) · power (the musket)</td></tr>
+<tr><td><b>Three charges</b></td><td>deceiver · betrayer of trust · cheat of his master</td></tr>
+<tr><td><b>Key line</b></td><td>“Who is there? Who is there?”</td></tr>
+<tr><td><b>Central themes</b></td><td>Loyalty to duty, equality before the rule, refusal of corruption</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+    <footer><b>Source:</b> Pt. Ambikadatta Vyasa, ‘Shivarajavijaya’ · NCERT ‘Bhaswati’, Lesson 4. Sanskrit lines are quoted verbatim from the lesson; where the full text was unavailable, only the key line is given.</footer>
+  </div>
+</div>
+<script>
+(function(){
+  var bar=document.getElementById('bar');
+  function onScroll(){
+    var h=document.documentElement;
+    var p=h.scrollTop/(h.scrollHeight-h.clientHeight||1);
+    bar.style.width=(p*100)+'%';
+  }
+  document.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  },{threshold:.14, rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.rv,.rv-s,.seal').forEach(function(el,i){
+    el.style.transitionDelay=(el.dataset.d||(i%5)*60)+'ms';
+    io.observe(el);
+  });
+
+  var toc=document.getElementById('toc');
+  var links=toc.querySelectorAll('a');
+  var secs=[];
+  links.forEach(function(l){
+    var el=document.getElementById(l.getAttribute('href').slice(1));
+    if(el) secs.push({el:el,link:l});
+  });
+  var spy=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting){
+        links.forEach(function(l){l.classList.remove('active');});
+        var m=secs.filter(function(s){return s.el===e.target;})[0];
+        if(m){
+          m.link.classList.add('active');
+          if(window.innerWidth<=1000){
+            m.link.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});
+          }
+        }
+      }
+    });
+  },{rootMargin:'-8% 0px -78% 0px'});
+  secs.forEach(function(s){spy.observe(s.el);});
+
+  links.forEach(function(l){
+    l.addEventListener('click',function(ev){
+      ev.preventDefault();
+      var el=document.getElementById(l.getAttribute('href').slice(1));
+      if(el){ el.scrollIntoView({behavior:'smooth',block:'start'}); history.replaceState(null,'','#'+l.getAttribute('href').slice(1)); }
+    });
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>मातुराज्ञा गरीयसी — कक्षा 12 संस्कृत · Animated Notes</title>
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:ital@0;1&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,400&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{ --font-display:'Tiro Devanagari Hindi', Georgia, serif; --font-body:'Crimson Pro', Georgia, serif; }
+
+
+:root{
+  --bg:#faf7f5; --surface:#ffffff; --surface2:#f4ece3; --surface3:#efe4d7;
+  --border:rgba(60,40,20,.13); --border2:rgba(60,40,20,.22);
+  --text:#2b2118; --text-dim:#6f5f4d; --text-faint:#9a8874;
+  --terra:#c2410c; --terra-dim:#fbe7dc; --terra-line:rgba(194,65,12,.28);
+  --sage:#4d7c0f; --sage-dim:#eef4de; --sage-line:rgba(77,124,15,.28);
+  --gold:#a9791f; --gold-dim:#f8eed6;
+  --shadow:0 1px 2px rgba(60,40,20,.05), 0 8px 24px -12px rgba(60,40,20,.18);
+  --shadow-lg:0 2px 4px rgba(60,40,20,.06), 0 24px 48px -20px rgba(60,40,20,.28);
+  --font-display:'Instrument Serif', Georgia, serif;
+  --font-body:'Crimson Pro', Georgia, 'Times New Roman', serif;
+  --font-mono:'JetBrains Mono', ui-monospace, monospace;
+  --radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#171310; --surface:#211b16; --surface2:#2a231d; --surface3:#332a22;
+    --border:rgba(255,235,210,.10); --border2:rgba(255,235,210,.20);
+    --text:#f2e9dc; --text-dim:#b3a291; --text-faint:#8a7a69;
+    --terra:#e8825a; --terra-dim:#3a2419; --terra-line:rgba(232,130,90,.32);
+    --sage:#a3c463; --sage-dim:#252d18; --sage-line:rgba(163,196,99,.30);
+    --gold:#d8ac5c; --gold-dim:#33290f;
+    --shadow:0 1px 2px rgba(0,0,0,.3), 0 8px 24px -12px rgba(0,0,0,.6);
+    --shadow-lg:0 2px 4px rgba(0,0,0,.35), 0 24px 48px -20px rgba(0,0,0,.7);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--text);
+  font-family:var(--font-body); font-size:17px; line-height:1.72;
+  -webkit-font-smoothing:antialiased;
+  background-image:
+    radial-gradient(900px 420px at 82% -8%, var(--terra-dim), transparent 70%),
+    radial-gradient(700px 380px at 8% 4%, var(--sage-dim), transparent 72%);
+  background-attachment:fixed;
+}
+body::before{
+  content:""; position:fixed; inset:0; pointer-events:none; z-index:0; opacity:.5;
+  background-image:repeating-linear-gradient(0deg, transparent 0 27px, var(--border) 27px 28px);
+  mask-image:linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
+}
+.progress{position:fixed; top:0; left:0; right:0; height:3px; background:transparent; z-index:300}
+.progress-bar{height:100%; width:0; background:linear-gradient(90deg,var(--sage),var(--terra)); transition:width .1s linear}
+.wrap{max-width:1360px; margin:0 auto; padding:44px 40px 80px; position:relative; z-index:1;
+  display:grid; grid-template-columns:186px 1fr; gap:0 48px}
+.main{min-width:0}
+
+/* ---------- TOC ---------- */
+.toc{position:sticky; top:26px; align-self:start; padding:14px 0; grid-row:1 / -1;
+  max-height:calc(100dvh - 52px); overflow-y:auto}
+.toc::-webkit-scrollbar{width:3px}
+.toc::-webkit-scrollbar-thumb{background:var(--border2); border-radius:2px}
+.toc-title{font-family:var(--font-mono); font-size:9px; font-weight:700; text-transform:uppercase;
+  letter-spacing:2.2px; color:var(--text-faint); padding:0 0 10px; margin-bottom:10px;
+  border-bottom:1px solid var(--border)}
+.toc a{display:block; font-size:11.5px; color:var(--text-dim); text-decoration:none;
+  padding:5px 9px; border-radius:6px; border-left:2px solid transparent;
+  transition:color .15s, background .15s, border-color .15s; line-height:1.45; margin-bottom:1px}
+.toc a:hover{color:var(--text); background:var(--surface2)}
+.toc a.active{color:var(--text); background:var(--surface); border-left-color:var(--terra); font-weight:600}
+
+/* ---------- Hero ---------- */
+.hero{padding:8px 0 54px}
+.kicker{font-family:var(--font-mono); font-size:10px; letter-spacing:2.4px; text-transform:uppercase;
+  color:var(--terra); font-weight:700; margin:0 0 18px}
+.hero h1{font-family:var(--font-display); font-weight:400; font-size:clamp(46px,7.4vw,92px);
+  line-height:.98; margin:0 0 6px; letter-spacing:-.02em}
+.hero .lat{font-family:var(--font-mono); font-size:12px; letter-spacing:3px; text-transform:uppercase;
+  color:var(--text-faint); margin:0 0 24px}
+.hero .lede{font-size:clamp(18px,2vw,22px); line-height:1.6; color:var(--text-dim); max-width:62ch; margin:0 0 30px}
+.hero .lede strong{color:var(--text); font-weight:600}
+.chips{display:flex; flex-wrap:wrap; gap:10px; margin-bottom:8px}
+.chip{display:inline-flex; align-items:center; gap:8px; padding:9px 15px; border-radius:999px;
+  background:var(--surface); border:1px solid var(--border); font-family:var(--font-mono);
+  font-size:11px; letter-spacing:.4px; color:var(--text-dim); box-shadow:var(--shadow)}
+.chip b{color:var(--text); font-weight:700}
+.dot{width:6px; height:6px; border-radius:50%; background:var(--terra); flex:0 0 auto}
+.dot.s{background:var(--sage)}
+.dot.g{background:var(--gold)}
+
+/* ---------- Sections ---------- */
+.sec{padding:52px 0 8px; scroll-margin-top:64px; border-top:1px solid var(--border)}
+.sec:first-of-type{border-top:none; padding-top:24px}
+.sec-head{display:flex; align-items:baseline; gap:14px; margin-bottom:8px}
+.sec-num{font-family:var(--font-mono); font-size:11px; font-weight:700; letter-spacing:1.6px;
+  color:var(--surface); background:var(--terra); padding:4px 9px; border-radius:5px; flex:0 0 auto;
+  transform:translateY(-2px)}
+.sec h2{font-family:var(--font-display); font-weight:400; font-size:clamp(27px,3.4vw,40px);
+  line-height:1.1; margin:0; letter-spacing:-.01em}
+.sec .sub{color:var(--text-faint); font-family:var(--font-mono); font-size:11px; letter-spacing:1.4px;
+  text-transform:uppercase; margin:0 0 26px}
+.sec p{margin:0 0 18px; max-width:74ch}
+.sec p.wide{max-width:none}
+
+/* ---------- Reveal ---------- */
+.rv{opacity:0; transform:translateY(20px); transition:opacity .7s cubic-bezier(.2,.7,.3,1), transform .7s cubic-bezier(.2,.7,.3,1)}
+.rv.in{opacity:1; transform:none}
+.rv-s{opacity:0; transform:scale(.94); transition:opacity .6s ease, transform .6s cubic-bezier(.2,.8,.3,1)}
+.rv-s.in{opacity:1; transform:none}
+
+/* ---------- Scene: guru & student ---------- */
+.scene{display:flex; align-items:center; justify-content:center; gap:clamp(28px,7vw,90px);
+  padding:38px 20px; margin:6px 0 26px; background:var(--surface2); border:1px solid var(--border);
+  border-radius:var(--radius); position:relative; overflow:hidden}
+.scene::after{content:""; position:absolute; inset:auto 0 0 0; height:1px; background:var(--border)}
+.fig{display:flex; flex-direction:column; align-items:center; gap:12px}
+.fig .body{width:74px; height:74px; border-radius:50%; background:var(--terra);
+  box-shadow:inset 0 -10px 0 rgba(0,0,0,.10); position:relative}
+.fig.st .body{width:52px; height:52px; background:var(--sage)}
+.fig .body::before{content:""; position:absolute; left:50%; top:-20px; width:32px; height:32px;
+  margin-left:-16px; border-radius:50%; background:inherit; box-shadow:inset 0 -6px 0 rgba(0,0,0,.10)}
+.fig.st .body::before{width:24px; height:24px; margin-left:-12px; top:-15px}
+.fig .lbl{font-family:var(--font-mono); font-size:10px; letter-spacing:1.4px; text-transform:uppercase;
+  color:var(--text-dim); text-align:center}
+.fig.guru{animation:settle 5s ease-in-out infinite}
+.fig.stu{animation:settle 5s ease-in-out infinite .8s}
+@keyframes settle{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.link{height:2px; width:clamp(40px,9vw,120px); background:linear-gradient(90deg,var(--terra),var(--sage));
+  border-radius:2px; opacity:.5}
+
+/* ---------- Etymology ---------- */
+.ety{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin:22px 0 8px}
+.ety .part{background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:16px 18px;
+  box-shadow:var(--shadow)}
+.ety .sk{font-family:var(--font-display); font-size:24px; color:var(--terra); line-height:1.2}
+.ety .mn{font-size:14.5px; color:var(--text-dim); margin-top:4px}
+
+/* ---------- Verse ---------- */
+.verse{background:var(--surface); border:1px solid var(--border); border-left:3px solid var(--terra);
+  border-radius:12px; padding:24px 26px; margin:20px 0 24px; box-shadow:var(--shadow); position:relative}
+.verse .sk{font-family:var(--font-display); font-size:clamp(19px,2.3vw,25px); line-height:1.75;
+  color:var(--text); margin:0 0 12px}
+.verse .tr{font-size:16px; color:var(--text-dim); margin:0; padding-top:12px; border-top:1px dashed var(--border2)}
+.verse .tag{position:absolute; top:-10px; left:20px; background:var(--terra); color:#fff;
+  font-family:var(--font-mono); font-size:9px; letter-spacing:1.6px; text-transform:uppercase;
+  padding:3px 9px; border-radius:4px}
+.verse.sage{border-left-color:var(--sage)}
+.verse.sage .tag{background:var(--sage)}
+
+/* ---------- Cards ---------- */
+.grid{display:grid; gap:14px; margin:22px 0 10px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(215px,1fr))}
+.card{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius);
+  padding:20px 22px; box-shadow:var(--shadow); transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+  min-width:0; overflow-wrap:break-word}
+.card:hover{transform:translateY(-3px); box-shadow:var(--shadow-lg); border-color:var(--border2)}
+.card .n{font-family:var(--font-mono); font-size:10px; font-weight:700; letter-spacing:1.4px;
+  color:var(--terra); margin-bottom:9px; display:block}
+.card .sk{font-family:var(--font-display); font-size:20px; line-height:1.35; margin-bottom:7px; display:block}
+.card .mn{font-size:15.5px; color:var(--text-dim); line-height:1.62}
+.card.sage .n{color:var(--sage)}
+.card.gold .n{color:var(--gold)}
+
+/* ---------- Ladder (five devas) ---------- */
+.ladder{position:relative; margin:26px 0 10px; padding-left:38px}
+.ladder::before{content:""; position:absolute; left:13px; top:14px; bottom:14px; width:2px;
+  background:linear-gradient(180deg,var(--terra),var(--sage)); opacity:.35; border-radius:2px}
+.ladder .step{position:relative; margin-bottom:14px}
+.ladder .step::before{content:""; position:absolute; left:-32px; top:22px; width:12px; height:12px;
+  border-radius:50%; background:var(--surface); border:2.5px solid var(--terra); box-sizing:border-box}
+.ladder .step:nth-child(2)::before{border-color:var(--gold)}
+.ladder .step:nth-child(3)::before{border-color:var(--sage)}
+.ladder .step:nth-child(4)::before{border-color:var(--terra)}
+.ladder .card{margin:0}
+
+/* ---------- Seal ---------- */
+.seals{display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:16px; margin:26px 0 12px}
+.seal{text-align:center; padding:26px 16px; border-radius:12px; border:2px solid var(--terra-line);
+  background:var(--terra-dim); color:var(--terra); transform:scale(1.35); opacity:0;
+  transition:transform .5s cubic-bezier(.2,.9,.3,1.3), opacity .45s ease}
+.seal.in{transform:scale(1) rotate(-1.2deg); opacity:1}
+.seal .sk{font-family:var(--font-display); font-size:19px; line-height:1.4; display:block; margin-bottom:5px}
+.seal .mn{font-family:var(--font-mono); font-size:10px; letter-spacing:1.2px; text-transform:uppercase; opacity:.85}
+
+/* ---------- Flow (three tests) ---------- */
+.flow{display:grid; gap:12px; margin:22px 0 10px}
+.flow .row{display:grid; grid-template-columns:44px 1fr; gap:16px; align-items:start;
+  background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:18px 20px;
+  box-shadow:var(--shadow); transition:border-color .2s, transform .2s}
+.flow .row:hover{border-color:var(--border2); transform:translateX(2px)}
+.flow .idx{font-family:var(--font-mono); font-size:13px; font-weight:700; color:var(--surface);
+  background:var(--sage); width:32px; height:32px; border-radius:8px; display:grid; place-items:center}
+.flow .row:nth-child(2) .idx{background:var(--gold)}
+.flow .row:nth-child(3) .idx{background:var(--terra)}
+.flow .sk{font-family:var(--font-display); font-size:18px; display:block; margin-bottom:5px}
+.flow .mn{font-size:15.5px; color:var(--text-dim); margin:0}
+
+/* ---------- Tables ---------- */
+.tbl-wrap{overflow-x:auto; margin:20px 0 12px; border:1px solid var(--border); border-radius:12px;
+  background:var(--surface); box-shadow:var(--shadow)}
+table{border-collapse:collapse; width:100%; font-size:15px; min-width:520px}
+thead th{position:sticky; top:0; background:var(--surface2); text-align:left; padding:12px 16px;
+  font-family:var(--font-mono); font-size:10px; letter-spacing:1.3px; text-transform:uppercase;
+  color:var(--text-dim); font-weight:700; border-bottom:1px solid var(--border2); white-space:nowrap}
+tbody td{padding:11px 16px; border-bottom:1px solid var(--border); vertical-align:top}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:nth-child(even){background:color-mix(in srgb, var(--surface2) 55%, transparent)}
+tbody tr:hover{background:var(--surface3)}
+td .sk{font-family:var(--font-display); font-size:17px; color:var(--text)}
+td.mono{font-family:var(--font-mono); font-size:12px; color:var(--text-faint); white-space:nowrap}
+.num{text-align:right; font-variant-numeric:tabular-nums}
+
+/* ---------- Callout ---------- */
+.note{border:1px solid var(--sage-line); background:var(--sage-dim); border-radius:12px;
+  padding:18px 22px; margin:22px 0; font-size:16px; color:var(--text)}
+.note b{font-weight:700}
+.note.warn{border-color:var(--terra-line); background:var(--terra-dim)}
+.note .lb{font-family:var(--font-mono); font-size:9.5px; letter-spacing:1.6px; text-transform:uppercase;
+  color:var(--sage); display:block; margin-bottom:6px; font-weight:700}
+.note.warn .lb{color:var(--terra)}
+
+/* ---------- Footer ---------- */
+footer{margin-top:64px; padding-top:26px; border-top:1px solid var(--border); color:var(--text-faint);
+  font-size:13.5px; line-height:1.7}
+footer b{color:var(--text-dim)}
+
+@media (max-width:1000px){
+  .wrap{grid-template-columns:1fr; padding:0 22px 64px}
+  .toc{position:sticky; top:0; z-index:200; max-height:none; display:flex; gap:5px; align-items:center;
+    overflow-x:auto; background:var(--bg); border-bottom:1px solid var(--border);
+    padding:11px 22px; margin:0 -22px; grid-row:auto}
+  .toc::-webkit-scrollbar{display:none}
+  .toc-title{display:none}
+  .toc a{white-space:nowrap; flex-shrink:0; border-left:none; border-bottom:2px solid transparent;
+    border-radius:6px 6px 0 0; padding:6px 11px; font-size:11px; margin-bottom:0}
+  .toc a.active{border-left:none; border-bottom-color:var(--terra); background:var(--surface)}
+  .main{padding-top:26px}
+  .sec{scroll-margin-top:56px}
+  .hero{padding-bottom:34px}
+}
+@media (max-width:560px){
+  body{font-size:16px}
+  .scene{gap:22px; padding:28px 12px}
+  .fig .body{width:58px; height:58px}
+  .fig.st .body{width:44px; height:44px}
+  .sec-num{display:none}
+  .flow .row{grid-template-columns:1fr; gap:10px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important; transition:none!important}
+  .rv,.rv-s,.seal{opacity:1!important; transform:none!important}
+}
+
+
+</style>
+</head>
+<body>
+<div class="progress"><div class="progress-bar" id="bar"></div></div>
+<div class="wrap">
+  <nav class="toc" id="toc">
+    <div class="toc-title">विषय-सूची</div>
+    <a href="#s1">रंगमंच</a><a href="#s2">पहला श्लोक</a><a href="#s3">कैकेयी की आज्ञा</a><a href="#s4">राज्य बिकता है?</a><a href="#s5">लक्ष्मण का क्रोध</a><a href="#s6">सीता का आग्रह</a><a href="#s7">अंतिम दृश्य</a><a href="#s8">चार पात्र</a><a href="#s9">शब्दार्थ व सार</a>
+  </nav>
+  <div class="main">
+    <header class="hero">
+      <p class="kicker rv">कक्षा १२ संस्कृत · भास्वती · द्वितीयः पाठः</p>
+      <h1 class="rv" data-d="60">मातुराज्ञा गरीयसी</h1>
+      <p class="lat rv" data-d="120">MATURAJNA GARIYASI · MOTHER'S COMMAND IS WEIGHTER</p>
+      <p class="lede rv" data-d="180">महाकवि भास के ‘प्रतिमानाटकम्’ से। एक ही दिन में राज्याभिषेक बदलकर वनवास बन जाता है — और उसी दिन चार लोग दिखा देते हैं कि <strong>कर्तव्य, क्रोध, प्रेम और सच</strong> एक साथ कैसे टिकते हैं।</p>
+      <div class="chips rv" data-d="240"><span class="chip"><span class="dot "></span>नाटक <b>१</b></span><span class="chip"><span class="dot s"></span>श्लोक <b>१३</b></span><span class="chip"><span class="dot g"></span>पात्र <b>४</b></span><span class="chip"><span class="dot "></span>शब्दार्थ <b>३१</b></span></div>
+    </header>
+    <section class="sec" id="s1"><div class="sec-head rv"><span class="sec-num">01</span><h2>रंगमंच</h2></div>
+<p class="rv">रंगमंच सजा है। अयोध्या में उत्सव की तैयारी है — राम का राज्याभिषेक होना है। पर कुछ ही घंटों में वही अयोध्या सूने मुँह वाली हो जाएगी। यह नाटक उसी <strong>एक दिन</strong> की कथा है।</p>
+<div class="scene rv">
+  <div class="fig guru"><div class="body"></div><div class="lbl">राम<br>नायक</div></div>
+  <div class="link"></div>
+  <div class="fig st"><div class="body"></div><div class="lbl">काञ्चुकीय<br>सेवक</div></div>
+</div>
+<p class="rv">यह अंश महाकवि <strong>भास</strong> के नाटक <strong>‘प्रतिमानाटकम्’</strong> से लिया गया है। भास संस्कृत नाटक के आदि-प्रवर्तक माने जाते हैं, और उनके नाटकों की सबसे बड़ी खूबी यह है कि वे <strong>मनुष्य</strong> को दिखाते हैं — देवता को नहीं।</p>
+<div class="grid g2">
+  <div class="card rv-s"><span class="n">पात्र ०१</span><span class="sk">राम</span><span class="mn">नायक। राज्य छिन गया, पर क्रोध नहीं। वे हर स्थिति में <em>गुण</em> खोजते हैं — यही उनका स्वभाव है।</span></div>
+  <div class="card rv-s" data-d="80"><span class="n">पात्र ०२</span><span class="sk">काञ्चुकीय</span><span class="mn">राजमहल का सेवक, जो ‘कञ्चुक’ (पोशाक) धारण करता है। राजभक्त, व्यावहारिक और स्पष्टवादी — कड़वी सच्चाई कहने से नहीं हिचकता।</span></div>
+  <div class="card sage rv-s" data-d="160"><span class="n">पात्र ०३</span><span class="sk">लक्ष्मण</span><span class="mn">राम का भाई। क्रोधी, स्वाभिमानी, भ्रातृभक्त। उसका क्रोध राम के लिए है, अपने लिए नहीं — और यही उसे कोमल बनाता है।</span></div>
+  <div class="card gold rv-s" data-d="240"><span class="n">पात्र ०४</span><span class="sk">सीता</span><span class="mn">राम की पत्नी। बुद्धिमती, दृढ़ और सहधर्मचारिणी। वह रोती नहीं — <em>तर्क</em> से जीतती है।</span></div>
+</div>
+<div class="note rv"><span class="lb">पर्दे के पीछे</span>
+<b>जो पात्र मंच पर नहीं हैं, वे भी कथा चला रहे हैं</b> — दशरथ (जिन्होंने वचन दिया), कैकेयी (जिन्होंने वर माँगा), मन्थरा (जिसने कैकेयी की बुद्धि बिगाड़ी), और भरत (जो अयोध्या में नहीं हैं)। नाटक की सबसे बड़ी कला यही है — <em>अनुपस्थित पात्र भी उपस्थित लगते हैं</em>।</div>
+</section><section class="sec" id="s2"><div class="sec-head rv"><span class="sec-num">02</span><h2>पहला श्लोक</h2></div>
+<p class="rv">नाटक खुलता है एक चीख से — काञ्चुकीय हाथ उठाकर भागता हुआ आता है:</p>
+<div class="verse rv"><span class="tag">आरंभिक संवाद</span>
+  <p class="sk">काञ्चुकीयः — परित्रायतां परित्रायतां कुमारः।<br>रामः — आर्य! कः परित्रातव्यः।<br>काञ्चुकीयः — महाराज!<br>रामः — महाराजः इति। आर्य! ननु वक्तव्यम्। एकशरीरसंक्षिप्ता पृथिवी रक्षितव्येति। अथ कुत उत्पन्नोऽयं दोषः?<br>काञ्चुकीयः — स्वजनात्।<br>रामः — स्वजनादिति। हन्त! नास्ति प्रतीकारः।</p>
+  <p class="tr">काञ्चुकीय — कुमार की रक्षा कीजिए, रक्षा कीजिए! · राम — आर्य! किसकी रक्षा? · काञ्चुकीय — महाराज! · राम — ‘महाराज’ कहकर? आर्य! कहना तो चाहिए — समस्त पृथ्वी एक ही शरीर में सिमटी है, उसकी रक्षा करनी चाहिए। तो यह दोष कहाँ से उत्पन्न हुआ? · काञ्चुकीय — स्वजन से। · राम — स्वजन से! हाय! कोई उपाय नहीं।</p>
+</div>
+<p class="rv">ध्यान दीजिए — राम को <em>राज्य</em> का दुःख नहीं है। वे पूछते हैं: <strong>“किसकी रक्षा?”</strong> जब काञ्चुकीय कहता है ‘महाराज की’, तब राम समझाते हैं कि राजा का शरीर ही पृथ्वी है — उसकी रक्षा करनी चाहिए थी। और फिर वे पूछते हैं: <em>यह दोष कहाँ से आया?</em></p>
+<div class="verse sage rv"><span class="tag">श्लोक १</span>
+  <p class="sk">शरीरेऽरिः प्रहरति हृदये स्वजनस्तथा। कस्य स्वजनशब्दो मे लज्जामुत्पादयिष्यति॥</p>
+  <p class="tr">शरीर पर शत्रु प्रहार करता है, पर हृदय पर तो स्वजन ही प्रहार करता है। ऐसी स्थिति में ‘स्वजन’ शब्द किसके मुख से सुनकर मुझे लज्जा नहीं होगी?</p>
+</div>
+<div class="note warn rv"><span class="lb">दो ज़ख्म</span>
+<b>बाहर का शत्रु शरीर को काटता है — वह ज़ख्म भर जाता है। अपना हृदय को काटता है — वह ज़ख्म कभी नहीं भरता।</b> इसीलिए राम कहते हैं ‘नास्ति प्रतीकारः’ — कोई उपाय नहीं। शत्रु से लड़ा जा सकता है, पर जिस पर अपना ही प्रहार करे, उसके लिए कोई दवा नहीं।</div>
+</section><section class="sec" id="s3"><div class="sec-head rv"><span class="sec-num">03</span><h2>कैकेयी की आज्ञा</h2></div>
+<p class="rv">अब कथा की जड़ सामने आती है। काञ्चुकीय याद दिलाता है कि राज्याभिषेक <strong>कैकेयी के वचन</strong> से रुक गया — और वह राम को सावधान करता है कि बिगड़ी हुई बुद्धि में अपनी सरलता मत रखिए।</p>
+<div class="verse rv"><span class="tag">काञ्चुकीय का वचन</span>
+  <p class="sk">अलमुपहतासु स्त्रीबुद्धिषु स्वमार्जवमुपनिक्षेप्तुम्। तस्या एव खलु वचनात् भवदभिषेको निवृत्तः।</p>
+  <p class="tr">बिगड़ी हुई स्त्री-बुद्धि में अपनी सरलता मत रखिए। उसी (कैकेयी) के वचन से तो आपका राज्याभिषेक रुका है।</p>
+</div>
+<p class="rv">राम का उत्तर आश्चर्यजनक है — वे कहते हैं: <strong>“गुणाः खल्वत्र”</strong> — ‘यहाँ तो गुण ही गुण हैं।’ और फिर वे गिनाते हैं:</p>
+<div class="verse sage rv"><span class="tag">श्लोक ३</span>
+  <p class="sk">वनगमननिवृत्तिः पार्थिवस्यैव तावन्मम पितृपरवत्ता बालभावः स एव।<br>नवनृपतिविमर्शे नास्ति शङ्का प्रजानामथ च न परिभोगैर्वञ्चिता भ्रातरो मे॥</p>
+  <p class="tr">पहली बात — राजा (दशरथ) का वन से लौट आना; दूसरी — मेरी पितृ-परवशता भी वही बालभाव है; तीसरी — नए राजा के विषय में प्रजा को कोई संदेह नहीं; और चौथी — मेरे भाई भोग-सुखों से वंचित नहीं हुए।</p>
+</div>
+<div class="grid g3">
+  <div class="card rv-s"><span class="n">गुण ०१</span><span class="sk">पिता लौट आए</span><span class="mn">दशरथ वन से लौटे — अर्थात पिता के वचन की रक्षा हुई। राम के लिए यही सबसे बड़ी बात है।</span></div>
+  <div class="card rv-s" data-d="80"><span class="n">गुण ०२</span><span class="sk">बालभाव</span><span class="mn">मेरी पितृ-परवशता कोई दोष नहीं — वह तो बच्चे का स्वाभाविक भाव है। पिता की आज्ञा मानना मेरा स्वभाव है।</span></div>
+  <div class="card sage rv-s" data-d="160"><span class="n">गुण ०३</span><span class="sk">प्रजा निःसंदेह</span><span class="mn">नए राजा (भरत) के विषय में प्रजा में कोई शंका नहीं — अर्थात राज्य को योग्य शासक मिला।</span></div>
+  <div class="card gold rv-s" data-d="240"><span class="n">गुण ०४</span><span class="sk">भाई वंचित नहीं</span><span class="mn">मेरे भाई भोग-सुखों से वंचित नहीं हुए — उनका हित सुरक्षित है।</span></div>
+</div>
+<div class="note rv"><span class="lb">यही इस नाटक की आत्मा है</span>
+राम <b>अपने दुःख को गिनते ही नहीं</b> — वे चारों ओर हित देखते हैं। यह ‘सहनशीलता’ नहीं, <em>दृष्टि</em> है: जो व्यक्ति घटना को अपने लाभ-हानि से नहीं, सबके हित से देखता है। काञ्चुकीय उन्हें सावधान करता है, और राम उसे <em>गुण</em> दिखा देते हैं।</div>
+</section><section class="sec" id="s4"><div class="sec-head rv"><span class="sec-num">04</span><h2>राज्य बिकता है?</h2></div>
+<p class="rv">अब राम एक कठोर बात कहते हैं — कैकेयी के बहाने पर, जिसमें पूरी राजनीति खुल जाती है:</p>
+<div class="verse rv"><span class="tag">श्लोक ४</span>
+  <p class="sk">शुल्के विपणितं राज्यं पुत्रार्थे यदि याच्यते। तस्या लोभोऽत्र नास्माकं भ्रातृराज्यापहारिणाम्॥</p>
+  <p class="tr">यदि पुत्र के लिए राज्य माँगा जा रहा है, तो वह राज्य तो पहले से ही ‘मूल्य देकर बेचा गया’ है। इसमें लोभ तो उसका है — हमारा नहीं, जो भाई का राज्य छीनने वाले बन रहे हों।</p>
+</div>
+<p class="rv">इस श्लोक में राम का तर्क तीन चरणों में चलता है — और यही उनकी <strong>वक्-चातुर्य</strong> है:</p>
+<div class="flow">
+  <div class="row rv"><div class="idx">१</div><div><span class="sk">राज्य पहले ही ‘बिक’ चुका है</span><p class="mn">दशरथ ने कैकेयी को दो वर दिए थे — वही <strong>शुल्क</strong> (मूल्य) था। अतः अब जो राज्य माँगा जा रहा है, वह माँग नहीं — <em>पहले चुकाए हुए दाम की वसूली</em> है।</p></div></div>
+  <div class="row rv" data-d="100"><div class="idx">२</div><div><span class="sk">लोभ किसका है?</span><p class="mn">राम कहते हैं — लोभ <strong>उसका</strong> (कैकेयी का) है, हमारा नहीं। अर्थात राम स्वयं को लोभी नहीं मानते; वे राज्य के लिए लालायित नहीं हैं।</p></div></div>
+  <div class="row rv" data-d="200"><div class="idx">३</div><div><span class="sk">‘हम भाई का राज्य छीनने वाले नहीं’</span><p class="mn">यह सबसे तीखी पंक्ति है — <strong>भ्रातृराज्यापहारिणाम्</strong>। राम स्पष्ट कह देते हैं: भरत का राज्य हम नहीं छीनेंगे। इसी एक पंक्ति से पूरा नाटक तय हो जाता है।</p></div></div>
+</div>
+<div class="note warn rv"><span class="lb">व्यंग्य की ताकत</span>
+यहाँ राम क्रोध नहीं कर रहे — वे <b>व्यंग्य</b> कर रहे हैं। ‘राज्य बिक चुका है’ कहकर वे स्थिति की निरर्थकता दिखा देते हैं: जो चीज़ पहले ही बिक गई, उसे पाने के लिए लड़ना व्यर्थ है। यह संस्कृत नाटक की सुंदरता है — कठोर सत्य भी <em>सभ्य भाषा</em> में।</div>
+</section><section class="sec" id="s5"><div class="sec-head rv"><span class="sec-num">05</span><h2>लक्ष्मण का क्रोध</h2></div>
+<p class="rv">तभी सीता प्रवेश करती हैं — और उनकी पहली बात ही चौंकाने वाली है। वे रोती नहीं, शिकायत नहीं करतीं; वे <strong>लक्ष्मण के व्यवहार</strong> की शिकायत करती हैं:</p>
+<div class="verse rv"><span class="tag">सीता का प्रवेश</span>
+  <p class="sk">सीता — आर्यपुत्र! रोदितव्ये काले सौमित्रिणा धनुर्गृहीतम्। अपूर्वः खल्वस्यायासः।</p>
+  <p class="tr">आर्यपुत्र! जिस समय रोना चाहिए, उस समय लक्ष्मण ने धनुष उठा लिया। उसका यह प्रयास तो अनोखा ही है!</p>
+</div>
+<p class="rv">अब लक्ष्मण का श्लोक — नाटक की सबसे तीखी पंक्ति:</p>
+<div class="verse sage rv"><span class="tag">श्लोक ८</span>
+  <p class="sk">कथं कथं किमिदं नाम। क्रमप्राप्ते हृते राज्ये भुवि शोच्यासने नृपे।<br>इदानीमपि सन्देहः किं क्षमा निर्मनस्विता॥</p>
+  <p class="tr">‘यह क्या? क्या कह रही हो?’ — जब क्रम से प्राप्त राज्य छिन गया और राजा पृथ्वी पर शोचनीय आसन पर बैठे हैं, तब भी संदेह है क्या? क्या क्षमा करना तेजहीनता है?</p>
+</div>
+<div class="grid g2">
+  <div class="card rv-s"><span class="n">लक्ष्मण का पक्ष</span><span class="sk">क्षमा = निर्मनस्विता</span><span class="mn">जहाँ अन्याय सहा जा रहा हो, वहाँ चुप रहना क्षमा नहीं — <strong>तेजहीनता</strong> है। उसका तर्क: क्षमा तभी गुण है जब शक्ति हो; शक्तिहीनता को क्षमा कहना भ्रम है।</span></div>
+  <div class="card sage rv-s" data-d="90"><span class="n">राम का पक्ष</span><span class="sk">क्रोध व्यर्थ है</span><span class="mn">‘किं रोषणाय रुचिरं त्रिषु पातकेषु’ — तीन पातकों के लिए क्रोध क्यों शोभता है? क्रोध से कुछ सुधरता नहीं; और जो अपना ही है, उससे बदला लेना धर्म नहीं।</span></div>
+</div>
+<div class="note warn rv"><span class="lb">नाटक उत्तर नहीं थोपता</span>
+यह संवाद इसलिए सुंदर है कि <b>दोनों सही हैं</b>। लक्ष्मण के लिए अन्याय सहना अपमान है; राम के लिए बदला लेना हिंसा है। नाटक किसी को गलत नहीं ठहराता — वह पाठक को सोचने पर छोड़ देता है। यही भास की महानता है।</div>
+</section><section class="sec" id="s6"><div class="sec-head rv"><span class="sec-num">06</span><h2>सीता का आग्रह</h2></div>
+<p class="rv">अब आता है नाटक का सबसे सुंदर दृश्य। राम वन जाने लगते हैं और सीता को समझाते हैं — एक-एक आपत्ति उठाकर। पर सीता हर आपत्ति का उत्तर देती हैं, और हर उत्तर <strong>तर्क</strong> से आता है, भावुकता से नहीं:</p>
+<div class="flow">
+  <div class="row rv"><div class="idx">१</div><div><span class="sk">राम — मयैकाकिना किल गन्तव्यम्</span><p class="mn">‘मुझे अकेले ही जाना है।’ · <b>सीता — अतो नु खल्वनुगच्छामि</b> — ‘इसीलिए तो मैं साथ चलती हूँ।’ यह उत्तर इतना सीधा है कि राम के पास कोई जवाब नहीं।</p></div></div>
+  <div class="row rv" data-d="100"><div class="idx">२</div><div><span class="sk">राम — वने खलु वस्तव्यम्</span><p class="mn">‘वन में रहना होगा।’ · <b>सीता — तत् खलु मे प्रासादः</b> — ‘वही तो मेरा महल है।’ अर्थात घर महल से नहीं, साथ से बनता है।</p></div></div>
+  <div class="row rv" data-d="200"><div class="idx">३</div><div><span class="sk">राम — श्वश्रूश्वशुरशुश्रूषापि ते निर्वर्तयितव्या</span><p class="mn">‘सास-ससुर की सेवा भी तुम्हें करनी है।’ · <b>सीता — एनामुद्दिश्य देवतानां प्रणामः क्रियते</b> — ‘इसी उद्देश्य से तो मैं देवताओं को प्रणाम करती हूँ।’</p></div></div>
+</div>
+<div class="verse sage rv"><span class="tag">सीता का वचन</span>
+  <p class="sk">ननु सहधर्मचारिणी खल्वहम्।</p>
+  <p class="tr">क्या मैं तुम्हारी सहधर्मचारिणी नहीं हूँ?</p>
+</div>
+<p class="rv">यह एक वाक्य पूरे नाटक का सार है। सीता यह नहीं कहतीं ‘मैं तुमसे प्रेम करती हूँ’ — वे कहती हैं <strong>‘मैं तुम्हारी सहधर्मचारिणी हूँ’</strong>। अर्थात विवाह केवल भावना नहीं, <em>धर्म का साझा</em> है — और धर्म में साथ निभाना अधिकार भी है, कर्तव्य भी।</p>
+<div class="note rv"><span class="lb">तीन आपत्तियाँ, तीन जीत</span>
+राम ने तीन तर्क दिए — अकेलापन, वन का कष्ट, और घर की सेवा। सीता ने तीनों को <b>उलट दिया</b>: अकेले जाना ही कारण है साथ चलने का; वन ही महल है; और देवता भी इसी सेवा के लिए प्रणाम करते हैं। यह ‘आग्रह’ नहीं — <em>विवेक</em> है।</div>
+</section><section class="sec" id="s7"><div class="sec-head rv"><span class="sec-num">07</span><h2>अंतिम दृश्य</h2></div>
+<p class="rv">अंतिम दृश्य। राम लक्ष्मण से कहते हैं — ‘इन्हें रोको।’ और लक्ष्मण का उत्तर वह क्षण है जब पूरा नाटक अपने शिखर पर पहुँचता है:</p>
+<div class="verse rv"><span class="tag">अंतिम संवाद</span>
+  <p class="sk">रामः — लक्ष्मण! वार्यतामियम्।<br>लक्ष्मणः — आर्य! नोत्सहे श्लाघनीये काले वारयितुमत्र भवतीम्।</p>
+  <p class="tr">राम — लक्ष्मण! इन्हें रोको। · लक्ष्मण — आर्य! इस प्रशंसनीय समय में मैं इन्हें रोकने का साहस नहीं करता।</p>
+</div>
+<p class="rv">याद कीजिए — यही लक्ष्मण कुछ देर पहले क्रोध से धनुष उठा रहा था। और अब वही सीता के निर्णय के आगे झुक जाता है। क्यों? क्योंकि उसने देखा कि सीता का निर्णय <strong>धर्मसम्मत</strong> है — और वह ‘श्लाघनीय’ (प्रशंसा के योग्य) है।</p>
+<div class="verse sage rv"><span class="tag">श्लोक ९</span>
+  <p class="sk">भरतो वा भवेद् राजा वयं वा ननु तत् समम्।</p>
+  <p class="tr">भरत राजा हों या हम — क्या इसमें कोई अंतर है? दोनों बराबर हैं।</p>
+</div>
+<div class="note rv"><span class="lb">एक वाक्य में पूरा नाटक</span>
+<b>‘भरतो वा भवेद् राजा वयं वा ननु तत् समम्’</b> — यह राम का अंतिम और सबसे बड़ा वचन है। इससे पता चलता है कि राम को राज्य से कोई मोह नहीं; भाई का राज्य उनके लिए अपने राज्य के बराबर है। <em>यही ‘प्रतिमानाटकम्’ का संदेश है — प्रतिमा (मूर्ति) नहीं, चरित्र असली है।</em></div>
+<p class="rv">और अंत में सीता वन के वस्त्र माँगती हैं — <strong>वल्कल</strong>। ‘मङ्गलार्थेऽनया दत्तान् वल्कलांस्तावदानय’ — ‘इन्होंने मंगल के लिए जो वल्कल दिए हैं, वे ले आओ।’ राजकुमारी वल्कल पहनने को तैयार है — यही उसका अंतिम उत्तर है।</p>
+</section><section class="sec" id="s8"><div class="sec-head rv"><span class="sec-num">08</span><h2>चार पात्र</h2></div>
+<p class="rv">अब चारों पात्रों को एक साथ देखिए — हर एक दूसरे से अलग, और हर एक से एक सबक:</p>
+<div class="grid g2">
+  <div class="card rv-s"><span class="n">राम</span><span class="sk">दृष्टि का आदर्श</span><span class="mn">राज्य छिना, फिर भी कोई क्रोध नहीं। वे हर घटना में <em>चारों ओर हित</em> देखते हैं — ‘गुणाः खल्वत्र’, ‘भरतो वा भवेद् राजा… तत् समम्’। <b>सबक:</b> परिस्थिति नहीं, दृष्टि बदलिए।</span></div>
+  <div class="card sage rv-s" data-d="80"><span class="n">लक्ष्मण</span><span class="sk">अन्याय का विरोध</span><span class="mn">क्रोधी, पर क्रोध राम के लिए। ‘किं क्षमा निर्मनस्विता’ कहकर वह क्षमा की सीमा पूछता है — और अंत में सीता के आगे झुक जाता है। <b>सबक:</b> विरोध करो, पर सत्य के आगे नम्र रहो।</span></div>
+  <div class="card gold rv-s" data-d="160"><span class="n">सीता</span><span class="sk">धर्म का साथ</span><span class="mn">वह रोती नहीं, तर्क करती है। ‘सहधर्मचारिणी’, ‘तत् खलु मे प्रासादः’, ‘श्लाघनीये काले’ — हर वाक्य से वह अपना स्थान स्वयं तय करती है। <b>सबक:</b> साथ निभाना अधिकार है, केवल कर्तव्य नहीं।</span></div>
+  <div class="card rv-s" data-d="240"><span class="n">काञ्चुकीय</span><span class="sk">सच कहने का साहस</span><span class="mn">वह राजभक्त है, पर अंधभक्त नहीं। ‘बिगड़ी बुद्धि में सरलता मत रखिए’ — कड़वी बात कह देता है। <b>सबक:</b> सच्चा सेवक वही जो सच बोल सके।</span></div>
+</div>
+<div class="note rv"><span class="lb">आज के जीवन में</span>
+<b>‘स्वजन का प्रहार’ आज भी सबसे गहरा ज़ख्म है</b> — घर में अपमान, दोस्त की बेवफाई, टीम का धोखा। राम का उत्तर आज भी काम करता है: क्रोध से नहीं, <em>दृष्टि</em> से जीतिए। और सीता का उत्तर: <b>‘मैं सहधर्मचारिणी हूँ’</b> — यह आज के साझेदारी-विवाह का भी आदर्श है।</div>
+</section><section class="sec" id="s9"><div class="sec-head rv"><span class="sec-num">09</span><h2>शब्दार्थ व सार</h2></div>
+<p class="rv">परीक्षा में यही शब्द पूछे जाते हैं। नीचे पाठ के सभी प्रमुख पद — अर्थ और व्युत्पत्ति सहित।</p>
+<div class="tbl-wrap rv">
+<table>
+<thead><tr><th>पद</th><th>अर्थ</th><th>व्युत्पत्ति / टिप्पणी</th></tr></thead>
+<tbody>
+<tr><td class="sk">अरि</td><td>शत्रु</td><td class="mono">—</td></tr>
+<tr><td class="sk">स्वजन</td><td>अपना, स्वजन</td><td class="mono">स्व + जन</td></tr>
+<tr><td class="sk">प्रतीकार</td><td>उपाय, निवारण</td><td class="mono">प्रति + कृ + घञ्</td></tr>
+<tr><td class="sk">लज्जा</td><td>शर्म, लज्जा</td><td class="mono">—</td></tr>
+<tr><td class="sk">परित्रातव्य</td><td>रक्षा करने योग्य</td><td class="mono">परि + त्रै + तव्यत्</td></tr>
+<tr><td class="sk">एकशरीरसंक्षिप्ता</td><td>एक शरीर में सिमटी हुई (पृथ्वी)</td><td class="mono">सप्तमी तत्पुरुष</td></tr>
+<tr><td class="sk">दोष</td><td>दोष, हानि</td><td class="mono">—</td></tr>
+<tr><td class="sk">मार्जव</td><td>सरलता, सीधापन</td><td class="mono">मृजु + अञ्</td></tr>
+<tr><td class="sk">उपहत</td><td>दूषित, बिगड़ी हुई</td><td class="mono">उप + हन् + क्त</td></tr>
+<tr><td class="sk">निवृत्त</td><td>रुक गया, हट गया</td><td class="mono">नि + वृत् + क्त</td></tr>
+<tr><td class="sk">पार्थिव</td><td>राजा, पृथ्वी का स्वामी</td><td class="mono">पृथिवी + अण्</td></tr>
+<tr><td class="sk">पितृपरवत्ता</td><td>पिता के अधीन होना</td><td class="mono">—</td></tr>
+<tr><td class="sk">विमर्श</td><td>विचार, सलाह</td><td class="mono">वि + मृश् + घञ्</td></tr>
+<tr><td class="sk">परिभोग</td><td>भोग, उपभोग</td><td class="mono">परि + भुज् + घञ्</td></tr>
+<tr><td class="sk">वञ्चित</td><td>वंचित, रहित</td><td class="mono">वञ्च् + क्त</td></tr>
+<tr><td class="sk">विपणित</td><td>बेचा गया</td><td class="mono">वि + पण् + क्त</td></tr>
+<tr><td class="sk">शुल्क</td><td>मूल्य, दाम</td><td class="mono">—</td></tr>
+<tr><td class="sk">याच्यते</td><td>माँगा जाता है</td><td class="mono">याच् + कर्मवाच्य</td></tr>
+<tr><td class="sk">अपहारिन्</td><td>छीनने वाला</td><td class="mono">अप + हृ + णिनि</td></tr>
+<tr><td class="sk">लोभ</td><td>लालच</td><td class="mono">लुभ् + घञ्</td></tr>
+<tr><td class="sk">विसर्जित</td><td>विदा किया गया, छोड़ा गया</td><td class="mono">वि + सृज् + क्त</td></tr>
+<tr><td class="sk">मोह</td><td>मूर्च्छा, अज्ञान</td><td class="mono">मुह् + घञ्</td></tr>
+<tr><td class="sk">धैर्यसागर</td><td>धैर्य का समुद्र</td><td class="mono">षष्ठी तत्पुरुष</td></tr>
+<tr><td class="sk">क्षोभित</td><td>विचलित, क्षुब्ध</td><td class="mono">क्षुभ् + णिच् + क्त</td></tr>
+<tr><td class="sk">क्रमप्राप्त</td><td>क्रम से प्राप्त (उत्तराधिकार से)</td><td class="mono">तृतीया तत्पुरुष</td></tr>
+<tr><td class="sk">शोच्यासन</td><td>शोचनीय आसन</td><td class="mono">कर्मधारय</td></tr>
+<tr><td class="sk">निर्मनस्विता</td><td>तेजहीनता, मन का शून्य होना</td><td class="mono">निर् + मनस् + त्व</td></tr>
+<tr><td class="sk">सहधर्मचारिणी</td><td>धर्म में साथ चलने वाली</td><td class="mono">सप्तमी तत्पुरुष</td></tr>
+<tr><td class="sk">प्रासाद</td><td>महल</td><td class="mono">प्र + सद् + घञ्</td></tr>
+<tr><td class="sk">श्लाघनीय</td><td>प्रशंसा के योग्य</td><td class="mono">श्लाघ् + अनीयर्</td></tr>
+<tr><td class="sk">वल्कल</td><td>वृक्ष की छाल का वस्त्र</td><td class="mono">—</td></tr>
+</tbody>
+</table>
+</div>
+
+<p class="rv" style="margin-top:30px">और अंत में — पूरा पाठ एक नज़र में:</p>
+<div class="tbl-wrap rv">
+<table>
+<thead><tr><th>बिंदु</th><th>विवरण</th></tr></thead>
+<tbody>
+<tr><td><b>स्रोत-ग्रन्थ</b></td><td>प्रतिमानाटकम्</td></tr>
+<tr><td><b>रचयिता</b></td><td>महाकवि भास (संस्कृत नाटक के आदि-प्रवर्तक)</td></tr>
+<tr><td><b>विधा</b></td><td>नाट्यांश — संवाद-प्रधान</td></tr>
+<tr><td><b>पात्र</b></td><td>राम, सीता, लक्ष्मण, काञ्चुकीय</td></tr>
+<tr><td><b>चर्चा में</b></td><td>दशरथ, कैकेयी, मन्थरा, भरत</td></tr>
+<tr><td><b>कथा का केंद्र</b></td><td>राज्याभिषेक रुकना और राम का वनगमन</td></tr>
+<tr><td><b>मुख्य श्लोक</b></td><td>शरीरेऽरिः प्रहरति हृदये स्वजनस्तथा (श्लोक १)</td></tr>
+<tr><td><b>तीखी पंक्ति</b></td><td>किं क्षमा निर्मनस्विता (श्लोक ८)</td></tr>
+<tr><td><b>सीता का सूत्र</b></td><td>ननु सहधर्मचारिणी खल्वहम्</td></tr>
+<tr><td><b>राम का सूत्र</b></td><td>भरतो वा भवेद् राजा वयं वा ननु तत् समम्</td></tr>
+<tr><td><b>मुख्य भाव</b></td><td>कर्तव्य, क्षमा, सहधर्म और त्याग</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+    <footer><b>स्रोत:</b> महाकवि भास, ‘प्रतिमानाटकम्’ · NCERT ‘भास्वती’ द्वितीयः पाठः। मूल संस्कृत पंक्तियाँ पाठ से यथावत् ली गई हैं; व्याख्या और उदाहरण सरल भाषा में हैं।</footer>
+  </div>
+</div>
+<script>
+(function(){
+  var bar=document.getElementById('bar');
+  function onScroll(){
+    var h=document.documentElement;
+    var p=h.scrollTop/(h.scrollHeight-h.clientHeight||1);
+    bar.style.width=(p*100)+'%';
+  }
+  document.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  },{threshold:.14, rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.rv,.rv-s,.seal').forEach(function(el,i){
+    el.style.transitionDelay=(el.dataset.d||(i%5)*60)+'ms';
+    io.observe(el);
+  });
+
+  var toc=document.getElementById('toc');
+  var links=toc.querySelectorAll('a');
+  var secs=[];
+  links.forEach(function(l){
+    var el=document.getElementById(l.getAttribute('href').slice(1));
+    if(el) secs.push({el:el,link:l});
+  });
+  var spy=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting){
+        links.forEach(function(l){l.classList.remove('active');});
+        var m=secs.filter(function(s){return s.el===e.target;})[0];
+        if(m){
+          m.link.classList.add('active');
+          if(window.innerWidth<=1000){
+            m.link.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});
+          }
+        }
+      }
+    });
+  },{rootMargin:'-8% 0px -78% 0px'});
+  secs.forEach(function(s){spy.observe(s.el);});
+
+  links.forEach(function(l){
+    l.addEventListener('click',function(ev){
+      ev.preventDefault();
+      var el=document.getElementById(l.getAttribute('href').slice(1));
+      if(el){ el.scrollIntoView({behavior:'smooth',block:'start'}); history.replaceState(null,'','#'+l.getAttribute('href').slice(1)); }
+    });
+  });
+})();
+</script>
+</body>
+</html>
