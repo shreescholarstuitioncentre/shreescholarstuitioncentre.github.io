@@ -1569,6 +1569,32 @@ const SSTC_EBOOKS = {
         ]
     },
 
+       "Physical Education": {
+        "description": "Class 11 Physical Education E-Book Library",
+        "image": "subject-images/class-11/physical-education.png",
+        "chapters": [
+            { "unit": "Unit 1: Changing Trends and Career in Physical Education / इकाई 1: शारीरिक शिक्षा में बदलती प्रवृत्तियाँ और करियर", "number": 1, "title": "Chapter 1: Changing Trends and Career in Physical Education / अध्याय 1: शारीरिक शिक्षा में बदलती प्रवृत्तियाँ और करियर", "pdf": "ebooks/class-11/physical-education/chapter-01.pdf" },
+
+            { "unit": "Unit 2: Olympism: Values and Legacy / इकाई 2: ओलंपिकवाद: मूल्य और विरासत", "number": 2, "title": "Chapter 2: Olympism: Values and Legacy / अध्याय 2: ओलंपिकवाद: मूल्य और विरासत", "pdf": "ebooks/class-11/physical-education/chapter-02.pdf" },
+
+            { "unit": "Unit 3: Physical Fitness, Wellness and Lifestyle / इकाई 3: शारीरिक पुष्टि, सुयोग्यता और जीवन शैली", "number": 3, "title": "Chapter 3: Physical Fitness, Wellness and Lifestyle / अध्याय 3: शारीरिक पुष्टि, सुयोग्यता और जीवन शैली", "pdf": "ebooks/class-11/physical-education/chapter-03.pdf" },
+
+            { "unit": "Unit 4: Physical Education for Children with Special Needs / इकाई 4: विशेष आवश्यकता वाले बच्चों के लिए शारीरिक शिक्षा", "number": 4, "title": "Chapter 4: Physical Education for Children with Special Needs / अध्याय 4: विशेष आवश्यकता वाले बच्चों के लिए शारीरिक शिक्षा", "pdf": "ebooks/class-11/physical-education/chapter-04.pdf" },
+
+            { "unit": "Unit 5: Yoga / इकाई 5: योग", "number": 5, "title": "Chapter 5: Yoga / अध्याय 5: योग", "pdf": "ebooks/class-11/physical-education/chapter-05.pdf" },
+
+            { "unit": "Unit 6: Physical Activity and Leadership Training / इकाई 6: शारीरिक क्रियाएँ तथा नेतृत्व प्रशिक्षण", "number": 6, "title": "Chapter 6: Physical Activity and Leadership Training / अध्याय 6: शारीरिक क्रियाएँ तथा नेतृत्व प्रशिक्षण", "pdf": "ebooks/class-11/physical-education/chapter-06.pdf" },
+
+            { "unit": "Unit 7: Test, Measurement and Evaluation / इकाई 7: परीक्षण, मापन और मूल्यांकन", "number": 7, "title": "Chapter 7: Test, Measurement and Evaluation / अध्याय 7: परीक्षण, मापन और मूल्यांकन", "pdf": "ebooks/class-11/physical-education/chapter-07.pdf" },
+
+            { "unit": "Unit 8: Fundamentals of Anatomy, Physiology and Kinesiology / इकाई 8: शरीर रचना विज्ञान, शरीर क्रिया विज्ञान और काइन्सियोलॉजी के मूल सिद्धांत", "number": 8, "title": "Chapter 8: Fundamentals of Anatomy, Physiology and Kinesiology / अध्याय 8: शरीर रचना विज्ञान, शरीर क्रिया विज्ञान और काइन्सियोलॉजी के मूल सिद्धांत", "pdf": "ebooks/class-11/physical-education/chapter-08.pdf" },
+
+            { "unit": "Unit 9: Psychology and Sports / इकाई 9: मनोविज्ञान और खेल", "number": 9, "title": "Chapter 9: Psychology and Sports / अध्याय 9: मनोविज्ञान और खेल", "pdf": "ebooks/class-11/physical-education/chapter-09.pdf" },
+
+            { "unit": "Unit 10: Training and Doping in Sports / इकाई 10: खेलों में प्रशिक्षण और डोपिंग", "number": 10, "title": "Chapter 10: Training and Doping in Sports / अध्याय 10: खेलों में प्रशिक्षण और डोपिंग", "pdf": "ebooks/class-11/physical-education/chapter-10.pdf" }
+        ]
+    },
+
     "General Hindi": {
         "description": "Class 11 General Hindi E-Book Library",
         "image": "subject-images/class-11/generalhindi.png",
