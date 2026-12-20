@@ -1,20 +1,26 @@
 /* =========================================================
-   SSTC ADMIN: FREE ACCESS BUTTON
+   SSTC ADMIN: FREE ACCESS BUTTON (subjects + duration choice)
    admin-page.html me </body> se pehle include karo
 ========================================================= */
 (function () {
   "use strict";
 
-  /* 👇 Apna Apps Script /exec URL yahan daalo
-     (wahi jo admin-page.js / admin-login-snippet.js me hai) */
+  /* 👇 Apna Apps Script /exec URL */
   var API_URL = "https://script.google.com/macros/s/AKfycbzSPSlkswNdmRtJkZ0Uq3Et5hAPIBorvbgVoQvZD4e0Ed36TwPzk7bh-xSAWmdFpmqynw/exec";
 
-  /* Admin token kis key me save hota hai pata ho to yahan likho, warna auto-detect hoga */
   var TOKEN_KEY = "sstcAdminToken";
+
+  /* Duration options: label + days */
+  var DURATIONS = [
+    { label: "1 Week", days: 7 },
+    { label: "1 Month", days: 30 },
+    { label: "3 Months", days: 90 },
+    { label: "6 Months", days: 180 },
+    { label: "12 Months", days: 365 }
+  ];
 
   function findToken() {
     var stores = [sessionStorage, localStorage];
-
     for (var s = 0; s < stores.length; s++) {
       try {
         if (TOKEN_KEY) {
@@ -46,13 +52,13 @@
     });
   }
 
-    function api(params) {
+  function api(params) {
     var token = findToken();
     if (!token) {
       return Promise.reject(new Error("Admin token nahi mila. Logout karke dobara admin login karein."));
     }
     if (!API_URL || API_URL.indexOf("script.google.com") === -1) {
-      return Promise.reject(new Error("API_URL set nahi hai. sstc-free-access-admin.js me Apps Script /exec URL daalein."));
+      return Promise.reject(new Error("API_URL set nahi hai."));
     }
     var q = new URLSearchParams(params);
     q.set("adminToken", token);
@@ -71,6 +77,7 @@
   function idsFromChecked() {
     var out = [];
     document.querySelectorAll('input[type="checkbox"]:checked').forEach(function (cb) {
+      if (cb.classList.contains("sfaSubj") || cb.id === "sfaAllSubj") return;
       var el = cb.parentElement;
       for (var i = 0; i < 6 && el; i++) {
         var m = (el.textContent || "").match(/SSTC\d{10}/g);
@@ -98,12 +105,23 @@
     "#sfaBox h3{margin:0 0 4px;font-weight:800;color:#09244b}" +
     "#sfaBox p.sub{margin:0 0 14px;color:#64748b;font-size:.85rem}" +
     "#sfaBox textarea{width:100%;min-height:90px;border:2px solid #e3e8f4;border-radius:12px;padding:10px;font-weight:700;font-size:.9rem}" +
-    "#sfaBox select{border:2px solid #e3e8f4;border-radius:10px;padding:8px;font-weight:700}" +
+    "#sfaBox select,#sfaBox input[type=text]{border:2px solid #e3e8f4;border-radius:10px;padding:8px;font-weight:700}" +
     ".sfaRow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}" +
     ".sfaB{border:0;border-radius:10px;padding:9px 14px;font-weight:800;cursor:pointer;font-size:.85rem}" +
     ".sfaGreen{background:#16a34a;color:#fff}.sfaGrey{background:#eef2ff;color:#4338ca}.sfaRed{background:#fee2e2;color:#b91c1c}" +
     "#sfaMsg{margin:10px 0;font-weight:700;font-size:.85rem;white-space:pre-line}" +
     ".sfaOk{color:#15803d}.sfaErr{color:#b91c1c}" +
+    ".sfaLabel{font-weight:800;font-size:.85rem;color:#09244b;margin:12px 0 6px;display:block}" +
+    "#sfaSubjBox{border:2px solid #e3e8f4;border-radius:12px;padding:10px}" +
+    "#sfaSubjGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin-top:8px}" +
+    "#sfaSubjGrid label,#sfaBox .sfaAllLbl{display:flex;align-items:center;gap:6px;font-weight:700;font-size:.82rem;" +
+    "background:#f8fafc;border:1px solid #e5e7eb;border-radius:8px;padding:6px 8px;cursor:pointer}" +
+    "#sfaBox .sfaAllLbl{background:#ecfdf5;border-color:#86efac;width:fit-content}" +
+    "#sfaDur{display:flex;gap:6px;flex-wrap:wrap}" +
+    "#sfaDur label{cursor:pointer}" +
+    "#sfaDur input{display:none}" +
+    "#sfaDur span{display:inline-block;padding:8px 12px;border-radius:999px;border:2px solid #e3e8f4;font-weight:800;font-size:.82rem;color:#475569}" +
+    "#sfaDur input:checked+span{background:#16a34a;border-color:#16a34a;color:#fff}" +
     "#sfaList .item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;border:1px solid #e5e7eb;border-radius:10px;margin-top:6px;font-size:.82rem}" +
     "#sfaList small{color:#64748b}";
   document.head.appendChild(css);
@@ -115,19 +133,32 @@
   btn.textContent = "🎁 Free Access";
   document.body.appendChild(btn);
 
+  var durHtml = DURATIONS.map(function (d, i) {
+    return '<label><input type="radio" name="sfaDurRadio" value="' + d.days + '"' +
+      (d.days === 365 ? " checked" : "") + "><span>" + d.label + "</span></label>";
+  }).join("");
+
   var overlay = document.createElement("div");
   overlay.id = "sfaOverlay";
   overlay.innerHTML =
     '<div id="sfaBox">' +
       "<h3>🎁 Special Free Access</h3>" +
-      '<p class="sub">Jin bachchon ko saare subjects (Notes + Question Bank) free dene hain unki Student ID daalein.</p>' +
+      '<p class="sub">Jin bachchon ko free access dena hai unki Student ID daalein, phir subjects aur samay chunein.</p>' +
       '<textarea id="sfaIds" placeholder="SSTC2026404198, SSTC2026988944 ..."></textarea>' +
       '<div class="sfaRow">' +
         '<button type="button" class="sfaB sfaGrey" id="sfaPick">☑ Selected students lo</button>' +
-        '<label style="font-weight:800;font-size:.85rem">Kitne mahine:</label>' +
-        '<select id="sfaMonths"><option value="1">1</option><option value="3">3</option><option value="6">6</option><option value="12" selected>12</option></select>' +
       "</div>" +
-      '<div class="sfaRow">' +
+
+      '<span class="sfaLabel">📚 Kaun se subjects free dene hain?</span>' +
+      '<div id="sfaSubjBox">' +
+        '<label class="sfaAllLbl"><input type="checkbox" id="sfaAllSubj" checked> Sab subjects (Notes + Question Bank)</label>' +
+        '<div id="sfaSubjGrid" style="display:none"></div>' +
+      "</div>" +
+
+      '<span class="sfaLabel">⏳ Kitne samay ke liye?</span>' +
+      '<div id="sfaDur">' + durHtml + "</div>" +
+
+      '<div class="sfaRow" style="margin-top:14px">' +
         '<button type="button" class="sfaB sfaGreen" id="sfaGrant">🎁 Free Access Do</button>' +
         '<button type="button" class="sfaB sfaRed" id="sfaRevoke">↩ Free Access Hatao</button>' +
         '<button type="button" class="sfaB sfaGrey" id="sfaClose">Band karo</button>' +
@@ -145,6 +176,54 @@
     m.className = ok ? "sfaOk" : "sfaErr";
     m.textContent = text;
   }
+
+  function selectedDays() {
+    var r = document.querySelector('input[name="sfaDurRadio"]:checked');
+    return r ? Number(r.value) : 365;
+  }
+
+  function durationLabel(days) {
+    for (var i = 0; i < DURATIONS.length; i++) if (DURATIONS[i].days === days) return DURATIONS[i].label;
+    return days + " din";
+  }
+
+  /* ---------- subjects ---------- */
+  var subjectsLoaded = false;
+
+  function loadSubjects() {
+    if (subjectsLoaded) return;
+    $("sfaSubjGrid").innerHTML = "<small>Subjects load ho rahe hain...</small>";
+    api({ action: "listsubjects" }).then(function (d) {
+      var arr = d.subjects || d.list || [];
+      if (!arr.length) throw new Error("empty");
+      $("sfaSubjGrid").innerHTML = arr.map(function (s) {
+        var key = typeof s === "string" ? s : (s.key || s.id || s.name || s.label);
+        var label = typeof s === "string" ? s : (s.label || s.name || key);
+        return '<label><input type="checkbox" class="sfaSubj" value="' + esc(key) + '"> ' + esc(label) + "</label>";
+      }).join("");
+      subjectsLoaded = true;
+    }).catch(function () {
+      $("sfaSubjGrid").innerHTML =
+        '<small class="sfaErr">Subject list backend se nahi aayi. Neeche subjects comma se likhein ' +
+        "(jaise: Maths, Science, English):</small>" +
+        '<input type="text" id="sfaSubjText" style="width:100%;margin-top:6px" placeholder="Maths, Science, English">';
+    });
+  }
+
+  function getSubjectsParam() {
+    if ($("sfaAllSubj").checked) return "all";
+    var txt = $("sfaSubjText");
+    if (txt) return txt.value.trim();
+    var vals = [];
+    document.querySelectorAll(".sfaSubj:checked").forEach(function (c) { vals.push(c.value); });
+    return vals.join(",");
+  }
+
+  $("sfaAllSubj").onchange = function () {
+    var show = !this.checked;
+    $("sfaSubjGrid").style.display = show ? "grid" : "none";
+    if (show) loadSubjects();
+  };
 
   function refreshMainPage() {
     var buttons = document.querySelectorAll("button");
@@ -196,10 +275,22 @@
   $("sfaGrant").onclick = function () {
     var ids = $("sfaIds").value.trim();
     if (!ids) { msg("Student ID daalein.", false); return; }
-    if (!confirm("In students ko saare subjects FREE de dein?")) return;
+
+    var subjects = getSubjectsParam();
+    if (!subjects) { msg("Kam se kam ek subject select karein.", false); return; }
+
+    var days = selectedDays();
+    var subjText = subjects === "all" ? "SAARE subjects" : "ye subjects: " + subjects;
+    if (!confirm("In students ko " + subjText + " " + durationLabel(days) + " ke liye FREE de dein?")) return;
 
     msg("Please wait...", true);
-    api({ action: "grantfreeaccess", studentIds: ids, months: $("sfaMonths").value }).then(function (d) {
+    api({
+      action: "grantfreeaccess",
+      studentIds: ids,
+      days: days,
+      months: Math.max(1, Math.round(days / 30)), /* purane backend ke liye fallback */
+      subjects: subjects
+    }).then(function (d) {
       var t = "✅ " + d.message;
       if (d.notFound && d.notFound.length) t += "\n⚠️ Ye ID nahi mili: " + d.notFound.join(", ");
       msg(t, true);
