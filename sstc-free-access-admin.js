@@ -1,5 +1,6 @@
 /* =========================================================
-   SSTC ADMIN: FREE ACCESS BUTTON (subjects + duration choice)
+   SSTC ADMIN: FREE ACCESS BUTTON
+   Subjects seedha student-page.js (SSTC_EBOOKS) se aate hain
    admin-page.html me </body> se pehle include karo
 ========================================================= */
 (function () {
@@ -8,9 +9,14 @@
   /* 👇 Apna Apps Script /exec URL */
   var API_URL = "https://script.google.com/macros/s/AKfycbzSPSlkswNdmRtJkZ0Uq3Et5hAPIBorvbgVoQvZD4e0Ed36TwPzk7bh-xSAWmdFpmqynw/exec";
 
+  /* 👇 student-page.js ka path (admin-page.html ke saath same folder me hai to yahi rehne do) */
+  var STUDENT_JS_URL = "student-page.js";
+
   var TOKEN_KEY = "sstcAdminToken";
 
-  /* Duration options: label + days */
+  /* Ye classes hamesha dikhengi (jis class ke subjects student-page.js me nahi, wahan "abhi subjects nahi" likha aayega) */
+  var CLASSES = ["6", "7", "8", "9", "10", "11", "12"];
+
   var DURATIONS = [
     { label: "1 Week", days: 7 },
     { label: "1 Month", days: 30 },
@@ -18,6 +24,9 @@
     { label: "6 Months", days: 180 },
     { label: "12 Months", days: 365 }
   ];
+
+  /* { "10": ["Science","Mathematics",...], "11": [...] } */
+  var subjectMap = null;
 
   function findToken() {
     var stores = [sessionStorage, localStorage];
@@ -113,7 +122,11 @@
     ".sfaOk{color:#15803d}.sfaErr{color:#b91c1c}" +
     ".sfaLabel{font-weight:800;font-size:.85rem;color:#09244b;margin:12px 0 6px;display:block}" +
     "#sfaSubjBox{border:2px solid #e3e8f4;border-radius:12px;padding:10px}" +
-    "#sfaSubjGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin-top:8px}" +
+    "#sfaSubjGrid{margin-top:8px}" +
+    ".sfaGroupTitle{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:800;font-size:.8rem;color:#4338ca;margin:12px 0 6px;padding-bottom:4px;border-bottom:1px dashed #c7d2fe}" +
+    ".sfaMini{border:0;border-radius:8px;padding:4px 9px;font-weight:800;font-size:.72rem;cursor:pointer;background:#eef2ff;color:#4338ca}" +
+    ".sfaGroupGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}" +
+    ".sfaEmpty{font-size:.78rem;color:#94a3b8;font-weight:700}" +
     "#sfaSubjGrid label,#sfaBox .sfaAllLbl{display:flex;align-items:center;gap:6px;font-weight:700;font-size:.82rem;" +
     "background:#f8fafc;border:1px solid #e5e7eb;border-radius:8px;padding:6px 8px;cursor:pointer}" +
     "#sfaBox .sfaAllLbl{background:#ecfdf5;border-color:#86efac;width:fit-content}" +
@@ -133,7 +146,7 @@
   btn.textContent = "🎁 Free Access";
   document.body.appendChild(btn);
 
-  var durHtml = DURATIONS.map(function (d, i) {
+  var durHtml = DURATIONS.map(function (d) {
     return '<label><input type="radio" name="sfaDurRadio" value="' + d.days + '"' +
       (d.days === 365 ? " checked" : "") + "><span>" + d.label + "</span></label>";
   }).join("");
@@ -151,7 +164,7 @@
 
       '<span class="sfaLabel">📚 Kaun se subjects free dene hain?</span>' +
       '<div id="sfaSubjBox">' +
-        '<label class="sfaAllLbl"><input type="checkbox" id="sfaAllSubj" checked> Sab subjects (Notes + Question Bank)</label>' +
+        '<label class="sfaAllLbl"><input type="checkbox" id="sfaAllSubj" checked> Sab subjects (har student ki class ke saare Notes + Question Bank)</label>' +
         '<div id="sfaSubjGrid" style="display:none"></div>' +
       "</div>" +
 
@@ -187,43 +200,117 @@
     return days + " din";
   }
 
-  /* ---------- subjects ---------- */
-  var subjectsLoaded = false;
+  /* ---------- subjects: student-page.js se ---------- */
 
-  function loadSubjects() {
-    if (subjectsLoaded) return;
-    $("sfaSubjGrid").innerHTML = "<small>Subjects load ho rahe hain...</small>";
-    api({ action: "listsubjects" }).then(function (d) {
-      var arr = d.subjects || d.list || [];
-      if (!arr.length) throw new Error("empty");
-      $("sfaSubjGrid").innerHTML = arr.map(function (s) {
-        var key = typeof s === "string" ? s : (s.key || s.id || s.name || s.label);
-        var label = typeof s === "string" ? s : (s.label || s.name || key);
-        return '<label><input type="checkbox" class="sfaSubj" value="' + esc(key) + '"> ' + esc(label) + "</label>";
-      }).join("");
-      subjectsLoaded = true;
-    }).catch(function () {
-      $("sfaSubjGrid").innerHTML =
-        '<small class="sfaErr">Subject list backend se nahi aayi. Neeche subjects comma se likhein ' +
-        "(jaise: Maths, Science, English):</small>" +
-        '<input type="text" id="sfaSubjText" style="width:100%;margin-top:6px" placeholder="Maths, Science, English">';
-    });
+  function extractEbooks(jsText) {
+    var start = jsText.indexOf("const SSTC_EBOOKS");
+    if (start === -1) throw new Error("student-page.js me SSTC_EBOOKS nahi mila.");
+
+    var open = jsText.indexOf("{", start);
+    var endMark = jsText.indexOf("DOM READY", start);
+    var slice = endMark > -1 ? jsText.slice(open, endMark) : jsText.slice(open);
+    var last = slice.lastIndexOf("};");
+    if (last === -1) throw new Error("SSTC_EBOOKS ka end nahi mila.");
+
+    var objText = slice.slice(0, last + 1);
+    return (new Function("return (" + objText + ");"))();
   }
 
-  function getSubjectsParam() {
-    if ($("sfaAllSubj").checked) return "all";
-    var txt = $("sfaSubjText");
-    if (txt) return txt.value.trim();
-    var vals = [];
-    document.querySelectorAll(".sfaSubj:checked").forEach(function (c) { vals.push(c.value); });
-    return vals.join(",");
+  function loadSubjects() {
+    if (subjectMap) return Promise.resolve(subjectMap);
+
+    $("sfaSubjGrid").innerHTML = "<small>Subjects student-page.js se load ho rahe hain...</small>";
+
+    return fetch(STUDENT_JS_URL + "?t=" + Date.now(), { cache: "no-store" })
+      .then(function (r) {
+        if (!r.ok) throw new Error("student-page.js nahi mili (HTTP " + r.status + ")");
+        return r.text();
+      })
+      .then(function (txt) {
+        var ebooks = extractEbooks(txt);
+        var map = {};
+
+        CLASSES.forEach(function (c) { map[c] = []; });
+
+        Object.keys(ebooks).forEach(function (c) {
+          map[c] = Object.keys(ebooks[c] || {});
+        });
+
+        subjectMap = map;
+        renderSubjectGrid();
+        return map;
+      })
+      .catch(function (e) {
+        subjectMap = null;
+        $("sfaSubjGrid").innerHTML =
+          '<small class="sfaErr">Subjects load nahi hue: ' + esc(e.message) +
+          "<br>STUDENT_JS_URL check karein. Tab tak sirf \"Sab subjects\" use karein.</small>";
+        return null;
+      });
+  }
+
+  function classOrder(a, b) { return Number(a) - Number(b); }
+
+  function renderSubjectGrid() {
+    var classes = Object.keys(subjectMap).sort(classOrder);
+
+    $("sfaSubjGrid").innerHTML = classes.map(function (c) {
+      var subs = subjectMap[c];
+      var title = '<div class="sfaGroupTitle"><span>Class ' + esc(c) + " (" + subs.length + ' subjects)</span>' +
+        (subs.length ? '<button type="button" class="sfaMini" data-allcls="' + esc(c) + '">Sab chuno / hatao</button>' : "") +
+        "</div>";
+
+      if (!subs.length) {
+        return title + '<div class="sfaEmpty">Is class ke subjects abhi student-page.js me nahi hain.</div>';
+      }
+
+      return title + '<div class="sfaGroupGrid">' + subs.map(function (s) {
+        return '<label><input type="checkbox" class="sfaSubj" data-cls="' + esc(c) + '" value="' + esc(s) + '"> ' + esc(s) + "</label>";
+      }).join("") + "</div>";
+    }).join("");
+  }
+
+  /* Backend ko bhejne ke liye: {"10":["Science",...],"11":[...]} ; kuch nahi chuna to "" */
+  function getSubjectsByClassParam() {
+    if ($("sfaAllSubj").checked) {
+      if (!subjectMap) return "";      /* load fail: backend purani default list lega */
+      return JSON.stringify(subjectMap);
+    }
+
+    var out = {};
+    var any = false;
+
+    document.querySelectorAll(".sfaSubj:checked").forEach(function (c) {
+      var cls = c.getAttribute("data-cls");
+      (out[cls] = out[cls] || []).push(c.value);
+      any = true;
+    });
+
+    return any ? JSON.stringify(out) : "";
+  }
+
+  function countPicked(json) {
+    if (!json) return 0;
+    var n = 0, m = JSON.parse(json);
+    Object.keys(m).forEach(function (k) { n += m[k].length; });
+    return n;
   }
 
   $("sfaAllSubj").onchange = function () {
     var show = !this.checked;
-    $("sfaSubjGrid").style.display = show ? "grid" : "none";
+    $("sfaSubjGrid").style.display = show ? "block" : "none";
     if (show) loadSubjects();
   };
+
+  $("sfaSubjGrid").addEventListener("click", function (e) {
+    var cls = e.target && e.target.getAttribute && e.target.getAttribute("data-allcls");
+    if (!cls) return;
+
+    var boxes = document.querySelectorAll('.sfaSubj[data-cls="' + cls + '"]');
+    var allOn = true;
+    boxes.forEach(function (b) { if (!b.checked) allOn = false; });
+    boxes.forEach(function (b) { b.checked = !allOn; });
+  });
 
   function refreshMainPage() {
     var buttons = document.querySelectorAll("button");
@@ -259,6 +346,7 @@
     if (picked.length) $("sfaIds").value = picked.join(", ");
     $("sfaMsg").textContent = "";
     overlay.classList.add("open");
+    loadSubjects();
     loadList();
   };
 
@@ -276,20 +364,28 @@
     var ids = $("sfaIds").value.trim();
     if (!ids) { msg("Student ID daalein.", false); return; }
 
-    var subjects = getSubjectsParam();
-    if (!subjects) { msg("Kam se kam ek subject select karein.", false); return; }
+    var byClass = getSubjectsByClassParam();
+
+    if (!$("sfaAllSubj").checked && !byClass) {
+      msg("Kam se kam ek subject select karein.", false);
+      return;
+    }
 
     var days = selectedDays();
-    var subjText = subjects === "all" ? "SAARE subjects" : "ye subjects: " + subjects;
+    var subjText = $("sfaAllSubj").checked
+      ? "SAARE subjects"
+      : countPicked(byClass) + " chune hue subject(s)";
+
     if (!confirm("In students ko " + subjText + " " + durationLabel(days) + " ke liye FREE de dein?")) return;
 
     msg("Please wait...", true);
+
     api({
       action: "grantfreeaccess",
       studentIds: ids,
       days: days,
-      months: Math.max(1, Math.round(days / 30)), /* purane backend ke liye fallback */
-      subjects: subjects
+      months: Math.max(1, Math.round(days / 30)),
+      subjectsByClass: byClass
     }).then(function (d) {
       var t = "✅ " + d.message;
       if (d.notFound && d.notFound.length) t += "\n⚠️ Ye ID nahi mili: " + d.notFound.join(", ");
