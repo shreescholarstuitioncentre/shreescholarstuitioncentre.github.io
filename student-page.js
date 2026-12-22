@@ -182,6 +182,15 @@ const SSTC_RENT_NOTES_PLANS = [
     }
 ];
 
+/* Trial Pack: 1 week, ₹9 per subject (backend ke TRIAL_PLAN se match) */
+const SSTC_TRIAL_PLAN = {
+    months: 1,
+    label: "Trial Pack (1 Week)",
+    price: 9,
+    actualPrice: 9,
+    subjects: 1,
+    trial: true
+};
 
 // Existing rental modal mein sirf single-subject plans dikhaye jayenge
 let sstcRentPlans = SSTC_RENT_PLANS.filter(function (plan) {
@@ -3220,6 +3229,10 @@ function getRentalDaysLeft(rental) {
 
 function getPlanByMonths(months) {
 
+    if (Number(months) === 1) {
+        return SSTC_TRIAL_PLAN;
+    }
+
     for (let i = 0; i < sstcRentPlans.length; i++) {
 
         if (Number(sstcRentPlans[i].months) === Number(months)) {
@@ -3231,6 +3244,10 @@ function getPlanByMonths(months) {
 }
 
 function getPlanTag(months) {
+
+       if (Number(months) === 1) {
+        return "TRIAL · 7 DAYS";
+    }
 
     if (Number(months) === 6) {
         return "POPULAR";
@@ -4162,7 +4179,7 @@ function renderRentModalPlans(subjectName, isRenew) {
 
     plansBox.innerHTML = "";
 
-    sstcRentPlans.forEach(function (plan) {
+   [SSTC_TRIAL_PLAN].concat(sstcRentPlans).forEach(function (plan) {
 
         const button = document.createElement("button");
         button.type = "button";
@@ -4178,7 +4195,9 @@ function renderRentModalPlans(subjectName, isRenew) {
         label.textContent = plan.label;
 
         const perMonth = document.createElement("small");
-        perMonth.textContent = "≈ ₹" + Math.round(plan.price / plan.months) + " / month";
+                perMonth.textContent = plan.trial
+            ? "7 din ke liye · pehli baar try karo"
+            : "≈ ₹" + Math.round(plan.price / plan.months) + " / month";
 
         main.appendChild(label);
         main.appendChild(perMonth);
@@ -4395,7 +4414,11 @@ async function confirmRent() {
 
     try {
 
-        const result = await callRentalApi("rentsubject", { subject: subjectName, months: months });
+                const result = await callRentalApi("rentsubject", {
+            subject: subjectName,
+            months: months,
+            trial: Number(months) === 1 ? 1 : 0
+        });
 
         expectResultType(result, "rent_requested");
 
