@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>अध्याय 5 — खेल के लिए आहार | कक्षा 11 शारीरिक शिक्षा</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@400;600;700&family=Noto+Sans+Devanagari:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#faf7f5; --surface:#ffffff; --surface-2:#f4efe8; --surface-3:#efe8de;
+  --ink:#1f1c18; --ink-2:#453e35; --dim:#7c7266;
+  --border:rgba(31,28,24,.12); --border-soft:rgba(31,28,24,.07);
+  --terracotta:#b8420f; --terracotta-dim:#fbeade;
+  --sage:#4a7412; --sage-dim:#eef3e0;
+  --gold:#9c7412; --gold-dim:#fbf2d8;
+  --navy:#1b2a41; --navy-dim:#e7ecf3;
+  --red:#a3231b; --red-dim:#fbe6e3;
+  --shadow:0 1px 2px rgba(31,28,24,.05),0 8px 24px -12px rgba(31,28,24,.18);
+  --font-head:'Noto Serif Devanagari',Georgia,serif;
+  --font-body:'Noto Sans Devanagari','IBM Plex Mono',sans-serif;
+  --font-mono:'IBM Plex Mono',monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#15130f; --surface:#1d1a16; --surface-2:#232019; --surface-3:#2b2720;
+    --ink:#f3ece2; --ink-2:#cfc5b6; --dim:#9b9082;
+    --border:rgba(243,236,226,.14); --border-soft:rgba(243,236,226,.08);
+    --terracotta:#e8814f; --terracotta-dim:#3a2418;
+    --sage:#a3c46a; --sage-dim:#262e1a;
+    --gold:#dcb35c; --gold-dim:#332a17;
+    --navy:#9db6d6; --navy-dim:#1d2733;
+    --red:#e88b81; --red-dim:#3a201d;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px -14px rgba(0,0,0,.7);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.75;
+  background:radial-gradient(900px 420px at 12% -8%,var(--terracotta-dim),transparent 62%),
+             radial-gradient(760px 380px at 92% 4%,var(--sage-dim),transparent 60%),var(--bg);
+  -webkit-font-smoothing:antialiased}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--terracotta),var(--gold),var(--sage));z-index:120;transition:width .12s linear}
+.topbar{position:sticky;top:0;z-index:100;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--border-soft)}
+.topbar__in{max-width:1120px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:10px 22px;overflow-x:auto;scrollbar-width:none}
+.topbar__in::-webkit-scrollbar{display:none}
+.brand{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--terracotta);white-space:nowrap;font-weight:500}
+.navlink{font-size:13px;color:var(--ink-2);text-decoration:none;padding:5px 9px;border-radius:7px;white-space:nowrap;transition:background .18s,color .18s}
+.navlink:hover{background:var(--surface-2);color:var(--ink)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+section{padding:64px 0 8px}
+.eyebrow{font-family:var(--font-mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);display:flex;align-items:center;gap:9px;margin-bottom:12px}
+.eyebrow::before{content:"";width:22px;height:1px;background:var(--terracotta)}
+h1,h2,h3,h4{font-family:var(--font-head);font-weight:600;line-height:1.3;margin:0}
+h1{font-size:clamp(29px,4.2vw,47px)}
+h2{font-size:clamp(23px,2.7vw,31px)}
+h3{font-size:19px}
+p{margin:0 0 14px}
+.lead{font-size:17.5px;color:var(--ink-2);max-width:70ch}
+.hero{padding:58px 0 26px}
+.hero__grid{display:grid;grid-template-columns:1.35fr .65fr;gap:38px;align-items:end}
+@media(max-width:860px){.hero__grid{grid-template-columns:1fr;gap:24px}}
+.chip{display:inline-flex;align-items:center;gap:7px;font-family:var(--font-mono);font-size:11.5px;letter-spacing:.05em;background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:5px 12px;color:var(--ink-2)}
+.chip b{color:var(--terracotta);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.hero__mark{display:flex;flex-direction:column;gap:10px}
+.markbox{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--gold);border-radius:10px;padding:12px 14px;box-shadow:var(--shadow)}
+.markbox small{display:block;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.markbox b{font-family:var(--font-head);font-size:20px;display:block;margin-top:2px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:34px}
+@media(max-width:860px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.kpi{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.kpi::after{content:"";position:absolute;inset:auto 0 0 0;height:3px;background:var(--terracotta)}
+.kpi:nth-child(2)::after{background:var(--sage)}
+.kpi:nth-child(3)::after{background:var(--gold)}
+.kpi:nth-child(4)::after{background:var(--navy)}
+.kpi b{display:block;font-family:var(--font-head);font-size:30px;line-height:1.1}
+.kpi span{font-size:12.5px;color:var(--dim)}
+/* story */
+.story{background:linear-gradient(180deg,var(--surface-2),var(--bg));border-top:1px solid var(--border-soft);border-bottom:1px solid var(--border-soft);margin-top:56px}
+.storyhead{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-end;justify-content:space-between;margin-bottom:8px}
+.dots{display:flex;gap:7px;align-items:center;padding-bottom:6px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--surface-3);border:1px solid var(--border);transition:background .3s,transform .3s}
+.dot.on{background:var(--terracotta);transform:scale(1.25)}
+.scene{display:grid;grid-template-columns:300px 1fr;gap:26px;align-items:center;background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:22px;margin:18px 0;box-shadow:var(--shadow);
+  opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.scene.in{opacity:1;transform:none}
+@media(max-width:800px){.scene{grid-template-columns:1fr;gap:16px}}
+.scene__no{font-family:var(--font-mono);font-size:11px;letter-spacing:.16em;color:var(--terracotta);text-transform:uppercase}
+.scene__title{font-family:var(--font-head);font-size:21px;margin:4px 0 8px}
+.scene__text{color:var(--ink-2);font-size:15px;margin:0 0 12px}
+.lesson{display:flex;gap:10px;background:var(--gold-dim);border:1px solid color-mix(in srgb,var(--gold) 30%,transparent);border-radius:11px;padding:10px 12px;font-size:13.5px;color:var(--ink-2)}
+.lesson b{color:var(--gold);font-weight:700}
+.art{background:var(--surface-2);border-radius:14px;padding:12px;border:1px solid var(--border-soft)}
+.art svg{width:100%;height:auto;display:block}
+.bar{transform-origin:bottom;transform:scaleY(0)}
+.scene.in .bar{animation:grow .9s cubic-bezier(.2,.8,.2,1) forwards}
+.scene.in .bar:nth-child(2){animation-delay:.12s}
+.scene.in .bar:nth-child(3){animation-delay:.24s}
+.scene.in .bar:nth-child(4){animation-delay:.36s}
+@keyframes grow{to{transform:scaleY(1)}}
+.dash{stroke-dasharray:1;stroke-dashoffset:1}
+.scene.in .dash{animation:draw 1.7s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.float{transform:translateY(6px);opacity:0}
+.scene.in .float{animation:rise .8s ease forwards .25s}
+.scene.in .float.d1{animation-delay:.45s}
+.scene.in .float.d2{animation-delay:.65s}
+@keyframes rise{to{transform:none;opacity:1}}
+.pop{transform:scale(.4);opacity:0;transform-origin:center}
+.scene.in .pop{animation:pop .7s cubic-bezier(.2,1.3,.4,1) forwards .5s}
+@keyframes pop{to{transform:scale(1);opacity:1}}
+.drop{transform:translateY(-8px);opacity:0}
+.scene.in .drop{animation:drop 1.6s ease forwards .4s}
+.scene.in .drop.d1{animation-delay:.7s}
+@keyframes drop{to{transform:translateY(14px);opacity:1}}
+@media(prefers-reduced-motion:reduce){
+  .scene{opacity:1;transform:none;transition:none}
+  .bar,.dash,.float,.pop,.drop{animation:none!important;transform:none!important;opacity:1!important;stroke-dashoffset:0!important}
+}
+/* notes */
+.note-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+.num{font-family:var(--font-mono);font-size:12px;color:var(--surface);background:var(--terracotta);border-radius:7px;padding:3px 8px;letter-spacing:.06em}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:14px;margin:20px 0 8px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px 17px;box-shadow:var(--shadow)}
+.card h4{font-size:16.5px;margin-bottom:6px}
+.card p{font-size:14px;color:var(--ink-2);margin:0}
+.card .tag{display:inline-block;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--sage);margin-bottom:6px}
+.def{background:var(--navy-dim);border-left:4px solid var(--navy);border-radius:0 12px 12px 0;padding:14px 18px;margin:18px 0;font-size:15px;color:var(--ink-2)}
+.def b{color:var(--ink)}
+.warn{background:var(--red-dim);border-left:4px solid var(--red);border-radius:0 12px 12px 0;padding:14px 18px;margin:18px 0;font-size:15px;color:var(--ink-2)}
+.tip{background:var(--sage-dim);border-left:4px solid var(--sage);border-radius:0 12px 12px 0;padding:14px 18px;margin:18px 0;font-size:15px;color:var(--ink-2)}
+.tablewrap{overflow-x:auto;border:1px solid var(--border);border-radius:14px;margin:20px 0;background:var(--surface);box-shadow:var(--shadow)}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:620px}
+th{background:var(--surface-2);text-align:left;font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2);padding:11px 14px;border-bottom:1px solid var(--border);position:sticky;top:0}
+td{padding:11px 14px;border-bottom:1px solid var(--border-soft);vertical-align:top;color:var(--ink-2)}
+tr:nth-child(even) td{background:color-mix(in srgb,var(--surface-2) 55%,transparent)}
+tr:hover td{background:var(--terracotta-dim)}
+td b{color:var(--ink)}
+details{background:var(--surface);border:1px solid var(--border);border-radius:12px;margin:10px 0;box-shadow:var(--shadow);overflow:hidden}
+summary{cursor:pointer;padding:13px 16px;font-weight:600;font-size:15px;list-style:none;display:flex;justify-content:space-between;gap:10px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:var(--font-mono);color:var(--terracotta);font-size:18px}
+details[open] summary::after{content:"–"}
+details .inner{padding:0 16px 15px;font-size:14.5px;color:var(--ink-2)}
+details[open] summary{background:var(--surface-2)}
+.quiz{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:20px;box-shadow:var(--shadow);margin-top:18px}
+.q{margin-bottom:18px}
+.q p{font-weight:600;margin:0 0 9px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{cursor:pointer;border:1px solid var(--border);background:var(--surface-2);border-radius:9px;padding:7px 13px;font-size:14px;font-family:var(--font-body);color:var(--ink);transition:background .18s,border-color .18s,transform .18s}
+.opt:hover{transform:translateY(-1px);border-color:var(--terracotta)}
+.opt.ok{background:var(--sage-dim);border-color:var(--sage);color:var(--sage);font-weight:600}
+.opt.no{background:var(--red-dim);border-color:var(--red);color:var(--red)}
+.feedback{font-size:13.5px;color:var(--dim);margin-top:7px;min-height:20px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:800px){.grid2{grid-template-columns:1fr}}
+footer{margin-top:64px;border-top:1px solid var(--border);padding:26px 0 46px;color:var(--dim);font-size:13px}
+footer b{color:var(--ink-2)}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<nav class="topbar">
+  <div class="topbar__in">
+    <span class="brand">कक्षा 11 · शारीरिक शिक्षा · अध्याय 5</span>
+    <a class="navlink" href="#story">कहानी</a>
+    <a class="navlink" href="#diet">संतुलित आहार</a>
+    <a class="navlink" href="#nutrients">पोषक तत्व</a>
+    <a class="navlink" href="#vitamins">विटामिन</a>
+    <a class="navlink" href="#meal">भोजन योजना</a>
+    <a class="navlink" href="#water">जल</a>
+    <a class="navlink" href="#myths">भ्रांतियाँ</a>
+    <a class="navlink" href="#exam">परीक्षा कोना</a>
+  </div>
+</nav>
+
+<header class="wrap hero">
+  <div class="hero__grid">
+    <div>
+      <div class="eyebrow">अध्याय 5 · नोट्स</div>
+      <h1>खेल के लिए आहार</h1>
+      <p class="lead" style="margin-top:16px">प्रशिक्षण शरीर को बनाता है, पर ईंधन आहार से आता है। यह अध्याय बताता है कि खिलाड़ी को क्या, कितना और कब खाना चाहिए — पहले कहानी की तरह, फिर पूरे नोट्स के रूप में।</p>
+      <div class="chips">
+        <span class="chip"><b>7</b> पोषक तत्व</span>
+        <span class="chip">60% कार्बोहाइड्रेट</span>
+        <span class="chip">2–3 घंटे पहले भोजन</span>
+        <span class="chip">30–45 मिनट रिकवरी विंडो</span>
+      </div>
+    </div>
+    <div class="hero__mark">
+      <div class="markbox"><small>परीक्षा भार</small><b>लगभग 5–6 अंक</b></div>
+      <div class="markbox" style="border-left-color:var(--terracotta)"><small>सबसे ज़्यादा पूछा जाने वाला</small><b>संतुलित आहार + प्रतियोगिता पूर्व भोजन</b></div>
+    </div>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi"><b>4 कैलोरी</b><span>प्रति ग्राम कार्बोहाइड्रेट</span></div>
+    <div class="kpi"><b>9 कैलोरी</b><span>प्रति ग्राम वसा</span></div>
+    <div class="kpi"><b>1 ग्राम</b><span>प्रति किग्रा प्रोटीन</span></div>
+    <div class="kpi"><b>2–3 लीटर</b><span>दैनिक जल</span></div>
+  </div>
+</header>
+
+<!-- STORY -->
+<section class="story" id="story">
+  <div class="wrap">
+    <div class="storyhead">
+      <div>
+        <div class="eyebrow">कहानी से समझो</div>
+        <h2>सना की पहली राज्य-स्तरीय दौड़</h2>
+        <p class="lead" style="margin-top:10px">स्क्रॉल करते जाइए। हर दृश्य में आहार का एक सबक छिपा है, जो नीचे के नोट्स से जुड़ता है।</p>
+      </div>
+      <div class="dots" id="dots">
+        <span class="dot on"></span><span class="dot"></span><span class="dot"></span>
+        <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+      </div>
+    </div>
+
+    <!-- Scene 1 -->
+    <article class="scene">
+      <div class="art">
+        <svg viewBox="0 0 300 190" role="img" aria-label="दौड़ से पहले भारी भोजन">
+          <circle cx="76" cy="96" r="30" fill="none" stroke="#a3231b" stroke-width="3"/>
+          <path d="M58 96 h36 M76 78 v36" stroke="#a3231b" stroke-width="3" stroke-linecap="round" opacity=".5"/>
+          <text x="46" y="150" font-family="monospace" font-size="10" fill="#a3231b">समोसा + कोल्ड ड्रिंक</text>
+          <g class="float d1">
+            <path d="M150 70 q18 22 0 44" fill="none" stroke="#9c7412" stroke-width="3" stroke-linecap="round"/>
+            <text x="150" y="140" font-family="monospace" font-size="10" fill="#9c7412">पेट भारी</text>
+            <text x="150" y="158" font-family="monospace" font-size="10" fill="#9c7412">पेट में ऐंठन</text>
+          </g>
+        </svg>
+      </div>
+      <div>
+        <div class="scene__no">दृश्य 01</div>
+        <div class="scene__title">दौड़ से 20 मिनट पहले समोसा</div>
+        <p class="scene__text">सना ने दौड़ से बीस मिनट पहले दो समोसे और ठंडी ड्रिंक ले ली। स्टार्ट पर पेट भारी, बगल में दर्द और साँस फूलने लगी। दौड़ खराब रही — शरीर में ताकत थी, पर ईंधन गलत था।</p>
+        <div class="lesson"><span>सबक</span><span>भारी, तैलीय भोजन पचने में समय लेता है। प्रतियोगिता से <b>2–3 घंटे पहले</b> हल्का, कार्बोहाइड्रेट वाला भोजन चाहिए।</span></div>
+      </div>
+    </article>
+
+    <!-- Scene 2 -->
+    <article class="scene">
+      <div class="art">
+        <svg viewBox="0 0 300 190" role="img" aria-label="संतुलित थाली">
+          <circle cx="150" cy="92" r="58" fill="none" stroke="#1b2a41" stroke-width="3"/>
+          <path d="M150 34 v116 M92 92 h116" stroke="#1b2a41" stroke-width="2" opacity=".4"/>
+          <rect class="bar" x="104" y="52" width="40" height="34" rx="4" fill="#9c7412" opacity=".75"/>
+          <rect class="bar" x="156" y="60" width="40" height="26" rx="4" fill="#b8420f" opacity=".8"/>
+          <rect class="bar" x="104" y="100" width="40" height="30" rx="4" fill="#4a7412" opacity=".8"/>
+          <rect class="bar" x="156" y="96" width="40" height="34" rx="4" fill="#1b2a41" opacity=".7"/>
+          <text x="44" y="176" font-family="monospace" font-size="10" fill="#7c7266">अनाज · दाल · सब्जी · दूध</text>
+        </svg>
+      </div>
+      <div>
+        <div class="scene__no">दृश्य 02</div>
+        <div class="scene__title">थाली को चार हिस्सों में बाँटो</div>
+        <p class="scene__text">कोच थाली की तस्वीर दिखाते हैं — आधा अनाज व कार्बोहाइड्रेट, चौथाई प्रोटीन (दाल, पनीर, अंडा), चौथाई सब्जी-फल, साथ में दूध या दही। यही <b>संतुलित आहार</b> है।</p>
+        <div class="lesson"><span>सबक</span><span>संतुलित आहार में सभी पोषक तत्व सही अनुपात में होते हैं — कार्बोहाइड्रेट, प्रोटीन, वसा, विटामिन, खनिज, जल व रेशा।</span></div>
+      </div>
+    </article>
+
+    <!-- Scene 3 -->
+    <article class="scene">
+      <div class="art">
+        <svg viewBox="0 0 300 190" role="img" aria-label="ग्लाइकोजन भंडार">
+          <line x1="34" y1="150" x2="272" y2="150" stroke="#7c7266" stroke-width="1.5"/>
+          <rect class="bar" x="54" y="106" width="34" height="44" rx="3" fill="#c9b8a4"/>
+          <rect class="bar" x="104" y="88" width="34" height="62" rx="3" fill="#9c7412" opacity=".7"/>
+          <rect class="bar" x="154" y="62" width="34" height="88" rx="3" fill="#b8420f" opacity=".8"/>
+          <rect class="bar" x="204" y="36" width="34" height="114" rx="3" fill="#4a7412"/>
+          <text x="46" y="170" font-family="monospace" font-size="9" fill="#7c7266">सामान्य</text>
+          <text x="146" y="170" font-family="monospace" font-size="9" fill="#7c7266">3 दिन पहले</text>
+          <text x="196" y="170" font-family="monospace" font-size="9" fill="#7c7266">दौड़ से पहले</text>
+        </svg>
+      </div>
+      <div>
+        <div class="scene__no">दृश्य 03</div>
+        <div class="scene__title">ईंधन — कार्बोहाइड्रेट और ग्लाइकोजन</div>
+        <p class="scene__text">कोच समझाते हैं — कार्बोहाइड्रेट मांसपेशियों में <b>ग्लाइकोजन</b> बनकर जमा होता है। दौड़ से तीन दिन पहले अधिक चावल, रोटी, आलू, केला खाने से भंडार भर जाता है। इसे <b>कार्बोहाइड्रेट लोडिंग</b> कहते हैं।</p>
+        <div class="lesson"><span>सबक</span><span>कार्बोहाइड्रेट खिलाड़ी का <b>मुख्य ईंधन</b> है — कुल आहार का लगभग 55–60%। भंडार खाली हो तो थकान जल्दी आती है।</span></div>
+      </div>
+    </article>
+
+    <!-- Scene 4 -->
+    <article class="scene">
+      <div class="art">
+        <svg viewBox="0 0 300 190" role="img" aria-label="प्रोटीन से मांसपेशी की मरम्मत">
+          <g class="float">
+            <path d="M70 60 q26 20 26 46 q0 24 -26 36" fill="none" stroke="#b8420f" stroke-width="7" stroke-linecap="round"/>
+            <path d="M96 60 q-26 20 -26 46 q0 24 26 36" fill="none" stroke="#1b2a41" stroke-width="7" stroke-linecap="round"/>
+          </g>
+          <g class="float d1">
+            <path class="dash" d="M132 96 h50" stroke="#4a7412" stroke-width="3" stroke-linecap="round" pathLength="1"/>
+            <circle cx="196" cy="96" r="22" fill="none" stroke="#4a7412" stroke-width="2.5"/>
+            <path d="M186 96 l7 8 l14 -16" fill="none" stroke="#4a7412" stroke-width="3" stroke-linecap="round"/>
+            <text x="150" y="140" font-family="monospace" font-size="10" fill="#4a7412">मरम्मत</text>
+          </g>
+          <text x="40" y="176" font-family="monospace" font-size="10" fill="#7c7266">दाल · पनीर · अंडा · दूध</text>
+        </svg>
+      </div>
+      <div>
+        <div class="scene__no">दृश्य 04</div>
+        <div class="scene__title">प्रोटीन — मरम्मत का कारीगर</div>
+        <p class="scene__text">कठिन अभ्यास के बाद मांसपेशी में छोटे-छोटे टूट-फूट होती है। प्रोटीन उसकी मरम्मत करता है। कोच कहते हैं — “अभ्यास के 30–45 मिनट के भीतर दूध, केला या दही-चावल लो।”</p>
+        <div class="lesson"><span>सबक</span><span>खिलाड़ी को प्रतिदिन <b>1–1.5 ग्राम प्रोटीन प्रति किग्रा भार</b> चाहिए; अधिक प्रोटीन पाउडर ज़रूरी नहीं — असली भोजन पर्याप्त है।</span></div>
+      </div>
+    </article>
+
+    <!-- Scene 5 -->
+    <article class="scene">
+      <div class="art">
+        <svg viewBox="0 0 300 190" role="img" aria-label="जल और इलेक्ट्रोलाइट">
+          <rect x="96" y="46" width="44" height="104" rx="10" fill="none" stroke="#1b2a41" stroke-width="3"/>
+          <rect x="108" y="34" width="20" height="14" rx="4" fill="#1b2a41"/>
+          <rect x="104" y="96" width="28" height="48" rx="6" fill="#1b2a41" opacity=".2"/>
+          <g class="drop">
+            <path d="M168 54 q10 14 0 22 q-10 -8 0 -22z" fill="#4a7412"/>
+            <path d="M188 74 q10 14 0 22 q-10 -8 0 -22z" fill="#4a7412" opacity=".8"/>
+          </g>
+          <g class="drop d1">
+            <path d="M210 54 q10 14 0 22 q-10 -8 0 -22z" fill="#9c7412"/>
+          </g>
+          <text x="150" y="176" font-family="monospace" font-size="10" fill="#7c7266">पसीना · नमक · पानी</text>
+        </svg>
+      </div>
+      <div>
+        <div class="scene__no">दृश्य 05</div>
+        <div class="scene__title">पानी — जो सबसे पहले भूलते हैं</div>
+        <p class="scene__text">दौड़ से पहले, बीच में और बाद में — सना अब हर 15–20 मिनट पर थोड़ा पानी पीती है। कोच बताते हैं कि पसीने के साथ सोडियम व पोटैशियम भी निकलते हैं, इसलिए लम्बी दौड़ में नारियल पानी या हल्का नमक-चीनी घोल मदद करता है।</p>
+        <div class="lesson"><span>सबक</span><span><b>2% जल की कमी</b> भी प्रदर्शन गिरा देती है। प्यास लगने से पहले पिएँ — प्यास देर से आती है।</span></div>
+      </div>
+    </article>
+
+    <!-- Scene 6 -->
+    <article class="scene">
+      <div class="art">
+        <svg viewBox="0 0 300 190" role="img" aria-label="सही आहार से जीत">
+          <g class="pop">
+            <circle cx="150" cy="76" r="30" fill="#fbf2d8" stroke="#9c7412" stroke-width="3"/>
+            <path d="M150 58 l7 15 l17 2 l-12 12 l3 17 l-15 -8 l-15 8 l3 -17 l-12 -12 l17 -2z" fill="#9c7412" opacity=".85"/>
+          </g>
+          <g class="float d2">
+            <rect x="40" y="132" width="220" height="30" rx="8" fill="#eef3e0" stroke="#4a7412" stroke-width="1.5"/>
+            <text x="58" y="152" font-family="monospace" font-size="11" fill="#4a7412">ईंधन सही, तो दौड़ आसान</text>
+          </g>
+        </svg>
+      </div>
+      <div>
+        <div class="scene__no">दृश्य 06</div>
+        <div class="scene__title">अगली दौड़ — योजना के साथ</div>
+        <p class="scene__text">तीन हफ़्ते बाद सना ने योजना बनाई — रात में कार्बोहाइड्रेट, सुबह हल्का नाश्ता, दौड़ से 2 घंटे पहले केला, बीच में पानी, बाद में दूध-केला। इस बार वह तीसरे स्थान पर आई — और थकान बहुत कम थी।</p>
+        <div class="lesson"><span>सबक</span><span>आहार भी प्रशिक्षण का हिस्सा है — <b>क्या, कितना और कब</b>, तीनों मायने रखते हैं।</span></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- BALANCED DIET -->
+<section id="diet" class="wrap">
+  <div class="eyebrow">5.1 · नोट्स</div>
+  <div class="note-head"><span class="num">5.1</span><h2>संतुलित आहार</h2></div>
+
+  <div class="def"><b>परिभाषा —</b> वह आहार जिसमें सभी <b>पोषक तत्व उचित मात्रा व अनुपात</b> में हों, जिससे शरीर की वृद्धि, ऊर्जा, मरम्मत व रोग-प्रतिरोधक क्षमता पूरी हो सके।</div>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>पोषक तत्व</th><th>खिलाड़ी हेतु अनुपात</th><th>मुख्य स्रोत</th></tr></thead>
+      <tbody>
+        <tr><td><b>कार्बोहाइड्रेट</b></td><td>55–60%</td><td>चावल, गेहूँ, आलू, केला, दाल</td></tr>
+        <tr><td><b>प्रोटीन</b></td><td>12–15%</td><td>दाल, पनीर, अंडा, दूध, सोयाबीन, मछली</td></tr>
+        <tr><td><b>वसा</b></td><td>20–25%</td><td>घी, तेल, मेवे, बीज</td></tr>
+        <tr><td><b>विटामिन व खनिज</b></td><td>पर्याप्त मात्रा</td><td>फल, हरी सब्जी, दूध</td></tr>
+        <tr><td><b>जल</b></td><td>2–3 लीटर+</td><td>पानी, नारियल पानी, सूप</td></tr>
+        <tr><td><b>रेशा (Roughage)</b></td><td>25–30 ग्राम</td><td>साबुत अनाज, सलाद, फल</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p><b>आहार को प्रभावित करने वाले कारक —</b> आयु व लिंग · शारीरिक गतिविधि का स्तर · जलवायु · शरीर संरचना · स्वास्थ्य स्थिति · आर्थिक स्थिति व उपलब्धता · खाद्य आदतें व संस्कृति।</p>
+</section>
+
+<!-- NUTRIENTS -->
+<section id="nutrients" class="wrap">
+  <div class="eyebrow">5.2 · नोट्स</div>
+  <div class="note-head"><span class="num">5.2</span><h2>पोषक तत्व — कार्य और स्रोत</h2></div>
+
+  <div class="cards">
+    <div class="card"><span class="tag">ऊर्जा</span><h4>कार्बोहाइड्रेट</h4><p>4 कैलोरी/ग्राम। मुख्य ईंधन, मांसपेशी में ग्लाइकोजन। <b>सरल</b> — चीनी, शहद, फल (तुरंत ऊर्जा); <b>जटिल</b> — अनाज, दाल, आलू (धीमी, टिकाऊ ऊर्जा)।</p></div>
+    <div class="card"><span class="tag">निर्माण</span><h4>प्रोटीन</h4><p>4 कैलोरी/ग्राम। मांसपेशी की वृद्धि व मरम्मत, एंजाइम व हार्मोन। 9 <b>आवश्यक अमीनो अम्ल</b> भोजन से लेने पड़ते हैं।</p></div>
+    <div class="card"><span class="tag">ऊर्जा भंडार</span><h4>वसा</h4><p>9 कैलोरी/ग्राम। सबसे संकेंद्रित ऊर्जा, वसा में विटामिन A, D, E, K का अवशोषण, अंगों की सुरक्षा। <b>संतृप्त</b> कम, <b>असंतृप्त</b> अधिक लें।</p></div>
+    <div class="card"><span class="tag">सूक्ष्म</span><h4>विटामिन</h4><p>ऊर्जा नहीं देते, पर चयापचय चलाते हैं। <b>वसा में घुलनशील</b> — A, D, E, K; <b>जल में घुलनशील</b> — B समूह, C।</p></div>
+    <div class="card"><span class="tag">सूक्ष्म</span><h4>खनिज</h4><p>हड्डी, रक्त, तंत्रिका व मांसपेशी कार्य। कैल्शियम, फॉस्फोरस, लोहा, आयोडीन, सोडियम, पोटैशियम।</p></div>
+    <div class="card"><span class="tag">जीवन</span><h4>जल</h4><p>शरीर का 60–70%। पाचन, तापमान नियंत्रण, जोड़ों का स्नेहन, पोषक तत्वों का वहन।</p></div>
+    <div class="card"><span class="tag">पाचन</span><h4>रेशा</h4><p>पाचन ठीक रखता, कब्ज रोकता, रक्त शर्करा व कोलेस्ट्रॉल नियंत्रित करता है।</p></div>
+  </div>
+</section>
+
+<!-- VITAMINS -->
+<section id="vitamins" class="wrap">
+  <div class="eyebrow">5.3 · नोट्स</div>
+  <div class="note-head"><span class="num">5.3</span><h2>विटामिन व खनिज — कमी से रोग</h2></div>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>विटामिन / खनिज</th><th>स्रोत</th><th>कमी से रोग</th></tr></thead>
+      <tbody>
+        <tr><td><b>विटामिन A</b></td><td>गाजर, पपीता, दूध, हरी सब्जी</td><td>रतौंधी, आँख की समस्या</td></tr>
+        <tr><td><b>विटामिन B1</b></td><td>साबुत अनाज, दाल</td><td>बेरी-बेरी</td></tr>
+        <tr><td><b>विटामिन B3</b></td><td>मांस, मूँगफली, अनाज</td><td>पेलाग्रा</td></tr>
+        <tr><td><b>विटामिन B12</b></td><td>दूध, अंडा, मांस</td><td>एनीमिया, तंत्रिका कमजोरी</td></tr>
+        <tr><td><b>विटामिन C</b></td><td>आँवला, नींबू, संतरा, अमरूद</td><td>स्कर्वी, मसूड़ों से खून</td></tr>
+        <tr><td><b>विटामिन D</b></td><td>धूप, दूध, अंडा</td><td>रिकेट्स, हड्डी कमजोर</td></tr>
+        <tr><td><b>विटामिन K</b></td><td>हरी पत्तेदार सब्जी</td><td>रक्त का थक्का न बनना</td></tr>
+        <tr><td><b>कैल्शियम</b></td><td>दूध, दही, रागी</td><td>हड्डी व दाँत कमजोर</td></tr>
+        <tr><td><b>लोहा</b></td><td>पालक, गुड़, दाल, चुकंदर</td><td>एनीमिया (खून की कमी)</td></tr>
+        <tr><td><b>आयोडीन</b></td><td>आयोडीन युक्त नमक, समुद्री भोजन</td><td>घेंघा, थायरॉइड</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- MEAL -->
+<section id="meal" class="wrap">
+  <div class="eyebrow">5.4 · नोट्स</div>
+  <div class="note-head"><span class="num">5.4</span><h2>खिलाड़ी की भोजन योजना</h2></div>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>समय</th><th>क्या खाएँ</th><th>क्यों</th></tr></thead>
+      <tbody>
+        <tr><td><b>प्रतियोगिता से 3–4 घंटे पहले</b></td><td>चावल/रोटी, दाल, सब्जी, दही — पूरा भोजन</td><td>पाचन पूरा, ग्लाइकोजन भरा</td></tr>
+        <tr><td><b>2 घंटे पहले</b></td><td>केला, ब्रेड, शहद, हल्का दलिया</td><td>आसान कार्बोहाइड्रेट</td></tr>
+        <tr><td><b>30–60 मिनट पहले</b></td><td>पानी, थोड़ा फल — भारी कुछ नहीं</td><td>पेट हल्का, जल संतुलित</td></tr>
+        <tr><td><b>प्रतियोगिता के दौरान</b></td><td>हर 15–20 मिनट में पानी; लम्बी स्पर्धा में ग्लूकोज घोल</td><td>निर्जलीकरण व थकान रोकना</td></tr>
+        <tr><td><b>30–45 मिनट बाद</b></td><td>दूध + केला, दही-चावल, अंडा + रोटी</td><td>रिकवरी विंडो — ग्लाइकोजन व मरम्मत</td></tr>
+        <tr><td><b>2–3 घंटे बाद</b></td><td>पूरा संतुलित भोजन</td><td>पूर्ण पुनर्भरण</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tip"><b>कार्बोहाइड्रेट लोडिंग —</b> लम्बी स्पर्धा (मैराथन, साइक्लिंग) से 2–3 दिन पहले कार्बोहाइड्रेट बढ़ाना, ताकि ग्लाइकोजन भंडार भर जाए। साथ में प्रशिक्षण हल्का रखें।</div>
+  <div class="warn"><b>बचें —</b> प्रतियोगिता से पहले तैलीय, मसालेदार, नई चीज़, बहुत अधिक फाइबर या गैस वाला भोजन · भारी शराब व तंबाकू · केवल चाय-कॉफ़ी पर निर्भरता।</div>
+</section>
+
+<!-- WATER -->
+<section id="water" class="wrap">
+  <div class="eyebrow">5.5 · नोट्स</div>
+  <div class="note-head"><span class="num">5.5</span><h2>जल संतुलन व निर्जलीकरण</h2></div>
+
+  <div class="def"><b>निर्जलीकरण (Dehydration) —</b> शरीर में पानी व इलेक्ट्रोलाइट की कमी, जिससे रक्त गाढ़ा होता, हृदय पर भार बढ़ता और प्रदर्शन गिरता है।</div>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>जल की कमी</th><th>लक्षण</th><th>प्रभाव</th></tr></thead>
+      <tbody>
+        <tr><td><b>1–2%</b></td><td>प्यास, मुँह सूखना</td><td>प्रदर्शन में हल्की गिरावट</td></tr>
+        <tr><td><b>3–4%</b></td><td>थकान, सिरदर्द, चक्कर</td><td>शक्ति व सहनशक्ति में स्पष्ट कमी</td></tr>
+        <tr><td><b>5–6%</b></td><td>ऐंठन, उल्टी, धड़कन तेज़</td><td>गंभीर जोखिम — खेल रोकें</td></tr>
+        <tr><td><b>7%+</b></td><td>बेहोशी, भ्रम</td><td>आपातकाल — चिकित्सा सहायता</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p><b>इलेक्ट्रोलाइट —</b> पसीने के साथ सोडियम, पोटैशियम, क्लोराइड निकलते हैं। लम्बी स्पर्धा में नारियल पानी, नींबू-नमक-चीनी घोल या स्पोर्ट्स ड्रिंक मदद करते हैं — पर सामान्य अभ्यास में सादा पानी पर्याप्त है।</p>
+  <div class="tip"><b>सरल जाँच —</b> मूत्र का रंग हल्का पीला = ठीक; गहरा पीला = पानी कम। व्यायाम से पहले 400–500 मिली, हर 15–20 मिनट पर 100–150 मिली, और बाद में भी पिएँ।</div>
+</section>
+
+<!-- MYTHS -->
+<section id="myths" class="wrap">
+  <div class="eyebrow">5.6 · नोट्स</div>
+  <div class="note-head"><span class="num">5.6</span><h2>भ्रांतियाँ व खान-पान की गलतियाँ</h2></div>
+
+  <details>
+    <summary>“अधिक प्रोटीन पाउडर से मांसपेशी तेज़ बनती है”</summary>
+    <div class="inner">गलत। मांसपेशी प्रशिक्षण + पर्याप्त प्रोटीन + नींद से बनती है। अतिरिक्त प्रोटीन शरीर से निकल जाता है और गुर्दे पर भार बढ़ाता है। प्राकृतिक भोजन (दाल, दूध, अंडा) पर्याप्त है।</div>
+  </details>
+  <details>
+    <summary>“दौड़ से पहले कुछ न खाएँ, हल्का रहेगा”</summary>
+    <div class="inner">गलत। खाली पेट दौड़ने से ग्लाइकोजन जल्दी खत्म होता है और चक्कर आ सकते हैं। 2–3 घंटे पहले हल्का कार्बोहाइड्रेट भोजन ज़रूरी है।</div>
+  </details>
+  <details>
+    <summary>“पसीना ज़्यादा = वसा ज़्यादा घटी”</summary>
+    <div class="inner">गलत। पसीना शरीर का तापमान नियंत्रित करता है, वसा नहीं दर्शाता। पसीने से घटा भार पानी है, जो पीने से लौट आता है।</div>
+  </details>
+  <details>
+    <summary>“खेल के दिन पानी कम पिएँ, ऐंठन नहीं होगी”</summary>
+    <div class="inner">गलत — यह सबसे खतरनाक भ्रांति है। पानी कम पीने से निर्जलीकरण, ऐंठन, गर्मी से थकावट और प्रदर्शन में गिरावट होती है।</div>
+  </details>
+  <details>
+    <summary>“विटामिन की गोली से भोजन की कमी पूरी हो जाती है”</summary>
+    <div class="inner">गलत। पूरक भोजन का विकल्प नहीं, केवल पूरक हैं — और बिना जाँच के लिए गए पूरक नुकसान कर सकते हैं। पहले थाली सुधारें।</div>
+  </details>
+
+  <div class="warn"><b>खान-पान की आम गलतियाँ —</b> नाश्ता छोड़ना · बहुत कम कार्बोहाइड्रेट लेना · भोजन के साथ बहुत अधिक चाय-कॉफ़ी · फास्ट फूड पर निर्भरता · प्रतियोगिता के दिन नई चीज़ आज़माना · भोजन के तुरंत बाद कठिन अभ्यास।</div>
+</section>
+
+<!-- EXAM -->
+<section id="exam" class="wrap">
+  <div class="eyebrow">परीक्षा कोना</div>
+  <div class="note-head"><span class="num">5.7</span><h2>बोर्ड में क्या पूछा जाता है</h2></div>
+
+  <div class="grid2">
+    <div class="card"><h4>1 अंक</h4><p>· संतुलित आहार की परिभाषा<br>· कार्बोहाइड्रेट से कितनी कैलोरी<br>· आवश्यक अमीनो अम्ल की संख्या<br>· वसा में घुलनशील विटामिन<br>· स्कर्वी किसकी कमी से<br>· निर्जलीकरण क्या है?<br>· ग्लाइकोजन क्या है?</p></div>
+    <div class="card"><h4>3 अंक</h4><p>· संतुलित आहार के तत्व<br>· कार्बोहाइड्रेट के कार्य व स्रोत<br>· प्रोटीन का महत्व<br>· विटामिन A, C, D की कमी से रोग<br>· प्रतियोगिता पूर्व भोजन के नियम<br>· जल के लाभ</p></div>
+    <div class="card"><h4>5 अंक</h4><p>· संतुलित आहार — तत्व व महत्व<br>· पोषक तत्वों की भूमिका खेल में<br>· खिलाड़ी की भोजन योजना (पूर्व, दौरान, बाद)<br>· कार्बोहाइड्रेट लोडिंग<br>· निर्जलीकरण व इलेक्ट्रोलाइट संतुलन<br>· भ्रांतियाँ व सुधार</p></div>
+    <div class="card"><h4>लिखने का तरीका</h4><p>तालिका बनाएँ (पोषक तत्व–स्रोत–कार्य) · कैलोरी के आँकड़े लिखें · समय के साथ भोजन योजना दिखाएँ · तकनीकी शब्द दोनों भाषाओं में।</p></div>
+  </div>
+
+  <h3 style="margin-top:34px">झटपट दोहराव</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>बिंदु</th><th>तथ्य</th></tr></thead>
+      <tbody>
+        <tr><td>अनुपात</td><td>कार्बोहाइड्रेट 55–60% · प्रोटीन 12–15% · वसा 20–25%</td></tr>
+        <tr><td>कैलोरी</td><td>कार्बोहाइड्रेट 4 · प्रोटीन 4 · वसा 9 प्रति ग्राम</td></tr>
+        <tr><td>विटामिन</td><td>वसा में — A, D, E, K; जल में — B, C</td></tr>
+        <tr><td>कमी रोग</td><td>रतौंधी (A) · स्कर्वी (C) · रिकेट्स (D) · बेरी-बेरी (B1) · एनीमिया (लोहा)</td></tr>
+        <tr><td>भोजन समय</td><td>3–4 घंटे पहले पूरा · 2 घंटे पहले हल्का · 30–45 मिनट बाद रिकवरी</td></tr>
+        <tr><td>जल</td><td>2–3 लीटर · 2% कमी से प्रदर्शन गिरता है</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="quiz" id="quiz">
+    <h3 style="margin-bottom:14px">छोटा अभ्यास — 3 प्रश्न</h3>
+    <div class="q" data-answer="b">
+      <p>1. खिलाड़ी के आहार में कार्बोहाइड्रेट का अनुपात लगभग कितना होना चाहिए?</p>
+      <div class="opts">
+        <button class="opt" data-k="a">20–25%</button>
+        <button class="opt" data-k="b">55–60%</button>
+        <button class="opt" data-k="c">12–15%</button>
+      </div>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-answer="c">
+      <p>2. स्कर्वी किस विटामिन की कमी से होता है?</p>
+      <div class="opts">
+        <button class="opt" data-k="a">विटामिन A</button>
+        <button class="opt" data-k="b">विटामिन D</button>
+        <button class="opt" data-k="c">विटामिन C</button>
+      </div>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-answer="a">
+      <p>3. प्रतियोगिता से पहले पूरा भोजन कितने समय पहले लेना चाहिए?</p>
+      <div class="opts">
+        <button class="opt" data-k="a">3–4 घंटे</button>
+        <button class="opt" data-k="b">30 मिनट</button>
+        <button class="opt" data-k="c">1 घंटा</button>
+      </div>
+      <div class="feedback"></div>
+    </div>
+  </div>
+</section>
+
+<footer class="wrap">
+  <p><b>कक्षा 11 · शारीरिक शिक्षा · अध्याय 5 — खेल के लिए आहार</b></p>
+  <p>यह पेज पढ़ाई के नोट्स के रूप में बनाया गया है। तथ्य CBSE/NCERT पाठ्यक्रम पर आधारित हैं। किसी रोग या विशेष आहार हेतु चिकित्सक/आहार विशेषज्ञ से सलाह लें।</p>
+</footer>
+
+<script>
+const bar=document.getElementById('progress');
+addEventListener('scroll',()=>{
+  const h=document.documentElement;
+  bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+},{passive:true});
+
+const scenes=[...document.querySelectorAll('.scene')];
+const dots=[...document.querySelectorAll('.dot')];
+const io=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('in');
+      const i=scenes.indexOf(e.target);
+      dots.forEach((d,k)=>d.classList.toggle('on',k<=i));
+    }
+  });
+},{threshold:.28});
+scenes.forEach(s=>io.observe(s));
+
+document.querySelectorAll('.q').forEach(q=>{
+  const ans=q.dataset.answer;
+  const fb=q.querySelector('.feedback');
+  q.querySelectorAll('.opt').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      q.querySelectorAll('.opt').forEach(b=>b.classList.remove('ok','no'));
+      if(btn.dataset.k===ans){
+        btn.classList.add('ok');
+        fb.textContent='सही उत्तर।';
+        fb.style.color='var(--sage)';
+      }else{
+        btn.classList.add('no');
+        fb.textContent='फिर सोचिए — सही उत्तर हरे रंग में दिख जाएगा।';
+        fb.style.color='var(--red)';
+        q.querySelectorAll('.opt').forEach(b=>{if(b.dataset.k===ans)b.classList.add('ok')});
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

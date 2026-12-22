@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>अध्याय 7 — परीक्षण, मापन और मूल्यांकन | कक्षा 11 शारीरिक शिक्षा</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@400;600;700&family=Noto+Sans+Devanagari:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#faf7f5; --surface:#ffffff; --surface-2:#f4efe8; --surface-3:#efe8de;
+  --ink:#1f1c18; --ink-2:#453e35; --dim:#7c7266;
+  --border:rgba(31,28,24,.12); --border-soft:rgba(31,28,24,.07);
+  --terracotta:#b8420f; --terracotta-dim:#fbeade;
+  --sage:#4a7412; --sage-dim:#eef3e0;
+  --gold:#9c7412; --gold-dim:#fbf2d8;
+  --navy:#1b2a41; --navy-dim:#e7ecf3;
+  --red:#a3231b; --red-dim:#fbe6e3;
+  --shadow:0 1px 2px rgba(31,28,24,.05),0 8px 24px -12px rgba(31,28,24,.18);
+  --font-head:'Noto Serif Devanagari',Georgia,serif;
+  --font-body:'Noto Sans Devanagari','IBM Plex Mono',sans-serif;
+  --font-mono:'IBM Plex Mono',monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#15130f; --surface:#1d1a16; --surface-2:#232019; --surface-3:#2b2720;
+    --ink:#f3ece2; --ink-2:#cfc5b6; --dim:#9b9082;
+    --border:rgba(243,236,226,.14); --border-soft:rgba(243,236,226,.08);
+    --terracotta:#e8814f; --terracotta-dim:#3a2418;
+    --sage:#a3c46a; --sage-dim:#262e1a;
+    --gold:#dcb35c; --gold-dim:#332a17;
+    --navy:#9db6d6; --navy-dim:#1d2733;
+    --red:#e88b81; --red-dim:#3a201d;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px -14px rgba(0,0,0,.7);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.75;
+  background:radial-gradient(900px 420px at 12% -8%,var(--terracotta-dim),transparent 62%),
+             radial-gradient(760px 380px at 92% 4%,var(--sage-dim),transparent 60%),var(--bg);
+  -webkit-font-smoothing:antialiased}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--terracotta),var(--gold),var(--sage));z-index:120;transition:width .12s linear}
+.topbar{position:sticky;top:0;z-index:100;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--border-soft)}
+.topbar__in{max-width:1120px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:10px 22px;overflow-x:auto;scrollbar-width:none}
+.topbar__in::-webkit-scrollbar{display:none}
+.brand{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--terracotta);white-space:nowrap;font-weight:500}
+.navlink{font-size:13px;color:var(--ink-2);text-decoration:none;padding:5px 9px;border-radius:7px;white-space:nowrap;transition:background .18s,color .18s}
+.navlink:hover{background:var(--surface-2);color:var(--ink)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+section{padding:64px 0 8px}
+.eyebrow{font-family:var(--font-mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);display:flex;align-items:center;gap:9px;margin-bottom:12px}
+.eyebrow::before{content:"";width:22px;height:1px;background:var(--terracotta)}
+h1,h2,h3,h4{font-family:var(--font-head);font-weight:600;line-height:1.3;margin:0}
+h1{font-size:clamp(29px,4.2vw,47px)}
+h2{font-size:clamp(23px,2.7vw,31px)}
+h3{font-size:19px}
+p{margin:0 0 14px}
+.lead{font-size:17.5px;color:var(--ink-2);max-width:70ch}
+.hero{padding:58px 0 26px}
+.hero__grid{display:grid;grid-template-columns:1.35fr .65fr;gap:38px;align-items:end}
+@media(max-width:860px){.hero__grid{grid-template-columns:1fr;gap:24px}}
+.chip{display:inline-flex;align-items:center;gap:7px;font-family:var(--font-mono);font-size:11.5px;letter-spacing:.05em;background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:5px 12px;color:var(--ink-2)}
+.chip b{color:var(--terracotta);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.hero__mark{display:flex;flex-direction:column;gap:10px}
+.markbox{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--gold);border-radius:10px;padding:12px 14px;box-shadow:var(--shadow)}
+.markbox small{display:block;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.markbox b{font-family:var(--font-head);font-size:20px;display:block;margin-top:2px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:34px}
+@media(max-width:860px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.kpi{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.kpi::after{content:"";position:absolute;inset:auto 0 0 0;height:3px;background:var(--terracotta)}
+.kpi:nth-child(2)::after{background:var(--sage)}
+.kpi:nth-child(3)::after{background:var(--gold)}
+.kpi:nth-child(4)::after{background:var(--navy)}
+.kpi b{display:block;font-family:var(--font-head);font-size:30px;line-height:1.1}
+.kpi span{font-size:12.5px;color:var(--dim)}
+/* story */
+.story{background:linear-gradient(180deg,var(--surface-2),var(--bg));border-top:1px solid var(--border-soft);border-bottom:1px solid var(--border-soft);margin-top:56px}
+.storyhead{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-end;justify-content:space-between;margin-bottom:8px}
+.dots{display:flex;gap:7px;align-items:center;padding-bottom:6px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--surface-3);border:1px solid var(--border);transition:background .3s,transform .3s}
+.dot.on{background:var(--terracotta);transform:scale(1.25)}
+.scene{display:grid;grid-template-columns:300px 1fr;gap:26px;align-items:center;background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:22px;margin:18px 0;box-shadow:var(--shadow);
+  opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.scene.in{opacity:1;transform:none}
+@media(max-width:800px){.scene{grid-template-columns:1fr;gap:16px}}
+.scene__no{font-family:var(--font-mono);font-size:11px;letter-spacing:.16em;color:var(--terracotta);text-transform:uppercase}
+.scene__title{font-family:var(--font-head);font-size:21px;margin:4px 0 8px}
+.scene__text{color:var(--ink-2);font-size:15px;margin:0 0 12px}
+.lesson{display:flex;gap:10px;background:var(--gold-dim);border:1px solid color-mix(in srgb,var(--gold) 30%,transparent);border-radius:11px;padding:10px 12px;font-size:13.5px;color:var(--ink-2)}
+.lesson b{color:var(--gold);font-weight:700}
+.art{background:var(--surface-2);border-radius:14px;padding:12px;border:1px solid var(--border-soft)}
+.art svg{width:100%;height:auto;display:block}
+.bar{transform-origin:bottom;transform:scaleY(0)}
+.scene.in .bar{animation:grow .9s cubic-bezier(.2,.8,.2,1) forwards}
+.scene.in .bar:nth-child(2){animation-delay:.12s}
+.scene.in .bar:nth-child(3){animation-delay:.24s}
+.scene.in .bar:nth-child(4){animation-delay:.36s}
+.scene.in .bar:nth-child(5){animation-delay:.48s}
+@keyframes grow{to{transform:scaleY(1)}}
+.dash{stroke-dasharray:1;stroke-dashoffset:1}
+.scene.in .dash{animation:draw 1.7s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.float{transform:translateY(6px);opacity:0}
+.scene.in .float{animation:rise .8s ease forwards .25s}
+.scene.in .float.d1{animation-delay:.45s}
+.scene.in .float.d2{animation-delay:.65s}
+@keyframes rise{to{transform:none;opacity:1}}
+.pop{transform:scale(.4);opacity:0;transform-origin:center}
+.scene.in .pop{animation:pop .7s cubic-bezier(.2,1.3,.4,1) forwards .5s}
+@keyframes pop{to{transform:scale(1);opacity:1}}
+.pulse{transform-origin:center}
+.scene.in .pulse{animation:pulse 1.4s ease-in-out 3}
+@keyframes pulse{0%,100%{transform:scale(1)}25%{transform:scale(1.18)}50%{transform:scale(.96)}75%{transform:scale(1.1)}}
+@media(prefers-reduced-motion:reduce){
+  .scene{opacity:1;transform:none;transition:none}
+  .bar,.dash,.float,.pop,.pulse{animation:none!important;transform:none!important;opacity:1!important;stroke-dashoffset:0!important}
+}
+/* notes */
+.note-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+.num{font-family:var(--font-mono);font-size:12px;color:var(--surface);background:var(--terracotta);border-radius:7px;padding:3px 8px;letter-spacing:.06em}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:14px;margin:20px 0 8px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px 17px;box-shadow:var(--shadow)}
+.card h4{font-size:16.5px;margin-bottom:6px}
+.card p{font-size:14px;color:var(--ink-2);margin:0}
+.card .tag{display:inline-block;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--sage);margin-bottom:6px}
+.def{background:var(--navy-dim);border-left:4px solid var(--navy);border-radius:0 12px 12px 0;padding:14px 18px;margin:18px 0;font-size:15px;color:var(--ink-2)}
+.def b{color:var(--ink)}
+.warn{background:var(--red-dim);border-left:4px solid var(--red);border-radius:0 12px 12px 0;padding:14px 18px;margin:18px 0;font-size:15px;color:var(--ink-2)}
+.tip{background:var(--sage-dim);border-left:4px solid var(--sage);border-radius:0 12px 12px 0;padding:14px 18px;margin:18px 0;font-size:15px;color:var(--ink-2)}
+.tablewrap{overflow-x:auto;border:1px solid var(--border);border-radius:14px;margin:20px 0;background:var(--surface);box-shadow:var(--shadow)}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:620px}
+th{background:var(--surface-2);text-align:left;font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2);padding:11px 14px;border-bottom:1px solid var(--border);position:sticky;top:0}
+td{padding:11px 14px;border-bottom:1px solid var(--border-soft);vertical-align:top;color:var(--ink-2)}
+tr:nth-child(even) td{background:color-mix(in srgb,var(--surface-2) 55%,transparent)}
+tr:hover td{background:var(--terracotta-dim)}
+td b{color:var(--ink)}
+details{background:var(--surface);border:1px solid var(--border);border-radius:12px;margin:10px 0;box-shadow:var(--shadow);overflow:hidden}
+summary{cursor:pointer;padding:13px 16px;font-weight:600;font-size:15px;list-style:none;display:flex;justify-content:space-between;gap:10px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:var(--font-mono);color:var(--terracotta);font-size:18px}
+details[open] summary::after{content:"–"}
+details .inner{padding:0 16px 15px;font-size:14.5px;color:var(--ink-2)}
+details[open] summary{background:var(--surface-2)}
+.quiz{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:20px;box-shadow:var(--shadow);margin-top:18px}
+.q{margin-bottom:18px}
+.q p{font-weight:600;margin:0 0 9px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{cursor:pointer;border:1px solid var(--border);background:var(--surface-2);border-radius:9px;padding:7px 13px;font-size:14px;font-family:var(--font-body);color:var(--ink);transition:background .18s,border-color .18s,transform .18s}
+.opt:hover{transform:translateY(-1px);border-color:var(--terracotta)}
+.opt.ok{background:var(--sage-dim);border-color:var(--sage);color:var(--sage);font-weight:600}
+.opt.no{background:var(--red-dim);border-color:var(--red);color:var(--red)}
+.feedback{font-size:13.5px;color:var(--dim);margin-top:7px;min-height:20px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:800px){.grid2{grid-template-columns:1fr}}
+footer{margin-top:64px;border-top:1px solid var(--border);padding:26px 0 46px;color:var(--dim);font-size:13px}
+footer b{color:var(--ink-2)}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<nav class="topbar">
+  <div class="topbar__in">
+    <span class="brand">कक्षा 11 · शारीरिक शिक्षा · अध्याय 7</span>
+    <a class="navlink" href="#story">कहानी</a>
+    <a class="navlink" href="#basics">तीन शब्द</a>
+    <a class="navlink" href="#quality">अच्छा परीक्षण</a>
+    <a class="navlink" href="#types">प्रकार</a>
+    <a class="navlink" href="#harvard">हार्वर्ड</a>
+    <a class="navlink" href="#tests">अन्य परीक्षण</a>
+    <a class="navlink" href="#admin">संचालन</a>
+    <a class="navlink" href="#exam">परीक्षा कोना</a>
+  </div>
+</nav>
+
+<header class="wrap hero">
+  <div class="hero__grid">
+    <div>
+      <div class="eyebrow">अध्याय 7 · नोट्स</div>
+      <h1>परीक्षण, मापन और मूल्यांकन</h1>
+      <p class="lead" style="margin-top:16px">“कितना फिट है?” — इसका उत्तर केवल अनुमान से नहीं, मापने से मिलता है। यह अध्याय सिखाता है कि परीक्षण कैसे चुनें, मापन कैसे करें, और आँकड़ों को निर्णय में कैसे बदलें — पहले कहानी की तरह, फिर पूरे नोट्स के रूप में।</p>
+      <div class="chips">
+        <span class="chip"><b>3</b> शब्द — परीक्षण, मापन, मूल्यांकन</span>
+        <span class="chip">5 गुण</span>
+        <span class="chip">हार्वर्ड स्टेप टेस्ट</span>
+        <span class="chip">BMI = भार ÷ लम्बाई²</span>
+      </div>
+    </div>
+    <div class="hero__mark">
+      <div class="markbox"><small>परीक्षा भार</small><b>लगभग 5–6 अंक</b></div>
+      <div class="markbox" style="border-left-color:var(--terracotta)"><small>सबसे ज़्यादा पूछा जाने वाला</small><b>हार्वर्ड स्टेप टेस्ट + अच्छे परीक्षण के गुण</b></div>
+    </div>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi"><b>20 इंच</b><span>हार्वर्ड बेंच (पुरुष)</span></div>
+    <div class="kpi"><b>30</b><span>स्टेप प्रति मिनट</span></div>
+    <div class="kpi"><b>12 मिनट</b><span>कूपर परीक्षण</span></div>
+    <div class="kpi"><b>18.5–24.9</b><span>सामान्य BMI</span></div>
+  </div>
+</header>
+
+<!-- STORY -->
+<section class="story" id="story">
+  <div class="wrap">
+    <div class="storyhead">
+      <div>
+        <div class="eyebrow">कहानी से समझो</div>
+        <h2>अंजलि का फिटनेस टेस्ट — अनुमान से मापन तक</h2>
+        <p class="lead" style="margin-top:10px">स्क्रॉल करते जाइए। हर दृश्य में एक मापन-कदम है, और उसके नीचे उसका सबक।</p>
+      </div>
+      <div class="dots" id="dots">
+        <span class="dot on"></span><span class="dot"></span><span class="dot"></span>
+        <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+      </div>
+    </div>
+
+    <!-- Scene 1 -->
+    <article class="scene">
+      <div class="art">
+        <svg viewBox="0 0 300 190" role="img" aria-label="फिटनेस टेस्ट की सूची">
+          <rect x="86" y="30" width="128" height="126" rx="8" fill="none" stroke="#1b2a41" stroke-width="3"/>
+          <rect x="122" y="22" width="56" height="16" rx="5" fill="#b8420f" opacity=".8"/>
+          <g class="float">
+            <path d="M104 62 l8 8 l14 -16" fill="none" stroke="#4a7412" stroke-width="3" stroke-linecap="round"/>
+            <path d="M104 94 l8 8 l14 -16" fill="none" stroke="#4a7412" stroke-width="3" stroke-linecap="round"/>
+            <path d="M104 126 l8 8 l14 -16" fill="none" stroke="#9c7412" stroke-width="3" stroke-linecap="round"/>
+          </g>
+          <g class="float d1">
+            <path class="dash" d="M140 64 h58 M140 96 h44 M140 128 h52" stroke="#7c7266" stroke-width="2.5" stroke-linecap="round" pathLength="1"/>
+          </g>
+        </svg>
+      </div>
+      <div>
+        <div class="scene__no">दृश्य 01</div>
+        <div class="scene__title">“कल सबका फिटनेस टेस्ट होगा”</div>
+        <p class="scene__text">शिक्षक ने घोषणा की — सिट अप्स, सिट एण्ड रीच, 50 मीटर दौड़ और हार्वर्ड स्टेप टेस्ट। अंजलि सोचती है, “मैं तो ठीक हूँ, मापने की क्या ज़रूरत?” शिक्षक कहते हैं — “जो मापा नहीं गया, उसे सुधारा नहीं जा सकता।”</p>
+        <div class="lesson"><span>सबक</span><span><b>परीक्षण</b> = मापने का साधन, <b>मापन</b> = संख्या, <b>मूल्यांकन</b> = निर्णय। तीनों मिलकर सुधार का रास्ता बनाते हैं।</span></div>
+      </div>
+    </article>
+
+    <!-- Scene 2 -->
+    <article class="scene">
+      <div class="art">
+        <svg viewBox="0 0 300 190" role="img" aria-label="दो शिक्षकों की अलग माप">
+          <rect x="30" y="46" width="100" height="34" rx="6" fill="none" stroke="#a3231b" stroke-width="2.5"/>
+          <text x="46" y="69" font-family="monospace" font-size="15" fill="#a3231b">24 cm</text>
+          <rect x="170" y="46" width="100" height="34" rx="6" fill="none" stroke="#4a7412" stroke-width="2.5"/>
+          <text x="186" y="69" font-family="monospace" font-size="15" fill="#4a7412">27 cm</text>
+          <g class="float d1">
+            <path class="dash" d="M60 112 h180" stroke="#7c7266" stroke-width="2" stroke-dasharray="5 5" pathLength="1"/>
+            <text x="56" y="136" font-family="monospace" font-size="10" fill="#7c7266">एक ही छात्र · दो अलग पाठ्यांक</text>
+            <text x="70" y="160" font-family="monospace" font-size="10" fill="#9c7412">निर्देश अलग, प्रक्रिया अलग</text>
+          </g>
+        </svg>
+      </div>
+      <div>
+        <div class="scene__no">दृश्य 02</div>
+        <div class="scene__title">दो शिक्षक, दो अलग नतीजे</div>
+        <p class="scene__text">सिट एण्ड रीच में एक शिक्षक को 24 सेमी मिला, दूसरे को 27 सेमी — एक ही दिन, एक ही बॉक्स। कारण? कोई घुटने सीधे नहीं रख रहा था, कोई झटके से आगे बढ़ा रहा था।</p>
+        <div class="lesson"><span>सबक</span><span>यह <b>वस्तुनिष्ठता</b> और <b>विश्वसनीयता</b> की समस्या है। लिखित निर्देश व मानक प्रक्रिया से ही समान परिणाम मिलते हैं।</span></div>
+      </div>
+    </article>
+
+    <!-- Scene 3 -->
+    <article class="scene">
+      <div class="art">
+        <svg viewBox="0 0 300 190" role="img" aria-label="हार्वर्ड स्टेप टेस्ट">
+          <rect x="60" y="104" width="96" height="46" rx="4" fill="none" stroke="#1b2a41" stroke-width="3"/>
+          <text x="66" y="168" font-family="monospace" font-size="9" fill="#7c7266">बेंच 20 इंच</text>
+          <g class="float">
+            <circle cx="108" cy="60" r="9" fill="none" stroke="#b8420f" stroke-width="2.5"/>
+            <path d="M108 69 v24 M108 78 l-14 8 M108 78 l14 8 M108 93 l-10 11 M108 93 l10 11" stroke="#b8420f" stroke-width="2.5" stroke-linecap="round"/>
+          </g>
+          <g class="float d1">
+            <path class="dash" d="M188 116 l14 -8 l-14 -8 M216 116 l14 -8 l-14 -8" fill="none" stroke="#4a7412" stroke-width="2.5" stroke-linecap="round" pathLength="1"/>
+            <text x="186" y="88" font-family="monospace" font-size="9" fill="#4a7412">30 स्टेप / मिनट</text>
+          </g>
+          <g class="pulse">
+            <path d="M180 146 h18 l6 -12 l8 24 l7 -12 h33" fill="none" stroke="#a3231b" stroke-width="2.5" stroke-linecap="round"/>
+          </g>
+        </svg>
+      </div>
+      <div>
+        <div class="scene__no">दृश्य 03</div>
+        <div class="scene__title">बेंच, मेट्रोनोम और पल्स</div>
+        <p class="scene__text">अंजलि 20 इंच की बेंच पर 30 स्टेप प्रति मिनट की गति से पाँच मिनट चढ़ती-उतरती है। रुकते ही बैठती है और तीन बार पल्स गिनी जाती है — 1 से 1.5, 2 से 2.5 और 3 से 3.5 मिनट पर।</p>
+        <div class="lesson"><span>सबक</span><span>यह <b>हार्वर्ड स्टेप टेस्ट</b> है — हृदय-श्वसन सहनशक्ति का सबसे प्रचलित क्षेत्र परीक्षण। सरल उपकरण, बड़ा समूह, शीघ्र परिणाम।</span></div>
+      </div>
+    </article>
+
+    <!-- Scene 4 -->
+    <article class="scene">
+      <div class="art">
+        <svg viewBox="0 0 300 190" role="img" aria-label="स्कोर और रेटिंग">
+          <rect x="24" y="24" width="252" height="40" rx="6" fill="none" stroke="#1b2a41" stroke-width="2.5"/>
+          <text x="36" y="50" font-family="monospace" font-size="10" fill="#1b2a41">(300 × 100) ÷ (2 × 150) = 100</text>
+          <line x1="30" y1="152" x2="272" y2="152" stroke="#7c7266" stroke-width="1.5"/>
+          <rect class="bar" x="40" y="126" width="30" height="26" rx="3" fill="#c9b8a4"/>
+          <rect class="bar" x="86" y="112" width="30" height="40" rx="3" fill="#9c7412" opacity=".7"/>
+          <rect class="bar" x="132" y="92" width="30" height="60" rx="3" fill="#4a7412" opacity=".8"/>
+          <rect class="bar" x="178" y="72" width="30" height="80" rx="3" fill="#b8420f" opacity=".85"/>
+          <rect class="bar" x="224" y="46" width="30" height="106" rx="3" fill="#1b2a41"/>
+          <text x="38" y="170" font-family="monospace" font-size="8" fill="#7c7266">55</text>
+          <text x="128" y="170" font-family="monospace" font-size="8" fill="#7c7266">65</text>
+          <text x="176" y="170" font-family="monospace" font-size="8" fill="#7c7266">80</text>
+          <text x="222" y="170" font-family="monospace" font-size="8" fill="#7c7266">90+</text>
+        </svg>
+      </div>
+      <div>
+        <div class="scene__no">दृश्य 04</div>
+        <div class="scene__title">संख्या से रेटिंग तक</div>
+        <p class="scene__text">अंजलि का स्कोर 100 आता है। शिक्षक रेटिंग तालिका देखते हैं — 90 से ऊपर यानी “उत्कृष्ट”। पर रोहित का स्कोर 57 आता है — “कम औसत”, यानी सहनशक्ति पर काम चाहिए।</p>
+        <div class="lesson"><span>सबक</span><span>कच्चा अंक अकेला नहीं बोलता; <b>मानक (norms)</b> से तुलना करने पर ही अर्थ निकलता है। यही मूल्यांकन है।</span></div>
+      </div>
+    </article>
+
+    <!-- Scene 5 -->
+    <article class="scene">
+      <div class="art">
+        <svg viewBox="0 0 300 190" role="img" aria-label="BMI और शरीर संरचना">
+          <g class="float">
+            <path d="M86 46 v96 M86 46 h26 M86 142 h26" stroke="#1b2a41" stroke-width="3" stroke-linecap="round"/>
+            <text x="60" y="168" font-family="monospace" font-size="9" fill="#7c7266">लम्बाई 1.65 मी</text>
+          </g>
+          <g class="float d1">
+            <path d="M180 152 q22 -18 44 -34 q22 -18 44 -34" fill="none" stroke="#4a7412" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="224" cy="118" r="6" fill="#9c7412"/>
+            <text x="188" y="168" font-family="monospace" font-size="9" fill="#4a7412">BMI 24.2 · सामान्य</text>
+          </g>
+          <g class="pop">
+            <circle cx="150" cy="46" r="18" fill="none" stroke="#b8420f" stroke-width="2.5"/>
+            <text x="132" y="52" font-family="monospace" font-size="11" fill="#b8420f">66 kg</text>
+          </g>
+        </svg>
+      </div>
+      <div>
+        <div class="scene__no">दृश्य 05</div>
+        <div class="scene__title">BMI — एक सरल जाँच</div>
+        <p class="scene__text">भार 66 किग्रा, लम्बाई 1.65 मीटर। शिक्षक कहते हैं — BMI = 66 ÷ (1.65 × 1.65) = 24.2, यानी सामान्य सीमा के ऊपरी छोर पर। “खेलते रहो, पर जंक फूड कम।”</p>
+        <div class="lesson"><span>सबक</span><span><b>BMI</b> शरीर संरचना का सरल जाँच है, पर यह वसा और मांसपेशी में भेद नहीं करता — इसलिए स्किनफोल्ड व कमर परिधि के साथ देखें।</span></div>
+      </div>
+    </article>
+
+    <!-- Scene 6 -->
+    <article class="scene">
+      <div class="art">
+        <svg viewBox="0 0 300 190" role="img" aria-label="सुधार का ग्राफ">
+          <line x1="34" y1="152" x2="272" y2="152" stroke="#7c7266" stroke-width="1.5"/>
+          <line x1="34" y1="26" x2="34" y2="152" stroke="#7c7266" stroke-width="1.5"/>
+          <path class="dash" d="M44 136 q40 -8 74 -22 q40 -16 66 -40 q30 -26 60 -34" fill="none" stroke="#4a7412" stroke-width="3" stroke-linecap="round" pathLength="1"/>
+          <circle cx="44" cy="136" r="5" fill="#9c7412"/>
+          <circle cx="244" cy="40" r="5" fill="#b8420f"/>
+          <text x="40" y="170" font-family="monospace" font-size="9" fill="#7c7266">अप्रैल</text>
+          <text x="228" y="170" font-family="monospace" font-size="9" fill="#7c7266">नवम्बर</text>
+          <g class="pop">
+            <path d="M250 74 l10 10 l18 -22" fill="none" stroke="#b8420f" stroke-width="3" stroke-linecap="round"/>
+          </g>
+        </svg>
+      </div>
+      <div>
+        <div class="scene__no">दृश्य 06</div>
+        <div class="scene__title">मापन से सुधार तक</div>
+        <p class="scene__text">रोहित को अपनी रिपोर्ट मिली — कम सहनशक्ति। उसने रोज़ 20 मिनट दौड़, सर्किट और साइक्लिंग शुरू की। छह महीने बाद वही टेस्ट — स्कोर 57 से 78।</p>
+        <div class="lesson"><span>सबक</span><span>परीक्षण का उद्देश्य दंड नहीं, <b>प्रतिक्रिया व सुधार</b> है। मापन → व्याख्या → योजना → पुनः परीक्षण।</span></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- BASICS -->
+<section id="basics" class="wrap">
+  <div class="eyebrow">7.1 · नोट्स</div>
+  <div class="note-head"><span class="num">7.1</span><h2>तीन शब्द — परीक्षण, मापन, मूल्यांकन</h2></div>
+
+  <div class="def"><b>परीक्षण (Test) —</b> किसी क्षमता, कौशल या गुण को मापने वाला साधन, उपकरण या प्रक्रिया।</div>
+  <div class="def"><b>मापन (Measurement) —</b> निश्चित नियम के अनुसार किसी प्रदर्शन को <b>संख्यात्मक मान</b> देना — जैसे 100 मी. दौड़ में 12 सेकंड।</div>
+  <div class="def"><b>मूल्यांकन (Evaluation) —</b> मानक के आधार पर मापन के मूल्य का <b>निर्णय</b> लेना — जैसे “12 सेकंड = अच्छा”।</div>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>आधार</th><th>परीक्षण</th><th>मापन</th><th>मूल्यांकन</th></tr></thead>
+      <tbody>
+        <tr><td><b>स्वरूप</b></td><td>साधन / प्रक्रिया</td><td>मात्रात्मक आँकड़ा</td><td>गुणात्मक निर्णय</td></tr>
+        <tr><td><b>उदाहरण</b></td><td>सिट अप परीक्षण</td><td>1 मिनट में 25 सिट अप</td><td>श्रेणी — “अच्छा”</td></tr>
+        <tr><td><b>क्रम</b></td><td>पहले</td><td>दूसरे</td><td>तीसरे</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 style="margin-top:22px">महत्व</h3>
+  <div class="cards">
+    <div class="card"><span class="tag">01</span><h4>फिटनेस का स्तर</h4><p>विद्यार्थी व कक्षा की वास्तविक स्थिति ज्ञात होती है।</p></div>
+    <div class="card"><span class="tag">02</span><h4>कमजोरी का निदान</h4><p>कौन-सा घटक कमजोर है, यह स्पष्ट होता है।</p></div>
+    <div class="card"><span class="tag">03</span><h4>समूह व चयन</h4><p>क्षमता के अनुसार समूह व टीम चयन।</p></div>
+    <div class="card"><span class="tag">04</span><h4>प्रेरणा</h4><p>सुधार दिखने पर विद्यार्थी प्रेरित होता है।</p></div>
+    <div class="card"><span class="tag">05</span><h4>श्रेणी व अभिलेख</h4><p>वस्तुनिष्ठ अंक, रिपोर्ट कार्ड व रिकॉर्ड।</p></div>
+    <div class="card"><span class="tag">06</span><h4>शिक्षण सुधार</h4><p>विधि, पाठ्यक्रम व सुविधाओं में बदलाव।</p></div>
+  </div>
+</section>
+
+<!-- QUALITY -->
+<section id="quality" class="wrap">
+  <div class="eyebrow">7.2 · नोट्स</div>
+  <div class="note-head"><span class="num">7.2</span><h2>अच्छे परीक्षण के गुण</h2></div>
+
+  <div class="cards">
+    <div class="card"><span class="tag">01</span><h4>वैधता (Validity)</h4><p>जिस क्षमता को मापने का दावा है, वही मापे। 50 मी. दौड़ गति हेतु वैध है, लचीलेपन हेतु नहीं। <b>सबसे महत्वपूर्ण गुण।</b></p></div>
+    <div class="card"><span class="tag">02</span><h4>विश्वसनीयता (Reliability)</h4><p>दोहराने पर समान परिणाम दे। परीक्षण-पुनःपरीक्षण विधि से जाँची जाती है।</p></div>
+    <div class="card"><span class="tag">03</span><h4>वस्तुनिष्ठता (Objectivity)</h4><p>भिन्न परीक्षक समान अंक दें — स्पष्ट निर्देश व मानक प्रक्रिया से।</p></div>
+    <div class="card"><span class="tag">04</span><h4>मानक (Norms)</h4><p>बड़े समूह पर आधारित प्रदर्शन मानक — प्राप्तांक की व्याख्या हेतु।</p></div>
+    <div class="card"><span class="tag">05</span><h4>प्रशासनीयता</h4><p>सरल, सुरक्षित, उपलब्ध समय व उपकरण में संभव।</p></div>
+    <div class="card"><span class="tag">06</span><h4>मितव्ययता</h4><p>कम खर्च, कम सहायक, कम समय।</p></div>
+    <div class="card"><span class="tag">07</span><h4>विशिष्टता</h4><p>एक स्पष्ट घटक मापे, एक साथ कई नहीं।</p></div>
+    <div class="card"><span class="tag">08</span><h4>रुचि</h4><p>विद्यार्थियों हेतु स्वीकार्य व प्रेरक हो।</p></div>
+  </div>
+
+  <div class="warn"><b>याद रखें —</b> परीक्षण विश्वसनीय होकर भी अवैध हो सकता है (खराब तराजू हर बार वही गलत भार देता है), पर <b>वैधता बिना विश्वसनीयता संभव नहीं</b>।</div>
+</section>
+
+<!-- TYPES -->
+<section id="types" class="wrap">
+  <div class="eyebrow">7.3 · नोट्स</div>
+  <div class="note-head"><span class="num">7.3</span><h2>परीक्षण व मूल्यांकन के प्रकार</h2></div>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>प्रकार</th><th>अर्थ</th><th>उदाहरण</th></tr></thead>
+      <tbody>
+        <tr><td><b>मानकीकृत</b></td><td>निश्चित निर्देश, उपकरण, अंकन व मानक</td><td>AAHPER यूथ फिटनेस टेस्ट</td></tr>
+        <tr><td><b>शिक्षक-निर्मित</b></td><td>शिक्षक अपनी कक्षा हेतु बनाए</td><td>कक्षा का सिट अप परीक्षण</td></tr>
+        <tr><td><b>वस्तुनिष्ठ</b></td><td>अंक परीक्षक की राय का असर नहीं</td><td>50 मी. दौड़ का समय</td></tr>
+        <tr><td><b>व्यक्तिनिष्ठ</b></td><td>अंक आकलन पर निर्भर</td><td>जिम्नास्टिक क्रम की रेटिंग</td></tr>
+        <tr><td><b>मानदंड-संदर्भित</b></td><td>निश्चित मानक से तुलना</td><td>10 में से 8 फ्री थ्रो</td></tr>
+        <tr><td><b>मानक-संदर्भित</b></td><td>समूह से तुलना</td><td>प्रतिशतक श्रेणी</td></tr>
+        <tr><td><b>सृजनात्मक (Formative)</b></td><td>सीखते समय, प्रतिक्रिया हेतु</td><td>अभ्यास के दौरान सुधार</td></tr>
+        <tr><td><b>योगात्मक (Summative)</b></td><td>अंत में, श्रेणी व प्रमाणन हेतु</td><td>वार्षिक परीक्षा</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- HARVARD -->
+<section id="harvard" class="wrap">
+  <div class="eyebrow">7.4 · नोट्स</div>
+  <div class="note-head"><span class="num">7.4</span><h2>हार्वर्ड स्टेप टेस्ट</h2></div>
+
+  <p><b>उद्देश्य —</b> हृदय-श्वसन (हृदय-संवहन) सहनशक्ति मापना। <b>उपकरण —</b> बेंच (पुरुष 20 इंच / महिला 16 इंच), स्टॉपवॉच, मेट्रोनोम, अंकन पत्र।</p>
+
+  <h3 style="margin-top:20px">प्रक्रिया</h3>
+  <div class="cards">
+    <div class="card"><span class="tag">चरण 1</span><h4>स्थिति</h4><p>परीक्षार्थी बेंच के सामने खड़ा होता है।</p></div>
+    <div class="card"><span class="tag">चरण 2</span><h4>स्टेपिंग</h4><p>30 स्टेप प्रति मिनट की गति से चढ़ना-उतरना, अधिकतम 5 मिनट।</p></div>
+    <div class="card"><span class="tag">चरण 3</span><h4>विश्राम</h4><p>रुकते ही बैठ जाना।</p></div>
+    <div class="card"><span class="tag">चरण 4</span><h4>पल्स गणना</h4><p>1–1.5, 2–2.5 व 3–3.5 मिनट पर 30-30 सेकंड।</p></div>
+  </div>
+
+  <div class="def" style="margin-top:18px"><b>स्कोर का सूत्र —</b> स्कोर = (व्यायाम की अवधि सेकंड में × 100) ÷ (2 × तीन पल्स गणनाओं का योग)।</div>
+
+  <h3 style="margin-top:20px">रेटिंग तालिका</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>स्कोर</th><th>रेटिंग</th><th>अर्थ</th></tr></thead>
+      <tbody>
+        <tr><td>90 से अधिक</td><td><b>उत्कृष्ट</b></td><td>बहुत तेज़ रिकवरी</td></tr>
+        <tr><td>80–89</td><td><b>अच्छा</b></td><td>अच्छी सहनशक्ति</td></tr>
+        <tr><td>65–79</td><td><b>औसत</b></td><td>सामान्य स्तर</td></tr>
+        <tr><td>55–64</td><td><b>कम औसत</b></td><td>सुधार आवश्यक</td></tr>
+        <tr><td>55 से कम</td><td><b>कमजोर</b></td><td>नियमित एरोबिक प्रशिक्षण चाहिए</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tip"><b>हल उदाहरण —</b> अवधि 4 मिनट (240 सेकंड), पल्स 80 + 70 + 60 = 210। स्कोर = (240 × 100) ÷ (2 × 210) = 24000 ÷ 420 = <b>57.1</b> → कम औसत।</div>
+</section>
+
+<!-- TESTS -->
+<section id="tests" class="wrap">
+  <div class="eyebrow">7.5 · नोट्स</div>
+  <div class="note-head"><span class="num">7.5</span><h2>अन्य परीक्षण</h2></div>
+
+  <h3>स्वास्थ्य-सम्बन्धी घटक</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>घटक</th><th>परीक्षण</th><th>मुख्य बात</th></tr></thead>
+      <tbody>
+        <tr><td><b>हृदय-श्वसन सहनशक्ति</b></td><td>हार्वर्ड स्टेप टेस्ट, कूपर 12 मिनट</td><td>कूपर में 12 मिनट में तय दूरी मीटर में</td></tr>
+        <tr><td><b>मांसपेशीय शक्ति</b></td><td>1 RM, ग्रिप डायनामोमीटर</td><td>1 RM = एक बार में उठाया अधिकतम भार</td></tr>
+        <tr><td><b>मांसपेशीय सहनशक्ति</b></td><td>1 मिनट सिट अप्स, पुश अप्स, फ्लेक्स्ड आर्म हैंग</td><td>दोहराव की संख्या</td></tr>
+        <tr><td><b>लचीलापन</b></td><td>सिट एण्ड रीच</td><td>कमर के निचले भाग व हैमस्ट्रिंग</td></tr>
+        <tr><td><b>शरीर संरचना</b></td><td>BMI, स्किनफोल्ड कैलिपर, कमर परिधि</td><td>BMI = भार ÷ (लम्बाई)²</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 style="margin-top:22px">कौशल-सम्बन्धी घटक</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>घटक</th><th>परीक्षण</th><th>मापन</th></tr></thead>
+      <tbody>
+        <tr><td><b>गति</b></td><td>50 मी. दौड़</td><td>सेकंड में समय</td></tr>
+        <tr><td><b>फुर्ती</b></td><td>4 × 10 मी. शटल रन</td><td>सेकंड में समय</td></tr>
+        <tr><td><b>पावर</b></td><td>वर्टिकल जंप (सार्जेंट), स्टैंडिंग ब्रॉड जंप</td><td>सेमी में ऊँचाई/दूरी</td></tr>
+        <tr><td><b>संतुलन</b></td><td>स्टॉर्क स्टैंड (स्थिर)</td><td>सेकंड में संतुलन</td></tr>
+        <tr><td><b>प्रतिक्रिया समय</b></td><td>रूलर ड्रॉप परीक्षण</td><td>सेमी / सेकंड</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tip"><b>BMI श्रेणियाँ —</b> 18.5 से कम कम भार · 18.5–24.9 सामान्य · 25–29.9 अधिक भार · 30 व अधिक मोटापा।</div>
+</section>
+
+<!-- ADMIN -->
+<section id="admin" class="wrap">
+  <div class="eyebrow">7.6 · नोट्स</div>
+  <div class="note-head"><span class="num">7.6</span><h2>परीक्षण का संचालन</h2></div>
+
+  <div class="cards">
+    <div class="card"><span class="tag">चरण 1</span><h4>योजना</h4><p>उद्देश्य तय करें, परीक्षण चुनें, तिथि-स्थान निश्चित करें।</p></div>
+    <div class="card"><span class="tag">चरण 2</span><h4>तैयारी</h4><p>उपकरण जाँचें, मैदान चिह्नित करें, अंकन पत्र व सहायक तैयार करें।</p></div>
+    <div class="card"><span class="tag">चरण 3</span><h4>निर्देश</h4><p>प्रक्रिया समझाएँ, प्रदर्शन दिखाएँ, एक अभ्यास प्रयास दें।</p></div>
+    <div class="card"><span class="tag">चरण 4</span><h4>वार्म अप</h4><p>चोट रोकने हेतु शरीर तैयार करें।</p></div>
+    <div class="card"><span class="tag">चरण 5</span><h4>संचालन व अंकन</h4><p>सबके लिए समान प्रक्रिया; प्राप्तांक तुरंत लिखें।</p></div>
+    <div class="card"><span class="tag">चरण 6</span><h4>व्याख्या व अनुवर्ती</h4><p>मानक से तुलना, प्रतिक्रिया, उपचारात्मक व्यायाम।</p></div>
+  </div>
+
+  <h3 style="margin-top:24px">सावधानियाँ</h3>
+  <p>बीमारी या चोट में परीक्षण न करें · उपकरण पहले जाँचें · प्रत्येक विद्यार्थी हेतु समान परिस्थिति · जल व छाया उपलब्ध रखें · चक्कर, दर्द या साँस फूलने पर रोकें · प्राथमिक उपचार बॉक्स साथ रखें · आँकड़े गोपनीय रखें।</p>
+</section>
+
+<!-- EXAM -->
+<section id="exam" class="wrap">
+  <div class="eyebrow">परीक्षा कोना</div>
+  <div class="note-head"><span class="num">7.7</span><h2>बोर्ड में क्या पूछा जाता है</h2></div>
+
+  <div class="grid2">
+    <div class="card"><h4>1 अंक</h4><p>· परीक्षण की परिभाषा<br>· मापन क्या है?<br>· वैधता / विश्वसनीयता<br>· हार्वर्ड बेंच की ऊँचाई<br>· हार्वर्ड स्कोर का सूत्र<br>· BMI का सूत्र<br>· 1 RM क्या है?</p></div>
+    <div class="card"><h4>3 अंक</h4><p>· परीक्षण, मापन व मूल्यांकन में अंतर<br>· अच्छे परीक्षण के तीन गुण<br>· हार्वर्ड स्टेप टेस्ट की प्रक्रिया<br>· शरीर संरचना मापने की विधियाँ<br>· वस्तुनिष्ठ व व्यक्तिनिष्ठ परीक्षण</p></div>
+    <div class="card"><h4>5 अंक</h4><p>· तीनों शब्दों का अर्थ, संबंध व महत्व<br>· अच्छे परीक्षण के गुण विस्तार से<br>· हार्वर्ड टेस्ट — प्रक्रिया, अंकन, रेटिंग<br>· स्वास्थ्य व कौशल घटकों के परीक्षण<br>· परीक्षण संचालन के चरण<br>· संख्यात्मक प्रश्न (BMI, हार्वर्ड स्कोर)</p></div>
+    <div class="card"><h4>लिखने का तरीका</h4><p>सूत्र लिखकर गणना के चरण दिखाएँ · इकाई लिखना न भूलें (सेकंड, सेमी, किग्रा/मी²) · तालिका से अंतर · तकनीकी शब्द दोनों भाषाओं में।</p></div>
+  </div>
+
+  <h3 style="margin-top:34px">झटपट दोहराव</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>बिंदु</th><th>तथ्य</th></tr></thead>
+      <tbody>
+        <tr><td>तीन शब्द</td><td>परीक्षण (साधन) → मापन (संख्या) → मूल्यांकन (निर्णय)</td></tr>
+        <tr><td>अच्छे परीक्षण के गुण</td><td>वैधता · विश्वसनीयता · वस्तुनिष्ठता · मानक · प्रशासनीयता</td></tr>
+        <tr><td>हार्वर्ड टेस्ट</td><td>बेंच 20/16 इंच · 30 स्टेप/मिनट · 5 मिनट · 3 पल्स</td></tr>
+        <tr><td>स्कोर</td><td>(सेकंड × 100) ÷ (2 × पल्स योग)</td></tr>
+        <tr><td>BMI</td><td>भार ÷ (लम्बाई)² · सामान्य 18.5–24.9</td></tr>
+        <tr><td>कूपर</td><td>12 मिनट · दूरी मीटर में</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="quiz" id="quiz">
+    <h3 style="margin-bottom:14px">छोटा अभ्यास — 3 प्रश्न</h3>
+    <div class="q" data-answer="b">
+      <p>1. किसी प्रदर्शन को संख्यात्मक मान देना क्या कहलाता है?</p>
+      <div class="opts">
+        <button class="opt" data-k="a">परीक्षण</button>
+        <button class="opt" data-k="b">मापन</button>
+        <button class="opt" data-k="c">मूल्यांकन</button>
+      </div>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-answer="c">
+      <p>2. हार्वर्ड स्टेप टेस्ट में पुरुषों हेतु बेंच की ऊँचाई कितनी होती है?</p>
+      <div class="opts">
+        <button class="opt" data-k="a">16 इंच</button>
+        <button class="opt" data-k="b">18 इंच</button>
+        <button class="opt" data-k="c">20 इंच</button>
+      </div>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-answer="a">
+      <p>3. 60 किग्रा भार व 1.5 मी. लम्बाई का BMI लगभग कितना होगा?</p>
+      <div class="opts">
+        <button class="opt" data-k="a">26.7</button>
+        <button class="opt" data-k="b">22.5</button>
+        <button class="opt" data-k="c">30.2</button>
+      </div>
+      <div class="feedback"></div>
+    </div>
+  </div>
+</section>
+
+<footer class="wrap">
+  <p><b>कक्षा 11 · शारीरिक शिक्षा · अध्याय 7 — परीक्षण, मापन और मूल्यांकन</b></p>
+  <p>यह पेज पढ़ाई के नोट्स के रूप में बनाया गया है। तथ्य CBSE/NCERT पाठ्यक्रम पर आधारित हैं। परीक्षा से पहले अपनी पाठ्यपुस्तक से मिलान कर लें।</p>
+</footer>
+
+<script>
+const bar=document.getElementById('progress');
+addEventListener('scroll',()=>{
+  const h=document.documentElement;
+  bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+},{passive:true});
+
+const scenes=[...document.querySelectorAll('.scene')];
+const dots=[...document.querySelectorAll('.dot')];
+const io=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('in');
+      const i=scenes.indexOf(e.target);
+      dots.forEach((d,k)=>d.classList.toggle('on',k<=i));
+    }
+  });
+},{threshold:.28});
+scenes.forEach(s=>io.observe(s));
+
+document.querySelectorAll('.q').forEach(q=>{
+  const ans=q.dataset.answer;
+  const fb=q.querySelector('.feedback');
+  q.querySelectorAll('.opt').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      q.querySelectorAll('.opt').forEach(b=>b.classList.remove('ok','no'));
+      if(btn.dataset.k===ans){
+        btn.classList.add('ok');
+        fb.textContent='सही उत्तर।';
+        fb.style.color='var(--sage)';
+      }else{
+        btn.classList.add('no');
+        fb.textContent='फिर सोचिए — सही उत्तर हरे रंग में दिख जाएगा।';
+        fb.style.color='var(--red)';
+        q.querySelectorAll('.opt').forEach(b=>{if(b.dataset.k===ans)b.classList.add('ok')});
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

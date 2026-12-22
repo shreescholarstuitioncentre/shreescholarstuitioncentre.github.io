@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>अध्याय 10 — खेलों में प्रशिक्षण और डोपिंग | कक्षा 11 शारीरिक शिक्षा</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@400;600;700&family=Noto+Sans+Devanagari:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#faf7f5;
+  --surface:#ffffff;
+  --surface-2:#f4efe8;
+  --surface-3:#efe8de;
+  --ink:#1f1c18;
+  --ink-2:#453e35;
+  --dim:#7c7266;
+  --border:rgba(31,28,24,.12);
+  --border-soft:rgba(31,28,24,.07);
+  --terracotta:#b8420f;
+  --terracotta-dim:#fbeade;
+  --sage:#4a7412;
+  --sage-dim:#eef3e0;
+  --gold:#9c7412;
+  --gold-dim:#fbf2d8;
+  --navy:#1b2a41;
+  --navy-dim:#e7ecf3;
+  --red:#a3231b;
+  --red-dim:#fbe6e3;
+  --shadow:0 1px 2px rgba(31,28,24,.05),0 8px 24px -12px rgba(31,28,24,.18);
+  --font-head:'Noto Serif Devanagari',Georgia,serif;
+  --font-body:'Noto Sans Devanagari','IBM Plex Mono',sans-serif;
+  --font-mono:'IBM Plex Mono',monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#15130f;
+    --surface:#1d1a16;
+    --surface-2:#232019;
+    --surface-3:#2b2720;
+    --ink:#f3ece2;
+    --ink-2:#cfc5b6;
+    --dim:#9b9082;
+    --border:rgba(243,236,226,.14);
+    --border-soft:rgba(243,236,226,.08);
+    --terracotta:#e8814f;
+    --terracotta-dim:#3a2418;
+    --sage:#a3c46a;
+    --sage-dim:#262e1a;
+    --gold:#dcb35c;
+    --gold-dim:#332a17;
+    --navy:#9db6d6;
+    --navy-dim:#1d2733;
+    --red:#e88b81;
+    --red-dim:#3a201d;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px -14px rgba(0,0,0,.7);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:
+    radial-gradient(900px 420px at 12% -8%, var(--terracotta-dim), transparent 62%),
+    radial-gradient(760px 380px at 92% 4%, var(--sage-dim), transparent 60%),
+    var(--bg);
+  color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+/* ---------- scroll progress ---------- */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--terracotta),var(--gold),var(--sage));z-index:120;transition:width .12s linear}
+/* ---------- nav ---------- */
+.topbar{
+  position:sticky;top:0;z-index:100;background:color-mix(in srgb,var(--bg) 88%,transparent);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--border-soft);
+}
+.topbar__in{max-width:1120px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:10px 22px;overflow-x:auto;scrollbar-width:none}
+.topbar__in::-webkit-scrollbar{display:none}
+.brand{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--terracotta);white-space:nowrap;font-weight:500}
+.navlink{font-size:13px;color:var(--ink-2);text-decoration:none;padding:5px 9px;border-radius:7px;white-space:nowrap;transition:background .18s,color .18s}
+.navlink:hover{background:var(--surface-2);color:var(--ink)}
+/* ---------- layout ---------- */
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+section{padding:64px 0 8px}
+.eyebrow{font-family:var(--font-mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);display:flex;align-items:center;gap:9px;margin-bottom:12px}
+.eyebrow::before{content:"";width:22px;height:1px;background:var(--terracotta)}
+h1,h2,h3,h4{font-family:var(--font-head);font-weight:600;line-height:1.3;margin:0}
+h1{font-size:clamp(30px,4.4vw,50px);letter-spacing:-.01em}
+h2{font-size:clamp(23px,2.7vw,31px)}
+h3{font-size:19px}
+p{margin:0 0 14px}
+.lead{font-size:17.5px;color:var(--ink-2);max-width:70ch}
+/* ---------- hero ---------- */
+.hero{padding:58px 0 26px}
+.hero__grid{display:grid;grid-template-columns:1.35fr .65fr;gap:38px;align-items:end}
+@media(max-width:860px){.hero__grid{grid-template-columns:1fr;gap:24px}}
+.chip{display:inline-flex;align-items:center;gap:7px;font-family:var(--font-mono);font-size:11.5px;letter-spacing:.05em;
+  background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:5px 12px;color:var(--ink-2)}
+.chip b{color:var(--terracotta);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.hero__mark{display:flex;flex-direction:column;gap:10px}
+.markbox{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--gold);border-radius:10px;padding:12px 14px;box-shadow:var(--shadow)}
+.markbox small{display:block;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.markbox b{font-family:var(--font-head);font-size:20px;display:block;margin-top:2px}
+/* ---------- KPI ---------- */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:34px}
+@media(max-width:860px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.kpi{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px 16px 14px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.kpi::after{content:"";position:absolute;inset:auto 0 0 0;height:3px;background:var(--terracotta);opacity:.85}
+.kpi:nth-child(2)::after{background:var(--sage)}
+.kpi:nth-child(3)::after{background:var(--gold)}
+.kpi:nth-child(4)::after{background:var(--navy)}
+.kpi b{display:block;font-family:var(--font-head);font-size:30px;line-height:1.1}
+.kpi span{font-size:12.5px;color:var(--dim)}
+/* ---------- story ---------- */
+.story{background:linear-gradient(180deg,var(--surface-2),var(--bg));border-top:1px solid var(--border-soft);border-bottom:1px solid var(--border-soft);margin-top:56px}
+.storyhead{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-end;justify-content:space-between;margin-bottom:8px}
+.dots{display:flex;gap:7px;align-items:center;padding-bottom:6px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--surface-3);border:1px solid var(--border);transition:background .3s,transform .3s}
+.dot.on{background:var(--terracotta);transform:scale(1.25)}
+.scene{
+  display:grid;grid-template-columns:300px 1fr;gap:26px;align-items:center;
+  background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:22px;
+  margin:18px 0;box-shadow:var(--shadow);
+  opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);
+}
+.scene.in{opacity:1;transform:none}
+@media(max-width:800px){.scene{grid-template-columns:1fr;gap:16px}}
+.scene__no{font-family:var(--font-mono);font-size:11px;letter-spacing:.16em;color:var(--terracotta);text-transform:uppercase}
+.scene__title{font-family:var(--font-head);font-size:21px;margin:4px 0 8px}
+.scene__text{color:var(--ink-2);font-size:15px;margin:0 0 12px}
+.lesson{display:flex;gap:10px;background:var(--gold-dim);border:1px solid color-mix(in srgb,var(--gold) 30%,transparent);border-radius:11px;padding:10px 12px;font-size:13.5px;color:var(--ink-2)}
+.lesson b{color:var(--gold);font-weight:700}
+.art{background:var(--surface-2);border-radius:14px;padding:12px;border:1px solid var(--border-soft)}
+.art svg{width:100%;height:auto;display:block}
+/* story art animations — run once when revealed */
+.bar{transform-origin:bottom;transform:scaleY(0)}
+.scene.in .bar{animation:grow .9s cubic-bezier(.2,.8,.2,1) forwards}
+.scene.in .bar:nth-child(2){animation-delay:.12s}
+.scene.in .bar:nth-child(3){animation-delay:.24s}
+.scene.in .bar:nth-child(4){animation-delay:.36s}
+@keyframes grow{to{transform:scaleY(1)}}
+.dash{stroke-dasharray:1;stroke-dashoffset:1}
+.scene.in .dash{animation:draw 1.6s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.float{transform:translateY(6px);opacity:0}
+.scene.in .float{animation:rise .8s ease forwards .25s}
+.scene.in .float.d1{animation-delay:.45s}
+.scene.in .float.d2{animation-delay:.65s}
+@keyframes rise{to{transform:none;opacity:1}}
+.pop{transform:scale(.4);opacity:0;transform-origin:center}
+.scene.in .pop{animation:pop .7s cubic-bezier(.2,1.3,.4,1) forwards .5s}
+@keyframes pop{to{transform:scale(1);opacity:1}}
+.drain{transform-origin:left;transform:scaleX(1)}
+.scene.in .drain{animation:drain 2.2s ease forwards .3s}
+@keyframes drain{to{transform:scaleX(.18)}}
+@media(prefers-reduced-motion:reduce){
+  .scene{opacity:1;transform:none;transition:none}
+  .bar,.dash,.float,.pop,.drain{animation:none!important;transform:none!important;opacity:1!important;stroke-dashoffset:0!important}
+}
+/* ---------- notes ---------- */
+.note-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+.num{font-family:var(--font-mono);font-size:12px;color:var(--surface);background:var(--terracotta);border-radius:7px;padding:3px 8px;letter-spacing:.06em}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:14px;margin:20px 0 8px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px 17px;box-shadow:var(--shadow)}
+.card h4{font-size:16.5px;margin-bottom:6px}
+.card p{font-size:14px;color:var(--ink-2);margin:0}
+.card .tag{display:inline-block;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--sage);margin-bottom:6px}
+.def{background:var(--navy-dim);border-left:4px solid var(--navy);border-radius:0 12px 12px 0;padding:14px 18px;margin:18px 0;font-size:15px;color:var(--ink-2)}
+.def b{color:var(--ink)}
+.warn{background:var(--red-dim);border-left:4px solid var(--red);border-radius:0 12px 12px 0;padding:14px 18px;margin:18px 0;font-size:15px;color:var(--ink-2)}
+.tip{background:var(--sage-dim);border-left:4px solid var(--sage);border-radius:0 12px 12px 0;padding:14px 18px;margin:18px 0;font-size:15px;color:var(--ink-2)}
+/* tables */
+.tablewrap{overflow-x:auto;border:1px solid var(--border);border-radius:14px;margin:20px 0;background:var(--surface);box-shadow:var(--shadow)}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:620px}
+th{background:var(--surface-2);text-align:left;font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2);padding:11px 14px;border-bottom:1px solid var(--border);position:sticky;top:0}
+td{padding:11px 14px;border-bottom:1px solid var(--border-soft);vertical-align:top;color:var(--ink-2)}
+tr:nth-child(even) td{background:color-mix(in srgb,var(--surface-2) 55%,transparent)}
+tr:hover td{background:var(--terracotta-dim)}
+td b{color:var(--ink)}
+/* accordion */
+details{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:0;margin:10px 0;box-shadow:var(--shadow);overflow:hidden}
+summary{cursor:pointer;padding:13px 16px;font-weight:600;font-size:15px;list-style:none;display:flex;justify-content:space-between;gap:10px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:var(--font-mono);color:var(--terracotta);font-size:18px}
+details[open] summary::after{content:"–"}
+details .inner{padding:0 16px 15px;font-size:14.5px;color:var(--ink-2)}
+details[open] summary{background:var(--surface-2)}
+/* quiz */
+.quiz{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:20px;box-shadow:var(--shadow);margin-top:18px}
+.q{margin-bottom:18px}
+.q p{font-weight:600;margin:0 0 9px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{cursor:pointer;border:1px solid var(--border);background:var(--surface-2);border-radius:9px;padding:7px 13px;font-size:14px;font-family:var(--font-body);color:var(--ink);transition:background .18s,border-color .18s,transform .18s}
+.opt:hover{transform:translateY(-1px);border-color:var(--terracotta)}
+.opt.ok{background:var(--sage-dim);border-color:var(--sage);color:var(--sage);font-weight:600}
+.opt.no{background:var(--red-dim);border-color:var(--red);color:var(--red)}
+.feedback{font-size:13.5px;color:var(--dim);margin-top:7px;min-height:20px}
+/* footer */
+footer{margin-top:64px;border-top:1px solid var(--border);padding:26px 0 46px;color:var(--dim);font-size:13px}
+footer b{color:var(--ink-2)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:800px){.grid2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<nav class="topbar">
+  <div class="topbar__in">
+    <span class="brand">कक्षा 11 · शारीरिक शिक्षा · अध्याय 10</span>
+    <a class="navlink" href="#story">कहानी</a>
+    <a class="navlink" href="#training">प्रशिक्षण</a>
+    <a class="navlink" href="#principles">सिद्धांत</a>
+    <a class="navlink" href="#methods">विधियाँ</a>
+    <a class="navlink" href="#doping">डोपिंग</a>
+    <a class="navlink" href="#substances">प्रतिबंधित सूची</a>
+    <a class="navlink" href="#testing">जाँच</a>
+    <a class="navlink" href="#exam">परीक्षा कोना</a>
+  </div>
+</nav>
+
+<header class="wrap hero">
+  <div class="hero__grid">
+    <div>
+      <div class="eyebrow">अध्याय 10 · नोट्स</div>
+      <h1>खेलों में प्रशिक्षण और डोपिंग</h1>
+      <p class="lead" style="margin-top:16px">एक तरफ़ वैज्ञानिक प्रशिक्षण से शरीर को मजबूत बनाने का रास्ता, दूसरी तरफ़ डोपिंग जैसे शॉर्टकट का खतरा। यह पेज पहले कहानी की तरह समझाता है, फिर पूरे नोट्स देता है — जैसे बोर्ड में पूछा जाता है।</p>
+      <div class="chips">
+        <span class="chip"><b>10</b> अध्याय</span>
+        <span class="chip">प्रशिक्षण के 9 सिद्धांत</span>
+        <span class="chip">डोपिंग की 9 श्रेणियाँ</span>
+        <span class="chip">WADA · NADA · TUE</span>
+      </div>
+    </div>
+    <div class="hero__mark">
+      <div class="markbox"><small>परीक्षा भार</small><b>लगभग 5–6 अंक</b></div>
+      <div class="markbox" style="border-left-color:var(--terracotta)"><small>सबसे ज़्यादा पूछा जाने वाला</small><b>सिद्धांत + डोपिंग के दुष्प्रभाव</b></div>
+    </div>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi"><b>1999</b><span>WADA की स्थापना (मॉन्ट्रियल)</span></div>
+    <div class="kpi"><b>2009</b><span>भारत में NADA की स्थापना</span></div>
+    <div class="kpi"><b>6–10</b><span>सर्किट प्रशिक्षण में स्टेशन</span></div>
+    <div class="kpi"><b>30/15</b><span>सेकंड कार्य / विश्राम</span></div>
+  </div>
+</header>
+
+<!-- ================= STORY ================= -->
+<section class="story" id="story">
+  <div class="wrap">
+    <div class="storyhead">
+      <div>
+        <div class="eyebrow">कहानी से समझो</div>
+        <h2>अर्जुन की कहानी — मेहनत बनाम शॉर्टकट</h2>
+        <p class="lead" style="margin-top:10px">नीचे स्क्रॉल करते जाइए। हर दृश्य में एक सबक छिपा है, जो आगे के नोट्स से जुड़ा है।</p>
+      </div>
+      <div class="dots" id="dots">
+        <span class="dot on"></span><span class="dot"></span><span class="dot"></span>
+        <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+      </div>
+    </div>
+
+    <!-- Scene 1 -->
+    <article class="scene">
+      <div class="art">
+        <svg viewBox="0 0 300 190" role="img" aria-label="दौड़ता हुआ खिलाड़ी">
+          <rect x="0" y="150" width="300" height="2" fill="#b8420f" opacity=".35"/>
+          <g class="float">
+            <circle cx="120" cy="70" r="14" fill="none" stroke="#b8420f" stroke-width="3"/>
+            <path d="M120 84 L118 120" stroke="#1b2a41" stroke-width="4" stroke-linecap="round"/>
+            <path d="M118 92 L98 78" stroke="#1b2a41" stroke-width="4" stroke-linecap="round"/>
+            <path d="M118 92 L142 106" stroke="#1b2a41" stroke-width="4" stroke-linecap="round"/>
+            <path d="M118 120 L100 150" stroke="#1b2a41" stroke-width="4" stroke-linecap="round"/>
+            <path d="M118 120 L140 146" stroke="#1b2a41" stroke-width="4" stroke-linecap="round"/>
+          </g>
+          <g class="float d1">
+            <path class="dash" d="M40 152 q22 -22 44 0 q22 -22 44 0" fill="none" stroke="#4a7412" stroke-width="2.5" stroke-linecap="round" pathLength="1"/>
+            <circle cx="238" cy="150" r="16" fill="none" stroke="#9c7412" stroke-width="3" stroke-dasharray="4 5"/>
+            <path d="M230 150 l6 6 l12 -14" fill="none" stroke="#9c7412" stroke-width="3" stroke-linecap="round"/>
+          </g>
+        </svg>
+      </div>
+      <div>
+        <div class="scene__no">दृश्य 01</div>
+        <div class="scene__title">शुरुआत — “पहले शरीर को समझो”</div>
+        <p class="scene__text">अर्जुन कक्षा 11 का छात्र है। वह रोज़ 400 मीटर दौड़ता है, पर बिना योजना। कोच कहता है — “प्रशिक्षण अंदाज़े से नहीं, योजना से होता है।” उसी दिन से अर्जुन का असली प्रशिक्षण शुरू होता है।</p>
+        <div class="lesson"><span>सबक</span><span><b>खेल प्रशिक्षण</b> एक नियोजित, व्यवस्थित और वैज्ञानिक प्रक्रिया है — केवल पसीना बहाना नहीं।</span></div>
+      </div>
+    </article>
+
+    <!-- Scene 2 -->
+    <article class="scene">
+      <div class="art">
+        <svg viewBox="0 0 300 190" role="img" aria-label="धीरे-धीरे बढ़ता प्रशिक्षण भार">
+          <line x1="34" y1="152" x2="272" y2="152" stroke="#7c7266" stroke-width="1.5"/>
+          <line x1="34" y1="20" x2="34" y2="152" stroke="#7c7266" stroke-width="1.5"/>
+          <rect class="bar" x="58" y="112" width="38" height="40" rx="4" fill="#c9b8a4"/>
+          <rect class="bar" x="112" y="90" width="38" height="62" rx="4" fill="#9c7412" opacity=".75"/>
+          <rect class="bar" x="166" y="64" width="38" height="88" rx="4" fill="#4a7412" opacity=".8"/>
+          <rect class="bar" x="220" y="34" width="38" height="118" rx="4" fill="#b8420f"/>
+          <text x="58" y="170" font-family="monospace" font-size="9" fill="#7c7266">सप्ताह 1</text>
+          <text x="112" y="170" font-family="monospace" font-size="9" fill="#7c7266">सप्ताह 3</text>
+          <text x="166" y="170" font-family="monospace" font-size="9" fill="#7c7266">सप्ताह 6</text>
+          <text x="220" y="170" font-family="monospace" font-size="9" fill="#7c7266">सप्ताह 9</text>
+          <path class="dash" d="M60 118 q40 -26 78 -22 q44 4 78 -44" fill="none" stroke="#1b2a41" stroke-width="2" stroke-dasharray="5 5" pathLength="1"/>
+        </svg>
+      </div>
+      <div>
+        <div class="scene__no">दृश्य 02</div>
+        <div class="scene__title">भार बढ़ता है — पर धीरे-धीरे</div>
+        <p class="scene__text">कोच हर हफ़्ते थोड़ा ज़्यादा काम देता है — कभी दूरी बढ़ाकर, कभी गति। शरीर थोड़ा थकता है, फिर विश्राम में मजबूत हो जाता है। यही <b>अधिभार</b> और <b>क्रमिक वृद्धि</b> है।</p>
+        <div class="lesson"><span>सबक</span><span>भार सामान्य से थोड़ा ऊपर जाए (<b>overload</b>), पर एकदम नहीं — थोड़ा-थोड़ा (<b>progression</b>)।</span></div>
+      </div>
+    </article>
+
+    <!-- Scene 3 -->
+    <article class="scene">
+      <div class="art">
+        <svg viewBox="0 0 300 190" role="img" aria-label="थकी हुई बैटरी">
+          <rect x="46" y="62" width="188" height="66" rx="10" fill="none" stroke="#a3231b" stroke-width="3"/>
+          <rect x="234" y="80" width="12" height="30" rx="4" fill="#a3231b"/>
+          <rect class="drain" x="56" y="72" width="168" height="46" rx="6" fill="#a3231b" opacity=".22"/>
+          <text x="56" y="150" font-family="monospace" font-size="10" fill="#7c7266">ऊर्जा खत्म · नींद खराब</text>
+          <g class="float d2">
+            <circle cx="258" cy="42" r="17" fill="#fbe6e3" stroke="#a3231b" stroke-width="2"/>
+            <path d="M258 33 v11" stroke="#a3231b" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="258" cy="50" r="2" fill="#a3231b"/>
+          </g>
+        </svg>
+      </div>
+      <div>
+        <div class="scene__no">दृश्य 03</div>
+        <div class="scene__title">अति-प्रशिक्षण — शरीर ने हड़ताल कर दी</div>
+        <p class="scene__text">अर्जुन ने सोचा — “ज़्यादा पसीना, ज़्यादा तरक्की।” वह 30 मिनट से सीधे 3 घंटे अभ्यास करने लगा। दस दिन में लगातार थकान, नींद गायब और प्रदर्शन गिर गया।</p>
+        <div class="lesson"><span>सबक</span><span>यह <b>अति-प्रशिक्षण (overtraining)</b> है। विश्राम प्रशिक्षण का हिस्सा है — सुधार रिकवरी में होता है।</span></div>
+      </div>
+    </article>
+
+    <!-- Scene 4 -->
+    <article class="scene">
+      <div class="art">
+        <svg viewBox="0 0 300 190" role="img" aria-label="प्रतिबंधित दवा का प्रलोभन">
+          <rect x="96" y="66" width="54" height="86" rx="8" fill="#efe8de" stroke="#7c7266" stroke-width="2"/>
+          <rect x="110" y="50" width="26" height="18" rx="4" fill="#7c7266"/>
+          <rect x="104" y="98" width="38" height="46" rx="4" fill="#a3231b" opacity=".35"/>
+          <g class="pop">
+            <circle cx="196" cy="104" r="30" fill="none" stroke="#a3231b" stroke-width="5"/>
+            <path d="M176 84 l40 40 M216 84 l-40 40" stroke="#a3231b" stroke-width="5" stroke-linecap="round"/>
+          </g>
+          <text x="88" y="172" font-family="monospace" font-size="10" fill="#7c7266">“सब लेते हैं…”</text>
+        </svg>
+      </div>
+      <div>
+        <div class="scene__no">दृश्य 04</div>
+        <div class="scene__title">प्रलोभन — “ये दवा ले लो, तुरंत ताकत बढ़ेगी”</div>
+        <p class="scene__text">एक वरिष्ठ खिलाड़ी अर्जुन को एक शीशी देता है और कहता है — “कोई नहीं पकड़ेगा।” अर्जुन के मन में दो रास्ते हैं: शॉर्टकट या ईमानदार मेहनत।</p>
+        <div class="lesson"><span>सबक</span><span>यह <b>डोपिंग</b> है — प्रदर्शन बढ़ाने के लिए प्रतिबंधित पदार्थ या विधि का प्रयोग। नियम कहता है: शरीर में जो है, उसके लिए खिलाड़ी खुद ज़िम्मेदार है (<b>strict liability</b>)।</span></div>
+      </div>
+    </article>
+
+    <!-- Scene 5 -->
+    <article class="scene">
+      <div class="art">
+        <svg viewBox="0 0 300 190" role="img" aria-label="स्वास्थ्य और प्रतिबंध की चेतावनी">
+          <path d="M150 156 C 96 118 70 96 70 72 a30 30 0 0 1 60 -10 a30 30 0 0 1 60 10 c0 24 -26 46 -40 58z" fill="none" stroke="#a3231b" stroke-width="3" opacity=".5"/>
+          <path class="dash" d="M110 78 l16 22 l-10 6 l20 26" fill="none" stroke="#a3231b" stroke-width="3" stroke-linecap="round" pathLength="1"/>
+          <g class="float d1">
+            <rect x="196" y="44" width="74" height="26" rx="6" fill="#fbe6e3" stroke="#a3231b" stroke-width="1.5"/>
+            <text x="204" y="62" font-family="monospace" font-size="10" fill="#a3231b">प्रतिबंध 4 वर्ष</text>
+          </g>
+          <g class="float d2">
+            <rect x="30" y="120" width="86" height="26" rx="6" fill="#fbf2d8" stroke="#9c7412" stroke-width="1.5"/>
+            <text x="38" y="138" font-family="monospace" font-size="10" fill="#9c7412">पदक रद्द</text>
+          </g>
+        </svg>
+      </div>
+      <div>
+        <div class="scene__no">दृश्य 05</div>
+        <div class="scene__title">अंजाम — शरीर, पदक और साख</div>
+        <p class="scene__text">अर्जुन के साथी ने वह दवा ली। कुछ महीनों में यकृत की जाँच खराब, चेहरे पर मुँहासे, चिड़चिड़ापन और अचानक वज़न। जाँच में पकड़ा गया — पदक रद्द, चार साल का प्रतिबंध और सबके सामने शर्मिंदगी।</p>
+        <div class="lesson"><span>सबक</span><span>एनाबॉलिक स्टेरॉयड से यकृत क्षति, उच्च रक्तचाप, आक्रामकता और शुक्राणु में कमी होती है। जाँच <b>प्रतियोगिता के बाहर भी</b> हो सकती है।</span></div>
+      </div>
+    </article>
+
+    <!-- Scene 6 -->
+    <article class="scene">
+      <div class="art">
+        <svg viewBox="0 0 300 190" role="img" aria-label="स्वच्छ जीत का पदक">
+          <g class="pop">
+            <circle cx="150" cy="88" r="40" fill="#fbf2d8" stroke="#9c7412" stroke-width="4"/>
+            <path d="M150 62 l8 17 l19 3 l-14 13 l3 19 l-16 -9 l-16 9 l3 -19 l-14 -13 l19 -3z" fill="#9c7412" opacity=".8"/>
+          </g>
+          <path d="M122 46 l28 -30 M178 46 l-28 -30" stroke="#b8420f" stroke-width="4" stroke-linecap="round"/>
+          <g class="float d2">
+            <rect x="40" y="140" width="220" height="30" rx="8" fill="#eef3e0" stroke="#4a7412" stroke-width="1.5"/>
+            <text x="56" y="160" font-family="monospace" font-size="11" fill="#4a7412">जीत वही, जो ईमानदारी से आए</text>
+          </g>
+        </svg>
+      </div>
+      <div>
+        <div class="scene__no">दृश्य 06</div>
+        <div class="scene__title">असली जीत — वैज्ञानिक प्रशिक्षण से</div>
+        <p class="scene__text">अर्जुन ने शीशी लौटा दी। उसने योजना बनाई — सर्किट, अंतराल दौड़, सही आहार और 8 घंटे नींद। छह महीने बाद ज़िला स्तर पर पदक। इस बार पदक के साथ आत्मसम्मान भी था।</p>
+        <div class="lesson"><span>सबक</span><span>प्रशिक्षण + पोषण + नींद + रिकवरी = वैध और टिकाऊ प्रदर्शन। डोपिंग नहीं।</span></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ================= TRAINING ================= -->
+<section id="training" class="wrap">
+  <div class="eyebrow">10.1 · नोट्स</div>
+  <div class="note-head"><span class="num">10.1</span><h2>खेल प्रशिक्षण — अर्थ और उद्देश्य</h2></div>
+  <p class="lead">प्रशिक्षण वह पुल है जो “क्षमता” को “प्रदर्शन” में बदलता है।</p>
+
+  <div class="def"><b>परिभाषा —</b> खेल प्रशिक्षण एक <b>नियोजित, व्यवस्थित और वैज्ञानिक प्रक्रिया</b> है, जिसके द्वारा खिलाड़ी को किसी खेल में उच्चतम संभव प्रदर्शन के लिए तैयार किया जाता है।</div>
+
+  <div class="cards">
+    <div class="card"><span class="tag">उद्देश्य 01</span><h4>शारीरिक फिटनेस</h4><p>शक्ति, सहनशक्ति, गति, लचीलापन और शरीर संरचना में सुधार।</p></div>
+    <div class="card"><span class="tag">उद्देश्य 02</span><h4>कौशल व तकनीक</h4><p>खेल-विशिष्ट कौशल को सही तकनीक और अभ्यास से पक्का करना।</p></div>
+    <div class="card"><span class="tag">उद्देश्य 03</span><h4>रणनीति व मानसिक शक्ति</h4><p>दबाव में निर्णय, आत्मविश्वास और ध्यान बनाए रखना।</p></div>
+    <div class="card"><span class="tag">उद्देश्य 04</span><h4>चोट से बचाव</h4><p>सही वार्म अप, तकनीक और क्रमिक भार से चोट का जोखिम घटाना।</p></div>
+    <div class="card"><span class="tag">उद्देश्य 05</span><h4>अनुशासन व निष्पक्षता</h4><p>नियमितता, समयनिष्ठा और खेल भावना का विकास।</p></div>
+    <div class="card"><span class="tag">उद्देश्य 06</span><h4>सही समय पर शिखर</h4><p>मुख्य प्रतियोगिता के समय सर्वोत्तम फ़ॉर्म (peaking) तक पहुँचना।</p></div>
+  </div>
+
+  <h3 style="margin-top:34px">प्रशिक्षण भार के घटक</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>घटक</th><th>अर्थ</th><th>उदाहरण</th></tr></thead>
+      <tbody>
+        <tr><td><b>परिमाण (Volume)</b></td><td>काम की मात्रा</td><td>अवधि, दूरी, पुनरावृत्ति, सेट</td></tr>
+        <tr><td><b>तीव्रता (Intensity)</b></td><td>काम की गुणवत्ता/कठिनाई</td><td>गति, उठाया गया भार, हृदय गति</td></tr>
+        <tr><td><b>आवृत्ति (Frequency)</b></td><td>प्रति सप्ताह सत्र</td><td>सप्ताह में 4 दिन</td></tr>
+        <tr><td><b>घनत्व (Density)</b></td><td>कार्य के बीच विश्राम</td><td>सेट के बीच 60 सेकंड</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="tip"><b>याद रखें —</b> नए खिलाड़ी में पहले <b>परिमाण</b> बढ़ाइए, तीव्रता बाद में। उल्टा करने से चोट लगती है।</div>
+</section>
+
+<!-- ================= PRINCIPLES ================= -->
+<section id="principles" class="wrap">
+  <div class="eyebrow">10.2 · नोट्स</div>
+  <div class="note-head"><span class="num">10.2</span><h2>प्रशिक्षण के सिद्धांत</h2></div>
+  <p class="lead">बोर्ड में यह हिस्सा सबसे ज़्यादा पूछा जाता है — 3 अंक में “कोई तीन सिद्धांत समझाइए” और 5 अंक में “विस्तार से”।</p>
+
+  <div class="cards">
+    <div class="card"><span class="tag">01</span><h4>अधिभार (Overload)</h4><p>शरीर को उसकी आदत से थोड़ा अधिक उद्दीपन देना, तभी वह अनुकूलित होकर सुधरता है। भार बढ़ाने के 4 रास्ते — तीव्रता, परिमाण, आवृत्ति, घनत्व।</p></div>
+    <div class="card"><span class="tag">02</span><h4>क्रमिक वृद्धि (Progression)</h4><p>भार अनुकूलन के साथ धीरे-धीरे बढ़े। अचानक बड़ी वृद्धि चोट और अति-प्रशिक्षण देती है।</p></div>
+    <div class="card"><span class="tag">03</span><h4>विशिष्टता (Specificity)</h4><p>प्रशिक्षण उसी मांसपेशी, ऊर्जा तंत्र और कौशल पर हो, जो खेल में लगते हैं। तैराक को साइकिल से तैराकी नहीं सुधरेगी।</p></div>
+    <div class="card"><span class="tag">04</span><h4>वैयक्तिकता (Individuality)</h4><p>आयु, लिंग, फिटनेस, अनुभव और आनुवंशिकता अलग-अलग होती है — इसलिए कार्यक्रम व्यक्ति के अनुसार।</p></div>
+    <div class="card"><span class="tag">05</span><h4>प्रतिवर्तनशीलता (Reversibility)</h4><p>“प्रयोग करो या खो दो।” प्रशिक्षण रुकते ही फिटनेस घटने लगती है; कुछ सप्ताह में साफ़ गिरावट दिखती है।</p></div>
+    <div class="card"><span class="tag">06</span><h4>रिकवरी (Recovery)</h4><p>अनुकूलन काम के दौरान नहीं, विश्राम में होता है। नींद, विश्राम दिवस और पोषण योजना में शामिल हों।</p></div>
+    <div class="card"><span class="tag">07</span><h4>विविधता (Variety)</h4><p>व्यायाम बदलते रहने से ऊब और अति-प्रयोग की चोट घटती है, रुचि बनी रहती है।</p></div>
+    <div class="card"><span class="tag">08</span><h4>वार्म अप व कूल डाउन</h4><p>वार्म अप तापमान, रक्त प्रवाह व जोड़ गतिशीलता बढ़ाता है; कूल डाउन अपशिष्ट निकालकर शरीर को विश्राम में लाता है।</p></div>
+    <div class="card"><span class="tag">09</span><h4>सक्रिय सहभागिता</h4><p>खिलाड़ी योजना समझे और स्वीकार करे — तभी वह उसका पालन करता है।</p></div>
+  </div>
+
+  <div class="tip"><b>याद करने की ट्रिक —</b> “<b>O P S I R R V</b>” → Overload, Progression, Specificity, Individuality, Reversibility, Recovery, Variety.</div>
+</section>
+
+<!-- ================= METHODS ================= -->
+<section id="methods" class="wrap">
+  <div class="eyebrow">10.3 · नोट्स</div>
+  <div class="note-head"><span class="num">10.3</span><h2>प्रशिक्षण की विधियाँ</h2></div>
+
+  <h3>शक्ति प्रशिक्षण</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>विधि</th><th>विशेषता</th><th>उदाहरण / उपयोग</th></tr></thead>
+      <tbody>
+        <tr><td><b>आइसोमेट्रिक</b></td><td>जोड़ नहीं चलता, मांसपेशी की लम्बाई नहीं बदलती — स्थिर शक्ति</td><td>दीवार को धक्का, प्लैंक, पहलवानी में जोड़ स्थिर रखना</td></tr>
+        <tr><td><b>आइसोटोनिक</b></td><td>जोड़ चलता है, मांसपेशी छोटी (concentric) या लम्बी (eccentric) होती है — गतिशील शक्ति</td><td>डम्बल बाइसेप्स कर्ल, स्क्वाट, पुश अप</td></tr>
+        <tr><td><b>आइसोकाइनेटिक</b></td><td>मशीन गति स्थिर रखती है, प्रतिरोध प्रयास के अनुसार बदलता है</td><td>आइसोकाइनेटिक डायनामोमीटर — पुनर्वास में</td></tr>
+        <tr><td><b>प्लायोमेट्रिक</b></td><td>कूद व बाउंडिंग से विस्फोटक शक्ति</td><td>बॉक्स जंप, बाउंडिंग — कूद व फेंक के खेल</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 style="margin-top:30px">सहनशक्ति प्रशिक्षण</h3>
+  <div class="cards">
+    <div class="card"><span class="tag">विधि 01</span><h4>लगातार (Continuous)</h4><p>30–60 मिनट एक ही गति से दौड़/साइक्लिंग/तैराकी। मुख्यतः <b>एरोबिक सहनशक्ति</b> बनती है।</p></div>
+    <div class="card"><span class="tag">विधि 02</span><h4>अंतराल (Interval)</h4><p>कार्य के खंड + नियोजित विश्राम। एरोबिक और एनारोबिक दोनों सुधरते हैं। उदा. 6 × 400 मी., बीच में 90 सेकंड विश्राम।</p></div>
+    <div class="card"><span class="tag">विधि 03</span><h4>फार्टलेक (Fartlek)</h4><p>स्वीडिश शब्द जिसका अर्थ “गति का खेल” — प्राकृतिक भूमि पर तेज़-धीमी दौड़ बदलते रहना।</p></div>
+    <div class="card"><span class="tag">विधि 04</span><h4>क्रॉस ट्रेनिंग</h4><p>भिन्न गतिविधियाँ मिलाना — ऊब और अति-प्रयोग की चोट घटती है।</p></div>
+  </div>
+
+  <h3 style="margin-top:30px">सर्किट प्रशिक्षण</h3>
+  <p><b>अर्थ —</b> 6 से 10 स्टेशनों पर अलग-अलग व्यायाम क्रम से, कम विश्राम के साथ। एक पूरा चक्र = एक सर्किट; 2 से 4 सर्किट आम हैं।</p>
+  <div class="grid2">
+    <div class="card"><h4>लाभ</h4><p>शक्ति, सहनशक्ति, लचीलापन और गति साथ विकसित होते हैं · समय-कुशल · कम उपकरण · छोटी जगह में पूरी कक्षा · प्रगति मापना आसान · रुचि बनी रहती है।</p></div>
+    <div class="card"><h4>सावधानियाँ</h4><p>सही तकनीक · पूरा वार्म अप · समूह की क्षमता के अनुसार भार · स्टेशनों का क्रम बदलते रहें · थकान में गति कार्य न करें।</p></div>
+  </div>
+
+  <h3 style="margin-top:30px">गति और लचीलापन</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>क्षमता</th><th>विधि</th><th>मुख्य बात</th></tr></thead>
+      <tbody>
+        <tr><td><b>गति</b></td><td>20–60 मी. के अधिकतम स्प्रिंट, त्वरण दौड़, ABC ड्रिल, गति सहनशक्ति</td><td>पूर्ण रिकवरी के साथ छोटे, उच्च गुणवत्ता वाले प्रयास</td></tr>
+        <tr><td><b>लचीलापन</b></td><td>स्टैटिक स्ट्रेचिंग, डायनामिक स्ट्रेचिंग, PNF</td><td>झटका नहीं; धीरे खिंचाव और 15–30 सेकंड रुकना</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 style="margin-top:30px">अति-प्रशिक्षण (Overtraining)</h3>
+  <div class="warn"><b>परिभाषा —</b> शरीर की रिकवरी क्षमता से अधिक प्रशिक्षण के कारण होने वाली दीर्घकालिक थकान और प्रदर्शन में गिरावट।</div>
+  <div class="grid2">
+    <div class="card"><h4>कारण</h4><p>भार में अचानक वृद्धि · बहुत कम विश्राम · खराब आहार व नींद · बहुत अधिक प्रतियोगिताएँ · मानसिक तनाव।</p></div>
+    <div class="card"><h4>लक्षण व रोकथाम</h4><p>लगातार थकान, बढ़ी विश्राम हृदय गति, मांसपेशी दर्द, चिड़चिड़ापन, भूख व नींद की गड़बड़ी। रोकथाम — क्रमिक भार, विश्राम दिवस, नींद, प्रशिक्षण डायरी।</p></div>
+  </div>
+</section>
+
+<!-- ================= DOPING ================= -->
+<section id="doping" class="wrap">
+  <div class="eyebrow">10.4 · नोट्स</div>
+  <div class="note-head"><span class="num">10.4</span><h2>डोपिंग — अर्थ और क्यों प्रतिबंधित</h2></div>
+
+  <div class="def"><b>परिभाषा (WADA) —</b> डोपिंग डोपिंग-रोधी नियम के एक या अधिक उल्लंघनों का होना है, जिसमें प्रतिबंधित पदार्थ या प्रतिबंधित विधि का प्रयोग, उसकी उपस्थिति, रखना, बेचना, देना या नमूनों से छेड़छाड़ शामिल है।</div>
+
+  <div class="cards">
+    <div class="card"><span class="tag">क्यों हानिकारक</span><h4>स्वास्थ्य</h4><p>यकृत, हृदय, गुर्दे और हार्मोन पर सीधा हमला; कुछ मामलों में मृत्यु तक।</p></div>
+    <div class="card"><span class="tag">क्यों हानिकारक</span><h4>निष्पक्षता</h4><p>ईमानदार खिलाड़ी के साथ धोखा; अवसर की समानता टूटती है।</p></div>
+    <div class="card"><span class="tag">क्यों हानिकारक</span><h4>साख</h4><p>पदक रद्द, प्रतिबंध, देश व खेल की छवि को नुकसान।</p></div>
+    <div class="card"><span class="tag">क्यों हानिकारक</span><h4>आदर्श</h4><p>बच्चे अपने नायकों की नकल करते हैं — गलत उदाहरण फैलता है।</p></div>
+  </div>
+</section>
+
+<!-- ================= SUBSTANCES ================= -->
+<section id="substances" class="wrap">
+  <div class="eyebrow">10.5 · नोट्स</div>
+  <div class="note-head"><span class="num">10.5</span><h2>प्रतिबंधित पदार्थ और विधियाँ</h2></div>
+  <p>WADA हर साल <b>प्रतिबंधित सूची (Prohibited List)</b> प्रकाशित करती है, जो प्रतियोगिता के दौरान और बाहर — दोनों लागू होती है।</p>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>श्रेणी</th><th>उदाहरण</th><th>खिलाड़ी क्यों लेते हैं</th><th>मुख्य दुष्प्रभाव</th></tr></thead>
+      <tbody>
+        <tr><td><b>एनाबॉलिक एजेंट (स्टेरॉयड)</b></td><td>टेस्टोस्टेरोन, नैंड्रोलोन, स्टैनोज़ोलोल</td><td>मांसपेशी द्रव्यमान व शक्ति</td><td>यकृत क्षति, उच्च रक्तचाप, मुँहासे, गंजापन, आक्रामकता; पुरुषों में शुक्राणु कमी व स्तन वृद्धि; महिलाओं में भारी आवाज़ व मासिक गड़बड़ी</td></tr>
+        <tr><td><b>पेप्टाइड हार्मोन</b></td><td>EPO, ग्रोथ हार्मोन, इंसुलिन जैसे वृद्धि कारक</td><td>लाल कोशिका व वृद्धि बढ़ाना</td><td>गाढ़ा रक्त, थक्का, स्ट्रोक, हृदय विफलता, एक्रोमेगाली</td></tr>
+        <tr><td><b>उत्तेजक (Stimulants)</b></td><td>एम्फेटामिन, कोकीन, उच्च मात्रा में कैफ़ीन</td><td>सतर्कता बढ़ाना, थकान छिपाना</td><td>अनियमित धड़कन, उच्च रक्तचाप, चिंता, अनिद्रा, दिल का दौरा</td></tr>
+        <tr><td><b>नारकोटिक दर्दनाशक</b></td><td>मॉर्फिन, कोडीन</td><td>दर्द छिपाना</td><td>व्यसन, नींद, कम एकाग्रता, चोट का बिगड़ना</td></tr>
+        <tr><td><b>डाइयूरेटिक</b></td><td>फ़्यूरोसेमाइड</td><td>शीघ्र भार घटाना, अन्य दवा छिपाना</td><td>निर्जलीकरण, ऐंठन, गुर्दे की हानि, इलेक्ट्रोलाइट असंतुलन</td></tr>
+        <tr><td><b>बीटा-2 एगोनिस्ट</b></td><td>साल्बुटामोल (सीमा से अधिक)</td><td>दमा में उपयोग, दुरुपयोग में मांसपेशी वृद्धि</td><td>धड़कन तेज़, कंपन, घबराहट</td></tr>
+        <tr><td><b>बीटा ब्लॉकर</b></td><td>प्रोप्रानोलोल</td><td>हृदय गति व हाथ का कंपन घटाना</td><td>कम रक्तचाप, थकान, चक्कर — निशानेबाजी व तीरंदाजी में प्रतिबंधित</td></tr>
+        <tr><td><b>कैनाबिनॉइड</b></td><td>भांग से बने पदार्थ</td><td>घबराहट कम करना (दावा)</td><td>ध्यान व समन्वय में गिरावट, प्रतिक्रिया समय बिगड़ना</td></tr>
+        <tr><td><b>ग्लूकोकॉर्टिकॉइड</b></td><td>कुछ स्टेरॉयड इंजेक्शन</td><td>सूजन व दर्द घटाना</td><td>प्रतिरक्षा कमजोर, हड्डी कमजोर, चोट छिपना</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 style="margin-top:26px">प्रतिबंधित विधियाँ (Methods)</h3>
+  <details>
+    <summary>1. ब्लड डोपिंग</summary>
+    <div class="inner">रक्ताधान या EPO से लाल रक्त कोशिकाएँ कृत्रिम रूप से बढ़ाना, ताकि मांसपेशियों को अधिक ऑक्सीजन मिले। जोखिम — रक्त गाढ़ा होना, थक्का, स्ट्रोक, हृदय विफलता और संक्रमण।</div>
+  </details>
+  <details>
+    <summary>2. जीन डोपिंग</summary>
+    <div class="inner">जीन चिकित्सा या आनुवंशिक इंजीनियरिंग से शरीर की प्राकृतिक क्षमता बदलना — जैसे अधिक मांसपेशी या अधिक ऑक्सीजन वहन क्षमता। इसे पकड़ना कठिन है, इसलिए जैविक पासपोर्ट व जाँच पर निर्भरता।</div>
+  </details>
+  <details>
+    <summary>3. नमूनों से छेड़छाड़</summary>
+    <div class="inner">मूत्र या रक्त के नमूने बदलना, पतला करना, नकली नमूना देना या जाँच में बाधा डालना — यह भी उतना ही गंभीर उल्लंघन है।</div>
+  </details>
+</section>
+
+<!-- ================= ORGANISATIONS + TESTING ================= -->
+<section id="testing" class="wrap">
+  <div class="eyebrow">10.6 · नोट्स</div>
+  <div class="note-head"><span class="num">10.6</span><h2>संस्थाएँ, जाँच प्रक्रिया और दंड</h2></div>
+
+  <div class="cards">
+    <div class="card"><span class="tag">अंतर्राष्ट्रीय</span><h4>WADA</h4><p>विश्व डोपिंग रोधी एजेंसी — स्थापना 1999, मुख्यालय मॉन्ट्रियल (कनाडा)। विश्व डोपिंग-रोधी संहिता व प्रतिबंधित सूची बनाती है, मानक तय करती है।</p></div>
+    <div class="card"><span class="tag">राष्ट्रीय</span><h4>NADA India</h4><p>राष्ट्रीय डोपिंग रोधी एजेंसी — स्थापना 2009। देश में जाँच, TUE व परिणाम प्रबन्धन और जागरूकता कार्यक्रम।</p></div>
+    <div class="card"><span class="tag">प्रयोगशाला</span><h4>NDTL</h4><p>राष्ट्रीय डोप परीक्षण प्रयोगशाला, नई दिल्ली — नमूनों की जाँच।</p></div>
+    <div class="card"><span class="tag">अपील</span><h4>CAS</h4><p>खेल न्यायालय (Court of Arbitration for Sport) — डोपिंग निर्णयों के विरुद्ध अपील सुनता है।</p></div>
+  </div>
+
+  <h3 style="margin-top:30px">जाँच के प्रकार</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>प्रकार</th><th>कब</th><th>मुख्य बात</th></tr></thead>
+      <tbody>
+        <tr><td><b>प्रतियोगिता के दौरान</b></td><td>मैच/इवेंट के आसपास</td><td>परिणाम के बाद या पहले, चयनित खिलाड़ियों की जाँच</td></tr>
+        <tr><td><b>प्रतियोगिता से बाहर</b></td><td>कभी भी — घर, होटल, प्रशिक्षण शिविर</td><td>बिना पूर्व सूचना; इसलिए खिलाड़ी को अपना ठिकाना बताना होता है (whereabouts)</td></tr>
+        <tr><td><b>यादृच्छिक / लक्षित</b></td><td>जाँच योजना के अनुसार</td><td>रैंडम चयन या संदेह/प्रोफाइल के आधार पर</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 style="margin-top:26px">जाँच की प्रक्रिया — 6 चरण</h3>
+  <div class="cards">
+    <div class="card"><span class="tag">चरण 1</span><h4>सूचना</h4><p>डोपिंग नियंत्रण अधिकारी खिलाड़ी को सूचित कर उसे निगरानी में रखता है।</p></div>
+    <div class="card"><span class="tag">चरण 2</span><h4>नमूना संग्रह</h4><p>मूत्र और आवश्यकता पर रक्त नमूना, पर्यवेक्षण में; सीलबंद किट खिलाड़ी चुनता है।</p></div>
+    <div class="card"><span class="tag">चरण 3</span><h4>घोषणा</h4><p>ली गई हर दवा व पूरक फ़ॉर्म पर लिखी जाती है।</p></div>
+    <div class="card"><span class="tag">चरण 4</span><h4>A व B बोतल</h4><p>नमूना दो हिस्सों में बाँटकर कोड व सील किया जाता है।</p></div>
+    <div class="card"><span class="tag">चरण 5</span><h4>प्रयोगशाला</h4><p>वाडा मान्य प्रयोगशाला A नमूना जाँचती है; सकारात्मक होने पर B से पुष्टि।</p></div>
+    <div class="card"><span class="tag">चरण 6</span><h4>सुनवाई</h4><p>खिलाड़ी को सूचना, सुनवाई और अपील का अधिकार मिलता है।</p></div>
+  </div>
+
+  <h3 style="margin-top:30px">तीन ज़रूरी शब्द</h3>
+  <div class="def"><b>1. कठोर उत्तरदायित्व (Strict Liability) —</b> शरीर में जो पदार्थ मिला, उसके लिए खिलाड़ी उत्तरदायी है — चाहे वह जानबूझकर लिया हो या नहीं। मंशा नहीं, तथ्य मायने रखता है।</div>
+  <div class="def"><b>2. TUE (चिकित्सकीय उपयोग छूट) —</b> यदि वास्तविक बीमारी के लिए प्रतिबंधित दवा ज़रूरी है, तो पहले आवेदन कर स्वीकृति ली जाती है। बिना स्वीकृति वही दवा डोपिंग उल्लंघन बन जाती है।</div>
+  <div class="def"><b>3. जैविक पासपोर्ट (Biological Passport) —</b> समय के साथ खिलाड़ी के रक्त व हार्मोन का व्यक्तिगत रिकॉर्ड; असामान्य बदलाव बिना सकारात्मक परिणाम भी पकड़े जा सकते हैं।</div>
+
+  <div class="warn"><b>दंड —</b> परिणाम व पदक रद्द · अयोग्यता (सामान्यतः 2 वर्ष, गंभीर मामलों में 4 वर्ष तक) · बार-बार उल्लंघन पर आजीवन प्रतिबंध · जुर्माना व प्रतिष्ठा की हानि।</div>
+</section>
+
+<!-- ================= PREVENTION ================= -->
+<section class="wrap">
+  <div class="eyebrow">10.7 · नोट्स</div>
+  <div class="note-head"><span class="num">10.7</span><h2>डोपिंग की रोकथाम</h2></div>
+  <div class="cards">
+    <div class="card"><span class="tag">01</span><h4>शिक्षा</h4><p>खिलाड़ी, कोच व अभिभावक प्रतिबंधित सूची और उसके खतरों को जानें।</p></div>
+    <div class="card"><span class="tag">02</span><h4>मूल्य शिक्षा</h4><p>निष्पक्षता, ईमानदारी व प्रतिद्वंद्वी का सम्मान — स्कूल स्तर से।</p></div>
+    <div class="card"><span class="tag">03</span><h4>परामर्श</h4><p>दबाव, चोट व असफलता को शॉर्टकट बिना सँभालने में सहायता।</p></div>
+    <div class="card"><span class="tag">04</span><h4>पूरकों पर नियंत्रण</h4><p>केवल प्रमाणित पूरक; हर दवा चिकित्सक से जाँचें — पूरक में छिपा प्रतिबंधित पदार्थ हो सकता है।</p></div>
+    <div class="card"><span class="tag">05</span><h4>कड़ी जाँच व दंड</h4><p>बिना सूचना जाँच और स्पष्ट दंड — निवारक का काम करते हैं।</p></div>
+    <div class="card"><span class="tag">06</span><h4>आदर्श</h4><p>स्वच्छ खिलाड़ियों को बढ़ावा; जीत से अधिक परिश्रम को सम्मान।</p></div>
+  </div>
+  <div class="tip"><b>वैध बनाम अवैध —</b> संतुलित आहार, जल, नींद, वैज्ञानिक प्रशिक्षण और मान्य पूरक <b>वैध</b> हैं। स्टेरॉयड, ब्लड डोपिंग, उत्तेजक और जीन डोपिंग <b>अवैध</b> हैं।</div>
+</section>
+
+<!-- ================= EXAM ================= -->
+<section id="exam" class="wrap">
+  <div class="eyebrow">परीक्षा कोना</div>
+  <div class="note-head"><span class="num">10.8</span><h2>बोर्ड में क्या पूछा जाता है</h2></div>
+
+  <div class="grid2">
+    <div class="card">
+      <h4>1 अंक के प्रश्न</h4>
+      <p>· खेल प्रशिक्षण की परिभाषा<br>· अधिभार का सिद्धांत<br>· डोपिंग क्या है?<br>· WADA / NADA का पूरा नाम<br>· TUE क्या है?<br>· फार्टलेक का अर्थ<br>· सर्किट में स्टेशनों की संख्या</p>
+    </div>
+    <div class="card">
+      <h4>3 अंक के प्रश्न</h4>
+      <p>· प्रशिक्षण के कोई तीन सिद्धांत<br>· आइसोमेट्रिक व आइसोटोनिक में अंतर<br>· एनाबॉलिक स्टेरॉयड के दुष्प्रभाव<br>· प्रतिबंधित पदार्थों की तीन श्रेणियाँ<br>· अति-प्रशिक्षण के लक्षण</p>
+    </div>
+    <div class="card">
+      <h4>5 अंक के प्रश्न</h4>
+      <p>· प्रशिक्षण के सिद्धांत विस्तार से<br>· शक्ति प्रशिक्षण की विधियाँ<br>· डोपिंग के प्रकार, दुष्प्रभाव व रोकथाम<br>· WADA व NADA की भूमिका + जाँच प्रक्रिया<br>· सहनशक्ति प्रशिक्षण की विधियाँ</p>
+    </div>
+    <div class="card">
+      <h4>लिखने का तरीका</h4>
+      <p>उत्तर पॉइंट में लिखें · हर सिद्धांत के साथ एक उदाहरण दें · तकनीकी शब्द अंग्रेज़ी में भी लिखें, जैसे <b>अधिभार (overload)</b> · तालिका बनाकर अंतर दिखाएँ।</p>
+    </div>
+  </div>
+
+  <h3 style="margin-top:34px">झटपट दोहराव — 8 पंक्तियाँ</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>बिंदु</th><th>याद रखने योग्य तथ्य</th></tr></thead>
+      <tbody>
+        <tr><td>प्रशिक्षण भार</td><td>परिमाण + तीव्रता + आवृत्ति + घनत्व</td></tr>
+        <tr><td>सिद्धांत</td><td>अधिभार, क्रमिक वृद्धि, विशिष्टता, वैयक्तिकता, प्रतिवर्तनशीलता, रिकवरी, विविधता</td></tr>
+        <tr><td>शक्ति विधियाँ</td><td>आइसोमेट्रिक · आइसोटोनिक · आइसोकाइनेटिक (+ प्लायोमेट्रिक)</td></tr>
+        <tr><td>सहनशक्ति विधियाँ</td><td>लगातार · अंतराल · फार्टलेक · क्रॉस ट्रेनिंग</td></tr>
+        <tr><td>WADA</td><td>1999 · मॉन्ट्रियल · संहिता व प्रतिबंधित सूची</td></tr>
+        <tr><td>NADA</td><td>2009 · भारत · जाँच व जागरूकता</td></tr>
+        <tr><td>तीन शब्द</td><td>Strict liability · TUE · Biological passport</td></tr>
+        <tr><td>दंड</td><td>पदक रद्द · 2 से 4 वर्ष प्रतिबंध · आजीवन (बार-बार)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="quiz" id="quiz">
+    <h3 style="margin-bottom:14px">छोटा अभ्यास — 3 प्रश्न</h3>
+    <div class="q" data-answer="b">
+      <p>1. भार को धीरे-धीरे बढ़ाने का सिद्धांत कौन-सा है?</p>
+      <div class="opts">
+        <button class="opt" data-k="a">विशिष्टता</button>
+        <button class="opt" data-k="b">क्रमिक वृद्धि</button>
+        <button class="opt" data-k="c">प्रतिवर्तनशीलता</button>
+      </div>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-answer="c">
+      <p>2. आइसोमेट्रिक प्रशिक्षण की पहचान क्या है?</p>
+      <div class="opts">
+        <button class="opt" data-k="a">मशीन पर स्थिर गति</button>
+        <button class="opt" data-k="b">जोड़ का पूरा घूमना</button>
+        <button class="opt" data-k="c">जोड़ की गति बिना संकुचन</button>
+      </div>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-answer="a">
+      <p>3. प्रतिबंधित दवा के वैध चिकित्सकीय उपयोग की अनुमति क्या कहलाती है?</p>
+      <div class="opts">
+        <button class="opt" data-k="a">TUE</button>
+        <button class="opt" data-k="b">NDTL</button>
+        <button class="opt" data-k="c">CAS</button>
+      </div>
+      <div class="feedback"></div>
+    </div>
+  </div>
+</section>
+
+<footer class="wrap">
+  <p><b>कक्षा 11 · शारीरिक शिक्षा · अध्याय 10 — खेलों में प्रशिक्षण और डोपिंग</b></p>
+  <p>यह पेज पढ़ाई के नोट्स के रूप में बनाया गया है। तथ्य CBSE/NCERT पाठ्यक्रम, WADA की प्रतिबंधित सूची और NADA के सार्वजनिक स्रोतों पर आधारित हैं। परीक्षा से पहले अपनी पाठ्यपुस्तक से मिलान कर लें।</p>
+</footer>
+
+<script>
+// scroll progress
+const bar=document.getElementById('progress');
+addEventListener('scroll',()=>{
+  const h=document.documentElement;
+  const p=h.scrollTop/(h.scrollHeight-h.clientHeight)*100;
+  bar.style.width=p+'%';
+},{passive:true});
+
+// scene reveal + story dots
+const scenes=[...document.querySelectorAll('.scene')];
+const dots=[...document.querySelectorAll('.dot')];
+const io=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('in');
+      const i=scenes.indexOf(e.target);
+      dots.forEach((d,k)=>d.classList.toggle('on',k<=i));
+    }
+  });
+},{threshold:.28});
+scenes.forEach(s=>io.observe(s));
+
+// quiz
+document.querySelectorAll('.q').forEach(q=>{
+  const ans=q.dataset.answer;
+  const fb=q.querySelector('.feedback');
+  q.querySelectorAll('.opt').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      q.querySelectorAll('.opt').forEach(b=>b.classList.remove('ok','no'));
+      if(btn.dataset.k===ans){
+        btn.classList.add('ok');
+        fb.textContent='सही उत्तर।';
+        fb.style.color='var(--sage)';
+      }else{
+        btn.classList.add('no');
+        fb.textContent='फिर सोचिए — सही उत्तर हरे रंग में दिख जाएगा।';
+        fb.style.color='var(--red)';
+        q.querySelectorAll('.opt').forEach(b=>{if(b.dataset.k===ans)b.classList.add('ok')});
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

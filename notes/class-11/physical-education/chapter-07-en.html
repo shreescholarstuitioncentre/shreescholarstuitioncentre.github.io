@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 7 — Test, Measurement and Evaluation | Class 11 Physical Education</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f5f0; --surface:#ffffff; --surface-2:#efece4; --surface-3:#e7e2d7;
+  --ink:#191c21; --ink-2:#414751; --dim:#767c86;
+  --border:rgba(25,28,33,.13); --border-soft:rgba(25,28,33,.07);
+  --blue:#1e3a5f; --blue-dim:#e6ecf4;
+  --gold:#96700f; --gold-dim:#faf1d7;
+  --cranberry:#94273a; --cranberry-dim:#fae7ea;
+  --sage:#4a6b2f; --sage-dim:#eef2e4;
+  --shadow:0 1px 2px rgba(25,28,33,.05),0 10px 28px -16px rgba(25,28,33,.28);
+  --font-head:'Instrument Serif',Georgia,serif;
+  --font-body:'DM Sans',system-ui,sans-serif;
+  --font-mono:'JetBrains Mono',monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#121418; --surface:#1a1d23; --surface-2:#21242b; --surface-3:#2a2e36;
+    --ink:#f1eee8; --ink-2:#c7c4bd; --dim:#8f959f;
+    --border:rgba(241,238,232,.15); --border-soft:rgba(241,238,232,.08);
+    --blue:#8fb2dc; --blue-dim:#1b2531;
+    --gold:#dcb35c; --gold-dim:#2e2717;
+    --cranberry:#e08b98; --cranberry-dim:#331c21;
+    --sage:#a8c07f; --sage-dim:#222a1a;
+    --shadow:0 1px 2px rgba(0,0,0,.45),0 12px 32px -16px rgba(0,0,0,.8);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.72;
+  background:radial-gradient(820px 400px at 88% -6%,var(--blue-dim),transparent 60%),
+             radial-gradient(700px 340px at 4% 2%,var(--gold-dim),transparent 58%),var(--bg);
+  -webkit-font-smoothing:antialiased}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--blue),var(--gold),var(--cranberry));z-index:120;transition:width .12s linear}
+.topbar{position:sticky;top:0;z-index:100;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--border-soft)}
+.topbar__in{max-width:1120px;margin:0 auto;display:flex;gap:6px;align-items:center;padding:10px 22px;overflow-x:auto;scrollbar-width:none}
+.topbar__in::-webkit-scrollbar{display:none}
+.brand{font-family:var(--font-mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--blue);white-space:nowrap;margin-right:8px}
+.navlink{font-size:13px;color:var(--ink-2);text-decoration:none;padding:5px 9px;border-radius:6px;white-space:nowrap;transition:background .18s,color .18s}
+.navlink:hover{background:var(--surface-2);color:var(--ink)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+section{padding:64px 0 8px}
+.eyebrow{font-family:var(--font-mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);display:flex;align-items:center;gap:9px;margin-bottom:12px}
+.eyebrow::before{content:"";width:22px;height:1px;background:var(--cranberry)}
+h1,h2,h3,h4{font-family:var(--font-head);font-weight:400;line-height:1.15;margin:0;letter-spacing:-.005em}
+h1{font-size:clamp(32px,4.6vw,54px)}
+h2{font-size:clamp(26px,3vw,36px)}
+h3{font-size:23px;margin-bottom:8px}
+p{margin:0 0 14px}
+.lead{font-size:17.5px;color:var(--ink-2);max-width:70ch}
+.hero{padding:56px 0 24px}
+.hero__grid{display:grid;grid-template-columns:1.4fr .6fr;gap:38px;align-items:end}
+@media(max-width:860px){.hero__grid{grid-template-columns:1fr;gap:24px}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chip{display:inline-flex;align-items:center;gap:7px;font-family:var(--font-mono);font-size:11.5px;background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:5px 12px;color:var(--ink-2)}
+.chip b{color:var(--cranberry);font-weight:500}
+.hero__mark{display:flex;flex-direction:column;gap:10px}
+.markbox{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--gold);border-radius:9px;padding:12px 14px;box-shadow:var(--shadow)}
+.markbox small{display:block;font-family:var(--font-mono);font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--dim)}
+.markbox b{font-family:var(--font-head);font-size:21px;display:block;margin-top:2px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:34px}
+@media(max-width:860px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.kpi{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.kpi::after{content:"";position:absolute;inset:auto 0 0 0;height:3px;background:var(--blue)}
+.kpi:nth-child(2)::after{background:var(--gold)}
+.kpi:nth-child(3)::after{background:var(--cranberry)}
+.kpi:nth-child(4)::after{background:var(--sage)}
+.kpi b{display:block;font-family:var(--font-head);font-size:32px;line-height:1}
+.kpi span{font-size:12.5px;color:var(--dim)}
+/* story */
+.story{background:linear-gradient(180deg,var(--surface-2),var(--bg));border-top:1px solid var(--border-soft);border-bottom:1px solid var(--border-soft);margin-top:56px}
+.storyhead{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-end;justify-content:space-between;margin-bottom:6px}
+.dots{display:flex;gap:7px;padding-bottom:8px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--surface-3);border:1px solid var(--border);transition:background .3s,transform .3s}
+.dot.on{background:var(--cranberry);transform:scale(1.25)}
+.scene{display:grid;grid-template-columns:300px 1fr;gap:26px;align-items:center;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:22px;margin:18px 0;box-shadow:var(--shadow);
+  opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.scene.in{opacity:1;transform:none}
+@media(max-width:800px){.scene{grid-template-columns:1fr;gap:16px}}
+.scene__no{font-family:var(--font-mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--cranberry)}
+.scene__title{font-family:var(--font-head);font-size:26px;margin:4px 0 8px}
+.scene__text{color:var(--ink-2);font-size:15px;margin:0 0 12px}
+.lesson{display:flex;gap:10px;background:var(--gold-dim);border:1px solid color-mix(in srgb,var(--gold) 32%,transparent);border-radius:10px;padding:10px 12px;font-size:13.5px;color:var(--ink-2)}
+.lesson b{color:var(--gold)}
+.art{background:var(--surface-2);border-radius:12px;padding:12px;border:1px solid var(--border-soft)}
+.art svg{width:100%;height:auto;display:block}
+.bar{transform-origin:bottom;transform:scaleY(0)}
+.scene.in .bar{animation:grow .9s cubic-bezier(.2,.8,.2,1) forwards}
+.scene.in .bar:nth-child(2){animation-delay:.12s}
+.scene.in .bar:nth-child(3){animation-delay:.24s}
+.scene.in .bar:nth-child(4){animation-delay:.36s}
+.scene.in .bar:nth-child(5){animation-delay:.48s}
+@keyframes grow{to{transform:scaleY(1)}}
+.dash{stroke-dasharray:1;stroke-dashoffset:1}
+.scene.in .dash{animation:draw 1.7s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.float{transform:translateY(6px);opacity:0}
+.scene.in .float{animation:rise .8s ease forwards .25s}
+.scene.in .float.d1{animation-delay:.45s}
+.scene.in .float.d2{animation-delay:.65s}
+@keyframes rise{to{transform:none;opacity:1}}
+.pop{transform:scale(.4);opacity:0;transform-origin:center}
+.scene.in .pop{animation:pop .7s cubic-bezier(.2,1.3,.4,1) forwards .5s}
+@keyframes pop{to{transform:scale(1);opacity:1}}
+.pulse{transform-origin:center}
+.scene.in .pulse{animation:pulse 1.4s ease-in-out 3}
+@keyframes pulse{0%,100%{transform:scale(1)}25%{transform:scale(1.18)}50%{transform:scale(.96)}75%{transform:scale(1.1)}}
+@media(prefers-reduced-motion:reduce){
+  .scene{opacity:1;transform:none;transition:none}
+  .bar,.dash,.float,.pop,.pulse{animation:none!important;transform:none!important;opacity:1!important;stroke-dashoffset:0!important}
+}
+/* notes */
+.note-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+.num{font-family:var(--font-mono);font-size:12px;color:var(--surface);background:var(--blue);border-radius:6px;padding:3px 8px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:14px;margin:20px 0 8px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px 17px;box-shadow:var(--shadow)}
+.card h4{font-family:var(--font-body);font-weight:700;font-size:15px;margin-bottom:6px;letter-spacing:0}
+.card p{font-size:14px;color:var(--ink-2);margin:0}
+.card .tag{display:inline-block;font-family:var(--font-mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--sage);margin-bottom:6px}
+.def{background:var(--blue-dim);border-left:4px solid var(--blue);border-radius:0 10px 10px 0;padding:14px 18px;margin:18px 0;font-size:15px;color:var(--ink-2)}
+.def b{color:var(--ink)}
+.warn{background:var(--cranberry-dim);border-left:4px solid var(--cranberry);border-radius:0 10px 10px 0;padding:14px 18px;margin:18px 0;font-size:15px;color:var(--ink-2)}
+.tip{background:var(--sage-dim);border-left:4px solid var(--sage);border-radius:0 10px 10px 0;padding:14px 18px;margin:18px 0;font-size:15px;color:var(--ink-2)}
+.tablewrap{overflow-x:auto;border:1px solid var(--border);border-radius:12px;margin:20px 0;background:var(--surface);box-shadow:var(--shadow)}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:620px}
+th{background:var(--surface-2);text-align:left;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2);padding:11px 14px;border-bottom:1px solid var(--border);position:sticky;top:0}
+td{padding:11px 14px;border-bottom:1px solid var(--border-soft);vertical-align:top;color:var(--ink-2)}
+tr:nth-child(even) td{background:color-mix(in srgb,var(--surface-2) 55%,transparent)}
+tr:hover td{background:var(--gold-dim)}
+td b{color:var(--ink)}
+details{background:var(--surface);border:1px solid var(--border);border-radius:11px;margin:10px 0;box-shadow:var(--shadow);overflow:hidden}
+summary{cursor:pointer;padding:13px 16px;font-weight:500;font-size:15px;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:var(--font-mono);color:var(--cranberry);font-size:17px}
+details[open] summary::after{content:"–"}
+details .inner{padding:0 16px 15px;font-size:14.5px;color:var(--ink-2)}
+details[open] summary{background:var(--surface-2)}
+.quiz{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px;box-shadow:var(--shadow);margin-top:18px}
+.q{margin-bottom:18px}
+.q p{font-weight:500;margin:0 0 9px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{cursor:pointer;border:1px solid var(--border);background:var(--surface-2);border-radius:8px;padding:7px 13px;font-size:14px;font-family:var(--font-body);color:var(--ink);transition:background .18s,border-color .18s,transform .18s}
+.opt:hover{transform:translateY(-1px);border-color:var(--cranberry)}
+.opt.ok{background:var(--sage-dim);border-color:var(--sage);color:var(--sage);font-weight:700}
+.opt.no{background:var(--cranberry-dim);border-color:var(--cranberry);color:var(--cranberry)}
+.feedback{font-size:13.5px;color:var(--dim);margin-top:7px;min-height:20px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:800px){.grid2{grid-template-columns:1fr}}
+footer{margin-top:64px;border-top:1px solid var(--border);padding:26px 0 46px;color:var(--dim);font-size:13px}
+footer b{color:var(--ink-2)}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<nav class="topbar">
+  <div class="topbar__in">
+    <span class="brand">Class 11 · Physical Education · Chapter 7</span>
+    <a class="navlink" href="#story">Story</a>
+    <a class="navlink" href="#basics">Three words</a>
+    <a class="navlink" href="#quality">Good test</a>
+    <a class="navlink" href="#types">Types</a>
+    <a class="navlink" href="#harvard">Harvard</a>
+    <a class="navlink" href="#tests">Other tests</a>
+    <a class="navlink" href="#admin">Conduct</a>
+    <a class="navlink" href="#exam">Exam corner</a>
+  </div>
+</nav>
+
+<header class="wrap hero">
+  <div class="hero__grid">
+    <div>
+      <div class="eyebrow">Chapter 7 · Notes</div>
+      <h1>Test, Measurement and Evaluation</h1>
+      <p class="lead" style="margin-top:16px">“How fit am I?” — the answer comes from measuring, not guessing. This chapter shows how to choose a test, how to measure, and how to turn numbers into decisions: first as a story, then as complete exam-ready notes.</p>
+      <div class="chips">
+        <span class="chip"><b>3</b> words — test, measurement, evaluation</span>
+        <span class="chip">5 qualities</span>
+        <span class="chip">Harvard step test</span>
+        <span class="chip">BMI = weight ÷ height²</span>
+      </div>
+    </div>
+    <div class="hero__mark">
+      <div class="markbox"><small>Board weightage</small><b>About 5–6 marks</b></div>
+      <div class="markbox" style="border-left-color:var(--cranberry)"><small>Most asked</small><b>Harvard test + qualities of a good test</b></div>
+    </div>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi"><b>20 in</b><span>Harvard bench (men)</span></div>
+    <div class="kpi"><b>30</b><span>Steps per minute</span></div>
+    <div class="kpi"><b>12 min</b><span>Cooper test</span></div>
+    <div class="kpi"><b>18.5–24.9</b><span>Normal BMI</span></div>
+  </div>
+</header>
+
+<!-- STORY -->
+<section class="story" id="story">
+  <div class="wrap">
+    <div class="storyhead">
+      <div>
+        <div class="eyebrow">Learn it as a story</div>
+        <h2>Anjali's Fitness Test — From Guess to Measurement</h2>
+        <p class="lead" style="margin-top:10px">Scroll down. Each scene is one step of measurement, with its lesson below.</p>
+      </div>
+      <div class="dots" id="dots">
+        <span class="dot on"></span><span class="dot"></span><span class="dot"></span>
+        <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+      </div>
+    </div>
+
+    <article class="scene">
+      <div class="art">
+        <svg viewBox="0 0 300 190" role="img" aria-label="A fitness test checklist">
+          <rect x="86" y="30" width="128" height="126" rx="8" fill="none" stroke="#1e3a5f" stroke-width="3"/>
+          <rect x="122" y="22" width="56" height="16" rx="5" fill="#94273a" opacity=".8"/>
+          <g class="float">
+            <path d="M104 62 l8 8 l14 -16" fill="none" stroke="#4a6b2f" stroke-width="3" stroke-linecap="round"/>
+            <path d="M104 94 l8 8 l14 -16" fill="none" stroke="#4a6b2f" stroke-width="3" stroke-linecap="round"/>
+            <path d="M104 126 l8 8 l14 -16" fill="none" stroke="#96700f" stroke-width="3" stroke-linecap="round"/>
+          </g>
+          <g class="float d1">
+            <path class="dash" d="M140 64 h58 M140 96 h44 M140 128 h52" stroke="#767c86" stroke-width="2.5" stroke-linecap="round" pathLength="1"/>
+          </g>
+        </svg>
+      </div>
+      <div>
+        <div class="scene__no">Scene 01</div>
+        <div class="scene__title">“Tomorrow everyone gets a fitness test”</div>
+        <p class="scene__text">The teacher announces sit-ups, sit and reach, a 50 m dash and the Harvard step test. Anjali thinks, “I'm fine — why measure anything?” The teacher answers, “What is not measured cannot be improved.”</p>
+        <div class="lesson"><span>Lesson</span><span>A <b>test</b> is the tool, <b>measurement</b> is the number, <b>evaluation</b> is the decision. Together they create the path to improvement.</span></div>
+      </div>
+    </article>
+
+    <article class="scene">
+      <div class="art">
+        <svg viewBox="0 0 300 190" role="img" aria-label="Two teachers getting different readings">
+          <rect x="30" y="46" width="100" height="34" rx="6" fill="none" stroke="#94273a" stroke-width="2.5"/>
+          <text x="46" y="69" font-family="monospace" font-size="15" fill="#94273a">24 cm</text>
+          <rect x="170" y="46" width="100" height="34" rx="6" fill="none" stroke="#4a6b2f" stroke-width="2.5"/>
+          <text x="186" y="69" font-family="monospace" font-size="15" fill="#4a6b2f">27 cm</text>
+          <g class="float d1">
+            <path class="dash" d="M60 112 h180" stroke="#767c86" stroke-width="2" stroke-dasharray="5 5" pathLength="1"/>
+            <text x="54" y="136" font-family="monospace" font-size="10" fill="#767c86">same student · two readings</text>
+            <text x="70" y="160" font-family="monospace" font-size="10" fill="#96700f">different instructions</text>
+          </g>
+        </svg>
+      </div>
+      <div>
+        <div class="scene__no">Scene 02</div>
+        <div class="scene__title">Two teachers, two different results</div>
+        <p class="scene__text">In the sit and reach one teacher records 24 cm, the other 27 cm — same day, same box. The reason: one student did not keep the knees straight, another bounced into the stretch.</p>
+        <div class="lesson"><span>Lesson</span><span>This is a problem of <b>objectivity</b> and <b>reliability</b>. Written instructions and a standard procedure give the same result every time.</span></div>
+      </div>
+    </article>
+
+    <article class="scene">
+      <div class="art">
+        <svg viewBox="0 0 300 190" role="img" aria-label="The Harvard step test">
+          <rect x="60" y="104" width="96" height="46" rx="4" fill="none" stroke="#1e3a5f" stroke-width="3"/>
+          <text x="66" y="168" font-family="monospace" font-size="9" fill="#767c86">bench 20 in</text>
+          <g class="float">
+            <circle cx="108" cy="60" r="9" fill="none" stroke="#94273a" stroke-width="2.5"/>
+            <path d="M108 69 v24 M108 78 l-14 8 M108 78 l14 8 M108 93 l-10 11 M108 93 l10 11" stroke="#94273a" stroke-width="2.5" stroke-linecap="round"/>
+          </g>
+          <g class="float d1">
+            <path class="dash" d="M188 116 l14 -8 l-14 -8 M216 116 l14 -8 l-14 -8" fill="none" stroke="#4a6b2f" stroke-width="2.5" stroke-linecap="round" pathLength="1"/>
+            <text x="182" y="88" font-family="monospace" font-size="9" fill="#4a6b2f">30 steps / min</text>
+          </g>
+          <g class="pulse">
+            <path d="M180 146 h18 l6 -12 l8 24 l7 -12 h33" fill="none" stroke="#94273a" stroke-width="2.5" stroke-linecap="round"/>
+          </g>
+        </svg>
+      </div>
+      <div>
+        <div class="scene__no">Scene 03</div>
+        <div class="scene__title">Bench, metronome and pulse</div>
+        <p class="scene__text">Anjali steps up and down a 20 inch bench at 30 steps a minute for five minutes. She sits down immediately and her pulse is counted three times: 1–1.5, 2–2.5 and 3–3.5 minutes.</p>
+        <div class="lesson"><span>Lesson</span><span>This is the <b>Harvard step test</b> — the most common field test of cardiorespiratory endurance. Simple equipment, large groups, quick result.</span></div>
+      </div>
+    </article>
+
+    <article class="scene">
+      <div class="art">
+        <svg viewBox="0 0 300 190" role="img" aria-label="Score and rating table">
+          <rect x="24" y="24" width="252" height="40" rx="6" fill="none" stroke="#1e3a5f" stroke-width="2.5"/>
+          <text x="36" y="50" font-family="monospace" font-size="10" fill="#1e3a5f">(300 × 100) ÷ (2 × 150) = 100</text>
+          <line x1="30" y1="152" x2="272" y2="152" stroke="#767c86" stroke-width="1.5"/>
+          <rect class="bar" x="40" y="126" width="30" height="26" rx="3" fill="#c9c3b4"/>
+          <rect class="bar" x="86" y="112" width="30" height="40" rx="3" fill="#96700f" opacity=".7"/>
+          <rect class="bar" x="132" y="92" width="30" height="60" rx="3" fill="#4a6b2f" opacity=".8"/>
+          <rect class="bar" x="178" y="72" width="30" height="80" rx="3" fill="#94273a" opacity=".85"/>
+          <rect class="bar" x="224" y="46" width="30" height="106" rx="3" fill="#1e3a5f"/>
+          <text x="38" y="170" font-family="monospace" font-size="8" fill="#767c86">55</text>
+          <text x="128" y="170" font-family="monospace" font-size="8" fill="#767c86">65</text>
+          <text x="176" y="170" font-family="monospace" font-size="8" fill="#767c86">80</text>
+          <text x="222" y="170" font-family="monospace" font-size="8" fill="#767c86">90+</text>
+        </svg>
+      </div>
+      <div>
+        <div class="scene__no">Scene 04</div>
+        <div class="scene__title">From number to rating</div>
+        <p class="scene__text">Anjali scores 100. The teacher checks the rating table — above 90 means “excellent”. Rohit scores 57 — “below average”, so his endurance needs work.</p>
+        <div class="lesson"><span>Lesson</span><span>A raw score says nothing on its own; it becomes meaningful only when compared with <b>norms</b>. That comparison is evaluation.</span></div>
+      </div>
+    </article>
+
+    <article class="scene">
+      <div class="art">
+        <svg viewBox="0 0 300 190" role="img" aria-label="BMI and body composition">
+          <g class="float">
+            <path d="M86 46 v96 M86 46 h26 M86 142 h26" stroke="#1e3a5f" stroke-width="3" stroke-linecap="round"/>
+            <text x="56" y="168" font-family="monospace" font-size="9" fill="#767c86">height 1.65 m</text>
+          </g>
+          <g class="float d1">
+            <path d="M180 152 q22 -18 44 -34 q22 -18 44 -34" fill="none" stroke="#4a6b2f" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="224" cy="118" r="6" fill="#96700f"/>
+            <text x="180" y="168" font-family="monospace" font-size="9" fill="#4a6b2f">BMI 24.2 · normal</text>
+          </g>
+          <g class="pop">
+            <circle cx="150" cy="46" r="18" fill="none" stroke="#94273a" stroke-width="2.5"/>
+            <text x="132" y="52" font-family="monospace" font-size="11" fill="#94273a">66 kg</text>
+          </g>
+        </svg>
+      </div>
+      <div>
+        <div class="scene__no">Scene 05</div>
+        <div class="scene__title">BMI — a simple check</div>
+        <p class="scene__text">Weight 66 kg, height 1.65 m. The teacher calculates: BMI = 66 ÷ (1.65 × 1.65) = 24.2, at the upper edge of normal. “Keep playing, but cut down on junk food.”</p>
+        <div class="lesson"><span>Lesson</span><span><b>BMI</b> is a quick check of body composition, but it cannot separate fat from muscle — so read it along with skinfold and waist measurements.</span></div>
+      </div>
+    </article>
+
+    <article class="scene">
+      <div class="art">
+        <svg viewBox="0 0 300 190" role="img" aria-label="Graph of improvement">
+          <line x1="34" y1="152" x2="272" y2="152" stroke="#767c86" stroke-width="1.5"/>
+          <line x1="34" y1="26" x2="34" y2="152" stroke="#767c86" stroke-width="1.5"/>
+          <path class="dash" d="M44 136 q40 -8 74 -22 q40 -16 66 -40 q30 -26 60 -34" fill="none" stroke="#4a6b2f" stroke-width="3" stroke-linecap="round" pathLength="1"/>
+          <circle cx="44" cy="136" r="5" fill="#96700f"/>
+          <circle cx="244" cy="40" r="5" fill="#94273a"/>
+          <text x="40" y="170" font-family="monospace" font-size="9" fill="#767c86">April</text>
+          <text x="224" y="170" font-family="monospace" font-size="9" fill="#767c86">November</text>
+          <g class="pop">
+            <path d="M250 74 l10 10 l18 -22" fill="none" stroke="#94273a" stroke-width="3" stroke-linecap="round"/>
+          </g>
+        </svg>
+      </div>
+      <div>
+        <div class="scene__no">Scene 06</div>
+        <div class="scene__title">From measurement to improvement</div>
+        <p class="scene__text">Rohit receives his report — low endurance. He starts 20 minutes of running, circuits and cycling every day. Six months later, the same test: his score moves from 57 to 78.</p>
+        <div class="lesson"><span>Lesson</span><span>The purpose of testing is not punishment but <b>feedback and improvement</b>: measure → interpret → plan → re-test.</span></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- BASICS -->
+<section id="basics" class="wrap">
+  <div class="eyebrow">7.1 · Notes</div>
+  <div class="note-head"><span class="num">7.1</span><h2>Three words — test, measurement, evaluation</h2></div>
+
+  <div class="def"><b>Test —</b> a tool, instrument or procedure used to measure an ability, skill or quality.</div>
+  <div class="def"><b>Measurement —</b> assigning a <b>numerical value</b> to a performance according to fixed rules — for example 12 seconds in the 100 m.</div>
+  <div class="def"><b>Evaluation —</b> judging the <b>worth</b> of that measurement against a standard — for example “12 seconds is good”.</div>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Basis</th><th>Test</th><th>Measurement</th><th>Evaluation</th></tr></thead>
+      <tbody>
+        <tr><td><b>Nature</b></td><td>Tool / procedure</td><td>Quantitative data</td><td>Qualitative judgement</td></tr>
+        <tr><td><b>Example</b></td><td>Sit-up test</td><td>25 sit-ups in one minute</td><td>Grade — “good”</td></tr>
+        <tr><td><b>Order</b></td><td>First</td><td>Second</td><td>Third</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 style="margin-top:22px">Importance</h3>
+  <div class="cards">
+    <div class="card"><span class="tag">01</span><h4>Level of fitness</h4><p>Shows the real condition of a student and of the class.</p></div>
+    <div class="card"><span class="tag">02</span><h4>Diagnosis of weakness</h4><p>Reveals exactly which component is weak.</p></div>
+    <div class="card"><span class="tag">03</span><h4>Grouping and selection</h4><p>Grouping by ability and selection of teams.</p></div>
+    <div class="card"><span class="tag">04</span><h4>Motivation</h4><p>Visible improvement motivates the learner.</p></div>
+    <div class="card"><span class="tag">05</span><h4>Grading and records</h4><p>Objective marks, report cards and records.</p></div>
+    <div class="card"><span class="tag">06</span><h4>Better teaching</h4><p>Improves methods, syllabus and facilities.</p></div>
+  </div>
+</section>
+
+<!-- QUALITY -->
+<section id="quality" class="wrap">
+  <div class="eyebrow">7.2 · Notes</div>
+  <div class="note-head"><span class="num">7.2</span><h2>Qualities of a good test</h2></div>
+
+  <div class="cards">
+    <div class="card"><span class="tag">01</span><h4>Validity</h4><p>It measures what it claims to measure. A 50 m dash is valid for speed, not for flexibility. <b>The most important quality.</b></p></div>
+    <div class="card"><span class="tag">02</span><h4>Reliability</h4><p>Repeating it gives the same result; checked by the test-retest method.</p></div>
+    <div class="card"><span class="tag">03</span><h4>Objectivity</h4><p>Different examiners award the same score — through clear instructions and a standard procedure.</p></div>
+    <div class="card"><span class="tag">04</span><h4>Norms</h4><p>Performance standards based on a large group, used to interpret scores.</p></div>
+    <div class="card"><span class="tag">05</span><h4>Administrability</h4><p>Simple, safe and possible within available time and equipment.</p></div>
+    <div class="card"><span class="tag">06</span><h4>Economy</h4><p>Low cost, few helpers, little time.</p></div>
+    <div class="card"><span class="tag">07</span><h4>Specificity</h4><p>Measures one clear component, not several at once.</p></div>
+    <div class="card"><span class="tag">08</span><h4>Interest</h4><p>Acceptable and motivating for students.</p></div>
+  </div>
+
+  <div class="warn"><b>Remember —</b> a test can be reliable yet invalid (a faulty scale gives the same wrong weight every time), but <b>validity is impossible without reliability</b>.</div>
+</section>
+
+<!-- TYPES -->
+<section id="types" class="wrap">
+  <div class="eyebrow">7.3 · Notes</div>
+  <div class="note-head"><span class="num">7.3</span><h2>Types of tests and evaluation</h2></div>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Type</th><th>Meaning</th><th>Example</th></tr></thead>
+      <tbody>
+        <tr><td><b>Standardised</b></td><td>Fixed instructions, equipment, scoring and norms</td><td>AAHPER youth fitness test</td></tr>
+        <tr><td><b>Teacher-made</b></td><td>Prepared by the teacher for his own class</td><td>Class sit-up test</td></tr>
+        <tr><td><b>Objective</b></td><td>The examiner's opinion does not affect the score</td><td>Time in the 50 m dash</td></tr>
+        <tr><td><b>Subjective</b></td><td>The score depends on judgement</td><td>Rating a gymnastics routine</td></tr>
+        <tr><td><b>Criterion-referenced</b></td><td>Compared with a fixed standard</td><td>8 free throws out of 10</td></tr>
+        <tr><td><b>Norm-referenced</b></td><td>Compared with the group</td><td>Percentile rank</td></tr>
+        <tr><td><b>Formative</b></td><td>During learning, for feedback</td><td>Correction during practice</td></tr>
+        <tr><td><b>Summative</b></td><td>At the end, for grading and certification</td><td>Annual examination</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- HARVARD -->
+<section id="harvard" class="wrap">
+  <div class="eyebrow">7.4 · Notes</div>
+  <div class="note-head"><span class="num">7.4</span><h2>The Harvard step test</h2></div>
+
+  <p><b>Purpose —</b> to measure cardiorespiratory (cardiovascular) endurance. <b>Equipment —</b> bench (20 inches for men, 16 inches for women), stopwatch, metronome, recording sheet.</p>
+
+  <h3 style="margin-top:20px">Procedure</h3>
+  <div class="cards">
+    <div class="card"><span class="tag">Step 1</span><h4>Position</h4><p>The subject stands facing the bench.</p></div>
+    <div class="card"><span class="tag">Step 2</span><h4>Stepping</h4><p>Step up and down at 30 steps per minute for up to 5 minutes.</p></div>
+    <div class="card"><span class="tag">Step 3</span><h4>Rest</h4><p>Sit down immediately on stopping.</p></div>
+    <div class="card"><span class="tag">Step 4</span><h4>Pulse count</h4><p>Count for 30 seconds at 1–1.5, 2–2.5 and 3–3.5 minutes.</p></div>
+  </div>
+
+  <div class="def" style="margin-top:18px"><b>Formula —</b> Score = (duration of exercise in seconds × 100) ÷ (2 × sum of the three pulse counts).</div>
+
+  <h3 style="margin-top:20px">Rating table</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Score</th><th>Rating</th><th>Meaning</th></tr></thead>
+      <tbody>
+        <tr><td>Above 90</td><td><b>Excellent</b></td><td>Very fast recovery</td></tr>
+        <tr><td>80–89</td><td><b>Good</b></td><td>Good endurance</td></tr>
+        <tr><td>65–79</td><td><b>Average</b></td><td>Normal level</td></tr>
+        <tr><td>55–64</td><td><b>Below average</b></td><td>Improvement needed</td></tr>
+        <tr><td>Below 55</td><td><b>Poor</b></td><td>Regular aerobic training required</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tip"><b>Solved example —</b> duration 4 minutes (240 s), pulses 80 + 70 + 60 = 210. Score = (240 × 100) ÷ (2 × 210) = 24000 ÷ 420 = <b>57.1</b> → below average.</div>
+</section>
+
+<!-- TESTS -->
+<section id="tests" class="wrap">
+  <div class="eyebrow">7.5 · Notes</div>
+  <div class="note-head"><span class="num">7.5</span><h2>Other tests</h2></div>
+
+  <h3>Health-related components</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Component</th><th>Test</th><th>Key point</th></tr></thead>
+      <tbody>
+        <tr><td><b>Cardiorespiratory endurance</b></td><td>Harvard step test, Cooper 12 minute run</td><td>Cooper records distance covered in metres</td></tr>
+        <tr><td><b>Muscular strength</b></td><td>1 RM, grip dynamometer</td><td>1 RM = maximum weight lifted once</td></tr>
+        <tr><td><b>Muscular endurance</b></td><td>1 minute sit-ups, push-ups, flexed arm hang</td><td>Number of repetitions</td></tr>
+        <tr><td><b>Flexibility</b></td><td>Sit and reach</td><td>Lower back and hamstrings</td></tr>
+        <tr><td><b>Body composition</b></td><td>BMI, skinfold caliper, waist circumference</td><td>BMI = weight ÷ (height)²</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 style="margin-top:22px">Skill-related components</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Component</th><th>Test</th><th>Measured as</th></tr></thead>
+      <tbody>
+        <tr><td><b>Speed</b></td><td>50 m dash</td><td>Time in seconds</td></tr>
+        <tr><td><b>Agility</b></td><td>4 × 10 m shuttle run</td><td>Time in seconds</td></tr>
+        <tr><td><b>Power</b></td><td>Vertical jump (Sargent), standing broad jump</td><td>Height / distance in cm</td></tr>
+        <tr><td><b>Balance</b></td><td>Stork stand (static)</td><td>Seconds balanced</td></tr>
+        <tr><td><b>Reaction time</b></td><td>Ruler drop test</td><td>cm / seconds</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tip"><b>BMI categories —</b> below 18.5 underweight · 18.5–24.9 normal · 25–29.9 overweight · 30 and above obese.</div>
+</section>
+
+<!-- ADMIN -->
+<section id="admin" class="wrap">
+  <div class="eyebrow">7.6 · Notes</div>
+  <div class="note-head"><span class="num">7.6</span><h2>Conducting a test</h2></div>
+
+  <div class="cards">
+    <div class="card"><span class="tag">Step 1</span><h4>Planning</h4><p>Fix the purpose, choose the test, decide date and venue.</p></div>
+    <div class="card"><span class="tag">Step 2</span><h4>Preparation</h4><p>Check equipment, mark the field, prepare sheets and helpers.</p></div>
+    <div class="card"><span class="tag">Step 3</span><h4>Instructions</h4><p>Explain the procedure, demonstrate, allow one practice trial.</p></div>
+    <div class="card"><span class="tag">Step 4</span><h4>Warm-up</h4><p>Prepare the body to prevent injury.</p></div>
+    <div class="card"><span class="tag">Step 5</span><h4>Conduct and recording</h4><p>Same procedure for everyone; record scores immediately.</p></div>
+    <div class="card"><span class="tag">Step 6</span><h4>Interpretation and follow-up</h4><p>Compare with norms, give feedback, prescribe corrective exercise.</p></div>
+  </div>
+
+  <h3 style="margin-top:24px">Precautions</h3>
+  <p>Do not test a student who is ill or injured · check equipment first · identical conditions for every student · keep water and shade available · stop at dizziness, pain or breathlessness · keep a first aid box ready · keep data confidential.</p>
+</section>
+
+<!-- EXAM -->
+<section id="exam" class="wrap">
+  <div class="eyebrow">Exam corner</div>
+  <div class="note-head"><span class="num">7.7</span><h2>What the board actually asks</h2></div>
+
+  <div class="grid2">
+    <div class="card"><h4>1-mark questions</h4><p>· Define a test<br>· What is measurement?<br>· Validity / reliability<br>· Height of the Harvard bench<br>· Formula of the Harvard score<br>· Formula of BMI<br>· What is 1 RM?</p></div>
+    <div class="card"><h4>3-mark questions</h4><p>· Difference between test, measurement and evaluation<br>· Three qualities of a good test<br>· Procedure of the Harvard step test<br>· Methods of measuring body composition<br>· Objective vs subjective tests</p></div>
+    <div class="card"><h4>5-mark questions</h4><p>· Meaning, relation and importance of the three terms<br>· Qualities of a good test in detail<br>· Harvard test — procedure, scoring, rating<br>· Tests of health and skill components<br>· Steps in conducting a test<br>· Numerical questions (BMI, Harvard score)</p></div>
+    <div class="card"><h4>How to write the answer</h4><p>Write the formula and show every step of the calculation · never forget the unit (seconds, cm, kg/m²) · use a table for differences · write technical terms in both languages.</p></div>
+  </div>
+
+  <h3 style="margin-top:34px">Quick revision</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Point</th><th>Fact</th></tr></thead>
+      <tbody>
+        <tr><td>Three words</td><td>Test (tool) → measurement (number) → evaluation (decision)</td></tr>
+        <tr><td>Qualities of a good test</td><td>Validity · reliability · objectivity · norms · administrability</td></tr>
+        <tr><td>Harvard test</td><td>Bench 20/16 in · 30 steps/min · 5 minutes · 3 pulse counts</td></tr>
+        <tr><td>Score</td><td>(seconds × 100) ÷ (2 × sum of pulses)</td></tr>
+        <tr><td>BMI</td><td>weight ÷ (height)² · normal 18.5–24.9</td></tr>
+        <tr><td>Cooper</td><td>12 minutes · distance in metres</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="quiz" id="quiz">
+    <h3 style="margin-bottom:14px">Quick practice — 3 questions</h3>
+    <div class="q" data-answer="b">
+      <p>1. Giving a numerical value to a performance is called:</p>
+      <div class="opts">
+        <button class="opt" data-k="a">Test</button>
+        <button class="opt" data-k="b">Measurement</button>
+        <button class="opt" data-k="c">Evaluation</button>
+      </div>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-answer="c">
+      <p>2. In the Harvard step test, the bench height for men is:</p>
+      <div class="opts">
+        <button class="opt" data-k="a">16 inches</button>
+        <button class="opt" data-k="b">18 inches</button>
+        <button class="opt" data-k="c">20 inches</button>
+      </div>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-answer="a">
+      <p>3. BMI of a person weighing 60 kg with a height of 1.5 m is about:</p>
+      <div class="opts">
+        <button class="opt" data-k="a">26.7</button>
+        <button class="opt" data-k="b">22.5</button>
+        <button class="opt" data-k="c">30.2</button>
+      </div>
+      <div class="feedback"></div>
+    </div>
+  </div>
+</section>
+
+<footer class="wrap">
+  <p><b>Class 11 · Physical Education · Chapter 7 — Test, Measurement and Evaluation</b></p>
+  <p>These notes are built for study use. Facts follow the CBSE/NCERT syllabus. Cross-check with your textbook before the exam.</p>
+</footer>
+
+<script>
+const bar=document.getElementById('progress');
+addEventListener('scroll',()=>{
+  const h=document.documentElement;
+  bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+},{passive:true});
+
+const scenes=[...document.querySelectorAll('.scene')];
+const dots=[...document.querySelectorAll('.dot')];
+const io=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('in');
+      const i=scenes.indexOf(e.target);
+      dots.forEach((d,k)=>d.classList.toggle('on',k<=i));
+    }
+  });
+},{threshold:.28});
+scenes.forEach(s=>io.observe(s));
+
+document.querySelectorAll('.q').forEach(q=>{
+  const ans=q.dataset.answer;
+  const fb=q.querySelector('.feedback');
+  q.querySelectorAll('.opt').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      q.querySelectorAll('.opt').forEach(b=>b.classList.remove('ok','no'));
+      if(btn.dataset.k===ans){
+        btn.classList.add('ok');
+        fb.textContent='Correct.';
+        fb.style.color='var(--sage)';
+      }else{
+        btn.classList.add('no');
+        fb.textContent='Not quite — the correct answer is shown in green.';
+        fb.style.color='var(--cranberry)';
+        q.querySelectorAll('.opt').forEach(b=>{if(b.dataset.k===ans)b.classList.add('ok')});
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>
