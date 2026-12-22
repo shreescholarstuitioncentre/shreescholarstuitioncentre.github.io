@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>सङ्गीतानुरागी सुब्बण्णः — संगीत से प्रेम करने वाला सुब्बण्ण</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:ital,wght@0,400;0,600;1,400&family=Mukta:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper:#fbf6f4; --ink:#20161a; --ink-2:#4e3c43; --ink-3:#857079;
+  --line:rgba(32,22,26,.15); --line-2:rgba(32,22,26,.07);
+  --rose:#a8324f; --rose-dim:#f7e2e8;
+  --slate:#3b4a63; --slate-dim:#e2e7ef;
+  --brass:#9a7526; --brass-dim:#f6eed6;
+  --card:#fffdfc;
+  --serif:"Tiro Devanagari Hindi", Georgia, serif;
+  --sans:"Mukta", system-ui, sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, monospace;
+}
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:var(--sans); font-size:16.5px; line-height:1.78;
+  -webkit-font-smoothing:antialiased;
+  background-image:
+    radial-gradient(900px 500px at 86% -6%, rgba(168,50,79,.08), transparent 62%),
+    radial-gradient(740px 420px at 4% 5%, rgba(59,74,99,.07), transparent 60%),
+    repeating-linear-gradient(0deg, rgba(32,22,26,.014) 0 1px, transparent 1px 27px);
+}
+.wrap { max-width:1120px; margin:0 auto; padding:0 26px 90px; }
+h1,h2,h3,h4 { font-family:var(--serif); font-weight:600; line-height:1.25; margin:0; }
+p { margin:0 0 .85em; }
+b { font-weight:600; color:var(--ink); }
+
+.hero { padding:72px 0 40px; }
+.hero__kicker { font-family:var(--mono); font-size:11.5px; letter-spacing:.19em; text-transform:uppercase;
+  color:var(--rose); display:flex; align-items:center; gap:10px; }
+.hero__kicker::before { content:""; width:26px; height:1px; background:var(--rose); }
+.hero h1 { font-size:clamp(30px,5.4vw,62px); margin:16px 0 6px; letter-spacing:-.015em; }
+.hero__sub { font-family:var(--serif); font-style:italic; font-size:clamp(17px,2.3vw,23px);
+  color:var(--ink-2); margin:0 0 22px; }
+.hero__note { max-width:66ch; font-size:17px; color:var(--ink-2); }
+.chips { display:flex; flex-wrap:wrap; gap:8px; margin:22px 0 0; }
+.chip { font-family:var(--mono); font-size:11px; letter-spacing:.06em; padding:5px 11px;
+  border:1px solid var(--line); border-radius:999px; background:var(--card); color:var(--ink-2); }
+.rule { height:1px; background:var(--line); margin:38px 0 0; }
+
+section { padding:54px 0 8px; scroll-margin-top:20px; }
+.sechead { display:flex; gap:14px; align-items:flex-start; margin-bottom:26px; }
+.sechead__num { font-family:var(--mono); font-size:11px; letter-spacing:.1em; color:var(--rose);
+  border:1px solid var(--rose); border-radius:4px; padding:3px 7px; margin-top:7px; flex:0 0 auto; }
+.sechead h2 { font-size:clamp(24px,3.4vw,34px); letter-spacing:-.01em; }
+.sechead p { margin:5px 0 0; color:var(--ink-3); font-size:14.5px; }
+
+/* story */
+.storybar { display:flex; align-items:center; gap:12px; margin-bottom:24px; flex-wrap:wrap; }
+.btn { font-family:var(--mono); font-size:11.5px; letter-spacing:.08em; text-transform:uppercase;
+  padding:9px 16px; border-radius:999px; border:1px solid var(--ink); background:var(--ink);
+  color:var(--paper); cursor:pointer; transition:transform .18s, background .18s; }
+.btn:hover { transform:translateY(-1px); background:var(--rose); border-color:var(--rose); }
+.btn--ghost { background:transparent; color:var(--ink); border-color:var(--line); }
+.btn--ghost:hover { background:var(--card); color:var(--ink); border-color:var(--ink); }
+.rail { display:flex; gap:5px; margin-left:auto; }
+.rail span { width:22px; height:3px; border-radius:2px; background:var(--line); transition:background .3s; }
+.rail span.on { background:var(--rose); }
+.story { position:relative; padding-left:30px; }
+.story::before { content:""; position:absolute; left:9px; top:10px; bottom:10px; width:1px;
+  background:linear-gradient(var(--rose), var(--slate)); opacity:.36; }
+.scene { position:relative; margin:0 0 16px; padding:18px 22px; border-radius:14px;
+  background:var(--card); border:1px solid var(--line-2);
+  opacity:.42; transform:translateY(6px);
+  transition:opacity .55s ease, transform .55s ease, border-color .45s, box-shadow .45s; }
+.scene::before { content:""; position:absolute; left:-26px; top:26px; width:11px; height:11px;
+  border-radius:50%; background:var(--paper); border:1.5px solid var(--ink-3); transition:all .4s; }
+.scene.is-active { opacity:1; transform:none; border-color:rgba(168,50,79,.34);
+  box-shadow:0 10px 30px -18px rgba(32,22,26,.5); }
+.scene.is-active::before { background:var(--rose); border-color:var(--rose);
+  box-shadow:0 0 0 4px rgba(168,50,79,.13); }
+.scene__no { font-family:var(--mono); font-size:10.5px; letter-spacing:.16em; color:var(--rose); }
+.scene h4 { font-size:20px; margin:2px 0 6px; }
+.scene p { margin:0; color:var(--ink-2); font-size:15.6px; }
+
+/* characters */
+.pgrid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:13px; }
+.pcard { background:var(--card); border:1px solid var(--line-2); border-radius:13px; padding:18px 19px;
+  transition:transform .22s, border-color .22s, box-shadow .22s; }
+.pcard:hover { transform:translateY(-3px); border-color:rgba(168,50,79,.35);
+  box-shadow:0 12px 26px -20px rgba(32,22,26,.6); }
+.pcard h4 { font-size:19px; margin-bottom:5px; }
+.pcard__tag { font-family:var(--mono); font-size:10.5px; letter-spacing:.05em;
+  color:var(--slate); background:var(--slate-dim); padding:3px 9px; border-radius:5px;
+  display:inline-block; margin-bottom:9px; }
+.pcard p { font-size:14.3px; color:var(--ink-2); margin:0; }
+
+/* songs */
+.ggrid { display:grid; gap:11px; }
+.gcard { background:var(--card); border:1px solid var(--line-2); border-radius:12px;
+  padding:17px 20px; border-left:2px solid var(--brass); }
+.gcard__top { display:flex; gap:10px; align-items:baseline; flex-wrap:wrap; margin-bottom:6px; }
+.gcard h4 { font-size:18.5px; }
+.gcard__tag { font-family:var(--mono); font-size:10px; letter-spacing:.07em; padding:3px 8px;
+  border-radius:4px; background:var(--brass-dim); color:var(--brass); }
+.gcard p { margin:0 0 8px; font-size:14.6px; color:var(--ink-2); }
+.gcard__when { font-family:var(--mono); font-size:10px; letter-spacing:.07em; text-transform:uppercase;
+  color:var(--ink-3); }
+
+/* qualities */
+.duo { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+.panel { border-radius:13px; padding:20px 22px; border:1px solid var(--line-2); background:var(--card); }
+.panel--a { border-left:3px solid var(--rose); }
+.panel--b { border-left:3px solid var(--slate); }
+.panel h4 { font-size:17.5px; margin-bottom:11px; }
+.panel ul { margin:0; padding:0; list-style:none; display:grid; gap:7px; }
+.panel li { font-size:14.5px; color:var(--ink-2); padding-left:16px; position:relative; }
+.panel li::before { content:""; position:absolute; left:0; top:9px; width:5px; height:5px;
+  border-radius:50%; }
+.panel--a li::before { background:var(--rose); }
+.panel--b li::before { background:var(--slate); }
+
+/* messages */
+.mgrid { display:grid; grid-template-columns:repeat(auto-fit,minmax(258px,1fr)); gap:12px; }
+.mcard { background:var(--card); border:1px solid var(--line-2); border-radius:12px; padding:17px 19px; }
+.mcard__n { font-family:var(--mono); font-size:9.5px; letter-spacing:.12em; color:var(--rose); }
+.mcard h4 { font-size:16.5px; margin:3px 0 6px; }
+.mcard p { margin:0; font-size:14.2px; color:var(--ink-2); }
+
+/* rev */
+.rev { list-style:none; margin:0; padding:0; display:grid; gap:7px; }
+.rev li { position:relative; padding:9px 14px 9px 34px; background:var(--card);
+  border:1px solid var(--line-2); border-radius:9px; font-size:14.8px; color:var(--ink-2); }
+.rev li::before { content:""; position:absolute; left:15px; top:17px; width:6px; height:6px;
+  border-radius:50%; background:var(--rose); }
+
+.foot { margin-top:64px; padding-top:24px; border-top:1px solid var(--line); }
+.foot h4 { font-family:var(--mono); font-size:10.5px; letter-spacing:.16em; text-transform:uppercase;
+  color:var(--ink-3); margin-bottom:8px; }
+.foot p { font-size:13.6px; color:var(--ink-3); max-width:80ch; }
+
+.reveal { opacity:0; transform:translateY(14px);
+  transition:opacity .6s ease var(--d,0ms), transform .6s ease var(--d,0ms); }
+.reveal.in { opacity:1; transform:none; }
+
+@media (max-width:860px) {
+  .duo { grid-template-columns:1fr; }
+}
+@media (max-width:600px) {
+  .wrap { padding:0 17px 70px; }
+  .hero { padding:48px 0 26px; }
+  .story { padding-left:24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation:none !important; transition:none !important; }
+  .reveal, .scene { opacity:1 !important; transform:none !important; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div class="hero__kicker">कक्षा 11 · संस्कृत · भास्वती · पाठ 8</div>
+  <h1>सङ्गीतानुरागी सुब्बण्णः</h1>
+  <p class="hero__sub">संगीत से प्रेम करने वाला सुब्बण्ण</p>
+  <p class="hero__note">यह पाठ एक सच्ची बात कहता है — <b>प्रतिभा जन्मजात होती है, पर उसे फलने-फूलने के लिए पहचान और प्रोत्साहन चाहिए</b>। एक बालक, एक गाना, और एक राजा जो आगे देख सकता है।</p>
+  <div class="chips"><span class="chip">स्रोत: ‘सुब्बण्ण’ उपन्यास</span><span class="chip">मूल लेखक: मास्ति वेङ्कटेश अय्यङ्गार</span><span class="chip">अनुवादक: हो. ना. वेङ्कटेश शर्मा</span><span class="chip">विधा: गद्य</span></div>
+  <div class="rule"></div>
+</header>
+
+<section id="story">
+  <div class="sechead"><span class="sechead__num">01</span>
+    <div><h2>कथा</h2><p>एक बालक, एक गाना, एक राजा</p></div></div>
+  <div class="storybar">
+    <button class="btn" id="playBtn">कथा चलाइए</button>
+    <button class="btn btn--ghost" id="replayBtn">फिर से</button>
+    <div class="rail" id="rail"></div>
+  </div>
+  <div class="story">
+<article class="scene" data-scene="0"><div class="scene__no">1</div><div class="scene__body"><h4>संगीत से प्रेम करने वाला बालक</h4><p><b>सुब्बण्ण</b> एक <b>पुराणिक शास्त्री</b> का पुत्र है — पिता पुराण-प्रवचन करते हैं। पर बालक की रुचि किसी ने नहीं सिखाई; वह <b>जन्मजात</b> है — संगीत में उसका सहज अभिलाष। रुचि भीतर थी, पर अभी किसी ने सुनी नहीं थी।</p></div></article>
+<article class="scene" data-scene="1"><div class="scene__no">2</div><div class="scene__body"><h4>राजभवन का अवसर</h4><p>एक दिन पिता उसे <b>राजभवन</b> ले जाते हैं। वहाँ अन्तःपुर की स्त्रियों के सम्मुख पुराण-प्रवचन आरम्भ होता है — और प्रवचन से पहले पिता अपने पुत्र से एक श्लोक गवाते हैं। यही ‘अवसर’ है जिसका पाठ में उल्लेख है — ‘राजभवने संवृत्तया सङ्गत्या’।</p></div></article>
+<article class="scene" data-scene="2"><div class="scene__no">3</div><div class="scene__body"><h4>पहला गान — ‘शुक्लाम्बरधरम्’</h4><p>सुब्बण्ण <b>‘शुक्लाम्बरधरम्…’</b> श्लोक गाता है — यह गणेश-वन्दना है, जो किसी भी शुभ कार्य के आरम्भ में गाई जाती है। उसका स्वर मधुर है; सुनकर वहाँ उपस्थित <b>सभी प्रसन्न</b> हो जाते हैं।</p></div></article>
+<article class="scene" data-scene="3"><div class="scene__no">4</div><div class="scene__body"><h4>राजा का आगमन</h4><p>कुछ समय बाद <b>राजा</b> आकर बैठते हैं और पुराण सुनने लगते हैं। पिता के पास बैठा सुब्बण्ण पुराण तो सुनता है, पर बीच-बीच में <b>आश्चर्य से राजा को देखता</b> है — उनका सुन्दर मुख, विशाल तिलक, और शोभा बढ़ाने वाली दाढ़ी-मूँछ। राजा भी उसे दो-तीन बार देखकर सोचते हैं — <b>‘चतुरोऽयं बालः’</b>।</p></div></article>
+<article class="scene" data-scene="4"><div class="scene__no">5</div><div class="scene__body"><h4>‘क्या तुम पुराण-प्रवचन करोगे?’</h4><p>पुराण समाप्त होता है। राजा पूछते हैं — ‘क्या यह बालक आपका पुत्र है?’ शास्त्री कहते हैं — ‘हाँ, महाप्रभो।’ फिर राजा बालक से पूछते हैं — <b>‘क्या तुम भी पिता की तरह पुराण-प्रवचन करोगे?’</b></p></div></article>
+<article class="scene" data-scene="5"><div class="scene__no">6</div><div class="scene__body"><h4>‘मैं संगीत गाता हूँ’</h4><p>सुब्बण्ण बिना झिझक उत्तर देता है — <b>‘अहं पुराणप्रवचनं न करोमि। सङ्गीतं गायामि।’</b> राजा कहते हैं — ‘अच्छा! तो एक गान सुन लें।’ और वह तुरन्त <b>‘श्रीराघवं दशरथात्मजम्…’</b> संगीत के मार्ग से सुनाता है — फिर बताता है कि <b>‘कस्तूरीतिलकम्…’</b> भी उसे कण्ठस्थ है।</p></div></article>
+<article class="scene" data-scene="6"><div class="scene__no">7</div><div class="scene__body"><h4>पुरस्कार</h4><p>महाराज को बहुत सन्तोष होता है। वे पुरस्कार में <b>ताम्बूल एवं उत्तरीय वस्त्र</b> देते हैं और कहते हैं — <b>‘त्वं मेधावी असि’</b> — तुम मेधावी हो; संगीत भली-भाँति सीखकर गाने का अभ्यास करो; आगे और अधिक पुरस्कार मिलेगा।</p></div></article>
+<article class="scene" data-scene="7"><div class="scene__no">8</div><div class="scene__body"><h4>राजा की दूरदृष्टि</h4><p>अन्त में राजा शास्त्री से कहते हैं — ‘यह कुमार चतुर है; इसकी <b>शिक्षा भली-भाँति कराई जाए</b>। <b>प्रायः महाकुशलो भविष्यति</b> — यह आगे बड़ा कलाकार होगा।’ और शास्त्री पुत्र के साथ घर लौट जाते हैं — पर अब बालक के पास केवल रुचि नहीं, <b>मार्ग</b> भी है।</p></div></article>
+  </div>
+</section>
+
+<section id="patra">
+  <div class="sechead"><span class="sechead__num">02</span>
+    <div><h2>पात्र-परिचय</h2><p>तीन पात्र, तीन भूमिकाएँ</p></div></div>
+  <div class="pgrid">
+<article class="pcard reveal" style="--d:0ms"><h4>सुब्बण्णः</h4><span class="pcard__tag">बालक · नायक</span><p>संगीत में जन्मजात रुचि; तीन श्लोक कण्ठस्थ; राजा के सामने भी स्पष्ट और विनम्र। वह झूठ नहीं बोलता कि ‘मैं पुराण-प्रवचन करता हूँ’ — वह कहता है, <b>‘मैं संगीत गाता हूँ।’</b></p></article>
+<article class="pcard reveal" style="--d:70ms"><h4>पुराणिकशास्त्री</h4><span class="pcard__tag">पिता · विद्वान</span><p>पुराण-प्रवचन करते हैं। वे बालक को <b>अवसर</b> देते हैं — अपने साथ राजभवन ले जाते हैं और प्रवचन से पहले उससे श्लोक गवाते हैं। यही अवसर आगे सब कुछ बदल देता है।</p></article>
+<article class="pcard reveal" style="--d:140ms"><h4>राजा</h4><span class="pcard__tag">संरक्षक · प्रतिभा-पारखी</span><p>वे केवल दण्ड देने वाले नहीं — <b>कला के संरक्षक</b> हैं। सुनते हैं, पहचानते हैं, पुरस्कार देते हैं, अभ्यास का निर्देश देते हैं, और पिता को शिक्षा का परामर्श देते हैं।</p></article>
+  </div>
+</section>
+
+<section id="geet">
+  <div class="sechead"><span class="sechead__num">03</span>
+    <div><h2>तीन गीत</h2><p>जो श्लोक सुब्बण्ण ने गाए</p></div></div>
+  <div class="ggrid">
+<article class="gcard reveal" style="--d:0ms"><div class="gcard__top"><h4>शुक्लाम्बरधरम्…</h4><span class="gcard__tag">गणेश-वन्दना</span></div><p>किसी भी शुभ कार्य के आरम्भ में गाई जाती है — इसीलिए पुराण-प्रवचन से पहले पिता ने यही श्लोक गवाया।</p><span class="gcard__when">पिता के आदेश पर</span></article>
+<article class="gcard reveal" style="--d:80ms"><div class="gcard__top"><h4>श्रीराघवं दशरथात्मजम्…</h4><span class="gcard__tag">श्रीराम-स्तुति</span></div><p>रामभक्ति परम्परा का प्रसिद्ध स्तोत्र — सुब्बण्ण ने इसे <b>संगीत के मार्ग से</b>, अर्थात् राग एवं सुर में गाया।</p><span class="gcard__when">राजा के आग्रह पर</span></article>
+<article class="gcard reveal" style="--d:160ms"><div class="gcard__top"><h4>कस्तूरीतिलकम्…</h4><span class="gcard__tag">श्रीकृष्ण-स्तुति</span></div><p>कृष्णभक्ति परम्परा का स्तोत्र। सुब्बण्ण ने स्वयं बताया कि यह भी उसे <b>कण्ठस्थ</b> है — यह उसकी आत्म-प्रस्तुति एवं उत्साह दिखाता है।</p><span class="gcard__when">उसने स्वयं बताया</span></article>
+  </div>
+</section>
+
+<section id="gun">
+  <div class="sechead"><span class="sechead__num">04</span>
+    <div><h2>सुब्बण्ण के गुण</h2><p>बालक में क्या-क्या था</p></div></div>
+  <div class="duo">
+    <div class="panel panel--a">
+      <h4>SUBBANṆASYA GUṆĀḤ</h4>
+      <ul>
+<li class="reveal" style="--d:0ms"><b>सङ्गीतप्रेमी</b> — बचपन से संगीत में सहज रुचि</li>
+<li class="reveal" style="--d:55ms"><b>प्रतिभाशाली</b> — तीन श्लोक कण्ठस्थ, और सुर में गाने की क्षमता</li>
+<li class="reveal" style="--d:110ms"><b>स्पष्टवादी</b> — राजा से भी सच कहा: ‘मैं पुराण-प्रवचन नहीं करता’</li>
+<li class="reveal" style="--d:165ms"><b>विनम्र</b> — कठोर सत्य भी आदरपूर्वक कहा</li>
+<li class="reveal" style="--d:220ms"><b>आज्ञाकारी</b> — पिता के कहते ही गाया, राजा के कहते ही तुरन्त सुनाया</li>
+<li class="reveal" style="--d:275ms"><b>निर्भीक एवं उत्साही</b> — बड़े दरबार में भी सहज गाया</li>
+      </ul>
+    </div>
+    <div class="panel panel--b">
+      <h4>RĀJÑAḤ GUṆĀḤ</h4>
+      <ul>
+<li class="reveal" style="--d:0ms"><b>कलाप्रेमी</b> — स्वयं पुराण-प्रवचन सुनने आते हैं</li>
+<li class="reveal" style="--d:55ms"><b>प्रतिभा-पारखी</b> — बालक की चतुराई एवं कौशल तुरन्त पहचाना</li>
+<li class="reveal" style="--d:110ms"><b>उदार</b> — ताम्बूल, उत्तरीय वस्त्र और आगे अधिक पुरस्कार का आश्वासन</li>
+<li class="reveal" style="--d:165ms"><b>प्रोत्साहक</b> — केवल प्रशंसा नहीं, अभ्यास एवं शिक्षा का निर्देश</li>
+<li class="reveal" style="--d:220ms"><b>दूरदर्शी</b> — ‘प्रायः महाकुशलो भविष्यति’ — भविष्य देख लिया</li>
+<li class="reveal" style="--d:275ms"><b>अभिभावक-जागरूक</b> — पिता से कहा कि शिक्षा पर ध्यान दिया जाए</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="sandesh">
+  <div class="sechead"><span class="sechead__num">05</span>
+    <div><h2>पाठ के तीन सन्देश</h2><p>जो आज भी काम के हैं</p></div></div>
+  <div class="mgrid">
+<article class="mcard reveal" style="--d:0ms"><span class="mcard__n">01</span><h4>प्रतिभा जन्मजात होती है — पर पहचाननी पड़ती है</h4><p>सुब्बण्ण की रुचि स्वयं प्रकट हुई, पर उसे <b>देखने वाला</b> चाहिए था — पहले पिता ने अवसर दिया, फिर राजा ने पहचाना। अकेली प्रतिभा अधूरी है।</p></article>
+<article class="mcard reveal" style="--d:80ms"><span class="mcard__n">02</span><h4>प्रशंसा के साथ प्रशिक्षण आवश्यक है</h4><p>राजा ने केवल पुरस्कार नहीं दिया — कहा <b>‘शिक्षित्वा… अभ्यस्यतु’</b> — सीखो और अभ्यास करो। प्रशंसा मनोबल देती है, अभ्यास क्षमता।</p></article>
+<article class="mcard reveal" style="--d:160ms"><span class="mcard__n">03</span><h4>अभिभावकों एवं समाज का दायित्व</h4><p>राजा ने पिता से कहा — ‘इसकी शिक्षा भली-भाँति कराई जाए।’ अर्थात् <b>प्रतिभा-पोषण केवल बच्चे का काम नहीं</b> — परिवार, गुरु और समाज — तीनों का दायित्व है।</p></article>
+  </div>
+</section>
+
+<section id="rev">
+  <div class="sechead"><span class="sechead__num">06</span>
+    <div><h2>परीक्षा की दृष्टि से</h2><p>एक नज़र में सब कुछ</p></div></div>
+  <ul class="rev">
+<li class="reveal" style="--d:0ms">स्रोत — ‘सुब्बण्ण’ उपन्यास (कन्नड़) का संस्कृत अनुवाद; मूल लेखक — मास्ति वेङ्कटेश अय्यङ्गार।</li>
+<li class="reveal" style="--d:45ms">संस्कृत अनुवादक — हो. ना. वेङ्कटेश शर्मा।</li>
+<li class="reveal" style="--d:90ms">विधा — गद्य (कथा); नायक — सुब्बण्ण, पुराणिक शास्त्री का पुत्र।</li>
+<li class="reveal" style="--d:135ms">पहला श्लोक — ‘शुक्लाम्बरधरम्’ (पिता के आदेश पर, गणेश-वन्दना)।</li>
+<li class="reveal" style="--d:180ms">दूसरा श्लोक — ‘श्रीराघवं दशरथात्मजम्’ (राजा के आग्रह पर, राम-स्तुति)।</li>
+<li class="reveal" style="--d:225ms">तीसरा श्लोक — ‘कस्तूरीतिलकम्’ (कण्ठस्थ बताया, कृष्ण-स्तुति)।</li>
+<li class="reveal" style="--d:270ms">पुरस्कार — ताम्बूल एवं उत्तरीय वस्त्र।</li>
+<li class="reveal" style="--d:315ms">राजा का आशीर्वाद — ‘प्रायः महाकुशलो भविष्यति’।</li>
+  </ul>
+</section>
+
+<footer class="foot">
+  <h4>टिप्पणी</h4>
+  <p>यह पृष्ठ NCERT ‘भास्वती’ (कक्षा 11) के आठवें पाठ ‘सङ्गीतानुरागी सुब्बण्णः’ पर आधारित अध्ययन-सामग्री है — कन्नड़ उपन्यास ‘सुब्बण्ण’ के संस्कृत अनुवाद से। यह पाठ कुछ पुस्तक-सूचियों में ‘पाठ 7’ तथा कुछ में ‘पाठ 8’ कहा जाता है — विषय एक ही है। तीनों श्लोक प्रसिद्ध स्तोत्रों के प्रारम्भिक श्लोक हैं; यहाँ उनका परिचय एवं महत्व दिया गया है।</p>
+</footer>
+
+</div>
+<script>
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var items = document.querySelectorAll('.reveal');
+  if (reduce || !('IntersectionObserver' in window)) {
+    items.forEach(function (el) { el.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    items.forEach(function (el) { io.observe(el); });
+  }
+
+  var scenes = Array.prototype.slice.call(document.querySelectorAll('.scene'));
+  var rail = document.getElementById('rail');
+  var playBtn = document.getElementById('playBtn');
+  var replayBtn = document.getElementById('replayBtn');
+  var idx = 0, timer = null, playing = false;
+
+  scenes.forEach(function () { rail.appendChild(document.createElement('span')); });
+  var dots = Array.prototype.slice.call(rail.children);
+
+  function paint() {
+    scenes.forEach(function (s, i) { s.classList.toggle('is-active', i <= idx); });
+    dots.forEach(function (d, i) { d.classList.toggle('on', i === idx); });
+  }
+  function step() {
+    if (idx < scenes.length - 1) {
+      idx++; paint();
+      var r = scenes[idx].getBoundingClientRect();
+      if (r.bottom > window.innerHeight - 40 || r.top < 60) {
+        scenes[idx].scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+      }
+    } else { stop(); }
+  }
+  function start() {
+    if (playing) return;
+    playing = true; playBtn.textContent = '\u275A\u275A';
+    if (idx >= scenes.length - 1) { idx = 0; paint(); }
+    timer = setInterval(step, 2600);
+  }
+  function stop() {
+    playing = false; clearInterval(timer);
+    playBtn.textContent = playBtn.getAttribute('data-label');
+  }
+  playBtn.setAttribute('data-label', playBtn.textContent);
+  playBtn.addEventListener('click', function () { playing ? stop() : start(); });
+  replayBtn.addEventListener('click', function () {
+    stop(); idx = 0; paint();
+    scenes[0].scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+  });
+
+  paint();
+  if (!reduce && 'IntersectionObserver' in window) {
+    var sio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting && !playing) {
+          var i = scenes.indexOf(e.target);
+          if (i > idx) { idx = i; paint(); }
+        }
+      });
+    }, { threshold: 0.6 });
+    scenes.forEach(function (s) { sio.observe(s); });
+  }
+})();
+</script>
+</body>
+</html>

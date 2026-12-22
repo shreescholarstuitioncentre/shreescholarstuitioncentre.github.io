@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sauvarṇo Nakulaḥ — The golden mongoose — from the Mahābhārata</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper:#f6f3ea; --ink:#1d2429; --ink-2:#43505a; --ink-3:#7c8891;
+  --line:rgba(29,36,41,.15); --line-2:rgba(29,36,41,.07);
+  --navy:#1f2d3d; --navy-dim:#dde4ea;
+  --copper:#b06a3b; --copper-dim:#f4e6db;
+  --sand:#c9a86a; --sand-dim:#f6eedb;
+  --sage:#6f8a6b; --sage-dim:#e6ece3;
+  --card:#fffdf7;
+  --serif:"Instrument Serif", Georgia, serif;
+  --sans:"DM Sans", system-ui, sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, monospace;
+}
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:var(--sans); font-size:16.5px; line-height:1.78;
+  -webkit-font-smoothing:antialiased;
+  background-image:repeating-linear-gradient(0deg, rgba(29,36,41,.014) 0 1px, transparent 1px 27px);
+}
+.wrap { max-width:1120px; margin:0 auto; padding:0 26px 90px; }
+h1,h2,h3,h4 { font-family:var(--serif); font-weight:600; line-height:1.25; margin:0; }
+p { margin:0 0 .85em; }
+b { font-weight:600; color:var(--ink); }
+
+/* dark navy hero */
+.hero { background:var(--navy); color:#f4efe2; margin:0 -26px; padding:64px 26px 52px;
+  border-bottom:3px solid var(--sand); }
+.hero__kicker { font-family:var(--mono); font-size:11.5px; letter-spacing:.19em; text-transform:uppercase;
+  color:var(--sand); display:flex; align-items:center; gap:10px; }
+.hero__kicker::before { content:""; width:26px; height:1px; background:var(--sand); }
+.hero h1 { font-size:clamp(30px,5.2vw,60px); margin:16px 0 6px; letter-spacing:-.015em; color:#fdfaf2; }
+.hero__sub { font-family:var(--serif); font-style:italic; font-size:clamp(17px,2.3vw,23px);
+  color:#bcc8d2; margin:0 0 22px; }
+.hero__note { max-width:66ch; font-size:17px; color:#dbe2e8; }
+.hero__note b { color:#e8cfa0; }
+.chips { display:flex; flex-wrap:wrap; gap:8px; margin:22px 0 0; }
+.chip { font-family:var(--mono); font-size:11px; letter-spacing:.06em; padding:5px 11px;
+  border:1px solid rgba(244,239,226,.2); border-radius:999px; color:#cdd6dd; }
+
+section { padding:54px 0 8px; scroll-margin-top:20px; }
+.sechead { display:flex; gap:14px; align-items:flex-start; margin-bottom:26px; }
+.sechead__num { font-family:var(--mono); font-size:11px; letter-spacing:.1em; color:var(--copper);
+  border:1px solid var(--copper); border-radius:4px; padding:3px 7px; margin-top:7px; flex:0 0 auto; }
+.sechead h2 { font-size:clamp(24px,3.4vw,34px); letter-spacing:-.01em; }
+.sechead p { margin:5px 0 0; color:var(--ink-3); font-size:14.5px; }
+
+/* story */
+.storybar { display:flex; align-items:center; gap:12px; margin-bottom:24px; flex-wrap:wrap; }
+.btn { font-family:var(--mono); font-size:11.5px; letter-spacing:.08em; text-transform:uppercase;
+  padding:9px 16px; border-radius:999px; border:1px solid var(--ink); background:var(--ink);
+  color:var(--paper); cursor:pointer; transition:transform .18s, background .18s; }
+.btn:hover { transform:translateY(-1px); background:var(--copper); border-color:var(--copper); }
+.btn--ghost { background:transparent; color:var(--ink); border-color:var(--line); }
+.btn--ghost:hover { background:var(--card); color:var(--ink); border-color:var(--ink); }
+.rail { display:flex; gap:5px; margin-left:auto; }
+.rail span { width:22px; height:3px; border-radius:2px; background:var(--line); transition:background .3s; }
+.rail span.on { background:var(--sand); }
+.story { position:relative; padding-left:30px; }
+.story::before { content:""; position:absolute; left:9px; top:10px; bottom:10px; width:1px;
+  background:linear-gradient(var(--copper), var(--navy)); opacity:.36; }
+.scene { position:relative; margin:0 0 16px; padding:18px 22px; border-radius:14px;
+  background:var(--card); border:1px solid var(--line-2);
+  opacity:.42; transform:translateY(6px);
+  transition:opacity .55s ease, transform .55s ease, border-color .45s, box-shadow .45s; }
+.scene::before { content:""; position:absolute; left:-26px; top:26px; width:11px; height:11px;
+  border-radius:50%; background:var(--paper); border:1.5px solid var(--ink-3); transition:all .4s; }
+.scene.is-active { opacity:1; transform:none; border-color:rgba(176,106,59,.34);
+  box-shadow:0 10px 30px -18px rgba(29,36,41,.5); }
+.scene.is-active::before { background:var(--copper); border-color:var(--copper);
+  box-shadow:0 0 0 4px rgba(176,106,59,.13); }
+.scene__no { font-family:var(--mono); font-size:10.5px; letter-spacing:.16em; color:var(--copper); }
+.scene h4 { font-size:20px; margin:2px 0 6px; }
+.scene p { margin:0; color:var(--ink-2); font-size:15.6px; }
+
+/* characters */
+.pgrid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px; }
+.pcard { background:var(--card); border:1px solid var(--line-2); border-radius:13px; padding:17px 19px;
+  transition:transform .22s, border-color .22s, box-shadow .22s; }
+.pcard:hover { transform:translateY(-3px); border-color:rgba(31,45,61,.35);
+  box-shadow:0 12px 26px -20px rgba(29,36,41,.6); }
+.pcard h4 { font-size:18px; margin-bottom:5px; }
+.pcard__tag { font-family:var(--mono); font-size:10px; letter-spacing:.05em;
+  color:var(--sage); background:var(--sage-dim); padding:3px 9px; border-radius:5px;
+  display:inline-block; margin-bottom:9px; }
+.pcard p { font-size:14.2px; color:var(--ink-2); margin:0; }
+
+/* concept */
+.concept { background:var(--sand-dim); border:1px solid rgba(201,168,106,.4); border-radius:14px;
+  padding:24px 26px; }
+.concept h4 { font-family:var(--serif); font-size:24px; color:var(--copper); margin-bottom:8px; }
+.concept p { font-size:15.4px; color:var(--ink-2); margin:0; }
+
+/* verses */
+.vgrid { display:grid; gap:11px; }
+.vcard { background:var(--card); border:1px solid var(--line-2); border-radius:12px;
+  padding:18px 21px; border-left:2px solid var(--sand); }
+.vcard__n { font-family:var(--mono); font-size:9.5px; letter-spacing:.13em; text-transform:uppercase;
+  color:var(--copper); }
+.vcard__sa { font-family:var(--serif); font-size:17.5px; line-height:1.95; margin:6px 0 9px; }
+.vcard__tr { margin:0; font-size:14.6px; color:var(--ink-2); }
+
+/* messages */
+.mgrid { display:grid; grid-template-columns:repeat(auto-fit,minmax(258px,1fr)); gap:12px; }
+.mcard { background:var(--card); border:1px solid var(--line-2); border-radius:12px; padding:17px 19px; }
+.mcard__n { font-family:var(--mono); font-size:9.5px; letter-spacing:.12em; color:var(--copper); }
+.mcard h4 { font-size:16.5px; margin:3px 0 6px; }
+.mcard p { margin:0; font-size:14.2px; color:var(--ink-2); }
+
+/* rev */
+.rev { list-style:none; margin:0; padding:0; display:grid; gap:7px; }
+.rev li { position:relative; padding:9px 14px 9px 34px; background:var(--card);
+  border:1px solid var(--line-2); border-radius:9px; font-size:14.8px; color:var(--ink-2); }
+.rev li::before { content:""; position:absolute; left:15px; top:17px; width:6px; height:6px;
+  border-radius:50%; background:var(--copper); }
+
+.foot { margin-top:64px; padding-top:24px; border-top:1px solid var(--line); }
+.foot h4 { font-family:var(--mono); font-size:10.5px; letter-spacing:.16em; text-transform:uppercase;
+  color:var(--ink-3); margin-bottom:8px; }
+.foot p { font-size:13.6px; color:var(--ink-3); max-width:80ch; }
+
+.reveal { opacity:0; transform:translateY(14px);
+  transition:opacity .6s ease var(--d,0ms), transform .6s ease var(--d,0ms); }
+.reveal.in { opacity:1; transform:none; }
+
+@media (max-width:600px) {
+  .wrap { padding:0 17px 70px; }
+  .hero { margin:0 -17px; padding:44px 17px 38px; }
+  .story { padding-left:24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation:none !important; transition:none !important; }
+  .reveal, .scene { opacity:1 !important; transform:none !important; }
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero__kicker">Class 11 · Sanskrit · Bhaswati · Chapter 2</div>
+  <h1>Sauvarṇo Nakulaḥ</h1>
+  <p class="hero__sub">The golden mongoose — from the Mahābhārata</p>
+  <p class="hero__note">Yudhiṣṭhira's great Aśvamedha sacrifice had just ended — when out came a mongoose, half its body turned to gold. It said: <b>‘This sacrifice is not equal to one prastha of sattu.’</b></p>
+  <div class="chips"><span class="chip">Source: Mahābhārata</span><span class="chip">Aśvamedhika Parva</span><span class="chip">Form: narrative</span><span class="chip">Theme: the greatness of giving</span></div>
+</header>
+
+<div class="wrap">
+
+<section id="story">
+  <div class="sechead"><span class="sechead__num">01</span>
+    <div><h2>The Story</h2><p>From the sacrifice to the sattu</p></div></div>
+  <div class="storybar">
+    <button class="btn" id="playBtn">Play the story</button>
+    <button class="btn btn--ghost" id="replayBtn">Replay</button>
+    <div class="rail" id="rail"></div>
+  </div>
+  <div class="story">
+<article class="scene" data-scene="0"><div class="scene__no">1</div><div class="scene__body"><h4>The Aśvamedha sacrifice</h4><p>King <b>Yudhiṣṭhira</b> performed the great <b>Aśvamedha</b> sacrifice according to the rules. The rite was completed, the priests were paid their dakṣiṇā, everything was done properly — <b>‘the sacrifice was over’</b>. Everyone thought: what could possibly be lacking now?</p></div></article>
+<article class="scene" data-scene="1"><div class="scene__no">2</div><div class="scene__body"><h4>The golden mongoose</h4><p>Then a <b>mongoose</b> came out of its hole. <b>Half its body was of gold</b> — <b>‘rukmapārśvaḥ’</b>. It was not afraid but bold — <b>‘dhṛṣṭo bilaśayo mahān’</b> — and it began to speak in <b>human speech</b>.</p></div></article>
+<article class="scene" data-scene="2"><div class="scene__no">3</div><div class="scene__body"><h4>‘Not equal to it’</h4><p>The mongoose says — <b>‘O kings! This sacrifice of yours is not equal even to the one prastha of sattu given by an uñchavṛtti brahmin living in Kurukṣetra.’</b> The assembly falls silent.</p></div></article>
+<article class="scene" data-scene="3"><div class="scene__no">4</div><div class="scene__body"><h4>The brahmin of Kurukṣetra</h4><p>The mongoose tells of a brahmin in Kurukṣetra who lived by <b>uñchavṛtti</b> — gleaning fallen grain from the fields. He was <b>kāpotī</b> — content with little, like a pigeon.</p></div></article>
+<article class="scene" data-scene="4"><div class="scene__no">5</div><div class="scene__body"><h4>Four lives, one family</h4><p>With him were his <b>wife, son and daughter-in-law</b>. He himself was the fourth, old, <b>righteous and self-controlled</b> — <b>‘with wife, with son, with daughter-in-law, established in tapas’</b>. All four lived in austerity; the house held no stores.</p></div></article>
+<article class="scene" data-scene="5"><div class="scene__no">6</div><div class="scene__body"><h4>Famine and six watches</h4><p>Then came a <b>terrible famine</b> — even herbs dried up, everyone was left without goods. For <b>six watches</b> of the day the brahmin got nothing; sometimes he ate only in the sixth. Then one day he obtained <b>one prastha of barley</b>.</p></div></article>
+<article class="scene" data-scene="6"><div class="scene__no">7</div><div class="scene__body"><h4>Four kudavas of sattu</h4><p>The four of them made <b>sattu</b> from the barley, offered the oblation with prayer, and divided it — <b>one kudava each</b>. That was all the food there was, after six watches of hunger.</p></div></article>
+<article class="scene" data-scene="7"><div class="scene__no">8</div><div class="scene__body"><h4>The guest arrives</h4><p>Just then a <b>guest</b> arrived, faint with hunger. All four were glad; they brought him into the hut, gave him <b>arghya, pādya and a seat</b>, and said — ‘these sattu are pure, earned by our own rule; take them.’ They gave him <b>their whole share</b>.</p></div></article>
+<article class="scene" data-scene="8"><div class="scene__no">9</div><div class="scene__body"><h4>Dharma himself</h4><p>The guest was <b>Dharma</b> in human form. He sent them to the world of the gods. And the mongoose's <b>head turned to gold</b> — from the fragrance of the sattu, the moisture of water, the touch of divine flowers and that brahmin's austerity. That is why it says, <b>‘this sacrifice is not equal to it.’</b></p></div></article>
+  </div>
+</section>
+
+<section id="patra">
+  <div class="sechead"><span class="sechead__num">02</span>
+    <div><h2>The Characters</h2><p>Five characters, five roles</p></div></div>
+  <div class="pgrid">
+<article class="pcard reveal" style="--d:0ms"><h4>The mongoose</h4><span class="pcard__tag">witness · narrator</span><p>Half of its body golden, yet <b>humble and truthful</b>. It slanders no one — it simply states a <b>measure</b>: ‘your sacrifice is not equal to that.’</p></article>
+<article class="pcard reveal" style="--d:65ms"><h4>The uñchavṛtti brahmin</h4><span class="pcard__tag">the giver · the ascetic</span><p>He lives by gleaning, yet gives <b>his entire meal</b> to a guest. He had nothing to give — <b>except his own share</b>.</p></article>
+<article class="pcard reveal" style="--d:130ms"><h4>Wife, son, daughter-in-law</h4><span class="pcard__tag">partners in sacrifice</span><p>They do not object — <b>all four</b> give up their portion. The gift was not one man's decision but <b>the whole family's</b>.</p></article>
+<article class="pcard reveal" style="--d:195ms"><h4>The guest (Dharma)</h4><span class="pcard__tag">the tester</span><p>He is not merely hungry — he is <b>the test</b>. He asked for nothing; his <b>condition</b> was the request. At the end he reveals himself.</p></article>
+<article class="pcard reveal" style="--d:260ms"><h4>Yudhiṣṭhira</h4><span class="pcard__tag">the sacrificer</span><p>He performs a vast sacrifice, yet on hearing this he <b>accepts the truth</b>. The lesson's question is precisely this — <b>what is a great gift?</b></p></article>
+  </div>
+</section>
+
+<section id="unchha">
+  <div class="sechead"><span class="sechead__num">03</span>
+    <div><h2>What Is Uñchavṛtti?</h2><p>The brahmin's livelihood</p></div></div>
+  <div class="concept reveal">
+    <h4>Uñchavṛtti</h4>
+    <p>Living by <b>picking up fallen grain</b> left in the fields after harvest. There is no begging, no stealing, no burden on anyone — only <b>labour and contentment</b>. ‘Kāpotī’ means the same: <b>content with little, like a pigeon</b>. That is why his gift became so great — one who had nothing gave <b>everything he had</b>.</p>
+  </div>
+</section>
+
+<section id="shlok">
+  <div class="sechead"><span class="sechead__num">04</span>
+    <div><h2>Four Key Verses</h2><p>Text and meaning</p></div></div>
+  <div class="vgrid">
+<article class="vcard reveal" style="--d:0ms"><span class="vcard__n">Verse 1</span><p class="vcard__sa">सक्तुप्रस्थेन वो नायं यज्ञस्तुल्यो नराधिपाः।<br/>उञ्छवृत्तेर्वदान्यस्य कुरुक्षेत्रनिवासिनः॥</p><p class="vcard__tr">O kings! This sacrifice of yours is not equal even to the one prastha of sattu given by that generous uñchavṛtti brahmin living in Kurukṣetra.</p></article>
+<article class="vcard reveal" style="--d:80ms"><span class="vcard__n">Verse 2</span><p class="vcard__sa">धर्मक्षेत्रे कुरुक्षेत्रे धर्मज्ञैर्बहुभिर्वृते।<br/>उञ्छवृत्तिर्द्विजः कश्चित्कापोतिरभवत्पुरा॥</p><p class="vcard__tr">In Kurukṣetra, the field of dharma, thronged with many knowers of dharma, there once lived a kāpotī brahmin who lived by gleaning.</p></article>
+<article class="vcard reveal" style="--d:160ms"><span class="vcard__n">Verse 3</span><p class="vcard__sa">सभार्यः सह पुत्रेण सस्नुषस्तपसि स्थितः।<br/>वधूचतुर्थो वृद्धः स धर्मात्मा नियतेन्द्रियः॥</p><p class="vcard__tr">With his wife, with his son and with his daughter-in-law he was established in austerity — old, righteous, of restrained senses, the fourth being the daughter-in-law.</p></article>
+<article class="vcard reveal" style="--d:240ms"><span class="vcard__n">Verse 4</span><p class="vcard__sa">षष्ठे काले कदाचिच्च तस्याहारो न विद्यते।<br/>भुङ्क्तेऽन्यस्मिन्कदाचित्स षष्ठे काले द्विजोत्तमः॥</p><p class="vcard__tr">Sometimes in the sixth watch he had no food at all; sometimes that best of brahmins ate only in the sixth watch.</p></article>
+  </div>
+</section>
+
+<section id="sandesh">
+  <div class="sechead"><span class="sechead__num">05</span>
+    <div><h2>Three Messages</h2><p>The true measure of giving</p></div></div>
+  <div class="mgrid">
+<article class="mcard reveal" style="--d:0ms"><span class="mcard__n">01</span><h4>The measure of a gift is sacrifice, not quantity</h4><p>Yudhiṣṭhira gave much — but he had much. The brahmin gave <b>little</b> — but it was <b>all he had</b>. That is why the mongoose weighs his gift heavier.</p></article>
+<article class="mcard reveal" style="--d:80ms"><span class="mcard__n">02</span><h4>Hospitality is the highest dharma</h4><p>All four bore their hunger and fed the guest first — <b>arghya, pādya, a seat and food</b>. The lesson says: <b>the guest is divine</b> — and service to him admits no delay.</p></article>
+<article class="mcard reveal" style="--d:160ms"><span class="mcard__n">03</span><h4>Pride makes a gift small</h4><p>Even a vast sacrifice keeps the smell of ego; the gleaner's gift had <b>compassion</b> in it. Hence the lesson's conclusion — <b>the worth of a gift lies in the giver's feeling</b>, not in the size of the thing.</p></article>
+  </div>
+</section>
+
+<section id="rev">
+  <div class="sechead"><span class="sechead__num">06</span>
+    <div><h2>For the Examination</h2><p>Everything at a glance</p></div></div>
+  <ul class="rev">
+<li class="reveal" style="--d:0ms">Source — Mahābhārata, Aśvamedhika Parva (the Nakulopākhyāna); narrator — the golden mongoose.</li>
+<li class="reveal" style="--d:45ms">Occasion — after the completion of Yudhiṣṭhira's Aśvamedha sacrifice.</li>
+<li class="reveal" style="--d:90ms">Description of the mongoose — ‘rukmapārśvaḥ’ (golden-sided), ‘bilaśayaḥ’, ‘dhṛṣṭaḥ’.</li>
+<li class="reveal" style="--d:135ms">The comparison — one prastha of sattu against the whole Aśvamedha.</li>
+<li class="reveal" style="--d:180ms">The brahmin — uñchavṛtti, kāpotī, a resident of Kurukṣetra.</li>
+<li class="reveal" style="--d:225ms">The family — wife, son, daughter-in-law, and himself the fourth.</li>
+<li class="reveal" style="--d:270ms">The famine — herbs dried up, all left without goods; food only in the sixth watch.</li>
+<li class="reveal" style="--d:315ms">The guest — Dharma himself; on their gift the mongoose's head turned to gold.</li>
+  </ul>
+</section>
+
+<footer class="foot">
+  <h4>Note</h4>
+  <p>This page is study material based on the second lesson of NCERT ‘Bhāsvatī’ (Class 11), ‘Sauvarṇo Nakulaḥ’, compiled from the Aśvamedhika Parva of the Mahābhārata. The lesson is numbered ‘Chapter 1’ in some book lists and ‘Chapter 2’ in others — the content is the same. Verse numbering and readings vary slightly between editions.</p>
+</footer>
+
+</div>
+<script>
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var items = document.querySelectorAll('.reveal');
+  if (reduce || !('IntersectionObserver' in window)) {
+    items.forEach(function (el) { el.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    items.forEach(function (el) { io.observe(el); });
+  }
+
+  var scenes = Array.prototype.slice.call(document.querySelectorAll('.scene'));
+  var rail = document.getElementById('rail');
+  var playBtn = document.getElementById('playBtn');
+  var replayBtn = document.getElementById('replayBtn');
+  var idx = 0, timer = null, playing = false;
+
+  scenes.forEach(function () { rail.appendChild(document.createElement('span')); });
+  var dots = Array.prototype.slice.call(rail.children);
+
+  function paint() {
+    scenes.forEach(function (s, i) { s.classList.toggle('is-active', i <= idx); });
+    dots.forEach(function (d, i) { d.classList.toggle('on', i === idx); });
+  }
+  function step() {
+    if (idx < scenes.length - 1) {
+      idx++; paint();
+      var r = scenes[idx].getBoundingClientRect();
+      if (r.bottom > window.innerHeight - 40 || r.top < 60) {
+        scenes[idx].scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+      }
+    } else { stop(); }
+  }
+  function start() {
+    if (playing) return;
+    playing = true; playBtn.textContent = '\u275A\u275A';
+    if (idx >= scenes.length - 1) { idx = 0; paint(); }
+    timer = setInterval(step, 2600);
+  }
+  function stop() {
+    playing = false; clearInterval(timer);
+    playBtn.textContent = playBtn.getAttribute('data-label');
+  }
+  playBtn.setAttribute('data-label', playBtn.textContent);
+  playBtn.addEventListener('click', function () { playing ? stop() : start(); });
+  replayBtn.addEventListener('click', function () {
+    stop(); idx = 0; paint();
+    scenes[0].scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+  });
+
+  paint();
+  if (!reduce && 'IntersectionObserver' in window) {
+    var sio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting && !playing) {
+          var i = scenes.indexOf(e.target);
+          if (i > idx) { idx = i; paint(); }
+        }
+      });
+    }, { threshold: 0.6 });
+    scenes.forEach(function (s) { sio.observe(s); });
+  }
+})();
+</script>
+</body>
+</html>

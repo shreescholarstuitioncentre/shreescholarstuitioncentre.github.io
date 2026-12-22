@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Atha Śikṣāṁ Pravakṣyāmi — The Pāṇinīya Śikṣā — the science of pronunciation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper:#faf6ee; --paper-2:#f3ece0; --ink:#1f1a13; --ink-2:#4a4034; --ink-3:#7d7263;
+  --line:rgba(31,26,19,.14); --line-2:rgba(31,26,19,.07);
+  --terra:#b4471f; --terra-dim:#f2e2d8;
+  --forest:#2f5d50; --forest-dim:#dfeae5;
+  --gold:#a8761d; --gold-dim:#f6ecd6;
+  --card:#fffdf8;
+  --serif:"Instrument Serif", Georgia, serif;
+  --sans:"DM Sans", system-ui, sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, monospace;
+}
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:var(--sans); font-size:16.5px; line-height:1.78;
+  -webkit-font-smoothing:antialiased;
+  background-image:
+    radial-gradient(900px 480px at 82% -8%, rgba(180,71,31,.07), transparent 62%),
+    radial-gradient(760px 420px at 6% 4%, rgba(47,93,80,.06), transparent 60%),
+    repeating-linear-gradient(0deg, rgba(31,26,19,.016) 0 1px, transparent 1px 26px);
+}
+.wrap { max-width:1120px; margin:0 auto; padding:0 26px 90px; }
+h1,h2,h3,h4 { font-family:var(--serif); font-weight:600; line-height:1.25; margin:0; }
+p { margin:0 0 .85em; }
+b { font-weight:600; color:var(--ink); }
+
+/* ---------- hero ---------- */
+.hero { padding:72px 0 40px; position:relative; }
+.hero__kicker { font-family:var(--mono); font-size:11.5px; letter-spacing:.19em;
+  text-transform:uppercase; color:var(--terra); display:flex; align-items:center; gap:10px; }
+.hero__kicker::before { content:""; width:26px; height:1px; background:var(--terra); }
+.hero h1 { font-size:clamp(38px,6.4vw,74px); margin:16px 0 6px; letter-spacing:-.015em; }
+.hero__sub { font-family:var(--serif); font-style:italic; font-size:clamp(17px,2.3vw,23px);
+  color:var(--ink-2); margin:0 0 22px; }
+.hero__note { max-width:66ch; font-size:17px; color:var(--ink-2); }
+.chips { display:flex; flex-wrap:wrap; gap:8px; margin:22px 0 0; }
+.chip { font-family:var(--mono); font-size:11px; letter-spacing:.06em; padding:5px 11px;
+  border:1px solid var(--line); border-radius:999px; background:var(--card); color:var(--ink-2); }
+.rule { height:1px; background:var(--line); margin:38px 0 0; }
+
+/* ---------- sections ---------- */
+section { padding:54px 0 8px; scroll-margin-top:20px; }
+.sechead { display:flex; gap:14px; align-items:flex-start; margin-bottom:26px; }
+.sechead__num { font-family:var(--mono); font-size:11px; letter-spacing:.1em; color:var(--terra);
+  border:1px solid var(--terra); border-radius:4px; padding:3px 7px; margin-top:7px; flex:0 0 auto; }
+.sechead h2 { font-size:clamp(25px,3.6vw,36px); letter-spacing:-.01em; }
+.sechead p { margin:5px 0 0; color:var(--ink-3); font-size:14.5px; }
+
+/* ---------- story ---------- */
+.storybar { display:flex; align-items:center; gap:12px; margin-bottom:24px; flex-wrap:wrap; }
+.btn { font-family:var(--mono); font-size:11.5px; letter-spacing:.08em; text-transform:uppercase;
+  padding:9px 16px; border-radius:999px; border:1px solid var(--ink); background:var(--ink);
+  color:var(--paper); cursor:pointer; transition:transform .18s, background .18s; }
+.btn:hover { transform:translateY(-1px); background:var(--terra); border-color:var(--terra); }
+.btn--ghost { background:transparent; color:var(--ink); border-color:var(--line); }
+.btn--ghost:hover { background:var(--card); color:var(--ink); border-color:var(--ink); }
+.rail { display:flex; gap:5px; margin-left:auto; }
+.rail span { width:22px; height:3px; border-radius:2px; background:var(--line); transition:background .3s; }
+.rail span.on { background:var(--terra); }
+
+.story { position:relative; padding-left:30px; }
+.story::before { content:""; position:absolute; left:9px; top:10px; bottom:10px; width:1px;
+  background:linear-gradient(var(--terra), var(--forest)); opacity:.35; }
+.scene { position:relative; margin:0 0 16px; padding:18px 22px; border-radius:14px;
+  background:var(--card); border:1px solid var(--line-2);
+  box-shadow:0 1px 0 rgba(31,26,19,.03);
+  opacity:.42; transform:translateY(6px);
+  transition:opacity .55s ease, transform .55s ease, border-color .45s, box-shadow .45s; }
+.scene::before { content:""; position:absolute; left:-26px; top:26px; width:11px; height:11px;
+  border-radius:50%; background:var(--paper); border:1.5px solid var(--ink-3); transition:all .4s; }
+.scene.is-active { opacity:1; transform:none; border-color:rgba(180,71,31,.34);
+  box-shadow:0 10px 30px -18px rgba(31,26,19,.5); }
+.scene.is-active::before { background:var(--terra); border-color:var(--terra);
+  box-shadow:0 0 0 4px rgba(180,71,31,.13); }
+.scene__no { font-family:var(--mono); font-size:10.5px; letter-spacing:.16em; color:var(--terra); }
+.scene h4 { font-size:20px; margin:2px 0 6px; }
+.scene p { margin:0; color:var(--ink-2); font-size:15.6px; }
+
+/* ---------- vedanga ---------- */
+.vgrid { display:grid; grid-template-columns:repeat(auto-fit,minmax(238px,1fr)); gap:14px; }
+.vcard { background:var(--card); border:1px solid var(--line-2); border-radius:13px; padding:18px 19px 16px;
+  transition:transform .2s, border-color .2s, box-shadow .2s; }
+.vcard:hover { transform:translateY(-3px); border-color:rgba(47,93,80,.35);
+  box-shadow:0 12px 26px -20px rgba(31,26,19,.6); }
+.vcard h4 { font-size:19px; margin-bottom:4px; }
+.vcard p { font-size:14.4px; color:var(--ink-2); margin:0 0 12px; }
+.vcard__tag { font-family:var(--mono); font-size:10.5px; letter-spacing:.07em;
+  color:var(--forest); background:var(--forest-dim); padding:4px 9px; border-radius:5px; }
+
+/* ---------- stats ---------- */
+.stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(120px,1fr)); gap:12px; margin-bottom:18px; }
+.stat { background:var(--gold-dim); border:1px solid rgba(168,118,29,.22); border-radius:12px;
+  padding:16px 14px; text-align:center; }
+.stat b { display:block; font-family:var(--serif); font-size:31px; line-height:1.1; color:var(--ink); }
+.stat span { font-family:var(--mono); font-size:10.5px; letter-spacing:.05em; color:var(--ink-3); }
+.callout { background:var(--card); border-left:3px solid var(--gold); border-radius:0 10px 10px 0;
+  padding:13px 18px; font-size:14.8px; color:var(--ink-2); }
+
+/* ---------- flow ---------- */
+.flow { list-style:none; margin:0; padding:0; display:grid; gap:10px; }
+.step { display:flex; gap:14px; align-items:flex-start; background:var(--card);
+  border:1px solid var(--line-2); border-radius:11px; padding:13px 17px; position:relative; }
+.step:not(:last-child)::after { content:""; position:absolute; left:31px; bottom:-10px; width:1px;
+  height:10px; background:var(--line); }
+.step__i { font-family:var(--mono); font-size:10.5px; width:24px; height:24px; flex:0 0 24px;
+  display:grid; place-items:center; border-radius:50%; background:var(--terra-dim); color:var(--terra);
+  margin-top:2px; }
+.step b { display:block; font-size:16px; }
+.step span { font-size:14.2px; color:var(--ink-2); }
+
+/* ---------- vibhag ---------- */
+.vgrid2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:12px; }
+.vicard { background:var(--card); border:1px solid var(--line-2); border-radius:11px; padding:15px 17px; }
+.vicard b { font-family:var(--mono); font-size:12px; letter-spacing:.09em; color:var(--forest);
+  text-transform:uppercase; }
+.vicard p { margin:6px 0 0; font-size:14.4px; color:var(--ink-2); }
+
+/* ---------- wheel ---------- */
+.wheelbox { position:relative; display:grid; grid-template-columns:1.05fr .95fr; gap:30px; align-items:center; }
+.wheel { position:relative; aspect-ratio:1/1; max-width:440px; width:100%; margin:0 auto; }
+.wheel__ring { position:absolute; inset:9%; border:1px dashed var(--line); border-radius:50%; }
+.wheel__core { position:absolute; inset:31%; border-radius:50%; display:grid; place-items:center;
+  text-align:center; background:var(--forest-dim); border:1px solid rgba(47,93,80,.28); }
+.wheel__core b { font-family:var(--serif); font-size:22px; color:var(--forest); display:block; }
+.wheel__core span { font-family:var(--mono); font-size:9.5px; letter-spacing:.12em; color:var(--ink-3); }
+.hub { position:absolute; left:var(--x); top:var(--y); transform:translate(-50%,-50%);
+  width:88px; height:88px; border-radius:50%; border:1px solid var(--line);
+  background:var(--card); cursor:pointer; display:grid; place-content:center; gap:1px;
+  font-family:var(--sans); transition:all .25s; animation:pop .6s var(--d) both; }
+.hub:hover, .hub.is-on { border-color:var(--terra); background:var(--terra-dim); transform:translate(-50%,-50%) scale(1.06); }
+.hub__n { font-size:12.5px; font-weight:600; color:var(--ink); line-height:1.15; }
+.hub__r { font-size:9.5px; color:var(--ink-3); }
+@keyframes pop { from { opacity:0; transform:translate(-50%,-50%) scale(.82); }
+  to { opacity:1; transform:translate(-50%,-50%) scale(1); } }
+.pcards { display:grid; grid-template-columns:1fr 1fr; gap:9px; }
+.pcard { background:var(--card); border:1px solid var(--line-2); border-radius:10px;
+  padding:11px 13px; transition:all .22s; }
+.pcard.is-on { border-color:var(--terra); background:var(--terra-dim); }
+.pcard__top { display:flex; align-items:baseline; gap:8px; }
+.pcard__idx { font-family:var(--mono); font-size:9.5px; color:var(--terra); }
+.pcard h4 { font-size:14.5px; }
+.pcard__place { font-size:11.5px; color:var(--ink-3); margin:1px 0 5px; }
+.pcard__snd { font-size:12.5px; color:var(--ink-2); margin:0; line-height:1.5; }
+
+/* ---------- swar / kaal ---------- */
+.duo { display:grid; grid-template-columns:1fr 1fr; gap:26px; }
+.minihead { font-family:var(--mono); font-size:10.5px; letter-spacing:.15em; text-transform:uppercase;
+  color:var(--ink-3); margin-bottom:10px; }
+.plist { list-style:none; margin:0; padding:0; display:grid; gap:8px; }
+.plist li { background:var(--card); border:1px solid var(--line-2); border-radius:9px;
+  padding:11px 14px; display:flex; gap:10px; align-items:baseline; flex-wrap:wrap; }
+.plist b { font-size:15.5px; }
+.plist span { font-size:13.5px; color:var(--ink-2); }
+.plist em { font-family:var(--mono); font-size:12px; color:var(--terra); margin-left:auto; }
+
+/* ---------- gun / dosh ---------- */
+.duo2 { display:grid; grid-template-columns:1fr 1fr; gap:22px; }
+.panel { border-radius:13px; padding:20px 22px; border:1px solid var(--line-2); background:var(--card); }
+.panel--good { border-left:3px solid var(--forest); }
+.panel--bad { border-left:3px solid var(--terra); }
+.panel h4 { font-size:17px; margin-bottom:10px; }
+.panel ul { margin:0; padding-left:18px; }
+.panel li { font-size:14.6px; color:var(--ink-2); margin-bottom:5px; }
+.panel--good li::marker { color:var(--forest); }
+.panel--bad li::marker { color:var(--terra); }
+
+/* ---------- rupak ---------- */
+.rgrid { display:grid; grid-template-columns:repeat(auto-fit,minmax(168px,1fr)); gap:10px; }
+.rcard { background:var(--card); border:1px solid var(--line-2); border-radius:10px;
+  padding:13px 15px; display:flex; align-items:center; gap:9px; flex-wrap:wrap; }
+.rcard b { font-size:14.6px; }
+.rcard__arrow { color:var(--terra); font-family:var(--mono); }
+.rcard em { font-style:normal; font-size:14px; color:var(--forest); font-weight:500; }
+
+/* ---------- verses ---------- */
+.verses { display:grid; gap:11px; }
+.verse { background:var(--card); border:1px solid var(--line-2); border-radius:11px; padding:15px 19px; }
+.verse__head { margin-bottom:6px; }
+.verse__n { font-family:var(--mono); font-size:10px; letter-spacing:.14em; text-transform:uppercase;
+  color:var(--terra); }
+.verse__sa { font-family:var(--serif); font-size:17px; line-height:1.95; color:var(--ink);
+  margin:0 0 8px; }
+.verse__tr { margin:0; font-size:14.6px; color:var(--ink-2); }
+.verse__lbl { font-family:var(--mono); font-size:9.5px; letter-spacing:.12em; text-transform:uppercase;
+  color:var(--ink-3); margin-right:8px; }
+
+/* ---------- revision ---------- */
+.rev { list-style:none; margin:0; padding:0; display:grid; gap:7px; }
+.rev li { position:relative; padding:9px 14px 9px 34px; background:var(--card);
+  border:1px solid var(--line-2); border-radius:9px; font-size:14.8px; color:var(--ink-2); }
+.rev li::before { content:""; position:absolute; left:15px; top:17px; width:6px; height:6px;
+  border-radius:50%; background:var(--terra); }
+
+/* ---------- footer ---------- */
+.foot { margin-top:64px; padding-top:24px; border-top:1px solid var(--line); }
+.foot h4 { font-family:var(--mono); font-size:10.5px; letter-spacing:.16em; text-transform:uppercase;
+  color:var(--ink-3); margin-bottom:8px; }
+.foot p { font-size:13.6px; color:var(--ink-3); max-width:80ch; }
+
+/* ---------- reveal ---------- */
+.reveal { opacity:0; transform:translateY(14px); transition:opacity .6s ease var(--d,0ms), transform .6s ease var(--d,0ms); }
+.reveal.in { opacity:1; transform:none; }
+
+@media (max-width:860px) {
+  .wheelbox { grid-template-columns:1fr; }
+  .duo, .duo2 { grid-template-columns:1fr; }
+  .pcards { grid-template-columns:1fr 1fr; }
+}
+@media (max-width:600px) {
+  body { font-size:16px; }
+  .wrap { padding:0 17px 70px; }
+  .hero { padding:48px 0 26px; }
+  .story { padding-left:24px; }
+  .hub { width:74px; height:74px; }
+  .hub__n { font-size:11px; }
+  .pcards { grid-template-columns:1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation:none !important; transition:none !important; }
+  .reveal, .scene { opacity:1 !important; transform:none !important; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div class="hero__kicker">Class 11 · Sanskrit · Bhaswati · Chapter 12</div>
+  <h1>Atha Śikṣāṁ Pravakṣyāmi</h1>
+  <p class="hero__sub">The Pāṇinīya Śikṣā — the science of pronunciation</p>
+  <p class="hero__note">The lesson says that <b>before you can read the Veda, you must learn to speak correctly</b> — and the science of correct speech is called ‘Śikṣā’.</p>
+  <div class="chips"><span class="chip">Source: Pāṇinīya Śikṣā</span><span class="chip">Author: Piṅgalācārya</span><span class="chip">21 verses</span><span class="chip">Vedāṅga: Śikṣā</span></div>
+  <div class="rule"></div>
+</header>
+
+<section id="story">
+  <div class="sechead"><span class="sechead__num">01</span>
+    <div><h2>The Story</h2><p>Understand it as a tale</p></div></div>
+  <div class="storybar">
+    <button class="btn" id="playBtn">Play the story</button>
+    <button class="btn btn--ghost" id="replayBtn">Replay</button>
+    <div class="rail" id="rail"></div>
+  </div>
+  <div class="story" id="storyWrap">
+<article class="scene" data-scene="0"><div class="scene__no">1</div><div class="scene__body"><h4>A question in the hermitage</h4><p>A student asks his teacher, ‘Master, where do I begin the study of the Veda?’ The teacher smiles and says — <b>‘Atha śikṣāṁ pravakṣyāmi’</b> — ‘Now I shall expound Śikṣā.’ That is, first comes the science that makes speech correct.</p></div></article>
+<article class="scene" data-scene="1"><div class="scene__no">2</div><div class="scene__body"><h4>The Veda is a body</h4><p>The teacher says — think of the Veda as a body with <b>six limbs</b>. <b>Śikṣā is the nose</b>, <b>Vyākaraṇa the mouth</b>, <b>Kalpa the hands</b>, <b>Chandas the feet</b>, <b>Nirukta the ear</b> and <b>Jyotiṣa the eye</b>. As a body cannot live without a nose, the Veda cannot live without Śikṣā.</p></div></article>
+<article class="scene" data-scene="2"><div class="scene__no">3</div><div class="scene__body"><h4>Where does a sound come from?</h4><p>Now the teacher asks, ‘What happens inside you when you speak?’ The answer — the <b>self</b> grasps meaning through the intellect, the <b>mind</b> joins to it the wish to speak, the mind rouses the <b>bodily fire</b>, that fire moves the <b>air</b>, the air strikes the head and reaches the <b>mouth</b> — and a <b>sound</b> is born.</p></div></article>
+<article class="scene" data-scene="3"><div class="scene__no">4</div><div class="scene__body"><h4>Five faces of one sound</h4><p>A single sound is described in five ways: <b>pitch</b> (how it sounds), <b>duration</b> (how long), <b>place</b> (from where), <b>effort</b> (how much), and <b>secondary articulation</b> (what extra action). These are the five classifications.</p></div></article>
+<article class="scene" data-scene="4"><div class="scene__no">5</div><div class="scene__body"><h4>Eight homes</h4><p>Then come the <b>eight places</b> — chest, throat, head, root of the tongue, teeth, nose, lips and palate. Every sound has its own home: ‘a’ from the throat, ‘i’ from the palate, ‘u’ from the lips — as every person has an address.</p></div></article>
+<article class="scene" data-scene="5"><div class="scene__no">6</div><div class="scene__body"><h4>The tigress's lesson</h4><p>The student asks, ‘Why so much care in uttering sounds?’ The teacher says — as a <b>tigress</b> carries her cubs in her teeth without hurting them, fearing they may fall or be torn, so utter sounds: <b>neither slack nor harsh</b>.</p></div></article>
+<article class="scene" data-scene="6"><div class="scene__no">7</div><div class="scene__body"><h4>Six virtues, six faults</h4><p>The teacher counts — six virtues of a good reciter (sweetness, clear articulation, word division, good voice, steadiness, rhythm) and six faults (singsong, hurried, head-shaking, text-bound, ignorant of meaning, weak-voiced). The student says, ‘So: recite slowly, in tune, and understanding the meaning.’</p></div></article>
+<article class="scene" data-scene="7"><div class="scene__no">8</div><div class="scene__body"><h4>The final salutation</h4><p>The teacher closes with a verse — salutation to <b>Pāṇini</b>, who with the collyrium-stick of knowledge opened the eyes of a world blinded by ignorance. The student bows and says, ‘I shall now speak purely, and pass this knowledge on.’</p></div></article>
+  </div>
+</section>
+
+<section id="vedanga">
+  <div class="sechead"><span class="sechead__num">02</span>
+    <div><h2>The Six Vedāṅgas</h2><p>The body of the Veda</p></div></div>
+  <div class="vgrid">
+<article class="vcard reveal" style="--d:0ms"><h4>Śikṣā</h4><p>Pronunciation, accent, duration, place</p><span class="vcard__tag">The nose of the Veda</span></article>
+<article class="vcard reveal" style="--d:60ms"><h4>Kalpa</h4><p>The method of sacrifice and ritual</p><span class="vcard__tag">The hands of the Veda</span></article>
+<article class="vcard reveal" style="--d:120ms"><h4>Vyākaraṇa</h4><p>Purity of words and the rules of language</p><span class="vcard__tag">The mouth of the Veda</span></article>
+<article class="vcard reveal" style="--d:180ms"><h4>Nirukta</h4><p>Etymology and meaning of words</p><span class="vcard__tag">The ear of the Veda</span></article>
+<article class="vcard reveal" style="--d:240ms"><h4>Chandas</h4><p>Metre and the division of feet</p><span class="vcard__tag">The feet of the Veda</span></article>
+<article class="vcard reveal" style="--d:300ms"><h4>Jyotiṣa</h4><p>Knowledge of time and auspicious moments</p><span class="vcard__tag">The eye of the Veda</span></article>
+  </div>
+</section>
+
+<section id="sankhya">
+  <div class="sechead"><span class="sechead__num">03</span>
+    <div><h2>Counting the Sounds</h2><p>How many sounds, how many classes</p></div></div>
+  <div class="stats">
+<div class="stat reveal" style="--d:0ms"><b>63–64</b><span>total sounds (per Śambhu)</span></div>
+<div class="stat reveal" style="--d:60ms"><b>21</b><span>vowels</span></div>
+<div class="stat reveal" style="--d:120ms"><b>25</b><span>sparśa consonants</span></div>
+<div class="stat reveal" style="--d:180ms"><b>8</b><span>the ya-group</span></div>
+<div class="stat reveal" style="--d:240ms"><b>4</b><span>yamas</span></div>
+  </div>
+  <div class="callout reveal"><b>Dependent</b> sounds (resting on another) — anusvāra, visarga, ka, pa. The vowel <b>lṛ</b> is regarded as <b>pluta</b>.</div>
+</section>
+
+<section id="flow">
+  <div class="sechead"><span class="sechead__num">04</span>
+    <div><h2>How a Sound Is Made</h2><p>The journey from self to sound</p></div></div>
+  <ol class="flow">
+<li class="step reveal" style="--d:0ms"><span class="step__i">1</span><div><b>Self</b><span>grasps meaning through the intellect</span></div></li>
+<li class="step reveal" style="--d:90ms"><span class="step__i">2</span><div><b>Intellect</b><span>decides the meaning</span></div></li>
+<li class="step reveal" style="--d:180ms"><span class="step__i">3</span><div><b>Mind</b><span>the wish to speak — vivakṣā</span></div></li>
+<li class="step reveal" style="--d:270ms"><span class="step__i">4</span><div><b>Bodily fire</b><span>the inner fire is roused</span></div></li>
+<li class="step reveal" style="--d:360ms"><span class="step__i">5</span><div><b>Air</b><span>fire impels the breath</span></div></li>
+<li class="step reveal" style="--d:450ms"><span class="step__i">6</span><div><b>Mouth</b><span>air strikes the head, reaches the mouth</span></div></li>
+<li class="step reveal" style="--d:540ms"><span class="step__i">7</span><div><b>Sound</b><span>a syllable is born</span></div></li>
+  </ol>
+</section>
+
+<section id="vibhag">
+  <div class="sechead"><span class="sechead__num">05</span>
+    <div><h2>Five Classifications</h2><p>Five ways of describing a sound</p></div></div>
+  <div class="vgrid2">
+<article class="vicard reveal" style="--d:0ms"><b>By pitch</b><p>udātta, anudātta, svarita</p></article>
+<article class="vicard reveal" style="--d:60ms"><b>By duration</b><p>short, long, prolated</p></article>
+<article class="vicard reveal" style="--d:120ms"><b>By place</b><p>throat, palate, cerebrum and so on</p></article>
+<article class="vicard reveal" style="--d:180ms"><b>By effort</b><p>inner and outer effort</p></article>
+<article class="vicard reveal" style="--d:240ms"><b>By secondary articulation</b><p>closure, aspiration and so on</p></article>
+  </div>
+</section>
+
+<section id="sthan">
+  <div class="sechead"><span class="sechead__num">06</span>
+    <div><h2>Eight Places</h2><p>Where each sound is produced</p></div></div>
+  <div class="wheelbox">
+    <div class="wheel" id="wheel">
+      <div class="wheel__ring"></div>
+      <div class="wheel__core"><div><b>8</b><span>STHĀNA</span></div></div>
+<button class="hub" style="--x:50.0%;--y:13.0%;--d:0ms" data-i="0"><span class="hub__n">Chest</span><span class="hub__r">uras</span></button>
+<button class="hub" style="--x:76.16%;--y:23.84%;--d:70ms" data-i="1"><span class="hub__n">Throat</span><span class="hub__r">kaṇṭha</span></button>
+<button class="hub" style="--x:87.0%;--y:50.0%;--d:140ms" data-i="2"><span class="hub__n">Head</span><span class="hub__r">śiras / mūrdhā</span></button>
+<button class="hub" style="--x:76.16%;--y:76.16%;--d:210ms" data-i="3"><span class="hub__n">Tongue-root</span><span class="hub__r">jihvāmūla</span></button>
+<button class="hub" style="--x:50.0%;--y:87.0%;--d:280ms" data-i="4"><span class="hub__n">Teeth</span><span class="hub__r">danta</span></button>
+<button class="hub" style="--x:23.84%;--y:76.16%;--d:350ms" data-i="5"><span class="hub__n">Nose</span><span class="hub__r">nāsikā</span></button>
+<button class="hub" style="--x:13.0%;--y:50.0%;--d:420ms" data-i="6"><span class="hub__n">Lips</span><span class="hub__r">oṣṭha</span></button>
+<button class="hub" style="--x:23.84%;--y:23.84%;--d:490ms" data-i="7"><span class="hub__n">Palate</span><span class="hub__r">tālu</span></button>
+    </div>
+    <div class="pcards" id="pcards">
+<article class="pcard reveal" style="--d:0ms" data-i="0"><div class="pcard__top"><span class="pcard__idx">01</span><h4>Chest</h4></div><p class="pcard__place">uras</p><p class="pcard__snd">ha (when joined)</p></article>
+<article class="pcard reveal" style="--d:55ms" data-i="1"><div class="pcard__top"><span class="pcard__idx">02</span><h4>Throat</h4></div><p class="pcard__place">kaṇṭha</p><p class="pcard__snd">a, ā, ka-series, ha, visarga</p></article>
+<article class="pcard reveal" style="--d:110ms" data-i="2"><div class="pcard__top"><span class="pcard__idx">03</span><h4>Head</h4></div><p class="pcard__place">śiras / mūrdhā</p><p class="pcard__snd">ṛ, ṭa-series, ṣa</p></article>
+<article class="pcard reveal" style="--d:165ms" data-i="3"><div class="pcard__top"><span class="pcard__idx">04</span><h4>Tongue-root</h4></div><p class="pcard__place">jihvāmūla</p><p class="pcard__snd">ka-series</p></article>
+<article class="pcard reveal" style="--d:220ms" data-i="4"><div class="pcard__top"><span class="pcard__idx">05</span><h4>Teeth</h4></div><p class="pcard__place">danta</p><p class="pcard__snd">lṛ, ta-series, sa</p></article>
+<article class="pcard reveal" style="--d:275ms" data-i="5"><div class="pcard__top"><span class="pcard__idx">06</span><h4>Nose</h4></div><p class="pcard__place">nāsikā</p><p class="pcard__snd">anusvāra, yamas</p></article>
+<article class="pcard reveal" style="--d:330ms" data-i="6"><div class="pcard__top"><span class="pcard__idx">07</span><h4>Lips</h4></div><p class="pcard__place">oṣṭha</p><p class="pcard__snd">u, ū, pa-series</p></article>
+<article class="pcard reveal" style="--d:385ms" data-i="7"><div class="pcard__top"><span class="pcard__idx">08</span><h4>Palate</h4></div><p class="pcard__place">tālu</p><p class="pcard__snd">i, ca-series, ya</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="swar">
+  <div class="sechead"><span class="sechead__num">07</span>
+    <div><h2>Accent and Duration</h2><p>Three accents, three lengths</p></div></div>
+  <div class="duo">
+    <div>
+      <div class="minihead">SVARA</div>
+      <ul class="plist">
+<li class="reveal" style="--d:0ms"><b>Udātta</b><span>raised pitch</span></li>
+<li class="reveal" style="--d:70ms"><b>Anudātta</b><span>low pitch</span></li>
+<li class="reveal" style="--d:140ms"><b>Svarita</b><span>middle pitch</span></li>
+      </ul>
+    </div>
+    <div>
+      <div class="minihead">KĀLA</div>
+      <ul class="plist">
+<li class="reveal" style="--d:0ms"><b>Hrasva</b><span>1 mora</span><em>a</em></li>
+<li class="reveal" style="--d:70ms"><b>Dīrgha</b><span>2 morae</span><em>ā</em></li>
+<li class="reveal" style="--d:140ms"><b>Pluta</b><span>3 morae</span><em>a3</em></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="pathak">
+  <div class="sechead"><span class="sechead__num">08</span>
+    <div><h2>Virtues and Faults</h2><p>What makes a good reciter</p></div></div>
+  <div class="duo2">
+    <div class="panel panel--good">
+      <h4>GUṆĀḤ</h4>
+      <ul>
+<li class="reveal" style="--d:0ms">Sweetness — a pleasing utterance</li>
+<li class="reveal" style="--d:50ms">Clear articulation — every letter distinct</li>
+<li class="reveal" style="--d:100ms">Word division — correct splitting of words</li>
+<li class="reveal" style="--d:150ms">A good voice — pleasant and controlled</li>
+<li class="reveal" style="--d:200ms">Steadiness — no hurry, no faltering</li>
+<li class="reveal" style="--d:250ms">Rhythm — command of laya</li>
+      </ul>
+    </div>
+    <div class="panel panel--bad">
+      <h4>DOṢĀḤ</h4>
+      <ul>
+<li class="reveal" style="--d:0ms">Singsong — reciting as if singing</li>
+<li class="reveal" style="--d:50ms">Hurried — far too fast</li>
+<li class="reveal" style="--d:100ms">Head-shaking — nodding with the beat</li>
+<li class="reveal" style="--d:150ms">Text-bound — reading only from the book</li>
+<li class="reveal" style="--d:200ms">Ignorant of meaning — no idea what it says</li>
+<li class="reveal" style="--d:250ms">Weak-voiced — barely audible</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="rupak">
+  <div class="sechead"><span class="sechead__num">09</span>
+    <div><h2>The Body Metaphor</h2><p>Which limb stands for which science</p></div></div>
+  <div class="rgrid">
+<div class="rcard reveal" style="--d:0ms"><b>Chandas</b><span class="rcard__arrow">→</span><em>the feet</em></div>
+<div class="rcard reveal" style="--d:55ms"><b>Kalpa</b><span class="rcard__arrow">→</span><em>the hands</em></div>
+<div class="rcard reveal" style="--d:110ms"><b>Jyotiṣa</b><span class="rcard__arrow">→</span><em>the eye</em></div>
+<div class="rcard reveal" style="--d:165ms"><b>Nirukta</b><span class="rcard__arrow">→</span><em>the ear</em></div>
+<div class="rcard reveal" style="--d:220ms"><b>Śikṣā</b><span class="rcard__arrow">→</span><em>the nose</em></div>
+<div class="rcard reveal" style="--d:275ms"><b>Vyākaraṇa</b><span class="rcard__arrow">→</span><em>the mouth</em></div>
+  </div>
+</section>
+
+<section id="shlok">
+  <div class="sechead"><span class="sechead__num">10</span>
+    <div><h2>The Twenty-one Verses</h2><p>Original text with English translation</p></div></div>
+  <div class="verses">
+<article class="verse reveal" style="--d:0ms"><div class="verse__head"><span class="verse__n">Verse 1</span></div><p class="verse__sa">त्रिषष्टिश्चतुःषष्टिर्वा वर्णाः शम्भुमते मताः।<br/>प्राकृते संस्कृते चापि स्वयं प्रोक्ताः स्वयंभुवा॥</p><p class="verse__tr"><span class="verse__lbl">Meaning</span>According to Śambhu (Śiva) the sounds number sixty-three or sixty-four; Svayambhū (Brahmā) himself declared them for both Prakrit and Sanskrit.</p></article>
+<article class="verse reveal" style="--d:40ms"><div class="verse__head"><span class="verse__n">Verse 2</span></div><p class="verse__sa">स्वरा विंशतिरेकश्च स्पर्शानां पञ्चविंशतिः।<br/>यादयश्च स्मृता ह्यष्टौ चत्वारश्च यमाः स्मृताः॥</p><p class="verse__tr"><span class="verse__lbl">Meaning</span>The vowels are twenty-one, the sparśa consonants twenty-five; eight beginning with ya are reckoned, and four yamas are recognised.</p></article>
+<article class="verse reveal" style="--d:80ms"><div class="verse__head"><span class="verse__n">Verse 3</span></div><p class="verse__sa">अनुस्वारो विसर्गश्च क पौ चापि पराश्रितौ।<br/>दुःस्पृष्टश्चापि विज्ञेयो लृकारः प्लुत एव सः॥</p><p class="verse__tr"><span class="verse__lbl">Meaning</span>Anusvāra, visarga, and ka and pa are dependent; the duḥspṛṣṭa is also to be known, and the vowel lṛ is held to be pluta.</p></article>
+<article class="verse reveal" style="--d:120ms"><div class="verse__head"><span class="verse__n">Verse 4</span></div><p class="verse__sa">आत्मा बुद्ध्या समेत्यार्थान्मनो युङ्क्ते विवक्षया।<br/>मनः कायाग्निमाहन्ति सः प्रेरयति मारुतम्॥</p><p class="verse__tr"><span class="verse__lbl">Meaning</span>The self, having grasped meanings through the intellect, joins the mind by the wish to speak; the mind impels the bodily fire, and that impels the air.</p></article>
+<article class="verse reveal" style="--d:160ms"><div class="verse__head"><span class="verse__n">Verse 5</span></div><p class="verse__sa">सोदीर्णो मूर्ध्न्यभिहतो वक्त्रमापाद्य मारुतः।<br/>वर्णाञ्जनयते तेषां विभागः पञ्चधा स्मृतः॥</p><p class="verse__tr"><span class="verse__lbl">Meaning</span>That air, risen and struck at the head, reaches the mouth and produces sounds; their classification is held to be fivefold.</p></article>
+<article class="verse reveal" style="--d:200ms"><div class="verse__head"><span class="verse__n">Verse 6</span></div><p class="verse__sa">स्वरतः कालतः स्थानात्प्रयत्नानुप्रदानतः।<br/>इति वर्णविदः प्राहुर्निपुणं तन्निबोधत॥</p><p class="verse__tr"><span class="verse__lbl">Meaning</span>The knowers of sounds say the classification is by pitch, duration, place, effort and secondary articulation — understand this thoroughly.</p></article>
+<article class="verse reveal" style="--d:240ms"><div class="verse__head"><span class="verse__n">Verse 7</span></div><p class="verse__sa">उदात्तश्चानुदात्तश्च स्वरितश्च स्वरास्त्रयः।<br/>ह्रस्वो दीर्घः प्लुत इति कालतो नियमा अचि॥</p><p class="verse__tr"><span class="verse__lbl">Meaning</span>Udātta, anudātta and svarita are the three accents; and short, long and prolated are the three durations of vowels.</p></article>
+<article class="verse reveal" style="--d:280ms"><div class="verse__head"><span class="verse__n">Verse 8</span></div><p class="verse__sa">अष्टौ स्थानानि वर्णानामुरः कण्ठः शिरस्तथा।<br/>जिह्वामूलं च दन्ताश्च नासिकोष्ठौ च तालु च॥</p><p class="verse__tr"><span class="verse__lbl">Meaning</span>There are eight places of articulation — the chest, throat, head, root of the tongue, teeth, nose, lips and palate.</p></article>
+<article class="verse reveal" style="--d:320ms"><div class="verse__head"><span class="verse__n">Verse 9</span></div><p class="verse__sa">ओभावश्च विवृत्तिश्च शषसा रेफ एव च।<br/>जिह्वामूलमुपध्मा च गतिरष्टविधोष्मणः॥</p><p class="verse__tr"><span class="verse__lbl">Meaning</span>The sibilants have eight modes — the ‘o’ form, the open form, śa, ṣa, sa, repha, the jihvāmūlīya and the upadhmānīya.</p></article>
+<article class="verse reveal" style="--d:360ms"><div class="verse__head"><span class="verse__n">Verse 10</span></div><p class="verse__sa">हकारं पञ्चमैर्युक्तमन्तःस्थाभिश्च संयुतम्।<br/>उरस्यं तं विजानीयात्कण्ठ्यमाहुरसंयुतम्॥</p><p class="verse__tr"><span class="verse__lbl">Meaning</span>Ha joined with the nasals or with the semivowels is chest-born (urasya); unjoined, they call it guttural.</p></article>
+<article class="verse reveal" style="--d:400ms"><div class="verse__head"><span class="verse__n">Verse 11</span></div><p class="verse__sa">कण्ठ्यावहाविचुयशास्तालव्या ओष्ठजावुपू।<br/>स्युर्मूर्धन्या ऋटुरषा दन्त्या लृतुलसाः स्मृताः॥</p><p class="verse__tr"><span class="verse__lbl">Meaning</span>a, ā, ha, visarga are guttural; i, the ca-series, ya palatal; u, ū, the pa-series, va labial; ṛ, the ṭa-series, ṣa cerebral; lṛ, the ta-series, sa dental.</p></article>
+<article class="verse reveal" style="--d:400ms"><div class="verse__head"><span class="verse__n">Verse 12</span></div><p class="verse__sa">जिह्वामूले तु कुः प्रोक्तो दन्त्योष्ठो वः स्मृतो बुधैः।<br/>एऐ तु कण्ठतालव्या ओऔ तु कण्ठोष्ठजौ स्मृतौ॥</p><p class="verse__tr"><span class="verse__lbl">Meaning</span>The ka-series is at the tongue-root, va is dento-labial; e and ai are throat-palatal, o and au throat-labial.</p></article>
+<article class="verse reveal" style="--d:400ms"><div class="verse__head"><span class="verse__n">Verse 13</span></div><p class="verse__sa">अनुस्वारयमानां च नासिका स्थानमुच्यते।<br/>अयोगवाहा विज्ञेया आश्रयस्थानभागिनः॥</p><p class="verse__tr"><span class="verse__lbl">Meaning</span>The nose is the place of anusvāra and the yamas; the ayogavāhas share the place of their support.</p></article>
+<article class="verse reveal" style="--d:400ms"><div class="verse__head"><span class="verse__n">Verse 14</span></div><p class="verse__sa">व्याघ्री यथा हरेत्पुत्रान्दंष्ट्राभ्यां न तु पीडयेत्।<br/>भीता पतनभेदाभ्यां तद्वद्वर्णान्प्रयोजयेत्॥</p><p class="verse__tr"><span class="verse__lbl">Meaning</span>As a tigress carries her cubs in her teeth without hurting them, so should sounds be used — with the same care.</p></article>
+<article class="verse reveal" style="--d:400ms"><div class="verse__head"><span class="verse__n">Verse 15</span></div><p class="verse__sa">गीती शीघ्री शिरःकम्पी तथा लिखितपाठकः।<br/>अनर्थज्ञोऽल्पकण्ठश्च षडेते पाठकाधमाः॥</p><p class="verse__tr"><span class="verse__lbl">Meaning</span>Singsong, hurried, head-shaking, text-bound, ignorant of meaning, weak-voiced — these six are the lowest reciters.</p></article>
+<article class="verse reveal" style="--d:400ms"><div class="verse__head"><span class="verse__n">Verse 16</span></div><p class="verse__sa">माधुर्यमक्षरव्यक्तिः पदच्छेदस्तु सुस्वरः।<br/>धैर्यं लयसमर्थं च षडेते पाठका गुणाः॥</p><p class="verse__tr"><span class="verse__lbl">Meaning</span>Sweetness, clear articulation, word division, a good voice, steadiness and command of rhythm — these six are a reciter's virtues.</p></article>
+<article class="verse reveal" style="--d:400ms"><div class="verse__head"><span class="verse__n">Verse 17</span></div><p class="verse__sa">छन्दः पादौ तु वेदस्य हस्तौ कल्पोऽथ पठ्यते।<br/>ज्योतिषामयनं चक्षुर्निरुक्तं श्रोत्रमुच्यते॥</p><p class="verse__tr"><span class="verse__lbl">Meaning</span>Chandas is the feet of the Veda, Kalpa its hands, Jyotiṣa its eye and Nirukta its ear.</p></article>
+<article class="verse reveal" style="--d:400ms"><div class="verse__head"><span class="verse__n">Verse 18</span></div><p class="verse__sa">शिक्षा घ्राणं तु वेदस्य मुखं व्याकरणं स्मृतम्।<br/>तस्मात्षाडङ्गमधीत्यैव ब्रह्मलोके महीयते॥</p><p class="verse__tr"><span class="verse__lbl">Meaning</span>Śikṣā is the nose of the Veda and Vyākaraṇa its mouth; therefore, having studied the Veda with all six limbs, one is glorified in the world of Brahmā.</p></article>
+<article class="verse reveal" style="--d:400ms"><div class="verse__head"><span class="verse__n">Verse 19</span></div><p class="verse__sa">येनाक्षरसमाम्नायमधिगम्य महेश्वरात्।<br/>कृत्स्नं व्याकरणं प्रोक्तं तस्मै पाणिनये नमः॥</p><p class="verse__tr"><span class="verse__lbl">Meaning</span>Salutation to Pāṇini, who, having received the collection of letters from Maheśvara, declared the whole of grammar.</p></article>
+<article class="verse reveal" style="--d:400ms"><div class="verse__head"><span class="verse__n">Verse 20</span></div><p class="verse__sa">येन धौता गिरः पुंसां विमलैः शब्दवारिभिः।<br/>तमश्चाज्ञानजं भिन्नं तस्मै पाणिनये नमः॥</p><p class="verse__tr"><span class="verse__lbl">Meaning</span>Salutation to Pāṇini, by whom men's speech was washed with the clear waters of words and the darkness born of ignorance was rent asunder.</p></article>
+<article class="verse reveal" style="--d:400ms"><div class="verse__head"><span class="verse__n">Verse 21</span></div><p class="verse__sa">अज्ञानान्धस्य लोकस्य ज्ञानाञ्जनशलाकया।<br/>चक्षुरुन्मीलितं येन तस्मै पाणिनये नमः॥</p><p class="verse__tr"><span class="verse__lbl">Meaning</span>Salutation to Pāṇini, who with the collyrium-stick of knowledge opened the eyes of a world blinded by ignorance.</p></article>
+  </div>
+</section>
+
+<section id="rev">
+  <div class="sechead"><span class="sechead__num">11</span>
+    <div><h2>For the Examination</h2><p>Everything at a glance</p></div></div>
+  <ul class="rev">
+<li class="reveal" style="--d:0ms">There are six Vedāṅgas — Śikṣā, Kalpa, Vyākaraṇa, Nirukta, Chandas, Jyotiṣa.</li>
+<li class="reveal" style="--d:45ms">Śikṣā is called the nose of the Veda — ‘śikṣā ghrāṇaṁ tu vedasya’.</li>
+<li class="reveal" style="--d:90ms">Here ‘śikṣā’ comes from the desiderative of the root śak — ‘the desire to be able’.</li>
+<li class="reveal" style="--d:135ms">Sounds: 63 or 64; vowels 21, sparśa 25, ya-group 8, yamas 4.</li>
+<li class="reveal" style="--d:180ms">Five classifications — pitch, duration, place, effort, secondary articulation.</li>
+<li class="reveal" style="--d:225ms">Eight places; three accents; three durations.</li>
+<li class="reveal" style="--d:270ms">Six virtues and six faults of a reciter.</li>
+<li class="reveal" style="--d:315ms">The last three verses are a salutation to Pāṇini.</li>
+  </ul>
+</section>
+
+<footer class="foot">
+  <h4>Note</h4>
+  <p>This page is study material based on the twelfth lesson of NCERT ‘Bhāsvatī’ (Class 11). Authorities differ on the exact number of sounds and on the accents; the text of the Pāṇinīya Śikṣā has been followed here. The lesson is numbered ‘Chapter 11’ in some book lists and ‘Chapter 12’ in others — the content is the same.</p>
+</footer>
+
+</div>
+<script>
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* scroll reveal */
+  var items = document.querySelectorAll('.reveal');
+  if (reduce || !('IntersectionObserver' in window)) {
+    items.forEach(function (el) { el.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    items.forEach(function (el) { io.observe(el); });
+  }
+
+  /* story scenes */
+  var scenes = Array.prototype.slice.call(document.querySelectorAll('.scene'));
+  var rail = document.getElementById('rail');
+  var playBtn = document.getElementById('playBtn');
+  var replayBtn = document.getElementById('replayBtn');
+  var idx = 0, timer = null, playing = false;
+
+  scenes.forEach(function () { var s = document.createElement('span'); rail.appendChild(s); });
+  var dots = Array.prototype.slice.call(rail.children);
+
+  function paint() {
+    scenes.forEach(function (s, i) { s.classList.toggle('is-active', i <= idx); });
+    dots.forEach(function (d, i) { d.classList.toggle('on', i === idx); });
+  }
+  function step() {
+    if (idx < scenes.length - 1) {
+      idx++; paint();
+      var r = scenes[idx].getBoundingClientRect();
+      if (r.bottom > window.innerHeight - 40 || r.top < 60) {
+        scenes[idx].scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+      }
+    } else {
+      stop();
+    }
+  }
+  function start() {
+    if (playing) return;
+    playing = true; playBtn.textContent = playBtn.dataset.pause || '❚❚';
+    if (idx >= scenes.length - 1) { idx = 0; paint(); }
+    timer = setInterval(step, 2600);
+  }
+  function stop() {
+    playing = false; clearInterval(timer);
+    playBtn.textContent = playBtn.dataset.play || playBtn.textContent;
+  }
+  playBtn.dataset.play = playBtn.textContent;
+  playBtn.dataset.pause = playBtn.getAttribute('data-pause') || '\u275A\u275A';
+  playBtn.addEventListener('click', function () { playing ? stop() : start(); });
+  replayBtn.addEventListener('click', function () {
+    stop(); idx = 0; paint();
+    scenes[0].scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+  });
+
+  paint();
+  if (!reduce && 'IntersectionObserver' in window) {
+    var sio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting && !playing) {
+          var i = scenes.indexOf(e.target);
+          if (i > idx) { idx = i; paint(); }
+        }
+      });
+    }, { threshold: 0.6 });
+    scenes.forEach(function (s) { sio.observe(s); });
+  }
+
+  /* wheel <-> cards */
+  var hubs = Array.prototype.slice.call(document.querySelectorAll('.hub'));
+  var pcards = Array.prototype.slice.call(document.querySelectorAll('.pcard'));
+  function mark(i) {
+    hubs.forEach(function (h, k) { h.classList.toggle('is-on', k === i); });
+    pcards.forEach(function (c, k) { c.classList.toggle('is-on', k === i); });
+  }
+  hubs.concat(pcards).forEach(function (el) {
+    var i = parseInt(el.getAttribute('data-i'), 10);
+    el.addEventListener('mouseenter', function () { mark(i); });
+    el.addEventListener('focus', function () { mark(i); });
+    el.addEventListener('click', function () { mark(i); });
+  });
+})();
+</script>
+</body>
+</html>

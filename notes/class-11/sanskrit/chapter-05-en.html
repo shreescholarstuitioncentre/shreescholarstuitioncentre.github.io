@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vīraḥ Sarvadamanaḥ — Abhijñānaśākuntalam · Act Seven</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper:#f6f1e7; --ink:#241d19; --ink-2:#4d4038; --ink-3:#877566;
+  --line:rgba(36,29,25,.16); --line-2:rgba(36,29,25,.07);
+  --wine:#7d2b3a; --wine-dim:#f0dee1;
+  --ochre:#a06a1f; --ochre-dim:#f6ead2;
+  --jade:#3f7a6b; --jade-dim:#e0ece8;
+  --card:#fffdf7;
+  --serif:"Instrument Serif", Georgia, serif;
+  --sans:"DM Sans", system-ui, sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, monospace;
+}
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:var(--sans); font-size:16.5px; line-height:1.78;
+  -webkit-font-smoothing:antialiased;
+  background-image:repeating-linear-gradient(0deg, rgba(36,29,25,.015) 0 1px, transparent 1px 27px);
+}
+.wrap { max-width:1120px; margin:0 auto; padding:0 26px 90px; }
+h1,h2,h3,h4 { font-family:var(--serif); font-weight:600; line-height:1.25; margin:0; }
+p { margin:0 0 .85em; }
+b { font-weight:600; color:var(--ink); }
+
+/* dark hero band — differentiates this chapter */
+.hero { background:#241d19; color:#f6f1e7; margin:0 -26px; padding:64px 26px 52px;
+  border-bottom:3px solid var(--ochre); }
+.hero__kicker { font-family:var(--mono); font-size:11.5px; letter-spacing:.19em; text-transform:uppercase;
+  color:#d9a860; display:flex; align-items:center; gap:10px; }
+.hero__kicker::before { content:""; width:26px; height:1px; background:#d9a860; }
+.hero h1 { font-size:clamp(30px,5.2vw,60px); margin:16px 0 6px; letter-spacing:-.015em; color:#fdf8ee; }
+.hero__sub { font-family:var(--serif); font-style:italic; font-size:clamp(17px,2.3vw,23px);
+  color:#cbb9a6; margin:0 0 22px; }
+.hero__note { max-width:66ch; font-size:17px; color:#ddd0c2; }
+.hero__note b { color:#f3d9a6; }
+.chips { display:flex; flex-wrap:wrap; gap:8px; margin:22px 0 0; }
+.chip { font-family:var(--mono); font-size:11px; letter-spacing:.06em; padding:5px 11px;
+  border:1px solid rgba(246,241,231,.2); border-radius:999px; color:#d7c8b8; }
+
+section { padding:54px 0 8px; scroll-margin-top:20px; }
+.sechead { display:flex; gap:14px; align-items:flex-start; margin-bottom:26px; }
+.sechead__num { font-family:var(--mono); font-size:11px; letter-spacing:.1em; color:var(--wine);
+  border:1px solid var(--wine); border-radius:4px; padding:3px 7px; margin-top:7px; flex:0 0 auto; }
+.sechead h2 { font-size:clamp(24px,3.4vw,34px); letter-spacing:-.01em; }
+.sechead p { margin:5px 0 0; color:var(--ink-3); font-size:14.5px; }
+
+/* story */
+.storybar { display:flex; align-items:center; gap:12px; margin-bottom:24px; flex-wrap:wrap; }
+.btn { font-family:var(--mono); font-size:11.5px; letter-spacing:.08em; text-transform:uppercase;
+  padding:9px 16px; border-radius:999px; border:1px solid var(--ink); background:var(--ink);
+  color:var(--paper); cursor:pointer; transition:transform .18s, background .18s; }
+.btn:hover { transform:translateY(-1px); background:var(--wine); border-color:var(--wine); }
+.btn--ghost { background:transparent; color:var(--ink); border-color:var(--line); }
+.btn--ghost:hover { background:var(--card); color:var(--ink); border-color:var(--ink); }
+.rail { display:flex; gap:5px; margin-left:auto; }
+.rail span { width:22px; height:3px; border-radius:2px; background:var(--line); transition:background .3s; }
+.rail span.on { background:var(--ochre); }
+.story { position:relative; padding-left:30px; }
+.story::before { content:""; position:absolute; left:9px; top:10px; bottom:10px; width:1px;
+  background:linear-gradient(var(--wine), var(--jade)); opacity:.38; }
+.scene { position:relative; margin:0 0 16px; padding:18px 22px; border-radius:14px;
+  background:var(--card); border:1px solid var(--line-2);
+  opacity:.42; transform:translateY(6px);
+  transition:opacity .55s ease, transform .55s ease, border-color .45s, box-shadow .45s; }
+.scene::before { content:""; position:absolute; left:-26px; top:26px; width:11px; height:11px;
+  border-radius:50%; background:var(--paper); border:1.5px solid var(--ink-3); transition:all .4s; }
+.scene.is-active { opacity:1; transform:none; border-color:rgba(125,43,58,.34);
+  box-shadow:0 10px 30px -18px rgba(36,29,25,.5); }
+.scene.is-active::before { background:var(--wine); border-color:var(--wine);
+  box-shadow:0 0 0 4px rgba(125,43,58,.13); }
+.scene__no { font-family:var(--mono); font-size:10.5px; letter-spacing:.16em; color:var(--wine); }
+.scene h4 { font-size:20px; margin:2px 0 6px; }
+.scene p { margin:0; color:var(--ink-2); font-size:15.6px; }
+
+/* characters */
+.pgrid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px; }
+.pcard { background:var(--card); border:1px solid var(--line-2); border-radius:13px; padding:17px 19px;
+  transition:transform .22s, border-color .22s, box-shadow .22s; }
+.pcard:hover { transform:translateY(-3px); border-color:rgba(125,43,58,.32);
+  box-shadow:0 12px 26px -20px rgba(36,29,25,.6); }
+.pcard h4 { font-size:18px; margin-bottom:5px; }
+.pcard__tag { font-family:var(--mono); font-size:10px; letter-spacing:.05em;
+  color:var(--jade); background:var(--jade-dim); padding:3px 9px; border-radius:5px;
+  display:inline-block; margin-bottom:9px; }
+.pcard p { font-size:14.2px; color:var(--ink-2); margin:0; }
+
+/* verses */
+.vgrid { display:grid; gap:11px; }
+.vcard { background:var(--card); border:1px solid var(--line-2); border-radius:12px;
+  padding:18px 21px; border-left:2px solid var(--ochre); }
+.vcard__n { font-family:var(--mono); font-size:9.5px; letter-spacing:.13em; text-transform:uppercase;
+  color:var(--ochre); }
+.vcard__sa { font-family:var(--serif); font-size:17.5px; line-height:1.95; margin:6px 0 9px; }
+.vcard__tr { margin:0 0 8px; font-size:14.6px; color:var(--ink-2); }
+.vcard__w { font-family:var(--mono); font-size:9.5px; letter-spacing:.07em; text-transform:uppercase;
+  color:var(--ink-3); }
+
+/* central moment */
+.moment { background:var(--wine-dim); border:1px solid rgba(125,43,58,.22); border-radius:14px;
+  padding:24px 26px; }
+.moment__q { font-family:var(--serif); font-size:19px; line-height:1.9; margin:0 0 12px; color:var(--wine); }
+.moment p { font-size:15.2px; color:var(--ink-2); }
+.note { margin-top:14px; background:var(--card); border-left:3px solid var(--jade);
+  border-radius:0 10px 10px 0; padding:13px 18px; font-size:14.6px; color:var(--ink-2); }
+
+/* messages */
+.mgrid { display:grid; grid-template-columns:repeat(auto-fit,minmax(258px,1fr)); gap:12px; }
+.mcard { background:var(--card); border:1px solid var(--line-2); border-radius:12px; padding:17px 19px; }
+.mcard__n { font-family:var(--mono); font-size:9.5px; letter-spacing:.12em; color:var(--wine); }
+.mcard h4 { font-size:16.5px; margin:3px 0 6px; }
+.mcard p { margin:0; font-size:14.2px; color:var(--ink-2); }
+
+/* rev */
+.rev { list-style:none; margin:0; padding:0; display:grid; gap:7px; }
+.rev li { position:relative; padding:9px 14px 9px 34px; background:var(--card);
+  border:1px solid var(--line-2); border-radius:9px; font-size:14.8px; color:var(--ink-2); }
+.rev li::before { content:""; position:absolute; left:15px; top:17px; width:6px; height:6px;
+  border-radius:50%; background:var(--wine); }
+
+.foot { margin-top:64px; padding-top:24px; border-top:1px solid var(--line); }
+.foot h4 { font-family:var(--mono); font-size:10.5px; letter-spacing:.16em; text-transform:uppercase;
+  color:var(--ink-3); margin-bottom:8px; }
+.foot p { font-size:13.6px; color:var(--ink-3); max-width:80ch; }
+
+.reveal { opacity:0; transform:translateY(14px);
+  transition:opacity .6s ease var(--d,0ms), transform .6s ease var(--d,0ms); }
+.reveal.in { opacity:1; transform:none; }
+
+@media (max-width:600px) {
+  .wrap { padding:0 17px 70px; }
+  .hero { margin:0 -17px; padding:44px 17px 38px; }
+  .story { padding-left:24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation:none !important; transition:none !important; }
+  .reveal, .scene { opacity:1 !important; transform:none !important; }
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero__kicker">Class 11 · Sanskrit · Bhaswati · Chapter 5</div>
+  <h1>Vīraḥ Sarvadamanaḥ</h1>
+  <p class="hero__sub">Abhijñānaśākuntalam · Act Seven</p>
+  <p class="hero__note">A small boy is dragging a lion-cub. Duṣyanta sees him — and his heart fills for no reason at all. <b>That is the centre of this lesson: recognition comes before information.</b></p>
+  <div class="chips"><span class="chip">Source: Abhijñānaśākuntalam</span><span class="chip">Author: Kālidāsa</span><span class="chip">Act VII</span><span class="chip">Form: drama</span></div>
+</header>
+
+<div class="wrap">
+
+<section id="story">
+  <div class="sechead"><span class="sechead__num">01</span>
+    <div><h2>The Story</h2><p>From the hermitage to the meeting</p></div></div>
+  <div class="storybar">
+    <button class="btn" id="playBtn">Play the story</button>
+    <button class="btn btn--ghost" id="replayBtn">Replay</button>
+    <div class="rail" id="rail"></div>
+  </div>
+  <div class="story">
+<article class="scene" data-scene="0"><div class="scene__no">1</div><div class="scene__body"><h4>A boy in the hermitage</h4><p>Returning from victory in the war of the gods and demons, King <b>Duṣyanta</b> reaches the hermitage of the sage Marīci. There his eye falls on a boy playing among <b>ascetics in matted hair and bark</b> — yet with the bearing of a prince.</p></div></article>
+<article class="scene" data-scene="1"><div class="scene__no">2</div><div class="scene__body"><h4>Dragging a lion-cub</h4><p>The boy <b>Sarvadamaṇa</b> is dragging a lion-cub by force — the cub's mouth is full of milk, its mane tangled from the pulling. This is not mere play — it is <b>fearlessness</b>. No ordinary child would lay a hand on a lion-cub.</p></div></article>
+<article class="scene" data-scene="2"><div class="scene__no">3</div><div class="scene__body"><h4>The hermitess scolds him</h4><p>The hermitess scolds him — <b>‘You naughty boy! Why do you harass our creatures, whom we regard as our own children?’</b> Then she says — <b>‘It is right that the sages named you Sarvadamaṇa.’</b></p></div></article>
+<article class="scene" data-scene="3"><div class="scene__no">4</div><div class="scene__body"><h4>Duṣyanta arrives</h4><p>Duṣyanta thinks, ‘This is no place for rudeness; who is stopping him?’ And he is astonished at the boy — <b>‘Who is this child whose strength is not that of a child?’</b></p></div></article>
+<article class="scene" data-scene="4"><div class="scene__no">5</div><div class="scene__body"><h4>Why this affection?</h4><p>Duṣyanta's heart fills — <b>‘Why is it that my mind feels affection for this boy as for a son of my own body? Surely my childlessness makes me tender.’</b> This is <b>dramatic irony</b> — he does not know the boy is his own son.</p></div></article>
+<article class="scene" data-scene="5"><div class="scene__no">6</div><div class="scene__body"><h4>The lioness's warning</h4><p>The hermitess says — <b>‘If you do not let her cub go, this lioness will spring at you.’</b> The boy smiles and says — <b>‘Oh, I am terribly frightened!’</b> — and shows his lip.</p></div></article>
+<article class="scene" data-scene="6"><div class="scene__no">7</div><div class="scene__body"><h4>The clay peacock</h4><p>The hermitess says, ‘Let it go, I shall give you another toy.’ The boy stretches out his hand — ‘Where? Give it!’ But when she brings a clay peacock he will not take it — <b>‘I shall play with this one’</b> — and laughs. The child's mind is set on the <b>real</b> thing, not the imitation.</p></div></article>
+<article class="scene" data-scene="7"><div class="scene__no">8</div><div class="scene__body"><h4>The mother's name</h4><p>Duṣyanta asks, ‘What is his lineage?’ The hermitess says — <b>‘the Pūru line.’</b> Duṣyanta thinks, ‘Is he of my own line?’ Then she says to the boy — ‘Sarvadamaṇa! Look at Śakuntalā's beauty.’ And the boy asks — <b>‘Where is my mother?’</b> Duṣyanta thinks, ‘Is Śakuntalā his mother's name?’ <b>The recognition is about to be complete.</b></p></div></article>
+  </div>
+</section>
+
+<section id="patra">
+  <div class="sechead"><span class="sechead__num">02</span>
+    <div><h2>The Characters</h2><p>Four characters, four roles</p></div></div>
+  <div class="pgrid">
+<article class="pcard reveal" style="--d:0ms"><h4>Duṣyanta</h4><span class="pcard__tag">the king · the father</span><p>Valiant, yet with a <b>tender heart</b>. He is filled with affection the moment he sees the boy, but does not know why. That is his <b>intuition</b> — the heart recognises before the intellect does.</p></article>
+<article class="pcard reveal" style="--d:65ms"><h4>Sarvadamaṇa</h4><span class="pcard__tag">the boy · the hero</span><p>His name means <b>‘the all-subduer’</b>. He drags a lion-cub, is unafraid of the lioness, and rejects a clay toy. <b>Valour and childishness together</b> — both at once.</p></article>
+<article class="pcard reveal" style="--d:130ms"><h4>Śakuntalā</h4><span class="pcard__tag">the mother (off-stage)</span><p>She does not appear in this scene, yet <b>the whole scene turns around her</b>. The boy's ‘where is my mother?’ is a sign of her presence.</p></article>
+<article class="pcard reveal" style="--d:195ms"><h4>The hermitess</h4><span class="pcard__tag">the ashram's guardian</span><p>She scolds the boy and loves him too. She shows the balance of <b>discipline and affection</b> — and gives exactly the information that completes the recognition.</p></article>
+  </div>
+</section>
+
+<section id="shlok">
+  <div class="sechead"><span class="sechead__num">03</span>
+    <div><h2>Three Verses</h2><p>Text with meaning</p></div></div>
+  <div class="vgrid">
+<article class="vcard reveal" style="--d:0ms"><span class="vcard__n">Verse 1</span><p class="vcard__sa">मनोरथाय नाशंसे किं बाहो स्पन्दसे वृथा।<br/>पूर्वावधीरितं श्रेयो दुःखाय परिवर्तते॥</p><p class="vcard__tr">‘O arm! What I wished for I do not hope to gain — why do you throb in vain? The good that was once spurned turns to sorrow.’</p><span class="vcard__w">Duṣyanta's self-reproach</span></article>
+<article class="vcard reveal" style="--d:85ms"><span class="vcard__n">Verse 2</span><p class="vcard__sa">अर्धपीतस्तनं मातुरामक्लिष्टकेसरम्।<br/>प्रक्रीडितुं सिंहशिशुं बलात्कारेण कर्षति॥</p><p class="vcard__tr">Half-suckled at its mother's breast, its mane tangled from the pulling — he drags that lion-cub by force, to play with it.</p><span class="vcard__w">A picture of Sarvadamaṇa's valour</span></article>
+<article class="vcard reveal" style="--d:170ms"><span class="vcard__n">Verse 3</span><p class="vcard__sa">अनेन कस्यापि कुलाङ्कुरेण स्पृष्टस्य गात्रेषु सुखं ममैवम्।<br/>कां निर्वृतिं चेतसि तस्य कुर्याद् यस्यायमङ्कात् कृतिनः प्ररूढः॥</p><p class="vcard__tr">Even the touch of this scion of someone's family brings such joy to my limbs — what contentment then must fill the heart of the blessed man in whose lap he has grown!</p><span class="vcard__w">The highest expression of affection</span></article>
+  </div>
+</section>
+
+<section id="kendra">
+  <div class="sechead"><span class="sechead__num">04</span>
+    <div><h2>The Central Moment</h2><p>‘Sukhaṁ mamaiva’ — the secret of affection</p></div></div>
+  <div class="moment reveal">
+    <p class="moment__q">अनेन कस्यापि कुलाङ्कुरेण…</p>
+    <p>This verse is the heart of the lesson. Duṣyanta himself admits that the <b>mere touch</b> of the boy brings joy to his body. And he imagines the contentment of that <b>other man</b> in whose lap the boy has grown — not knowing that the ‘other man’ is no one else but <b>himself</b>.</p>
+  </div>
+  <div class="note reveal"><b>Dramatic Irony:</b> the audience knows; the character does not. Duṣyanta says ‘of someone's family’ — when that scion is his own. This is Kālidāsa's finest technique.</div>
+</section>
+
+<section id="sandesh">
+  <div class="sechead"><span class="sechead__num">05</span>
+    <div><h2>Three Messages</h2><p>Valour, affection and forgiveness</p></div></div>
+  <div class="mgrid">
+<article class="mcard reveal" style="--d:0ms"><span class="mcard__n">01</span><h4>Valour and childhood go together</h4><p>Sarvadamaṇa drags a lion-cub — that is <b>valour</b>; and he rejects a clay peacock to play with the real cub — that is <b>a child's honesty</b>. The two are not opposites.</p></article>
+<article class="mcard reveal" style="--d:80ms"><span class="mcard__n">02</span><h4>Affection rests on the heart before blood</h4><p>Duṣyanta has no information, no proof — yet the heart recognises. <b>Intuition runs ahead of argument.</b></p></article>
+<article class="mcard reveal" style="--d:160ms"><span class="mcard__n">03</span><h4>The pain of a lost recognition</h4><p>The first verse says that good which we spurn turns later into sorrow. Duṣyanta had once refused to recognise Śakuntalā — and now that past torments him.</p></article>
+  </div>
+</section>
+
+<section id="rev">
+  <div class="sechead"><span class="sechead__num">06</span>
+    <div><h2>For the Examination</h2><p>Everything at a glance</p></div></div>
+  <ul class="rev">
+<li class="reveal" style="--d:0ms">Source — Abhijñānaśākuntalam, Act VII; author — Mahākavi Kālidāsa.</li>
+<li class="reveal" style="--d:45ms">Original story — the Śakuntalā episode of the Mahābhārata; the marriage was gāndharva.</li>
+<li class="reveal" style="--d:90ms">Setting — the hermitage of the sage Marīci; occasion — return from the war of gods and demons.</li>
+<li class="reveal" style="--d:135ms">The boy — Sarvadamaṇa (son of Śakuntalā and Duṣyanta).</li>
+<li class="reveal" style="--d:180ms">Meaning of the name — ‘the all-subduer’; given by the sages.</li>
+<li class="reveal" style="--d:225ms">The play — dragging a lion-cub by force.</li>
+<li class="reveal" style="--d:270ms">Key verse — ‘anena kasyāpi kulāṅkureṇa…’ (affection and irony).</li>
+<li class="reveal" style="--d:315ms">The curse — of Durvāsas; the cause — Śakuntalā's neglect of him.</li>
+  </ul>
+</section>
+
+<footer class="foot">
+  <h4>Note</h4>
+  <p>This page is study material based on the fifth lesson of NCERT ‘Bhāsvatī’ (Class 11), ‘Vīraḥ Sarvadamanaḥ’, compiled from the seventh act of Kālidāsa's ‘Abhijñānaśākuntalam’. The lesson is numbered ‘Chapter 4’ in some book lists and ‘Chapter 5’ in others — the content is the same.</p>
+</footer>
+
+</div>
+<script>
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var items = document.querySelectorAll('.reveal');
+  if (reduce || !('IntersectionObserver' in window)) {
+    items.forEach(function (el) { el.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    items.forEach(function (el) { io.observe(el); });
+  }
+
+  var scenes = Array.prototype.slice.call(document.querySelectorAll('.scene'));
+  var rail = document.getElementById('rail');
+  var playBtn = document.getElementById('playBtn');
+  var replayBtn = document.getElementById('replayBtn');
+  var idx = 0, timer = null, playing = false;
+
+  scenes.forEach(function () { rail.appendChild(document.createElement('span')); });
+  var dots = Array.prototype.slice.call(rail.children);
+
+  function paint() {
+    scenes.forEach(function (s, i) { s.classList.toggle('is-active', i <= idx); });
+    dots.forEach(function (d, i) { d.classList.toggle('on', i === idx); });
+  }
+  function step() {
+    if (idx < scenes.length - 1) {
+      idx++; paint();
+      var r = scenes[idx].getBoundingClientRect();
+      if (r.bottom > window.innerHeight - 40 || r.top < 60) {
+        scenes[idx].scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+      }
+    } else { stop(); }
+  }
+  function start() {
+    if (playing) return;
+    playing = true; playBtn.textContent = '\u275A\u275A';
+    if (idx >= scenes.length - 1) { idx = 0; paint(); }
+    timer = setInterval(step, 2600);
+  }
+  function stop() {
+    playing = false; clearInterval(timer);
+    playBtn.textContent = playBtn.getAttribute('data-label');
+  }
+  playBtn.setAttribute('data-label', playBtn.textContent);
+  playBtn.addEventListener('click', function () { playing ? stop() : start(); });
+  replayBtn.addEventListener('click', function () {
+    stop(); idx = 0; paint();
+    scenes[0].scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+  });
+
+  paint();
+  if (!reduce && 'IntersectionObserver' in window) {
+    var sio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting && !playing) {
+          var i = scenes.indexOf(e.target);
+          if (i > idx) { idx = i; paint(); }
+        }
+      });
+    }, { threshold: 0.6 });
+    scenes.forEach(function (s) { sio.observe(s); });
+  }
+})();
+</script>
+</body>
+</html>

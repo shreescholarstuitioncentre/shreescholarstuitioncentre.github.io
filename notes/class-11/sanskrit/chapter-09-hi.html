@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>वस्त्रविक्रयः — कपड़े की बिक्री — और एक कला का शोषण</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:ital,wght@0,400;0,600;1,400&family=Mukta:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper:#f6f5f1; --ink:#1a1c22; --ink-2:#434956; --ink-3:#767d8c;
+  --line:rgba(26,28,34,.15); --line-2:rgba(26,28,34,.07);
+  --indigo:#2f4858; --indigo-dim:#dde6ec;
+  --brass:#9a7526; --brass-dim:#f5edd8;
+  --rust:#a4442a; --rust-dim:#f3e2db;
+  --card:#fffefb;
+  --serif:"Tiro Devanagari Hindi", Georgia, serif;
+  --sans:"Mukta", system-ui, sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, monospace;
+}
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:var(--sans); font-size:16.5px; line-height:1.78;
+  -webkit-font-smoothing:antialiased;
+  background-image:
+    radial-gradient(900px 500px at 88% -6%, rgba(47,72,88,.09), transparent 62%),
+    radial-gradient(740px 420px at 4% 5%, rgba(154,117,38,.07), transparent 60%),
+    repeating-linear-gradient(90deg, rgba(26,28,34,.014) 0 1px, transparent 1px 27px);
+}
+.wrap { max-width:1120px; margin:0 auto; padding:0 26px 90px; }
+h1,h2,h3,h4 { font-family:var(--serif); font-weight:600; line-height:1.25; margin:0; }
+p { margin:0 0 .85em; }
+b { font-weight:600; color:var(--ink); }
+
+.hero { padding:72px 0 40px; }
+.hero__kicker { font-family:var(--mono); font-size:11.5px; letter-spacing:.19em; text-transform:uppercase;
+  color:var(--indigo); display:flex; align-items:center; gap:10px; }
+.hero__kicker::before { content:""; width:26px; height:1px; background:var(--indigo); }
+.hero h1 { font-size:clamp(36px,6.2vw,72px); margin:16px 0 6px; letter-spacing:-.015em; }
+.hero__sub { font-family:var(--serif); font-style:italic; font-size:clamp(17px,2.3vw,23px);
+  color:var(--ink-2); margin:0 0 22px; }
+.hero__note { max-width:66ch; font-size:17px; color:var(--ink-2); }
+.chips { display:flex; flex-wrap:wrap; gap:8px; margin:22px 0 0; }
+.chip { font-family:var(--mono); font-size:11px; letter-spacing:.06em; padding:5px 11px;
+  border:1px solid var(--line); border-radius:999px; background:var(--card); color:var(--ink-2); }
+.rule { height:1px; background:var(--line); margin:38px 0 0; }
+
+section { padding:54px 0 8px; scroll-margin-top:20px; }
+.sechead { display:flex; gap:14px; align-items:flex-start; margin-bottom:26px; }
+.sechead__num { font-family:var(--mono); font-size:11px; letter-spacing:.1em; color:var(--indigo);
+  border:1px solid var(--indigo); border-radius:4px; padding:3px 7px; margin-top:7px; flex:0 0 auto; }
+.sechead h2 { font-size:clamp(24px,3.4vw,34px); letter-spacing:-.01em; }
+.sechead p { margin:5px 0 0; color:var(--ink-3); font-size:14.5px; }
+
+/* story */
+.storybar { display:flex; align-items:center; gap:12px; margin-bottom:24px; flex-wrap:wrap; }
+.btn { font-family:var(--mono); font-size:11.5px; letter-spacing:.08em; text-transform:uppercase;
+  padding:9px 16px; border-radius:999px; border:1px solid var(--ink); background:var(--ink);
+  color:var(--paper); cursor:pointer; transition:transform .18s, background .18s; }
+.btn:hover { transform:translateY(-1px); background:var(--indigo); border-color:var(--indigo); }
+.btn--ghost { background:transparent; color:var(--ink); border-color:var(--line); }
+.btn--ghost:hover { background:var(--card); color:var(--ink); border-color:var(--ink); }
+.rail { display:flex; gap:5px; margin-left:auto; }
+.rail span { width:22px; height:3px; border-radius:2px; background:var(--line); transition:background .3s; }
+.rail span.on { background:var(--rust); }
+.story { position:relative; padding-left:30px; }
+.story::before { content:""; position:absolute; left:9px; top:10px; bottom:10px; width:1px;
+  background:linear-gradient(var(--brass), var(--rust)); opacity:.4; }
+.scene { position:relative; margin:0 0 16px; padding:18px 22px; border-radius:14px;
+  background:var(--card); border:1px solid var(--line-2);
+  opacity:.42; transform:translateY(6px);
+  transition:opacity .55s ease, transform .55s ease, border-color .45s, box-shadow .45s; }
+.scene::before { content:""; position:absolute; left:-26px; top:26px; width:11px; height:11px;
+  border-radius:50%; background:var(--paper); border:1.5px solid var(--ink-3); transition:all .4s; }
+.scene.is-active { opacity:1; transform:none; border-color:rgba(164,68,42,.34);
+  box-shadow:0 10px 30px -18px rgba(26,28,34,.5); }
+.scene.is-active::before { background:var(--rust); border-color:var(--rust);
+  box-shadow:0 0 0 4px rgba(164,68,42,.13); }
+.scene__no { font-family:var(--mono); font-size:10.5px; letter-spacing:.16em; color:var(--rust); }
+.scene h4 { font-size:20px; margin:2px 0 6px; }
+.scene p { margin:0; color:var(--ink-2); font-size:15.6px; }
+
+/* characters */
+.pgrid { display:grid; grid-template-columns:repeat(auto-fit,minmax(238px,1fr)); gap:13px; }
+.pcard { background:var(--card); border:1px solid var(--line-2); border-radius:13px; padding:18px 19px;
+  transition:transform .22s, border-color .22s, box-shadow .22s; }
+.pcard:hover { transform:translateY(-3px); border-color:rgba(47,72,88,.35);
+  box-shadow:0 12px 26px -20px rgba(26,28,34,.6); }
+.pcard h4 { font-size:19px; margin-bottom:5px; }
+.pcard__tag { font-family:var(--mono); font-size:10.5px; letter-spacing:.05em;
+  color:var(--indigo); background:var(--indigo-dim); padding:3px 9px; border-radius:5px;
+  display:inline-block; margin-bottom:9px; }
+.pcard p { font-size:14.3px; color:var(--ink-2); margin:0; }
+
+/* price trail */
+.trail { display:flex; align-items:stretch; flex-wrap:wrap; }
+.dstep { flex:1 1 150px; background:var(--card); border:1px solid var(--line-2);
+  border-radius:12px; padding:16px 15px; text-align:center; }
+.dstep b { display:block; font-family:var(--serif); font-size:34px; line-height:1.05; }
+.dstep__k { display:block; font-family:var(--mono); font-size:9.5px; letter-spacing:.09em;
+  text-transform:uppercase; color:var(--ink-3); margin:4px 0 7px; }
+.dstep p { margin:0; font-size:12.8px; color:var(--ink-2); line-height:1.55; }
+.dstep--base b { color:var(--brass); }
+.dstep--fair b { color:var(--indigo); }
+.dstep--bad b { color:var(--rust); }
+.dstep--worst { background:var(--rust-dim); border-color:rgba(164,68,42,.28); }
+.dstep--worst b { color:var(--rust); }
+.darrow { flex:0 0 20px; align-self:center; height:1px; background:var(--line); position:relative; }
+.darrow::after { content:""; position:absolute; right:0; top:-3px; width:6px; height:6px;
+  border-top:1px solid var(--ink-3); border-right:1px solid var(--ink-3); transform:rotate(45deg); }
+
+/* exploitation */
+.sgrid { display:grid; grid-template-columns:repeat(auto-fit,minmax(258px,1fr)); gap:11px; }
+.scard { background:var(--card); border:1px solid var(--line-2); border-radius:11px;
+  padding:15px 17px; border-left:2px solid var(--rust); }
+.scard__n { font-family:var(--mono); font-size:9.5px; letter-spacing:.12em; color:var(--rust); }
+.scard h4 { font-size:16.5px; margin:2px 0 5px; }
+.scard p { margin:0; font-size:14px; color:var(--ink-2); }
+
+/* drama elements */
+.nlist { display:grid; gap:8px; }
+.nrow { display:flex; gap:14px; align-items:baseline; background:var(--card);
+  border:1px solid var(--line-2); border-radius:10px; padding:12px 16px; flex-wrap:wrap; }
+.nrow b { font-size:15.2px; min-width:130px; }
+.nrow span { font-size:14.2px; color:var(--ink-2); flex:1 1 220px; }
+
+/* sutra */
+.sutra { background:var(--card); border:1px solid var(--line-2); border-radius:12px;
+  padding:18px 21px; margin-bottom:11px; }
+.sutra__q { font-family:var(--serif); font-size:17.5px; line-height:1.8; margin:0 0 9px;
+  padding-left:15px; border-left:2px solid var(--brass); }
+.sutra__a { margin:0; font-size:14.8px; color:var(--ink-2); }
+
+/* rev */
+.rev { list-style:none; margin:0; padding:0; display:grid; gap:7px; }
+.rev li { position:relative; padding:9px 14px 9px 34px; background:var(--card);
+  border:1px solid var(--line-2); border-radius:9px; font-size:14.8px; color:var(--ink-2); }
+.rev li::before { content:""; position:absolute; left:15px; top:17px; width:6px; height:6px;
+  border-radius:50%; background:var(--indigo); }
+
+.foot { margin-top:64px; padding-top:24px; border-top:1px solid var(--line); }
+.foot h4 { font-family:var(--mono); font-size:10.5px; letter-spacing:.16em; text-transform:uppercase;
+  color:var(--ink-3); margin-bottom:8px; }
+.foot p { font-size:13.6px; color:var(--ink-3); max-width:80ch; }
+
+.reveal { opacity:0; transform:translateY(14px);
+  transition:opacity .6s ease var(--d,0ms), transform .6s ease var(--d,0ms); }
+.reveal.in { opacity:1; transform:none; }
+
+@media (max-width:860px) {
+  .darrow { flex:0 0 100%; height:16px; background:none; }
+  .darrow::after { right:auto; left:50%; top:5px; transform:rotate(135deg); }
+  .nrow b { min-width:0; }
+}
+@media (max-width:600px) {
+  .wrap { padding:0 17px 70px; }
+  .hero { padding:48px 0 26px; }
+  .story { padding-left:24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation:none !important; transition:none !important; }
+  .reveal, .scene { opacity:1 !important; transform:none !important; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div class="hero__kicker">कक्षा 11 · संस्कृत · भास्वती · पाठ 9</div>
+  <h1>वस्त्रविक्रयः</h1>
+  <p class="hero__sub">कपड़े की बिक्री — और एक कला का शोषण</p>
+  <p class="hero__note">यह पाठ एक बाज़ार का दृश्य है — पर उसमें <b>पूरे देश की आर्थिक गुलामी</b> की कहानी छिपी है। एक काग़ज़ का टुकड़ा, और एक कारीगर की छह महीने की मेहनत बेकार।</p>
+  <div class="chips"><span class="chip">स्रोत: भारतविजयनाटकम्</span><span class="chip">रचयिता: पं. मथुराप्रसाद दीक्षित</span><span class="chip">विधा: नाटक</span><span class="chip">प्रथमाङ्क</span></div>
+  <div class="rule"></div>
+</header>
+
+<section id="story">
+  <div class="sechead"><span class="sechead__num">01</span>
+    <div><h2>कथा</h2><p>बाज़ार से सत्ता तक</p></div></div>
+  <div class="storybar">
+    <button class="btn" id="playBtn">कथा चलाइए</button>
+    <button class="btn btn--ghost" id="replayBtn">फिर से</button>
+    <div class="rail" id="rail"></div>
+  </div>
+  <div class="story">
+<article class="scene" data-scene="0"><div class="scene__no">1</div><div class="scene__body"><h4>बाज़ार में एक बुनकर</h4><p>बाज़ार में एक <b>बुनकर</b> और दो <b>व्यापारी</b> आते हैं। व्यापारी पूछता है — ‘इस वस्त्र का मूल्य क्या है?’ बुनकर कहता है — <b>‘विंशत्यधिकं शतम्’</b> — एक सौ बीस मुद्राएँ। यह ईमानदार मोल-भाव है, दोनों पक्षों की सहमति।</p></div></article>
+<article class="scene" data-scene="1"><div class="scene__no">2</div><div class="scene__body"><h4>‘सौ ले लो’</h4><p>व्यापारी कहता है — ‘नहीं नहीं, यह कुछ अधिक है; सौ मूल्य ले लो।’ यह सामान्य बाज़ार है — कोई ज़बरदस्ती नहीं, कोई डर नहीं। दोनों बात कर रहे हैं, बराबरी से।</p></div></article>
+<article class="scene" data-scene="2"><div class="scene__no">3</div><div class="scene__body"><h4>प्रमाणपत्र वाला आदमी</h4><p>तभी सेवक के साथ एक <b>विदेशी गौराङ्ग</b> प्रवेश करता है। उसके हाथ में <b>राजमुद्राङ्कित प्रमाणपत्र</b> है। वह कहता है — ‘हे बुनकर! देखो यह प्रमाणपत्र। <b>तुम इसे बेचने के अधिकारी नहीं हो।</b>’ बाज़ार एक झटके में बदल जाता है।</p></div></article>
+<article class="scene" data-scene="3"><div class="scene__no">4</div><div class="scene__body"><h4>पचास मुद्राएँ</h4><p>बुनकर पूछता है — ‘तो मैं इसका क्या करूँ?’ विदेशी कहता है — ‘यह वस्त्र मुझे दे दो, मैं बेचूँगा; ये <b>पचास मुद्राएँ</b> ले लो।’ एक सौ बीस का माल पचास में — और वह भी ‘आदेश’ के रूप में।</p></div></article>
+<article class="scene" data-scene="4"><div class="scene__no">5</div><div class="scene__body"><h4>‘क्या यही न्याय है?’</h4><p>बुनकर कहता है — ‘इससे मेरे परिवार का भरण-पोषण कैसे होगा? मैंने छह महीने रात-दिन परिश्रम करके यह वस्त्र बनाया है।’ विदेशी कहता है — ‘चुप रहो, जाओ; मैं कुछ नहीं जानता। तुम्हारे परिवार की रक्षा का वचन मैंने नहीं दिया।’</p></div></article>
+<article class="scene" data-scene="5"><div class="scene__no">6</div><div class="scene__body"><h4>षड्यन्त्र खुलता है</h4><p>सेवक से विदेशी कहता है — ‘देखो, इन वस्त्रों की सुन्दरता अवर्णनीय है; पाँच-छह परतों से ढका शरीर भी वस्त्रहीन सा लगता है। इसके सामने हमारा व्यापार नष्ट हो जाएगा।’ फिर वह निश्चय करता है — <b>‘कौशल्यं ह्रियतामधः’</b> — ‘इनका कौशल नीचे गिरा दिया जाए।’</p></div></article>
+<article class="scene" data-scene="6"><div class="scene__no">7</div><div class="scene__body"><h4>पंद्रह मुद्राएँ और कोड़े</h4><p>वह तीन बुनकरों को बुलाता है। वे कहते हैं — ‘अनुचित मूल्य के कारण हम वस्त्र नहीं बनाते।’ वह <b>पंद्रह मुद्राएँ</b> देता है; वे नहीं लेते; वह उन्हें वस्त्र पकड़कर, गले से पकड़कर बाहर निकाल देता है। द्वार पर वे कहते हैं — ‘हम सौ मूल्य के वस्त्र को पंद्रह में नहीं बनाएँगे’ — और वह कोड़े से मारता है।</p></div></article>
+<article class="scene" data-scene="7"><div class="scene__no">8</div><div class="scene__body"><h4>आखिरी सवाल</h4><p>बुनकर कहते हैं — <b>‘नातः परं पटं निर्मास्यावः’</b> — ‘अब हम वस्त्र नहीं बनाएँगे।’ यही शोषण की सबसे बड़ी जीत है: <b>पीड़ित स्वयं अपनी कला छोड़ देता है</b>। यहीं से भारतीय वस्त्र-उद्योग का पतन शुरू होता है।</p></div></article>
+  </div>
+</section>
+
+<section id="patra">
+  <div class="sechead"><span class="sechead__num">02</span>
+    <div><h2>पात्र-परिचय</h2><p>चार पात्र, चार स्वभाव</p></div></div>
+  <div class="pgrid">
+<article class="pcard reveal" style="--d:0ms"><h4>श्रेष्ठी (व्यापारी)</h4><span class="pcard__tag">भयभीत, पर दोषी नहीं</span><p>शुरू में वह मोल-भाव करता है — 120 के बदले 100। पर प्रमाणपत्र देखकर वह कहता है — ‘यही खरीदेगा, कोई दूसरा नहीं।’ राज-शक्ति के सामने साधारण व्यापारी <b>विवश</b> है।</p></article>
+<article class="pcard reveal" style="--d:70ms"><h4>तन्तुवायाः (बुनकर)</h4><span class="pcard__tag">कुशल, परिश्रमी, स्वाभिमानी</span><p>छह महीने रात-दिन परिश्रम। अनुचित मूल्य स्वीकार नहीं करते। कोड़े खाकर भी झुकते नहीं — ‘न वयं शतमूल्यं पटं पञ्चदशभिरेव मुद्राभिर्निर्मास्यामः।’</p></article>
+<article class="pcard reveal" style="--d:140ms"><h4>वैदेशिकगौराङ्गः</h4><span class="pcard__tag">शोषक, क्रूर, कपटी</span><p>प्रमाणपत्र का दुरुपयोग; अनुचित मूल्य; ताड़न; और सबसे बड़ा अपराध — <b>कला को ही नष्ट करने की योजना</b>।</p></article>
+<article class="pcard reveal" style="--d:210ms"><h4>दौवारिकः (द्वारपाल)</h4><span class="pcard__tag">आज्ञाकारी</span><p>‘यद्देव आज्ञापयति’ — वह केवल आदेश पालन करता है। पर उसका होना दिखाता है कि शोषक के पास <b>व्यवस्था की शक्ति</b> भी है।</p></article>
+  </div>
+</section>
+
+<section id="daam">
+  <div class="sechead"><span class="sechead__num">03</span>
+    <div><h2>दाम का सफ़र</h2><p>एक सौ बीस से पंद्रह तक</p></div></div>
+  <div class="trail">
+<div class="dstep dstep--base reveal" style="--d:0ms"><b>120</b><span class="dstep__k">असली मूल्य</span><p>‘विंशत्यधिकं शतम्’ — बुनकर का दाम</p></div><div class="darrow" aria-hidden="true"></div>
+<div class="dstep dstep--fair reveal" style="--d:90ms"><b>100</b><span class="dstep__k">व्यापारी का भाव</span><p>सामान्य मोल-भाव, कोई ज़बरदस्ती नहीं</p></div><div class="darrow" aria-hidden="true"></div>
+<div class="dstep dstep--bad reveal" style="--d:180ms"><b>50</b><span class="dstep__k">पहला शोषण</span><p>प्रमाणपत्र दिखाकर, ‘अधिकारी नहीं हो’</p></div><div class="darrow" aria-hidden="true"></div>
+<div class="dstep dstep--bad reveal" style="--d:270ms"><b>40</b><span class="dstep__k">दूसरा शोषण</span><p>‘नाहं न्यायमन्यायं वा जानामि’</p></div><div class="darrow" aria-hidden="true"></div>
+<div class="dstep dstep--worst reveal" style="--d:360ms"><b>15</b><span class="dstep__k">तीसरा शोषण</span><p>‘शोभनं पटं निर्माय दत्त’ — और कोड़े</p></div>
+  </div>
+</section>
+
+<section id="shoshan">
+  <div class="sechead"><span class="sechead__num">04</span>
+    <div><h2>शोषण के सात रूप</h2><p>एक वस्त्र, सात चोट</p></div></div>
+  <div class="sgrid">
+<article class="scard reveal" style="--d:0ms"><span class="scard__n">01</span><h4>आर्थिक</h4><p>120 का माल 50, 40, 15 में — श्रम का उचित मूल्य नहीं</p></article>
+<article class="scard reveal" style="--d:65ms"><span class="scard__n">02</span><h4>कानूनी</h4><p>राजमुद्राङ्कित प्रमाणपत्र का दुरुपयोग — राज-शक्ति निजी लाभ का साधन</p></article>
+<article class="scard reveal" style="--d:130ms"><span class="scard__n">03</span><h4>शारीरिक</h4><p>कशया ताड़न, गलहस्तेन निष्कासन</p></article>
+<article class="scard reveal" style="--d:195ms"><span class="scard__n">04</span><h4>मानसिक</h4><p>‘नाहं किमपि जानामि’, ‘युष्मत्कुटुम्बरक्षायै न प्रतिज्ञा कृता मया’</p></article>
+<article class="scard reveal" style="--d:260ms"><span class="scard__n">05</span><h4>व्यापारिक</h4><p>एकाधिकार — व्यापारी भी भयभीत, प्रतिस्पर्धा नष्ट</p></article>
+<article class="scard reveal" style="--d:325ms"><span class="scard__n">06</span><h4>सांस्कृतिक</h4><p>‘कौशल्यं ह्रियतामधः’ — कला एवं तकनीक को ही मिटाना</p></article>
+<article class="scard reveal" style="--d:390ms"><span class="scard__n">07</span><h4>राष्ट्रीय</h4><p>‘देशस्यास्य समुन्नतिर्जनकथामात्रे समाधीयताम्’ — राष्ट्र की उन्नति मिटाना</p></article>
+  </div>
+</section>
+
+<section id="natya">
+  <div class="sechead"><span class="sechead__num">05</span>
+    <div><h2>नाटक के तत्व</h2><p>संघर्ष, चरम-बिन्दु, विडम्बना</p></div></div>
+  <div class="nlist">
+<div class="nrow reveal" style="--d:0ms"><b>संवाद</b><span>पूरा पाठ संवादों में — हर पात्र की भाषा उसका चरित्र खोल देती है</span></div>
+<div class="nrow reveal" style="--d:60ms"><b>रङ्ग-निर्देश</b><span>‘साश्चर्यमिव पश्यन्’, ‘भ्रूसंज्ञया’, ‘साक्षेपम्’, ‘सामर्षम्’ — मंच के संकेत</span></div>
+<div class="nrow reveal" style="--d:120ms"><b>प्रवेश-निष्क्रमण</b><span>‘ततः प्रविशन्ति…’, ‘ततः प्रविशति सानुचरो वैदेशिको गौराङ्गः’, ‘निष्क्रान्ताः सर्वे’</span></div>
+<div class="nrow reveal" style="--d:180ms"><b>संघर्ष</b><span>बुनकर बनाम विदेशी — वर्ग-संघर्ष; व्यापारी का भय दूसरा संघर्ष</span></div>
+<div class="nrow reveal" style="--d:240ms"><b>चरम-बिन्दु</b><span>‘कौशल्यं ह्रियतामधः’ — यहाँ असली उद्देश्य प्रकट होता है</span></div>
+<div class="nrow reveal" style="--d:300ms"><b>नाट्य-विडम्बना</b><span>विदेशी वस्त्र की प्रशंसा करता है, पर उसे नष्ट करना चाहता है</span></div>
+  </div>
+</section>
+
+<section id="sutra">
+  <div class="sechead"><span class="sechead__num">06</span>
+    <div><h2>पाठ के दो सूत्र</h2><p>जो वाक्य पूरा पाठ खोल देते हैं</p></div></div>
+<article class="sutra reveal" style="--d:0ms"><p class="sutra__q">‘यन्मया निश्चीयते दीयते च तदेव मूल्यम्’</p><p class="sutra__a">‘मेरे द्वारा जो निश्चित किया जाता है और जो दिया जाता है, वही मूल्य है।’ यह <b>मूल्य-निर्धारण के सिद्धांत का विकृत रूप</b> है। असली मूल्य श्रम, गुणवत्ता, माँग एवं प्रतिस्पर्धा से तय होता है — न कि एकाधिकारी की इच्छा से।</p></article>
+<article class="sutra reveal" style="--d:90ms"><p class="sutra__q">‘कौशल्यं ह्रियतामधस्तदधिकं वाणिज्यमत्युन्नतं देशस्यास्य समुन्नतिर्जनकथामात्रे समाधीयताम्’</p><p class="sutra__a">‘इनका कौशल नीचे गिरा दिया जाए, व्यापार अधिक उन्नत हो, और इस देश की उन्नति केवल लोगों की कहानियों में सीमित कर दी जाए।’ यह <b>आर्थिक उपनिवेशवाद</b> का सबसे स्पष्ट चित्र है — प्रतिस्पर्धा नहीं, <b>विनाश</b>।</p></article>
+</section>
+
+<section id="rev">
+  <div class="sechead"><span class="sechead__num">07</span>
+    <div><h2>परीक्षा की दृष्टि से</h2><p>एक नज़र में सब कुछ</p></div></div>
+  <ul class="rev">
+<li class="reveal" style="--d:0ms">स्रोत — भारतविजयनाटकम्, प्रथमाङ्क; रचयिता — पं. मथुराप्रसाद दीक्षित।</li>
+<li class="reveal" style="--d:45ms">विधा — नाटक (गद्य + पद्य); पात्र — श्रेष्ठी, तन्तुवायाः, वैदेशिकगौराङ्गः, दौवारिकः।</li>
+<li class="reveal" style="--d:90ms">वस्त्र का असली मूल्य — विंशत्यधिकं शतम् (120 मुद्राएँ)।</li>
+<li class="reveal" style="--d:135ms">दिए गए मूल्य — 50, 40, 15 मुद्राएँ।</li>
+<li class="reveal" style="--d:180ms">निर्माण-काल — षड्भिः मासैः, रात्रिन्दिवम् परिश्रम।</li>
+<li class="reveal" style="--d:225ms">विदेशी का उद्देश्य — ‘कौशल्यं ह्रियतामधः’ — वस्त्र-कला का उन्मूलन।</li>
+<li class="reveal" style="--d:270ms">बुनकरों का अन्तिम प्रतिवाद — ‘नातः परं पटं निर्मास्यावः’।</li>
+<li class="reveal" style="--d:315ms">मुख्य भाव — शोषण एवं स्वदेशी उद्योग की रक्षा।</li>
+  </ul>
+</section>
+
+<footer class="foot">
+  <h4>टिप्पणी</h4>
+  <p>यह पृष्ठ NCERT ‘भास्वती’ (कक्षा 11) के नवम पाठ ‘वस्त्रविक्रयः’ पर आधारित अध्ययन-सामग्री है, जो पं. मथुराप्रसाद दीक्षित कृत ‘भारतविजयनाटकम्’ के प्रथमाङ्क से संकलित है। यह पाठ कुछ पुस्तक-सूचियों में ‘पाठ 8’ तथा कुछ में ‘पाठ 9’ कहा जाता है — विषय एक ही है।</p>
+</footer>
+
+</div>
+<script>
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var items = document.querySelectorAll('.reveal');
+  if (reduce || !('IntersectionObserver' in window)) {
+    items.forEach(function (el) { el.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    items.forEach(function (el) { io.observe(el); });
+  }
+
+  var scenes = Array.prototype.slice.call(document.querySelectorAll('.scene'));
+  var rail = document.getElementById('rail');
+  var playBtn = document.getElementById('playBtn');
+  var replayBtn = document.getElementById('replayBtn');
+  var idx = 0, timer = null, playing = false;
+
+  scenes.forEach(function () { rail.appendChild(document.createElement('span')); });
+  var dots = Array.prototype.slice.call(rail.children);
+
+  function paint() {
+    scenes.forEach(function (s, i) { s.classList.toggle('is-active', i <= idx); });
+    dots.forEach(function (d, i) { d.classList.toggle('on', i === idx); });
+  }
+  function step() {
+    if (idx < scenes.length - 1) {
+      idx++; paint();
+      var r = scenes[idx].getBoundingClientRect();
+      if (r.bottom > window.innerHeight - 40 || r.top < 60) {
+        scenes[idx].scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+      }
+    } else { stop(); }
+  }
+  function start() {
+    if (playing) return;
+    playing = true; playBtn.textContent = '\u275A\u275A';
+    if (idx >= scenes.length - 1) { idx = 0; paint(); }
+    timer = setInterval(step, 2600);
+  }
+  function stop() {
+    playing = false; clearInterval(timer);
+    playBtn.textContent = playBtn.getAttribute('data-label');
+  }
+  playBtn.setAttribute('data-label', playBtn.textContent);
+  playBtn.addEventListener('click', function () { playing ? stop() : start(); });
+  replayBtn.addEventListener('click', function () {
+    stop(); idx = 0; paint();
+    scenes[0].scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+  });
+
+  paint();
+  if (!reduce && 'IntersectionObserver' in window) {
+    var sio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting && !playing) {
+          var i = scenes.indexOf(e.target);
+          if (i > idx) { idx = i; paint(); }
+        }
+      });
+    }, { threshold: 0.6 });
+    scenes.forEach(function (s) { sio.observe(s); });
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>सूक्तिसुधा — नीति के आठ पद्य — चाणक्यनीति एवं हितोपदेश से</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:ital,wght@0,400;0,600;1,400&family=Mukta:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper:#f6f6f2; --ink:#22262a; --ink-2:#464f54; --ink-3:#7c868b;
+  --line:rgba(34,38,42,.15); --line-2:rgba(34,38,42,.07);
+  --char:#2f3330; --char-dim:#e4e6e3;
+  --emerald:#2f7a5a; --emerald-dim:#dfeee7;
+  --sand:#b8934a; --sand-dim:#f5edda;
+  --card:#fffefa;
+  --serif:"Tiro Devanagari Hindi", Georgia, serif;
+  --sans:"Mukta", system-ui, sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, monospace;
+}
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:var(--sans); font-size:16.5px; line-height:1.78;
+  -webkit-font-smoothing:antialiased;
+  background-image:
+    radial-gradient(860px 470px at 88% -6%, rgba(47,122,90,.08), transparent 62%),
+    radial-gradient(700px 400px at 4% 5%, rgba(184,147,74,.08), transparent 60%),
+    repeating-linear-gradient(90deg, rgba(34,38,42,.012) 0 1px, transparent 1px 27px);
+}
+.wrap { max-width:1120px; margin:0 auto; padding:0 26px 90px; }
+h1,h2,h3,h4 { font-family:var(--serif); font-weight:600; line-height:1.25; margin:0; }
+p { margin:0 0 .85em; }
+b { font-weight:600; color:var(--ink); }
+
+.hero { padding:72px 0 40px; }
+.hero__kicker { font-family:var(--mono); font-size:11.5px; letter-spacing:.19em; text-transform:uppercase;
+  color:var(--emerald); display:flex; align-items:center; gap:10px; }
+.hero__kicker::before { content:""; width:26px; height:1px; background:var(--emerald); }
+.hero h1 { font-size:clamp(34px,6vw,68px); margin:16px 0 6px; letter-spacing:-.015em; }
+.hero__sub { font-family:var(--serif); font-style:italic; font-size:clamp(17px,2.3vw,23px);
+  color:var(--ink-2); margin:0 0 22px; }
+.hero__note { max-width:66ch; font-size:17px; color:var(--ink-2); }
+.chips { display:flex; flex-wrap:wrap; gap:8px; margin:22px 0 0; }
+.chip { font-family:var(--mono); font-size:11px; letter-spacing:.06em; padding:5px 11px;
+  border:1px solid var(--line); border-radius:999px; background:var(--card); color:var(--ink-2); }
+.rule { height:1px; background:var(--line); margin:38px 0 0; }
+
+section { padding:54px 0 8px; scroll-margin-top:20px; }
+.sechead { display:flex; gap:14px; align-items:flex-start; margin-bottom:26px; }
+.sechead__num { font-family:var(--mono); font-size:11px; letter-spacing:.1em; color:var(--emerald);
+  border:1px solid var(--emerald); border-radius:4px; padding:3px 7px; margin-top:7px; flex:0 0 auto; }
+.sechead h2 { font-size:clamp(24px,3.4vw,34px); letter-spacing:-.01em; }
+.sechead p { margin:5px 0 0; color:var(--ink-3); font-size:14.5px; }
+
+/* story */
+.storybar { display:flex; align-items:center; gap:12px; margin-bottom:24px; flex-wrap:wrap; }
+.btn { font-family:var(--mono); font-size:11.5px; letter-spacing:.08em; text-transform:uppercase;
+  padding:9px 16px; border-radius:999px; border:1px solid var(--ink); background:var(--ink);
+  color:var(--paper); cursor:pointer; transition:transform .18s, background .18s; }
+.btn:hover { transform:translateY(-1px); background:var(--emerald); border-color:var(--emerald); }
+.btn--ghost { background:transparent; color:var(--ink); border-color:var(--line); }
+.btn--ghost:hover { background:var(--card); color:var(--ink); border-color:var(--ink); }
+.rail { display:flex; gap:5px; margin-left:auto; }
+.rail span { width:22px; height:3px; border-radius:2px; background:var(--line); transition:background .3s; }
+.rail span.on { background:var(--sand); }
+.story { position:relative; padding-left:30px; }
+.story::before { content:""; position:absolute; left:9px; top:10px; bottom:10px; width:1px;
+  background:linear-gradient(var(--emerald), var(--sand)); opacity:.4; }
+.scene { position:relative; margin:0 0 16px; padding:18px 22px; border-radius:14px;
+  background:var(--card); border:1px solid var(--line-2);
+  opacity:.42; transform:translateY(6px);
+  transition:opacity .55s ease, transform .55s ease, border-color .45s, box-shadow .45s; }
+.scene::before { content:""; position:absolute; left:-26px; top:26px; width:11px; height:11px;
+  border-radius:50%; background:var(--paper); border:1.5px solid var(--ink-3); transition:all .4s; }
+.scene.is-active { opacity:1; transform:none; border-color:rgba(47,122,90,.36);
+  box-shadow:0 10px 30px -18px rgba(34,38,42,.5); }
+.scene.is-active::before { background:var(--emerald); border-color:var(--emerald);
+  box-shadow:0 0 0 4px rgba(47,122,90,.13); }
+.scene__no { font-family:var(--mono); font-size:10.5px; letter-spacing:.16em; color:var(--sand); }
+.scene h4 { font-size:20px; margin:2px 0 6px; }
+.scene p { margin:0; color:var(--ink-2); font-size:15.6px; }
+
+/* sayings */
+.vgrid { display:grid; gap:11px; }
+.vcard { background:var(--card); border:1px solid var(--line-2); border-radius:12px;
+  padding:17px 20px; border-left:2px solid var(--emerald); }
+.vcard__top { display:flex; gap:10px; align-items:baseline; flex-wrap:wrap; margin-bottom:5px; }
+.vcard__n { font-family:var(--mono); font-size:9.5px; letter-spacing:.13em; text-transform:uppercase;
+  color:var(--emerald); }
+.vcard__t { font-family:var(--mono); font-size:9.5px; letter-spacing:.06em; padding:2px 8px;
+  border-radius:4px; background:var(--sand-dim); color:#7a5c1c; }
+.vcard__sa { font-family:var(--serif); font-size:17px; line-height:1.95; margin:6px 0 9px; }
+.vcard__tr { margin:0; font-size:14.6px; color:var(--ink-2); }
+
+/* themes */
+.tgrid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px; }
+.tcard { background:var(--card); border:1px solid var(--line-2); border-radius:12px; padding:17px 19px;
+  transition:transform .22s, border-color .22s, box-shadow .22s; }
+.tcard:hover { transform:translateY(-3px); border-color:rgba(47,122,90,.35);
+  box-shadow:0 12px 26px -20px rgba(34,38,42,.6); }
+.tcard__top { display:flex; gap:10px; align-items:baseline; flex-wrap:wrap; margin-bottom:7px; }
+.tcard h4 { font-size:17px; }
+.tcard__top span { font-family:var(--mono); font-size:9.5px; letter-spacing:.06em;
+  color:var(--ink-3); }
+.tcard p { margin:0; font-size:14.2px; color:var(--ink-2); }
+
+/* messages */
+.mgrid { display:grid; grid-template-columns:repeat(auto-fit,minmax(258px,1fr)); gap:12px; }
+.mcard { background:var(--card); border:1px solid var(--line-2); border-radius:12px; padding:17px 19px; }
+.mcard__n { font-family:var(--mono); font-size:9.5px; letter-spacing:.12em; color:var(--emerald); }
+.mcard h4 { font-size:16.5px; margin:3px 0 6px; }
+.mcard p { margin:0; font-size:14.2px; color:var(--ink-2); }
+
+/* rev */
+.rev { list-style:none; margin:0; padding:0; display:grid; gap:7px; }
+.rev li { position:relative; padding:9px 14px 9px 34px; background:var(--card);
+  border:1px solid var(--line-2); border-radius:9px; font-size:14.8px; color:var(--ink-2); }
+.rev li::before { content:""; position:absolute; left:15px; top:17px; width:6px; height:6px;
+  border-radius:50%; background:var(--emerald); }
+
+.foot { margin-top:64px; padding-top:24px; border-top:1px solid var(--line); }
+.foot h4 { font-family:var(--mono); font-size:10.5px; letter-spacing:.16em; text-transform:uppercase;
+  color:var(--ink-3); margin-bottom:8px; }
+.foot p { font-size:13.6px; color:var(--ink-3); max-width:80ch; }
+
+.reveal { opacity:0; transform:translateY(14px);
+  transition:opacity .6s ease var(--d,0ms), transform .6s ease var(--d,0ms); }
+.reveal.in { opacity:1; transform:none; }
+
+@media (max-width:600px) {
+  .wrap { padding:0 17px 70px; }
+  .hero { padding:48px 0 26px; }
+  .story { padding-left:24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation:none !important; transition:none !important; }
+  .reveal, .scene { opacity:1 !important; transform:none !important; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div class="hero__kicker">कक्षा 11 · संस्कृत · भास्वती · पाठ 3</div>
+  <h1>सूक्तिसुधा</h1>
+  <p class="hero__sub">नीति के आठ पद्य — चाणक्यनीति एवं हितोपदेश से</p>
+  <p class="hero__note">आठ छोटे पद्य, आठ बड़ी बातें — <b>कहाँ रहें, किसे मित्र मानें, सत्संग का असर, और छह दोष जो सफलता रोकते हैं</b>। इसे जीवन-कौशल का पाठ कहिए।</p>
+  <div class="chips"><span class="chip">स्रोत: चाणक्यनीति + हितोपदेश</span><span class="chip">रचयिता: चाणक्य / नारायण पण्डित</span><span class="chip">8 पद्य</span><span class="chip">विधा: नीति-पद्य</span></div>
+  <div class="rule"></div>
+</header>
+
+<section id="story">
+  <div class="sechead"><span class="sechead__num">01</span>
+    <div><h2>कथा</h2><p>गुरु के आठ सूत्र</p></div></div>
+  <div class="storybar">
+    <button class="btn" id="playBtn">कथा चलाइए</button>
+    <button class="btn btn--ghost" id="replayBtn">फिर से</button>
+    <div class="rail" id="rail"></div>
+  </div>
+  <div class="story">
+<article class="scene" data-scene="0"><div class="scene__no">1</div><div class="scene__body"><h4>गुरु के आठ सूत्र</h4><p>एक शिष्य गुरु से कहता है — ‘मुझे जीवन की सबसे ज़रूरी बातें सिखाइए।’ गुरु मुस्कुराकर आठ पद्य बोलते हैं — ‘ये आठ सूत्र जीवन भर काम आएँगे।’ यही ‘सूक्तिसुधा’ है — नीति का अमृत।</p></div></article>
+<article class="scene" data-scene="1"><div class="scene__no">2</div><div class="scene__body"><h4>‘किस देश में रहें?’</h4><p>गुरु कहते हैं — <b>‘यस्मिन् देशे न सम्मानो न वृत्तिर्न च बान्धवाः…’</b> — जहाँ <b>न सम्मान हो, न जीविका, न अपने लोग और न विद्या पाने का साधन</b> — वहाँ निवास नहीं करना चाहिए। जगह का चुनाव जीवन का पहला निर्णय है।</p></div></article>
+<article class="scene" data-scene="2"><div class="scene__no">3</div><div class="scene__body"><h4>‘मित्र कौन है?’</h4><p>शिष्य पूछता है — ‘असली मित्र कैसे पहचानें?’ गुरु कहते हैं — <b>‘आतुरे व्यसने प्राप्ते दुर्भिक्षे शत्रुसंकटे। राजद्वारे श्मशाने च यस्तिष्ठति स बान्धवः’</b> — जो <b>बीमारी, विपत्ति, अकाल, शत्रु-संकट, राजद्वार और श्मशान</b> में भी साथ खड़ा रहे — वही बान्धव है।</p></div></article>
+<article class="scene" data-scene="3"><div class="scene__no">4</div><div class="scene__body"><h4>‘कुछ भारी नहीं’</h4><p>गुरु कहते हैं — <b>‘कोऽतिभारः समर्थानां…’</b> — समर्थ के लिए कोई भार भारी नहीं; <b>उद्यमी</b> के लिए कोई दूरी दूर नहीं; <b>विद्वान</b> के लिए कोई देश विदेश नहीं; और <b>प्रिय बोलने वाले</b> के लिए कोई अप्रिय नहीं। बाधा बाहर नहीं, भीतर है।</p></div></article>
+<article class="scene" data-scene="4"><div class="scene__no">5</div><div class="scene__body"><h4>‘काँच और सोना’</h4><p>फिर वे सबसे सुन्दर उदाहरण देते हैं — <b>‘काचः काञ्चनसंसर्गाद्धत्ते मारकतीं द्युतिम्’</b> — काँच सोने के साथ रखने से <b>मरकत (पन्ना) जैसी चमक</b> पा जाता है। वैसे ही <b>सत्संग</b> से मूर्ख भी प्रवीण हो जाता है। संगति रंग देती है।</p></div></article>
+<article class="scene" data-scene="5"><div class="scene__no">6</div><div class="scene__body"><h4>‘फूलों का गुच्छा’</h4><p>गुरु कहते हैं — <b>‘कुसुमस्तबकस्येव द्वयी वृत्तिर्मनस्विनः’</b> — मनस्वी की दो ही गतियाँ होती हैं: या तो <b>सबके सिर पर</b> रहे (पूजित हो), या <b>वन में बिखर</b> जाए। बीच का कोई रास्ता नहीं — या तो शिखर, या त्याग।</p></div></article>
+<article class="scene" data-scene="6"><div class="scene__no">7</div><div class="scene__body"><h4>‘छह दोष छोड़ो’</h4><p>अब वे सफलता की शर्त बताते हैं — <b>‘षड्दोषाः पुरुषेणेह हातव्या भूतिमिच्छता’</b> — <b>निद्रा, तन्द्रा, भय, क्रोध, आलस्य और दीर्घसूत्रता</b> (टालना) — ये छह छोड़ो, तभी उन्नति होगी।</p></div></article>
+<article class="scene" data-scene="7"><div class="scene__no">8</div><div class="scene__body"><h4>‘छह सुख’</h4><p>अन्त में वे जीवन के छह सुख गिनाते हैं — <b>धन का आगम, निरोगता, प्रियवादिनी पत्नी, वश में पुत्र, अर्थ देने वाली विद्या</b> — ‘हे राजन्, ये छह जीवलोक के सुख हैं।’ शिष्य कहता है — ‘अब मुझे जीवन का नक्शा मिल गया।’</p></div></article>
+  </div>
+</section>
+
+<section id="sukti">
+  <div class="sechead"><span class="sechead__num">02</span>
+    <div><h2>आठ सूक्तियाँ</h2><p>मूल पद्य एवं अर्थ</p></div></div>
+  <div class="vgrid">
+<article class="vcard reveal" style="--d:0ms"><div class="vcard__top"><span class="vcard__n">पद्य 1</span><span class="vcard__t">देश एवं निवास</span></div><p class="vcard__sa">यस्मिन् देशे न सम्मानो न वृत्तिर्न च बान्धवाः।<br/>न च विद्यागमः कश्चित् वासं तत्र न कारयेत्॥</p><p class="vcard__tr">जिस देश में न सम्मान, न जीविका, न अपने लोग और न विद्या-प्राप्ति का साधन हो — वहाँ निवास नहीं करना चाहिए।</p></article>
+<article class="vcard reveal" style="--d:70ms"><div class="vcard__top"><span class="vcard__n">पद्य 2</span><span class="vcard__t">मित्र की पहचान</span></div><p class="vcard__sa">आतुरे व्यसने प्राप्ते दुर्भिक्षे शत्रुसंकटे।<br/>राजद्वारे श्मशाने च यस्तिष्ठति स बान्धवः॥</p><p class="vcard__tr">बीमारी, विपत्ति, अकाल, शत्रु-संकट, राजद्वार तथा श्मशान में जो साथ खड़ा रहे — वही बान्धव है।</p></article>
+<article class="vcard reveal" style="--d:140ms"><div class="vcard__top"><span class="vcard__n">पद्य 3</span><span class="vcard__t">सामर्थ्य एवं उद्यम</span></div><p class="vcard__sa">कोऽतिभारः समर्थानां किं दूरं व्यवसायिनाम्।<br/>को विदेशः सविद्यानां कोऽप्रियः प्रियवादिनाम्॥</p><p class="vcard__tr">समर्थों के लिए कौन-सा भार भारी है? उद्यमियों के लिए कौन-सी दूरी दूर है? विद्वानों के लिए कौन-सा देश विदेश है? प्रिय बोलने वालों के लिए कौन अप्रिय है?</p></article>
+<article class="vcard reveal" style="--d:210ms"><div class="vcard__top"><span class="vcard__n">पद्य 4</span><span class="vcard__t">सत्संग का प्रभाव</span></div><p class="vcard__sa">काचः काञ्चनसंसर्गाद्धत्ते मारकतीं द्युतिम्।<br/>तथा सत्सन्निधानेन मूर्खो याति प्रवीणताम्॥</p><p class="vcard__tr">काँच सोने के संसर्ग से मरकत जैसी चमक पा जाता है; वैसे ही सत्संग से मूर्ख भी प्रवीण हो जाता है।</p></article>
+<article class="vcard reveal" style="--d:280ms"><div class="vcard__top"><span class="vcard__n">पद्य 5</span><span class="vcard__t">मनस्वी का आचरण</span></div><p class="vcard__sa">कुसुमस्तबकस्येव द्वयी वृत्तिर्मनस्विनः।<br/>सर्वेषां मूर्ध्नि वा तिष्ठेद्विशीर्येत वनेऽथवा॥</p><p class="vcard__tr">मनस्वी की दो ही वृत्तियाँ होती हैं — या तो सबके मस्तक पर (पूजित) रहे, या वन में बिखर जाए।</p></article>
+<article class="vcard reveal" style="--d:350ms"><div class="vcard__top"><span class="vcard__n">पद्य 6</span><span class="vcard__t">त्याग की कला</span></div><p class="vcard__sa">धनानि जीवितं चैव परार्थे प्राज्ञ उत्सृजेत्।<br/>सन्निमित्तं वरं त्यागो विनाशे नियते सति॥</p><p class="vcard__tr">बुद्धिमान् धन एवं जीवन को दूसरों के अर्थ अर्पित कर देता है; जब विनाश निश्चित हो, तो सत्कारण से त्याग करना श्रेष्ठ है।</p></article>
+<article class="vcard reveal" style="--d:420ms"><div class="vcard__top"><span class="vcard__n">पद्य 7</span><span class="vcard__t">सफलता के शत्रु</span></div><p class="vcard__sa">षड्दोषाः पुरुषेणेह हातव्या भूतिमिच्छता।<br/>निद्रा तन्द्रा भयं क्रोध आलस्यं दीर्घसूत्रता॥</p><p class="vcard__tr">उन्नति चाहने वाले पुरुष को छह दोष छोड़ने चाहिए — निद्रा, तन्द्रा, भय, क्रोध, आलस्य तथा दीर्घसूत्रता।</p></article>
+<article class="vcard reveal" style="--d:420ms"><div class="vcard__top"><span class="vcard__n">पद्य 8</span><span class="vcard__t">जीवन के छह सुख</span></div><p class="vcard__sa">अर्थागमो नित्यमरोगिता च प्रिया च भार्या प्रियवादिनी च।<br/>वश्यश्च पुत्रोऽर्थकरी च विद्या षड् जीवलोकस्य सुखानि राजन्॥</p><p class="vcard__tr">धन का आगम, निरोगता, प्रिय एवं प्रिय बोलने वाली पत्नी, वश में पुत्र तथा अर्थ देने वाली विद्या — हे राजन्, ये छह जीवलोक के सुख हैं।</p></article>
+  </div>
+</section>
+
+<section id="vishay">
+  <div class="sechead"><span class="sechead__num">03</span>
+    <div><h2>चार विषय</h2><p>पाठ की चार धाराएँ</p></div></div>
+  <div class="tgrid">
+<article class="tcard reveal" style="--d:0ms"><div class="tcard__top"><h4>देश एवं निवास</h4><span>पद्य 1</span></div><p>सम्मान, जीविका, अपने लोग और विद्या — जहाँ ये चार न हों, वहाँ मत रहो। जगह का चुनाव जीवन का पहला निर्णय है।</p></article>
+<article class="tcard reveal" style="--d:75ms"><div class="tcard__top"><h4>मित्र की पहचान</h4><span>पद्य 2</span></div><p>असली मित्र सुख में नहीं, आपदा में दिखता है — बीमारी, अकाल, शत्रु-संकट, राजद्वार और श्मशान।</p></article>
+<article class="tcard reveal" style="--d:150ms"><div class="tcard__top"><h4>सामर्थ्य एवं सत्संग</h4><span>पद्य 3-4</span></div><p>योग्य व्यक्ति के लिए बाधाएँ बाधा नहीं; और संगति का असर काँच को पन्ना बना देता है।</p></article>
+<article class="tcard reveal" style="--d:225ms"><div class="tcard__top"><h4>जीवन-कौशल</h4><span>पद्य 5-8</span></div><p>मनस्वी की दो गतियाँ, सत्कारण के लिए त्याग, छह दोष और छह सुख — यही व्यावहारिक नीति है।</p></article>
+  </div>
+</section>
+
+<section id="sandesh">
+  <div class="sechead"><span class="sechead__num">04</span>
+    <div><h2>तीन सन्देश</h2><p>जो याद रखने योग्य हैं</p></div></div>
+  <div class="mgrid">
+<article class="mcard reveal" style="--d:0ms"><span class="mcard__n">01</span><h4>संगति रंग देती है</h4><p>काँच सोने के साथ रहकर पन्ना जैसा बन जाता है — <b>मूर्ख भी सत्संग से प्रवीण हो जाता है</b>। यह पाठ हमें सख्ती से कहता है: अपना वातावरण बदलो, तुम बदल जाओगे।</p></article>
+<article class="mcard reveal" style="--d:80ms"><span class="mcard__n">02</span><h4>मित्र आपदा में पहचाने जाते हैं</h4><p>सुख में सब साथ खड़े दिखते हैं। <b>विपत्ति, बीमारी, श्मशान</b> — इन्हीं जगहों पर पता चलता है कौन बान्धव है और कौन केवल परिचित।</p></article>
+<article class="mcard reveal" style="--d:160ms"><span class="mcard__n">03</span><h4>सफलता के छह शत्रु भीतर हैं</h4><p>निद्रा, तन्द्रा, भय, क्रोध, आलस्य और टालमटोल — ये <b>बाहरी बाधाएँ नहीं, आदतें हैं</b>। इन्हें छोड़ना ही उन्नति का पहला कदम है।</p></article>
+  </div>
+</section>
+
+<section id="rev">
+  <div class="sechead"><span class="sechead__num">05</span>
+    <div><h2>परीक्षा की दृष्टि से</h2><p>एक नज़र में सब कुछ</p></div></div>
+  <ul class="rev">
+<li class="reveal" style="--d:0ms">स्रोत — चाणक्यनीति तथा हितोपदेश; पद्य — आठ।</li>
+<li class="reveal" style="--d:45ms">विधा — नीति-पद्य (मुक्तक), अनुष्टुप् छन्द।</li>
+<li class="reveal" style="--d:90ms">देश-निवास — सम्मान, वृत्ति, बान्धव, विद्यागम — चार आधार।</li>
+<li class="reveal" style="--d:135ms">सच्चा बान्धव — छह अवसरों पर पहचाना जाता है।</li>
+<li class="reveal" style="--d:180ms">‘कोऽतिभारः…’ — समर्थ, उद्यमी, विद्वान्, प्रियवादी।</li>
+<li class="reveal" style="--d:225ms">‘काचः काञ्चनसंसर्गात्’ — सत्संग का उदाहरण।</li>
+<li class="reveal" style="--d:270ms">‘षड्दोषाः’ — निद्रा, तन्द्रा, भय, क्रोध, आलस्य, दीर्घसूत्रता।</li>
+<li class="reveal" style="--d:315ms">‘षड् सुखानि’ — अर्थागम, अरोगिता, प्रिया भार्या, वश्य पुत्र, अर्थकरी विद्या।</li>
+  </ul>
+</section>
+
+<footer class="foot">
+  <h4>टिप्पणी</h4>
+  <p>यह पृष्ठ NCERT ‘भास्वती’ (कक्षा 11) के तीसरे पाठ ‘सूक्तिसुधा’ पर आधारित अध्ययन-सामग्री है, जो चाणक्यनीति तथा हितोपदेश से संकलित है। यह पाठ कुछ पुस्तक-सूचियों में ‘पाठ 2’ तथा कुछ में ‘पाठ 3’ कहा जाता है — विषय एक ही है।</p>
+</footer>
+
+</div>
+<script>
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var items = document.querySelectorAll('.reveal');
+  if (reduce || !('IntersectionObserver' in window)) {
+    items.forEach(function (el) { el.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    items.forEach(function (el) { io.observe(el); });
+  }
+
+  var scenes = Array.prototype.slice.call(document.querySelectorAll('.scene'));
+  var rail = document.getElementById('rail');
+  var playBtn = document.getElementById('playBtn');
+  var replayBtn = document.getElementById('replayBtn');
+  var idx = 0, timer = null, playing = false;
+
+  scenes.forEach(function () { rail.appendChild(document.createElement('span')); });
+  var dots = Array.prototype.slice.call(rail.children);
+
+  function paint() {
+    scenes.forEach(function (s, i) { s.classList.toggle('is-active', i <= idx); });
+    dots.forEach(function (d, i) { d.classList.toggle('on', i === idx); });
+  }
+  function step() {
+    if (idx < scenes.length - 1) {
+      idx++; paint();
+      var r = scenes[idx].getBoundingClientRect();
+      if (r.bottom > window.innerHeight - 40 || r.top < 60) {
+        scenes[idx].scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+      }
+    } else { stop(); }
+  }
+  function start() {
+    if (playing) return;
+    playing = true; playBtn.textContent = '\u275A\u275A';
+    if (idx >= scenes.length - 1) { idx = 0; paint(); }
+    timer = setInterval(step, 2600);
+  }
+  function stop() {
+    playing = false; clearInterval(timer);
+    playBtn.textContent = playBtn.getAttribute('data-label');
+  }
+  playBtn.setAttribute('data-label', playBtn.textContent);
+  playBtn.addEventListener('click', function () { playing ? stop() : start(); });
+  replayBtn.addEventListener('click', function () {
+    stop(); idx = 0; paint();
+    scenes[0].scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+  });
+
+  paint();
+  if (!reduce && 'IntersectionObserver' in window) {
+    var sio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting && !playing) {
+          var i = scenes.indexOf(e.target);
+          if (i > idx) { idx = i; paint(); }
+        }
+      });
+    }, { threshold: 0.6 });
+    scenes.forEach(function (s) { sio.observe(s); });
+  }
+})();
+</script>
+</body>
+</html>

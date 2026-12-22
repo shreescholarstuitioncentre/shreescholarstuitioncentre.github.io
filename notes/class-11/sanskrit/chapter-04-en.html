@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ṛtucaryā — The regimen of the six seasons — from the Carakasaṁhitā</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper:#f7f4ec; --ink:#1f2422; --ink-2:#44504a; --ink-3:#7d8a82;
+  --line:rgba(31,36,34,.15); --line-2:rgba(31,36,34,.07);
+  --sky:#3b6c8c; --sky-dim:#dfeaf1;
+  --turmeric:#b57a1e; --turmeric-dim:#f7ecd4;
+  --moss:#5f7a4a; --moss-dim:#e7eddf;
+  --card:#fffefb;
+  --serif:"Instrument Serif", Georgia, serif;
+  --sans:"DM Sans", system-ui, sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, monospace;
+}
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:var(--sans); font-size:16.5px; line-height:1.78;
+  -webkit-font-smoothing:antialiased;
+  background-image:
+    radial-gradient(880px 470px at 88% -6%, rgba(59,108,140,.09), transparent 62%),
+    radial-gradient(720px 410px at 4% 5%, rgba(181,122,30,.08), transparent 60%),
+    repeating-linear-gradient(0deg, rgba(31,36,34,.014) 0 1px, transparent 1px 27px);
+}
+.wrap { max-width:1120px; margin:0 auto; padding:0 26px 90px; }
+h1,h2,h3,h4 { font-family:var(--serif); font-weight:600; line-height:1.25; margin:0; }
+p { margin:0 0 .85em; }
+b { font-weight:600; color:var(--ink); }
+
+.hero { padding:72px 0 40px; }
+.hero__kicker { font-family:var(--mono); font-size:11.5px; letter-spacing:.19em; text-transform:uppercase;
+  color:var(--sky); display:flex; align-items:center; gap:10px; }
+.hero__kicker::before { content:""; width:26px; height:1px; background:var(--sky); }
+.hero h1 { font-size:clamp(34px,6vw,68px); margin:16px 0 6px; letter-spacing:-.015em; }
+.hero__sub { font-family:var(--serif); font-style:italic; font-size:clamp(17px,2.3vw,23px);
+  color:var(--ink-2); margin:0 0 22px; }
+.hero__note { max-width:66ch; font-size:17px; color:var(--ink-2); }
+.chips { display:flex; flex-wrap:wrap; gap:8px; margin:22px 0 0; }
+.chip { font-family:var(--mono); font-size:11px; letter-spacing:.06em; padding:5px 11px;
+  border:1px solid var(--line); border-radius:999px; background:var(--card); color:var(--ink-2); }
+.rule { height:1px; background:var(--line); margin:38px 0 0; }
+
+section { padding:54px 0 8px; scroll-margin-top:20px; }
+.sechead { display:flex; gap:14px; align-items:flex-start; margin-bottom:26px; }
+.sechead__num { font-family:var(--mono); font-size:11px; letter-spacing:.1em; color:var(--sky);
+  border:1px solid var(--sky); border-radius:4px; padding:3px 7px; margin-top:7px; flex:0 0 auto; }
+.sechead h2 { font-size:clamp(24px,3.4vw,34px); letter-spacing:-.01em; }
+.sechead p { margin:5px 0 0; color:var(--ink-3); font-size:14.5px; }
+
+/* story */
+.storybar { display:flex; align-items:center; gap:12px; margin-bottom:24px; flex-wrap:wrap; }
+.btn { font-family:var(--mono); font-size:11.5px; letter-spacing:.08em; text-transform:uppercase;
+  padding:9px 16px; border-radius:999px; border:1px solid var(--ink); background:var(--ink);
+  color:var(--paper); cursor:pointer; transition:transform .18s, background .18s; }
+.btn:hover { transform:translateY(-1px); background:var(--sky); border-color:var(--sky); }
+.btn--ghost { background:transparent; color:var(--ink); border-color:var(--line); }
+.btn--ghost:hover { background:var(--card); color:var(--ink); border-color:var(--ink); }
+.rail { display:flex; gap:5px; margin-left:auto; }
+.rail span { width:22px; height:3px; border-radius:2px; background:var(--line); transition:background .3s; }
+.rail span.on { background:var(--turmeric); }
+.story { position:relative; padding-left:30px; }
+.story::before { content:""; position:absolute; left:9px; top:10px; bottom:10px; width:1px;
+  background:linear-gradient(var(--sky), var(--turmeric)); opacity:.4; }
+.scene { position:relative; margin:0 0 16px; padding:18px 22px; border-radius:14px;
+  background:var(--card); border:1px solid var(--line-2);
+  opacity:.42; transform:translateY(6px);
+  transition:opacity .55s ease, transform .55s ease, border-color .45s, box-shadow .45s; }
+.scene::before { content:""; position:absolute; left:-26px; top:26px; width:11px; height:11px;
+  border-radius:50%; background:var(--paper); border:1.5px solid var(--ink-3); transition:all .4s; }
+.scene.is-active { opacity:1; transform:none; border-color:rgba(59,108,140,.36);
+  box-shadow:0 10px 30px -18px rgba(31,36,34,.5); }
+.scene.is-active::before { background:var(--sky); border-color:var(--sky);
+  box-shadow:0 0 0 4px rgba(59,108,140,.13); }
+.scene__no { font-family:var(--mono); font-size:10.5px; letter-spacing:.16em; color:var(--turmeric); }
+.scene h4 { font-size:20px; margin:2px 0 6px; }
+.scene p { margin:0; color:var(--ink-2); font-size:15.6px; }
+
+/* seasons */
+.rgrid { display:grid; grid-template-columns:repeat(auto-fit,minmax(216px,1fr)); gap:11px; }
+.rcard { background:var(--card); border:1px solid var(--line-2); border-radius:12px; padding:15px 17px;
+  transition:transform .22s, border-color .22s, box-shadow .22s; }
+.rcard:hover { transform:translateY(-3px); border-color:rgba(59,108,140,.35);
+  box-shadow:0 12px 26px -20px rgba(31,36,34,.6); }
+.rcard__n { font-family:var(--mono); font-size:9.5px; letter-spacing:.12em; color:var(--sky); }
+.rcard h4 { font-size:17px; margin:3px 0 2px; }
+.rcard__m { font-family:var(--mono); font-size:10px; letter-spacing:.05em; color:var(--turmeric); }
+.rcard p { margin:7px 0 0; font-size:13.6px; color:var(--ink-2); line-height:1.6; }
+
+/* chart table */
+.tblwrap { overflow-x:auto; border:1px solid var(--line-2); border-radius:12px; background:var(--card); }
+table { width:100%; border-collapse:collapse; font-size:14.2px; min-width:560px; }
+thead th { background:var(--sky-dim); text-align:left; padding:11px 14px;
+  font-family:var(--mono); font-size:10px; letter-spacing:.09em; text-transform:uppercase;
+  color:#2b5266; border-bottom:1px solid var(--line); }
+tbody td { padding:11px 14px; border-bottom:1px solid var(--line-2); color:var(--ink-2);
+  vertical-align:top; }
+tbody tr:last-child td { border-bottom:0; }
+tbody tr:nth-child(even) { background:rgba(31,36,34,.018); }
+.c-ritu { font-weight:600; color:var(--ink); white-space:nowrap; }
+.c-no { color:#8a4a24; }
+
+/* dosh */
+.dgrid { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:11px; margin-bottom:18px; }
+.dcard { background:var(--card); border:1px solid var(--line-2); border-radius:12px; padding:16px 18px;
+  text-align:center; }
+.dcard b { display:block; font-family:var(--serif); font-size:21px; }
+.dcard__e { font-family:var(--mono); font-size:10px; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--moss); }
+.dcard p { margin:7px 0 0; font-size:13.4px; color:var(--ink-2); }
+.rass { list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:8px; }
+.rass li { font-size:13.6px; padding:6px 12px; border-radius:999px; background:var(--turmeric-dim);
+  color:#7a5010; border:1px solid rgba(181,122,30,.22); }
+.rass em { font-style:normal; font-size:11.5px; opacity:.72; }
+
+/* verses */
+.vgrid { display:grid; gap:11px; }
+.vcard { background:var(--card); border:1px solid var(--line-2); border-radius:12px;
+  padding:18px 21px; border-left:2px solid var(--moss); }
+.vcard__n { font-family:var(--mono); font-size:9.5px; letter-spacing:.13em; text-transform:uppercase;
+  color:var(--moss); }
+.vcard__sa { font-family:var(--serif); font-size:17.5px; line-height:1.95; margin:6px 0 9px; }
+.vcard__tr { margin:0; font-size:14.6px; color:var(--ink-2); }
+
+/* rev */
+.rev { list-style:none; margin:0; padding:0; display:grid; gap:7px; }
+.rev li { position:relative; padding:9px 14px 9px 34px; background:var(--card);
+  border:1px solid var(--line-2); border-radius:9px; font-size:14.8px; color:var(--ink-2); }
+.rev li::before { content:""; position:absolute; left:15px; top:17px; width:6px; height:6px;
+  border-radius:50%; background:var(--sky); }
+
+.foot { margin-top:64px; padding-top:24px; border-top:1px solid var(--line); }
+.foot h4 { font-family:var(--mono); font-size:10.5px; letter-spacing:.16em; text-transform:uppercase;
+  color:var(--ink-3); margin-bottom:8px; }
+.foot p { font-size:13.6px; color:var(--ink-3); max-width:80ch; }
+
+.reveal { opacity:0; transform:translateY(14px);
+  transition:opacity .6s ease var(--d,0ms), transform .6s ease var(--d,0ms); }
+.reveal.in { opacity:1; transform:none; }
+
+@media (max-width:600px) {
+  .wrap { padding:0 17px 70px; }
+  .hero { padding:48px 0 26px; }
+  .story { padding-left:24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation:none !important; transition:none !important; }
+  .reveal, .scene { opacity:1 !important; transform:none !important; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div class="hero__kicker">Class 11 · Sanskrit · Bhaswati · Chapter 4</div>
+  <h1>Ṛtucaryā</h1>
+  <p class="hero__sub">The regimen of the six seasons — from the Carakasaṁhitā</p>
+  <p class="hero__note">Āyurveda says — <b>when the season changes, the food must change too</b>. This lesson gives a direct chart for all six seasons: what to take and what to avoid.</p>
+  <div class="chips"><span class="chip">Source: Carakasaṁhitā</span><span class="chip">Sūtrasthāna · Ch. 6</span><span class="chip">Author: Agniveśa / Caraka</span><span class="chip">14 verses</span></div>
+  <div class="rule"></div>
+</header>
+
+<section id="story">
+  <div class="sechead"><span class="sechead__num">01</span>
+    <div><h2>The Story</h2><p>From one question to six seasons</p></div></div>
+  <div class="storybar">
+    <button class="btn" id="playBtn">Play the story</button>
+    <button class="btn btn--ghost" id="replayBtn">Replay</button>
+    <div class="rail" id="rail"></div>
+  </div>
+  <div class="story">
+<article class="scene" data-scene="0"><div class="scene__no">1</div><div class="scene__body"><h4>Āyurveda's question</h4><p>A student asks, ‘Master, how may a person stay healthy always?’ The teacher says — <b>‘change your food and conduct with the season.’</b> This is ‘ṛtucaryā’ — the art of moving with the seasons.</p></div></article>
+<article class="scene" data-scene="1"><div class="scene__no">2</div><div class="scene__body"><h4>Six seasons</h4><p>The year is divided into <b>six seasons</b> — Hemanta, Śiśira, Vasanta, Grīṣma, Varṣā and Śarad. Each season changes something in the body — sometimes the digestive fire grows strong, sometimes weak; sometimes kapha rises, sometimes pitta.</p></div></article>
+<article class="scene" data-scene="2"><div class="scene__no">3</div><div class="scene__body"><h4>Hemanta — the fire is strong</h4><p>In Hemanta the cold makes the <b>digestive fire keen</b>, so hunger grows. Heavy and oily food is digested — <b>milk products, sugar-cane preparations, fat, oil, fresh rice</b> and <b>warm water</b> do not shorten life.</p></div></article>
+<article class="scene" data-scene="3"><div class="scene__no">4</div><div class="scene__body"><h4>Śiśira — like Hemanta</h4><p>Śiśira is the same as Hemanta, only <b>a little colder</b>. So the same regimen, but one should stay in a <b>warmer, draught-free house</b>, and avoid <b>pungent, bitter, astringent</b> and cold things.</p></div></article>
+<article class="scene" data-scene="4"><div class="scene__no">5</div><div class="scene__body"><h4>Vasanta — the season of kapha</h4><p>In Vasanta the <b>kapha</b> stored up in winter melts under the sun's rays, <b>obstructs the digestive fire</b> and breeds many diseases. So have <b>vomiting and other purificatory treatments</b>; give up heavy, sour, oily, sweet food and <b>sleeping by day</b>.</p></div></article>
+<article class="scene" data-scene="5"><div class="scene__no">6</div><div class="scene__body"><h4>Grīṣma — the sun drinks</h4><p>In Grīṣma the sun <b>drinks up the world's moisture</b> — the body begins to dry. So take <b>sweet, cool, liquid, unctuous</b> food; <b>ghee, milk and śāli rice</b> help. Avoid <b>salt, sour, pungent, hot</b> things and <b>hard exercise</b>.</p></div></article>
+<article class="scene" data-scene="6"><div class="scene__no">7</div><div class="scene__body"><h4>Varṣā — the fire grows weak</h4><p>In the rains, <b>the earth's vapour, the clouds' water and the sourness of ripening water</b> <b>weaken the digestive fire</b>, and <b>vāta and the other doṣas</b> grow agitated. So take <b>sour, salt and unctuous</b> food, and on cold rainy days <b>especially cooling</b> things, to calm the wind.</p></div></article>
+<article class="scene" data-scene="7"><div class="scene__no">8</div><div class="scene__body"><h4>Śarad — pitta rises</h4><p>When bodies used to the rains' cold are suddenly <b>scorched by the sun's rays</b>, the <b>accumulated pitta</b> is provoked. So take <b>sweet, light, cool, slightly bitter</b> food in measure; enjoy the garlands and spotless clothes of autumn and the <b>moonlight at dusk</b>.</p></div></article>
+  </div>
+</section>
+
+<section id="ritu">
+  <div class="sechead"><span class="sechead__num">02</span>
+    <div><h2>The Six Seasons</h2><p>Months and nature</p></div></div>
+  <div class="rgrid">
+<article class="rcard reveal" style="--d:0ms"><span class="rcard__n">01</span><h4>Hemanta</h4><span class="rcard__m">Mārgaśīrṣa – Pauṣa</span><p>fire keen; heavy, oily food is digested</p></article>
+<article class="rcard reveal" style="--d:65ms"><span class="rcard__n">02</span><h4>Śiśira</h4><span class="rcard__m">Māgha – Phālguna</span><p>colder still; a warm, draught-free place</p></article>
+<article class="rcard reveal" style="--d:130ms"><span class="rcard__n">03</span><h4>Vasanta</h4><span class="rcard__m">Caitra – Vaiśākha</span><p>kapha provoked; vomiting and purification</p></article>
+<article class="rcard reveal" style="--d:195ms"><span class="rcard__n">04</span><h4>Grīṣma</h4><span class="rcard__m">Jyeṣṭha – Āṣāḍha</span><p>the body dries; cool, liquid food</p></article>
+<article class="rcard reveal" style="--d:260ms"><span class="rcard__n">05</span><h4>Varṣā</h4><span class="rcard__m">Śrāvaṇa – Bhādrapada</span><p>fire weak, vāta provoked; sour, salt, oily</p></article>
+<article class="rcard reveal" style="--d:325ms"><span class="rcard__n">06</span><h4>Śarad</h4><span class="rcard__m">Āśvina – Kārtika</span><p>pitta provoked; sweet, cool, slightly bitter</p></article>
+  </div>
+</section>
+
+<section id="chart">
+  <div class="sechead"><span class="sechead__num">03</span>
+    <div><h2>Season Chart</h2><p>What to take, what to avoid</p></div></div>
+  <div class="tblwrap reveal">
+    <table>
+      <thead><tr><th>ṚTU</th><th>HITA — to take</th><th>VARJANĪYA — to avoid</th></tr></thead>
+      <tbody>
+<tr><td class="c-ritu">Hemanta</td><td>milk products, sugar-cane preparations, fat, oil, fresh rice, warm water</td><td class="c-no">windy, light foods; draughts; measured meals; sour gruel</td></tr>
+<tr><td class="c-ritu">Śiśira</td><td>the same as Hemanta; a warmer, sheltered place</td><td class="c-no">pungent, bitter, astringent; windy, light, cold things</td></tr>
+<tr><td class="c-ritu">Vasanta</td><td>vomiting and other purification; light food</td><td class="c-no">heavy, sour, oily, sweet food; sleeping by day</td></tr>
+<tr><td class="c-ritu">Grīṣma</td><td>sweet, cool, liquid, unctuous; ghee, milk, śāli rice</td><td class="c-no">salt, sour, pungent, hot; hard exercise</td></tr>
+<tr><td class="c-ritu">Varṣā</td><td>distinctly sour, salt and unctuous; extra cool on rainy days</td><td class="c-no">excessively sharp or excessively cold things</td></tr>
+<tr><td class="c-ritu">Śarad</td><td>sweet, light, cool, slightly bitter; garlands, clean clothes, moonlight</td><td class="c-no">pitta-increasing sour, salt and hot things</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="dosh">
+  <div class="sechead"><span class="sechead__num">04</span>
+    <div><h2>Three Doṣas and Six Tastes</h2><p>The body's own language</p></div></div>
+  <div class="dgrid">
+<article class="dcard reveal" style="--d:0ms"><b>Vāta</b><span class="dcard__e">air</span><p>provoked in the rains</p></article>
+<article class="dcard reveal" style="--d:80ms"><b>Pitta</b><span class="dcard__e">fire</span><p>provoked in autumn</p></article>
+<article class="dcard reveal" style="--d:160ms"><b>Kapha</b><span class="dcard__e">water</span><p>provoked in spring</p></article>
+  </div>
+  <ul class="rass">
+<li>Madhura <em>sweet</em></li><li>Amla <em>sour</em></li><li>Lavaṇa <em>salty</em></li><li>Kaṭu <em>pungent</em></li><li>Tikta <em>bitter</em></li><li>Kaṣāya <em>astringent</em></li>
+  </ul>
+</section>
+
+<section id="shlok">
+  <div class="sechead"><span class="sechead__num">05</span>
+    <div><h2>Four Key Verses</h2><p>The pillars of the lesson</p></div></div>
+  <div class="vgrid">
+<article class="vcard reveal" style="--d:0ms"><span class="vcard__n">Verse 1</span><p class="vcard__sa">गोरसानिक्षुविकृतीर्वसां तैलं नवौदनम्।<br/>हेमन्तेऽभ्यस्यतस्तोयमुष्णं चायुर्न हीयते॥</p><p class="vcard__tr">In Hemanta, one who takes milk products, sugar-cane preparations, fat, oil and fresh rice, with warm water, does not lose his span of life.</p></article>
+<article class="vcard reveal" style="--d:80ms"><span class="vcard__n">Verse 2</span><p class="vcard__sa">वसन्ते निचितः श्लेष्मा दिनकृद्भाभिरीरितः।<br/>कायाग्निं बाधते रोगांस्ततः प्रकुरुते बहून्॥</p><p class="vcard__tr">In spring the kapha stored up in winter, roused by the sun's rays, obstructs the bodily fire and breeds many diseases.</p></article>
+<article class="vcard reveal" style="--d:160ms"><span class="vcard__n">Verse 3</span><p class="vcard__sa">भूवाष्पान्मेघनिस्यन्दात्पाकादम्लाज्जलस्य च।<br/>वर्षास्वग्निबले क्षीणे कुप्यन्ति पवनादयः॥</p><p class="vcard__tr">From the earth's vapour, the clouds' downpour and the sourness born of water ripening, the digestive fire weakens in the rains and vāta and the other doṣas grow agitated.</p></article>
+<article class="vcard reveal" style="--d:240ms"><span class="vcard__n">Verse 4</span><p class="vcard__sa">वर्षाशीतोचिताङ्गानां सहसैवार्करश्मिभिः।<br/>तप्तानामाचितं पित्तं प्रायः शरदि कुप्यति॥</p><p class="vcard__tr">Bodies used to the cold of the rains, suddenly scorched by the sun's rays, have their stored pitta provoked — usually in autumn.</p></article>
+  </div>
+</section>
+
+<section id="rev">
+  <div class="sechead"><span class="sechead__num">06</span>
+    <div><h2>For the Examination</h2><p>Everything at a glance</p></div></div>
+  <ul class="rev">
+<li class="reveal" style="--d:0ms">Source — Carakasaṁhitā, Sūtrasthāna, chapter 6; original author — Agniveśa; redactor — Caraka.</li>
+<li class="reveal" style="--d:45ms">Seasons — six (Hemanta, Śiśira, Vasanta, Grīṣma, Varṣā, Śarad).</li>
+<li class="reveal" style="--d:90ms">Division of the year — each season of about two months.</li>
+<li class="reveal" style="--d:135ms">Hemanta and Śiśira — ‘the two are alike; Śiśira has a slight difference’.</li>
+<li class="reveal" style="--d:180ms">Doṣas — three (vāta, pitta, kapha); tastes — six.</li>
+<li class="reveal" style="--d:225ms">Vasanta — kapha provoked; Śarad — pitta; Varṣā — vāta.</li>
+<li class="reveal" style="--d:270ms">Special treatment in spring — vomiting and purification.</li>
+<li class="reveal" style="--d:315ms">Central idea — food and conduct according to the season are the root of health.</li>
+  </ul>
+</section>
+
+<footer class="foot">
+  <h4>Note</h4>
+  <p>This page is study material based on the fourth lesson of NCERT ‘Bhāsvatī’ (Class 11), ‘Ṛtucaryā’, compiled from the sixth chapter of the Sūtrasthāna of the Carakasaṁhitā. The lesson is numbered ‘Chapter 3’ in some book lists and ‘Chapter 4’ in others — the content is the same. What is given here is general information as per the textbook; for any illness or medicine consult a qualified doctor.</p>
+</footer>
+
+</div>
+<script>
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var items = document.querySelectorAll('.reveal');
+  if (reduce || !('IntersectionObserver' in window)) {
+    items.forEach(function (el) { el.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    items.forEach(function (el) { io.observe(el); });
+  }
+
+  var scenes = Array.prototype.slice.call(document.querySelectorAll('.scene'));
+  var rail = document.getElementById('rail');
+  var playBtn = document.getElementById('playBtn');
+  var replayBtn = document.getElementById('replayBtn');
+  var idx = 0, timer = null, playing = false;
+
+  scenes.forEach(function () { rail.appendChild(document.createElement('span')); });
+  var dots = Array.prototype.slice.call(rail.children);
+
+  function paint() {
+    scenes.forEach(function (s, i) { s.classList.toggle('is-active', i <= idx); });
+    dots.forEach(function (d, i) { d.classList.toggle('on', i === idx); });
+  }
+  function step() {
+    if (idx < scenes.length - 1) {
+      idx++; paint();
+      var r = scenes[idx].getBoundingClientRect();
+      if (r.bottom > window.innerHeight - 40 || r.top < 60) {
+        scenes[idx].scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+      }
+    } else { stop(); }
+  }
+  function start() {
+    if (playing) return;
+    playing = true; playBtn.textContent = '\u275A\u275A';
+    if (idx >= scenes.length - 1) { idx = 0; paint(); }
+    timer = setInterval(step, 2600);
+  }
+  function stop() {
+    playing = false; clearInterval(timer);
+    playBtn.textContent = playBtn.getAttribute('data-label');
+  }
+  playBtn.setAttribute('data-label', playBtn.textContent);
+  playBtn.addEventListener('click', function () { playing ? stop() : start(); });
+  replayBtn.addEventListener('click', function () {
+    stop(); idx = 0; paint();
+    scenes[0].scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+  });
+
+  paint();
+  if (!reduce && 'IntersectionObserver' in window) {
+    var sio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting && !playing) {
+          var i = scenes.indexOf(e.target);
+          if (i > idx) { idx = i; paint(); }
+        }
+      });
+    }, { threshold: 0.6 });
+    scenes.forEach(function (s) { sio.observe(s); });
+  }
+})();
+</script>
+</body>
+</html>

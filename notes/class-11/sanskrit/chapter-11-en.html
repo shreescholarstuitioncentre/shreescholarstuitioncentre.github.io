@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sa Me Priyaḥ — Bhagavadgītā · Chapter Twelve · Bhaktiyoga</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper:#f8f4ec; --ink:#1e1a13; --ink-2:#4b4133; --ink-3:#7e7364;
+  --line:rgba(30,26,19,.15); --line-2:rgba(30,26,19,.07);
+  --saffron:#b0511c; --saffron-dim:#f4e4d6;
+  --indigo:#2c4a63; --indigo-dim:#dfe8ee;
+  --gold:#a3781c; --gold-dim:#f7eed6;
+  --card:#fffdf7;
+  --serif:"Instrument Serif", Georgia, serif;
+  --sans:"DM Sans", system-ui, sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, monospace;
+}
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:var(--sans); font-size:16.5px; line-height:1.78;
+  -webkit-font-smoothing:antialiased;
+  background-image:
+    radial-gradient(920px 500px at 88% -6%, rgba(176,81,28,.08), transparent 62%),
+    radial-gradient(780px 430px at 4% 6%, rgba(44,74,99,.07), transparent 60%),
+    repeating-linear-gradient(0deg, rgba(30,26,19,.015) 0 1px, transparent 1px 27px);
+}
+.wrap { max-width:1120px; margin:0 auto; padding:0 26px 90px; }
+h1,h2,h3,h4 { font-family:var(--serif); font-weight:600; line-height:1.25; margin:0; }
+p { margin:0 0 .85em; }
+b { font-weight:600; color:var(--ink); }
+
+.hero { padding:72px 0 40px; }
+.hero__kicker { font-family:var(--mono); font-size:11.5px; letter-spacing:.19em; text-transform:uppercase;
+  color:var(--saffron); display:flex; align-items:center; gap:10px; }
+.hero__kicker::before { content:""; width:26px; height:1px; background:var(--saffron); }
+.hero h1 { font-size:clamp(40px,6.8vw,80px); margin:16px 0 6px; letter-spacing:-.015em; }
+.hero__sub { font-family:var(--serif); font-style:italic; font-size:clamp(17px,2.3vw,23px);
+  color:var(--ink-2); margin:0 0 22px; }
+.hero__note { max-width:66ch; font-size:17px; color:var(--ink-2); }
+.chips { display:flex; flex-wrap:wrap; gap:8px; margin:22px 0 0; }
+.chip { font-family:var(--mono); font-size:11px; letter-spacing:.06em; padding:5px 11px;
+  border:1px solid var(--line); border-radius:999px; background:var(--card); color:var(--ink-2); }
+.rule { height:1px; background:var(--line); margin:38px 0 0; }
+
+section { padding:54px 0 8px; scroll-margin-top:20px; }
+.sechead { display:flex; gap:14px; align-items:flex-start; margin-bottom:26px; }
+.sechead__num { font-family:var(--mono); font-size:11px; letter-spacing:.1em; color:var(--saffron);
+  border:1px solid var(--saffron); border-radius:4px; padding:3px 7px; margin-top:7px; flex:0 0 auto; }
+.sechead h2 { font-size:clamp(25px,3.6vw,36px); letter-spacing:-.01em; }
+.sechead p { margin:5px 0 0; color:var(--ink-3); font-size:14.5px; }
+
+/* story */
+.storybar { display:flex; align-items:center; gap:12px; margin-bottom:24px; flex-wrap:wrap; }
+.btn { font-family:var(--mono); font-size:11.5px; letter-spacing:.08em; text-transform:uppercase;
+  padding:9px 16px; border-radius:999px; border:1px solid var(--ink); background:var(--ink);
+  color:var(--paper); cursor:pointer; transition:transform .18s, background .18s; }
+.btn:hover { transform:translateY(-1px); background:var(--saffron); border-color:var(--saffron); }
+.btn--ghost { background:transparent; color:var(--ink); border-color:var(--line); }
+.btn--ghost:hover { background:var(--card); color:var(--ink); border-color:var(--ink); }
+.rail { display:flex; gap:5px; margin-left:auto; }
+.rail span { width:22px; height:3px; border-radius:2px; background:var(--line); transition:background .3s; }
+.rail span.on { background:var(--saffron); }
+.story { position:relative; padding-left:30px; }
+.story::before { content:""; position:absolute; left:9px; top:10px; bottom:10px; width:1px;
+  background:linear-gradient(var(--saffron), var(--indigo)); opacity:.35; }
+.scene { position:relative; margin:0 0 16px; padding:18px 22px; border-radius:14px;
+  background:var(--card); border:1px solid var(--line-2);
+  opacity:.42; transform:translateY(6px);
+  transition:opacity .55s ease, transform .55s ease, border-color .45s, box-shadow .45s; }
+.scene::before { content:""; position:absolute; left:-26px; top:26px; width:11px; height:11px;
+  border-radius:50%; background:var(--paper); border:1.5px solid var(--ink-3); transition:all .4s; }
+.scene.is-active { opacity:1; transform:none; border-color:rgba(176,81,28,.34);
+  box-shadow:0 10px 30px -18px rgba(30,26,19,.5); }
+.scene.is-active::before { background:var(--saffron); border-color:var(--saffron);
+  box-shadow:0 0 0 4px rgba(176,81,28,.13); }
+.scene__no { font-family:var(--mono); font-size:10.5px; letter-spacing:.16em; color:var(--saffron); }
+.scene h4 { font-size:20px; margin:2px 0 6px; }
+.scene p { margin:0; color:var(--ink-2); font-size:15.6px; }
+
+/* ladder */
+.ladder { list-style:none; margin:0; padding:0; display:grid; gap:11px; }
+.lstep { display:flex; gap:15px; background:var(--card); border:1px solid var(--line-2);
+  border-radius:13px; padding:16px 19px; position:relative;
+  transition:border-color .25s, transform .25s, box-shadow .25s; }
+.lstep:hover { border-color:rgba(44,74,99,.36); transform:translateX(3px);
+  box-shadow:0 12px 26px -22px rgba(30,26,19,.7); }
+.lstep:not(:last-child)::after { content:""; position:absolute; left:33px; bottom:-11px;
+  width:1px; height:11px; background:var(--line); }
+.lstep__n { font-family:var(--mono); font-size:11px; width:28px; height:28px; flex:0 0 28px;
+  display:grid; place-items:center; border-radius:50%; background:var(--saffron-dim);
+  color:var(--saffron); margin-top:3px; }
+.lstep__top { display:flex; gap:10px; align-items:baseline; flex-wrap:wrap; }
+.lstep__top b { font-size:17px; }
+.lstep__tag { font-family:var(--mono); font-size:9.5px; letter-spacing:.09em; text-transform:uppercase;
+  padding:3px 8px; border-radius:4px; background:var(--indigo-dim); color:var(--indigo); }
+.lstep p { margin:4px 0 0; font-size:14.6px; color:var(--ink-2); }
+
+/* kram chain */
+.chain { display:flex; align-items:stretch; gap:0; flex-wrap:wrap; }
+.knode { flex:1 1 150px; background:var(--card); border:1px solid var(--line-2);
+  border-radius:11px; padding:14px 15px; text-align:center; }
+.knode b { display:block; font-family:var(--serif); font-size:17px; }
+.knode span { font-size:12.5px; color:var(--ink-3); }
+.knode:last-child { background:var(--gold-dim); border-color:rgba(163,120,28,.3); }
+.knode:last-child b { color:var(--gold); }
+.karrow { flex:0 0 22px; align-self:center; height:1px; background:var(--line); position:relative; }
+.karrow::after { content:""; position:absolute; right:0; top:-3px; width:6px; height:6px;
+  border-top:1px solid var(--ink-3); border-right:1px solid var(--ink-3); transform:rotate(45deg); }
+
+/* dvandva */
+.duo { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+.panel { border-radius:13px; padding:20px 22px; border:1px solid var(--line-2); background:var(--card); }
+.panel--a { border-left:3px solid var(--saffron); }
+.panel--b { border-left:3px solid var(--indigo); }
+.panel h4 { font-size:17.5px; margin-bottom:10px; }
+.panel ul { margin:0; padding-left:18px; }
+.panel li { font-size:14.6px; color:var(--ink-2); margin-bottom:6px; }
+.panel--a li::marker { color:var(--saffron); }
+.panel--b li::marker { color:var(--indigo); }
+.panel__tag { font-family:var(--mono); font-size:9.5px; letter-spacing:.12em; text-transform:uppercase;
+  color:var(--ink-3); display:block; margin-bottom:4px; }
+
+/* gun */
+.bignum { display:flex; align-items:baseline; gap:14px; margin:0 0 20px; flex-wrap:wrap; }
+.bignum b { font-family:var(--serif); font-size:clamp(44px,7vw,64px); line-height:1; color:var(--saffron); }
+.bignum span { font-size:14.5px; color:var(--ink-3); max-width:44ch; }
+.gcats { display:grid; gap:12px; }
+.gcat { background:var(--card); border:1px solid var(--line-2); border-radius:13px; padding:16px 19px;
+  transition:border-color .25s, box-shadow .25s; }
+.gcat:hover { border-color:rgba(176,81,28,.32); box-shadow:0 12px 28px -24px rgba(30,26,19,.7); }
+.gcat__head { display:flex; gap:10px; align-items:baseline; flex-wrap:wrap; margin-bottom:9px; }
+.gcat__head h4 { font-size:17.5px; }
+.gcat__head span { font-size:12.8px; color:var(--ink-3); }
+.chips2 { list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:7px; }
+.chips2 li { font-size:13.4px; padding:5px 11px; border-radius:999px;
+  background:var(--saffron-dim); color:#7a3813; border:1px solid rgba(176,81,28,.16); }
+
+/* priya */
+.plist2 { list-style:none; margin:0; padding:0; display:grid; gap:9px; }
+.plist2 li { background:var(--card); border:1px solid var(--line-2); border-radius:10px;
+  padding:13px 17px; font-size:14.8px; color:var(--ink-2); }
+
+/* verses */
+.verses { display:grid; gap:11px; }
+.verse { background:var(--card); border:1px solid var(--line-2); border-radius:11px; padding:15px 19px; }
+.verse__head { margin-bottom:6px; }
+.verse__n { font-family:var(--mono); font-size:10px; letter-spacing:.14em; text-transform:uppercase;
+  color:var(--saffron); }
+.verse__sa { font-family:var(--serif); font-size:17px; line-height:1.95; margin:0 0 8px; }
+.verse__tr { margin:0; font-size:14.6px; color:var(--ink-2); }
+.verse__lbl { font-family:var(--mono); font-size:9.5px; letter-spacing:.12em; text-transform:uppercase;
+  color:var(--ink-3); margin-right:8px; }
+
+/* rev */
+.rev { list-style:none; margin:0; padding:0; display:grid; gap:7px; }
+.rev li { position:relative; padding:9px 14px 9px 34px; background:var(--card);
+  border:1px solid var(--line-2); border-radius:9px; font-size:14.8px; color:var(--ink-2); }
+.rev li::before { content:""; position:absolute; left:15px; top:17px; width:6px; height:6px;
+  border-radius:50%; background:var(--saffron); }
+
+.foot { margin-top:64px; padding-top:24px; border-top:1px solid var(--line); }
+.foot h4 { font-family:var(--mono); font-size:10.5px; letter-spacing:.16em; text-transform:uppercase;
+  color:var(--ink-3); margin-bottom:8px; }
+.foot p { font-size:13.6px; color:var(--ink-3); max-width:80ch; }
+
+.reveal { opacity:0; transform:translateY(14px);
+  transition:opacity .6s ease var(--d,0ms), transform .6s ease var(--d,0ms); }
+.reveal.in { opacity:1; transform:none; }
+
+@media (max-width:860px) {
+  .duo { grid-template-columns:1fr; }
+  .karrow { flex:0 0 100%; height:16px; background:none; }
+  .karrow::after { right:auto; left:50%; top:5px; transform:rotate(135deg); }
+}
+@media (max-width:600px) {
+  .wrap { padding:0 17px 70px; }
+  .hero { padding:48px 0 26px; }
+  .story { padding-left:24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation:none !important; transition:none !important; }
+  .reveal, .scene { opacity:1 !important; transform:none !important; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div class="hero__kicker">Class 11 · Sanskrit · Bhaswati · Chapter 11</div>
+  <h1>Sa Me Priyaḥ</h1>
+  <p class="hero__sub">Bhagavadgītā · Chapter Twelve · Bhaktiyoga</p>
+  <p class="hero__note">The lesson says that <b>devotion is not merely worship — it is character</b>. And the Lord keeps saying, ‘the one who is like this is dear to Me.’</p>
+  <div class="chips"><span class="chip">Source: Bhagavadgītā 12</span><span class="chip">Author: Maharṣi Vedavyāsa</span><span class="chip">20 verses</span><span class="chip">Theme: Bhaktiyoga</span></div>
+  <div class="rule"></div>
+</header>
+
+<section id="story">
+  <div class="sechead"><span class="sechead__num">01</span>
+    <div><h2>The Story</h2><p>It begins with one question from Arjuna</p></div></div>
+  <div class="storybar">
+    <button class="btn" id="playBtn">Play the story</button>
+    <button class="btn btn--ghost" id="replayBtn">Replay</button>
+    <div class="rail" id="rail"></div>
+  </div>
+  <div class="story">
+<article class="scene" data-scene="0"><div class="scene__no">1</div><div class="scene__body"><h4>A question at Kurukṣetra</h4><p>Arjuna asks, ‘Lord, those devotees who ever steadfast worship You <b>with form</b>, and those who worship the <b>imperishable unmanifest</b> — of these, who is the better knower of yoga?’ This question is the seed of the whole chapter.</p></div></article>
+<article class="scene" data-scene="1"><div class="scene__no">2</div><div class="scene__body"><h4>The Lord's answer</h4><p>Kṛṣṇa says — those who <b>fix their mind in Me</b>, ever steadfast, and worship Me with <b>supreme faith</b> — they, in My view, are the <b>most united</b>. The answer is simple: where the mind rests, there devotion is.</p></div></article>
+<article class="scene" data-scene="2"><div class="scene__no">3</div><div class="scene__body"><h4>The path without form</h4><p>‘But those who worship the imperishable, indefinable, unmanifest, all-pervading, unthinkable — they too attain Me alone.’ Then the Lord tells the truth — <b>for one who has a body this path is reached with pain</b>.</p></div></article>
+<article class="scene" data-scene="3"><div class="scene__no">4</div><div class="scene__body"><h4>The ladder of devotion</h4><p>Now the Lord gives four steps — first <b>steady the mind and intellect</b>; if not, then <b>practice</b>; if not, then <b>act for Me</b>; if not, then <b>renounce the fruits</b>. Nobody is left out.</p></div></article>
+<article class="scene" data-scene="4"><div class="scene__no">5</div><div class="scene__body"><h4>Which is best?</h4><p>The Lord gives the order — <b>knowledge</b> is better than practice, <b>meditation</b> better than knowledge, <b>renunciation of fruits</b> better than meditation; and from renunciation comes <b>peace at once</b>. The highest step is — ‘do the work, drop the worry.’</p></div></article>
+<article class="scene" data-scene="5"><div class="scene__no">6</div><div class="scene__body"><h4>What is the dear devotee like?</h4><p>Then the Lord counts the qualities — one who <b>hates none</b>, is <b>friendly and compassionate</b>, free of <b>possessiveness and ego</b>, <b>equal</b> in pain and pleasure, <b>forgiving</b>, content, self-controlled, firm in resolve.</p></div></article>
+<article class="scene" data-scene="6"><div class="scene__no">7</div><div class="scene__body"><h4>After every quality, one line</h4><p>After each quality the Lord says the same thing — <b>‘sa me priyaḥ’</b> — ‘he is dear to Me.’ Again and again, because each virtue is valuable on its own — one quality is enough to make a devotee dear.</p></div></article>
+<article class="scene" data-scene="7"><div class="scene__no">8</div><div class="scene__body"><h4>The closing word</h4><p>At the end the Lord says — those <b>faithful</b> devotees who hold Me as supreme and follow this nectar of dharma — <b>they are exceedingly dear to Me</b>. That is how the lesson closes.</p></div></article>
+  </div>
+</section>
+
+<section id="sopan">
+  <div class="sechead"><span class="sechead__num">02</span>
+    <div><h2>The Ladder of Devotion</h2><p>Four steps — from hard to easiest</p></div></div>
+  <ol class="ladder">
+<li class="lstep reveal" style="--d:0ms"><span class="lstep__n">1</span><div class="lstep__b"><div class="lstep__top"><b>Steady the mind</b><span class="lstep__tag">Hardest</span></div><p>‘Fix your mind in Me, place your intellect in Me’ — both mind and intellect in God.</p></div></li>
+<li class="lstep reveal" style="--d:80ms"><span class="lstep__n">2</span><div class="lstep__b"><div class="lstep__top"><b>Abhyāsayoga</b><span class="lstep__tag">Middle</span></div><p>If the mind will not steady, practise again and again — ‘by the yoga of practice’.</p></div></li>
+<li class="lstep reveal" style="--d:160ms"><span class="lstep__n">3</span><div class="lstep__b"><div class="lstep__top"><b>Act for God</b><span class="lstep__tag">Easier</span></div><p>If practice too fails, make action for the Lord your aim — ‘make action for Me supreme’.</p></div></li>
+<li class="lstep reveal" style="--d:240ms"><span class="lstep__n">4</span><div class="lstep__b"><div class="lstep__top"><b>Renounce the fruits</b><span class="lstep__tag">Easiest</span></div><p>If even that fails, renounce the fruits of all actions — self-controlled.</p></div></li>
+  </ol>
+</section>
+
+<section id="kram">
+  <div class="sechead"><span class="sechead__num">03</span>
+    <div><h2>Which Is Best?</h2><p>Practice, knowledge, meditation, renunciation</p></div></div>
+  <div class="chain">
+<div class="knode reveal" style="--d:0ms"><b>Practice</b><span>mere action</span></div><div class="karrow" aria-hidden="true"></div>
+<div class="knode reveal" style="--d:80ms"><b>Knowledge</b><span>better than practice</span></div><div class="karrow" aria-hidden="true"></div>
+<div class="knode reveal" style="--d:160ms"><b>Meditation</b><span>better than knowledge</span></div><div class="karrow" aria-hidden="true"></div>
+<div class="knode reveal" style="--d:240ms"><b>Renouncing fruits</b><span>better than meditation</span></div><div class="karrow" aria-hidden="true"></div>
+<div class="knode reveal" style="--d:320ms"><b>Peace</b><span>at once, from renunciation</span></div>
+  </div>
+</section>
+
+<section id="dvandva">
+  <div class="sechead"><span class="sechead__num">04</span>
+    <div><h2>With Form or Without</h2><p>Two paths, one destination</p></div></div>
+  <div class="duo">
+    <div class="panel panel--a">
+      <span class="panel__tag">SAKĀRA</span>
+      <h4>साकार उपासना / With form</h4>
+      <ul><li>Easy to steady the mind on a name and form</li>
+<li>A basis for feeling and faith</li>
+<li>Suited to the beginner</li>
+<li>Called ‘most united’ — ‘te me yuktatamā matāḥ’</li></ul>
+    </div>
+    <div class="panel panel--b">
+      <span class="panel__tag">NIRĀKĀRA</span>
+      <h4>निराकार उपासना / Without form</h4>
+      <ul><li>Imperishable, indefinable, unmanifest, all-pervading</li>
+<li>Reached with pain by embodied beings</li>
+<li>For the advanced seeker</li>
+<li>They too attain God — ‘te prāpnuvanti mām eva’</li></ul>
+    </div>
+  </div>
+</section>
+
+<section id="gun">
+  <div class="sechead"><span class="sechead__num">05</span>
+    <div><h2>Qualities of the Dear Devotee</h2><p>More than 35 qualities in five groups</p></div></div>
+  <div class="bignum"><b>35+</b><span>More than 35 qualities in five groups</span></div>
+  <div class="gcats">
+<article class="gcat reveal" style="--d:0ms"><div class="gcat__head"><h4>Social qualities</h4><span>Conduct towards society</span></div><ul class="chips2"><li>Hates no being</li><li>Friendly</li><li>Compassionate</li><li>Delights in the welfare of all</li><li>Does not disturb the world</li><li>Is not disturbed by the world</li></ul></article>
+<article class="gcat reveal" style="--d:70ms"><div class="gcat__head"><h4>Self-restraint</h4><span>Inner purity</span></div><ul class="chips2"><li>Free of possessiveness</li><li>Free of ego</li><li>Self-controlled</li><li>Free from attachment</li><li>Renounces all undertakings</li><li>Unattached to a dwelling</li></ul></article>
+<article class="gcat reveal" style="--d:140ms"><div class="gcat__head"><h4>Emotional stability</h4><span>Peace of mind</span></div><ul class="chips2"><li>Equal in pain and pleasure</li><li>Forgiving</li><li>Content</li><li>Free from joy, envy, fear, anxiety</li><li>Neither rejoices nor hates</li><li>Neither grieves nor desires</li><li>Free from anguish</li></ul></article>
+<article class="gcat reveal" style="--d:210ms"><div class="gcat__head"><h4>Efficiency in action</h4><span>Competence in work</span></div><ul class="chips2"><li>Pure</li><li>Skilful</li><li>Firm in resolve</li><li>Steadfast in mind</li></ul></article>
+<article class="gcat reveal" style="--d:280ms"><div class="gcat__head"><h4>Spiritual qualities</h4><span>One's relation with God</span></div><ul class="chips2"><li>Mind and intellect offered to God</li><li>Full of devotion</li><li>Full of faith</li><li>Holding God as supreme</li><li>Undivided yoga</li></ul></article>
+  </div>
+</section>
+
+<section id="priya">
+  <div class="sechead"><span class="sechead__num">06</span>
+    <div><h2>Why Repeat ‘Sa Me Priyaḥ’?</h2><p>Three reasons</p></div></div>
+  <ul class="plist2">
+<li class="reveal" style="--d:0ms"><b>Emphasis</b> — each virtue is valuable on its own; the presence of even one makes a devotee dear.</li>
+<li class="reveal" style="--d:70ms"><b>Force</b> — repetition drives the point deep into the heart; this is poetic power.</li>
+<li class="reveal" style="--d:140ms"><b>Encouragement</b> — the devotee gains confidence: ‘Even if I cannot attain all, yet by the one I do attain I am dear.’</li>
+  </ul>
+</section>
+
+<section id="shlok">
+  <div class="sechead"><span class="sechead__num">07</span>
+    <div><h2>The Twenty Verses</h2><p>Original text with English translation</p></div></div>
+  <div class="verses">
+<article class="verse reveal" style="--d:0ms"><div class="verse__head"><span class="verse__n">Verse 1</span></div><p class="verse__sa">एवं सततयुक्ता ये भक्तास्त्वां पर्युपासते।<br/>ये चाप्यक्षरमव्यक्तं तेषां के योगवित्तमाः॥</p><p class="verse__tr"><span class="verse__lbl">Meaning</span>Arjuna said — those devotees who ever steadfast worship You, and those who worship the imperishable unmanifest — of these, who is the best knower of yoga?</p></article>
+<article class="verse reveal" style="--d:40ms"><div class="verse__head"><span class="verse__n">Verse 2</span></div><p class="verse__sa">मय्यावेश्य मनो ये मां नित्ययुक्ता उपासते।<br/>श्रद्धया परयोपेताः ते मे युक्ततमा मताः॥</p><p class="verse__tr"><span class="verse__lbl">Meaning</span>Those who fix their mind in Me, ever steadfast and endowed with supreme faith, worship Me — they, in My view, are the most united.</p></article>
+<article class="verse reveal" style="--d:80ms"><div class="verse__head"><span class="verse__n">Verse 3</span></div><p class="verse__sa">ये त्वक्षरमनिर्देश्यमव्यक्तं पर्युपासते।<br/>सर्वत्रगमचिन्त्यं च कूटस्थमचलं ध्रुवम्॥</p><p class="verse__tr"><span class="verse__lbl">Meaning</span>But those who worship the imperishable, the indefinable, the unmanifest, the all-pervading, the unthinkable, the unchanging, the immovable, the constant —</p></article>
+<article class="verse reveal" style="--d:120ms"><div class="verse__head"><span class="verse__n">Verse 4</span></div><p class="verse__sa">सन्नियम्येन्द्रियग्रामं सर्वत्र समबुद्धयः।<br/>ते प्राप्नुवन्ति मामेव सर्वभूतहिते रताः॥</p><p class="verse__tr"><span class="verse__lbl">Meaning</span>— restraining the senses, even-minded everywhere and delighting in the welfare of all beings — they too attain Me alone.</p></article>
+<article class="verse reveal" style="--d:160ms"><div class="verse__head"><span class="verse__n">Verse 5</span></div><p class="verse__sa">क्लेशोऽधिकतरस्तेषामव्यक्तासक्तचेतसाम्।<br/>अव्यक्ता हि गतिर्दुःखं देहवद्भिरवाप्यते॥</p><p class="verse__tr"><span class="verse__lbl">Meaning</span>Greater is the difficulty of those whose minds are set on the unmanifest; that goal is reached with pain by those who have a body.</p></article>
+<article class="verse reveal" style="--d:200ms"><div class="verse__head"><span class="verse__n">Verse 6</span></div><p class="verse__sa">ये तु सर्वाणि कर्माणि मयि संन्यस्य मत्पराः।<br/>अनन्येनैव योगेन मां ध्यायन्त उपासते॥</p><p class="verse__tr"><span class="verse__lbl">Meaning</span>But those who renounce all actions in Me, hold Me as supreme and worship Me meditating with undivided yoga —</p></article>
+<article class="verse reveal" style="--d:240ms"><div class="verse__head"><span class="verse__n">Verse 7</span></div><p class="verse__sa">तेषामहं समुद्धर्ता मृत्युसंसारसागरात्।<br/>भवामि नचिरात्पार्थ मय्यावेशितचेतसाम्॥</p><p class="verse__tr"><span class="verse__lbl">Meaning</span>— of them, whose minds are set in Me, I become before long the deliverer from the ocean of death-bound existence, O Pārtha.</p></article>
+<article class="verse reveal" style="--d:280ms"><div class="verse__head"><span class="verse__n">Verse 8</span></div><p class="verse__sa">मय्येव मन आधत्स्व मयि बुद्धिं निवेशय।<br/>निवसिष्यसि मय्येव अत ऊर्ध्वं न संशयः॥</p><p class="verse__tr"><span class="verse__lbl">Meaning</span>Fix your mind in Me, place your intellect in Me; you shall dwell in Me hereafter — of this there is no doubt.</p></article>
+<article class="verse reveal" style="--d:320ms"><div class="verse__head"><span class="verse__n">Verse 9</span></div><p class="verse__sa">अथ चित्तं समाधातुं न शक्नोषि मयि स्थिरम्।<br/>अभ्यासयोगेन ततो मां इच्छाप्तुं धनञ्जय॥</p><p class="verse__tr"><span class="verse__lbl">Meaning</span>If you cannot steady your mind in Me, then by the yoga of practice seek to attain Me, O Dhanañjaya.</p></article>
+<article class="verse reveal" style="--d:360ms"><div class="verse__head"><span class="verse__n">Verse 10</span></div><p class="verse__sa">अभ्यासेऽप्यसमर्थोऽसि मत्कर्मपरमो भव।<br/>मदर्थमपि कर्माणि कुर्वन् सिद्धिमवाप्स्यसि॥</p><p class="verse__tr"><span class="verse__lbl">Meaning</span>If you are unable even to practise, make action for Me your supreme aim; even acting for My sake you will attain perfection.</p></article>
+<article class="verse reveal" style="--d:400ms"><div class="verse__head"><span class="verse__n">Verse 11</span></div><p class="verse__sa">अथैतदप्यशक्तोऽसि कर्तुं मद्योगमाश्रितः।<br/>सर्वकर्मफलत्यागं ततः कुरु यतात्मवान्॥</p><p class="verse__tr"><span class="verse__lbl">Meaning</span>If you are unable to do even this, taking refuge in My yoga, self-controlled, renounce the fruits of all actions.</p></article>
+<article class="verse reveal" style="--d:400ms"><div class="verse__head"><span class="verse__n">Verse 12</span></div><p class="verse__sa">श्रेयो हि ज्ञानमभ्यासाज्ज्ञानाद्ध्यानं विशिष्यते।<br/>ध्यानात्कर्मफलत्यागस्त्यागाच्छान्तिरनन्तरम्॥</p><p class="verse__tr"><span class="verse__lbl">Meaning</span>Knowledge is better than practice, meditation is superior to knowledge, renunciation of fruits is better than meditation; from renunciation peace follows at once.</p></article>
+<article class="verse reveal" style="--d:400ms"><div class="verse__head"><span class="verse__n">Verse 13</span></div><p class="verse__sa">अद्वेष्टा सर्वभूतानां मैत्रः करुण एव च।<br/>निर्ममो निरहङ्कारः समदुःखसुखः क्षमी॥</p><p class="verse__tr"><span class="verse__lbl">Meaning</span>He who hates no being, who is friendly and compassionate, free from possessiveness and ego, equal in pain and pleasure, forgiving —</p></article>
+<article class="verse reveal" style="--d:400ms"><div class="verse__head"><span class="verse__n">Verse 14</span></div><p class="verse__sa">सन्तुष्टः सततं योगी यतात्मा दृढनिश्चयः।<br/>मय्यर्पितमनोबुद्धिर्यो मद्भक्तः स मे प्रियः॥</p><p class="verse__tr"><span class="verse__lbl">Meaning</span>— ever content, a yogī, self-controlled, firm in resolve, with mind and intellect offered to Me — that devotee of Mine is dear to Me.</p></article>
+<article class="verse reveal" style="--d:400ms"><div class="verse__head"><span class="verse__n">Verse 15</span></div><p class="verse__sa">यस्मान्नोद्विजते लोको लोकान्नोद्विजते च यः।<br/>हर्षामर्षभयोद्वेगैर्मुक्तो यः स च मे प्रियः॥</p><p class="verse__tr"><span class="verse__lbl">Meaning</span>He whom the world does not disturb and who is not disturbed by the world, free from joy, envy, fear and anxiety — he too is dear to Me.</p></article>
+<article class="verse reveal" style="--d:400ms"><div class="verse__head"><span class="verse__n">Verse 16</span></div><p class="verse__sa">अनपेक्षः शुचिर्दक्ष उदासीनो गतव्यथः।<br/>सर्वारम्भपरित्यागी यो मद्भक्तः स मे प्रियः॥</p><p class="verse__tr"><span class="verse__lbl">Meaning</span>He who is free of expectations, pure, skilful, impartial, free from anguish and has renounced every undertaking — that devotee is dear to Me.</p></article>
+<article class="verse reveal" style="--d:400ms"><div class="verse__head"><span class="verse__n">Verse 17</span></div><p class="verse__sa">यो न हृष्यति न द्वेष्टि न शोचति न काङ्क्षति।<br/>शुभाशुभपरित्यागी भक्तिमान्यः स मे प्रियः॥</p><p class="verse__tr"><span class="verse__lbl">Meaning</span>He who neither rejoices nor hates, neither grieves nor desires, who has renounced good and evil and is full of devotion — he is dear to Me.</p></article>
+<article class="verse reveal" style="--d:400ms"><div class="verse__head"><span class="verse__n">Verse 18</span></div><p class="verse__sa">समः शत्रौ च मित्रे च तथा मानापमानयोः।<br/>शीतोष्णसुखदुःखेषु समः सङ्गविवर्जितः॥</p><p class="verse__tr"><span class="verse__lbl">Meaning</span>He who is the same to foe and friend, the same in honour and dishonour, in cold and heat, in pleasure and pain, and free from attachment —</p></article>
+<article class="verse reveal" style="--d:400ms"><div class="verse__head"><span class="verse__n">Verse 19</span></div><p class="verse__sa">तुल्यनिन्दास्तुतिर्मौनी सन्तुष्टो येन केनचित्।<br/>अनिकेतः स्थिरमतिर्भक्तिमान्मे प्रियो नरः॥</p><p class="verse__tr"><span class="verse__lbl">Meaning</span>— alike in blame and praise, silent, content with whatever comes, unattached and steadfast in mind — such a devotee is dear to Me.</p></article>
+<article class="verse reveal" style="--d:400ms"><div class="verse__head"><span class="verse__n">Verse 20</span></div><p class="verse__sa">ये तु धर्म्यामृतमिदं यथोक्तं पर्युपासते।<br/>श्रद्दधाना मत्परमा भक्तास्तेऽतीव मे प्रियाः॥</p><p class="verse__tr"><span class="verse__lbl">Meaning</span>But those faithful devotees who hold Me as supreme and follow this nectar of dharma as stated — they are exceedingly dear to Me.</p></article>
+  </div>
+</section>
+
+<section id="rev">
+  <div class="sechead"><span class="sechead__num">08</span>
+    <div><h2>For the Examination</h2><p>Everything at a glance</p></div></div>
+  <ul class="rev">
+<li class="reveal" style="--d:0ms">Source — Bhagavadgītā, chapter twelve (Bhaktiyoga), by Maharṣi Vedavyāsa.</li>
+<li class="reveal" style="--d:45ms">Arjuna's question — of the worshippers with form and without, who is better?</li>
+<li class="reveal" style="--d:90ms">Answer — the worshipper with form is ‘most united’; the formless path is painful for embodied beings.</li>
+<li class="reveal" style="--d:135ms">Four steps — steadying the mind → practice → action for God → renouncing fruits.</li>
+<li class="reveal" style="--d:180ms">Order of excellence — practice &lt; knowledge &lt; meditation &lt; renunciation &lt; peace.</li>
+<li class="reveal" style="--d:225ms">More than 35 qualities of the dear devotee, in verses 13–19.</li>
+<li class="reveal" style="--d:270ms">‘Sa me priyaḥ’ — repeated after every quality.</li>
+<li class="reveal" style="--d:315ms">Last verse — the faithful who hold God as supreme are ‘exceedingly dear’.</li>
+  </ul>
+</section>
+
+<footer class="foot">
+  <h4>Note</h4>
+  <p>This page is study material based on the eleventh lesson of NCERT ‘Bhāsvatī’ (Class 11), ‘Sa Me Priyaḥ’ (Bhagavadgītā, chapter twelve). The lesson is numbered ‘Chapter 10’ in some book lists and ‘Chapter 11’ in others — the content is the same. The topics of mental peace and meditation are for general awareness; for any mental-health concern consult a qualified doctor or counsellor.</p>
+</footer>
+
+</div>
+<script>
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var items = document.querySelectorAll('.reveal');
+  if (reduce || !('IntersectionObserver' in window)) {
+    items.forEach(function (el) { el.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    items.forEach(function (el) { io.observe(el); });
+  }
+
+  var scenes = Array.prototype.slice.call(document.querySelectorAll('.scene'));
+  var rail = document.getElementById('rail');
+  var playBtn = document.getElementById('playBtn');
+  var replayBtn = document.getElementById('replayBtn');
+  var idx = 0, timer = null, playing = false;
+
+  scenes.forEach(function () { rail.appendChild(document.createElement('span')); });
+  var dots = Array.prototype.slice.call(rail.children);
+
+  function paint() {
+    scenes.forEach(function (s, i) { s.classList.toggle('is-active', i <= idx); });
+    dots.forEach(function (d, i) { d.classList.toggle('on', i === idx); });
+  }
+  function step() {
+    if (idx < scenes.length - 1) {
+      idx++; paint();
+      var r = scenes[idx].getBoundingClientRect();
+      if (r.bottom > window.innerHeight - 40 || r.top < 60) {
+        scenes[idx].scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+      }
+    } else { stop(); }
+  }
+  function start() {
+    if (playing) return;
+    playing = true; playBtn.textContent = '\u275A\u275A';
+    if (idx >= scenes.length - 1) { idx = 0; paint(); }
+    timer = setInterval(step, 2600);
+  }
+  function stop() {
+    playing = false; clearInterval(timer);
+    playBtn.textContent = playBtn.getAttribute('data-label');
+  }
+  playBtn.setAttribute('data-label', playBtn.textContent);
+  playBtn.addEventListener('click', function () { playing ? stop() : start(); });
+  replayBtn.addEventListener('click', function () {
+    stop(); idx = 0; paint();
+    scenes[0].scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+  });
+
+  paint();
+  if (!reduce && 'IntersectionObserver' in window) {
+    var sio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting && !playing) {
+          var i = scenes.indexOf(e.target);
+          if (i > idx) { idx = i; paint(); }
+        }
+      });
+    }, { threshold: 0.6 });
+    scenes.forEach(function (s) { sio.observe(s); });
+  }
+})();
+</script>
+</body>
+</html>

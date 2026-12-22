@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>कुशलप्रशासनम् — कुशल शासन — वाल्मीकिरामायण, अयोध्याकाण्ड</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:ital,wght@0,400;0,600;1,400&family=Mukta:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper:#f6f4ea; --ink:#1c241f; --ink-2:#43524a; --ink-3:#7d8a80;
+  --line:rgba(28,36,31,.15); --line-2:rgba(28,36,31,.07);
+  --forest:#1f3d2e; --forest-dim:#dfe9e2;
+  --gold:#b08a2e; --gold-dim:#f6eed6;
+  --brick:#a15433; --brick-dim:#f3e5dc;
+  --card:#fffdf7;
+  --serif:"Tiro Devanagari Hindi", Georgia, serif;
+  --sans:"Mukta", system-ui, sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, monospace;
+}
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:var(--sans); font-size:16.5px; line-height:1.78;
+  -webkit-font-smoothing:antialiased;
+  background-image:repeating-linear-gradient(0deg, rgba(28,36,31,.014) 0 1px, transparent 1px 27px);
+}
+.wrap { max-width:1120px; margin:0 auto; padding:0 26px 90px; }
+h1,h2,h3,h4 { font-family:var(--serif); font-weight:600; line-height:1.25; margin:0; }
+p { margin:0 0 .85em; }
+b { font-weight:600; color:var(--ink); }
+
+/* deep green hero */
+.hero { background:var(--forest); color:#f5f1e4; margin:0 -26px; padding:64px 26px 52px;
+  border-bottom:3px solid var(--gold); }
+.hero__kicker { font-family:var(--mono); font-size:11.5px; letter-spacing:.19em; text-transform:uppercase;
+  color:var(--gold); display:flex; align-items:center; gap:10px; }
+.hero__kicker::before { content:""; width:26px; height:1px; background:var(--gold); }
+.hero h1 { font-size:clamp(30px,5.2vw,60px); margin:16px 0 6px; letter-spacing:-.015em; color:#fdfbf3; }
+.hero__sub { font-family:var(--serif); font-style:italic; font-size:clamp(17px,2.3vw,23px);
+  color:#bccdc2; margin:0 0 22px; }
+.hero__note { max-width:66ch; font-size:17px; color:#dce5dd; }
+.hero__note b { color:#e8cfa0; }
+.chips { display:flex; flex-wrap:wrap; gap:8px; margin:22px 0 0; }
+.chip { font-family:var(--mono); font-size:11px; letter-spacing:.06em; padding:5px 11px;
+  border:1px solid rgba(245,241,228,.2); border-radius:999px; color:#cfd9d1; }
+
+section { padding:54px 0 8px; scroll-margin-top:20px; }
+.sechead { display:flex; gap:14px; align-items:flex-start; margin-bottom:26px; }
+.sechead__num { font-family:var(--mono); font-size:11px; letter-spacing:.1em; color:var(--forest);
+  border:1px solid var(--forest); border-radius:4px; padding:3px 7px; margin-top:7px; flex:0 0 auto; }
+.sechead h2 { font-size:clamp(24px,3.4vw,34px); letter-spacing:-.01em; }
+.sechead p { margin:5px 0 0; color:var(--ink-3); font-size:14.5px; }
+
+/* story */
+.storybar { display:flex; align-items:center; gap:12px; margin-bottom:24px; flex-wrap:wrap; }
+.btn { font-family:var(--mono); font-size:11.5px; letter-spacing:.08em; text-transform:uppercase;
+  padding:9px 16px; border-radius:999px; border:1px solid var(--ink); background:var(--ink);
+  color:var(--paper); cursor:pointer; transition:transform .18s, background .18s; }
+.btn:hover { transform:translateY(-1px); background:var(--forest); border-color:var(--forest); }
+.btn--ghost { background:transparent; color:var(--ink); border-color:var(--line); }
+.btn--ghost:hover { background:var(--card); color:var(--ink); border-color:var(--ink); }
+.rail { display:flex; gap:5px; margin-left:auto; }
+.rail span { width:22px; height:3px; border-radius:2px; background:var(--line); transition:background .3s; }
+.rail span.on { background:var(--gold); }
+.story { position:relative; padding-left:30px; }
+.story::before { content:""; position:absolute; left:9px; top:10px; bottom:10px; width:1px;
+  background:linear-gradient(var(--gold), var(--forest)); opacity:.4; }
+.scene { position:relative; margin:0 0 16px; padding:18px 22px; border-radius:14px;
+  background:var(--card); border:1px solid var(--line-2);
+  opacity:.42; transform:translateY(6px);
+  transition:opacity .55s ease, transform .55s ease, border-color .45s, box-shadow .45s; }
+.scene::before { content:""; position:absolute; left:-26px; top:26px; width:11px; height:11px;
+  border-radius:50%; background:var(--paper); border:1.5px solid var(--ink-3); transition:all .4s; }
+.scene.is-active { opacity:1; transform:none; border-color:rgba(31,61,46,.34);
+  box-shadow:0 10px 30px -18px rgba(28,36,31,.5); }
+.scene.is-active::before { background:var(--forest); border-color:var(--forest);
+  box-shadow:0 0 0 4px rgba(31,61,46,.13); }
+.scene__no { font-family:var(--mono); font-size:10.5px; letter-spacing:.16em; color:var(--brick); }
+.scene h4 { font-size:20px; margin:2px 0 6px; }
+.scene p { margin:0; color:var(--ink-2); font-size:15.6px; }
+
+/* characters */
+.pgrid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:12px; }
+.pcard { background:var(--card); border:1px solid var(--line-2); border-radius:13px; padding:17px 19px;
+  transition:transform .22s, border-color .22s, box-shadow .22s; }
+.pcard:hover { transform:translateY(-3px); border-color:rgba(31,61,46,.35);
+  box-shadow:0 12px 26px -20px rgba(28,36,31,.6); }
+.pcard h4 { font-size:18px; margin-bottom:5px; }
+.pcard__tag { font-family:var(--mono); font-size:10px; letter-spacing:.05em;
+  color:var(--brick); background:var(--brick-dim); padding:3px 9px; border-radius:5px;
+  display:inline-block; margin-bottom:9px; }
+.pcard p { font-size:14.2px; color:var(--ink-2); margin:0; }
+
+/* questions */
+.qgrid { display:grid; grid-template-columns:repeat(auto-fit,minmax(238px,1fr)); gap:11px; }
+.qcard { background:var(--card); border:1px solid var(--line-2); border-radius:12px; padding:15px 17px;
+  border-top:2px solid var(--gold); }
+.qcard__n { font-family:var(--mono); font-size:9.5px; letter-spacing:.12em; color:var(--gold); }
+.qcard h4 { font-size:16.5px; margin:3px 0 5px; }
+.qcard__m { font-size:13.4px; color:var(--ink-2); margin:0 0 8px; line-height:1.55; }
+.qcard__a { font-size:12.6px; color:var(--forest); margin:0; font-weight:500; }
+
+/* verses */
+.vgrid { display:grid; gap:11px; }
+.vcard { background:var(--card); border:1px solid var(--line-2); border-radius:12px;
+  padding:18px 21px; border-left:2px solid var(--gold); }
+.vcard__n { font-family:var(--mono); font-size:9.5px; letter-spacing:.13em; text-transform:uppercase;
+  color:var(--forest); }
+.vcard__sa { font-family:var(--serif); font-size:17.5px; line-height:1.95; margin:6px 0 9px; }
+.vcard__tr { margin:0; font-size:14.6px; color:var(--ink-2); }
+
+/* messages */
+.mgrid { display:grid; grid-template-columns:repeat(auto-fit,minmax(258px,1fr)); gap:12px; }
+.mcard { background:var(--card); border:1px solid var(--line-2); border-radius:12px; padding:17px 19px; }
+.mcard__n { font-family:var(--mono); font-size:9.5px; letter-spacing:.12em; color:var(--brick); }
+.mcard h4 { font-size:16.5px; margin:3px 0 6px; }
+.mcard p { margin:0; font-size:14.2px; color:var(--ink-2); }
+
+/* rev */
+.rev { list-style:none; margin:0; padding:0; display:grid; gap:7px; }
+.rev li { position:relative; padding:9px 14px 9px 34px; background:var(--card);
+  border:1px solid var(--line-2); border-radius:9px; font-size:14.8px; color:var(--ink-2); }
+.rev li::before { content:""; position:absolute; left:15px; top:17px; width:6px; height:6px;
+  border-radius:50%; background:var(--forest); }
+
+.foot { margin-top:64px; padding-top:24px; border-top:1px solid var(--line); }
+.foot h4 { font-family:var(--mono); font-size:10.5px; letter-spacing:.16em; text-transform:uppercase;
+  color:var(--ink-3); margin-bottom:8px; }
+.foot p { font-size:13.6px; color:var(--ink-3); max-width:80ch; }
+
+.reveal { opacity:0; transform:translateY(14px);
+  transition:opacity .6s ease var(--d,0ms), transform .6s ease var(--d,0ms); }
+.reveal.in { opacity:1; transform:none; }
+
+@media (max-width:600px) {
+  .wrap { padding:0 17px 70px; }
+  .hero { margin:0 -17px; padding:44px 17px 38px; }
+  .story { padding-left:24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation:none !important; transition:none !important; }
+  .reveal, .scene { opacity:1 !important; transform:none !important; }
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero__kicker">कक्षा 11 · संस्कृत · भास्वती · पाठ 1</div>
+  <h1>कुशलप्रशासनम्</h1>
+  <p class="hero__sub">कुशल शासन — वाल्मीकिरामायण, अयोध्याकाण्ड</p>
+  <p class="hero__note">भरत राज्य छोड़कर चित्रकूट आया है। राम उससे पूछते हैं — <b>‘तुमने मन्त्री कैसे चुने? मन्त्रणा गुप्त रखी? सेना को समय पर वेतन दिया?’</b> यह पाठ शासन-विज्ञान का एक चेकलिस्ट है।</p>
+  <div class="chips"><span class="chip">स्रोत: वाल्मीकिरामायण</span><span class="chip">अयोध्याकाण्ड · सर्ग 100</span><span class="chip">रचयिता: महर्षि वाल्मीकि</span><span class="chip">15 श्लोक</span></div>
+</header>
+
+<div class="wrap">
+
+<section id="story">
+  <div class="sechead"><span class="sechead__num">01</span>
+    <div><h2>कथा</h2><p>चित्रकूट में भाई-भाई</p></div></div>
+  <div class="storybar">
+    <button class="btn" id="playBtn">कथा चलाइए</button>
+    <button class="btn btn--ghost" id="replayBtn">फिर से</button>
+    <div class="rail" id="rail"></div>
+  </div>
+  <div class="story">
+<article class="scene" data-scene="0"><div class="scene__no">1</div><div class="scene__body"><h4>चित्रकूट में एक परिचित-अपरिचित</h4><p>भरत राज्य का भार छोड़कर चित्रकूट पहुँचता है — <b>जटा धारण किए, वल्कल वस्त्र पहने, हाथ जोड़े भूमि पर पड़ा हुआ</b>। राम उसे देखते हैं और कहते हैं — <b>‘दुर्दर्शं युगान्ते भास्करं यथा’</b> — जैसे प्रलयकाल में गिरे सूर्य को देखना कठिन होता है, वैसे ही उसे देखना कठिन है।</p></div></article>
+<article class="scene" data-scene="1"><div class="scene__no">2</div><div class="scene__body"><h4>राम का आलिंगन</h4><p>राम किसी प्रकार उसे पहचानते हैं — <b>विवर्णवदनं कृशम्</b>, फीका मुख, दुर्बल शरीर — और हाथ से पकड़कर गले लगा लेते हैं। मस्तक सूँघते हैं, गोद में बैठाते हैं और <b>आदरपूर्वक कुशल-क्षेम</b> पूछते हैं।</p></div></article>
+<article class="scene" data-scene="2"><div class="scene__no">3</div><div class="scene__body"><h4>पहला प्रश्न — मन्त्री</h4><p>राम पूछते हैं — <b>‘कच्चिदात्मसमाः शूराः श्रुतवन्तो जितेन्द्रियाः। कुलीनाश्चेङ्गितज्ञाश्च कृतास्ते तात मन्त्रिणः’</b> — ‘हे तात! क्या तुमने अपने समान पराक्रमी, शास्त्रज्ञ, जितेन्द्रिय, कुलीन और <b>इशारे से ही मन की बात समझने वाले</b> मन्त्री नियुक्त किए हैं?’</p></div></article>
+<article class="scene" data-scene="3"><div class="scene__no">4</div><div class="scene__body"><h4>मन्त्रणा का रहस्य</h4><p>फिर वे कहते हैं — <b>‘मन्त्रो विजयमूलं हि राज्ञां भवति’</b> — ‘मन्त्रणा राजाओं की विजय का मूल है।’ पर शर्त है — वह <b>सुसंवृत</b> (भली-भाँति गुप्त) हो, और उसे <b>शास्त्रकोविद अमात्य</b> गुप्त रखें। गुप्त मन्त्रणा ही विजय देती है।</p></div></article>
+<article class="scene" data-scene="4"><div class="scene__no">5</div><div class="scene__body"><h4>नींद और आखिरी प्रहर</h4><p>राम आगे पूछते हैं — <b>‘कच्चिन्निद्रावशं नैषि… कच्चिच्चापररात्रेषु चिन्तयस्यर्थनैपुणम्’</b> — ‘क्या तुम अनियत समय पर नींद के वश में नहीं होते? समय पर जागते हो? और <b>रात्रि के अन्तिम प्रहर</b> में राज्य-कार्य की निपुणता पर विचार करते हो?’</p></div></article>
+<article class="scene" data-scene="5"><div class="scene__no">6</div><div class="scene__body"><h4>अकेले या बहुतों के साथ?</h4><p>यह प्रश्न बड़ा सूक्ष्म है — <b>‘कच्चिन्मन्त्रयसे नैकः कच्चिन्न बहुभिः सह’</b> — ‘क्या तुम <b>अकेले</b> मन्त्रणा नहीं करते, और <b>बहुतों के साथ</b> भी नहीं?’ क्योंकि अकेले का निर्णय अधूरा और बहुतों का निर्णय फैल जाता है — <b>‘राष्ट्रं न परिधावति’</b>।</p></div></article>
+<article class="scene" data-scene="6"><div class="scene__no">7</div><div class="scene__body"><h4>एक पंडित बनाम हज़ार मूर्ख</h4><p>फिर वे कहते हैं — <b>‘कच्चित्सहस्रान्मूर्खाणामेकमिच्छसि पण्डितम्’</b> — ‘क्या तुम हज़ार मूर्खों के बदले <b>एक विद्वान</b> को पसंद करते हो?’ कारण भी देते हैं — <b>‘पण्डितो ह्यर्थकृच्छ्रेषु कुर्यान्निःश्रेयसं महत्’</b> — विद्वान धन-संकट में महान कल्याण कर सकता है।</p></div></article>
+<article class="scene" data-scene="7"><div class="scene__no">8</div><div class="scene__body"><h4>सेनापति और वेतन</h4><p>अन्त में सबसे व्यावहारिक प्रश्न — <b>सेनापति</b> के आठ गुण (धृष्ट, शूर, धृतिमान्, मतिमान्, शुचि, कुलीन, अनुरक्त, दक्ष) और सेना को <b>समय पर भोजन एवं वेतन</b>। क्यों? क्योंकि <b>‘कालातिक्रमणाच्चैव भक्तवेतनयोः… भर्तुरप्यतिकुप्यन्ति’</b> — वेतन में देरी हो तो सेवक <b>स्वामी पर भी क्रुद्ध</b> हो जाते हैं — और यह बहुत बड़ा अनर्थ है।</p></div></article>
+  </div>
+</section>
+
+<section id="patra">
+  <div class="sechead"><span class="sechead__num">02</span>
+    <div><h2>पात्र-परिचय</h2><p>तीन पात्र, तीन भूमिकाएँ</p></div></div>
+  <div class="pgrid">
+<article class="pcard reveal" style="--d:0ms"><h4>श्रीरामः</h4><span class="pcard__tag">देशबन्धु · शिक्षक</span><p>वनवास में भी उनका चिन्तन <b>राज्य</b> पर है। वे भरत को डाँटते नहीं — <b>प्रश्न</b> पूछते हैं, और हर प्रश्न में एक मानक छिपा है। यही ‘कुशल’ शिक्षक का लक्षण है।</p></article>
+<article class="pcard reveal" style="--d:70ms"><h4>भरत</h4><span class="pcard__tag">उत्तरदायी शासक</span><p>राज्य छोड़कर आया है, पर राम के हर प्रश्न का उत्तर उसके <b>कर्म</b> में है। वह केवल भाई नहीं — <b>अयोध्या का प्रतिनिधि</b> भी है।</p></article>
+<article class="pcard reveal" style="--d:140ms"><h4>मन्त्री एवं अमात्य</h4><span class="pcard__tag">शासन के स्तम्भ</span><p>मन्त्री <b>इङ्गितज्ञ</b> हों — इशारे से बात समझें; अमात्य <b>उपधातीत</b> हों — परीक्षा में शुद्ध निकले, पैतृक और पवित्र।</p></article>
+  </div>
+</section>
+
+<section id="prashn">
+  <div class="sechead"><span class="sechead__num">03</span>
+    <div><h2>राम के प्रश्न</h2><p>शासन का पूरा चेकलिस्ट</p></div></div>
+  <div class="qgrid">
+<article class="qcard reveal" style="--d:0ms"><span class="qcard__n">01</span><h4>मन्त्री</h4><p class="qcard__m">आत्मसम, शूर, श्रुतवान्, जितेन्द्रिय, कुलीन, इङ्गितज्ञ</p><p class="qcard__a">क्या योग्य मन्त्री चुने?</p></article>
+<article class="qcard reveal" style="--d:55ms"><span class="qcard__n">02</span><h4>मन्त्रणा</h4><p class="qcard__m">सुसंवृत, शास्त्रकोविद अमात्यों द्वारा गुप्त</p><p class="qcard__a">क्या मन्त्रणा गुप्त रही?</p></article>
+<article class="qcard reveal" style="--d:110ms"><span class="qcard__n">03</span><h4>दिनचर्या</h4><p class="qcard__m">नींद के वश में नहीं; समय पर जागरण</p><p class="qcard__a">क्या तुम समय पर जागते हो?</p></article>
+<article class="qcard reveal" style="--d:165ms"><span class="qcard__n">04</span><h4>चिन्तन</h4><p class="qcard__m">अपररात्र में अर्थनैपुण्य का विचार</p><p class="qcard__a">रात के आखिरी प्रहर में सोचते हो?</p></article>
+<article class="qcard reveal" style="--d:220ms"><span class="qcard__n">05</span><h4>मन्त्रणा-विधि</h4><p class="qcard__m">न अकेले, न बहुतों के साथ</p><p class="qcard__a">बात बाहर नहीं फैलती?</p></article>
+<article class="qcard reveal" style="--d:275ms"><span class="qcard__n">06</span><h4>तेज़ निर्णय</h4><p class="qcard__m">लघुमूलं महोदयं कर्म क्षिप्रम् आरभते</p><p class="qcard__a">कम लागत, जल्दी आरम्भ?</p></article>
+<article class="qcard reveal" style="--d:330ms"><span class="qcard__n">07</span><h4>विद्वान् का महत्व</h4><p class="qcard__m">सहस्र मूर्खों से एक पण्डित</p><p class="qcard__a">गुणवत्ता चुनते हो?</p></article>
+<article class="qcard reveal" style="--d:385ms"><span class="qcard__n">08</span><h4>सेनापति</h4><p class="qcard__m">धृष्ट, शूर, धृतिमान्, मतिमान्, शुचि, कुलीन, अनुरक्त, दक्ष</p><p class="qcard__a">आठों गुण हैं?</p></article>
+<article class="qcard reveal" style="--d:440ms"><span class="qcard__n">09</span><h4>सेना</h4><p class="qcard__m">भक्त एवं वेतन यथोचित, सम्प्राप्तकाले</p><p class="qcard__a">समय पर वेतन?</p></article>
+<article class="qcard reveal" style="--d:495ms"><span class="qcard__n">10</span><h4>भृत्य-नियुक्ति</h4><p class="qcard__m">मुख्य महत्सु, मध्यम मध्यमेषु, जघन्य जघन्येषु</p><p class="qcard__a">योग्यता के अनुसार कार्य?</p></article>
+  </div>
+</section>
+
+<section id="shlok">
+  <div class="sechead"><span class="sechead__num">04</span>
+    <div><h2>चार मूल श्लोक</h2><p>मूल पाठ एवं अर्थ</p></div></div>
+  <div class="vgrid">
+<article class="vcard reveal" style="--d:0ms"><span class="vcard__n">श्लोक 1</span><p class="vcard__sa">कच्चिदात्मसमाः शूराः श्रुतवन्तो जितेन्द्रियाः।<br/>कुलीनाश्चेङ्गितज्ञाश्च कृतास्ते तात मन्त्रिणः॥</p><p class="vcard__tr">हे तात! क्या तुमने अपने समान पराक्रमी, शास्त्रज्ञ, जितेन्द्रिय, कुलीन तथा इङ्गितज्ञ (इशारे से मन की बात समझने वाले) मन्त्री नियुक्त किए हैं?</p></article>
+<article class="vcard reveal" style="--d:80ms"><span class="vcard__n">श्लोक 2</span><p class="vcard__sa">मन्त्रो विजयमूलं हि राज्ञां भवति राघव।<br/>सुसंवृतो मन्त्रिधुरैरमात्यैः शास्त्रकोविदैः॥</p><p class="vcard__tr">हे राघव! शास्त्रकोविद श्रेष्ठ अमात्यों द्वारा भली-भाँति गुप्त रखी गई मन्त्रणा ही राजाओं की विजय का मूल है।</p></article>
+<article class="vcard reveal" style="--d:160ms"><span class="vcard__n">श्लोक 3</span><p class="vcard__sa">कच्चित्सहस्रान्मूर्खाणामेकमिच्छसि पण्डितम्।<br/>पण्डितो ह्यर्थकृच्छ्रेषु कुर्यान्निःश्रेयसं महत्॥</p><p class="vcard__tr">क्या तुम हज़ार मूर्खों के बदले एक विद्वान् को पसन्द करते हो? क्योंकि विद्वान् धन-संकट में महान कल्याण कर सकता है।</p></article>
+<article class="vcard reveal" style="--d:240ms"><span class="vcard__n">श्लोक 4</span><p class="vcard__sa">कालातिक्रमणाच्चैव भक्तवेतनयोर्भृताः।<br/>भर्तुरप्यतिकुप्यन्ति सोऽनर्थः सुमहान्स्मृतः॥</p><p class="vcard__tr">भोजन एवं वेतन में समय-उल्लंघन होने पर सेवक स्वामी पर भी क्रुद्ध हो जाते हैं; यह बहुत बड़ा अनर्थ माना गया है।</p></article>
+  </div>
+</section>
+
+<section id="sandesh">
+  <div class="sechead"><span class="sechead__num">05</span>
+    <div><h2>तीन सन्देश</h2><p>अच्छे शासन की कसौटी</p></div></div>
+  <div class="mgrid">
+<article class="mcard reveal" style="--d:0ms"><span class="mcard__n">01</span><h4>नेतृत्व योग्य लोगों को चुनने से शुरू होता है</h4><p>राम का पहला प्रश्न मन्त्रियों का है — <b>गुण पहले, पद बाद में</b>। और मन्त्री केवल विद्वान् नहीं, <b>इङ्गितज्ञ</b> भी हो — यानी जो बिना कहे समझ जाए।</p></article>
+<article class="mcard reveal" style="--d:80ms"><span class="mcard__n">02</span><h4>सूचना का लीक ही सबसे बड़ा संकट</h4><p>‘मन्त्रणा अकेले भी नहीं, बहुतों के साथ भी नहीं’ — क्योंकि <b>फैली हुई बात पराजय है</b>। आज के ‘need to know’ सिद्धांत का पूर्वरूप यहीं है।</p></article>
+<article class="mcard reveal" style="--d:160ms"><span class="mcard__n">03</span><h4>वेतन में देरी विश्वास तोड़ देती है</h4><p>‘कालातिक्रमणात् भृताः भर्तुरपि कुप्यन्ति’ — जो अपने लोगों को समय पर नहीं देता, वह <b>अपने ही लोगों का विश्वास</b> खो देता है। यह आज भी उतना ही सच है।</p></article>
+  </div>
+</section>
+
+<section id="rev">
+  <div class="sechead"><span class="sechead__num">06</span>
+    <div><h2>परीक्षा की दृष्टि से</h2><p>एक नज़र में सब कुछ</p></div></div>
+  <ul class="rev">
+<li class="reveal" style="--d:0ms">स्रोत — वाल्मीकिरामायण, अयोध्याकाण्ड, सर्ग 100; रचयिता — महर्षि वाल्मीकि।</li>
+<li class="reveal" style="--d:45ms">प्रसंग — भरत का चित्रकूट में श्रीराम से मिलना।</li>
+<li class="reveal" style="--d:90ms">विधा — पद्य (अनुष्टुप्); श्लोक — 15।</li>
+<li class="reveal" style="--d:135ms">उपमा — ‘युगान्ते भास्करं यथा’ (गिरे सूर्य जैसा भरत)।</li>
+<li class="reveal" style="--d:180ms">मन्त्री के गुण — आत्मसम, शूर, श्रुतवान्, जितेन्द्रिय, कुलीन, इङ्गितज्ञ।</li>
+<li class="reveal" style="--d:225ms">मन्त्रणा — विजयमूल; सुसंवृत; न अकेले, न बहुतों के साथ।</li>
+<li class="reveal" style="--d:270ms">सेनापति के गुण — आठ (धृष्ट … दक्ष)।</li>
+<li class="reveal" style="--d:315ms">अनर्थ — भक्त-वेतन में विलम्ब; भृत्य स्वामी पर क्रुद्ध।</li>
+  </ul>
+</section>
+
+<footer class="foot">
+  <h4>टिप्पणी</h4>
+  <p>यह पृष्ठ NCERT ‘भास्वती’ (कक्षा 11) के पहले पाठ ‘कुशलप्रशासनम्’ पर आधारित अध्ययन-सामग्री है, जो वाल्मीकिरामायण के अयोध्याकाण्ड के सौवें सर्ग से संकलित है। श्लोक-संख्या एवं पाठभेद विभिन्न संस्करणों में थोड़ा भिन्न मिलता है।</p>
+</footer>
+
+</div>
+<script>
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var items = document.querySelectorAll('.reveal');
+  if (reduce || !('IntersectionObserver' in window)) {
+    items.forEach(function (el) { el.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    items.forEach(function (el) { io.observe(el); });
+  }
+
+  var scenes = Array.prototype.slice.call(document.querySelectorAll('.scene'));
+  var rail = document.getElementById('rail');
+  var playBtn = document.getElementById('playBtn');
+  var replayBtn = document.getElementById('replayBtn');
+  var idx = 0, timer = null, playing = false;
+
+  scenes.forEach(function () { rail.appendChild(document.createElement('span')); });
+  var dots = Array.prototype.slice.call(rail.children);
+
+  function paint() {
+    scenes.forEach(function (s, i) { s.classList.toggle('is-active', i <= idx); });
+    dots.forEach(function (d, i) { d.classList.toggle('on', i === idx); });
+  }
+  function step() {
+    if (idx < scenes.length - 1) {
+      idx++; paint();
+      var r = scenes[idx].getBoundingClientRect();
+      if (r.bottom > window.innerHeight - 40 || r.top < 60) {
+        scenes[idx].scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+      }
+    } else { stop(); }
+  }
+  function start() {
+    if (playing) return;
+    playing = true; playBtn.textContent = '\u275A\u275A';
+    if (idx >= scenes.length - 1) { idx = 0; paint(); }
+    timer = setInterval(step, 2600);
+  }
+  function stop() {
+    playing = false; clearInterval(timer);
+    playBtn.textContent = playBtn.getAttribute('data-label');
+  }
+  playBtn.setAttribute('data-label', playBtn.textContent);
+  playBtn.addEventListener('click', function () { playing ? stop() : start(); });
+  replayBtn.addEventListener('click', function () {
+    stop(); idx = 0; paint();
+    scenes[0].scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+  });
+
+  paint();
+  if (!reduce && 'IntersectionObserver' in window) {
+    var sio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting && !playing) {
+          var i = scenes.indexOf(e.target);
+          if (i > idx) { idx = i; paint(); }
+        }
+      });
+    }, { threshold: 0.6 });
+    scenes.forEach(function (s) { sio.observe(s); });
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yadbhūtahitaṁ Tat Satyam — That which benefits all beings — that alone is truth</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper:#f7f5ee; --ink:#1b2019; --ink-2:#43503f; --ink-3:#78826f;
+  --line:rgba(27,32,25,.15); --line-2:rgba(27,32,25,.07);
+  --water:#2a6b6b; --water-dim:#dcebe8;
+  --clay:#a8552a; --clay-dim:#f4e6dc;
+  --gold:#9c7a1c; --gold-dim:#f6eed6;
+  --card:#fffefa;
+  --serif:"Instrument Serif", Georgia, serif;
+  --sans:"DM Sans", system-ui, sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, monospace;
+}
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:var(--sans); font-size:16.5px; line-height:1.78;
+  -webkit-font-smoothing:antialiased;
+  background-image:
+    radial-gradient(900px 500px at 86% -6%, rgba(42,107,107,.09), transparent 62%),
+    radial-gradient(760px 420px at 5% 5%, rgba(168,85,42,.07), transparent 60%),
+    repeating-linear-gradient(0deg, rgba(27,32,25,.015) 0 1px, transparent 1px 27px);
+}
+.wrap { max-width:1120px; margin:0 auto; padding:0 26px 90px; }
+h1,h2,h3,h4 { font-family:var(--serif); font-weight:600; line-height:1.25; margin:0; }
+p { margin:0 0 .85em; }
+b { font-weight:600; color:var(--ink); }
+
+.hero { padding:72px 0 40px; }
+.hero__kicker { font-family:var(--mono); font-size:11.5px; letter-spacing:.19em; text-transform:uppercase;
+  color:var(--water); display:flex; align-items:center; gap:10px; }
+.hero__kicker::before { content:""; width:26px; height:1px; background:var(--water); }
+.hero h1 { font-size:clamp(32px,5.8vw,66px); margin:16px 0 6px; letter-spacing:-.015em; }
+.hero__sub { font-family:var(--serif); font-style:italic; font-size:clamp(17px,2.3vw,23px);
+  color:var(--ink-2); margin:0 0 22px; }
+.hero__note { max-width:66ch; font-size:17px; color:var(--ink-2); }
+.chips { display:flex; flex-wrap:wrap; gap:8px; margin:22px 0 0; }
+.chip { font-family:var(--mono); font-size:11px; letter-spacing:.06em; padding:5px 11px;
+  border:1px solid var(--line); border-radius:999px; background:var(--card); color:var(--ink-2); }
+.rule { height:1px; background:var(--line); margin:38px 0 0; }
+
+section { padding:54px 0 8px; scroll-margin-top:20px; }
+.sechead { display:flex; gap:14px; align-items:flex-start; margin-bottom:26px; }
+.sechead__num { font-family:var(--mono); font-size:11px; letter-spacing:.1em; color:var(--water);
+  border:1px solid var(--water); border-radius:4px; padding:3px 7px; margin-top:7px; flex:0 0 auto; }
+.sechead h2 { font-size:clamp(24px,3.4vw,34px); letter-spacing:-.01em; }
+.sechead p { margin:5px 0 0; color:var(--ink-3); font-size:14.5px; }
+
+/* story */
+.storybar { display:flex; align-items:center; gap:12px; margin-bottom:24px; flex-wrap:wrap; }
+.btn { font-family:var(--mono); font-size:11.5px; letter-spacing:.08em; text-transform:uppercase;
+  padding:9px 16px; border-radius:999px; border:1px solid var(--ink); background:var(--ink);
+  color:var(--paper); cursor:pointer; transition:transform .18s, background .18s; }
+.btn:hover { transform:translateY(-1px); background:var(--water); border-color:var(--water); }
+.btn--ghost { background:transparent; color:var(--ink); border-color:var(--line); }
+.btn--ghost:hover { background:var(--card); color:var(--ink); border-color:var(--ink); }
+.rail { display:flex; gap:5px; margin-left:auto; }
+.rail span { width:22px; height:3px; border-radius:2px; background:var(--line); transition:background .3s; }
+.rail span.on { background:var(--water); }
+.story { position:relative; padding-left:30px; }
+.story::before { content:""; position:absolute; left:9px; top:10px; bottom:10px; width:1px;
+  background:linear-gradient(var(--clay), var(--water)); opacity:.38; }
+.scene { position:relative; margin:0 0 16px; padding:18px 22px; border-radius:14px;
+  background:var(--card); border:1px solid var(--line-2);
+  opacity:.42; transform:translateY(6px);
+  transition:opacity .55s ease, transform .55s ease, border-color .45s, box-shadow .45s; }
+.scene::before { content:""; position:absolute; left:-26px; top:26px; width:11px; height:11px;
+  border-radius:50%; background:var(--paper); border:1.5px solid var(--ink-3); transition:all .4s; }
+.scene.is-active { opacity:1; transform:none; border-color:rgba(42,107,107,.34);
+  box-shadow:0 10px 30px -18px rgba(27,32,25,.5); }
+.scene.is-active::before { background:var(--water); border-color:var(--water);
+  box-shadow:0 0 0 4px rgba(42,107,107,.13); }
+.scene__no { font-family:var(--mono); font-size:10.5px; letter-spacing:.16em; color:var(--clay); }
+.scene h4 { font-size:20px; margin:2px 0 6px; }
+.scene p { margin:0; color:var(--ink-2); font-size:15.6px; }
+
+/* characters */
+.pgrid { display:grid; grid-template-columns:repeat(auto-fit,minmax(238px,1fr)); gap:13px; }
+.pcard { background:var(--card); border:1px solid var(--line-2); border-radius:13px; padding:18px 19px;
+  transition:transform .22s, border-color .22s, box-shadow .22s; }
+.pcard:hover { transform:translateY(-3px); border-color:rgba(42,107,107,.35);
+  box-shadow:0 12px 26px -20px rgba(27,32,25,.6); }
+.pcard h4 { font-size:19px; margin-bottom:5px; }
+.pcard__tag { font-family:var(--mono); font-size:10.5px; letter-spacing:.05em;
+  color:var(--water); background:var(--water-dim); padding:3px 9px; border-radius:5px;
+  display:inline-block; margin-bottom:9px; }
+.pcard p { font-size:14.3px; color:var(--ink-2); margin:0; }
+
+/* map */
+.map { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.mstep { display:flex; gap:13px; align-items:flex-start; background:var(--card);
+  border:1px solid var(--line-2); border-radius:11px; padding:13px 16px; }
+.mstep__i { font-family:var(--mono); font-size:10.5px; width:24px; height:24px; flex:0 0 24px;
+  display:grid; place-items:center; border-radius:50%; background:var(--water-dim);
+  color:var(--water); margin-top:2px; }
+.mstep b { display:block; font-size:15.6px; }
+.mstep span { font-size:13.8px; color:var(--ink-2); }
+
+/* problem / solution */
+.duo { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+.panel { border-radius:13px; padding:20px 22px; border:1px solid var(--line-2); background:var(--card); }
+.panel--p { border-left:3px solid var(--clay); }
+.panel--s { border-left:3px solid var(--water); }
+.panel h4 { font-size:17.5px; margin-bottom:10px; }
+.panel ul { margin:0; padding-left:18px; }
+.panel li { font-size:14.5px; color:var(--ink-2); margin-bottom:6px; }
+.panel--p li::marker { color:var(--clay); }
+.panel--s li::marker { color:var(--water); }
+
+/* tiers */
+.chain { display:flex; align-items:stretch; flex-wrap:wrap; }
+.tnode { flex:1 1 190px; background:var(--card); border:1px solid var(--line-2);
+  border-radius:12px; padding:16px 18px; }
+.tnode__k { font-family:var(--mono); font-size:9.5px; letter-spacing:.12em; text-transform:uppercase;
+  color:var(--ink-3); }
+.tnode b { display:block; font-family:var(--serif); font-size:18px; margin:3px 0 3px; }
+.tnode span { display:block; font-size:13.6px; color:var(--ink-2); }
+.tnode em { display:block; font-style:normal; font-family:var(--mono); font-size:10.5px;
+  color:var(--gold); margin-top:7px; }
+.tnode:last-child { background:var(--gold-dim); border-color:rgba(156,122,28,.3); }
+.tarrow { flex:0 0 22px; align-self:center; height:1px; background:var(--line); position:relative; }
+.tarrow::after { content:""; position:absolute; right:0; top:-3px; width:6px; height:6px;
+  border-top:1px solid var(--ink-3); border-right:1px solid var(--ink-3); transform:rotate(45deg); }
+
+/* verse */
+.verse { background:var(--card); border:1px solid var(--line-2); border-radius:13px;
+  padding:22px 24px; }
+.verse__sa { font-family:var(--serif); font-size:19px; line-height:2; margin:0 0 10px; }
+.verse__tr { margin:0; font-size:15.2px; color:var(--ink-2); }
+.verse__lbl { font-family:var(--mono); font-size:9.5px; letter-spacing:.12em; text-transform:uppercase;
+  color:var(--ink-3); margin-right:8px; }
+.padas { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:8px; margin-top:16px; }
+.pd { background:var(--water-dim); border-radius:9px; padding:9px 13px; }
+.pd b { display:block; font-size:13.6px; color:#1d4c4c; }
+.pd span { font-size:13px; color:var(--ink-2); }
+
+/* sandesh */
+.sgrid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+.scard { background:var(--card); border:1px solid var(--line-2); border-radius:13px; padding:19px 21px; }
+.scard h4 { font-size:17.5px; margin-bottom:7px; }
+.scard p { margin:0; font-size:14.6px; color:var(--ink-2); }
+
+/* rev */
+.rev { list-style:none; margin:0; padding:0; display:grid; gap:7px; }
+.rev li { position:relative; padding:9px 14px 9px 34px; background:var(--card);
+  border:1px solid var(--line-2); border-radius:9px; font-size:14.8px; color:var(--ink-2); }
+.rev li::before { content:""; position:absolute; left:15px; top:17px; width:6px; height:6px;
+  border-radius:50%; background:var(--water); }
+
+.foot { margin-top:64px; padding-top:24px; border-top:1px solid var(--line); }
+.foot h4 { font-family:var(--mono); font-size:10.5px; letter-spacing:.16em; text-transform:uppercase;
+  color:var(--ink-3); margin-bottom:8px; }
+.foot p { font-size:13.6px; color:var(--ink-3); max-width:80ch; }
+
+.reveal { opacity:0; transform:translateY(14px);
+  transition:opacity .6s ease var(--d,0ms), transform .6s ease var(--d,0ms); }
+.reveal.in { opacity:1; transform:none; }
+
+@media (max-width:860px) {
+  .map, .duo, .sgrid { grid-template-columns:1fr; }
+  .tarrow { flex:0 0 100%; height:16px; background:none; }
+  .tarrow::after { right:auto; left:50%; top:5px; transform:rotate(135deg); }
+}
+@media (max-width:600px) {
+  .wrap { padding:0 17px 70px; }
+  .hero { padding:48px 0 26px; }
+  .story { padding-left:24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation:none !important; transition:none !important; }
+  .reveal, .scene { opacity:1 !important; transform:none !important; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div class="hero__kicker">Class 11 · Sanskrit · Bhaswati · Chapter 10</div>
+  <h1>Yadbhūtahitaṁ Tat Satyam</h1>
+  <p class="hero__sub">That which benefits all beings — that alone is truth</p>
+  <p class="hero__note">The story turns on one simple question — <b>what is truth?</b> And the answer comes at the end: not what is merely factual, but <b>what is for the good of all</b>.</p>
+  <div class="chips"><span class="chip">Source: story-collection</span><span class="chip">Author: Ācārya Keśavacandra Dāśa</span><span class="chip">Form: prose story</span><span class="chip">Theme: truth &amp; water</span></div>
+  <div class="rule"></div>
+</header>
+
+<section id="story">
+  <div class="sechead"><span class="sechead__num">01</span>
+    <div><h2>The Story</h2><p>From the Padminī pond to the meaning of truth</p></div></div>
+  <div class="storybar">
+    <button class="btn" id="playBtn">Play the story</button>
+    <button class="btn btn--ghost" id="replayBtn">Replay</button>
+    <div class="rail" id="rail"></div>
+  </div>
+  <div class="story">
+<article class="scene" data-scene="0"><div class="scene__no">1</div><div class="scene__body"><h4>A pond called Padminī</h4><p>On the outskirts of a village was a pond named <b>Padminī</b>. There people bathed, washed clothes, drank its water, cooked with it and bathed their cows, sheep and goats in it too. Trees stood all around; on the other side was a hermitage.</p></div></article>
+<article class="scene" data-scene="1"><div class="scene__no">2</div><div class="scene__body"><h4>Dirty water, sick people</h4><p>Gradually the water became <b>polluted</b>. The pond was never desilted, and drinking that dirty water the villagers began to fall <b>ill</b>. The problem was not the water — it was the habit.</p></div></article>
+<article class="scene" data-scene="2"><div class="scene__no">3</div><div class="scene__body"><h4>The sage's worry</h4><p>The <b>sage</b> living in the hermitage advised them again and again — ‘remove the silt, do not foul the water.’ But <b>no one listened</b>. He wondered, ‘How am I to make these people understand?’ Advice reached the ear, not the heart.</p></div></article>
+<article class="scene" data-scene="3"><div class="scene__no">4</div><div class="scene__body"><h4>A boy is being beaten</h4><p>Suddenly there was an uproar. The people were beating a boy named <b>Kṛṣṇa</b> — ‘He is a liar, he always speaks falsely.’ The sage stopped them and asked, ‘Do you not speak the truth?’</p></div></article>
+<article class="scene" data-scene="4"><div class="scene__no">5</div><div class="scene__body"><h4>‘What is truth?’</h4><p>In a trembling voice the boy asks — <b>‘What is truth?’</b> The sage takes his hand, brings him to the hermitage and thinks, ‘This is the right moment; today the villagers must be taught.’</p></div></article>
+<article class="scene" data-scene="5"><div class="scene__no">6</div><div class="scene__body"><h4>The story of the fish</h4><p>The sage says, ‘Look at this pond and say something.’ Kṛṣṇa says — <b>‘There is a huge fish in this water! Come and see how it sports!’</b> The sage smiles — ‘Tomorrow morning say just this to the villagers; make me your witness.’</p></div></article>
+<article class="scene" data-scene="6"><div class="scene__no">7</div><div class="scene__body"><h4>Cleaning and clear water</h4><p>The people come searching, find no fish, grow angry. The sage says calmly, ‘A fish that big is not caught easily; breach the embankment and let the water out.’ For days the trees were cut, the embankment breached, the silt lifted, the pond deepened, the silt spread on the fields. Then it rained — and the pond filled with <b>clear water</b>.</p></div></article>
+<article class="scene" data-scene="7"><div class="scene__no">8</div><div class="scene__body"><h4>The meaning of truth</h4><p>The sage asks, ‘Have you understood truth?’ Kṛṣṇa says, ‘No.’ Then the sage says — ‘Truth is not merely stating facts; a <b>welfare-bringing</b> word is also truth. That which is for the <b>good of all beings</b> — that is truth.’ And Kṛṣṇa understands that even his ‘lie’ was truth, because it made the whole village healthy.</p></div></article>
+  </div>
+</section>
+
+<section id="patra">
+  <div class="sechead"><span class="sechead__num">02</span>
+    <div><h2>The Characters</h2><p>Who is what</p></div></div>
+  <div class="pgrid">
+<article class="pcard reveal" style="--d:0ms"><h4>The Sage</h4><span class="pcard__tag">Devoted to public good · patient · resourceful</span><p>He does not merely preach — he creates an <b>occasion</b>. He saves the beaten boy, uses him, and makes the people do the work themselves.</p></article>
+<article class="pcard reveal" style="--d:70ms"><h4>Kṛṣṇa</h4><span class="pcard__tag">Imaginative · outspoken · enquiring</span><p>He is not a liar but <b>imaginative</b> — ‘there is a huge fish in the water.’ He asks ‘What is truth?’, and at the end humbly admits, ‘I have not understood.’</p></article>
+<article class="pcard reveal" style="--d:140ms"><h4>The Villagers</h4><span class="pcard__tag">Indifferent at first, active later</span><p>At first they do not listen to advice; but once they have <b>experience</b>, they make a rule themselves — ‘whoever pollutes the water shall be punished.’</p></article>
+<article class="pcard reveal" style="--d:210ms"><h4>The Padminī pond</h4><span class="pcard__tag">The centre of the story</span><p>It is not merely a pond — it is both the <b>problem</b> and the <b>solution</b>. The whole story turns on it.</p></article>
+  </div>
+</section>
+
+<section id="map">
+  <div class="sechead"><span class="sechead__num">03</span>
+    <div><h2>Map of the Story</h2><p>Eight stations at a glance</p></div></div>
+  <ul class="map">
+<li class="mstep reveal" style="--d:0ms"><span class="mstep__i">1</span><div><b>The pond</b><span>Padminī — the only water source</span></div></li>
+<li class="mstep reveal" style="--d:70ms"><span class="mstep__i">2</span><div><b>Pollution</b><span>bathing, clothes, cattle, silt</span></div></li>
+<li class="mstep reveal" style="--d:140ms"><span class="mstep__i">3</span><div><b>Disease</b><span>people fall ill from the water</span></div></li>
+<li class="mstep reveal" style="--d:210ms"><span class="mstep__i">4</span><div><b>Advice</b><span>the sage explains — no one listens</span></div></li>
+<li class="mstep reveal" style="--d:280ms"><span class="mstep__i">5</span><div><b>The boy</b><span>Kṛṣṇa is beaten — ‘what is truth?’</span></div></li>
+<li class="mstep reveal" style="--d:350ms"><span class="mstep__i">6</span><div><b>The fish tale</b><span>the sage's creative device</span></div></li>
+<li class="mstep reveal" style="--d:420ms"><span class="mstep__i">7</span><div><b>The cleaning</b><span>embankment, water, silt, depth</span></div></li>
+<li class="mstep reveal" style="--d:490ms"><span class="mstep__i">8</span><div><b>Clear water</b><span>rain, health, a new rule</span></div></li>
+  </ul>
+</section>
+
+<section id="ps">
+  <div class="sechead"><span class="sechead__num">04</span>
+    <div><h2>Problem and Solution</h2><p>The village's trouble, the sage's remedy</p></div></div>
+  <div class="duo">
+    <div class="panel panel--p">
+      <h4>SAMASYĀ</h4>
+      <ul><li>Bathing, washing, drinking water and cattle — all from one pond</li>
+<li>The pond is never desilted</li>
+<li>The water grows more polluted every day</li>
+<li>Drinking it makes people ill</li>
+<li>Even after advice, no one acts</li></ul>
+    </div>
+    <div class="panel panel--s">
+      <h4>SAMĀDHĀNA</h4>
+      <ul><li>‘There is a huge fish in the water’ — curiosity is roused</li>
+<li>Breaching the embankment — the water let out</li>
+<li>Desilting — the pond deepened</li>
+<li>The silt spread on the fields — waste put to use</li>
+<li>‘Whoever pollutes the water shall be punished’ — a lasting rule</li></ul>
+    </div>
+  </div>
+</section>
+
+<section id="tier">
+  <div class="sechead"><span class="sechead__num">05</span>
+    <div><h2>Three Levels of Truth</h2><p>Truth → benefit → universal benefit</p></div></div>
+  <div class="chain">
+<div class="tnode reveal" style="--d:0ms"><span class="tnode__k">स्तर 1</span><b>The truthful word</b><span>merely stating the fact</span><em>śreyaḥ — it is good</em></div><div class="tarrow" aria-hidden="true"></div>
+<div class="tnode reveal" style="--d:90ms"><span class="tnode__k">स्तर 2</span><b>The beneficial word</b><span>better than the bare truth</span><em>satyād api hitam — better still</em></div><div class="tarrow" aria-hidden="true"></div>
+<div class="tnode reveal" style="--d:180ms"><span class="tnode__k">स्तर 3</span><b>The word for all beings</b><span>welfare of every creature</span><em>yadbhūtahitam — this is real truth</em></div>
+  </div>
+</section>
+
+<section id="shlok">
+  <div class="sechead"><span class="sechead__num">06</span>
+    <div><h2>The Key Verse</h2><p>With word-by-word meaning</p></div></div>
+  <article class="verse reveal">
+    <p class="verse__sa">सत्यस्य वचनं श्रेयः सत्यादपि हितं भवेत्।<br/>यद्भूतहितमत्यन्तमेतत् सत्यं मतं मम॥</p>
+    <p class="verse__tr"><span class="verse__lbl">Meaning</span>Speaking the truth is excellent, but a word more beneficial than even the truth is better. That which is supremely beneficial to all beings — that, in my view, is truth.</p>
+  </article>
+  <div class="padas">
+<div class="pd reveal" style="--d:0ms"><b>satyasya vacanam</b><span>speaking the truth</span></div>
+<div class="pd reveal" style="--d:45ms"><b>śreyaḥ</b><span>better, more excellent</span></div>
+<div class="pd reveal" style="--d:90ms"><b>satyāt api</b><span>even more than truth</span></div>
+<div class="pd reveal" style="--d:135ms"><b>hitam</b><span>beneficial</span></div>
+<div class="pd reveal" style="--d:180ms"><b>bhavet</b><span>should be</span></div>
+<div class="pd reveal" style="--d:225ms"><b>yad bhūtahitam</b><span>that which benefits beings</span></div>
+<div class="pd reveal" style="--d:270ms"><b>atyantam</b><span>supremely, completely</span></div>
+<div class="pd reveal" style="--d:315ms"><b>etat satyam</b><span>this alone is truth</span></div>
+<div class="pd reveal" style="--d:360ms"><b>matam mama</b><span>my view</span></div>
+  </div>
+</section>
+
+<section id="sandesh">
+  <div class="sechead"><span class="sechead__num">07</span>
+    <div><h2>Two Messages</h2><p>Truth and the environment</p></div></div>
+  <div class="sgrid">
+<article class="scard reveal" style="--d:0ms"><h4>The aim of truth is public good</h4><p>Truth is not only ‘information’ but ‘responsibility’. If a hard fact would cause harm and a beneficial word brings good, then the beneficial word is truth. But this is an <b>exception</b>, not the rule: never for self-interest, deceit or injustice.</p></article>
+<article class="scard reveal" style="--d:90ms"><h4>Water conservation and cleanliness</h4><p>The lesson's second message — <b>water is life</b>. Keep sources clean, do not pollute, remove silt, harvest rain, and make rules. Today's ‘Swachh Bharat’ and ‘Jal Jeevan Mission’ have their roots here.</p></article>
+  </div>
+</section>
+
+<section id="rev">
+  <div class="sechead"><span class="sechead__num">08</span>
+    <div><h2>For the Examination</h2><p>Everything at a glance</p></div></div>
+  <ul class="rev">
+<li class="reveal" style="--d:0ms">Source — Ācārya Keśavacandra Dāśa's story-collection; form — prose story.</li>
+<li class="reveal" style="--d:45ms">The pond is named Padminī; the setting is the village outskirts, near a hermitage.</li>
+<li class="reveal" style="--d:90ms">Characters — the sage, Kṛṣṇa (a boy), the villagers.</li>
+<li class="reveal" style="--d:135ms">Kṛṣṇa's statement — ‘there is a huge fish in this water.’</li>
+<li class="reveal" style="--d:180ms">Steps of the cleaning — breach, drain, desilt, deepen.</li>
+<li class="reveal" style="--d:225ms">Use of the silt — spread on the fields (organic manure).</li>
+<li class="reveal" style="--d:270ms">The new rule — whoever pollutes the water shall be punished.</li>
+<li class="reveal" style="--d:315ms">The key verse — ‘yadbhūtahitaṁ tat satyam’ — public good is truth.</li>
+  </ul>
+</section>
+
+<footer class="foot">
+  <h4>Note</h4>
+  <p>This page is study material based on the tenth lesson of NCERT ‘Bhāsvatī’ (Class 11), ‘Yadbhūtahitaṁ Tat Satyam’. The lesson is numbered ‘Chapter 9’ in some book lists and ‘Chapter 10’ in others — the content is the same. The rules about water purification and cleanliness are for general awareness; for any illness or water-source problem consult a qualified expert or the local authority.</p>
+</footer>
+
+</div>
+<script>
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var items = document.querySelectorAll('.reveal');
+  if (reduce || !('IntersectionObserver' in window)) {
+    items.forEach(function (el) { el.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    items.forEach(function (el) { io.observe(el); });
+  }
+
+  var scenes = Array.prototype.slice.call(document.querySelectorAll('.scene'));
+  var rail = document.getElementById('rail');
+  var playBtn = document.getElementById('playBtn');
+  var replayBtn = document.getElementById('replayBtn');
+  var idx = 0, timer = null, playing = false;
+
+  scenes.forEach(function () { rail.appendChild(document.createElement('span')); });
+  var dots = Array.prototype.slice.call(rail.children);
+
+  function paint() {
+    scenes.forEach(function (s, i) { s.classList.toggle('is-active', i <= idx); });
+    dots.forEach(function (d, i) { d.classList.toggle('on', i === idx); });
+  }
+  function step() {
+    if (idx < scenes.length - 1) {
+      idx++; paint();
+      var r = scenes[idx].getBoundingClientRect();
+      if (r.bottom > window.innerHeight - 40 || r.top < 60) {
+        scenes[idx].scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+      }
+    } else { stop(); }
+  }
+  function start() {
+    if (playing) return;
+    playing = true; playBtn.textContent = '\u275A\u275A';
+    if (idx >= scenes.length - 1) { idx = 0; paint(); }
+    timer = setInterval(step, 2600);
+  }
+  function stop() {
+    playing = false; clearInterval(timer);
+    playBtn.textContent = playBtn.getAttribute('data-label');
+  }
+  playBtn.setAttribute('data-label', playBtn.textContent);
+  playBtn.addEventListener('click', function () { playing ? stop() : start(); });
+  replayBtn.addEventListener('click', function () {
+    stop(); idx = 0; paint();
+    scenes[0].scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+  });
+
+  paint();
+  if (!reduce && 'IntersectionObserver' in window) {
+    var sio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting && !playing) {
+          var i = scenes.indexOf(e.target);
+          if (i > idx) { idx = i; paint(); }
+        }
+      });
+    }, { threshold: 0.6 });
+    scenes.forEach(function (s) { sio.observe(s); });
+  }
+})();
+</script>
+</body>
+</html>

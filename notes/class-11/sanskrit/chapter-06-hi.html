@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>शुकशावकोदन्तः — एक तोते के बच्चे की कहानी</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:ital,wght@0,400;0,600;1,400&family=Mukta:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper:#f7f2e6; --ink:#2a2118; --ink-2:#4f4232; --ink-3:#867659;
+  --line:rgba(42,33,24,.16); --line-2:rgba(42,33,24,.07);
+  --bark:#4a3728; --bark-dim:#ebe2d4;
+  --leaf:#4a7c59; --leaf-dim:#e2ecdf;
+  --marigold:#b8860b; --marigold-dim:#f7edd3;
+  --card:#fffdf6;
+  --serif:"Tiro Devanagari Hindi", Georgia, serif;
+  --sans:"Mukta", system-ui, sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, monospace;
+}
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:var(--sans); font-size:16.5px; line-height:1.78;
+  -webkit-font-smoothing:antialiased;
+  background-image:
+    radial-gradient(880px 480px at 86% -6%, rgba(74,124,89,.09), transparent 62%),
+    radial-gradient(720px 410px at 4% 5%, rgba(184,134,11,.08), transparent 60%),
+    repeating-linear-gradient(0deg, rgba(42,33,24,.015) 0 1px, transparent 1px 27px);
+}
+.wrap { max-width:1120px; margin:0 auto; padding:0 26px 90px; }
+h1,h2,h3,h4 { font-family:var(--serif); font-weight:600; line-height:1.25; margin:0; }
+p { margin:0 0 .85em; }
+b { font-weight:600; color:var(--ink); }
+
+.hero { padding:72px 0 40px; }
+.hero__kicker { font-family:var(--mono); font-size:11.5px; letter-spacing:.19em; text-transform:uppercase;
+  color:var(--leaf); display:flex; align-items:center; gap:10px; }
+.hero__kicker::before { content:""; width:26px; height:1px; background:var(--leaf); }
+.hero h1 { font-size:clamp(30px,5.2vw,60px); margin:16px 0 6px; letter-spacing:-.015em; }
+.hero__sub { font-family:var(--serif); font-style:italic; font-size:clamp(17px,2.3vw,23px);
+  color:var(--ink-2); margin:0 0 22px; }
+.hero__note { max-width:66ch; font-size:17px; color:var(--ink-2); }
+.chips { display:flex; flex-wrap:wrap; gap:8px; margin:22px 0 0; }
+.chip { font-family:var(--mono); font-size:11px; letter-spacing:.06em; padding:5px 11px;
+  border:1px solid var(--line); border-radius:999px; background:var(--card); color:var(--ink-2); }
+.rule { height:1px; background:var(--line); margin:38px 0 0; }
+
+section { padding:54px 0 8px; scroll-margin-top:20px; }
+.sechead { display:flex; gap:14px; align-items:flex-start; margin-bottom:26px; }
+.sechead__num { font-family:var(--mono); font-size:11px; letter-spacing:.1em; color:var(--leaf);
+  border:1px solid var(--leaf); border-radius:4px; padding:3px 7px; margin-top:7px; flex:0 0 auto; }
+.sechead h2 { font-size:clamp(24px,3.4vw,34px); letter-spacing:-.01em; }
+.sechead p { margin:5px 0 0; color:var(--ink-3); font-size:14.5px; }
+
+/* story */
+.storybar { display:flex; align-items:center; gap:12px; margin-bottom:24px; flex-wrap:wrap; }
+.btn { font-family:var(--mono); font-size:11.5px; letter-spacing:.08em; text-transform:uppercase;
+  padding:9px 16px; border-radius:999px; border:1px solid var(--ink); background:var(--ink);
+  color:var(--paper); cursor:pointer; transition:transform .18s, background .18s; }
+.btn:hover { transform:translateY(-1px); background:var(--leaf); border-color:var(--leaf); }
+.btn--ghost { background:transparent; color:var(--ink); border-color:var(--line); }
+.btn--ghost:hover { background:var(--card); color:var(--ink); border-color:var(--ink); }
+.rail { display:flex; gap:5px; margin-left:auto; }
+.rail span { width:22px; height:3px; border-radius:2px; background:var(--line); transition:background .3s; }
+.rail span.on { background:var(--marigold); }
+.story { position:relative; padding-left:30px; }
+.story::before { content:""; position:absolute; left:9px; top:10px; bottom:10px; width:1px;
+  background:linear-gradient(var(--marigold), var(--leaf)); opacity:.4; }
+.scene { position:relative; margin:0 0 16px; padding:18px 22px; border-radius:14px;
+  background:var(--card); border:1px solid var(--line-2);
+  opacity:.42; transform:translateY(6px);
+  transition:opacity .55s ease, transform .55s ease, border-color .45s, box-shadow .45s; }
+.scene::before { content:""; position:absolute; left:-26px; top:26px; width:11px; height:11px;
+  border-radius:50%; background:var(--paper); border:1.5px solid var(--ink-3); transition:all .4s; }
+.scene.is-active { opacity:1; transform:none; border-color:rgba(74,124,89,.36);
+  box-shadow:0 10px 30px -18px rgba(42,33,24,.5); }
+.scene.is-active::before { background:var(--leaf); border-color:var(--leaf);
+  box-shadow:0 0 0 4px rgba(74,124,89,.13); }
+.scene__no { font-family:var(--mono); font-size:10.5px; letter-spacing:.16em; color:var(--marigold); }
+.scene h4 { font-size:20px; margin:2px 0 6px; }
+.scene p { margin:0; color:var(--ink-2); font-size:15.6px; }
+
+/* characters */
+.pgrid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px; }
+.pcard { background:var(--card); border:1px solid var(--line-2); border-radius:13px; padding:17px 19px;
+  transition:transform .22s, border-color .22s, box-shadow .22s; }
+.pcard:hover { transform:translateY(-3px); border-color:rgba(74,124,89,.35);
+  box-shadow:0 12px 26px -20px rgba(42,33,24,.6); }
+.pcard h4 { font-size:18px; margin-bottom:5px; }
+.pcard__tag { font-family:var(--mono); font-size:10px; letter-spacing:.05em;
+  color:var(--bark); background:var(--bark-dim); padding:3px 9px; border-radius:5px;
+  display:inline-block; margin-bottom:9px; }
+.pcard p { font-size:14.2px; color:var(--ink-2); margin:0; }
+
+/* frame */
+.ladder { list-style:none; margin:0; padding:0; display:grid; gap:10px; }
+.lstep { display:flex; gap:14px; align-items:flex-start; background:var(--card);
+  border:1px solid var(--line-2); border-radius:11px; padding:13px 17px; position:relative; }
+.lstep:not(:last-child)::after { content:""; position:absolute; left:34px; bottom:-10px;
+  width:1px; height:10px; background:var(--line); }
+.lstep__k { font-family:var(--mono); font-size:9.5px; letter-spacing:.1em; text-transform:uppercase;
+  background:var(--leaf-dim); color:var(--leaf); padding:4px 8px; border-radius:5px;
+  flex:0 0 auto; margin-top:3px; }
+.lstep b { display:block; font-size:15.8px; }
+.lstep span { font-size:13.9px; color:var(--ink-2); }
+
+/* maxims */
+.qgrid { display:grid; gap:11px; }
+.qcard { background:var(--card); border:1px solid var(--line-2); border-radius:12px;
+  padding:17px 20px; border-left:2px solid var(--marigold); }
+.qcard__q { font-family:var(--serif); font-size:17.5px; line-height:1.8; margin:0 0 8px; }
+.qcard__a { margin:0 0 8px; font-size:14.6px; color:var(--ink-2); }
+.qcard__w { font-family:var(--mono); font-size:9.5px; letter-spacing:.07em; text-transform:uppercase;
+  color:var(--ink-3); }
+
+/* messages */
+.mgrid { display:grid; grid-template-columns:repeat(auto-fit,minmax(258px,1fr)); gap:12px; }
+.mcard { background:var(--card); border:1px solid var(--line-2); border-radius:12px; padding:17px 19px; }
+.mcard__n { font-family:var(--mono); font-size:9.5px; letter-spacing:.12em; color:var(--leaf); }
+.mcard h4 { font-size:16.5px; margin:3px 0 6px; }
+.mcard p { margin:0; font-size:14.2px; color:var(--ink-2); }
+
+/* rev */
+.rev { list-style:none; margin:0; padding:0; display:grid; gap:7px; }
+.rev li { position:relative; padding:9px 14px 9px 34px; background:var(--card);
+  border:1px solid var(--line-2); border-radius:9px; font-size:14.8px; color:var(--ink-2); }
+.rev li::before { content:""; position:absolute; left:15px; top:17px; width:6px; height:6px;
+  border-radius:50%; background:var(--leaf); }
+
+.foot { margin-top:64px; padding-top:24px; border-top:1px solid var(--line); }
+.foot h4 { font-family:var(--mono); font-size:10.5px; letter-spacing:.16em; text-transform:uppercase;
+  color:var(--ink-3); margin-bottom:8px; }
+.foot p { font-size:13.6px; color:var(--ink-3); max-width:80ch; }
+
+.reveal { opacity:0; transform:translateY(14px);
+  transition:opacity .6s ease var(--d,0ms), transform .6s ease var(--d,0ms); }
+.reveal.in { opacity:1; transform:none; }
+
+@media (max-width:600px) {
+  .wrap { padding:0 17px 70px; }
+  .hero { padding:48px 0 26px; }
+  .story { padding-left:24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation:none !important; transition:none !important; }
+  .reveal, .scene { opacity:1 !important; transform:none !important; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div class="hero__kicker">कक्षा 11 · संस्कृत · भास्वती · पाठ 6</div>
+  <h1>शुकशावकोदन्तः</h1>
+  <p class="hero__sub">एक तोते के बच्चे की कहानी</p>
+  <p class="hero__note">यह पाठ एक तोते की आत्मकथा है — पर उसमें <b>पिता का त्याग, निर्दयता की सीमा, और सज्जनों की बिना कारण करुणा</b> — तीनों मिल जाते हैं।</p>
+  <div class="chips"><span class="chip">स्रोत: कादम्बरी, कथामुख</span><span class="chip">रचयिता: महाकवि बाणभट्ट</span><span class="chip">विधा: गद्यकाव्य</span><span class="chip">पात्र: शुकशावक</span></div>
+  <div class="rule"></div>
+</header>
+
+<section id="story">
+  <div class="sechead"><span class="sechead__num">01</span>
+    <div><h2>कथा</h2><p>विन्ध्याटवी से राजा शूद्रक के दरबार तक</p></div></div>
+  <div class="storybar">
+    <button class="btn" id="playBtn">कथा चलाइए</button>
+    <button class="btn btn--ghost" id="replayBtn">फिर से</button>
+    <div class="rail" id="rail"></div>
+  </div>
+  <div class="story">
+<article class="scene" data-scene="0"><div class="scene__no">1</div><div class="scene__body"><h4>राजा शूद्रक का दरबार</h4><p>राजा <b>शूद्रक</b> के दरबार में एक <b>चाण्डाल कन्या</b> सोने के पिंजरे में एक तोता लेकर आती है। सब देखते हैं — यह साधारण पक्षी नहीं, यह <b>मनुष्य की भाषा</b> बोलता है। राजा पूछते हैं — ‘तुम कौन हो?’ और तोता अपनी कहानी सुनाने लगता है।</p></div></article>
+<article class="scene" data-scene="1"><div class="scene__no">2</div><div class="scene__body"><h4>विन्ध्याटवी और पम्पा सरोवर</h4><p>तोता कहता है — ‘मेरा जन्म <b>विन्ध्याटवी</b> में, <b>पम्पा</b> नाम के पद्म-सरोवर के किनारे, एक विशाल <b>शाल्मली वृक्ष</b> की कोटर में हुआ। मेरे पिता वहीं रहते थे — बड़े, बूढ़े, पर मुझ पर जान छिड़कते थे।’</p></div></article>
+<article class="scene" data-scene="2"><div class="scene__no">3</div><div class="scene__body"><h4>जन्म और माँ की मृत्यु</h4><p>‘जिस क्षण मैंने जन्म लिया, उसी क्षण <b>प्रसव-वेदना</b> से मेरी माँ की मृत्यु हो गई। मैंने माँ को कभी देखा नहीं — केवल सुना कि वह मुझे देने के बाद चली गई।’ यह पहला घाव है जो तोता अपने साथ लेकर चलता है।</p></div></article>
+<article class="scene" data-scene="3"><div class="scene__no">4</div><div class="scene__body"><h4>पिता का प्यार</h4><p>‘मेरे पिता मेरे लिए <b>अन्न के दाने</b> और <b>फलों के टुकड़े</b> लाते थे। जो बच जाता, वे स्वयं खाते — यानी पहले मुझे, फिर खुद।’ तोता कहता है — ‘मैं उनके उपकारों को इतनी जल्दी कैसे भूल सकता हूँ?’</p></div></article>
+<article class="scene" data-scene="4"><div class="scene__no">5</div><div class="scene__body"><h4>शबरों का आगमन</h4><p>फिर एक दिन <b>मृगया का कोलाहल</b> सुनाई दिया। <b>शबर</b> (शिकारी) जाल लेकर आए। उनका <b>प्रथम वयस्क सेनापति</b> बड़ा निर्दयी था — उसने देखते ही बूढ़े पिता पर वार किया।</p></div></article>
+<article class="scene" data-scene="5"><div class="scene__no">6</div><div class="scene__body"><h4>पिता की मृत्यु</h4><p>पिता वहीं गिर पड़े। तोता कहता है — ‘मैं सूखे पत्तों पर गिरा, बच गया। फिर <b>तमाल वृक्ष की जड़</b> के पास छिप गया — डरा हुआ, प्यासा, भूखा।’ यहाँ वह सोचता है — <b>‘क्या मैं अपने पिता के उपकार भूल सकता हूँ?’</b></p></div></article>
+<article class="scene" data-scene="6"><div class="scene__no">7</div><div class="scene__body"><h4>हारीत का आगमन</h4><p>तभी <b>जाबालि मुनि के पुत्र हारीत</b> अपने साथी मुनिकुमारों के साथ वहाँ आए। उन्होंने प्यासे तोते को <b>जल</b> दिया, उसे उठाया और अपने <b>तपोवन</b> ले गए। तोता कहता है — ‘मैंने उनका कुछ नहीं किया था, फिर भी उन्होंने सहायता की।’</p></div></article>
+<article class="scene" data-scene="7"><div class="scene__no">8</div><div class="scene__body"><h4>तीन सीखें</h4><p>इसी अनुभव से तोता तीन बातें कहता है — <b>‘किमिव हि दुष्करमकरुणानाम्’</b> (निर्दयी के लिए कुछ भी कठिन नहीं), <b>‘नास्ति जीवितादन्यदभिमततरम्’</b> (जीवन से बढ़कर प्रिय कुछ नहीं), और <b>‘सर्वथा न कञ्चिन्न खलीकरोति जीवनाशा’</b> (जीवन की आशा किसी को निर्बल नहीं करती)।</p></div></article>
+  </div>
+</section>
+
+<section id="patra">
+  <div class="sechead"><span class="sechead__num">02</span>
+    <div><h2>पात्र-परिचय</h2><p>पाँच पात्र, पाँच भूमिकाएँ</p></div></div>
+  <div class="pgrid">
+<article class="pcard reveal" style="--d:0ms"><h4>शुकशावकः</h4><span class="pcard__tag">कथावाचक · नायक</span><p>वह केवल पीड़ित नहीं — <b>द्रष्टा</b> भी है। अपनी कथा स्वयं कहता है, और हर घटना से एक सीख निकालता है। उसका स्वर शिकायत का नहीं, <b>कृतज्ञता</b> का है।</p></article>
+<article class="pcard reveal" style="--d:65ms"><h4>पिता (शुकः)</h4><span class="pcard__tag">त्याग का प्रतीक</span><p>बूढ़ा, पर पुत्र पर जान छिड़कने वाला। दाने एवं फल के टुकड़े लाता है, पहले पुत्र को खिलाता है। शिकारी के वार से मर जाता है — <b>अंत तक रक्षक</b>।</p></article>
+<article class="pcard reveal" style="--d:130ms"><h4>शबरसेनापतिः</h4><span class="pcard__tag">निर्दयता का प्रतीक</span><p>‘प्रथमे वयसि’ — कम उम्र में ही सेनापति। बिना सोचे वार करता है। तोते की सूक्ति ‘किमिव हि दुष्करमकरुणानाम्’ उसी के लिए है।</p></article>
+<article class="pcard reveal" style="--d:195ms"><h4>हारीत</h4><span class="pcard__tag">करुणा का प्रतीक</span><p>जाबालि मुनि का पुत्र। बिना किसी कारण, बिना किसी स्वार्थ, प्यासे पक्षी को जल देता है और तपोवन ले जाता है — <b>‘अकारण मित्र’</b>।</p></article>
+<article class="pcard reveal" style="--d:260ms"><h4>चाण्डालकन्या</h4><span class="pcard__tag">कथा का द्वार</span><p>वह तोते को सोने के पिंजरे में राजदरबार तक लाती है — इसी कारण तोते की कथा सुनी जा सकती है।</p></article>
+  </div>
+</section>
+
+<section id="dhancha">
+  <div class="sechead"><span class="sechead__num">03</span>
+    <div><h2>कथा का ढाँचा</h2><p>कहानी के अंदर कहानी</p></div></div>
+  <ol class="ladder">
+<li class="lstep reveal" style="--d:0ms"><span class="lstep__k">स्तर 1</span><div><b>राजा शूद्रक का दरबार</b><span>चाण्डाल कन्या तोता लाती है; राजा प्रश्न पूछते हैं</span></div></li>
+<li class="lstep reveal" style="--d:75ms"><span class="lstep__k">स्तर 2</span><div><b>तोते की आत्मकथा</b><span>विन्ध्याटवी, पम्पा सरोवर, शाल्मली वृक्ष — जन्म से शिकार तक</span></div></li>
+<li class="lstep reveal" style="--d:150ms"><span class="lstep__k">स्तर 3</span><div><b>पिता की मृत्यु</b><span>शबरों का आगमन — कथा का सबसे करुण क्षण</span></div></li>
+<li class="lstep reveal" style="--d:225ms"><span class="lstep__k">स्तर 4</span><div><b>हारीत की करुणा</b><span>अकारण सहायता — कथा का मोड़</span></div></li>
+<li class="lstep reveal" style="--d:300ms"><span class="lstep__k">स्तर 5</span><div><b>तीन सूक्तियाँ</b><span>अनुभव से निकली सीख — कथा का सार</span></div></li>
+  </ol>
+</section>
+
+<section id="sukti">
+  <div class="sechead"><span class="sechead__num">04</span>
+    <div><h2>चार अमर सूक्तियाँ</h2><p>जो वाक्य पाठ को यादगार बनाते हैं</p></div></div>
+  <div class="qgrid">
+<article class="qcard reveal" style="--d:0ms"><p class="qcard__q">‘किमिव हि दुष्करमकरुणानाम्’</p><p class="qcard__a">निर्दयी लोगों के लिए कौन-सा कार्य कठिन है? अर्थात् <b>कुछ भी नहीं</b>। जिसके मन में करुणा नहीं, वह किसी भी हद तक जा सकता है।</p><span class="qcard__w">शबर-सेनापति के लिए</span></article>
+<article class="qcard reveal" style="--d:80ms"><p class="qcard__q">‘नास्ति जीवितादन्यदभिमततरमिह जगति सर्वजन्तूनाम्’</p><p class="qcard__a">इस संसार में सभी प्राणियों के लिए <b>जीवन से बढ़कर प्रिय कुछ नहीं</b>। इसीलिए किसी का जीवन लेना सबसे बड़ा अपराध है।</p><span class="qcard__w">तोते के अनुभव से</span></article>
+<article class="qcard reveal" style="--d:160ms"><p class="qcard__q">‘सर्वथा न कञ्चिन्न खलीकरोति जीवनाशा’</p><p class="qcard__a"><b>जीवन की आशा</b> किसी को भी पूर्णतः निर्बल नहीं बनाती — थोड़ी-सी आशा बची हो तो प्राणी फिर खड़ा हो जाता है।</p><span class="qcard__w">भूखे-प्यासे तोते के लिए</span></article>
+<article class="qcard reveal" style="--d:240ms"><p class="qcard__q">‘प्रायेणाकारणमित्राण्यतिकरुणार्द्राणि च भवन्ति सतां चेतांसि’</p><p class="qcard__a">सज्जनों का चित्त प्रायः <b>बिना कारण ही मैत्री</b> एवं <b>अत्यन्त करुणा</b> से आर्द्र होता है — वे बिना स्वार्थ सहायता करते हैं।</p><span class="qcard__w">हारीत के लिए</span></article>
+  </div>
+</section>
+
+<section id="sandesh">
+  <div class="sechead"><span class="sechead__num">05</span>
+    <div><h2>पाठ के तीन सन्देश</h2><p>त्याग, करुणा और आशा</p></div></div>
+  <div class="mgrid">
+<article class="mcard reveal" style="--d:0ms"><span class="mcard__n">01</span><h4>त्याग एवं कृतज्ञता</h4><p>पिता पहले पुत्र को खिलाता है, फिर स्वयं — यह <b>त्याग</b> है। और तोता उन उपकारों को नहीं भूलता — यह <b>कृतज्ञता</b> है। दोनों एक-दूसरे के पूरक हैं।</p></article>
+<article class="mcard reveal" style="--d:80ms"><span class="mcard__n">02</span><h4>करुणा बिना कारण होती है</h4><p>हारीत ने तोते का कुछ लिया नहीं, केवल दिया। <b>सज्जनता का कोई मूल्य नहीं होता</b> — वह स्वयं मूल्य होती है।</p></article>
+<article class="mcard reveal" style="--d:160ms"><span class="mcard__n">03</span><h4>जीवन की आशा सबसे बड़ी शक्ति</h4><p>भूखा, प्यासा, डरा हुआ तोता भी नहीं मरा — क्योंकि <b>जीवन की आशा</b> उसे खड़ा रखती है। यह पाठ हार मानने वालों के लिए सबसे बड़ी प्रेरणा है।</p></article>
+  </div>
+</section>
+
+<section id="rev">
+  <div class="sechead"><span class="sechead__num">06</span>
+    <div><h2>परीक्षा की दृष्टि से</h2><p>एक नज़र में सब कुछ</p></div></div>
+  <ul class="rev">
+<li class="reveal" style="--d:0ms">स्रोत — कादम्बरी (कथामुख); रचयिता — महाकवि बाणभट्ट।</li>
+<li class="reveal" style="--d:45ms">विधा — गद्यकाव्य (संस्कृत गद्य); कथावाचक — शुकशावक स्वयं।</li>
+<li class="reveal" style="--d:90ms">स्थल — विन्ध्याटवी, पम्पा सरोवर, शाल्मली वृक्ष की कोटर, तमाल वृक्ष।</li>
+<li class="reveal" style="--d:135ms">दरबार — राजा शूद्रक; तोता लाने वाली — चाण्डालकन्या।</li>
+<li class="reveal" style="--d:180ms">माँ की मृत्यु — प्रसव-वेदना से, जन्म के समय।</li>
+<li class="reveal" style="--d:225ms">पिता की मृत्यु — शबर-सेनापति के वार से (मृगया के समय)।</li>
+<li class="reveal" style="--d:270ms">सहायक — हारीत, जाबालि मुनि का पुत्र (तपोवन ले गया)।</li>
+<li class="reveal" style="--d:315ms">मुख्य सूक्तियाँ — ‘किमिव हि दुष्करमकरुणानाम्’, ‘नास्ति जीवितादभिमततरम्’, ‘जीवनाशा’, ‘अकारणमित्राणि’।</li>
+  </ul>
+</section>
+
+<footer class="foot">
+  <h4>टिप्पणी</h4>
+  <p>यह पृष्ठ NCERT ‘भास्वती’ (कक्षा 11) के छठे पाठ ‘शुकशावकोदन्तः’ पर आधारित अध्ययन-सामग्री है, जो महाकवि बाणभट्ट कृत ‘कादम्बरी’ के कथामुख से संकलित है। यह पाठ कुछ पुस्तक-सूचियों में ‘पाठ 5’ तथा कुछ में ‘पाठ 6’ कहा जाता है — विषय एक ही है।</p>
+</footer>
+
+</div>
+<script>
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var items = document.querySelectorAll('.reveal');
+  if (reduce || !('IntersectionObserver' in window)) {
+    items.forEach(function (el) { el.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    items.forEach(function (el) { io.observe(el); });
+  }
+
+  var scenes = Array.prototype.slice.call(document.querySelectorAll('.scene'));
+  var rail = document.getElementById('rail');
+  var playBtn = document.getElementById('playBtn');
+  var replayBtn = document.getElementById('replayBtn');
+  var idx = 0, timer = null, playing = false;
+
+  scenes.forEach(function () { rail.appendChild(document.createElement('span')); });
+  var dots = Array.prototype.slice.call(rail.children);
+
+  function paint() {
+    scenes.forEach(function (s, i) { s.classList.toggle('is-active', i <= idx); });
+    dots.forEach(function (d, i) { d.classList.toggle('on', i === idx); });
+  }
+  function step() {
+    if (idx < scenes.length - 1) {
+      idx++; paint();
+      var r = scenes[idx].getBoundingClientRect();
+      if (r.bottom > window.innerHeight - 40 || r.top < 60) {
+        scenes[idx].scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+      }
+    } else { stop(); }
+  }
+  function start() {
+    if (playing) return;
+    playing = true; playBtn.textContent = '\u275A\u275A';
+    if (idx >= scenes.length - 1) { idx = 0; paint(); }
+    timer = setInterval(step, 2600);
+  }
+  function stop() {
+    playing = false; clearInterval(timer);
+    playBtn.textContent = playBtn.getAttribute('data-label');
+  }
+  playBtn.setAttribute('data-label', playBtn.textContent);
+  playBtn.addEventListener('click', function () { playing ? stop() : start(); });
+  replayBtn.addEventListener('click', function () {
+    stop(); idx = 0; paint();
+    scenes[0].scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+  });
+
+  paint();
+  if (!reduce && 'IntersectionObserver' in window) {
+    var sio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting && !playing) {
+          var i = scenes.indexOf(e.target);
+          if (i > idx) { idx = i; paint(); }
+        }
+      });
+    }, { threshold: 0.6 });
+    scenes.forEach(function (s) { sio.observe(s); });
+  }
+})();
+</script>
+</body>
+</html>

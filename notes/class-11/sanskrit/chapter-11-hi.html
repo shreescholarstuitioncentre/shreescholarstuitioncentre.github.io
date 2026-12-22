@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>स मे प्रियः — श्रीमद्भगवद्गीता · द्वादशोऽध्यायः · भक्तियोग</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:ital,wght@0,400;0,600;1,400&family=Mukta:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper:#f8f4ec; --ink:#1e1a13; --ink-2:#4b4133; --ink-3:#7e7364;
+  --line:rgba(30,26,19,.15); --line-2:rgba(30,26,19,.07);
+  --saffron:#b0511c; --saffron-dim:#f4e4d6;
+  --indigo:#2c4a63; --indigo-dim:#dfe8ee;
+  --gold:#a3781c; --gold-dim:#f7eed6;
+  --card:#fffdf7;
+  --serif:"Tiro Devanagari Hindi", Georgia, serif;
+  --sans:"Mukta", system-ui, sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, monospace;
+}
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:var(--sans); font-size:16.5px; line-height:1.78;
+  -webkit-font-smoothing:antialiased;
+  background-image:
+    radial-gradient(920px 500px at 88% -6%, rgba(176,81,28,.08), transparent 62%),
+    radial-gradient(780px 430px at 4% 6%, rgba(44,74,99,.07), transparent 60%),
+    repeating-linear-gradient(0deg, rgba(30,26,19,.015) 0 1px, transparent 1px 27px);
+}
+.wrap { max-width:1120px; margin:0 auto; padding:0 26px 90px; }
+h1,h2,h3,h4 { font-family:var(--serif); font-weight:600; line-height:1.25; margin:0; }
+p { margin:0 0 .85em; }
+b { font-weight:600; color:var(--ink); }
+
+.hero { padding:72px 0 40px; }
+.hero__kicker { font-family:var(--mono); font-size:11.5px; letter-spacing:.19em; text-transform:uppercase;
+  color:var(--saffron); display:flex; align-items:center; gap:10px; }
+.hero__kicker::before { content:""; width:26px; height:1px; background:var(--saffron); }
+.hero h1 { font-size:clamp(40px,6.8vw,80px); margin:16px 0 6px; letter-spacing:-.015em; }
+.hero__sub { font-family:var(--serif); font-style:italic; font-size:clamp(17px,2.3vw,23px);
+  color:var(--ink-2); margin:0 0 22px; }
+.hero__note { max-width:66ch; font-size:17px; color:var(--ink-2); }
+.chips { display:flex; flex-wrap:wrap; gap:8px; margin:22px 0 0; }
+.chip { font-family:var(--mono); font-size:11px; letter-spacing:.06em; padding:5px 11px;
+  border:1px solid var(--line); border-radius:999px; background:var(--card); color:var(--ink-2); }
+.rule { height:1px; background:var(--line); margin:38px 0 0; }
+
+section { padding:54px 0 8px; scroll-margin-top:20px; }
+.sechead { display:flex; gap:14px; align-items:flex-start; margin-bottom:26px; }
+.sechead__num { font-family:var(--mono); font-size:11px; letter-spacing:.1em; color:var(--saffron);
+  border:1px solid var(--saffron); border-radius:4px; padding:3px 7px; margin-top:7px; flex:0 0 auto; }
+.sechead h2 { font-size:clamp(25px,3.6vw,36px); letter-spacing:-.01em; }
+.sechead p { margin:5px 0 0; color:var(--ink-3); font-size:14.5px; }
+
+/* story */
+.storybar { display:flex; align-items:center; gap:12px; margin-bottom:24px; flex-wrap:wrap; }
+.btn { font-family:var(--mono); font-size:11.5px; letter-spacing:.08em; text-transform:uppercase;
+  padding:9px 16px; border-radius:999px; border:1px solid var(--ink); background:var(--ink);
+  color:var(--paper); cursor:pointer; transition:transform .18s, background .18s; }
+.btn:hover { transform:translateY(-1px); background:var(--saffron); border-color:var(--saffron); }
+.btn--ghost { background:transparent; color:var(--ink); border-color:var(--line); }
+.btn--ghost:hover { background:var(--card); color:var(--ink); border-color:var(--ink); }
+.rail { display:flex; gap:5px; margin-left:auto; }
+.rail span { width:22px; height:3px; border-radius:2px; background:var(--line); transition:background .3s; }
+.rail span.on { background:var(--saffron); }
+.story { position:relative; padding-left:30px; }
+.story::before { content:""; position:absolute; left:9px; top:10px; bottom:10px; width:1px;
+  background:linear-gradient(var(--saffron), var(--indigo)); opacity:.35; }
+.scene { position:relative; margin:0 0 16px; padding:18px 22px; border-radius:14px;
+  background:var(--card); border:1px solid var(--line-2);
+  opacity:.42; transform:translateY(6px);
+  transition:opacity .55s ease, transform .55s ease, border-color .45s, box-shadow .45s; }
+.scene::before { content:""; position:absolute; left:-26px; top:26px; width:11px; height:11px;
+  border-radius:50%; background:var(--paper); border:1.5px solid var(--ink-3); transition:all .4s; }
+.scene.is-active { opacity:1; transform:none; border-color:rgba(176,81,28,.34);
+  box-shadow:0 10px 30px -18px rgba(30,26,19,.5); }
+.scene.is-active::before { background:var(--saffron); border-color:var(--saffron);
+  box-shadow:0 0 0 4px rgba(176,81,28,.13); }
+.scene__no { font-family:var(--mono); font-size:10.5px; letter-spacing:.16em; color:var(--saffron); }
+.scene h4 { font-size:20px; margin:2px 0 6px; }
+.scene p { margin:0; color:var(--ink-2); font-size:15.6px; }
+
+/* ladder */
+.ladder { list-style:none; margin:0; padding:0; display:grid; gap:11px; }
+.lstep { display:flex; gap:15px; background:var(--card); border:1px solid var(--line-2);
+  border-radius:13px; padding:16px 19px; position:relative;
+  transition:border-color .25s, transform .25s, box-shadow .25s; }
+.lstep:hover { border-color:rgba(44,74,99,.36); transform:translateX(3px);
+  box-shadow:0 12px 26px -22px rgba(30,26,19,.7); }
+.lstep:not(:last-child)::after { content:""; position:absolute; left:33px; bottom:-11px;
+  width:1px; height:11px; background:var(--line); }
+.lstep__n { font-family:var(--mono); font-size:11px; width:28px; height:28px; flex:0 0 28px;
+  display:grid; place-items:center; border-radius:50%; background:var(--saffron-dim);
+  color:var(--saffron); margin-top:3px; }
+.lstep__top { display:flex; gap:10px; align-items:baseline; flex-wrap:wrap; }
+.lstep__top b { font-size:17px; }
+.lstep__tag { font-family:var(--mono); font-size:9.5px; letter-spacing:.09em; text-transform:uppercase;
+  padding:3px 8px; border-radius:4px; background:var(--indigo-dim); color:var(--indigo); }
+.lstep p { margin:4px 0 0; font-size:14.6px; color:var(--ink-2); }
+
+/* kram chain */
+.chain { display:flex; align-items:stretch; gap:0; flex-wrap:wrap; }
+.knode { flex:1 1 150px; background:var(--card); border:1px solid var(--line-2);
+  border-radius:11px; padding:14px 15px; text-align:center; }
+.knode b { display:block; font-family:var(--serif); font-size:17px; }
+.knode span { font-size:12.5px; color:var(--ink-3); }
+.knode:last-child { background:var(--gold-dim); border-color:rgba(163,120,28,.3); }
+.knode:last-child b { color:var(--gold); }
+.karrow { flex:0 0 22px; align-self:center; height:1px; background:var(--line); position:relative; }
+.karrow::after { content:""; position:absolute; right:0; top:-3px; width:6px; height:6px;
+  border-top:1px solid var(--ink-3); border-right:1px solid var(--ink-3); transform:rotate(45deg); }
+
+/* dvandva */
+.duo { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+.panel { border-radius:13px; padding:20px 22px; border:1px solid var(--line-2); background:var(--card); }
+.panel--a { border-left:3px solid var(--saffron); }
+.panel--b { border-left:3px solid var(--indigo); }
+.panel h4 { font-size:17.5px; margin-bottom:10px; }
+.panel ul { margin:0; padding-left:18px; }
+.panel li { font-size:14.6px; color:var(--ink-2); margin-bottom:6px; }
+.panel--a li::marker { color:var(--saffron); }
+.panel--b li::marker { color:var(--indigo); }
+.panel__tag { font-family:var(--mono); font-size:9.5px; letter-spacing:.12em; text-transform:uppercase;
+  color:var(--ink-3); display:block; margin-bottom:4px; }
+
+/* gun */
+.bignum { display:flex; align-items:baseline; gap:14px; margin:0 0 20px; flex-wrap:wrap; }
+.bignum b { font-family:var(--serif); font-size:clamp(44px,7vw,64px); line-height:1; color:var(--saffron); }
+.bignum span { font-size:14.5px; color:var(--ink-3); max-width:44ch; }
+.gcats { display:grid; gap:12px; }
+.gcat { background:var(--card); border:1px solid var(--line-2); border-radius:13px; padding:16px 19px;
+  transition:border-color .25s, box-shadow .25s; }
+.gcat:hover { border-color:rgba(176,81,28,.32); box-shadow:0 12px 28px -24px rgba(30,26,19,.7); }
+.gcat__head { display:flex; gap:10px; align-items:baseline; flex-wrap:wrap; margin-bottom:9px; }
+.gcat__head h4 { font-size:17.5px; }
+.gcat__head span { font-size:12.8px; color:var(--ink-3); }
+.chips2 { list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:7px; }
+.chips2 li { font-size:13.4px; padding:5px 11px; border-radius:999px;
+  background:var(--saffron-dim); color:#7a3813; border:1px solid rgba(176,81,28,.16); }
+
+/* priya */
+.plist2 { list-style:none; margin:0; padding:0; display:grid; gap:9px; }
+.plist2 li { background:var(--card); border:1px solid var(--line-2); border-radius:10px;
+  padding:13px 17px; font-size:14.8px; color:var(--ink-2); }
+
+/* verses */
+.verses { display:grid; gap:11px; }
+.verse { background:var(--card); border:1px solid var(--line-2); border-radius:11px; padding:15px 19px; }
+.verse__head { margin-bottom:6px; }
+.verse__n { font-family:var(--mono); font-size:10px; letter-spacing:.14em; text-transform:uppercase;
+  color:var(--saffron); }
+.verse__sa { font-family:var(--serif); font-size:17px; line-height:1.95; margin:0 0 8px; }
+.verse__tr { margin:0; font-size:14.6px; color:var(--ink-2); }
+.verse__lbl { font-family:var(--mono); font-size:9.5px; letter-spacing:.12em; text-transform:uppercase;
+  color:var(--ink-3); margin-right:8px; }
+
+/* rev */
+.rev { list-style:none; margin:0; padding:0; display:grid; gap:7px; }
+.rev li { position:relative; padding:9px 14px 9px 34px; background:var(--card);
+  border:1px solid var(--line-2); border-radius:9px; font-size:14.8px; color:var(--ink-2); }
+.rev li::before { content:""; position:absolute; left:15px; top:17px; width:6px; height:6px;
+  border-radius:50%; background:var(--saffron); }
+
+.foot { margin-top:64px; padding-top:24px; border-top:1px solid var(--line); }
+.foot h4 { font-family:var(--mono); font-size:10.5px; letter-spacing:.16em; text-transform:uppercase;
+  color:var(--ink-3); margin-bottom:8px; }
+.foot p { font-size:13.6px; color:var(--ink-3); max-width:80ch; }
+
+.reveal { opacity:0; transform:translateY(14px);
+  transition:opacity .6s ease var(--d,0ms), transform .6s ease var(--d,0ms); }
+.reveal.in { opacity:1; transform:none; }
+
+@media (max-width:860px) {
+  .duo { grid-template-columns:1fr; }
+  .karrow { flex:0 0 100%; height:16px; background:none; }
+  .karrow::after { right:auto; left:50%; top:5px; transform:rotate(135deg); }
+}
+@media (max-width:600px) {
+  .wrap { padding:0 17px 70px; }
+  .hero { padding:48px 0 26px; }
+  .story { padding-left:24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation:none !important; transition:none !important; }
+  .reveal, .scene { opacity:1 !important; transform:none !important; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div class="hero__kicker">कक्षा 11 · संस्कृत · भास्वती · पाठ 11</div>
+  <h1>स मे प्रियः</h1>
+  <p class="hero__sub">श्रीमद्भगवद्गीता · द्वादशोऽध्यायः · भक्तियोग</p>
+  <p class="hero__note">यह पाठ बताता है कि <b>भक्ति का अर्थ केवल पूजा नहीं, चरित्र है</b> — और भगवान बार-बार कहते हैं, ‘जो ऐसा है, वह मुझे प्रिय है।’</p>
+  <div class="chips"><span class="chip">स्रोत: श्रीमद्भगवद्गीता 12</span><span class="chip">रचयिता: महर्षि वेदव्यास</span><span class="chip">20 श्लोक</span><span class="chip">विषय: भक्तियोग</span></div>
+  <div class="rule"></div>
+</header>
+
+<section id="story">
+  <div class="sechead"><span class="sechead__num">01</span>
+    <div><h2>कथा</h2><p>अर्जुन के प्रश्न से शुरू होती कहानी</p></div></div>
+  <div class="storybar">
+    <button class="btn" id="playBtn">कथा चलाइए</button>
+    <button class="btn btn--ghost" id="replayBtn">फिर से</button>
+    <div class="rail" id="rail"></div>
+  </div>
+  <div class="story">
+<article class="scene" data-scene="0"><div class="scene__no">1</div><div class="scene__body"><h4>कुरुक्षेत्र का प्रश्न</h4><p>अर्जुन पूछते हैं — ‘हे भगवन्! जो भक्त सदा युक्त होकर आपकी <b>साकार</b> उपासना करते हैं, और जो <b>अक्षर-अव्यक्त</b> की उपासना करते हैं — इन दोनों में श्रेष्ठ योगवित् कौन है?’ यही प्रश्न पूरे अध्याय का बीज है।</p></div></article>
+<article class="scene" data-scene="1"><div class="scene__no">2</div><div class="scene__body"><h4>भगवान का उत्तर</h4><p>श्रीकृष्ण कहते हैं — जो <b>मन को मुझमें लगाकर</b>, नित्य युक्त होकर, <b>परम श्रद्धा</b> से मेरी उपासना करते हैं — वे मेरे मत में <b>श्रेष्ठतम</b> हैं। उत्तर सरल है: जहाँ मन टिके, वहीं भक्ति है।</p></div></article>
+<article class="scene" data-scene="2"><div class="scene__no">3</div><div class="scene__body"><h4>निराकार का मार्ग</h4><p>‘पर जो अक्षर, अनिर्देश्य, अव्यक्त, सर्वव्यापी, अचिन्त्य की उपासना करते हैं — वे भी मुझे ही प्राप्त होते हैं।’ फिर भगवान सच कहते हैं — <b>देहधारी के लिए यह मार्ग दुःखपूर्वक</b> प्राप्त होता है।</p></div></article>
+<article class="scene" data-scene="3"><div class="scene__no">4</div><div class="scene__body"><h4>भक्ति की सीढ़ी</h4><p>अब भगवान चार सोपान बताते हैं — पहले <b>मन-बुद्धि स्थिर करो</b>; न हो सके तो <b>अभ्यास</b>; न हो सके तो <b>मेरे लिए कर्म</b>; न हो सके तो <b>कर्मफल का त्याग</b>। कोई भी पीछे नहीं छूटता।</p></div></article>
+<article class="scene" data-scene="4"><div class="scene__no">5</div><div class="scene__body"><h4>कौन श्रेष्ठ?</h4><p>भगवान क्रम बताते हैं — अभ्यास से <b>ज्ञान</b> श्रेष्ठ, ज्ञान से <b>ध्यान</b>, ध्यान से <b>कर्मफलत्याग</b>; और त्याग से <b>तत्काल शान्ति</b>। यानी सबसे ऊँची सीढ़ी है — ‘जो करना है, करो; फल छोड़ दो।’</p></div></article>
+<article class="scene" data-scene="5"><div class="scene__no">6</div><div class="scene__body"><h4>प्रिय भक्त कैसा हो?</h4><p>फिर भगवान गुण गिनाते हैं — जो किसी से <b>द्वेष</b> नहीं करता, <b>मैत्री</b> एवं <b>करुणा</b> रखता है, <b>ममता-अहंकार</b> से मुक्त है, सुख-दुःख में <b>समान</b>, <b>क्षमाशील</b>, सन्तुष्ट, संयमी, दृढ़निश्चयी।</p></div></article>
+<article class="scene" data-scene="6"><div class="scene__no">7</div><div class="scene__body"><h4>हर गुण के बाद एक वाक्य</h4><p>हर गुण के अन्त में भगवान वही कहते हैं — <b>‘स मे प्रियः’</b> — ‘वह मुझे प्रिय है।’ बार-बार, क्योंकि हर गुण अपने आप में मूल्यवान है — एक गुण भी हो तो भक्त प्रिय हो जाता है।</p></div></article>
+<article class="scene" data-scene="7"><div class="scene__no">8</div><div class="scene__body"><h4>अन्तिम वचन</h4><p>अध्याय के अन्त में भगवान कहते हैं — जो <b>श्रद्धालु</b> और <b>मुझे परम मानने वाले</b> भक्त इस धर्ममय अमृत का पालन करते हैं — <b>वे मुझे अत्यन्त प्रिय हैं</b>। यही पाठ का समापन है।</p></div></article>
+  </div>
+</section>
+
+<section id="sopan">
+  <div class="sechead"><span class="sechead__num">02</span>
+    <div><h2>भक्ति की सीढ़ी</h2><p>चार सोपान — कठिन से सरल तक</p></div></div>
+  <ol class="ladder">
+<li class="lstep reveal" style="--d:0ms"><span class="lstep__n">1</span><div class="lstep__b"><div class="lstep__top"><b>मन-बुद्धि स्थिर करो</b><span class="lstep__tag">कठिन</span></div><p>‘मय्येव मन आधत्स्व, मयि बुद्धिं निवेशय’ — मन और बुद्धि दोनों भगवान में।</p></div></li>
+<li class="lstep reveal" style="--d:80ms"><span class="lstep__n">2</span><div class="lstep__b"><div class="lstep__top"><b>अभ्यासयोग</b><span class="lstep__tag">मध्यम</span></div><p>यदि चित्त स्थिर न हो, तो बार-बार अभ्यास करो — ‘अभ्यासयोगेन’।</p></div></li>
+<li class="lstep reveal" style="--d:160ms"><span class="lstep__n">3</span><div class="lstep__b"><div class="lstep__top"><b>मत्कर्म-परायणता</b><span class="lstep__tag">सरल</span></div><p>अभ्यास भी न हो सके तो भगवान के लिए कर्म करो — ‘मत्कर्मपरमो भव’।</p></div></li>
+<li class="lstep reveal" style="--d:240ms"><span class="lstep__n">4</span><div class="lstep__b"><div class="lstep__top"><b>सर्वकर्मफलत्याग</b><span class="lstep__tag">सबसे सरल</span></div><p>यह भी न हो सके तो सब कर्मों के फल का त्याग करो — ‘यतात्मवान्’।</p></div></li>
+  </ol>
+</section>
+
+<section id="kram">
+  <div class="sechead"><span class="sechead__num">03</span>
+    <div><h2>कौन श्रेष्ठ?</h2><p>अभ्यास, ज्ञान, ध्यान, त्याग — क्रम</p></div></div>
+  <div class="chain">
+<div class="knode reveal" style="--d:0ms"><b>अभ्यास</b><span>केवल क्रिया</span></div><div class="karrow" aria-hidden="true"></div>
+<div class="knode reveal" style="--d:80ms"><b>ज्ञान</b><span>अभ्यास से श्रेष्ठ</span></div><div class="karrow" aria-hidden="true"></div>
+<div class="knode reveal" style="--d:160ms"><b>ध्यान</b><span>ज्ञान से श्रेष्ठ</span></div><div class="karrow" aria-hidden="true"></div>
+<div class="knode reveal" style="--d:240ms"><b>कर्मफलत्याग</b><span>ध्यान से श्रेष्ठ</span></div><div class="karrow" aria-hidden="true"></div>
+<div class="knode reveal" style="--d:320ms"><b>शान्ति</b><span>त्याग से तत्काल</span></div>
+  </div>
+</section>
+
+<section id="dvandva">
+  <div class="sechead"><span class="sechead__num">04</span>
+    <div><h2>साकार या निराकार</h2><p>दो मार्ग, एक लक्ष्य</p></div></div>
+  <div class="duo">
+    <div class="panel panel--a">
+      <span class="panel__tag">SAKĀRA</span>
+      <h4>साकार उपासना / With form</h4>
+      <ul><li>मन को नाम-रूप पर स्थिर करना सहज</li>
+<li>भावना एवं श्रद्धा का आधार</li>
+<li>आरम्भिक साधक के लिए उपयुक्त</li>
+<li>‘ते मे युक्ततमा मताः’ — श्रेष्ठतम कहे गए</li></ul>
+    </div>
+    <div class="panel panel--b">
+      <span class="panel__tag">NIRĀKĀRA</span>
+      <h4>निराकार उपासना / Without form</h4>
+      <ul><li>अक्षर, अनिर्देश्य, अव्यक्त, सर्वव्यापी</li>
+<li>देहधारी के लिए दुःखपूर्वक प्राप्त</li>
+<li>उच्च कोटि के साधक के लिए</li>
+<li>‘ते प्राप्नुवन्ति मामेव’ — वे भी भगवान को पाते हैं</li></ul>
+    </div>
+  </div>
+</section>
+
+<section id="gun">
+  <div class="sechead"><span class="sechead__num">05</span>
+    <div><h2>प्रिय भक्त के गुण</h2><p>पाँच वर्गों में 35 से अधिक गुण</p></div></div>
+  <div class="bignum"><b>35+</b><span>पाँच वर्गों में 35 से अधिक गुण</span></div>
+  <div class="gcats">
+<article class="gcat reveal" style="--d:0ms"><div class="gcat__head"><h4>सामाजिक गुण</h4><span>समाज के प्रति व्यवहार</span></div><ul class="chips2"><li>अद्वेष्टा सर्वभूतानाम्</li><li>मैत्रः</li><li>करुणः</li><li>सर्वभूतहिते रताः</li><li>यस्मान्नोद्विजते लोकः</li><li>लोकान्नोद्विजते च यः</li></ul></article>
+<article class="gcat reveal" style="--d:70ms"><div class="gcat__head"><h4>आत्म-संयम</h4><span>भीतर की शुद्धि</span></div><ul class="chips2"><li>निर्ममः</li><li>निरहङ्कारः</li><li>यतात्मा</li><li>सङ्गविवर्जितः</li><li>सर्वारम्भपरित्यागी</li><li>अनिकेतः</li></ul></article>
+<article class="gcat reveal" style="--d:140ms"><div class="gcat__head"><h4>भावनात्मक स्थिरता</h4><span>मन की शान्ति</span></div><ul class="chips2"><li>समदुःखसुखः</li><li>क्षमी</li><li>सन्तुष्टः</li><li>हर्षामर्षभयोद्वेगैर्मुक्तः</li><li>न हृष्यति न द्वेष्टि</li><li>न शोचति न काङ्क्षति</li><li>गतव्यथः</li></ul></article>
+<article class="gcat reveal" style="--d:210ms"><div class="gcat__head"><h4>कार्य-कुशलता</h4><span>कर्म में निपुणता</span></div><ul class="chips2"><li>शुचिः</li><li>दक्षः</li><li>दृढनिश्चयः</li><li>स्थिरमतिः</li></ul></article>
+<article class="gcat reveal" style="--d:280ms"><div class="gcat__head"><h4>आध्यात्मिक गुण</h4><span>भगवान से सम्बन्ध</span></div><ul class="chips2"><li>मय्यर्पितमनोबुद्धिः</li><li>भक्तिमान्</li><li>श्रद्दाधानः</li><li>मत्परमः</li><li>अनन्ययोगः</li></ul></article>
+  </div>
+</section>
+
+<section id="priya">
+  <div class="sechead"><span class="sechead__num">06</span>
+    <div><h2>‘स मे प्रियः’ क्यों बार-बार?</h2><p>तीन कारण</p></div></div>
+  <ul class="plist2">
+<li class="reveal" style="--d:0ms"><b>महत्व</b> — हर गुण अपने आप में मूल्यवान है; किसी एक के होने से भी भक्त प्रिय बन जाता है।</li>
+<li class="reveal" style="--d:70ms"><b>बल</b> — पुनरुक्ति से बात हृदय में गहराई तक बैठती है; यह काव्यात्मक बल है।</li>
+<li class="reveal" style="--d:140ms"><b>प्रोत्साहन</b> — भक्त को विश्वास मिलता है कि ‘सब गुण न आ सकें, तो भी जो आया, उससे मैं प्रिय हूँ।’</li>
+  </ul>
+</section>
+
+<section id="shlok">
+  <div class="sechead"><span class="sechead__num">07</span>
+    <div><h2>बीस श्लोक</h2><p>मूल पाठ एवं हिन्दी अनुवाद</p></div></div>
+  <div class="verses">
+<article class="verse reveal" style="--d:0ms"><div class="verse__head"><span class="verse__n">श्लोक 1</span></div><p class="verse__sa">एवं सततयुक्ता ये भक्तास्त्वां पर्युपासते।<br/>ये चाप्यक्षरमव्यक्तं तेषां के योगवित्तमाः॥</p><p class="verse__tr"><span class="verse__lbl">अर्थ</span>अर्जुन ने कहा — जो भक्त सदा युक्त होकर आपकी उपासना करते हैं, और जो अक्षर-अव्यक्त की — उनमें श्रेष्ठ योगवित् कौन?</p></article>
+<article class="verse reveal" style="--d:40ms"><div class="verse__head"><span class="verse__n">श्लोक 2</span></div><p class="verse__sa">मय्यावेश्य मनो ये मां नित्ययुक्ता उपासते।<br/>श्रद्धया परयोपेताः ते मे युक्ततमा मताः॥</p><p class="verse__tr"><span class="verse__lbl">अर्थ</span>जो मन को मुझमें लगाकर नित्य युक्त एवं परम श्रद्धायुक्त होकर उपासना करते हैं, वे मेरे मत में श्रेष्ठतम योगी हैं।</p></article>
+<article class="verse reveal" style="--d:80ms"><div class="verse__head"><span class="verse__n">श्लोक 3</span></div><p class="verse__sa">ये त्वक्षरमनिर्देश्यमव्यक्तं पर्युपासते।<br/>सर्वत्रगमचिन्त्यं च कूटस्थमचलं ध्रुवम्॥</p><p class="verse__tr"><span class="verse__lbl">अर्थ</span>परन्तु जो अक्षर, अनिर्देश्य, अव्यक्त, सर्वव्यापी, अचिन्त्य, कूटस्थ, अचल और ध्रुव की उपासना करते हैं।</p></article>
+<article class="verse reveal" style="--d:120ms"><div class="verse__head"><span class="verse__n">श्लोक 4</span></div><p class="verse__sa">सन्नियम्येन्द्रियग्रामं सर्वत्र समबुद्धयः।<br/>ते प्राप्नुवन्ति मामेव सर्वभूतहिते रताः॥</p><p class="verse__tr"><span class="verse__lbl">अर्थ</span>इन्द्रियों को वश में करके सर्वत्र समबुद्धि वाले तथा सब प्राणियों के हित में लगे हुए वे भी मुझे ही प्राप्त होते हैं।</p></article>
+<article class="verse reveal" style="--d:160ms"><div class="verse__head"><span class="verse__n">श्लोक 5</span></div><p class="verse__sa">क्लेशोऽधिकतरस्तेषामव्यक्तासक्तचेतसाम्।<br/>अव्यक्ता हि गतिर्दुःखं देहवद्भिरवाप्यते॥</p><p class="verse__tr"><span class="verse__lbl">अर्थ</span>अव्यक्त में आसक्त चित्त वालों को अधिक क्लेश होता है; देहधारियों के लिए अव्यक्त की गति दुःखपूर्वक प्राप्त होती है।</p></article>
+<article class="verse reveal" style="--d:200ms"><div class="verse__head"><span class="verse__n">श्लोक 6</span></div><p class="verse__sa">ये तु सर्वाणि कर्माणि मयि संन्यस्य मत्पराः।<br/>अनन्येनैव योगेन मां ध्यायन्त उपासते॥</p><p class="verse__tr"><span class="verse__lbl">अर्थ</span>जो सभी कर्म मुझमें अर्पित करके मत्पर होकर अनन्य योग से मेरा ध्यान करते हुए उपासना करते हैं।</p></article>
+<article class="verse reveal" style="--d:240ms"><div class="verse__head"><span class="verse__n">श्लोक 7</span></div><p class="verse__sa">तेषामहं समुद्धर्ता मृत्युसंसारसागरात्।<br/>भवामि नचिरात्पार्थ मय्यावेशितचेतसाम्॥</p><p class="verse__tr"><span class="verse__lbl">अर्थ</span>हे पार्थ! जिनका चित्त मुझमें लगा है, उनका मैं शीघ्र ही मृत्यु-संसार-सागर से उद्धार करने वाला हो जाता हूँ।</p></article>
+<article class="verse reveal" style="--d:280ms"><div class="verse__head"><span class="verse__n">श्लोक 8</span></div><p class="verse__sa">मय्येव मन आधत्स्व मयि बुद्धिं निवेशय।<br/>निवसिष्यसि मय्येव अत ऊर्ध्वं न संशयः॥</p><p class="verse__tr"><span class="verse__lbl">अर्थ</span>मन को मुझमें स्थिर करो, बुद्धि मुझमें लगाओ; इसके बाद तुम मुझमें ही निवास करोगे — इसमें संशय नहीं।</p></article>
+<article class="verse reveal" style="--d:320ms"><div class="verse__head"><span class="verse__n">श्लोक 9</span></div><p class="verse__sa">अथ चित्तं समाधातुं न शक्नोषि मयि स्थिरम्।<br/>अभ्यासयोगेन ततो मां इच्छाप्तुं धनञ्जय॥</p><p class="verse__tr"><span class="verse__lbl">अर्थ</span>हे धनञ्जय! यदि चित्त को मुझमें स्थिर न कर सको, तो अभ्यासयोग से मुझे प्राप्त करने की इच्छा करो।</p></article>
+<article class="verse reveal" style="--d:360ms"><div class="verse__head"><span class="verse__n">श्लोक 10</span></div><p class="verse__sa">अभ्यासेऽप्यसमर्थोऽसि मत्कर्मपरमो भव।<br/>मदर्थमपि कर्माणि कुर्वन् सिद्धिमवाप्स्यसि॥</p><p class="verse__tr"><span class="verse__lbl">अर्थ</span>यदि अभ्यास में भी असमर्थ हो, तो मेरे लिए कर्म करने में तत्पर हो जाओ; मेरे लिए कर्म करते हुए सिद्धि प्राप्त करोगे।</p></article>
+<article class="verse reveal" style="--d:400ms"><div class="verse__head"><span class="verse__n">श्लोक 11</span></div><p class="verse__sa">अथैतदप्यशक्तोऽसि कर्तुं मद्योगमाश्रितः।<br/>सर्वकर्मफलत्यागं ततः कुरु यतात्मवान्॥</p><p class="verse__tr"><span class="verse__lbl">अर्थ</span>यदि इसे भी न कर सको, तो मेरे योग का आश्रय लेकर आत्मसंयमी होकर सब कर्मों के फल का त्याग करो।</p></article>
+<article class="verse reveal" style="--d:400ms"><div class="verse__head"><span class="verse__n">श्लोक 12</span></div><p class="verse__sa">श्रेयो हि ज्ञानमभ्यासाज्ज्ञानाद्ध्यानं विशिष्यते।<br/>ध्यानात्कर्मफलत्यागस्त्यागाच्छान्तिरनन्तरम्॥</p><p class="verse__tr"><span class="verse__lbl">अर्थ</span>अभ्यास से ज्ञान श्रेष्ठ, ज्ञान से ध्यान, ध्यान से कर्मफलत्याग श्रेष्ठ; और त्याग से तत्काल शान्ति मिलती है।</p></article>
+<article class="verse reveal" style="--d:400ms"><div class="verse__head"><span class="verse__n">श्लोक 13</span></div><p class="verse__sa">अद्वेष्टा सर्वभूतानां मैत्रः करुण एव च।<br/>निर्ममो निरहङ्कारः समदुःखसुखः क्षमी॥</p><p class="verse__tr"><span class="verse__lbl">अर्थ</span>जो सबसे द्वेष नहीं करता, मैत्री एवं करुणा रखता है, ममता-अहंकार से रहित, सुख-दुःख में समान और क्षमाशील है।</p></article>
+<article class="verse reveal" style="--d:400ms"><div class="verse__head"><span class="verse__n">श्लोक 14</span></div><p class="verse__sa">सन्तुष्टः सततं योगी यतात्मा दृढनिश्चयः।<br/>मय्यर्पितमनोबुद्धिर्यो मद्भक्तः स मे प्रियः॥</p><p class="verse__tr"><span class="verse__lbl">अर्थ</span>जो सदा सन्तुष्ट, योगयुक्त, आत्मसंयमी, दृढ़निश्चयी तथा मन-बुद्धि मुझे अर्पित करने वाला भक्त है — वह मुझे प्रिय है।</p></article>
+<article class="verse reveal" style="--d:400ms"><div class="verse__head"><span class="verse__n">श्लोक 15</span></div><p class="verse__sa">यस्मान्नोद्विजते लोको लोकान्नोद्विजते च यः।<br/>हर्षामर्षभयोद्वेगैर्मुक्तो यः स च मे प्रियः॥</p><p class="verse__tr"><span class="verse__lbl">अर्थ</span>जिससे संसार उद्विग्न नहीं होता और जो संसार से उद्विग्न नहीं होता, जो हर्ष, अमर्ष, भय एवं उद्वेग से मुक्त है — वह भी मुझे प्रिय है।</p></article>
+<article class="verse reveal" style="--d:400ms"><div class="verse__head"><span class="verse__n">श्लोक 16</span></div><p class="verse__sa">अनपेक्षः शुचिर्दक्ष उदासीनो गतव्यथः।<br/>सर्वारम्भपरित्यागी यो मद्भक्तः स मे प्रियः॥</p><p class="verse__tr"><span class="verse__lbl">अर्थ</span>जो अपेक्षा से रहित, पवित्र, दक्ष, पक्षपातरहित, व्यथारहित तथा सभी आरम्भों (के फल) का त्यागी भक्त है — वह मुझे प्रिय है।</p></article>
+<article class="verse reveal" style="--d:400ms"><div class="verse__head"><span class="verse__n">श्लोक 17</span></div><p class="verse__sa">यो न हृष्यति न द्वेष्टि न शोचति न काङ्क्षति।<br/>शुभाशुभपरित्यागी भक्तिमान्यः स मे प्रियः॥</p><p class="verse__tr"><span class="verse__lbl">अर्थ</span>जो न हर्षित होता, न द्वेष करता, न शोक करता, न कामना करता, तथा शुभ-अशुभ का त्यागी भक्तिमान है — वह मुझे प्रिय है।</p></article>
+<article class="verse reveal" style="--d:400ms"><div class="verse__head"><span class="verse__n">श्लोक 18</span></div><p class="verse__sa">समः शत्रौ च मित्रे च तथा मानापमानयोः।<br/>शीतोष्णसुखदुःखेषु समः सङ्गविवर्जितः॥</p><p class="verse__tr"><span class="verse__lbl">अर्थ</span>जो शत्रु-मित्र में समान है, मान-अपमान में, शीत-उष्ण एवं सुख-दुःख में समान तथा आसक्ति से रहित है।</p></article>
+<article class="verse reveal" style="--d:400ms"><div class="verse__head"><span class="verse__n">श्लोक 19</span></div><p class="verse__sa">तुल्यनिन्दास्तुतिर्मौनी सन्तुष्टो येन केनचित्।<br/>अनिकेतः स्थिरमतिर्भक्तिमान्मे प्रियो नरः॥</p><p class="verse__tr"><span class="verse__lbl">अर्थ</span>जो निन्दा-स्तुति में समान, मौनी, जो मिले उससे सन्तुष्ट, अनिकेत एवं स्थिरमति है — ऐसा भक्तिमान नर मुझे प्रिय है।</p></article>
+<article class="verse reveal" style="--d:400ms"><div class="verse__head"><span class="verse__n">श्लोक 20</span></div><p class="verse__sa">ये तु धर्म्यामृतमिदं यथोक्तं पर्युपासते।<br/>श्रद्दधाना मत्परमा भक्तास्तेऽतीव मे प्रियाः॥</p><p class="verse__tr"><span class="verse__lbl">अर्थ</span>जो श्रद्धालु एवं मत्परम भक्त इस यथोक्त धर्ममय अमृत का पालन करते हैं — वे मुझे अत्यन्त प्रिय हैं।</p></article>
+  </div>
+</section>
+
+<section id="rev">
+  <div class="sechead"><span class="sechead__num">08</span>
+    <div><h2>परीक्षा की दृष्टि से</h2><p>एक नज़र में सब कुछ</p></div></div>
+  <ul class="rev">
+<li class="reveal" style="--d:0ms">स्रोत — श्रीमद्भगवद्गीता, द्वादशोऽध्यायः (भक्तियोग), महर्षि वेदव्यास।</li>
+<li class="reveal" style="--d:45ms">अर्जुन का प्रश्न — साकार या निराकार उपासक, श्रेष्ठ कौन?</li>
+<li class="reveal" style="--d:90ms">उत्तर — साकार उपासक ‘युक्ततम’; निराकार मार्ग देहधारी के लिए दुःखकर।</li>
+<li class="reveal" style="--d:135ms">चार सोपान — मनःस्थापन → अभ्यास → मत्कर्म → कर्मफलत्याग।</li>
+<li class="reveal" style="--d:180ms">श्रेष्ठता-क्रम — अभ्यास &lt; ज्ञान &lt; ध्यान &lt; कर्मफलत्याग &lt; शान्ति।</li>
+<li class="reveal" style="--d:225ms">प्रिय भक्त के 35 से अधिक गुण, श्लोक 13-19 में।</li>
+<li class="reveal" style="--d:270ms">‘स मे प्रियः’ — हर गुण के बाद दोहराया गया।</li>
+<li class="reveal" style="--d:315ms">अन्तिम श्लोक — श्रद्धालु एवं मत्परम भक्त ‘अतीव प्रिय’।</li>
+  </ul>
+</section>
+
+<footer class="foot">
+  <h4>टिप्पणी</h4>
+  <p>यह पृष्ठ NCERT ‘भास्वती’ (कक्षा 11) के ग्यारहवें पाठ ‘स मे प्रियः’ (श्रीमद्भगवद्गीता, द्वादशोऽध्यायः) पर आधारित अध्ययन-सामग्री है। यह पाठ कुछ पुस्तक-सूचियों में ‘पाठ 10’ तथा कुछ में ‘पाठ 11’ कहा जाता है — विषय एक ही है। मानसिक शान्ति एवं ध्यान के विषय सामान्य जागरूकता के लिए हैं; किसी भी मानसिक स्वास्थ्य समस्या के लिए योग्य चिकित्सक अथवा परामर्शदाता से सलाह लें।</p>
+</footer>
+
+</div>
+<script>
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var items = document.querySelectorAll('.reveal');
+  if (reduce || !('IntersectionObserver' in window)) {
+    items.forEach(function (el) { el.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    items.forEach(function (el) { io.observe(el); });
+  }
+
+  var scenes = Array.prototype.slice.call(document.querySelectorAll('.scene'));
+  var rail = document.getElementById('rail');
+  var playBtn = document.getElementById('playBtn');
+  var replayBtn = document.getElementById('replayBtn');
+  var idx = 0, timer = null, playing = false;
+
+  scenes.forEach(function () { rail.appendChild(document.createElement('span')); });
+  var dots = Array.prototype.slice.call(rail.children);
+
+  function paint() {
+    scenes.forEach(function (s, i) { s.classList.toggle('is-active', i <= idx); });
+    dots.forEach(function (d, i) { d.classList.toggle('on', i === idx); });
+  }
+  function step() {
+    if (idx < scenes.length - 1) {
+      idx++; paint();
+      var r = scenes[idx].getBoundingClientRect();
+      if (r.bottom > window.innerHeight - 40 || r.top < 60) {
+        scenes[idx].scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+      }
+    } else { stop(); }
+  }
+  function start() {
+    if (playing) return;
+    playing = true; playBtn.textContent = '\u275A\u275A';
+    if (idx >= scenes.length - 1) { idx = 0; paint(); }
+    timer = setInterval(step, 2600);
+  }
+  function stop() {
+    playing = false; clearInterval(timer);
+    playBtn.textContent = playBtn.getAttribute('data-label');
+  }
+  playBtn.setAttribute('data-label', playBtn.textContent);
+  playBtn.addEventListener('click', function () { playing ? stop() : start(); });
+  replayBtn.addEventListener('click', function () {
+    stop(); idx = 0; paint();
+    scenes[0].scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+  });
+
+  paint();
+  if (!reduce && 'IntersectionObserver' in window) {
+    var sio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting && !playing) {
+          var i = scenes.indexOf(e.target);
+          if (i > idx) { idx = i; paint(); }
+        }
+      });
+    }, { threshold: 0.6 });
+    scenes.forEach(function (s) { sio.observe(s); });
+  }
+})();
+</script>
+</body>
+</html>

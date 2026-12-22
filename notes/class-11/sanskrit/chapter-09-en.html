@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vastravikrayaḥ — The sale of cloth — and the ruin of a craft</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper:#f6f5f1; --ink:#1a1c22; --ink-2:#434956; --ink-3:#767d8c;
+  --line:rgba(26,28,34,.15); --line-2:rgba(26,28,34,.07);
+  --indigo:#2f4858; --indigo-dim:#dde6ec;
+  --brass:#9a7526; --brass-dim:#f5edd8;
+  --rust:#a4442a; --rust-dim:#f3e2db;
+  --card:#fffefb;
+  --serif:"Instrument Serif", Georgia, serif;
+  --sans:"DM Sans", system-ui, sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, monospace;
+}
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:var(--sans); font-size:16.5px; line-height:1.78;
+  -webkit-font-smoothing:antialiased;
+  background-image:
+    radial-gradient(900px 500px at 88% -6%, rgba(47,72,88,.09), transparent 62%),
+    radial-gradient(740px 420px at 4% 5%, rgba(154,117,38,.07), transparent 60%),
+    repeating-linear-gradient(90deg, rgba(26,28,34,.014) 0 1px, transparent 1px 27px);
+}
+.wrap { max-width:1120px; margin:0 auto; padding:0 26px 90px; }
+h1,h2,h3,h4 { font-family:var(--serif); font-weight:600; line-height:1.25; margin:0; }
+p { margin:0 0 .85em; }
+b { font-weight:600; color:var(--ink); }
+
+.hero { padding:72px 0 40px; }
+.hero__kicker { font-family:var(--mono); font-size:11.5px; letter-spacing:.19em; text-transform:uppercase;
+  color:var(--indigo); display:flex; align-items:center; gap:10px; }
+.hero__kicker::before { content:""; width:26px; height:1px; background:var(--indigo); }
+.hero h1 { font-size:clamp(36px,6.2vw,72px); margin:16px 0 6px; letter-spacing:-.015em; }
+.hero__sub { font-family:var(--serif); font-style:italic; font-size:clamp(17px,2.3vw,23px);
+  color:var(--ink-2); margin:0 0 22px; }
+.hero__note { max-width:66ch; font-size:17px; color:var(--ink-2); }
+.chips { display:flex; flex-wrap:wrap; gap:8px; margin:22px 0 0; }
+.chip { font-family:var(--mono); font-size:11px; letter-spacing:.06em; padding:5px 11px;
+  border:1px solid var(--line); border-radius:999px; background:var(--card); color:var(--ink-2); }
+.rule { height:1px; background:var(--line); margin:38px 0 0; }
+
+section { padding:54px 0 8px; scroll-margin-top:20px; }
+.sechead { display:flex; gap:14px; align-items:flex-start; margin-bottom:26px; }
+.sechead__num { font-family:var(--mono); font-size:11px; letter-spacing:.1em; color:var(--indigo);
+  border:1px solid var(--indigo); border-radius:4px; padding:3px 7px; margin-top:7px; flex:0 0 auto; }
+.sechead h2 { font-size:clamp(24px,3.4vw,34px); letter-spacing:-.01em; }
+.sechead p { margin:5px 0 0; color:var(--ink-3); font-size:14.5px; }
+
+/* story */
+.storybar { display:flex; align-items:center; gap:12px; margin-bottom:24px; flex-wrap:wrap; }
+.btn { font-family:var(--mono); font-size:11.5px; letter-spacing:.08em; text-transform:uppercase;
+  padding:9px 16px; border-radius:999px; border:1px solid var(--ink); background:var(--ink);
+  color:var(--paper); cursor:pointer; transition:transform .18s, background .18s; }
+.btn:hover { transform:translateY(-1px); background:var(--indigo); border-color:var(--indigo); }
+.btn--ghost { background:transparent; color:var(--ink); border-color:var(--line); }
+.btn--ghost:hover { background:var(--card); color:var(--ink); border-color:var(--ink); }
+.rail { display:flex; gap:5px; margin-left:auto; }
+.rail span { width:22px; height:3px; border-radius:2px; background:var(--line); transition:background .3s; }
+.rail span.on { background:var(--rust); }
+.story { position:relative; padding-left:30px; }
+.story::before { content:""; position:absolute; left:9px; top:10px; bottom:10px; width:1px;
+  background:linear-gradient(var(--brass), var(--rust)); opacity:.4; }
+.scene { position:relative; margin:0 0 16px; padding:18px 22px; border-radius:14px;
+  background:var(--card); border:1px solid var(--line-2);
+  opacity:.42; transform:translateY(6px);
+  transition:opacity .55s ease, transform .55s ease, border-color .45s, box-shadow .45s; }
+.scene::before { content:""; position:absolute; left:-26px; top:26px; width:11px; height:11px;
+  border-radius:50%; background:var(--paper); border:1.5px solid var(--ink-3); transition:all .4s; }
+.scene.is-active { opacity:1; transform:none; border-color:rgba(164,68,42,.34);
+  box-shadow:0 10px 30px -18px rgba(26,28,34,.5); }
+.scene.is-active::before { background:var(--rust); border-color:var(--rust);
+  box-shadow:0 0 0 4px rgba(164,68,42,.13); }
+.scene__no { font-family:var(--mono); font-size:10.5px; letter-spacing:.16em; color:var(--rust); }
+.scene h4 { font-size:20px; margin:2px 0 6px; }
+.scene p { margin:0; color:var(--ink-2); font-size:15.6px; }
+
+/* characters */
+.pgrid { display:grid; grid-template-columns:repeat(auto-fit,minmax(238px,1fr)); gap:13px; }
+.pcard { background:var(--card); border:1px solid var(--line-2); border-radius:13px; padding:18px 19px;
+  transition:transform .22s, border-color .22s, box-shadow .22s; }
+.pcard:hover { transform:translateY(-3px); border-color:rgba(47,72,88,.35);
+  box-shadow:0 12px 26px -20px rgba(26,28,34,.6); }
+.pcard h4 { font-size:19px; margin-bottom:5px; }
+.pcard__tag { font-family:var(--mono); font-size:10.5px; letter-spacing:.05em;
+  color:var(--indigo); background:var(--indigo-dim); padding:3px 9px; border-radius:5px;
+  display:inline-block; margin-bottom:9px; }
+.pcard p { font-size:14.3px; color:var(--ink-2); margin:0; }
+
+/* price trail */
+.trail { display:flex; align-items:stretch; flex-wrap:wrap; }
+.dstep { flex:1 1 150px; background:var(--card); border:1px solid var(--line-2);
+  border-radius:12px; padding:16px 15px; text-align:center; }
+.dstep b { display:block; font-family:var(--serif); font-size:34px; line-height:1.05; }
+.dstep__k { display:block; font-family:var(--mono); font-size:9.5px; letter-spacing:.09em;
+  text-transform:uppercase; color:var(--ink-3); margin:4px 0 7px; }
+.dstep p { margin:0; font-size:12.8px; color:var(--ink-2); line-height:1.55; }
+.dstep--base b { color:var(--brass); }
+.dstep--fair b { color:var(--indigo); }
+.dstep--bad b { color:var(--rust); }
+.dstep--worst { background:var(--rust-dim); border-color:rgba(164,68,42,.28); }
+.dstep--worst b { color:var(--rust); }
+.darrow { flex:0 0 20px; align-self:center; height:1px; background:var(--line); position:relative; }
+.darrow::after { content:""; position:absolute; right:0; top:-3px; width:6px; height:6px;
+  border-top:1px solid var(--ink-3); border-right:1px solid var(--ink-3); transform:rotate(45deg); }
+
+/* exploitation */
+.sgrid { display:grid; grid-template-columns:repeat(auto-fit,minmax(258px,1fr)); gap:11px; }
+.scard { background:var(--card); border:1px solid var(--line-2); border-radius:11px;
+  padding:15px 17px; border-left:2px solid var(--rust); }
+.scard__n { font-family:var(--mono); font-size:9.5px; letter-spacing:.12em; color:var(--rust); }
+.scard h4 { font-size:16.5px; margin:2px 0 5px; }
+.scard p { margin:0; font-size:14px; color:var(--ink-2); }
+
+/* drama elements */
+.nlist { display:grid; gap:8px; }
+.nrow { display:flex; gap:14px; align-items:baseline; background:var(--card);
+  border:1px solid var(--line-2); border-radius:10px; padding:12px 16px; flex-wrap:wrap; }
+.nrow b { font-size:15.2px; min-width:130px; }
+.nrow span { font-size:14.2px; color:var(--ink-2); flex:1 1 220px; }
+
+/* sutra */
+.sutra { background:var(--card); border:1px solid var(--line-2); border-radius:12px;
+  padding:18px 21px; margin-bottom:11px; }
+.sutra__q { font-family:var(--serif); font-size:17.5px; line-height:1.8; margin:0 0 9px;
+  padding-left:15px; border-left:2px solid var(--brass); }
+.sutra__a { margin:0; font-size:14.8px; color:var(--ink-2); }
+
+/* rev */
+.rev { list-style:none; margin:0; padding:0; display:grid; gap:7px; }
+.rev li { position:relative; padding:9px 14px 9px 34px; background:var(--card);
+  border:1px solid var(--line-2); border-radius:9px; font-size:14.8px; color:var(--ink-2); }
+.rev li::before { content:""; position:absolute; left:15px; top:17px; width:6px; height:6px;
+  border-radius:50%; background:var(--indigo); }
+
+.foot { margin-top:64px; padding-top:24px; border-top:1px solid var(--line); }
+.foot h4 { font-family:var(--mono); font-size:10.5px; letter-spacing:.16em; text-transform:uppercase;
+  color:var(--ink-3); margin-bottom:8px; }
+.foot p { font-size:13.6px; color:var(--ink-3); max-width:80ch; }
+
+.reveal { opacity:0; transform:translateY(14px);
+  transition:opacity .6s ease var(--d,0ms), transform .6s ease var(--d,0ms); }
+.reveal.in { opacity:1; transform:none; }
+
+@media (max-width:860px) {
+  .darrow { flex:0 0 100%; height:16px; background:none; }
+  .darrow::after { right:auto; left:50%; top:5px; transform:rotate(135deg); }
+  .nrow b { min-width:0; }
+}
+@media (max-width:600px) {
+  .wrap { padding:0 17px 70px; }
+  .hero { padding:48px 0 26px; }
+  .story { padding-left:24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation:none !important; transition:none !important; }
+  .reveal, .scene { opacity:1 !important; transform:none !important; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div class="hero__kicker">Class 11 · Sanskrit · Bhaswati · Chapter 9</div>
+  <h1>Vastravikrayaḥ</h1>
+  <p class="hero__sub">The sale of cloth — and the ruin of a craft</p>
+  <p class="hero__note">The lesson is a scene in a market — yet inside it lies the story of <b>a whole nation's economic bondage</b>. One piece of paper, and a craftsman's six months of labour are wiped out.</p>
+  <div class="chips"><span class="chip">Source: Bhāratavijayanāṭakam</span><span class="chip">Author: Paṇḍita Mathurāprasāda Dīkṣita</span><span class="chip">Form: drama</span><span class="chip">Act I</span></div>
+  <div class="rule"></div>
+</header>
+
+<section id="story">
+  <div class="sechead"><span class="sechead__num">01</span>
+    <div><h2>The Story</h2><p>From the market to the seat of power</p></div></div>
+  <div class="storybar">
+    <button class="btn" id="playBtn">Play the story</button>
+    <button class="btn btn--ghost" id="replayBtn">Replay</button>
+    <div class="rail" id="rail"></div>
+  </div>
+  <div class="story">
+<article class="scene" data-scene="0"><div class="scene__no">1</div><div class="scene__body"><h4>A weaver in the market</h4><p>A <b>weaver</b> and two <b>merchants</b> come into the market. The merchant asks, ‘What is the price of this cloth?’ The weaver says — <b>‘one hundred and twenty mudrās.’</b> This is honest bargaining, by the consent of both sides.</p></div></article>
+<article class="scene" data-scene="1"><div class="scene__no">2</div><div class="scene__body"><h4>‘Take a hundred’</h4><p>The merchant says, ‘No, no, this is a little too much; take a hundred.’ This is an ordinary market — no force, no fear. Two parties talking as equals.</p></div></article>
+<article class="scene" data-scene="2"><div class="scene__no">3</div><div class="scene__body"><h4>The man with the certificate</h4><p>Then a <b>foreigner</b> enters with his attendant. In his hand is a <b>certificate bearing the royal seal</b>. He says, ‘O weaver! Look at this certificate. <b>You are not entitled to sell it.</b>’ The market changes in one instant.</p></div></article>
+<article class="scene" data-scene="3"><div class="scene__no">4</div><div class="scene__body"><h4>Fifty mudrās</h4><p>The weaver asks, ‘Then what am I to do with it?’ The foreigner says, ‘Give this cloth to me; I shall sell it. Take these <b>fifty mudrās</b>.’ Cloth worth a hundred and twenty, for fifty — and that too as an ‘order’.</p></div></article>
+<article class="scene" data-scene="4"><div class="scene__no">5</div><div class="scene__body"><h4>‘Is this justice?’</h4><p>The weaver says, ‘How will my family be fed by this? I made this cloth with six months' toil, day and night.’ The foreigner says, ‘Be silent, go; I know nothing. I have not promised to protect your family.’</p></div></article>
+<article class="scene" data-scene="5"><div class="scene__no">6</div><div class="scene__body"><h4>The conspiracy revealed</h4><p>To his attendant the foreigner says, ‘Look — the beauty of these cloths is indescribable; a body wrapped in five or six layers looks uncovered. Before this our trade will be ruined.’ Then he resolves — <b>‘kauśalyaṁ hriyatām adhaḥ’</b> — ‘let their skill be brought low.’</p></div></article>
+<article class="scene" data-scene="6"><div class="scene__no">7</div><div class="scene__body"><h4>Fifteen mudrās and the whip</h4><p>He summons three weavers. They say, ‘We do not make cloth because the price is unfair.’ He gives <b>fifteen mudrās</b>; they refuse; he seizes their garments and throws them out by the neck. At the door they say, ‘We will not make cloth worth a hundred for fifteen’ — and he beats them with a whip.</p></div></article>
+<article class="scene" data-scene="7"><div class="scene__no">8</div><div class="scene__body"><h4>The last question</h4><p>The weavers say — <b>‘we shall make no more cloth.’</b> This is exploitation's greatest victory: <b>the victim himself abandons his craft</b>. And from here begins the decline of India's textile industry.</p></div></article>
+  </div>
+</section>
+
+<section id="patra">
+  <div class="sechead"><span class="sechead__num">02</span>
+    <div><h2>The Characters</h2><p>Four characters, four natures</p></div></div>
+  <div class="pgrid">
+<article class="pcard reveal" style="--d:0ms"><h4>The merchant (śreṣṭhī)</h4><span class="pcard__tag">Afraid, but not at fault</span><p>At first he bargains — a hundred instead of a hundred and twenty. But on seeing the certificate he says, ‘He alone will buy, no one else.’ Before state power the ordinary trader is <b>helpless</b>.</p></article>
+<article class="pcard reveal" style="--d:70ms"><h4>The weavers (tantuvāya)</h4><span class="pcard__tag">Skilled, industrious, self-respecting</span><p>Six months of toil, day and night. They will not accept an unfair price. Even under the whip they do not bend — ‘we will not make cloth worth a hundred for fifteen mudrās.’</p></article>
+<article class="pcard reveal" style="--d:140ms"><h4>The foreigner (gauraṅga)</h4><span class="pcard__tag">Exploiter, cruel, deceitful</span><p>Misuse of the certificate; an unfair price; beating; and the greatest crime of all — <b>a plan to destroy the craft itself</b>.</p></article>
+<article class="pcard reveal" style="--d:210ms"><h4>The doorkeeper (dauvārika)</h4><span class="pcard__tag">Obedient</span><p>‘As the lord commands’ — he merely carries out orders. But his presence shows the exploiter also has <b>the power of the system</b> behind him.</p></article>
+  </div>
+</section>
+
+<section id="daam">
+  <div class="sechead"><span class="sechead__num">03</span>
+    <div><h2>The Price Trail</h2><p>From one hundred and twenty down to fifteen</p></div></div>
+  <div class="trail">
+<div class="dstep dstep--base reveal" style="--d:0ms"><b>120</b><span class="dstep__k">the real price</span><p>‘one hundred and twenty’ — the weaver's asking price</p></div><div class="darrow" aria-hidden="true"></div>
+<div class="dstep dstep--fair reveal" style="--d:90ms"><b>100</b><span class="dstep__k">the merchant's offer</span><p>ordinary bargaining, no compulsion</p></div><div class="darrow" aria-hidden="true"></div>
+<div class="dstep dstep--bad reveal" style="--d:180ms"><b>50</b><span class="dstep__k">first exploitation</span><p>showing the certificate — ‘you are not entitled’</p></div><div class="darrow" aria-hidden="true"></div>
+<div class="dstep dstep--bad reveal" style="--d:270ms"><b>40</b><span class="dstep__k">second exploitation</span><p>‘I know nothing of justice or injustice’</p></div><div class="darrow" aria-hidden="true"></div>
+<div class="dstep dstep--worst reveal" style="--d:360ms"><b>15</b><span class="dstep__k">third exploitation</span><p>‘make a fine cloth and give it’ — and the whip</p></div>
+  </div>
+</section>
+
+<section id="shoshan">
+  <div class="sechead"><span class="sechead__num">04</span>
+    <div><h2>Seven Forms of Exploitation</h2><p>One cloth, seven wounds</p></div></div>
+  <div class="sgrid">
+<article class="scard reveal" style="--d:0ms"><span class="scard__n">01</span><h4>Economic</h4><p>cloth worth 120 taken for 50, 40, 15 — labour denied its value</p></article>
+<article class="scard reveal" style="--d:65ms"><span class="scard__n">02</span><h4>Legal</h4><p>misuse of the royal-sealed certificate — state power turned to private gain</p></article>
+<article class="scard reveal" style="--d:130ms"><span class="scard__n">03</span><h4>Physical</h4><p>beating with a whip, expulsion by the neck</p></article>
+<article class="scard reveal" style="--d:195ms"><span class="scard__n">04</span><h4>Mental</h4><p>‘I know nothing’, ‘I made no promise to protect your family’</p></article>
+<article class="scard reveal" style="--d:260ms"><span class="scard__n">05</span><h4>Commercial</h4><p>monopoly — even the merchant is afraid, competition destroyed</p></article>
+<article class="scard reveal" style="--d:325ms"><span class="scard__n">06</span><h4>Cultural</h4><p>‘let their skill be brought low’ — the technique itself to be erased</p></article>
+<article class="scard reveal" style="--d:390ms"><span class="scard__n">07</span><h4>National</h4><p>‘let this country's advancement be confined to people's tales’</p></article>
+  </div>
+</section>
+
+<section id="natya">
+  <div class="sechead"><span class="sechead__num">05</span>
+    <div><h2>Elements of Drama</h2><p>Conflict, climax, irony</p></div></div>
+  <div class="nlist">
+<div class="nrow reveal" style="--d:0ms"><b>Dialogue</b><span>the whole lesson is in dialogue — each character's speech reveals his nature</span></div>
+<div class="nrow reveal" style="--d:60ms"><b>Stage directions</b><span>‘looking on as if in astonishment’, ‘with a gesture of the eyebrows’, ‘with anger’, ‘with indignation’</span></div>
+<div class="nrow reveal" style="--d:120ms"><b>Entry and exit</b><span>‘then there enter…’, ‘then there enters the foreigner with an attendant’, ‘all depart’</span></div>
+<div class="nrow reveal" style="--d:180ms"><b>Conflict</b><span>weaver against foreigner — a class conflict; the merchant's fear is a second conflict</span></div>
+<div class="nrow reveal" style="--d:240ms"><b>Climax</b><span>‘let their skill be brought low’ — where the real aim is revealed</span></div>
+<div class="nrow reveal" style="--d:300ms"><b>Dramatic irony</b><span>the foreigner praises the cloth yet wants to destroy it</span></div>
+  </div>
+</section>
+
+<section id="sutra">
+  <div class="sechead"><span class="sechead__num">06</span>
+    <div><h2>Two Key Lines</h2><p>The sentences that unlock the lesson</p></div></div>
+<article class="sutra reveal" style="--d:0ms"><p class="sutra__q">‘yanmayā niścīyate dīyate ca tad eva mūlyam’</p><p class="sutra__a">‘Whatever I decide and give — that alone is the price.’ This is a <b>distorted form of the principle of price-determination</b>. The real price is set by labour, quality, demand and competition — not by a monopolist's whim.</p></article>
+<article class="sutra reveal" style="--d:90ms"><p class="sutra__q">‘kauśalyaṁ hriyatām adhas tadadhikaṁ vāṇijyam atyunnataṁ deśasyāsya samunnatir janakathāmātre samādhīyatām’</p><p class="sutra__a">‘Let their skill be brought low, let trade be the more exalted, and let this country's advancement be confined to people's tales.’ This is the clearest picture of <b>economic colonialism</b> — not competition, but <b>destruction</b>.</p></article>
+</section>
+
+<section id="rev">
+  <div class="sechead"><span class="sechead__num">07</span>
+    <div><h2>For the Examination</h2><p>Everything at a glance</p></div></div>
+  <ul class="rev">
+<li class="reveal" style="--d:0ms">Source — Bhāratavijayanāṭakam, Act I; author — Paṇḍita Mathurāprasāda Dīkṣita.</li>
+<li class="reveal" style="--d:45ms">Form — drama (prose + verse); characters — merchant, weavers, foreigner, doorkeeper.</li>
+<li class="reveal" style="--d:90ms">The real price of the cloth — one hundred and twenty mudrās.</li>
+<li class="reveal" style="--d:135ms">The prices paid — fifty, forty and fifteen mudrās.</li>
+<li class="reveal" style="--d:180ms">Time taken to make it — six months, labouring day and night.</li>
+<li class="reveal" style="--d:225ms">The foreigner's aim — ‘let their skill be brought low’ — uprooting the craft.</li>
+<li class="reveal" style="--d:270ms">The weavers' final protest — ‘we shall make no more cloth.’</li>
+<li class="reveal" style="--d:315ms">Central theme — exploitation and the protection of swadeshi industry.</li>
+  </ul>
+</section>
+
+<footer class="foot">
+  <h4>Note</h4>
+  <p>This page is study material based on the ninth lesson of NCERT ‘Bhāsvatī’ (Class 11), ‘Vastravikrayaḥ’, compiled from the first act of ‘Bhāratavijayanāṭakam’ by Paṇḍita Mathurāprasāda Dīkṣita. The lesson is numbered ‘Chapter 8’ in some book lists and ‘Chapter 9’ in others — the content is the same.</p>
+</footer>
+
+</div>
+<script>
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var items = document.querySelectorAll('.reveal');
+  if (reduce || !('IntersectionObserver' in window)) {
+    items.forEach(function (el) { el.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    items.forEach(function (el) { io.observe(el); });
+  }
+
+  var scenes = Array.prototype.slice.call(document.querySelectorAll('.scene'));
+  var rail = document.getElementById('rail');
+  var playBtn = document.getElementById('playBtn');
+  var replayBtn = document.getElementById('replayBtn');
+  var idx = 0, timer = null, playing = false;
+
+  scenes.forEach(function () { rail.appendChild(document.createElement('span')); });
+  var dots = Array.prototype.slice.call(rail.children);
+
+  function paint() {
+    scenes.forEach(function (s, i) { s.classList.toggle('is-active', i <= idx); });
+    dots.forEach(function (d, i) { d.classList.toggle('on', i === idx); });
+  }
+  function step() {
+    if (idx < scenes.length - 1) {
+      idx++; paint();
+      var r = scenes[idx].getBoundingClientRect();
+      if (r.bottom > window.innerHeight - 40 || r.top < 60) {
+        scenes[idx].scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+      }
+    } else { stop(); }
+  }
+  function start() {
+    if (playing) return;
+    playing = true; playBtn.textContent = '\u275A\u275A';
+    if (idx >= scenes.length - 1) { idx = 0; paint(); }
+    timer = setInterval(step, 2600);
+  }
+  function stop() {
+    playing = false; clearInterval(timer);
+    playBtn.textContent = playBtn.getAttribute('data-label');
+  }
+  playBtn.setAttribute('data-label', playBtn.textContent);
+  playBtn.addEventListener('click', function () { playing ? stop() : start(); });
+  replayBtn.addEventListener('click', function () {
+    stop(); idx = 0; paint();
+    scenes[0].scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+  });
+
+  paint();
+  if (!reduce && 'IntersectionObserver' in window) {
+    var sio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting && !playing) {
+          var i = scenes.indexOf(e.target);
+          if (i > idx) { idx = i; paint(); }
+        }
+      });
+    }, { threshold: 0.6 });
+    scenes.forEach(function (s) { sio.observe(s); });
+  }
+})();
+</script>
+</body>
+</html>
