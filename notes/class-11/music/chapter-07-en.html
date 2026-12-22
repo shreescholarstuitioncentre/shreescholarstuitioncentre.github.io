@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Structure of the Tanpura — Chapter 7 Notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Tiro+Devanagari+Hindi:ital@0;1&family=Mukta:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#100e0d; --ink-2:#161312; --surface:#1b1716; --surface-2:#221d1b;
+  --border:rgba(255,255,255,.09); --border-strong:rgba(255,255,255,.16);
+  --text:#f3e9df; --dim:#b3a396; --dim-2:#8b7c70;
+  --gold:#d3a34d; --gold-dim:rgba(211,163,77,.16);
+  --rose:#c9556f; --rose-dim:rgba(201,85,111,.16);
+  --sage:#7f9c74; --sage-dim:rgba(127,156,116,.16);
+  --head:"'Instrument Serif', Georgia, serif"; --body:"'IBM Plex Sans', system-ui, sans-serif";
+  --mono:'IBM Plex Mono',ui-monospace,monospace;
+  --r:14px;
+}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--text);font-family:var(--body);line-height:1.75;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(900px 520px at 78% -8%,rgba(211,163,77,.10),transparent 62%),
+             radial-gradient(700px 480px at 6% 12%,rgba(201,85,111,.08),transparent 60%)}
+.wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:0 22px}
+
+/* progress */
+#prog{position:fixed;top:0;left:0;height:2px;width:0;background:var(--gold);z-index:60;transition:width .12s linear}
+
+/* hero */
+.hero{min-height:92vh;display:flex;flex-direction:column;justify-content:center;padding:84px 0 56px;position:relative}
+.kicker{font-family:var(--mono);font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:10px}
+.kicker::before{content:"";width:26px;height:1px;background:var(--gold);display:inline-block}
+h1{font-family:var(--head);font-weight:400;font-size:clamp(46px,8.5vw,92px);line-height:1.02;margin:18px 0 6px;letter-spacing:-.01em}
+h1 em{font-style:italic;color:var(--gold)}
+.h1sub{font-family:var(--head);font-size:clamp(18px,2.6vw,26px);color:var(--dim);margin-bottom:22px}
+.hero-lead{max-width:64ch;color:var(--dim);font-size:16.5px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 0}
+.chip{font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;padding:7px 12px;border:1px solid var(--border);
+  border-radius:999px;color:var(--dim);background:rgba(255,255,255,.02)}
+.chip b{color:var(--gold);font-weight:500}
+.hint{margin-top:30px;font-family:var(--mono);font-size:11px;color:var(--dim-2);letter-spacing:.08em;display:flex;align-items:center;gap:8px}
+.hint svg{animation:nudge 2.4s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+.hero-notes{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.hero-notes span{position:absolute;font-family:var(--mono);font-size:13px;color:rgba(211,163,77,.30);
+  animation:float 16s linear infinite}
+@keyframes float{0%{transform:translateY(20px);opacity:0}12%{opacity:1}88%{opacity:1}100%{transform:translateY(-120px);opacity:0}}
+
+/* scene shell */
+.scene{padding:64px 0 12px;position:relative}
+.scene + .scene{border-top:1px solid var(--border)}
+.slabel{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);
+  display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.slabel .num{width:30px;height:30px;border:1px solid var(--gold-dim);border-radius:50%;display:grid;place-items:center;
+  font-size:10.5px;color:var(--gold);background:var(--gold-dim);flex:none}
+h2{font-family:var(--head);font-weight:400;font-size:clamp(27px,4.2vw,42px);line-height:1.14;margin-bottom:16px}
+.story{font-family:var(--head);font-style:italic;font-size:clamp(17px,2.2vw,21px);color:var(--gold);
+  border-left:2px solid var(--gold-dim);padding:6px 0 6px 20px;margin:0 0 20px;max-width:62ch}
+.body p{color:var(--dim);max-width:70ch;margin-bottom:12px}
+.body p b{color:var(--text);font-weight:600}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:22px}
+.card--hero{background:linear-gradient(180deg,var(--surface-2),var(--surface));border-color:var(--border-strong);padding:26px}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:760px){.g2,.g4{grid-template-columns:1fr}}
+.kv{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim-2)}
+.kv + .vv{margin-top:6px;font-size:15px;color:var(--text)}
+.btn{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);
+  background:var(--gold);border:none;border-radius:999px;padding:11px 20px;cursor:pointer;transition:transform .18s ease,filter .18s ease}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.06)}
+.btn--ghost{background:transparent;color:var(--gold);border:1px solid var(--gold-dim)}
+.btn--ghost[aria-pressed="true"]{background:var(--gold-dim)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+/* note ladder */
+.ladder{display:flex;align-items:flex-end;gap:10px;margin-top:8px;min-height:190px}
+.step{flex:1;min-width:0;text-align:center;cursor:default}
+.bar{border-radius:8px 8px 3px 3px;background:rgba(255,255,255,.07);border:1px solid var(--border);
+  display:grid;place-items:end center;padding-bottom:8px;transition:background .25s,border-color .25s,transform .25s;height:0}
+.step.in .bar{height:var(--h)}
+.step .nm{font-size:19px;margin-top:9px;color:var(--text)}
+.step .tag{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:var(--dim-2);text-transform:uppercase}
+.step.komal .nm{color:var(--rose)}
+.step:hover .bar,.step.hot .bar{background:var(--rose-dim);border-color:var(--rose);transform:translateY(-4px)}
+.step.shuddha:hover .bar{background:var(--sage-dim);border-color:var(--sage)}
+
+/* svg paths */
+.pathbox{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:14px;margin-top:16px}
+.pathbox svg{width:100%;height:auto;display:block}
+.pth{fill:none;stroke-width:2.4;stroke-linecap:round;stroke-dasharray:1200;stroke-dashoffset:1200;transition:stroke-dashoffset 1.5s ease}
+.pth.on{stroke-dashoffset:0}
+.lbl{font-family:'IBM Plex Mono',monospace;font-size:11px;fill:#b3a396}
+.dot{opacity:0;transition:opacity .4s ease}
+.dot.on{opacity:1}
+
+/* pakad */
+.pakad{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}
+.sw{font-family:var(--mono);font-size:15px;padding:10px 15px;border-radius:10px;border:1px solid var(--border);
+  background:rgba(255,255,255,.03);color:var(--text);transition:all .25s ease}
+.sw.k{color:var(--rose)}
+.sw.on{background:var(--gold);color:var(--ink);border-color:var(--gold);transform:translateY(-3px)}
+.pakad-phrase{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.ph-sep{color:var(--dim-2);font-family:var(--mono);font-size:12px}
+
+/* role cards */
+.role{display:flex;gap:14px;align-items:flex-start}
+.role .big{font-family:var(--head);font-size:44px;line-height:1;color:var(--gold);min-width:52px}
+.role--alt .big{color:var(--sage)}
+
+/* usage bars */
+.usage{display:flex;flex-direction:column;gap:10px;margin-top:8px}
+.ubar{display:grid;grid-template-columns:44px 1fr 74px;gap:12px;align-items:center}
+.ubar .n{font-family:var(--mono);font-size:14px;color:var(--text)}
+.utrack{height:9px;background:rgba(255,255,255,.06);border-radius:99px;overflow:hidden}
+.ufill{height:100%;width:0;border-radius:99px;background:var(--gold);transition:width 1s ease}
+.ufill.low{background:var(--rose)}
+.ubar .v{font-family:var(--mono);font-size:10.5px;color:var(--dim-2);text-align:right}
+
+/* timeline steps */
+.steps{display:grid;gap:10px;margin-top:16px;counter-reset:s}
+.stepline{display:grid;grid-template-columns:34px 1fr;gap:14px;align-items:start;padding:12px 14px;
+  border:1px solid var(--border);border-radius:11px;background:rgba(255,255,255,.02);transition:border-color .2s,transform .2s}
+.stepline:hover{border-color:var(--gold-dim);transform:translateX(3px)}
+.stepline .i{font-family:var(--mono);font-size:11px;color:var(--gold);border:1px solid var(--gold-dim);
+  border-radius:8px;height:26px;display:grid;place-items:center}
+.stepline .t{font-size:14.5px;color:var(--dim)}
+.stepline .t b{color:var(--text)}
+
+/* split */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--border);border-radius:var(--r);overflow:hidden}
+@media(max-width:760px){.split{grid-template-columns:1fr}}
+.side{padding:22px;transition:background .25s}
+.side + .side{border-left:1px solid var(--border)}
+@media(max-width:760px){.side + .side{border-left:none;border-top:1px solid var(--border)}}
+.side:hover{background:rgba(255,255,255,.025)}
+.side h3{font-family:var(--head);font-weight:400;font-size:22px;margin-bottom:8px}
+.side .mono{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim-2)}
+.side ul{list-style:none;margin-top:12px}
+.side li{font-size:14px;color:var(--dim);padding:6px 0 6px 16px;position:relative}
+.side li::before{content:"";position:absolute;left:0;top:15px;width:6px;height:6px;border-radius:50%;background:var(--gold)}
+
+/* table */
+.tblwrap{overflow-x:auto;border:1px solid var(--border);border-radius:var(--r);margin-top:18px}
+table{border-collapse:collapse;width:100%;min-width:620px;font-size:14.5px}
+thead th{position:sticky;top:0;background:var(--surface-2);font-family:var(--mono);font-size:10.5px;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--dim);text-align:left;padding:14px 16px;
+  border-bottom:1px solid var(--border-strong);font-weight:500}
+tbody td{padding:13px 16px;border-bottom:1px solid var(--border);color:var(--dim)}
+tbody td:first-child{color:var(--text);font-weight:500}
+tbody tr:nth-child(even){background:rgba(255,255,255,.018)}
+tbody tr:hover td{background:rgba(211,163,77,.05);color:var(--text)}
+tbody tr:last-child td{border-bottom:none}
+
+/* accordion */
+details{border:1px solid var(--border);border-radius:11px;background:rgba(255,255,255,.02);margin-bottom:10px;overflow:hidden}
+details[open]{border-color:var(--gold-dim);background:rgba(211,163,77,.04)}
+summary{cursor:pointer;padding:15px 18px;font-size:15px;color:var(--text);list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:var(--mono);color:var(--gold);font-size:16px}
+details[open] summary::after{content:"–"}
+details .dbody{padding:0 18px 16px;color:var(--dim);font-size:14.5px}
+
+/* recall cards */
+.recall{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px}
+@media(max-width:860px){.recall{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:460px){.recall{grid-template-columns:1fr}}
+.rc{border:1px solid var(--border);border-radius:12px;padding:16px;background:var(--surface)}
+.rc .k{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim-2)}
+.rc .v{font-family:var(--head);font-size:22px;margin-top:6px;color:var(--text)}
+.mnemonic{margin-top:22px;padding:20px 22px;border-radius:var(--r);border:1px dashed var(--gold-dim);
+  background:var(--gold-dim);font-family:var(--head);font-style:italic;font-size:19px;color:var(--gold)}
+
+footer{margin-top:70px;padding:34px 0 46px;border-top:1px solid var(--border);
+  font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--dim-2);text-transform:uppercase}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+.rv:nth-child(2){transition-delay:.06s}.rv:nth-child(3){transition-delay:.12s}
+.rv:nth-child(4){transition-delay:.18s}.rv:nth-child(5){transition-delay:.24s}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}
+  .pth{stroke-dashoffset:0}
+  .step .bar{height:var(--h)}
+}
+
+.diagram{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:10px;margin-top:16px}
+.diagram svg{width:100%;height:auto;display:block}
+.dline{stroke:rgba(255,255,255,.12);stroke-width:1}
+.dshape{fill:rgba(211,163,77,.07);stroke:rgba(211,163,77,.55);stroke-width:1.6}
+.dstr{stroke:#c9b8a6;stroke-width:1.6;opacity:.55}
+.dstr.hi{stroke:var(--gold);stroke-width:2.4;opacity:1}
+.dlbl{font-family:'IBM Plex Mono',monospace;font-size:10.5px;fill:#b3a396;letter-spacing:.04em}
+.dlead{stroke:rgba(179,163,150,.45);stroke-width:1;stroke-dasharray:3 3}
+.dlab{opacity:0;transform:translateY(6px);transition:opacity .5s ease,transform .5s ease}
+.diagram.in .dlab{opacity:1;transform:none}
+.diagram.in .dlab:nth-of-type(1){transition-delay:.15s}
+.diagram.in .dlab:nth-of-type(2){transition-delay:.3s}
+.diagram.in .dlab:nth-of-type(3){transition-delay:.45s}
+.diagram.in .dlab:nth-of-type(4){transition-delay:.6s}
+.diagram.in .dlab:nth-of-type(5){transition-delay:.75s}
+.diagram.in .dlab:nth-of-type(6){transition-delay:.9s}
+
+.srow{display:grid;grid-template-columns:44px 1fr auto;gap:14px;align-items:center;padding:13px 15px;
+  border:1px solid var(--border);border-radius:11px;background:rgba(255,255,255,.02);margin-bottom:9px;
+  transition:border-color .25s,background .25s,transform .25s}
+.srow.on{border-color:var(--gold);background:rgba(211,163,77,.08);transform:translateX(4px)}
+.srow .no{font-family:var(--mono);font-size:11px;color:var(--gold);border:1px solid var(--gold-dim);
+  border-radius:7px;height:24px;display:grid;place-items:center}
+.srow .nm{font-size:15px}
+.srow .nm small{display:block;color:var(--dim-2);font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;margin-top:2px}
+.srow .nt{font-family:var(--mono);font-size:13px;color:var(--gold)}
+.toggle{display:inline-flex;border:1px solid var(--border);border-radius:999px;overflow:hidden}
+.toggle button{background:transparent;border:none;color:var(--dim);font-family:var(--mono);font-size:11.5px;
+  letter-spacing:.08em;text-transform:uppercase;padding:9px 16px;cursor:pointer;transition:background .2s,color .2s}
+.toggle button[aria-pressed="true"]{background:var(--gold);color:var(--ink)}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+
+<header class="hero">
+  <div class="hero-notes"><span style="left:4%;bottom:-10px;animation-duration:19.1s;animation-delay:6.1s">Sa</span><span style="left:21%;bottom:-10px;animation-duration:14.1s;animation-delay:8.89s">Pa</span><span style="left:17%;bottom:-10px;animation-duration:18.7s;animation-delay:6.96s">Sa</span><span style="left:20%;bottom:-10px;animation-duration:18.9s;animation-delay:1.92s">Sa</span><span style="left:87%;bottom:-10px;animation-duration:14.8s;animation-delay:0.79s">Sa</span><span style="left:60%;bottom:-10px;animation-duration:14.6s;animation-delay:6.84s">Pa</span><span style="left:78%;bottom:-10px;animation-duration:13.2s;animation-delay:1.21s">Sa</span><span style="left:54%;bottom:-10px;animation-duration:14.6s;animation-delay:4.44s">Sa</span><span style="left:53%;bottom:-10px;animation-duration:20.6s;animation-delay:4.74s">Sa</span><span style="left:29%;bottom:-10px;animation-duration:16.3s;animation-delay:9.41s">Pa</span><span style="left:87%;bottom:-10px;animation-duration:20.6s;animation-delay:7.12s">Sa</span><span style="left:26%;bottom:-10px;animation-duration:14.6s;animation-delay:4.62s">Sa</span></div>
+  <div class="wrap">
+    <div class="kicker">Class 11 · Music Theory · Chapter 7</div>
+    <h1>Structure of the Tanpura</h1>
+    <div class="h1sub">The whole chapter — scene by scene, told as a story</div>
+    <p class="hero-lead">The instrument tuned before riyaz becomes the base of all the music that follows. This page walks you through every part of the tanpura — first the story, then the structure, then the tuning, and finally exam preparation. Scroll down; each scene opens as you reach it.</p>
+    <div class="chips"><span class="chip">Class — Tata (string)</span><span class="chip">Strings — 4 main + tarab</span><span class="chip">Tuning — Pa · Sa · Sa · Sa</span><span class="chip">Jawari — bone</span><span class="chip">Function — drone</span><span class="chip">Nada — ahata</span></div>
+    <div class="hint">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8b7c70" stroke-width="2"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+      Scroll · press the buttons to run the animations
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="scene rv">
+    <div class="slabel"><span class="num">01</span>Scene 01 · Story</div>
+    <h2>Before the riyaz</h2>
+    <p class="story">“Tune the tanpura before you sing,” says the guru. The student asks why so early. The guru smiles — because the tanpura gives the ‘Sa’ on which the whole riyaz will rest.</p>
+    <div class="body"><p>The tanpura is a <b>Tata (string) instrument</b> whose job is to give the <b>drone</b>, not to play a Raga. Its sound is produced by plucking a string with the fingers, so it is <b>ahata nada</b>.</p></div>
+    <div class="grid g4"><div class="card rv"><div class="kv">Class</div><div class="vv">Tata · a drone instrument</div></div><div class="card rv"><div class="kv">Strings</div><div class="vv">4 main + tarab strings</div></div><div class="card rv"><div class="kv">Function</div><div class="vv">drone and purity of pitch</div></div><div class="card rv"><div class="kv">Famous</div><div class="vv">tanpuras of Miraj (Maharashtra)</div></div></div>
+  </section>
+
+  <section class="scene rv">
+    <div class="slabel"><span class="num">02</span>Scene 02 · Structure</div>
+    <h2>Six parts, one base</h2>
+    <p class="story">“Every part has one job,” says the guru, “to give birth to the sound and to let it ring.”</p>
+    <div class="body"><p>The main parts — <b>tumba</b> (the gourd resonator), <b>dandi</b> (neck), <b>jawari</b> (the bone bridge), <b>pegs</b> (for tuning), <b>strings</b> and the <b>chikari</b>. Watch the labels appear on the drawing below.</p></div>
+    <div class="diagram rv">
+    <svg viewBox="0 0 720 430" role="img" aria-label="tanpura parts">
+      <!-- neck -->
+      <polygon class="dshape" points="336,58 384,58 378,300 342,300"/>
+      <!-- tumba -->
+      <circle class="dshape" cx="360" cy="342" r="70"/>
+      <!-- bridge -->
+      <rect class="dshape" x="330" y="300" width="60" height="12" rx="3"/>
+      <!-- pegs -->
+      <circle class="dshape" cx="318" cy="80" r="8"/><circle class="dshape" cx="318" cy="104" r="8"/>
+      <circle class="dshape" cx="318" cy="128" r="8"/><circle class="dshape" cx="318" cy="152" r="8"/>
+      <!-- strings -->
+      <line class="dstr" x1="348" y1="70" x2="348" y2="304"/>
+      <line class="dstr" x1="356" y1="70" x2="356" y2="304"/>
+      <line class="dstr" x1="364" y1="70" x2="364" y2="304"/>
+      <line class="dstr hi" x1="372" y1="70" x2="372" y2="304"/>
+      <!-- labels -->
+      <g class="dlab"><line class="dlead" x1="290" y1="342" x2="196" y2="342"/><text class="dlbl" x="40" y="346">Tumba</text></g>
+      <g class="dlab"><line class="dlead" x1="384" y1="200" x2="470" y2="200"/><text class="dlbl" x="478" y="204">Dandi</text></g>
+      <g class="dlab"><line class="dlead" x1="390" y1="306" x2="470" y2="292"/><text class="dlbl" x="478" y="296">Jawari</text></g>
+      <g class="dlab"><line class="dlead" x1="310" y1="104" x2="196" y2="104"/><text class="dlbl" x="40" y="108">Pegs</text></g>
+      <g class="dlab"><line class="dlead" x1="356" y1="130" x2="196" y2="150"/><text class="dlbl" x="40" y="154">Strings</text></g>
+      <g class="dlab"><line class="dlead" x1="372" y1="230" x2="470" y2="240"/><text class="dlbl" x="478" y="244">Chikari</text></g>
+    </svg></div>
+    <p style="margin-top:12px;color:var(--dim);font-size:14px">Remember — the tumba resonates, the jawari gives overtones, the pegs tune, and the chikari gives the bright ring.</p>
+  </section>
+
+  <section class="scene rv">
+    <div class="slabel"><span class="num">03</span>Scene 03 · The four strings</div>
+    <h2>First ‘Pa’, then three ‘Sa’</h2>
+    <p class="story">“Listen,” says the guru, “the first string is deep, the last is bright — and the two in between are steady.”</p>
+    <div class="body"><p>Tuning order — <b>1. mandra Pa</b>, <b>2. mandra Sa</b>, <b>3. madhya Sa</b>, <b>4. madhya Sa (chikari)</b>. Press ‘tune’ — the strings light up one by one.</p></div>
+    <div class="card">
+      <div class="srow"><div class="no">1</div><div class="nm">First string<small>thickest · brass</small></div><div class="nt">Mandra Pa (or Ma)</div></div><div class="srow"><div class="no">2</div><div class="nm">Second string<small>the base note</small></div><div class="nt">Mandra Sa</div></div><div class="srow"><div class="no">3</div><div class="nm">Third string<small>steadiness</small></div><div class="nt">Madhya Sa</div></div><div class="srow"><div class="no">4</div><div class="nm">Fourth string (chikari)<small>bright ring</small></div><div class="nt">Madhya Sa</div></div>
+      <div class="row" style="margin-top:14px"><button class="btn" id="playStr">Tune</button></div>
+    </div>
+  </section>
+
+  <section class="scene rv">
+    <div class="slabel"><span class="num">04</span>Scene 04 · The jawari</div>
+    <h2>The secret of the ring</h2>
+    <p class="story">“This little piece of bone changes the whole instrument’s voice,” says the guru.</p>
+    <div class="body"><p>The <b>jawari</b> surface is curved; it breaks the string’s vibration into many <b>overtones</b>. A well-set jawari gives depth and brightness; worn grooves make the tone dull — then the jawari must be reset (‘jawari bithana’).</p></div>
+    <div class="grid g2">
+      <div class="card"><div class="kv">Jawari</div><div class="vv">curved bone bridge</div></div>
+      <div class="card"><div class="kv">Effect</div><div class="vv">overtones · resonance · tone</div></div>
+    </div>
+  </section>
+
+  <section class="scene rv">
+    <div class="slabel"><span class="num">05</span>Scene 05 · Tarab strings</div>
+    <h2>Never plucked, yet always ringing</h2>
+    <p class="story">“Nobody touches these,” says the guru, “yet they sing.”</p>
+    <div class="body"><p>A Miraj tanpura carries <b>11 to 13</b> thin tarab strings. They ring by <b>sympathetic vibration</b> as soon as the main strings sound their notes. This makes the drone rich, bright and wide.</p></div>
+    <div class="grid g2">
+      <div class="card"><div class="kv">Tarab strings</div><div class="vv">11 – 13</div></div>
+      <div class="card"><div class="kv">Principle</div><div class="vv">sympathetic resonance</div></div>
+    </div>
+  </section>
+
+  <section class="scene rv">
+    <div class="slabel"><span class="num">06</span>Scene 06 · Tuning to the Raga</div>
+    <h2>‘Pa’ or ‘Ma’ — the Raga decides</h2>
+    <p class="story">“Where Pancham is omitted,” says the guru, “tune the first string to ‘Ma’ — otherwise the drone works against the Raga.”</p>
+    <div class="body"><p>In most Ragas the first string is tuned to <b>mandra Pa</b>. In Ragas where Pa is omitted — Marwa, Pooriya, Malkauns, Todi — it is tuned to <b>mandra Ma</b>. Use the toggle below.</p></div>
+    <div class="card card--hero">
+      <div class="row" style="justify-content:space-between">
+        <div>
+          <div class="kv">First string</div>
+          <div class="vv" style="font-family:var(--head);font-size:30px" id="firstNote">Mandra Pa</div>
+        </div>
+        <div class="toggle" id="noteToggle">
+          <button data-note="Mandra Pa" data-why="In most Ragas Pancham is a stable note, so the first string is tuned to ‘Pa’." aria-pressed="true">On Pa</button>
+          <button data-note="Mandra Ma" data-why="Where Pancham is omitted (Marwa, Pooriya, Malkauns, Todi), the first string is tuned to ‘Ma’." aria-pressed="false">On Ma</button>
+        </div>
+      </div>
+      <p id="noteWhy" style="margin-top:16px;color:var(--dim);font-size:14px">In most Ragas Pancham is a stable note, so the first string is tuned to ‘Pa’.</p>
+    </div>
+  </section>
+
+  <section class="scene rv">
+    <div class="slabel"><span class="num">07</span>Scene 07 · How it is played</div>
+    <h2>Two fingers, one cycle</h2>
+    <p class="story">“Don’t pluck together,” says the guru. “Pluck in order — only then does the ring appear.”</p>
+    <div class="body"><p>The tanpura is played with the <b>index and middle fingers</b>; the strings are plucked in order and the fourth (chikari) gets a light ring. That cycle then continues without a break.</p></div>
+    <div class="steps"><div class="stepline"><div class="i">01</div><div class="t">First string — mandra Pa</div></div><div class="stepline"><div class="i">02</div><div class="t">Second — mandra Sa</div></div><div class="stepline"><div class="i">03</div><div class="t">Third — madhya Sa</div></div><div class="stepline"><div class="i">04</div><div class="t">Fourth — chikari, light ring</div></div></div>
+  </section>
+
+  <section class="scene rv">
+    <div class="slabel"><span class="num">08</span>Scene 08 · Why the drone matters</div>
+    <h2>The base of ‘Sa’, the purity of notes</h2>
+    <p class="story">“The tanpura says nothing,” says the guru, “yet it reminds you of the true note at every moment.”</p>
+    <div class="body"><p>Hearing ‘Sa’ and ‘Pa’ (or ‘Ma’) continuously gives the singer a constant base, keeps the notes from drifting and gives the listener a tonal floor. That is why the tanpura is called the instrument that ‘silently does a guru’s work’.</p></div>
+    <div class="grid g4">
+      <div class="card"><div class="kv">Base</div><div class="vv">Sa and Pa</div></div>
+      <div class="card"><div class="kv">Purity</div><div class="vv">shruti-shuddhi</div></div>
+      <div class="card"><div class="kv">Attention</div><div class="vv">attention, focus</div></div>
+      <div class="card"><div class="kv">Teaching</div><div class="vv">foundation instrument</div></div>
+    </div>
+  </section>
+
+  <section class="scene rv">
+    <div class="slabel"><span class="num">09</span>Scene 09 · Types</div>
+    <h2>One instrument, four forms</h2>
+    <p class="story">“The size changes, the job does not,” says the guru.</p>
+    <div class="body"><p><b>Simple tanpura</b> — four strings, no tarab; <b>Miraj tanpura</b> — with tarab strings; <b>tanpuri</b> — smaller, higher pitch; <b>electronic</b> — a device producing the drone (convenient, but no substitute for real resonance).</p></div>
+    <div class="grid g4">
+      <div class="card"><div class="kv">Simple</div><div class="vv">4 strings, no tarab</div></div>
+      <div class="card"><div class="kv">Miraj</div><div class="vv">with tarab</div></div>
+      <div class="card"><div class="kv">Tanpuri</div><div class="vv">smaller, higher</div></div>
+      <div class="card"><div class="kv">Electronic</div><div class="vv">device drone</div></div>
+    </div>
+  </section>
+
+  <section class="scene rv">
+    <div class="slabel"><span class="num">10</span>Scene 10 · Comparison</div>
+    <h2>Tanpura, sitar and harmonium</h2>
+    <div class="body"><p>All three are used in music — but their roles are different.</p></div>
+    <div class="tblwrap"><table>
+      <thead><tr><th>Basis</th><th>Tanpura</th><th>Sitar</th><th>Harmonium</th></tr></thead>
+      <tbody><tr><td>Class</td><td>Tata (string)</td><td>Tata (string)</td><td>Sushira (wind)</td></tr><tr><td>Frets</td><td>none</td><td>present</td><td>keys</td></tr><tr><td>Function</td><td>drone (tonal base)</td><td>playing Raga and gat</td><td>accompaniment / drone</td></tr><tr><td>Overtones</td><td>natural, rich</td><td>rich</td><td>limited</td></tr><tr><td>Strings/keys</td><td>4 main + tarab</td><td>many strings</td><td>keys</td></tr></tbody>
+    </table></div>
+  </section>
+
+  <section class="scene rv">
+    <div class="slabel"><span class="num">11</span>Scene 11 · Exam corner</div>
+    <h2>How to score full marks</h2>
+    <div class="body"><p>When writing on the tanpura, include these points. Click to open each.</p></div>
+    <details><summary>How to write the structure answer?</summary><div class="dbody">Introduction (tata instrument, drone) → list of parts (tumba, dandi, jawari, pegs, strings, chikari, tarab) → functions of any three → tuning → importance. Draw a labelled sketch — presentation marks improve.</div></details><details><summary>Care while writing the tuning?</summary><div class="dbody">Always give the order — first mandra Pa (or Ma), second mandra Sa, third and fourth madhya Sa. Write the sentence about ‘Ma in Ragas where Pa is omitted’ separately.</div></details><details><summary>Most frequently asked questions?</summary><div class="dbody">Parts of the tanpura; tuning of the four strings; function of the jawari; chikari and kharaj; tarab strings; tanpura vs tanpuri; importance; care of the instrument.</div></details><details><summary>Jawari vs peg?</summary><div class="dbody">The jawari decides tone quality and overtones (a fixed part); the peg changes pitch (a moving part). One gives ‘quality’, the other ‘pitch’.</div></details>
+  </section>
+
+  <section class="scene rv">
+    <div class="slabel"><span class="num">12</span>Scene 12 · Recall</div>
+    <h2>The tanpura at a glance</h2>
+    <div class="recall"><div class="rc rv"><div class="k">Class</div><div class="v">Tata instrument</div></div><div class="rc rv"><div class="k">Strings</div><div class="v">4 + tarab 11–13</div></div><div class="rc rv"><div class="k">Tuning</div><div class="v">Pa · Sa · Sa · Sa</div></div><div class="rc rv"><div class="k">Jawari</div><div class="v">bone bridge</div></div><div class="rc rv"><div class="k">Chikari</div><div class="v">thinnest string</div></div><div class="rc rv"><div class="k">Function</div><div class="v">drone</div></div><div class="rc rv"><div class="k">Famous</div><div class="v">Miraj</div></div><div class="rc rv"><div class="k">Nada</div><div class="v">ahata</div></div></div>
+    <div class="mnemonic">Mnemonic — “Four strings, four pegs, one jawari; the cycle ‘Pa-Sa-Sa-Sa’; the tanpura never speaks — yet it teaches the note.”</div>
+  </section>
+
+  <footer>Chapter 7 · Structure of the Tanpura · Class 11 Music Theory — notes (English)</footer>
+</main>
+
+<script>
+const prog=document.getElementById('prog');
+addEventListener('scroll',()=>{const h=document.documentElement;
+  prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';},{passive:true});
+
+const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+// ladder: grow bars + mark steps
+const ladder=document.querySelectorAll('.step');
+const io2=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){
+  ladder.forEach((s,i)=>setTimeout(()=>s.classList.add('in'),i*70));io2.disconnect();}})},{threshold:.3});
+if(ladder.length)io2.observe(ladder[0]);
+
+// aroha / avaroha paths
+function showPath(which){
+  document.querySelectorAll('.pth').forEach(p=>p.classList.toggle('on',p.dataset.k===which));
+  document.querySelectorAll('.dot').forEach(d=>d.classList.toggle('on',d.dataset.k===which));
+  document.querySelectorAll('[data-btn]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.btn===which)));
+}
+document.querySelectorAll('[data-btn]').forEach(b=>b.addEventListener('click',()=>showPath(b.dataset.btn)));
+// show aroha by default so the chart is never empty
+window.addEventListener('load',()=>setTimeout(()=>showPath('a'),350));
+
+// pakad sequence
+const playBtn=document.getElementById('playPakad');
+if(playBtn){playBtn.addEventListener('click',()=>{
+  const chips=[...document.querySelectorAll('.sw')];
+  chips.forEach(c=>c.classList.remove('on'));
+  chips.forEach((c,i)=>setTimeout(()=>{
+    chips.forEach(x=>x.classList.remove('on'));
+    c.classList.add('on');
+    if(i===chips.length-1)setTimeout(()=>{chips.forEach(x=>x.classList.add('on'));},420);
+  },i*380));
+});}
+
+// usage bars
+const io3=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){
+  e.target.querySelectorAll('.ufill').forEach((f,i)=>setTimeout(()=>{f.style.width=f.dataset.w;},i*120));
+  io3.unobserve(e.target);}})},{threshold:.35});
+const ub=document.querySelector('.usage');if(ub)io3.observe(ub);
+
+// strings play sequence
+const playStr=document.getElementById('playStr');
+if(playStr){playStr.addEventListener('click',()=>{
+  const rows=[...document.querySelectorAll('.srow')];
+  rows.forEach(r=>r.classList.remove('on'));
+  rows.forEach((r,i)=>setTimeout(()=>{r.classList.add('on');
+    if(i===rows.length-1)setTimeout(()=>rows.forEach(x=>x.classList.add('on')),500);},i*430));
+});}
+
+// Pa / Ma toggle for the first string
+const firstNote=document.getElementById('firstNote');
+const toggleNote=document.getElementById('noteToggle');
+if(toggleNote&&firstNote){
+  toggleNote.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{
+    toggleNote.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+    firstNote.textContent=b.dataset.note;
+    document.getElementById('noteWhy').textContent=b.dataset.why;
+  }));
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>तानपूरे की संरचना — अध्याय 7 नोट्स</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Tiro+Devanagari+Hindi:ital@0;1&family=Mukta:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#100e0d; --ink-2:#161312; --surface:#1b1716; --surface-2:#221d1b;
+  --border:rgba(255,255,255,.09); --border-strong:rgba(255,255,255,.16);
+  --text:#f3e9df; --dim:#b3a396; --dim-2:#8b7c70;
+  --gold:#d3a34d; --gold-dim:rgba(211,163,77,.16);
+  --rose:#c9556f; --rose-dim:rgba(201,85,111,.16);
+  --sage:#7f9c74; --sage-dim:rgba(127,156,116,.16);
+  --head:"'Tiro Devanagari Hindi', Georgia, serif"; --body:"'Mukta', 'Noto Sans Devanagari', system-ui, sans-serif";
+  --mono:'IBM Plex Mono',ui-monospace,monospace;
+  --r:14px;
+}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--text);font-family:var(--body);line-height:1.75;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(900px 520px at 78% -8%,rgba(211,163,77,.10),transparent 62%),
+             radial-gradient(700px 480px at 6% 12%,rgba(201,85,111,.08),transparent 60%)}
+.wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:0 22px}
+
+/* progress */
+#prog{position:fixed;top:0;left:0;height:2px;width:0;background:var(--gold);z-index:60;transition:width .12s linear}
+
+/* hero */
+.hero{min-height:92vh;display:flex;flex-direction:column;justify-content:center;padding:84px 0 56px;position:relative}
+.kicker{font-family:var(--mono);font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:10px}
+.kicker::before{content:"";width:26px;height:1px;background:var(--gold);display:inline-block}
+h1{font-family:var(--head);font-weight:400;font-size:clamp(46px,8.5vw,92px);line-height:1.02;margin:18px 0 6px;letter-spacing:-.01em}
+h1 em{font-style:italic;color:var(--gold)}
+.h1sub{font-family:var(--head);font-size:clamp(18px,2.6vw,26px);color:var(--dim);margin-bottom:22px}
+.hero-lead{max-width:64ch;color:var(--dim);font-size:16.5px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 0}
+.chip{font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;padding:7px 12px;border:1px solid var(--border);
+  border-radius:999px;color:var(--dim);background:rgba(255,255,255,.02)}
+.chip b{color:var(--gold);font-weight:500}
+.hint{margin-top:30px;font-family:var(--mono);font-size:11px;color:var(--dim-2);letter-spacing:.08em;display:flex;align-items:center;gap:8px}
+.hint svg{animation:nudge 2.4s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+.hero-notes{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.hero-notes span{position:absolute;font-family:var(--mono);font-size:13px;color:rgba(211,163,77,.30);
+  animation:float 16s linear infinite}
+@keyframes float{0%{transform:translateY(20px);opacity:0}12%{opacity:1}88%{opacity:1}100%{transform:translateY(-120px);opacity:0}}
+
+/* scene shell */
+.scene{padding:64px 0 12px;position:relative}
+.scene + .scene{border-top:1px solid var(--border)}
+.slabel{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);
+  display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.slabel .num{width:30px;height:30px;border:1px solid var(--gold-dim);border-radius:50%;display:grid;place-items:center;
+  font-size:10.5px;color:var(--gold);background:var(--gold-dim);flex:none}
+h2{font-family:var(--head);font-weight:400;font-size:clamp(27px,4.2vw,42px);line-height:1.14;margin-bottom:16px}
+.story{font-family:var(--head);font-style:italic;font-size:clamp(17px,2.2vw,21px);color:var(--gold);
+  border-left:2px solid var(--gold-dim);padding:6px 0 6px 20px;margin:0 0 20px;max-width:62ch}
+.body p{color:var(--dim);max-width:70ch;margin-bottom:12px}
+.body p b{color:var(--text);font-weight:600}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:22px}
+.card--hero{background:linear-gradient(180deg,var(--surface-2),var(--surface));border-color:var(--border-strong);padding:26px}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:760px){.g2,.g4{grid-template-columns:1fr}}
+.kv{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim-2)}
+.kv + .vv{margin-top:6px;font-size:15px;color:var(--text)}
+.btn{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);
+  background:var(--gold);border:none;border-radius:999px;padding:11px 20px;cursor:pointer;transition:transform .18s ease,filter .18s ease}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.06)}
+.btn--ghost{background:transparent;color:var(--gold);border:1px solid var(--gold-dim)}
+.btn--ghost[aria-pressed="true"]{background:var(--gold-dim)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+/* note ladder */
+.ladder{display:flex;align-items:flex-end;gap:10px;margin-top:8px;min-height:190px}
+.step{flex:1;min-width:0;text-align:center;cursor:default}
+.bar{border-radius:8px 8px 3px 3px;background:rgba(255,255,255,.07);border:1px solid var(--border);
+  display:grid;place-items:end center;padding-bottom:8px;transition:background .25s,border-color .25s,transform .25s;height:0}
+.step.in .bar{height:var(--h)}
+.step .nm{font-size:19px;margin-top:9px;color:var(--text)}
+.step .tag{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:var(--dim-2);text-transform:uppercase}
+.step.komal .nm{color:var(--rose)}
+.step:hover .bar,.step.hot .bar{background:var(--rose-dim);border-color:var(--rose);transform:translateY(-4px)}
+.step.shuddha:hover .bar{background:var(--sage-dim);border-color:var(--sage)}
+
+/* svg paths */
+.pathbox{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:14px;margin-top:16px}
+.pathbox svg{width:100%;height:auto;display:block}
+.pth{fill:none;stroke-width:2.4;stroke-linecap:round;stroke-dasharray:1200;stroke-dashoffset:1200;transition:stroke-dashoffset 1.5s ease}
+.pth.on{stroke-dashoffset:0}
+.lbl{font-family:'IBM Plex Mono',monospace;font-size:11px;fill:#b3a396}
+.dot{opacity:0;transition:opacity .4s ease}
+.dot.on{opacity:1}
+
+/* pakad */
+.pakad{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}
+.sw{font-family:var(--mono);font-size:15px;padding:10px 15px;border-radius:10px;border:1px solid var(--border);
+  background:rgba(255,255,255,.03);color:var(--text);transition:all .25s ease}
+.sw.k{color:var(--rose)}
+.sw.on{background:var(--gold);color:var(--ink);border-color:var(--gold);transform:translateY(-3px)}
+.pakad-phrase{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.ph-sep{color:var(--dim-2);font-family:var(--mono);font-size:12px}
+
+/* role cards */
+.role{display:flex;gap:14px;align-items:flex-start}
+.role .big{font-family:var(--head);font-size:44px;line-height:1;color:var(--gold);min-width:52px}
+.role--alt .big{color:var(--sage)}
+
+/* usage bars */
+.usage{display:flex;flex-direction:column;gap:10px;margin-top:8px}
+.ubar{display:grid;grid-template-columns:44px 1fr 74px;gap:12px;align-items:center}
+.ubar .n{font-family:var(--mono);font-size:14px;color:var(--text)}
+.utrack{height:9px;background:rgba(255,255,255,.06);border-radius:99px;overflow:hidden}
+.ufill{height:100%;width:0;border-radius:99px;background:var(--gold);transition:width 1s ease}
+.ufill.low{background:var(--rose)}
+.ubar .v{font-family:var(--mono);font-size:10.5px;color:var(--dim-2);text-align:right}
+
+/* timeline steps */
+.steps{display:grid;gap:10px;margin-top:16px;counter-reset:s}
+.stepline{display:grid;grid-template-columns:34px 1fr;gap:14px;align-items:start;padding:12px 14px;
+  border:1px solid var(--border);border-radius:11px;background:rgba(255,255,255,.02);transition:border-color .2s,transform .2s}
+.stepline:hover{border-color:var(--gold-dim);transform:translateX(3px)}
+.stepline .i{font-family:var(--mono);font-size:11px;color:var(--gold);border:1px solid var(--gold-dim);
+  border-radius:8px;height:26px;display:grid;place-items:center}
+.stepline .t{font-size:14.5px;color:var(--dim)}
+.stepline .t b{color:var(--text)}
+
+/* split */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--border);border-radius:var(--r);overflow:hidden}
+@media(max-width:760px){.split{grid-template-columns:1fr}}
+.side{padding:22px;transition:background .25s}
+.side + .side{border-left:1px solid var(--border)}
+@media(max-width:760px){.side + .side{border-left:none;border-top:1px solid var(--border)}}
+.side:hover{background:rgba(255,255,255,.025)}
+.side h3{font-family:var(--head);font-weight:400;font-size:22px;margin-bottom:8px}
+.side .mono{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim-2)}
+.side ul{list-style:none;margin-top:12px}
+.side li{font-size:14px;color:var(--dim);padding:6px 0 6px 16px;position:relative}
+.side li::before{content:"";position:absolute;left:0;top:15px;width:6px;height:6px;border-radius:50%;background:var(--gold)}
+
+/* table */
+.tblwrap{overflow-x:auto;border:1px solid var(--border);border-radius:var(--r);margin-top:18px}
+table{border-collapse:collapse;width:100%;min-width:620px;font-size:14.5px}
+thead th{position:sticky;top:0;background:var(--surface-2);font-family:var(--mono);font-size:10.5px;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--dim);text-align:left;padding:14px 16px;
+  border-bottom:1px solid var(--border-strong);font-weight:500}
+tbody td{padding:13px 16px;border-bottom:1px solid var(--border);color:var(--dim)}
+tbody td:first-child{color:var(--text);font-weight:500}
+tbody tr:nth-child(even){background:rgba(255,255,255,.018)}
+tbody tr:hover td{background:rgba(211,163,77,.05);color:var(--text)}
+tbody tr:last-child td{border-bottom:none}
+
+/* accordion */
+details{border:1px solid var(--border);border-radius:11px;background:rgba(255,255,255,.02);margin-bottom:10px;overflow:hidden}
+details[open]{border-color:var(--gold-dim);background:rgba(211,163,77,.04)}
+summary{cursor:pointer;padding:15px 18px;font-size:15px;color:var(--text);list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:var(--mono);color:var(--gold);font-size:16px}
+details[open] summary::after{content:"–"}
+details .dbody{padding:0 18px 16px;color:var(--dim);font-size:14.5px}
+
+/* recall cards */
+.recall{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px}
+@media(max-width:860px){.recall{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:460px){.recall{grid-template-columns:1fr}}
+.rc{border:1px solid var(--border);border-radius:12px;padding:16px;background:var(--surface)}
+.rc .k{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim-2)}
+.rc .v{font-family:var(--head);font-size:22px;margin-top:6px;color:var(--text)}
+.mnemonic{margin-top:22px;padding:20px 22px;border-radius:var(--r);border:1px dashed var(--gold-dim);
+  background:var(--gold-dim);font-family:var(--head);font-style:italic;font-size:19px;color:var(--gold)}
+
+footer{margin-top:70px;padding:34px 0 46px;border-top:1px solid var(--border);
+  font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--dim-2);text-transform:uppercase}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+.rv:nth-child(2){transition-delay:.06s}.rv:nth-child(3){transition-delay:.12s}
+.rv:nth-child(4){transition-delay:.18s}.rv:nth-child(5){transition-delay:.24s}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}
+  .pth{stroke-dashoffset:0}
+  .step .bar{height:var(--h)}
+}
+
+.diagram{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:10px;margin-top:16px}
+.diagram svg{width:100%;height:auto;display:block}
+.dline{stroke:rgba(255,255,255,.12);stroke-width:1}
+.dshape{fill:rgba(211,163,77,.07);stroke:rgba(211,163,77,.55);stroke-width:1.6}
+.dstr{stroke:#c9b8a6;stroke-width:1.6;opacity:.55}
+.dstr.hi{stroke:var(--gold);stroke-width:2.4;opacity:1}
+.dlbl{font-family:'IBM Plex Mono',monospace;font-size:10.5px;fill:#b3a396;letter-spacing:.04em}
+.dlead{stroke:rgba(179,163,150,.45);stroke-width:1;stroke-dasharray:3 3}
+.dlab{opacity:0;transform:translateY(6px);transition:opacity .5s ease,transform .5s ease}
+.diagram.in .dlab{opacity:1;transform:none}
+.diagram.in .dlab:nth-of-type(1){transition-delay:.15s}
+.diagram.in .dlab:nth-of-type(2){transition-delay:.3s}
+.diagram.in .dlab:nth-of-type(3){transition-delay:.45s}
+.diagram.in .dlab:nth-of-type(4){transition-delay:.6s}
+.diagram.in .dlab:nth-of-type(5){transition-delay:.75s}
+.diagram.in .dlab:nth-of-type(6){transition-delay:.9s}
+
+.srow{display:grid;grid-template-columns:44px 1fr auto;gap:14px;align-items:center;padding:13px 15px;
+  border:1px solid var(--border);border-radius:11px;background:rgba(255,255,255,.02);margin-bottom:9px;
+  transition:border-color .25s,background .25s,transform .25s}
+.srow.on{border-color:var(--gold);background:rgba(211,163,77,.08);transform:translateX(4px)}
+.srow .no{font-family:var(--mono);font-size:11px;color:var(--gold);border:1px solid var(--gold-dim);
+  border-radius:7px;height:24px;display:grid;place-items:center}
+.srow .nm{font-size:15px}
+.srow .nm small{display:block;color:var(--dim-2);font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;margin-top:2px}
+.srow .nt{font-family:var(--mono);font-size:13px;color:var(--gold)}
+.toggle{display:inline-flex;border:1px solid var(--border);border-radius:999px;overflow:hidden}
+.toggle button{background:transparent;border:none;color:var(--dim);font-family:var(--mono);font-size:11.5px;
+  letter-spacing:.08em;text-transform:uppercase;padding:9px 16px;cursor:pointer;transition:background .2s,color .2s}
+.toggle button[aria-pressed="true"]{background:var(--gold);color:var(--ink)}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+
+<header class="hero">
+  <div class="hero-notes"><span style="left:4%;bottom:-10px;animation-duration:19.1s;animation-delay:6.1s">सा</span><span style="left:21%;bottom:-10px;animation-duration:14.1s;animation-delay:8.89s">प</span><span style="left:17%;bottom:-10px;animation-duration:18.7s;animation-delay:6.96s">सा</span><span style="left:20%;bottom:-10px;animation-duration:18.9s;animation-delay:1.92s">सा</span><span style="left:87%;bottom:-10px;animation-duration:14.8s;animation-delay:0.79s">सा</span><span style="left:60%;bottom:-10px;animation-duration:14.6s;animation-delay:6.84s">प</span><span style="left:78%;bottom:-10px;animation-duration:13.2s;animation-delay:1.21s">सा</span><span style="left:54%;bottom:-10px;animation-duration:14.6s;animation-delay:4.44s">सा</span><span style="left:53%;bottom:-10px;animation-duration:20.6s;animation-delay:4.74s">सा</span><span style="left:29%;bottom:-10px;animation-duration:16.3s;animation-delay:9.41s">प</span><span style="left:87%;bottom:-10px;animation-duration:20.6s;animation-delay:7.12s">सा</span><span style="left:26%;bottom:-10px;animation-duration:14.6s;animation-delay:4.62s">सा</span></div>
+  <div class="wrap">
+    <div class="kicker">कक्षा 11 · संगीत शास्त्र · अध्याय 7</div>
+    <h1>तानपूरे की संरचना</h1>
+    <div class="h1sub">पूरा अध्याय — दृश्य-दर-दृश्य, कहानी की तरह</div>
+    <p class="hero-lead">रियाज़ से पहले जो वाद्य मिलाया जाता है, वही पूरे संगीत का आधार बन जाता है। यह पेज आपको तानपूरे के हर अंग से मिलाएगा — पहले कहानी, फिर संरचना, फिर स्वर-मिलान, और अंत में परीक्षा की तैयारी। नीचे स्क्रॉल कीजिए — हर दृश्य अपने आप खुलेगा।</p>
+    <div class="chips"><span class="chip">वर्ग — तत (तंतु)</span><span class="chip">तार — 4 मुख्य + तरब</span><span class="chip">मिलान — प · सा · सा · सा</span><span class="chip">जवारी — हड्डी</span><span class="chip">कार्य — ड्रोन</span><span class="chip">नाद — आहत</span></div>
+    <div class="hint">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8b7c70" stroke-width="2"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+      स्क्रॉल कीजिए · बटन दबाकर एनिमेशन चलाइए
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="scene rv">
+    <div class="slabel"><span class="num">01</span>दृश्य 01 · कहानी</div>
+    <h2>रियाज़ से पहले</h2>
+    <p class="story">“गाने से पहले तानपूरा मिलाओ,” गुरु कहते हैं। शिष्य पूछता है — इतनी जल्दी क्यों? गुरु मुस्कुराते हैं — क्योंकि तानपूरा वह ‘सा’ देता है जिस पर पूरा रियाज़ टिकेगा।</p>
+    <div class="body"><p>तानपूरा <b>तत (तंतु) वर्ग</b> का वाद्य है और इसका काम है <b>ड्रोन (आधार स्वर)</b> देना — राग नहीं बजाना। इसकी ध्वनि अंगुली से तार खींचने से बनती है, इसलिए यह <b>आहत नाद</b> है।</p></div>
+    <div class="grid g4"><div class="card rv"><div class="kv">वर्ग</div><div class="vv">तत वाद्य · स्वर-वाद्य</div></div><div class="card rv"><div class="kv">तार</div><div class="vv">4 मुख्य + तरब के तार</div></div><div class="card rv"><div class="kv">कार्य</div><div class="vv">ड्रोन और श्रुति-शुद्धि</div></div><div class="card rv"><div class="kv">प्रसिद्ध</div><div class="vv">मिरज (महाराष्ट्र) के तानपूरे</div></div></div>
+  </section>
+
+  <section class="scene rv">
+    <div class="slabel"><span class="num">02</span>दृश्य 02 · संरचना</div>
+    <h2>छह अंग, एक आधार</h2>
+    <p class="story">“हर अंग का एक ही काम है,” गुरु कहते हैं, “ध्वनि को जन्म देना और उसे गूँजाना।”</p>
+    <div class="body"><p>तानपूरे के मुख्य अंग — <b>तूँबा</b> (कद्दू की ध्वनि-गुहा), <b>दंडी</b> (गर्दन), <b>जवारी</b> (हड्डी की घोड़ी), <b>खूँटियाँ</b> (मिलान के लिए), <b>तार</b> और <b>चिकारी</b>। नीचे रेखाचित्र में हर अंग पर नाम आते हुए देखिए।</p></div>
+    <div class="diagram rv">
+    <svg viewBox="0 0 720 430" role="img" aria-label="tanpura parts">
+      <!-- neck -->
+      <polygon class="dshape" points="336,58 384,58 378,300 342,300"/>
+      <!-- tumba -->
+      <circle class="dshape" cx="360" cy="342" r="70"/>
+      <!-- bridge -->
+      <rect class="dshape" x="330" y="300" width="60" height="12" rx="3"/>
+      <!-- pegs -->
+      <circle class="dshape" cx="318" cy="80" r="8"/><circle class="dshape" cx="318" cy="104" r="8"/>
+      <circle class="dshape" cx="318" cy="128" r="8"/><circle class="dshape" cx="318" cy="152" r="8"/>
+      <!-- strings -->
+      <line class="dstr" x1="348" y1="70" x2="348" y2="304"/>
+      <line class="dstr" x1="356" y1="70" x2="356" y2="304"/>
+      <line class="dstr" x1="364" y1="70" x2="364" y2="304"/>
+      <line class="dstr hi" x1="372" y1="70" x2="372" y2="304"/>
+      <!-- labels -->
+      <g class="dlab"><line class="dlead" x1="290" y1="342" x2="196" y2="342"/><text class="dlbl" x="40" y="346">तूँबा</text></g>
+      <g class="dlab"><line class="dlead" x1="384" y1="200" x2="470" y2="200"/><text class="dlbl" x="478" y="204">दंडी</text></g>
+      <g class="dlab"><line class="dlead" x1="390" y1="306" x2="470" y2="292"/><text class="dlbl" x="478" y="296">जवारी</text></g>
+      <g class="dlab"><line class="dlead" x1="310" y1="104" x2="196" y2="104"/><text class="dlbl" x="40" y="108">खूँटियाँ</text></g>
+      <g class="dlab"><line class="dlead" x1="356" y1="130" x2="196" y2="150"/><text class="dlbl" x="40" y="154">तार</text></g>
+      <g class="dlab"><line class="dlead" x1="372" y1="230" x2="470" y2="240"/><text class="dlbl" x="478" y="244">चिकारी</text></g>
+    </svg></div>
+    <p style="margin-top:12px;color:var(--dim);font-size:14px">याद रखें — तूँबा गूँज देता है, जवारी ओवरटोन देती है, खूँटी स्वर मिलाती है और चिकारी झंकार देती है।</p>
+  </section>
+
+  <section class="scene rv">
+    <div class="slabel"><span class="num">03</span>दृश्य 03 · चार तार</div>
+    <h2>पहला ‘प’, फिर तीन ‘सा’</h2>
+    <p class="story">“सुनो,” गुरु कहते हैं, “पहला तार गंभीर है, अंतिम चमकीला — और बीच के दो स्थिर।”</p>
+    <div class="body"><p>मिलान का क्रम — <b>1. मंद्र प</b>, <b>2. मंद्र सा</b>, <b>3. मध्य सा</b>, <b>4. मध्य सा (चिकारी)</b>। ‘मिलाइए’ दबाइए — तार एक-एक करके जगमगाएँगे।</p></div>
+    <div class="card">
+      <div class="srow"><div class="no">1</div><div class="nm">पहला तार<small>सबसे मोटा · पीतल</small></div><div class="nt">मंद्र प (या म)</div></div><div class="srow"><div class="no">2</div><div class="nm">दूसरा तार<small>आधार स्वर</small></div><div class="nt">मंद्र सा</div></div><div class="srow"><div class="no">3</div><div class="nm">तीसरा तार<small>स्थिरता</small></div><div class="nt">मध्य सा</div></div><div class="srow"><div class="no">4</div><div class="nm">चौथा तार (चिकारी)<small>चमकीली झंकार</small></div><div class="nt">मध्य सा</div></div>
+      <div class="row" style="margin-top:14px"><button class="btn" id="playStr">मिलाइए</button></div>
+    </div>
+  </section>
+
+  <section class="scene rv">
+    <div class="slabel"><span class="num">04</span>दृश्य 04 · जवारी</div>
+    <h2>गूँज का रहस्य</h2>
+    <p class="story">“यह छोटी-सी हड्डी पूरे वाद्य की आवाज़ बदल देती है,” गुरु कहते हैं।</p>
+    <div class="body"><p><b>जवारी</b> की सतह वक्र होती है; इसी से तार का कंपन टूटकर अनेक <b>ओवरटोन</b> पैदा करता है। जवारी ठीक बैठी हो तो स्वर में गहराई और चमक आती है; खाँचे पड़ जाने पर स्वर फीका हो जाता है — तब ‘जवारी बिठाना’ पड़ता है।</p></div>
+    <div class="grid g2">
+      <div class="card"><div class="kv">Jawari</div><div class="vv">हड्डी की वक्र घोड़ी</div></div>
+      <div class="card"><div class="kv">Effect</div><div class="vv">ओवरटोन · गूँज · स्वर-गुण</div></div>
+    </div>
+  </section>
+
+  <section class="scene rv">
+    <div class="slabel"><span class="num">05</span>दृश्य 05 · तरब के तार</div>
+    <h2>जो खुद नहीं बजते, फिर भी गूँजते हैं</h2>
+    <p class="story">“इन्हें कोई नहीं छेड़ता,” गुरु कहते हैं, “फिर भी ये गाते हैं।”</p>
+    <div class="body"><p>मिरज के तानपूरे पर <b>11 से 13</b> पतले तरब-तार होते हैं। ये <b>सहानुभूतिक कंपन</b> से गूँजते हैं — मुख्य तारों के स्वरों से मिलते ही। इससे ड्रोन समृद्ध, चमकीला और विस्तृत हो जाता है।</p></div>
+    <div class="grid g2">
+      <div class="card"><div class="kv">तरब के तार</div><div class="vv">11 – 13</div></div>
+      <div class="card"><div class="kv">सिद्धांत</div><div class="vv">सहानुभूतिक कंपन</div></div>
+    </div>
+  </section>
+
+  <section class="scene rv">
+    <div class="slabel"><span class="num">06</span>दृश्य 06 · राग के अनुसार मिलान</div>
+    <h2>‘प’ या ‘म’ — चुनाव राग का</h2>
+    <p class="story">“जिस राग में पंचम वर्जित है,” गुरु कहते हैं, “उसमें पहला तार ‘म’ पर मिलाओ — वरना ड्रोन राग के विरुद्ध हो जाएगा।”</p>
+    <div class="body"><p>अधिकांश रागों में पहला तार <b>मंद्र प</b> पर मिलाया जाता है। जिन रागों में प वर्जित है — जैसे मारवा, पूरिया, मालकौंस, तोड़ी — वहाँ पहला तार <b>मंद्र म</b> पर। नीचे टॉगल दबाकर देखिए।</p></div>
+    <div class="card card--hero">
+      <div class="row" style="justify-content:space-between">
+        <div>
+          <div class="kv">पहला तार</div>
+          <div class="vv" style="font-family:var(--head);font-size:30px" id="firstNote">मंद्र प</div>
+        </div>
+        <div class="toggle" id="noteToggle">
+          <button data-note="मंद्र प" data-why="अधिकांश रागों में पंचम स्थिर स्वर है, अतः पहला तार ‘प’ पर मिलाया जाता है।" aria-pressed="true">प पर</button>
+          <button data-note="मंद्र म" data-why="जहाँ पंचम वर्जित है (मारवा, पूरिया, मालकौंस, तोड़ी), वहाँ पहला तार ‘म’ पर मिलाया जाता है।" aria-pressed="false">म पर</button>
+        </div>
+      </div>
+      <p id="noteWhy" style="margin-top:16px;color:var(--dim);font-size:14px">अधिकांश रागों में पंचम स्थिर स्वर है, अतः पहला तार ‘प’ पर मिलाया जाता है।</p>
+    </div>
+  </section>
+
+  <section class="scene rv">
+    <div class="slabel"><span class="num">07</span>दृश्य 07 · बजाने की विधि</div>
+    <h2>दो अंगुलियाँ, एक आवर्तन</h2>
+    <p class="story">“एक साथ मत खींचो,” गुरु कहते हैं। “क्रम से खींचो — तभी गूँज बनेगी।”</p>
+    <div class="body"><p>तानपूरा <b>तर्जनी और मध्यमा</b> से बजाया जाता है; तार क्रम से खींचे जाते हैं और चौथे (चिकारी) पर हल्की झंकार दी जाती है। यही आवर्तन लगातार चलता रहता है।</p></div>
+    <div class="steps"><div class="stepline"><div class="i">01</div><div class="t">पहला तार — मंद्र प</div></div><div class="stepline"><div class="i">02</div><div class="t">दूसरा — मंद्र सा</div></div><div class="stepline"><div class="i">03</div><div class="t">तीसरा — मध्य सा</div></div><div class="stepline"><div class="i">04</div><div class="t">चौथा — चिकारी, हल्की झंकार</div></div></div>
+  </section>
+
+  <section class="scene rv">
+    <div class="slabel"><span class="num">08</span>दृश्य 08 · ड्रोन का महत्व</div>
+    <h2>‘सा’ का आधार, स्वर की शुद्धि</h2>
+    <p class="story">“तानपूरा कुछ कहता नहीं,” गुरु कहते हैं, “पर हर क्षण सही स्वर याद दिलाता है।”</p>
+    <div class="body"><p>लगातार ‘सा’ और ‘प’ (या ‘म’) सुनाई देने से गायक को हर समय आधार मिलता है, स्वर कम बिगड़ते हैं और श्रोता के लिए ध्वनि-आधार बन जाता है। इसीलिए तानपूरे को ‘चुपचाप गुरु का काम करने वाला वाद्य’ कहा जाता है।</p></div>
+    <div class="grid g4">
+      <div class="card"><div class="kv">आधार</div><div class="vv">सा और प</div></div>
+      <div class="card"><div class="kv">शुद्धि</div><div class="vv">श्रुति-शुद्धि</div></div>
+      <div class="card"><div class="kv">श्रुति</div><div class="vv">ध्यान, एकाग्रता</div></div>
+      <div class="card"><div class="kv">शिक्षा</div><div class="vv">आधार-वाद्य</div></div>
+    </div>
+  </section>
+
+  <section class="scene rv">
+    <div class="slabel"><span class="num">09</span>दृश्य 09 · प्रकार</div>
+    <h2>एक वाद्य, चार रूप</h2>
+    <p class="story">“आकार बदलता है, काम नहीं,” गुरु कहते हैं।</p>
+    <div class="body"><p><b>साधारण तानपूरा</b> — चार तार, बिना तरब; <b>मिरज का तानपूरा</b> — तरब के तार सहित; <b>तानपुरी</b> — छोटा आकार, ऊँचा स्वर; <b>इलेक्ट्रॉनिक</b> — यंत्र द्वारा ड्रोन (सुविधाजनक, पर असली गूँज का विकल्प नहीं)।</p></div>
+    <div class="grid g4">
+      <div class="card"><div class="kv">साधारण</div><div class="vv">4 तार, बिना तरब</div></div>
+      <div class="card"><div class="kv">Miraj</div><div class="vv">तरब सहित</div></div>
+      <div class="card"><div class="kv">तानपुरी</div><div class="vv">छोटा, ऊँचा स्वर</div></div>
+      <div class="card"><div class="kv">इलेक्ट्रॉनिक</div><div class="vv">यंत्र द्वारा ड्रोन</div></div>
+    </div>
+  </section>
+
+  <section class="scene rv">
+    <div class="slabel"><span class="num">10</span>दृश्य 10 · तुलना</div>
+    <h2>तानपूरा, सितार और हारमोनियम</h2>
+    <div class="body"><p>तीनों संगीत में प्रयुक्त होते हैं — पर भूमिका अलग-अलग है।</p></div>
+    <div class="tblwrap"><table>
+      <thead><tr><th>आधार</th><th>तानपूरा</th><th>सितार</th><th>हारमोनियम</th></tr></thead>
+      <tbody><tr><td>वर्ग</td><td>तत (तार)</td><td>तत (तार)</td><td>सुषिर (वायु)</td></tr><tr><td>पर्दे</td><td>नहीं</td><td>होते हैं</td><td>कुंजियाँ</td></tr><tr><td>कार्य</td><td>ड्रोन (आधार स्वर)</td><td>राग-गत बजाना</td><td>स्वर-संगति / ड्रोन</td></tr><tr><td>ओवरटोन</td><td>प्राकृतिक, समृद्ध</td><td>समृद्ध</td><td>सीमित</td></tr><tr><td>तार/स्वर</td><td>4 मुख्य + तरब</td><td>अनेक तार</td><td>कुंजियाँ</td></tr></tbody>
+    </table></div>
+  </section>
+
+  <section class="scene rv">
+    <div class="slabel"><span class="num">11</span>दृश्य 11 · परीक्षा कोना</div>
+    <h2>पूरे अंक पाने की तैयारी</h2>
+    <div class="body"><p>तानपूरे पर उत्तर लिखते समय ये बातें अवश्य लिखिए। नीचे क्लिक करके खोलिए।</p></div>
+    <details><summary>संरचना का उत्तर कैसे लिखें?</summary><div class="dbody">भूमिका (तत वाद्य, ड्रोन) → अंगों की सूची (तूँबा, दंडी, जवारी, खूँटी, तार, चिकारी, तरब) → किन्हीं तीन के कार्य → स्वर-मिलान → महत्व। रेखाचित्र बनाकर नाम लिखें — प्रस्तुतीकरण के अंक बढ़ते हैं।</div></details><details><summary>स्वर-मिलान में क्या सावधानी?</summary><div class="dbody">क्रम अवश्य लिखें — पहला मंद्र प (या म), दूसरा मंद्र सा, तीसरा-चौथा मध्य सा। ‘प वर्जित रागों में पहला तार म’ — यह वाक्य अलग से लिखें।</div></details><details><summary>सबसे अधिक पूछे जाने वाले प्रश्न?</summary><div class="dbody">तानपूरे के अंग; चार तारों का मिलान; जवारी का कार्य; चिकारी व खरज; तरब के तार; तानपूरा-तानपुरी; तानपूरे का महत्व; तानपूरे की देखभाल।</div></details><details><summary>जवारी और खूँटी में अंतर?</summary><div class="dbody">जवारी स्वर-गुण व ओवरटोन तय करती है (स्थिर भाग); खूँटी स्वर की ऊँचाई बदलती है (गतिशील भाग)। एक ‘गुण’ देती है, दूसरी ‘स्वर’।</div></details>
+  </section>
+
+  <section class="scene rv">
+    <div class="slabel"><span class="num">12</span>दृश्य 12 · स्मरण-सूत्र</div>
+    <h2>एक नज़र में तानपूरा</h2>
+    <div class="recall"><div class="rc rv"><div class="k">वर्ग</div><div class="v">तत वाद्य</div></div><div class="rc rv"><div class="k">तार</div><div class="v">4 + तरब 11–13</div></div><div class="rc rv"><div class="k">मिलान</div><div class="v">प · सा · सा · सा</div></div><div class="rc rv"><div class="k">जवारी</div><div class="v">हड्डी की घोड़ी</div></div><div class="rc rv"><div class="k">चिकारी</div><div class="v">सबसे पतला तार</div></div><div class="rc rv"><div class="k">कार्य</div><div class="v">ड्रोन</div></div><div class="rc rv"><div class="k">प्रसिद्ध</div><div class="v">मिरज</div></div><div class="rc rv"><div class="k">नाद</div><div class="v">आहत</div></div></div>
+    <div class="mnemonic">स्मरण-सूत्र — “चार तार, चार खूँटी, एक जवारी; ‘प-सा-सा-सा’ का आवर्तन; तानपूरा बोलता नहीं — पर सुर सिखाता है।”</div>
+  </section>
+
+  <footer>अध्याय 7 · तानपूरे की संरचना · कक्षा 11 संगीत शास्त्र — नोट्स (हिन्दी)</footer>
+</main>
+
+<script>
+const prog=document.getElementById('prog');
+addEventListener('scroll',()=>{const h=document.documentElement;
+  prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';},{passive:true});
+
+const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+// ladder: grow bars + mark steps
+const ladder=document.querySelectorAll('.step');
+const io2=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){
+  ladder.forEach((s,i)=>setTimeout(()=>s.classList.add('in'),i*70));io2.disconnect();}})},{threshold:.3});
+if(ladder.length)io2.observe(ladder[0]);
+
+// aroha / avaroha paths
+function showPath(which){
+  document.querySelectorAll('.pth').forEach(p=>p.classList.toggle('on',p.dataset.k===which));
+  document.querySelectorAll('.dot').forEach(d=>d.classList.toggle('on',d.dataset.k===which));
+  document.querySelectorAll('[data-btn]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.btn===which)));
+}
+document.querySelectorAll('[data-btn]').forEach(b=>b.addEventListener('click',()=>showPath(b.dataset.btn)));
+// show aroha by default so the chart is never empty
+window.addEventListener('load',()=>setTimeout(()=>showPath('a'),350));
+
+// pakad sequence
+const playBtn=document.getElementById('playPakad');
+if(playBtn){playBtn.addEventListener('click',()=>{
+  const chips=[...document.querySelectorAll('.sw')];
+  chips.forEach(c=>c.classList.remove('on'));
+  chips.forEach((c,i)=>setTimeout(()=>{
+    chips.forEach(x=>x.classList.remove('on'));
+    c.classList.add('on');
+    if(i===chips.length-1)setTimeout(()=>{chips.forEach(x=>x.classList.add('on'));},420);
+  },i*380));
+});}
+
+// usage bars
+const io3=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){
+  e.target.querySelectorAll('.ufill').forEach((f,i)=>setTimeout(()=>{f.style.width=f.dataset.w;},i*120));
+  io3.unobserve(e.target);}})},{threshold:.35});
+const ub=document.querySelector('.usage');if(ub)io3.observe(ub);
+
+// strings play sequence
+const playStr=document.getElementById('playStr');
+if(playStr){playStr.addEventListener('click',()=>{
+  const rows=[...document.querySelectorAll('.srow')];
+  rows.forEach(r=>r.classList.remove('on'));
+  rows.forEach((r,i)=>setTimeout(()=>{r.classList.add('on');
+    if(i===rows.length-1)setTimeout(()=>rows.forEach(x=>x.classList.add('on')),500);},i*430));
+});}
+
+// Pa / Ma toggle for the first string
+const firstNote=document.getElementById('firstNote');
+const toggleNote=document.getElementById('noteToggle');
+if(toggleNote&&firstNote){
+  toggleNote.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{
+    toggleNote.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+    firstNote.textContent=b.dataset.note;
+    document.getElementById('noteWhy').textContent=b.dataset.why;
+  }));
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>नाट्यशास्त्र में सांगीतिक तत्व — अध्याय 4 नोट्स</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Tiro+Devanagari+Hindi:ital@0;1&family=Mukta:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#100e0d; --ink-2:#161312; --surface:#1b1716; --surface-2:#221d1b;
+  --border:rgba(255,255,255,.09); --border-strong:rgba(255,255,255,.16);
+  --text:#f3e9df; --dim:#b3a396; --dim-2:#8b7c70;
+  --gold:#d3a34d; --gold-dim:rgba(211,163,77,.16);
+  --rose:#c9556f; --rose-dim:rgba(201,85,111,.16);
+  --sage:#7f9c74; --sage-dim:rgba(127,156,116,.16);
+  --head:"'Tiro Devanagari Hindi', Georgia, serif"; --body:"'Mukta', 'Noto Sans Devanagari', system-ui, sans-serif";
+  --mono:'IBM Plex Mono',ui-monospace,monospace;
+  --r:14px;
+}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--text);font-family:var(--body);line-height:1.75;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(900px 520px at 78% -8%,rgba(211,163,77,.10),transparent 62%),
+             radial-gradient(700px 480px at 6% 12%,rgba(201,85,111,.08),transparent 60%)}
+.wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:0 22px}
+
+/* progress */
+#prog{position:fixed;top:0;left:0;height:2px;width:0;background:var(--gold);z-index:60;transition:width .12s linear}
+
+/* hero */
+.hero{min-height:92vh;display:flex;flex-direction:column;justify-content:center;padding:84px 0 56px;position:relative}
+.kicker{font-family:var(--mono);font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:10px}
+.kicker::before{content:"";width:26px;height:1px;background:var(--gold);display:inline-block}
+h1{font-family:var(--head);font-weight:400;font-size:clamp(46px,8.5vw,92px);line-height:1.02;margin:18px 0 6px;letter-spacing:-.01em}
+h1 em{font-style:italic;color:var(--gold)}
+.h1sub{font-family:var(--head);font-size:clamp(18px,2.6vw,26px);color:var(--dim);margin-bottom:22px}
+.hero-lead{max-width:64ch;color:var(--dim);font-size:16.5px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 0}
+.chip{font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;padding:7px 12px;border:1px solid var(--border);
+  border-radius:999px;color:var(--dim);background:rgba(255,255,255,.02)}
+.chip b{color:var(--gold);font-weight:500}
+.hint{margin-top:30px;font-family:var(--mono);font-size:11px;color:var(--dim-2);letter-spacing:.08em;display:flex;align-items:center;gap:8px}
+.hint svg{animation:nudge 2.4s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+.hero-notes{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.hero-notes span{position:absolute;font-family:var(--mono);font-size:13px;color:rgba(211,163,77,.30);
+  animation:float 16s linear infinite}
+@keyframes float{0%{transform:translateY(20px);opacity:0}12%{opacity:1}88%{opacity:1}100%{transform:translateY(-120px);opacity:0}}
+
+/* scene shell */
+.scene{padding:64px 0 12px;position:relative}
+.scene + .scene{border-top:1px solid var(--border)}
+.slabel{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);
+  display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.slabel .num{width:30px;height:30px;border:1px solid var(--gold-dim);border-radius:50%;display:grid;place-items:center;
+  font-size:10.5px;color:var(--gold);background:var(--gold-dim);flex:none}
+h2{font-family:var(--head);font-weight:400;font-size:clamp(27px,4.2vw,42px);line-height:1.14;margin-bottom:16px}
+.story{font-family:var(--head);font-style:italic;font-size:clamp(17px,2.2vw,21px);color:var(--gold);
+  border-left:2px solid var(--gold-dim);padding:6px 0 6px 20px;margin:0 0 20px;max-width:62ch}
+.body p{color:var(--dim);max-width:70ch;margin-bottom:12px}
+.body p b{color:var(--text);font-weight:600}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:22px}
+.card--hero{background:linear-gradient(180deg,var(--surface-2),var(--surface));border-color:var(--border-strong);padding:26px}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:760px){.g2,.g4{grid-template-columns:1fr}}
+.kv{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim-2)}
+.kv + .vv{margin-top:6px;font-size:15px;color:var(--text)}
+.btn{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);
+  background:var(--gold);border:none;border-radius:999px;padding:11px 20px;cursor:pointer;transition:transform .18s ease,filter .18s ease}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.06)}
+.btn--ghost{background:transparent;color:var(--gold);border:1px solid var(--gold-dim)}
+.btn--ghost[aria-pressed="true"]{background:var(--gold-dim)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+/* note ladder */
+.ladder{display:flex;align-items:flex-end;gap:10px;margin-top:8px;min-height:190px}
+.step{flex:1;min-width:0;text-align:center;cursor:default}
+.bar{border-radius:8px 8px 3px 3px;background:rgba(255,255,255,.07);border:1px solid var(--border);
+  display:grid;place-items:end center;padding-bottom:8px;transition:background .25s,border-color .25s,transform .25s;height:0}
+.step.in .bar{height:var(--h)}
+.step .nm{font-size:19px;margin-top:9px;color:var(--text)}
+.step .tag{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:var(--dim-2);text-transform:uppercase}
+.step.komal .nm{color:var(--rose)}
+.step:hover .bar,.step.hot .bar{background:var(--rose-dim);border-color:var(--rose);transform:translateY(-4px)}
+.step.shuddha:hover .bar{background:var(--sage-dim);border-color:var(--sage)}
+
+/* svg paths */
+.pathbox{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:14px;margin-top:16px}
+.pathbox svg{width:100%;height:auto;display:block}
+.pth{fill:none;stroke-width:2.4;stroke-linecap:round;stroke-dasharray:1200;stroke-dashoffset:1200;transition:stroke-dashoffset 1.5s ease}
+.pth.on{stroke-dashoffset:0}
+.lbl{font-family:'IBM Plex Mono',monospace;font-size:11px;fill:#b3a396}
+.dot{opacity:0;transition:opacity .4s ease}
+.dot.on{opacity:1}
+
+/* pakad */
+.pakad{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}
+.sw{font-family:var(--mono);font-size:15px;padding:10px 15px;border-radius:10px;border:1px solid var(--border);
+  background:rgba(255,255,255,.03);color:var(--text);transition:all .25s ease}
+.sw.k{color:var(--rose)}
+.sw.on{background:var(--gold);color:var(--ink);border-color:var(--gold);transform:translateY(-3px)}
+.pakad-phrase{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.ph-sep{color:var(--dim-2);font-family:var(--mono);font-size:12px}
+
+/* role cards */
+.role{display:flex;gap:14px;align-items:flex-start}
+.role .big{font-family:var(--head);font-size:44px;line-height:1;color:var(--gold);min-width:52px}
+.role--alt .big{color:var(--sage)}
+
+/* usage bars */
+.usage{display:flex;flex-direction:column;gap:10px;margin-top:8px}
+.ubar{display:grid;grid-template-columns:44px 1fr 74px;gap:12px;align-items:center}
+.ubar .n{font-family:var(--mono);font-size:14px;color:var(--text)}
+.utrack{height:9px;background:rgba(255,255,255,.06);border-radius:99px;overflow:hidden}
+.ufill{height:100%;width:0;border-radius:99px;background:var(--gold);transition:width 1s ease}
+.ufill.low{background:var(--rose)}
+.ubar .v{font-family:var(--mono);font-size:10.5px;color:var(--dim-2);text-align:right}
+
+/* timeline steps */
+.steps{display:grid;gap:10px;margin-top:16px;counter-reset:s}
+.stepline{display:grid;grid-template-columns:34px 1fr;gap:14px;align-items:start;padding:12px 14px;
+  border:1px solid var(--border);border-radius:11px;background:rgba(255,255,255,.02);transition:border-color .2s,transform .2s}
+.stepline:hover{border-color:var(--gold-dim);transform:translateX(3px)}
+.stepline .i{font-family:var(--mono);font-size:11px;color:var(--gold);border:1px solid var(--gold-dim);
+  border-radius:8px;height:26px;display:grid;place-items:center}
+.stepline .t{font-size:14.5px;color:var(--dim)}
+.stepline .t b{color:var(--text)}
+
+/* split */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--border);border-radius:var(--r);overflow:hidden}
+@media(max-width:760px){.split{grid-template-columns:1fr}}
+.side{padding:22px;transition:background .25s}
+.side + .side{border-left:1px solid var(--border)}
+@media(max-width:760px){.side + .side{border-left:none;border-top:1px solid var(--border)}}
+.side:hover{background:rgba(255,255,255,.025)}
+.side h3{font-family:var(--head);font-weight:400;font-size:22px;margin-bottom:8px}
+.side .mono{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim-2)}
+.side ul{list-style:none;margin-top:12px}
+.side li{font-size:14px;color:var(--dim);padding:6px 0 6px 16px;position:relative}
+.side li::before{content:"";position:absolute;left:0;top:15px;width:6px;height:6px;border-radius:50%;background:var(--gold)}
+
+/* table */
+.tblwrap{overflow-x:auto;border:1px solid var(--border);border-radius:var(--r);margin-top:18px}
+table{border-collapse:collapse;width:100%;min-width:620px;font-size:14.5px}
+thead th{position:sticky;top:0;background:var(--surface-2);font-family:var(--mono);font-size:10.5px;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--dim);text-align:left;padding:14px 16px;
+  border-bottom:1px solid var(--border-strong);font-weight:500}
+tbody td{padding:13px 16px;border-bottom:1px solid var(--border);color:var(--dim)}
+tbody td:first-child{color:var(--text);font-weight:500}
+tbody tr:nth-child(even){background:rgba(255,255,255,.018)}
+tbody tr:hover td{background:rgba(211,163,77,.05);color:var(--text)}
+tbody tr:last-child td{border-bottom:none}
+
+/* accordion */
+details{border:1px solid var(--border);border-radius:11px;background:rgba(255,255,255,.02);margin-bottom:10px;overflow:hidden}
+details[open]{border-color:var(--gold-dim);background:rgba(211,163,77,.04)}
+summary{cursor:pointer;padding:15px 18px;font-size:15px;color:var(--text);list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:var(--mono);color:var(--gold);font-size:16px}
+details[open] summary::after{content:"–"}
+details .dbody{padding:0 18px 16px;color:var(--dim);font-size:14.5px}
+
+/* recall cards */
+.recall{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px}
+@media(max-width:860px){.recall{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:460px){.recall{grid-template-columns:1fr}}
+.rc{border:1px solid var(--border);border-radius:12px;padding:16px;background:var(--surface)}
+.rc .k{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim-2)}
+.rc .v{font-family:var(--head);font-size:22px;margin-top:6px;color:var(--text)}
+.mnemonic{margin-top:22px;padding:20px 22px;border-radius:var(--r);border:1px dashed var(--gold-dim);
+  background:var(--gold-dim);font-family:var(--head);font-style:italic;font-size:19px;color:var(--gold)}
+
+footer{margin-top:70px;padding:34px 0 46px;border-top:1px solid var(--border);
+  font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--dim-2);text-transform:uppercase}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+.rv:nth-child(2){transition-delay:.06s}.rv:nth-child(3){transition-delay:.12s}
+.rv:nth-child(4){transition-delay:.18s}.rv:nth-child(5){transition-delay:.24s}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}
+  .pth{stroke-dashoffset:0}
+  .step .bar{height:var(--h)}
+}
+
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stat{border:1px solid var(--border);border-radius:12px;padding:18px;background:var(--surface)}
+.stat .n{font-family:var(--head);font-size:38px;line-height:1;color:var(--gold)}
+.stat .l{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim-2);margin-top:8px}
+.stat .d{font-size:13px;color:var(--dim);margin-top:6px}
+.chips2{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip2{font-size:13.5px;padding:8px 13px;border:1px solid var(--border);border-radius:9px;
+  background:rgba(255,255,255,.02);color:var(--text);transition:all .2s}
+.chip2:hover{border-color:var(--gold);background:rgba(211,163,77,.08);transform:translateY(-2px)}
+.chip2 small{display:block;color:var(--dim-2);font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;margin-top:3px}
+.big2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+@media(max-width:760px){.big2{grid-template-columns:1fr}}
+.numbox{border:1px solid var(--border);border-radius:12px;padding:20px;background:var(--surface);text-align:center}
+.numbox .n{font-family:var(--head);font-size:52px;color:var(--gold);line-height:1}
+.numbox .t{font-size:14px;color:var(--text);margin-top:8px}
+.numbox .d{font-size:12.5px;color:var(--dim-2);margin-top:4px}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+
+<header class="hero">
+  <div class="hero-notes"><span style="left:48%;bottom:-10px;animation-duration:17.4s;animation-delay:0.81s">श्रु</span><span style="left:76%;bottom:-10px;animation-duration:17.1s;animation-delay:4.47s">ति</span><span style="left:53%;bottom:-10px;animation-duration:19.4s;animation-delay:8.0s">स्व</span><span style="left:87%;bottom:-10px;animation-duration:13.8s;animation-delay:0.31s">र</span><span style="left:36%;bottom:-10px;animation-duration:19.3s;animation-delay:12.25s">ता</span><span style="left:95%;bottom:-10px;animation-duration:20.3s;animation-delay:7.11s">ल</span><span style="left:43%;bottom:-10px;animation-duration:14.8s;animation-delay:7.38s">श्रु</span><span style="left:69%;bottom:-10px;animation-duration:16.5s;animation-delay:6.68s">ति</span><span style="left:33%;bottom:-10px;animation-duration:16.0s;animation-delay:0.43s">स्व</span><span style="left:91%;bottom:-10px;animation-duration:15.7s;animation-delay:4.59s">र</span><span style="left:76%;bottom:-10px;animation-duration:14.9s;animation-delay:9.9s">ता</span><span style="left:7%;bottom:-10px;animation-duration:13.8s;animation-delay:1.63s">ल</span></div>
+  <div class="wrap">
+    <div class="kicker">कक्षा 11 · संगीत शास्त्र · अध्याय 4</div>
+    <h1>नाट्यशास्त्र के सांगीतिक तत्व</h1>
+    <div class="h1sub">भरत मुनि का संगीत-विश्व — पूरा अध्याय कहानी की तरह</div>
+    <p class="hero-lead">दो हज़ार साल पहले एक ग्रंथ में संगीत के सारे तत्व एक जगह बाँध दिए गए — स्वर, श्रुति, ग्राम, मूर्च्छना, जाति, ताल, वाद्य और रस। यह पेज उन्हीं तत्वों को दृश्य-दर-दृश्य खोलेगा। नीचे स्क्रॉल कीजिए — संख्याएँ अपने आप गिनती करेंगी।</p>
+    <div class="chips"><span class="chip">रचयिता — भरत मुनि</span><span class="chip">अध्याय — 36</span><span class="chip">श्रुति — 22</span><span class="chip">स्वर — 7</span><span class="chip">ग्राम — 3</span><span class="chip">मूर्च्छना — 21</span><span class="chip">जाति — 18</span><span class="chip">रस — 8/9</span></div>
+    <div class="hint">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8b7c70" stroke-width="2"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+      स्क्रॉल कीजिए · संख्याएँ गिनती करती दिखेंगी
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="scene rv">
+    <div class="slabel"><span class="num">01</span>दृश्य 01 · कहानी</div>
+    <h2>जब संगीत को लिखना पड़ा</h2>
+    <p class="story">“सोचो,” गुरु कहते हैं, “जब तक संगीत कान से कान तक चलता था, सब ठीक था। फिर इसे सँभालने की ज़रूरत पड़ी — और भरत मुनि ने उसे शब्दों में उतार दिया।”</p>
+    <div class="body"><p>नाट्यशास्त्र केवल नाटक का ग्रंथ नहीं — इसमें <b>संगीत के सारे तत्व</b> पहली बार एक व्यवस्था में मिलते हैं: नाद, श्रुति, स्वर, ग्राम, मूर्च्छना, जाति, वर्ण, अलंकार, ताल, लय, वाद्य, वृत्ति, प्रवृत्ति, ध्रुवा और रस-भाव।</p></div>
+    <div class="grid g4"><div class="card rv"><div class="kv">ग्रंथ</div><div class="vv">नाट्यशास्त्र · भरत मुनि</div></div><div class="card rv"><div class="kv">काल</div><div class="vv">लगभग 200 ई.पू. – 200 ई.</div></div><div class="card rv"><div class="kv">नाम</div><div class="vv">‘पंचम वेद’ / नाट्यवेद</div></div><div class="card rv"><div class="kv">टीका</div><div class="vv">अभिनवगुप्त की ‘अभिनवभारती’</div></div></div>
+  </section>
+
+  <section class="scene rv">
+    <div class="slabel"><span class="num">02</span>दृश्य 02 · ग्रंथ की पहचान</div>
+    <h2>छत्तीस अध्याय, हज़ारों श्लोक</h2>
+    <div class="body"><p>नाट्यशास्त्र का विस्तार देखिए — इतने बड़े ग्रंथ में संगीत को व्यवस्थित करना ही भरत मुनि का सबसे बड़ा योगदान है।</p></div>
+    <div class="stats"><div class="stat"><div class="n" data-count="36">0</div><div class="l">अध्याय</div><div class="d">नाट्य, संगीत, नृत्य — सब एक में</div></div><div class="stat"><div class="n" data-count="6000+">0</div><div class="l">श्लोक</div><div class="d">लगभग छह हज़ार</div></div><div class="stat"><div class="n" data-count="200">0</div><div class="l">ई.पू. – 200 ई.</div><div class="d">रचना-काल (मतांतर हैं)</div></div><div class="stat"><div class="n" data-count="1">0</div><div class="l">ग्रंथ</div><div class="d">संगीत का पहला विश्वकोश</div></div></div>
+  </section>
+
+  <section class="scene rv">
+    <div class="slabel"><span class="num">03</span>दृश्य 03 · नाद और श्रुति</div>
+    <h2>बाईस सीढ़ियाँ, सात स्वर</h2>
+    <p class="story">“सप्तक को टुकड़ों में बाँटो,” गुरु कहते हैं। “सबसे छोटा टुकड़ा श्रुति है — और सात स्वर उन्हीं टुकड़ों से बनते हैं।”</p>
+    <div class="body"><p><b>श्रुति</b> — सबसे सूक्ष्म श्रवण-योग्य अंतराल; नाट्यशास्त्र में <b>22 श्रुति</b>। <b>स्वर</b> — श्रुति से बना, कानों को प्रिय नाद; <b>सात स्वर</b> — षड्ज, ऋषभ, गांधार, मध्यम, पंचम, धैवत, निषाद। आधुनिक प्रणाली में यही 22 श्रुतियाँ 12 स्वरों में समेटी गई हैं।</p></div>
+    <div class="big2">
+      <div class="numbox"><div class="n" data-count="22">0</div><div class="t">श्रुति</div>
+        <div class="d">एक सप्तक में सूक्ष्म अंतराल</div></div>
+      <div class="numbox"><div class="n" data-count="7">0</div><div class="t">स्वर</div>
+        <div class="d">षड्ज से निषाद तक</div></div>
+    </div>
+  </section>
+
+  <section class="scene rv">
+    <div class="slabel"><span class="num">04</span>दृश्य 04 · ग्राम और मूर्च्छना</div>
+    <h2>तीन ग्राम, इक्कीस मूर्च्छना</h2>
+    <p class="story">“ग्राम स्वरों का घर है,” गुरु कहते हैं, “और मूर्च्छना उस घर के दरवाज़े — हर दरवाज़े से नई श्रुति-श्रेणी निकलती है।”</p>
+    <div class="body"><p><b>ग्राम</b> — स्वरों का समूह जिससे मूर्च्छनाएँ बनती हैं; तीन — <b>षड्ज ग्राम, मध्यम ग्राम, गांधार ग्राम</b> (गांधार ग्राम बाद में लुप्त)। हर ग्राम से सात मूर्च्छनाएँ, इसलिए <b>कुल 21 मूर्च्छना</b>।</p></div>
+    <div class="grid g4">
+      <div class="card"><div class="kv">षड्ज ग्राम</div><div class="vv">सा</div></div>
+      <div class="card"><div class="kv">मध्यम ग्राम</div><div class="vv">म</div></div>
+      <div class="card"><div class="kv">गांधार ग्राम</div><div class="vv">लुप्त</div></div>
+      <div class="card"><div class="kv">मूर्च्छना</div><div class="vv">7 × 3 = 21</div></div>
+    </div>
+  </section>
+
+  <section class="scene rv">
+    <div class="slabel"><span class="num">05</span>दृश्य 05 · जाति</div>
+    <h2>राग से पहले की अवस्था</h2>
+    <p class="story">“राग तो बाद में आया,” गुरु कहते हैं, “पहले जातियाँ थीं — ग्राम और मूर्च्छना से बनी।”</p>
+    <div class="body"><p>नाट्यशास्त्र में <b>18 जातियाँ</b> बताई गई हैं, जिन्हें शुद्ध, विकृत (छायालग) और संकीर्ण में बाँटा जाता है। जाति के <b>दस लक्षण</b> — ग्रह, अंश, तार, मंद्र, न्यास, अपन्यास, अल्पत्व, बहुत्व, षाडव और औडव।</p></div>
+    <div class="card">
+      <div class="kv">जाति के दस लक्षण</div>
+      <div class="chips2"><span class="chip2">ग्रह</span><span class="chip2">अंश</span><span class="chip2">तार</span><span class="chip2">मंद्र</span><span class="chip2">न्यास</span><span class="chip2">अपन्यास</span><span class="chip2">अल्पत्व</span><span class="chip2">बहुत्व</span><span class="chip2">षाडव</span><span class="chip2">औडव</span></div>
+    </div>
+  </section>
+
+  <section class="scene rv">
+    <div class="slabel"><span class="num">06</span>दृश्य 06 · ताल के दस प्राण</div>
+    <h2>ताल को जीवित रखने वाले दस</h2>
+    <p class="story">“ताल केवल गिनती नहीं,” गुरु कहते हैं। “उसके दस प्राण हैं — इनके बिना ताल शरीर है, प्राण नहीं।”</p>
+    <div class="body"><p><b>काल, मार्ग, क्रिया, अंग, ग्रह, जाति, कला, लय, यति और प्रमाण</b> — ये दस ‘ताल-प्राण’ नाट्यशास्त्र की देन हैं। इन्हीं से आगे चलकर ताल-पद्धति विकसित हुई।</p></div>
+    <div class="card"><div class="chips2"><span class="chip2">काल</span><span class="chip2">मार्ग</span><span class="chip2">क्रिया</span><span class="chip2">अंग</span><span class="chip2">ग्रह</span><span class="chip2">जाति</span><span class="chip2">कला</span><span class="chip2">लय</span><span class="chip2">यति</span><span class="chip2">प्रमाण</span></div></div>
+  </section>
+
+  <section class="scene rv">
+    <div class="slabel"><span class="num">07</span>दृश्य 07 · वाद्य के चार वर्ग</div>
+    <h2>तार, वायु, चर्म और ठोस</h2>
+    <p class="story">“हर आवाज़ का एक शरीर होता है,” गुरु कहते हैं। “चार शरीर — चार वर्ग।”</p>
+    <div class="body"><p><b>तत</b> — तार से (वीणा); <b>सुषिर</b> — वायु से (बाँसुरी, शंख); <b>अवनद्ध</b> — चर्म से मढ़ा (मृदंग, पुष्कर); <b>घन</b> — ठोस धातु/लकड़ी (झाँझ, ताल)। यही चार वर्ग आज भी हर वाद्य-वर्गीकरण का आधार हैं।</p></div>
+    <div class="grid g4"><div class="card"><div class="kv">तत</div><div class="vv">Tata</div><div style="font-size:12.5px;color:var(--dim-2);margin-top:4px">वीणा</div></div><div class="card"><div class="kv">सुषिर</div><div class="vv">Sushira</div><div style="font-size:12.5px;color:var(--dim-2);margin-top:4px">बाँसुरी · शंख</div></div><div class="card"><div class="kv">अवनद्ध</div><div class="vv">Avanaddha</div><div style="font-size:12.5px;color:var(--dim-2);margin-top:4px">मृदंग · पुष्कर</div></div><div class="card"><div class="kv">घन</div><div class="vv">Ghana</div><div style="font-size:12.5px;color:var(--dim-2);margin-top:4px">झाँझ · ताल</div></div></div>
+  </section>
+
+  <section class="scene rv">
+    <div class="slabel"><span class="num">08</span>दृश्य 08 · वृत्ति और प्रवृत्ति</div>
+    <h2>नाट्य की चार शैलियाँ, चार क्षेत्र</h2>
+    <div class="body"><p><b>वृत्ति (4)</b> — भारती, सात्वती, कैशिकी, आरभटी: नाट्य-प्रस्तुति की शैलियाँ। <b>प्रवृत्ति (4)</b> — अवन्ती, दाक्षिणात्य, पांचाली, औड्रमागधी: क्षेत्रीय आचार-परंपराएँ।</p></div>
+    <div class="split">
+      <div class="side"><div class="mono">वृत्ति (4)</div>
+        <h3>नाट्य-शैलियाँ</h3>
+        <ul><li>भारती — वाणी प्रधान</li>
+          <li>सात्वती — भाव प्रधान</li>
+          <li>कैशिकी — लावण्य व श्रृंगार</li>
+          <li>आरभटी — संघर्ष व आवेग</li></ul></div>
+      <div class="side"><div class="mono">प्रवृत्ति (4)</div>
+        <h3>क्षेत्रीय परंपराएँ</h3>
+        <ul><li>अवन्ती</li>
+          <li>दाक्षिणात्य</li>
+          <li>पांचाली</li>
+          <li>औड्रमागधी</li></ul></div>
+    </div>
+  </section>
+
+  <section class="scene rv">
+    <div class="slabel"><span class="num">09</span>दृश्य 09 · रस और भाव</div>
+    <h2>आठ रस, एक शांत</h2>
+    <p class="story">“नाट्य का फल रस है,” गुरु कहते हैं। “बाकी सब साधन हैं।”</p>
+    <div class="body"><p>नाट्यशास्त्र में <b>आठ रस</b> — श्रृंगार, हास्य, करुण, रौद्र, वीर, भयानक, बीभत्स, अद्भुत; बाद में <b>शांत</b> जुड़कर नौ हो गए। रस <b>स्थायी भाव</b> से जन्मता है, और विभाव, अनुभाव व व्यभिचारी भाव उसे पुष्ट करते हैं।</p></div>
+    <div class="card">
+      <div class="kv">रस · स्थायी भाव</div>
+      <div class="chips2"><span class="chip2">श्रृंगार<small>रति</small></span><span class="chip2">हास्य<small>हास</small></span><span class="chip2">करुण<small>शोक</small></span><span class="chip2">रौद्र<small>क्रोध</small></span><span class="chip2">वीर<small>उत्साह</small></span><span class="chip2">भयानक<small>भय</small></span><span class="chip2">बीभत्स<small>जुगुप्सा</small></span><span class="chip2">अद्भुत<small>विस्मय</small></span><span class="chip2">शांत<small>शम</small></span></div>
+    </div>
+  </section>
+
+  <section class="scene rv">
+    <div class="slabel"><span class="num">10</span>दृश्य 10 · ध्रुवा</div>
+    <h2>नाटक में गाए जाने वाले गीत</h2>
+    <div class="body"><p>नाटक के विभिन्न अवसरों पर गाए जाने वाले गीत <b>ध्रुवा</b> कहलाते हैं — पाँच प्रकार: <b>प्रवेशिकी</b> (प्रवेश पर), <b>नैष्क्रामिकी</b> (प्रस्थान पर), <b>आक्षेपिकी</b> (आक्षेप/भाव पर), <b>प्रासादिकी</b> (शांति/आश्वासन पर) और <b>अंतरा</b> (बीच में)।</p></div>
+    <div class="card"><div class="chips2"><span class="chip2">प्रवेशिकी<small>प्रवेश</small></span><span class="chip2">नैष्क्रामिकी<small>प्रस्थान</small></span><span class="chip2">आक्षेपिकी<small>आक्षेप</small></span><span class="chip2">प्रासादिकी<small>शांति</small></span><span class="chip2">अंतरा<small>मध्य</small></span></div></div>
+  </section>
+
+  <section class="scene rv">
+    <div class="slabel"><span class="num">11</span>दृश्य 11 · परीक्षा कोना</div>
+    <h2>पूरे अंक पाने की तैयारी</h2>
+    <div class="body"><p>नाट्यशास्त्र के प्रश्नों में संख्याएँ और नाम — दोनों मायने रखते हैं। नीचे क्लिक करके खोलिए।</p></div>
+    <details><summary>नाट्यशास्त्र का परिचय कैसे लिखें?</summary><div class="dbody">रचयिता (भरत मुनि) → काल → अध्याय व श्लोक → ‘पंचम वेद’ नाम → संगीत-तत्वों की सूची → महत्व। अंत में एक पंक्ति।</div></details><details><summary>संख्याओं वाला उत्तर कैसे याद रखें?</summary><div class="dbody">22 श्रुति · 7 स्वर · 3 ग्राम · 21 मूर्च्छना · 18 जाति · 10 ताल-प्राण · 4 वाद्य वर्ग · 4 वृत्ति · 4 प्रवृत्ति · 8/9 रस · 5 ध्रुवा। क्रम में लिखिए, तालिका बनाइए।</div></details><details><summary>सबसे अधिक पूछे जाने वाले प्रश्न?</summary><div class="dbody">नाट्यशास्त्र के संगीत-तत्व; 22 श्रुति; ग्राम-मूर्च्छना; जाति के दस लक्षण; ताल के दस प्राण; चार वाद्य वर्ग; रस-भाव; ध्रुवा।</div></details><details><summary>‘जाति’ और ‘राग’ में अंतर?</summary><div class="dbody">जाति नाट्यशास्त्र की पूर्व-अवस्था है (ग्राम-मूर्च्छना से बनी, 18 प्रकार); राग बाद की, अधिक विकसित अवस्था है जिसमें आरोह-अवरोह, वादी-संवादी और पकड़ होती है।</div></details>
+  </section>
+
+  <section class="scene rv">
+    <div class="slabel"><span class="num">12</span>दृश्य 12 · स्मरण-सूत्र</div>
+    <h2>एक नज़र में नाट्यशास्त्र</h2>
+    <div class="recall"><div class="rc rv"><div class="k">रचयिता</div><div class="v">भरत मुनि</div></div><div class="rc rv"><div class="k">अध्याय</div><div class="v">36</div></div><div class="rc rv"><div class="k">श्रुति</div><div class="v">22</div></div><div class="rc rv"><div class="k">स्वर</div><div class="v">7</div></div><div class="rc rv"><div class="k">ग्राम</div><div class="v">3</div></div><div class="rc rv"><div class="k">मूर्च्छना</div><div class="v">21</div></div><div class="rc rv"><div class="k">जाति</div><div class="v">18</div></div><div class="rc rv"><div class="k">रस</div><div class="v">8 (+1)</div></div></div>
+    <div class="mnemonic">स्मरण-सूत्र — “बाईस श्रुति, सात स्वर, तीन ग्राम; इक्कीस मूर्च्छना, अठारह जाति; दस ताल-प्राण, चार वाद्य — भरत का यही विस्तार।”</div>
+  </section>
+
+  <footer>अध्याय 4 · नाट्यशास्त्र में सांगीतिक तत्व · कक्षा 11 संगीत शास्त्र — नोट्स (हिन्दी)</footer>
+</main>
+
+<script>
+const prog=document.getElementById('prog');
+addEventListener('scroll',()=>{const h=document.documentElement;
+  prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';},{passive:true});
+
+const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+// ladder: grow bars + mark steps
+const ladder=document.querySelectorAll('.step');
+const io2=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){
+  ladder.forEach((s,i)=>setTimeout(()=>s.classList.add('in'),i*70));io2.disconnect();}})},{threshold:.3});
+if(ladder.length)io2.observe(ladder[0]);
+
+// aroha / avaroha paths
+function showPath(which){
+  document.querySelectorAll('.pth').forEach(p=>p.classList.toggle('on',p.dataset.k===which));
+  document.querySelectorAll('.dot').forEach(d=>d.classList.toggle('on',d.dataset.k===which));
+  document.querySelectorAll('[data-btn]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.btn===which)));
+}
+document.querySelectorAll('[data-btn]').forEach(b=>b.addEventListener('click',()=>showPath(b.dataset.btn)));
+// show aroha by default so the chart is never empty
+window.addEventListener('load',()=>setTimeout(()=>showPath('a'),350));
+
+// pakad sequence
+const playBtn=document.getElementById('playPakad');
+if(playBtn){playBtn.addEventListener('click',()=>{
+  const chips=[...document.querySelectorAll('.sw')];
+  chips.forEach(c=>c.classList.remove('on'));
+  chips.forEach((c,i)=>setTimeout(()=>{
+    chips.forEach(x=>x.classList.remove('on'));
+    c.classList.add('on');
+    if(i===chips.length-1)setTimeout(()=>{chips.forEach(x=>x.classList.add('on'));},420);
+  },i*380));
+});}
+
+// usage bars
+const io3=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){
+  e.target.querySelectorAll('.ufill').forEach((f,i)=>setTimeout(()=>{f.style.width=f.dataset.w;},i*120));
+  io3.unobserve(e.target);}})},{threshold:.35});
+const ub=document.querySelector('.usage');if(ub)io3.observe(ub);
+
+// count-up numbers
+const counters=[...document.querySelectorAll('[data-count]')];
+const io4=new IntersectionObserver((es)=>{es.forEach(e=>{
+  if(!e.isIntersecting)return;
+  const el=e.target, raw=String(el.dataset.count);
+  const target=Number(raw.replace(/[^0-9]/g,''))||0, suffix=raw.replace(/[0-9]/g,'');
+  let cur=0, step=Math.max(1,Math.round(target/28));
+  const t=setInterval(()=>{cur+=step;if(cur>=target){cur=target;clearInterval(t);}el.textContent=cur+suffix;},26);
+  io4.unobserve(el);});},{threshold:.4});
+counters.forEach(c=>io4.observe(c));
+</script>
+</body>
+</html>

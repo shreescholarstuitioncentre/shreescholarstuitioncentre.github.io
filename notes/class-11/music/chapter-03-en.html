@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dhrupad, Khayal and Tarana — Chapter 3 Notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Tiro+Devanagari+Hindi:ital@0;1&family=Mukta:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#100e0d; --ink-2:#161312; --surface:#1b1716; --surface-2:#221d1b;
+  --border:rgba(255,255,255,.09); --border-strong:rgba(255,255,255,.16);
+  --text:#f3e9df; --dim:#b3a396; --dim-2:#8b7c70;
+  --gold:#d3a34d; --gold-dim:rgba(211,163,77,.16);
+  --rose:#c9556f; --rose-dim:rgba(201,85,111,.16);
+  --sage:#7f9c74; --sage-dim:rgba(127,156,116,.16);
+  --head:"'Instrument Serif', Georgia, serif"; --body:"'IBM Plex Sans', system-ui, sans-serif";
+  --mono:'IBM Plex Mono',ui-monospace,monospace;
+  --r:14px;
+}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--text);font-family:var(--body);line-height:1.75;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(900px 520px at 78% -8%,rgba(211,163,77,.10),transparent 62%),
+             radial-gradient(700px 480px at 6% 12%,rgba(201,85,111,.08),transparent 60%)}
+.wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:0 22px}
+
+/* progress */
+#prog{position:fixed;top:0;left:0;height:2px;width:0;background:var(--gold);z-index:60;transition:width .12s linear}
+
+/* hero */
+.hero{min-height:92vh;display:flex;flex-direction:column;justify-content:center;padding:84px 0 56px;position:relative}
+.kicker{font-family:var(--mono);font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:10px}
+.kicker::before{content:"";width:26px;height:1px;background:var(--gold);display:inline-block}
+h1{font-family:var(--head);font-weight:400;font-size:clamp(46px,8.5vw,92px);line-height:1.02;margin:18px 0 6px;letter-spacing:-.01em}
+h1 em{font-style:italic;color:var(--gold)}
+.h1sub{font-family:var(--head);font-size:clamp(18px,2.6vw,26px);color:var(--dim);margin-bottom:22px}
+.hero-lead{max-width:64ch;color:var(--dim);font-size:16.5px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 0}
+.chip{font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;padding:7px 12px;border:1px solid var(--border);
+  border-radius:999px;color:var(--dim);background:rgba(255,255,255,.02)}
+.chip b{color:var(--gold);font-weight:500}
+.hint{margin-top:30px;font-family:var(--mono);font-size:11px;color:var(--dim-2);letter-spacing:.08em;display:flex;align-items:center;gap:8px}
+.hint svg{animation:nudge 2.4s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+.hero-notes{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.hero-notes span{position:absolute;font-family:var(--mono);font-size:13px;color:rgba(211,163,77,.30);
+  animation:float 16s linear infinite}
+@keyframes float{0%{transform:translateY(20px);opacity:0}12%{opacity:1}88%{opacity:1}100%{transform:translateY(-120px);opacity:0}}
+
+/* scene shell */
+.scene{padding:64px 0 12px;position:relative}
+.scene + .scene{border-top:1px solid var(--border)}
+.slabel{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);
+  display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.slabel .num{width:30px;height:30px;border:1px solid var(--gold-dim);border-radius:50%;display:grid;place-items:center;
+  font-size:10.5px;color:var(--gold);background:var(--gold-dim);flex:none}
+h2{font-family:var(--head);font-weight:400;font-size:clamp(27px,4.2vw,42px);line-height:1.14;margin-bottom:16px}
+.story{font-family:var(--head);font-style:italic;font-size:clamp(17px,2.2vw,21px);color:var(--gold);
+  border-left:2px solid var(--gold-dim);padding:6px 0 6px 20px;margin:0 0 20px;max-width:62ch}
+.body p{color:var(--dim);max-width:70ch;margin-bottom:12px}
+.body p b{color:var(--text);font-weight:600}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:22px}
+.card--hero{background:linear-gradient(180deg,var(--surface-2),var(--surface));border-color:var(--border-strong);padding:26px}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:760px){.g2,.g4{grid-template-columns:1fr}}
+.kv{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim-2)}
+.kv + .vv{margin-top:6px;font-size:15px;color:var(--text)}
+.btn{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);
+  background:var(--gold);border:none;border-radius:999px;padding:11px 20px;cursor:pointer;transition:transform .18s ease,filter .18s ease}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.06)}
+.btn--ghost{background:transparent;color:var(--gold);border:1px solid var(--gold-dim)}
+.btn--ghost[aria-pressed="true"]{background:var(--gold-dim)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+/* note ladder */
+.ladder{display:flex;align-items:flex-end;gap:10px;margin-top:8px;min-height:190px}
+.step{flex:1;min-width:0;text-align:center;cursor:default}
+.bar{border-radius:8px 8px 3px 3px;background:rgba(255,255,255,.07);border:1px solid var(--border);
+  display:grid;place-items:end center;padding-bottom:8px;transition:background .25s,border-color .25s,transform .25s;height:0}
+.step.in .bar{height:var(--h)}
+.step .nm{font-size:19px;margin-top:9px;color:var(--text)}
+.step .tag{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:var(--dim-2);text-transform:uppercase}
+.step.komal .nm{color:var(--rose)}
+.step:hover .bar,.step.hot .bar{background:var(--rose-dim);border-color:var(--rose);transform:translateY(-4px)}
+.step.shuddha:hover .bar{background:var(--sage-dim);border-color:var(--sage)}
+
+/* svg paths */
+.pathbox{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:14px;margin-top:16px}
+.pathbox svg{width:100%;height:auto;display:block}
+.pth{fill:none;stroke-width:2.4;stroke-linecap:round;stroke-dasharray:1200;stroke-dashoffset:1200;transition:stroke-dashoffset 1.5s ease}
+.pth.on{stroke-dashoffset:0}
+.lbl{font-family:'IBM Plex Mono',monospace;font-size:11px;fill:#b3a396}
+.dot{opacity:0;transition:opacity .4s ease}
+.dot.on{opacity:1}
+
+/* pakad */
+.pakad{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}
+.sw{font-family:var(--mono);font-size:15px;padding:10px 15px;border-radius:10px;border:1px solid var(--border);
+  background:rgba(255,255,255,.03);color:var(--text);transition:all .25s ease}
+.sw.k{color:var(--rose)}
+.sw.on{background:var(--gold);color:var(--ink);border-color:var(--gold);transform:translateY(-3px)}
+.pakad-phrase{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.ph-sep{color:var(--dim-2);font-family:var(--mono);font-size:12px}
+
+/* role cards */
+.role{display:flex;gap:14px;align-items:flex-start}
+.role .big{font-family:var(--head);font-size:44px;line-height:1;color:var(--gold);min-width:52px}
+.role--alt .big{color:var(--sage)}
+
+/* usage bars */
+.usage{display:flex;flex-direction:column;gap:10px;margin-top:8px}
+.ubar{display:grid;grid-template-columns:44px 1fr 74px;gap:12px;align-items:center}
+.ubar .n{font-family:var(--mono);font-size:14px;color:var(--text)}
+.utrack{height:9px;background:rgba(255,255,255,.06);border-radius:99px;overflow:hidden}
+.ufill{height:100%;width:0;border-radius:99px;background:var(--gold);transition:width 1s ease}
+.ufill.low{background:var(--rose)}
+.ubar .v{font-family:var(--mono);font-size:10.5px;color:var(--dim-2);text-align:right}
+
+/* timeline steps */
+.steps{display:grid;gap:10px;margin-top:16px;counter-reset:s}
+.stepline{display:grid;grid-template-columns:34px 1fr;gap:14px;align-items:start;padding:12px 14px;
+  border:1px solid var(--border);border-radius:11px;background:rgba(255,255,255,.02);transition:border-color .2s,transform .2s}
+.stepline:hover{border-color:var(--gold-dim);transform:translateX(3px)}
+.stepline .i{font-family:var(--mono);font-size:11px;color:var(--gold);border:1px solid var(--gold-dim);
+  border-radius:8px;height:26px;display:grid;place-items:center}
+.stepline .t{font-size:14.5px;color:var(--dim)}
+.stepline .t b{color:var(--text)}
+
+/* split */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--border);border-radius:var(--r);overflow:hidden}
+@media(max-width:760px){.split{grid-template-columns:1fr}}
+.side{padding:22px;transition:background .25s}
+.side + .side{border-left:1px solid var(--border)}
+@media(max-width:760px){.side + .side{border-left:none;border-top:1px solid var(--border)}}
+.side:hover{background:rgba(255,255,255,.025)}
+.side h3{font-family:var(--head);font-weight:400;font-size:22px;margin-bottom:8px}
+.side .mono{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim-2)}
+.side ul{list-style:none;margin-top:12px}
+.side li{font-size:14px;color:var(--dim);padding:6px 0 6px 16px;position:relative}
+.side li::before{content:"";position:absolute;left:0;top:15px;width:6px;height:6px;border-radius:50%;background:var(--gold)}
+
+/* table */
+.tblwrap{overflow-x:auto;border:1px solid var(--border);border-radius:var(--r);margin-top:18px}
+table{border-collapse:collapse;width:100%;min-width:620px;font-size:14.5px}
+thead th{position:sticky;top:0;background:var(--surface-2);font-family:var(--mono);font-size:10.5px;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--dim);text-align:left;padding:14px 16px;
+  border-bottom:1px solid var(--border-strong);font-weight:500}
+tbody td{padding:13px 16px;border-bottom:1px solid var(--border);color:var(--dim)}
+tbody td:first-child{color:var(--text);font-weight:500}
+tbody tr:nth-child(even){background:rgba(255,255,255,.018)}
+tbody tr:hover td{background:rgba(211,163,77,.05);color:var(--text)}
+tbody tr:last-child td{border-bottom:none}
+
+/* accordion */
+details{border:1px solid var(--border);border-radius:11px;background:rgba(255,255,255,.02);margin-bottom:10px;overflow:hidden}
+details[open]{border-color:var(--gold-dim);background:rgba(211,163,77,.04)}
+summary{cursor:pointer;padding:15px 18px;font-size:15px;color:var(--text);list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:var(--mono);color:var(--gold);font-size:16px}
+details[open] summary::after{content:"–"}
+details .dbody{padding:0 18px 16px;color:var(--dim);font-size:14.5px}
+
+/* recall cards */
+.recall{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px}
+@media(max-width:860px){.recall{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:460px){.recall{grid-template-columns:1fr}}
+.rc{border:1px solid var(--border);border-radius:12px;padding:16px;background:var(--surface)}
+.rc .k{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim-2)}
+.rc .v{font-family:var(--head);font-size:22px;margin-top:6px;color:var(--text)}
+.mnemonic{margin-top:22px;padding:20px 22px;border-radius:var(--r);border:1px dashed var(--gold-dim);
+  background:var(--gold-dim);font-family:var(--head);font-style:italic;font-size:19px;color:var(--gold)}
+
+footer{margin-top:70px;padding:34px 0 46px;border-top:1px solid var(--border);
+  font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--dim-2);text-transform:uppercase}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+.rv:nth-child(2){transition-delay:.06s}.rv:nth-child(3){transition-delay:.12s}
+.rv:nth-child(4){transition-delay:.18s}.rv:nth-child(5){transition-delay:.24s}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}
+  .pth{stroke-dashoffset:0}
+  .step .bar{height:var(--h)}
+}
+
+.tl{position:relative;margin-top:26px;padding:10px 0 0}
+.tl::before{content:"";position:absolute;left:0;right:0;top:52px;height:1px;background:var(--border-strong)}
+.tlbar{position:absolute;left:0;top:52px;height:1px;background:var(--gold);width:0;transition:width 1.4s ease}
+.tl.in .tlbar{width:100%}
+.tlnodes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;position:relative}
+@media(max-width:760px){.tlnodes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tlnode{text-align:center}
+.tlnode .yr{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--gold);height:38px;display:flex;align-items:flex-end;justify-content:center}
+.tlnode .dot{width:11px;height:11px;border-radius:50%;background:var(--ink);border:2px solid var(--gold);margin:6px auto 12px;position:relative;z-index:2}
+.tlnode .nm{font-size:14px;color:var(--text)}
+.tlnode .ds{font-size:12px;color:var(--dim-2);margin-top:4px}
+.chips2{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip2{font-size:13.5px;padding:8px 13px;border:1px solid var(--border);border-radius:9px;
+  background:rgba(255,255,255,.02);color:var(--text);transition:all .2s}
+.chip2:hover{border-color:var(--gold);background:rgba(211,163,77,.08);transform:translateY(-2px)}
+.chip2 small{display:block;color:var(--dim-2);font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;margin-top:3px}
+.meter{margin-top:16px}
+.mtrack{height:10px;border-radius:99px;background:rgba(255,255,255,.06);overflow:hidden;position:relative}
+.mfill{height:100%;width:0;background:var(--gold);border-radius:99px;transition:width 1s ease}
+.marks3{display:flex;justify-content:space-between;margin-top:8px;font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--dim-2);text-transform:uppercase}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+
+<header class="hero">
+  <div class="hero-notes"><span style="left:31%;bottom:-10px;animation-duration:18.2s;animation-delay:1.1s">Dha</span><span style="left:61%;bottom:-10px;animation-duration:19.8s;animation-delay:0.3s">Dhin</span><span style="left:94%;bottom:-10px;animation-duration:18.0s;animation-delay:0.3s">Nom</span><span style="left:65%;bottom:-10px;animation-duration:19.5s;animation-delay:4.92s">Tom</span><span style="left:71%;bottom:-10px;animation-duration:14.3s;animation-delay:3.87s">Ta</span><span style="left:77%;bottom:-10px;animation-duration:18.4s;animation-delay:4.41s">Dha</span><span style="left:70%;bottom:-10px;animation-duration:13.8s;animation-delay:11.8s">Dhin</span><span style="left:85%;bottom:-10px;animation-duration:15.5s;animation-delay:0.53s">Nom</span><span style="left:14%;bottom:-10px;animation-duration:19.0s;animation-delay:0.59s">Tom</span><span style="left:75%;bottom:-10px;animation-duration:13.7s;animation-delay:7.95s">Ta</span><span style="left:41%;bottom:-10px;animation-duration:17.6s;animation-delay:1.16s">Dha</span><span style="left:85%;bottom:-10px;animation-duration:19.9s;animation-delay:7.88s">Dhin</span></div>
+  <div class="wrap">
+    <div class="kicker">Class 11 · Music Theory · Chapter 3</div>
+    <h1>Dhrupad · Khayal · Tarana</h1>
+    <div class="h1sub">Three forms, three temperaments — the whole chapter as a story</div>
+    <p class="hero-lead">Dhrupad has gravity, Khayal has imagination, Tarana has sparkle. This page opens the history of all three scene by scene — first the story, then the angas, vanis and gharanas, and finally exam preparation.</p>
+    <div class="chips"><span class="chip">Dhrupad — the oldest</span><span class="chip">Khayal — the main form</span><span class="chip">Tarana — fast tempo</span><span class="chip">Drums — pakhawaj / tabla</span><span class="chip">Angas — sthayi-antara</span><span class="chip">Talas — Chautaal / Teentaal</span></div>
+    <div class="hint">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8b7c70" stroke-width="2"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+      Scroll · press play to run the bol sequence
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="scene rv">
+    <div class="slabel"><span class="num">01</span>Scene 01 · Story</div>
+    <h2>One guru, three questions</h2>
+    <p class="story">“Why is Dhrupad grave? Why did Khayal become the main form? And why is Tarana sung at the end?” The guru smiles — “because all three were born out of different needs.”</p>
+    <div class="body"><p><b>Dhrupad</b> — ancient, rule-bound, with the pakhawaj; <b>Khayal</b> — flexible, imagination-led, with the tabla; <b>Tarana</b> — fast, built on meaningless syllables, the close of a performance. All three remain pillars of Hindustani music.</p></div>
+    <div class="grid g4"><div class="card rv"><div class="kv">Dhrupad</div><div class="vv">gravity and rule</div></div><div class="card rv"><div class="kv">Khayal</div><div class="vv">imagination and expansion</div></div><div class="card rv"><div class="kv">Tarana</div><div class="vv">tempo and sparkle</div></div><div class="card rv"><div class="kv">Thread</div><div class="vv">ancient → popular → closing</div></div></div>
+  </section>
+
+  <section class="scene rv">
+    <div class="slabel"><span class="num">02</span>Scene 02 · Timeline</div>
+    <h2>A journey of seven centuries</h2>
+    <div class="body"><p>The seed of Khayal and Tarana is traditionally linked to Amir Khusrau in the 13th century; Dhrupad takes courtly shape in the 15th; and by the 19th–20th century Khayal becomes the main stage form.</p></div>
+    <div class="tl rv"><div class="tlbar"></div><div class="tlnodes"><div class="tlnode"><div class="yr">13th century</div><div class="dot"></div><div class="nm">Amir Khusrau</div><div class="ds">tradition of Khayal and Tarana</div></div><div class="tlnode"><div class="yr">15th century</div><div class="dot"></div><div class="nm">Man Singh Tomar</div><div class="ds">courtly base for Dhrupad</div></div><div class="tlnode"><div class="yr">16th century</div><div class="dot"></div><div class="nm">Tansen</div><div class="ds">the golden age of Dhrupad</div></div><div class="tlnode"><div class="yr">today</div><div class="dot"></div><div class="nm">all three</div><div class="ds">the stage and the exam</div></div></div></div>
+  </section>
+
+  <section class="scene rv">
+    <div class="slabel"><span class="num">03</span>Scene 03 · Dhrupad</div>
+    <h2>Four angas, four vanis</h2>
+    <p class="story">“Dhrupad is a ‘fixed verse’,” says the guru. “Here the words do not change — only the depth grows.”</p>
+    <div class="body"><p>‘Dhruva’ (fixed) + ‘pada’ (verse). Four angas — <b>sthayi, antara, sanchari, abhog</b>. Four vanis — <b>Nauhar, Dagur, Khandhar, Gauhar</b>. Performance order — alap (nom-tom) → dhrupad → layakari → bol-banav.</p></div>
+    <div class="steps"><div class="stepline"><div class="i">01</div><div class="t">Sthayi</div></div><div class="stepline"><div class="i">02</div><div class="t">Antara</div></div><div class="stepline"><div class="i">03</div><div class="t">Sanchari</div></div><div class="stepline"><div class="i">04</div><div class="t">Abhog</div></div></div>
+    <div class="card" style="margin-top:14px"><div class="kv">Four vanis</div><div class="chips2"><span class="chip2">Nauhar</span><span class="chip2">Dagur</span><span class="chip2">Khandhar</span><span class="chip2">Gauhar</span></div></div>
+  </section>
+
+  <section class="scene rv">
+    <div class="slabel"><span class="num">04</span>Scene 04 · Talas and drums</div>
+    <h2>The dignity of the pakhawaj</h2>
+    <p class="story">“Dhrupad is incomplete without the pakhawaj,” says the guru. “The Raga opens inside its resonance.”</p>
+    <div class="body"><p>Main talas of Dhrupad — <b>Chautaal (12), Sooltaal (10), Tivra (7), Adachautaal (14)</b>. Drums — <b>pakhawaj</b> and tanpura. The tempo is usually vilambit; layakari brings dugun, tigun, chaugun and the sparkle of ‘bol-banav’.</p></div>
+    <div class="grid g4">
+      <div class="card"><div class="kv">Chautaal</div><div class="vv">12</div></div>
+      <div class="card"><div class="kv">Sooltaal</div><div class="vv">10</div></div>
+      <div class="card"><div class="kv">Tivra</div><div class="vv">7</div></div>
+      <div class="card"><div class="kv">Adachautaal</div><div class="vv">14</div></div>
+    </div>
+  </section>
+
+  <section class="scene rv">
+    <div class="slabel"><span class="num">05</span>Scene 05 · Khayal</div>
+    <h2>The Raga of imagination</h2>
+    <p class="story">“‘Khayal’ means imagination,” says the guru. “Here the singer opens the Raga in his own way.”</p>
+    <div class="body"><p>Two kinds — <b>bada khayal (vilambit)</b> and <b>chhota khayal (drut)</b>. Angas — <b>sthayi and antara</b>. Talas — Teentaal, Ektaal, Jhaptaal, Tilwada, Rupak. Drums — tabla, tanpura, sarangi. Tradition links its origin to Amir Khusrau.</p></div>
+    <div class="grid g2">
+      <div class="card"><div class="kv">Bada Khayal</div><div class="vv">vilambit · elaborate alap</div></div>
+      <div class="card"><div class="kv">Chhota Khayal</div><div class="vv">drut · tana-centred</div></div>
+    </div>
+  </section>
+
+  <section class="scene rv">
+    <div class="slabel"><span class="num">06</span>Scene 06 · Gharanas of Khayal</div>
+    <h2>Every gharana, a temperament</h2>
+    <div class="body"><p>A gharana is a style carried through a guru-shishya line. Major ones — <b>Gwalior, Agra, Kirana, Jaipur-Atrauli, Patiala, Bhindi Bazar</b>. Gwalior for clarity of notes, Agra for grave expansion, Kirana for meend and bhava, Jaipur-Atrauli for bandish-centred singing.</p></div>
+    <div class="grid g4"><div class="card"><div class="kv">Gwalior</div><div class="vv" style="font-size:14px;margin-top:6px">clarity of notes</div></div><div class="card"><div class="kv">Agra</div><div class="vv" style="font-size:14px;margin-top:6px">grave expansion</div></div><div class="card"><div class="kv">Kirana</div><div class="vv" style="font-size:14px;margin-top:6px">meend and bhava</div></div><div class="card"><div class="kv">Jaipur-Atrauli</div><div class="vv" style="font-size:14px;margin-top:6px">bandish-centred</div></div><div class="card"><div class="kv">Patiala</div><div class="vv" style="font-size:14px;margin-top:6px">bright tanas</div></div><div class="card"><div class="kv">Bhindi Bazar</div><div class="vv" style="font-size:14px;margin-top:6px">layakari</div></div></div>
+  </section>
+
+  <section class="scene rv">
+    <div class="slabel"><span class="num">07</span>Scene 07 · Tarana</div>
+    <h2>Not meaning, but rhythm</h2>
+    <p class="story">“Don’t look for meaning in a Tarana’s syllables,” says the guru. “Here the notes themselves speak.”</p>
+    <div class="body"><p>Tarana syllables — <b>nom tom, tananom, yala li, dim</b>. Usually in <b>Teentaal</b> or Ektaal, in fast tempo; it closes a performance. In the south the form is called <b>tillana</b>. Tradition links its origin to Amir Khusrau.</p></div>
+    <div class="card">
+      <div class="pakad"><span class="sw">nom tom</span><span class="sw">tananom</span><span class="sw">yala li</span><span class="sw">dim</span><span class="sw">tanana</span></div>
+      <div class="row" style="margin-top:16px"><button class="btn" id="playPakad">Play the bols</button></div>
+    </div>
+  </section>
+
+  <section class="scene rv">
+    <div class="slabel"><span class="num">08</span>Scene 08 · Comparison</div>
+    <h2>Three forms, one table</h2>
+    <div class="body"><p>Angas, talas, drums and tempo — these identify each form.</p></div>
+    <div class="tblwrap"><table>
+      <thead><tr><th>Basis</th><th>Dhrupad</th><th>Khayal</th><th>Tarana</th></tr></thead>
+      <tbody><tr><td>Origin</td><td>from Prabandha; 15th century</td><td>tradition of the 13th century</td><td>linked to Amir Khusrau</td></tr><tr><td>Angas</td><td>sthayi, antara, sanchari, abhog</td><td>sthayi, antara</td><td>sthayi, antara</td></tr><tr><td>Drum</td><td>pakhawaj</td><td>tabla</td><td>tabla</td></tr><tr><td>Talas</td><td>Chautaal, Sooltaal, Tivra</td><td>Teentaal, Ektaal, Jhaptaal</td><td>Teentaal, Ektaal</td></tr><tr><td>Tempo</td><td>vilambit, grave</td><td>vilambit + drut</td><td>drut</td></tr><tr><td>Text</td><td>meaningful pada</td><td>meaningful bandish</td><td>meaningless (nom-tom)</td></tr></tbody>
+    </table></div>
+  </section>
+
+  <section class="scene rv">
+    <div class="slabel"><span class="num">09</span>Scene 09 · Three temperaments</div>
+    <h2>Gravity, imagination, sparkle</h2>
+    <div class="body"><p>The same Raga feels different in each — stillness in Dhrupad, expansion in Khayal, flight in Tarana.</p></div>
+    <div class="split">
+      <div class="side"><div class="mono">Dhrupad</div><h3>gravity</h3><ul><li>fixed verse and alap</li><li>the grave ring of the pakhawaj</li><li>nom-tom and layakari</li></ul></div>
+      <div class="side"><div class="mono">Khayal</div><h3>imagination</h3><ul><li>alap, bol-alap, tana</li><li>the singer’s own plan</li><li>two forms — bada and chhota</li></ul></div>
+    </div>
+    <div class="card" style="margin-top:14px"><div class="mono">Tarana</div><h3 style="font-family:var(--head);font-weight:400;font-size:22px;margin:6px 0 4px">sparkle</h3><ul style="list-style:none"><li>meaningless bols, fast tempo</li><li>the close of a performance</li><li>called tillana in the south</li></ul></div>
+  </section>
+
+  <section class="scene rv">
+    <div class="slabel"><span class="num">10</span>Scene 10 · Where they stand today</div>
+    <h2>The place of each</h2>
+    <div class="grid g4"><div class="card"><div class="kv">Dhrupad</div><div class="vv" style="font-size:14px;margin-top:6px">Dagar–Darbhanga lines, Dhrupad festivals</div></div><div class="card"><div class="kv">Khayal</div><div class="vv" style="font-size:14px;margin-top:6px">the main form of a concert</div></div><div class="card"><div class="kv">Tarana</div><div class="vv" style="font-size:14px;margin-top:6px">the final item, for sparkle</div></div><div class="card"><div class="kv">Thumri</div><div class="vv" style="font-size:14px;margin-top:6px">a lighter, bhava-centred form</div></div></div>
+  </section>
+
+  <section class="scene rv">
+    <div class="slabel"><span class="num">11</span>Scene 11 · Exam corner</div>
+    <h2>How to score full marks</h2>
+    <div class="body"><p>In a history answer give the names, the period and the angas. Click to open each.</p></div>
+    <details><summary>How to write the Dhrupad answer?</summary><div class="dbody">Definition (dhruva + pada) → origin (Prabandha, Man Singh Tomar) → four angas → four vanis → talas and drum → performance order → importance.</div></details><details><summary>Difference between Khayal and Tarana?</summary><div class="dbody">Khayal has a meaningful bandish, both vilambit and drut forms and elaborate alap-tana; Tarana uses meaningless syllables (nom-tom), is usually drut and serves as the closing item.</div></details><details><summary>Most frequently asked questions?</summary><div class="dbody">The four vanis and four angas of Dhrupad; its talas; the kinds and gharanas of Khayal; Tarana’s bols; the comparative history of the three; the contribution of Amir Khusrau and Tansen.</div></details><details><summary>What is a gharana?</summary><div class="dbody">A singing style carried down a guru-shishya line, with its own note-treatment, tana-style, bandish choices and tonal colour.</div></details>
+  </section>
+
+  <section class="scene rv">
+    <div class="slabel"><span class="num">12</span>Scene 12 · Recall</div>
+    <h2>All three at a glance</h2>
+    <div class="recall"><div class="rc rv"><div class="k">Dhrupad</div><div class="v">4 angas · 4 vanis</div></div><div class="rc rv"><div class="k">Dhrupad tala</div><div class="v">Chautaal 12</div></div><div class="rc rv"><div class="k">Dhrupad drum</div><div class="v">pakhawaj</div></div><div class="rc rv"><div class="k">Khayal</div><div class="v">bada + chhota</div></div><div class="rc rv"><div class="k">Khayal drum</div><div class="v">tabla</div></div><div class="rc rv"><div class="k">Tarana bols</div><div class="v">nom-tom</div></div><div class="rc rv"><div class="k">Tarana tempo</div><div class="v">drut</div></div><div class="rc rv"><div class="k">Southern name</div><div class="v">tillana</div></div></div>
+    <div class="mnemonic">Mnemonic — “Dhrupad is grave, Khayal imagines, Tarana sparkles; pakhawaj, tabla, tabla — that is the circle of the three.”</div>
+  </section>
+
+  <footer>Chapter 3 · Dhrupad, Khayal and Tarana · Class 11 Music Theory — notes (English)</footer>
+</main>
+
+<script>
+const prog=document.getElementById('prog');
+addEventListener('scroll',()=>{const h=document.documentElement;
+  prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';},{passive:true});
+
+const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+// ladder: grow bars + mark steps
+const ladder=document.querySelectorAll('.step');
+const io2=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){
+  ladder.forEach((s,i)=>setTimeout(()=>s.classList.add('in'),i*70));io2.disconnect();}})},{threshold:.3});
+if(ladder.length)io2.observe(ladder[0]);
+
+// aroha / avaroha paths
+function showPath(which){
+  document.querySelectorAll('.pth').forEach(p=>p.classList.toggle('on',p.dataset.k===which));
+  document.querySelectorAll('.dot').forEach(d=>d.classList.toggle('on',d.dataset.k===which));
+  document.querySelectorAll('[data-btn]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.btn===which)));
+}
+document.querySelectorAll('[data-btn]').forEach(b=>b.addEventListener('click',()=>showPath(b.dataset.btn)));
+// show aroha by default so the chart is never empty
+window.addEventListener('load',()=>setTimeout(()=>showPath('a'),350));
+
+// pakad sequence
+const playBtn=document.getElementById('playPakad');
+if(playBtn){playBtn.addEventListener('click',()=>{
+  const chips=[...document.querySelectorAll('.sw')];
+  chips.forEach(c=>c.classList.remove('on'));
+  chips.forEach((c,i)=>setTimeout(()=>{
+    chips.forEach(x=>x.classList.remove('on'));
+    c.classList.add('on');
+    if(i===chips.length-1)setTimeout(()=>{chips.forEach(x=>x.classList.add('on'));},420);
+  },i*380));
+});}
+
+// usage bars
+const io3=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){
+  e.target.querySelectorAll('.ufill').forEach((f,i)=>setTimeout(()=>{f.style.width=f.dataset.w;},i*120));
+  io3.unobserve(e.target);}})},{threshold:.35});
+const ub=document.querySelector('.usage');if(ub)io3.observe(ub);
+</script>
+</body>
+</html>

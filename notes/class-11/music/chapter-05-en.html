@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tansen, Bhatkhande and Paluskar — Chapter 5 Notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Tiro+Devanagari+Hindi:ital@0;1&family=Mukta:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#100e0d; --ink-2:#161312; --surface:#1b1716; --surface-2:#221d1b;
+  --border:rgba(255,255,255,.09); --border-strong:rgba(255,255,255,.16);
+  --text:#f3e9df; --dim:#b3a396; --dim-2:#8b7c70;
+  --gold:#d3a34d; --gold-dim:rgba(211,163,77,.16);
+  --rose:#c9556f; --rose-dim:rgba(201,85,111,.16);
+  --sage:#7f9c74; --sage-dim:rgba(127,156,116,.16);
+  --head:"'Instrument Serif', Georgia, serif"; --body:"'IBM Plex Sans', system-ui, sans-serif";
+  --mono:'IBM Plex Mono',ui-monospace,monospace;
+  --r:14px;
+}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--text);font-family:var(--body);line-height:1.75;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(900px 520px at 78% -8%,rgba(211,163,77,.10),transparent 62%),
+             radial-gradient(700px 480px at 6% 12%,rgba(201,85,111,.08),transparent 60%)}
+.wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:0 22px}
+
+/* progress */
+#prog{position:fixed;top:0;left:0;height:2px;width:0;background:var(--gold);z-index:60;transition:width .12s linear}
+
+/* hero */
+.hero{min-height:92vh;display:flex;flex-direction:column;justify-content:center;padding:84px 0 56px;position:relative}
+.kicker{font-family:var(--mono);font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:10px}
+.kicker::before{content:"";width:26px;height:1px;background:var(--gold);display:inline-block}
+h1{font-family:var(--head);font-weight:400;font-size:clamp(46px,8.5vw,92px);line-height:1.02;margin:18px 0 6px;letter-spacing:-.01em}
+h1 em{font-style:italic;color:var(--gold)}
+.h1sub{font-family:var(--head);font-size:clamp(18px,2.6vw,26px);color:var(--dim);margin-bottom:22px}
+.hero-lead{max-width:64ch;color:var(--dim);font-size:16.5px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 0}
+.chip{font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;padding:7px 12px;border:1px solid var(--border);
+  border-radius:999px;color:var(--dim);background:rgba(255,255,255,.02)}
+.chip b{color:var(--gold);font-weight:500}
+.hint{margin-top:30px;font-family:var(--mono);font-size:11px;color:var(--dim-2);letter-spacing:.08em;display:flex;align-items:center;gap:8px}
+.hint svg{animation:nudge 2.4s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+.hero-notes{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.hero-notes span{position:absolute;font-family:var(--mono);font-size:13px;color:rgba(211,163,77,.30);
+  animation:float 16s linear infinite}
+@keyframes float{0%{transform:translateY(20px);opacity:0}12%{opacity:1}88%{opacity:1}100%{transform:translateY(-120px);opacity:0}}
+
+/* scene shell */
+.scene{padding:64px 0 12px;position:relative}
+.scene + .scene{border-top:1px solid var(--border)}
+.slabel{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);
+  display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.slabel .num{width:30px;height:30px;border:1px solid var(--gold-dim);border-radius:50%;display:grid;place-items:center;
+  font-size:10.5px;color:var(--gold);background:var(--gold-dim);flex:none}
+h2{font-family:var(--head);font-weight:400;font-size:clamp(27px,4.2vw,42px);line-height:1.14;margin-bottom:16px}
+.story{font-family:var(--head);font-style:italic;font-size:clamp(17px,2.2vw,21px);color:var(--gold);
+  border-left:2px solid var(--gold-dim);padding:6px 0 6px 20px;margin:0 0 20px;max-width:62ch}
+.body p{color:var(--dim);max-width:70ch;margin-bottom:12px}
+.body p b{color:var(--text);font-weight:600}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:22px}
+.card--hero{background:linear-gradient(180deg,var(--surface-2),var(--surface));border-color:var(--border-strong);padding:26px}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:760px){.g2,.g4{grid-template-columns:1fr}}
+.kv{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim-2)}
+.kv + .vv{margin-top:6px;font-size:15px;color:var(--text)}
+.btn{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);
+  background:var(--gold);border:none;border-radius:999px;padding:11px 20px;cursor:pointer;transition:transform .18s ease,filter .18s ease}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.06)}
+.btn--ghost{background:transparent;color:var(--gold);border:1px solid var(--gold-dim)}
+.btn--ghost[aria-pressed="true"]{background:var(--gold-dim)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+/* note ladder */
+.ladder{display:flex;align-items:flex-end;gap:10px;margin-top:8px;min-height:190px}
+.step{flex:1;min-width:0;text-align:center;cursor:default}
+.bar{border-radius:8px 8px 3px 3px;background:rgba(255,255,255,.07);border:1px solid var(--border);
+  display:grid;place-items:end center;padding-bottom:8px;transition:background .25s,border-color .25s,transform .25s;height:0}
+.step.in .bar{height:var(--h)}
+.step .nm{font-size:19px;margin-top:9px;color:var(--text)}
+.step .tag{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:var(--dim-2);text-transform:uppercase}
+.step.komal .nm{color:var(--rose)}
+.step:hover .bar,.step.hot .bar{background:var(--rose-dim);border-color:var(--rose);transform:translateY(-4px)}
+.step.shuddha:hover .bar{background:var(--sage-dim);border-color:var(--sage)}
+
+/* svg paths */
+.pathbox{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:14px;margin-top:16px}
+.pathbox svg{width:100%;height:auto;display:block}
+.pth{fill:none;stroke-width:2.4;stroke-linecap:round;stroke-dasharray:1200;stroke-dashoffset:1200;transition:stroke-dashoffset 1.5s ease}
+.pth.on{stroke-dashoffset:0}
+.lbl{font-family:'IBM Plex Mono',monospace;font-size:11px;fill:#b3a396}
+.dot{opacity:0;transition:opacity .4s ease}
+.dot.on{opacity:1}
+
+/* pakad */
+.pakad{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}
+.sw{font-family:var(--mono);font-size:15px;padding:10px 15px;border-radius:10px;border:1px solid var(--border);
+  background:rgba(255,255,255,.03);color:var(--text);transition:all .25s ease}
+.sw.k{color:var(--rose)}
+.sw.on{background:var(--gold);color:var(--ink);border-color:var(--gold);transform:translateY(-3px)}
+.pakad-phrase{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.ph-sep{color:var(--dim-2);font-family:var(--mono);font-size:12px}
+
+/* role cards */
+.role{display:flex;gap:14px;align-items:flex-start}
+.role .big{font-family:var(--head);font-size:44px;line-height:1;color:var(--gold);min-width:52px}
+.role--alt .big{color:var(--sage)}
+
+/* usage bars */
+.usage{display:flex;flex-direction:column;gap:10px;margin-top:8px}
+.ubar{display:grid;grid-template-columns:44px 1fr 74px;gap:12px;align-items:center}
+.ubar .n{font-family:var(--mono);font-size:14px;color:var(--text)}
+.utrack{height:9px;background:rgba(255,255,255,.06);border-radius:99px;overflow:hidden}
+.ufill{height:100%;width:0;border-radius:99px;background:var(--gold);transition:width 1s ease}
+.ufill.low{background:var(--rose)}
+.ubar .v{font-family:var(--mono);font-size:10.5px;color:var(--dim-2);text-align:right}
+
+/* timeline steps */
+.steps{display:grid;gap:10px;margin-top:16px;counter-reset:s}
+.stepline{display:grid;grid-template-columns:34px 1fr;gap:14px;align-items:start;padding:12px 14px;
+  border:1px solid var(--border);border-radius:11px;background:rgba(255,255,255,.02);transition:border-color .2s,transform .2s}
+.stepline:hover{border-color:var(--gold-dim);transform:translateX(3px)}
+.stepline .i{font-family:var(--mono);font-size:11px;color:var(--gold);border:1px solid var(--gold-dim);
+  border-radius:8px;height:26px;display:grid;place-items:center}
+.stepline .t{font-size:14.5px;color:var(--dim)}
+.stepline .t b{color:var(--text)}
+
+/* split */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--border);border-radius:var(--r);overflow:hidden}
+@media(max-width:760px){.split{grid-template-columns:1fr}}
+.side{padding:22px;transition:background .25s}
+.side + .side{border-left:1px solid var(--border)}
+@media(max-width:760px){.side + .side{border-left:none;border-top:1px solid var(--border)}}
+.side:hover{background:rgba(255,255,255,.025)}
+.side h3{font-family:var(--head);font-weight:400;font-size:22px;margin-bottom:8px}
+.side .mono{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim-2)}
+.side ul{list-style:none;margin-top:12px}
+.side li{font-size:14px;color:var(--dim);padding:6px 0 6px 16px;position:relative}
+.side li::before{content:"";position:absolute;left:0;top:15px;width:6px;height:6px;border-radius:50%;background:var(--gold)}
+
+/* table */
+.tblwrap{overflow-x:auto;border:1px solid var(--border);border-radius:var(--r);margin-top:18px}
+table{border-collapse:collapse;width:100%;min-width:620px;font-size:14.5px}
+thead th{position:sticky;top:0;background:var(--surface-2);font-family:var(--mono);font-size:10.5px;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--dim);text-align:left;padding:14px 16px;
+  border-bottom:1px solid var(--border-strong);font-weight:500}
+tbody td{padding:13px 16px;border-bottom:1px solid var(--border);color:var(--dim)}
+tbody td:first-child{color:var(--text);font-weight:500}
+tbody tr:nth-child(even){background:rgba(255,255,255,.018)}
+tbody tr:hover td{background:rgba(211,163,77,.05);color:var(--text)}
+tbody tr:last-child td{border-bottom:none}
+
+/* accordion */
+details{border:1px solid var(--border);border-radius:11px;background:rgba(255,255,255,.02);margin-bottom:10px;overflow:hidden}
+details[open]{border-color:var(--gold-dim);background:rgba(211,163,77,.04)}
+summary{cursor:pointer;padding:15px 18px;font-size:15px;color:var(--text);list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:var(--mono);color:var(--gold);font-size:16px}
+details[open] summary::after{content:"–"}
+details .dbody{padding:0 18px 16px;color:var(--dim);font-size:14.5px}
+
+/* recall cards */
+.recall{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px}
+@media(max-width:860px){.recall{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:460px){.recall{grid-template-columns:1fr}}
+.rc{border:1px solid var(--border);border-radius:12px;padding:16px;background:var(--surface)}
+.rc .k{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim-2)}
+.rc .v{font-family:var(--head);font-size:22px;margin-top:6px;color:var(--text)}
+.mnemonic{margin-top:22px;padding:20px 22px;border-radius:var(--r);border:1px dashed var(--gold-dim);
+  background:var(--gold-dim);font-family:var(--head);font-style:italic;font-size:19px;color:var(--gold)}
+
+footer{margin-top:70px;padding:34px 0 46px;border-top:1px solid var(--border);
+  font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--dim-2);text-transform:uppercase}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+.rv:nth-child(2){transition-delay:.06s}.rv:nth-child(3){transition-delay:.12s}
+.rv:nth-child(4){transition-delay:.18s}.rv:nth-child(5){transition-delay:.24s}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}
+  .pth{stroke-dashoffset:0}
+  .step .bar{height:var(--h)}
+}
+
+.tl{position:relative;margin-top:26px;padding:10px 0 0}
+.tl::before{content:"";position:absolute;left:0;right:0;top:52px;height:1px;background:var(--border-strong)}
+.tlbar{position:absolute;left:0;top:52px;height:1px;background:var(--gold);width:0;transition:width 1.4s ease}
+.tl.in .tlbar{width:100%}
+.tlnodes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;position:relative}
+@media(max-width:760px){.tlnodes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tlnode{text-align:center;padding-top:0}
+.tlnode .yr{font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--gold);height:38px;display:flex;align-items:flex-end;justify-content:center}
+.tlnode .dot{width:11px;height:11px;border-radius:50%;background:var(--ink);border:2px solid var(--gold);margin:6px auto 12px;position:relative;z-index:2}
+.tlnode .nm{font-size:14px;color:var(--text)}
+.tlnode .ds{font-size:12px;color:var(--dim-2);margin-top:4px}
+.thaat{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:16px}
+@media(max-width:760px){.thaat{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.th{border:1px solid var(--border);border-radius:10px;padding:11px 12px;background:rgba(255,255,255,.02);transition:all .22s}
+.th:hover{border-color:var(--gold);background:rgba(211,163,77,.08);transform:translateY(-2px)}
+.th .n{font-size:14px;color:var(--text)}
+.th .s{font-family:var(--mono);font-size:10px;color:var(--dim-2);margin-top:5px;letter-spacing:.04em}
+.works{display:flex;flex-direction:column;gap:9px;margin-top:14px}
+.wk{display:grid;grid-template-columns:1fr auto;gap:12px;padding:12px 15px;border:1px solid var(--border);
+  border-radius:10px;background:rgba(255,255,255,.02);font-size:14px;color:var(--dim)}
+.wk b{color:var(--text);font-weight:600}
+.wk .y{font-family:var(--mono);font-size:11px;color:var(--gold)}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+
+<header class="hero">
+  <div class="hero-notes"><span style="left:81%;bottom:-10px;animation-duration:14.7s;animation-delay:11.09s">Sa</span><span style="left:67%;bottom:-10px;animation-duration:20.5s;animation-delay:9.25s">Re</span><span style="left:69%;bottom:-10px;animation-duration:16.6s;animation-delay:4.69s">Ga</span><span style="left:6%;bottom:-10px;animation-duration:13.3s;animation-delay:11.16s">Ma</span><span style="left:24%;bottom:-10px;animation-duration:15.8s;animation-delay:12.71s">Pa</span><span style="left:19%;bottom:-10px;animation-duration:18.9s;animation-delay:3.39s">Sa</span><span style="left:24%;bottom:-10px;animation-duration:14.8s;animation-delay:0.61s">Re</span><span style="left:28%;bottom:-10px;animation-duration:14.1s;animation-delay:2.97s">Ga</span><span style="left:67%;bottom:-10px;animation-duration:19.8s;animation-delay:9.95s">Ma</span><span style="left:68%;bottom:-10px;animation-duration:20.9s;animation-delay:8.58s">Pa</span><span style="left:10%;bottom:-10px;animation-duration:14.2s;animation-delay:4.32s">Sa</span><span style="left:89%;bottom:-10px;animation-duration:16.1s;animation-delay:7.19s">Re</span></div>
+  <div class="wrap">
+    <div class="kicker">Class 11 · Music Theory · Chapter 5</div>
+    <h1>Three names, one music</h1>
+    <div class="h1sub">Tansen · Bhatkhande · Paluskar — the whole chapter as a story</div>
+    <p class="hero-lead">One gave the Ragas a voice, one bound them into a shastra, and one carried them into every home. This page tells all three stories scene by scene — first the lives, then the contributions, and finally exam preparation.</p>
+    <div class="chips"><span class="chip">Tansen — c. 1506–1586</span><span class="chip">Bhatkhande — 1860–1936</span><span class="chip">Paluskar — 1872–1931</span><span class="chip">Thaats — 10</span><span class="chip">Institution — Marris College</span><span class="chip">Institution — Gandharva Mahavidyalaya</span></div>
+    <div class="hint">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8b7c70" stroke-width="2"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+      Scroll · hover the cards
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="scene rv">
+    <div class="slabel"><span class="num">01</span>Scene 01 · Story</div>
+    <h2>The guru’s question</h2>
+    <p class="story">“Tell me,” asks the guru, “three people changed our music — who?” The student thinks. The guru says — Tansen took it to the court, Bhatkhande bound it into books, and Paluskar took it into schools.</p>
+    <div class="body"><p>Their contributions differ — <b>Tansen</b> creative (Ragas, Dhrupad, the court), <b>Bhatkhande</b> scholarly (Thaat, notation, collection) and <b>Paluskar</b> social and educational (music for everyone).</p></div>
+    <div class="grid g4"><div class="card rv"><div class="kv">Tansen</div><div class="vv">Raga-making and the courtly tradition</div></div><div class="card rv"><div class="kv">Bhatkhande</div><div class="vv">Thaat system, notation, collection</div></div><div class="card rv"><div class="kv">Paluskar</div><div class="vv">Music education and institutions</div></div><div class="card rv"><div class="kv">Thread</div><div class="vv">creation → theory → teaching</div></div></div>
+  </section>
+
+  <section class="scene rv">
+    <div class="slabel"><span class="num">02</span>Scene 02 · Timeline</div>
+    <h2>Four centuries, three lives</h2>
+    <div class="body"><p>Tansen in the 16th century; Bhatkhande and Paluskar in the 19th–20th — and it is these two who bridged the gap.</p></div>
+    <div class="tl rv"><div class="tlbar"></div><div class="tlnodes"><div class="tlnode"><div class="yr">1506–1586</div><div class="dot"></div><div class="nm">Tansen</div><div class="ds">Akbar’s court</div></div><div class="tlnode"><div class="yr">1860–1936</div><div class="dot"></div><div class="nm">V. N. Bhatkhande</div><div class="ds">Thaat and notation</div></div><div class="tlnode"><div class="yr">1872–1931</div><div class="dot"></div><div class="nm">V. D. Paluskar</div><div class="ds">Music education</div></div><div class="tlnode"><div class="yr">today</div><div class="dot"></div><div class="nm">us</div><div class="ds">exams and stages</div></div></div></div>
+  </section>
+
+  <section class="scene rv">
+    <div class="slabel"><span class="num">03</span>Scene 03 · Tansen</div>
+    <h2>From Behat to Delhi</h2>
+    <p class="story">“A boy from Behat,” says the guru, “went through Rewa to Akbar’s court — and there he was called ‘Miyan’.”</p>
+    <div class="body"><p>Born about <b>1506</b> at <b>Behat</b> near Gwalior; childhood name <b>Ramatnu</b>; father Makrand Pandey; guru <b>Swami Haridas</b>. First at the court of Raja Ramchandra Singh of Rewa, then about <b>1562</b> at Akbar’s court with the titles ‘Tansen’ and ‘Miyan’. Died about <b>1586</b>; his tomb is at Gwalior.</p></div>
+    <div class="grid g4"><div class="card"><div class="kv">Born</div><div class="vv" style="font-size:14px;margin-top:6px">c. 1506 · Behat</div></div><div class="card"><div class="kv">Name</div><div class="vv" style="font-size:14px;margin-top:6px">Ramatnu → Tansen</div></div><div class="card"><div class="kv">Guru</div><div class="vv" style="font-size:14px;margin-top:6px">Swami Haridas</div></div><div class="card"><div class="kv">Courts</div><div class="vv" style="font-size:14px;margin-top:6px">Rewa → Akbar</div></div><div class="card"><div class="kv">Titles</div><div class="vv" style="font-size:14px;margin-top:6px">Tansen · Miyan</div></div><div class="card"><div class="kv">Tomb</div><div class="vv" style="font-size:14px;margin-top:6px">Gwalior</div></div></div>
+  </section>
+
+  <section class="scene rv">
+    <div class="slabel"><span class="num">04</span>Scene 04 · Tansen’s contribution</div>
+    <h2>Ragas that still carry his name</h2>
+    <p class="story">“Listen,” says the guru, “some Ragas still go by his name.”</p>
+    <div class="body"><p><b>Dhrupad</b> gained courtly dignity; Ragas linked to him — <b>Miyan ki Todi, Darbari Kanhra, Miyan Malhar, Miyan ki Sarang</b>. Tradition also ties the Deepak and Megh Malhar legends to him. He was one of Akbar’s Navratnas; his sons <b>Bilas Khan</b>, <b>Tanras Khan</b> and others carried the tradition forward.</p></div>
+    <div class="card"><div class="pakad"><span class="sw">Miyan ki Todi</span><span class="sw">Darbari Kanhra</span><span class="sw">Miyan Malhar</span><span class="sw">Miyan ki Sarang</span></div></div>
+  </section>
+
+  <section class="scene rv">
+    <div class="slabel"><span class="num">05</span>Scene 05 · Bhatkhande’s life</div>
+    <h2>From lawyer to musicologist</h2>
+    <p class="story">“He studied law first,” says the guru, “then made music as clear as law.”</p>
+    <div class="body"><p>Born <b>1860</b> in Mumbai; a practising lawyer. He collected Raga forms from the gharanas, compared them and built a <b>systematic shastra</b>. He was active in the All India Music Conference movement from <b>1916</b>, and in <b>1926</b> founded the <b>Marris College of Hindustani Music</b> at Lucknow (today Bhatkhande Sangeet Vidyapith). Died <b>1936</b>.</p></div>
+    <div class="card">
+      <div class="kv">Chief works</div>
+      <div class="works"><div class="wk"><div>Hindustani Sangeet Paddhati</div><div class="y">four volumes — the scholarly base</div></div><div class="wk"><div>Kramik Pustak Malika</div><div class="y">six parts — graded Raga collection</div></div><div class="wk"><div>Shri Mallakshya Sangeetam</div><div class="y">a Sanskrit lakshan-granth</div></div><div class="wk"><div>Bhatkhande notation</div><div class="y">still in use today</div></div></div>
+    </div>
+  </section>
+
+  <section class="scene rv">
+    <div class="slabel"><span class="num">06</span>Scene 06 · The ten thaats</div>
+    <h2>A map of the whole system</h2>
+    <p class="story">“Thousands of Ragas,” says the guru, “but only ten thaats behind them.”</p>
+    <div class="body"><p>Bhatkhande grouped Ragas into <b>ten thaats</b> — <b>Bilawal</b> as the base (all shuddha), then Khamaj, Kafi, Asavari, Bhairavi, Bhairav, Kalyan, Marwa, Poorvi and Todi. This made Ragas easier to learn, to identify and to write in an exam.</p></div>
+    <div class="card card--hero"><div class="thaat"><div class="th"><div class="n">Bilawal</div><div class="s">all shuddha</div></div><div class="th"><div class="n">Khamaj</div><div class="s">Ni̱</div></div><div class="th"><div class="n">Kafi</div><div class="s">Ga̱ Ni̱</div></div><div class="th"><div class="n">Asavari</div><div class="s">Ga̱ Dha̱ Ni̱</div></div><div class="th"><div class="n">Bhairavi</div><div class="s">Re̱ Ga̱ Dha̱ Ni̱</div></div><div class="th"><div class="n">Bhairav</div><div class="s">Re̱ Dha̱</div></div><div class="th"><div class="n">Kalyan</div><div class="s">Mȃ</div></div><div class="th"><div class="n">Marwa</div><div class="s">Re̱ Mȃ</div></div><div class="th"><div class="n">Poorvi</div><div class="s">Re̱ Mȃ Dha̱</div></div><div class="th"><div class="n">Todi</div><div class="s">Re̱ Ga̱ Mȃ Dha̱</div></div></div></div>
+  </section>
+
+  <section class="scene rv">
+    <div class="slabel"><span class="num">07</span>Scene 07 · Paluskar’s life</div>
+    <h2>Music for everyone</h2>
+    <p class="story">“He took music out of the palaces and into the street,” says the guru.</p>
+    <div class="body"><p>Born <b>1872</b> at Kurundwad (Kolhapur); guru Balakrishna Buwa Ichalkaranji. In <b>1901</b> he founded the <b>Gandharva Mahavidyalaya</b> at Lahore (later Mumbai). He taught music irrespective of caste or class, prepared notation and syllabi, and popularised both Khayal and bhajan. Died <b>1931</b>.</p></div>
+    <div class="card">
+      <div class="kv">Chief works</div>
+      <div class="works"><div class="wk"><div>Sangeet Bal Prakash</div><div class="y">music teaching in simple language</div></div><div class="wk"><div>Gandharva Mahavidyalaya</div><div class="y">1901, Lahore → Mumbai</div></div><div class="wk"><div>Paluskar notation</div><div class="y">a simple notation for teaching</div></div><div class="wk"><div>Line of pupils</div><div class="y">including his son D. V. Paluskar</div></div></div>
+    </div>
+  </section>
+
+  <section class="scene rv">
+    <div class="slabel"><span class="num">08</span>Scene 08 · Comparison</div>
+    <h2>Bhatkhande and Paluskar</h2>
+    <div class="body"><p>One aim for both — the revival of music; but the roads were different.</p></div>
+    <div class="tblwrap"><table>
+      <thead><tr><th>Basis</th><th>Bhatkhande</th><th>Paluskar</th></tr></thead>
+      <tbody><tr><td>Approach</td><td>scholarly · analytical</td><td>practical · educational</td></tr><tr><td>Main contribution</td><td>ten thaats, notation, treatises</td><td>music education for all, institutions</td></tr><tr><td>Institution</td><td>Marris College, Lucknow (1926)</td><td>Gandharva Mahavidyalaya (1901)</td></tr><tr><td>Chief work</td><td>Hindustani Sangeet Paddhati</td><td>Sangeet Bal Prakash</td></tr><tr><td>Field</td><td>collection across India</td><td>public education and propagation</td></tr></tbody>
+    </table></div>
+  </section>
+
+  <section class="scene rv">
+    <div class="slabel"><span class="num">09</span>Scene 09 · Two roads, one goal</div>
+    <h2>The book and the classroom</h2>
+    <p class="story">“One wrote, the other taught,” says the guru. “Without both, music is incomplete.”</p>
+    <div class="body"><p>Bhatkhande <b>classified</b> Ragas and gave them notation; Paluskar carried that knowledge into a <b>syllabus</b> and a <b>classroom</b>. That is why universities teach thaats today while music schools teach singing.</p></div>
+    <div class="split">
+      <div class="side"><div class="mono">Bhatkhande</div><h3>research and theory</h3><ul><li>the ten-thaat system</li><li>standardised notation</li><li>Raga collection from the gharanas</li></ul></div>
+      <div class="side"><div class="mono">Paluskar</div><h3>education and society</h3><ul><li>music education for all</li><li>founding a mahavidyalaya</li><li>simple syllabi and books</li></ul></div>
+    </div>
+  </section>
+
+  <section class="scene rv">
+    <div class="slabel"><span class="num">10</span>Scene 10 · What survives today</div>
+    <h2>The legacy works every day</h2>
+    <div class="grid g4"><div class="card"><div class="kv">Thaat</div><div class="vv" style="font-size:14px;margin-top:6px">every Raga’s thaat is asked in exams</div></div><div class="card"><div class="kv">Notation</div><div class="vv" style="font-size:14px;margin-top:6px">the frame for writing a bandish</div></div><div class="card"><div class="kv">Institutions</div><div class="vv" style="font-size:14px;margin-top:6px">vidyapiths and mahavidyalayas</div></div><div class="card"><div class="kv">Festival</div><div class="vv" style="font-size:14px;margin-top:6px">the Tansen Samaroh at Gwalior</div></div></div>
+  </section>
+
+  <section class="scene rv">
+    <div class="slabel"><span class="num">11</span>Scene 11 · Exam corner</div>
+    <h2>How to score full marks</h2>
+    <div class="body"><p>In a life-sketch answer, include these. Click to open each.</p></div>
+    <details><summary>What is the frame of a life sketch?</summary><div class="dbody">Birth (place-year) → family/guru → education or early life → main position/court → contribution (3-4 points) → chief works → death → conclusion.</div></details><details><summary>What to add in a 5-mark answer?</summary><div class="dbody">Write the contribution in points and give one example — Bhatkhande’s ten thaats, Paluskar’s institution, Tansen’s Ragas.</div></details><details><summary>Most frequently asked questions?</summary><div class="dbody">Life and contribution of Tansen; Bhatkhande’s Thaat system; Paluskar’s role in music education; Bhatkhande vs Paluskar; Tansen’s Ragas; founding years of the institutions.</div></details><details><summary>If the dates slip?</summary><div class="dbody">Write only the years (1506, 1860, 1872, 1901, 1916, 1926, 1931, 1936). A wrong date loses marks; a correct year does not.</div></details>
+  </section>
+
+  <section class="scene rv">
+    <div class="slabel"><span class="num">12</span>Scene 12 · Recall</div>
+    <h2>All three at a glance</h2>
+    <div class="recall"><div class="rc rv"><div class="k">Tansen</div><div class="v">1506–1586</div></div><div class="rc rv"><div class="k">Guru</div><div class="v">Swami Haridas</div></div><div class="rc rv"><div class="k">Bhatkhande</div><div class="v">1860–1936</div></div><div class="rc rv"><div class="k">Thaats</div><div class="v">ten</div></div><div class="rc rv"><div class="k">Paluskar</div><div class="v">1872–1931</div></div><div class="rc rv"><div class="k">Institution</div><div class="v">Gandharva Mahavidyalaya</div></div><div class="rc rv"><div class="k">Marris College</div><div class="v">1926, Lucknow</div></div><div class="rc rv"><div class="k">Tomb</div><div class="v">Gwalior</div></div></div>
+    <div class="mnemonic">Mnemonic — “Tansen sang, Bhatkhande wrote, Paluskar taught — three of them made our music immortal.”</div>
+  </section>
+
+  <footer>Chapter 5 · Tansen, Bhatkhande and Paluskar · Class 11 Music Theory — notes (English)</footer>
+</main>
+
+<script>
+const prog=document.getElementById('prog');
+addEventListener('scroll',()=>{const h=document.documentElement;
+  prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';},{passive:true});
+
+const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+// ladder: grow bars + mark steps
+const ladder=document.querySelectorAll('.step');
+const io2=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){
+  ladder.forEach((s,i)=>setTimeout(()=>s.classList.add('in'),i*70));io2.disconnect();}})},{threshold:.3});
+if(ladder.length)io2.observe(ladder[0]);
+
+// aroha / avaroha paths
+function showPath(which){
+  document.querySelectorAll('.pth').forEach(p=>p.classList.toggle('on',p.dataset.k===which));
+  document.querySelectorAll('.dot').forEach(d=>d.classList.toggle('on',d.dataset.k===which));
+  document.querySelectorAll('[data-btn]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.btn===which)));
+}
+document.querySelectorAll('[data-btn]').forEach(b=>b.addEventListener('click',()=>showPath(b.dataset.btn)));
+// show aroha by default so the chart is never empty
+window.addEventListener('load',()=>setTimeout(()=>showPath('a'),350));
+
+// pakad sequence
+const playBtn=document.getElementById('playPakad');
+if(playBtn){playBtn.addEventListener('click',()=>{
+  const chips=[...document.querySelectorAll('.sw')];
+  chips.forEach(c=>c.classList.remove('on'));
+  chips.forEach((c,i)=>setTimeout(()=>{
+    chips.forEach(x=>x.classList.remove('on'));
+    c.classList.add('on');
+    if(i===chips.length-1)setTimeout(()=>{chips.forEach(x=>x.classList.add('on'));},420);
+  },i*380));
+});}
+
+// usage bars
+const io3=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){
+  e.target.querySelectorAll('.ufill').forEach((f,i)=>setTimeout(()=>{f.style.width=f.dataset.w;},i*120));
+  io3.unobserve(e.target);}})},{threshold:.35});
+const ub=document.querySelector('.usage');if(ub)io3.observe(ub);
+</script>
+</body>
+</html>

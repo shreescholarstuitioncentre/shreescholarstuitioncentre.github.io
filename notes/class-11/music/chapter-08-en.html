@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raga Bihag — Chapter 8 Notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Tiro+Devanagari+Hindi:ital@0;1&family=Mukta:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#100e0d; --ink-2:#161312; --surface:#1b1716; --surface-2:#221d1b;
+  --border:rgba(255,255,255,.09); --border-strong:rgba(255,255,255,.16);
+  --text:#f3e9df; --dim:#b3a396; --dim-2:#8b7c70;
+  --gold:#d3a34d; --gold-dim:rgba(211,163,77,.16);
+  --rose:#c9556f; --rose-dim:rgba(201,85,111,.16);
+  --sage:#7f9c74; --sage-dim:rgba(127,156,116,.16);
+  --head:"'Instrument Serif', Georgia, serif"; --body:"'IBM Plex Sans', system-ui, sans-serif";
+  --mono:'IBM Plex Mono',ui-monospace,monospace;
+  --r:14px;
+}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--text);font-family:var(--body);line-height:1.75;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(900px 520px at 78% -8%,rgba(211,163,77,.10),transparent 62%),
+             radial-gradient(700px 480px at 6% 12%,rgba(201,85,111,.08),transparent 60%)}
+.wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:0 22px}
+
+/* progress */
+#prog{position:fixed;top:0;left:0;height:2px;width:0;background:var(--gold);z-index:60;transition:width .12s linear}
+
+/* hero */
+.hero{min-height:92vh;display:flex;flex-direction:column;justify-content:center;padding:84px 0 56px;position:relative}
+.kicker{font-family:var(--mono);font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:10px}
+.kicker::before{content:"";width:26px;height:1px;background:var(--gold);display:inline-block}
+h1{font-family:var(--head);font-weight:400;font-size:clamp(46px,8.5vw,92px);line-height:1.02;margin:18px 0 6px;letter-spacing:-.01em}
+h1 em{font-style:italic;color:var(--gold)}
+.h1sub{font-family:var(--head);font-size:clamp(18px,2.6vw,26px);color:var(--dim);margin-bottom:22px}
+.hero-lead{max-width:64ch;color:var(--dim);font-size:16.5px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 0}
+.chip{font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;padding:7px 12px;border:1px solid var(--border);
+  border-radius:999px;color:var(--dim);background:rgba(255,255,255,.02)}
+.chip b{color:var(--gold);font-weight:500}
+.hint{margin-top:30px;font-family:var(--mono);font-size:11px;color:var(--dim-2);letter-spacing:.08em;display:flex;align-items:center;gap:8px}
+.hint svg{animation:nudge 2.4s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+.hero-notes{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.hero-notes span{position:absolute;font-family:var(--mono);font-size:13px;color:rgba(211,163,77,.30);
+  animation:float 16s linear infinite}
+@keyframes float{0%{transform:translateY(20px);opacity:0}12%{opacity:1}88%{opacity:1}100%{transform:translateY(-120px);opacity:0}}
+
+/* scene shell */
+.scene{padding:64px 0 12px;position:relative}
+.scene + .scene{border-top:1px solid var(--border)}
+.slabel{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);
+  display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.slabel .num{width:30px;height:30px;border:1px solid var(--gold-dim);border-radius:50%;display:grid;place-items:center;
+  font-size:10.5px;color:var(--gold);background:var(--gold-dim);flex:none}
+h2{font-family:var(--head);font-weight:400;font-size:clamp(27px,4.2vw,42px);line-height:1.14;margin-bottom:16px}
+.story{font-family:var(--head);font-style:italic;font-size:clamp(17px,2.2vw,21px);color:var(--gold);
+  border-left:2px solid var(--gold-dim);padding:6px 0 6px 20px;margin:0 0 20px;max-width:62ch}
+.body p{color:var(--dim);max-width:70ch;margin-bottom:12px}
+.body p b{color:var(--text);font-weight:600}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:22px}
+.card--hero{background:linear-gradient(180deg,var(--surface-2),var(--surface));border-color:var(--border-strong);padding:26px}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:760px){.g2,.g4{grid-template-columns:1fr}}
+.kv{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim-2)}
+.kv + .vv{margin-top:6px;font-size:15px;color:var(--text)}
+.btn{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);
+  background:var(--gold);border:none;border-radius:999px;padding:11px 20px;cursor:pointer;transition:transform .18s ease,filter .18s ease}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.06)}
+.btn--ghost{background:transparent;color:var(--gold);border:1px solid var(--gold-dim)}
+.btn--ghost[aria-pressed="true"]{background:var(--gold-dim)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+/* note ladder */
+.ladder{display:flex;align-items:flex-end;gap:10px;margin-top:8px;min-height:190px}
+.step{flex:1;min-width:0;text-align:center;cursor:default}
+.bar{border-radius:8px 8px 3px 3px;background:rgba(255,255,255,.07);border:1px solid var(--border);
+  display:grid;place-items:end center;padding-bottom:8px;transition:background .25s,border-color .25s,transform .25s;height:0}
+.step.in .bar{height:var(--h)}
+.step .nm{font-size:19px;margin-top:9px;color:var(--text)}
+.step .tag{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:var(--dim-2);text-transform:uppercase}
+.step.komal .nm{color:var(--rose)}
+.step:hover .bar,.step.hot .bar{background:var(--rose-dim);border-color:var(--rose);transform:translateY(-4px)}
+.step.shuddha:hover .bar{background:var(--sage-dim);border-color:var(--sage)}
+
+/* svg paths */
+.pathbox{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:14px;margin-top:16px}
+.pathbox svg{width:100%;height:auto;display:block}
+.pth{fill:none;stroke-width:2.4;stroke-linecap:round;stroke-dasharray:1200;stroke-dashoffset:1200;transition:stroke-dashoffset 1.5s ease}
+.pth.on{stroke-dashoffset:0}
+.lbl{font-family:'IBM Plex Mono',monospace;font-size:11px;fill:#b3a396}
+.dot{opacity:0;transition:opacity .4s ease}
+.dot.on{opacity:1}
+
+/* pakad */
+.pakad{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}
+.sw{font-family:var(--mono);font-size:15px;padding:10px 15px;border-radius:10px;border:1px solid var(--border);
+  background:rgba(255,255,255,.03);color:var(--text);transition:all .25s ease}
+.sw.k{color:var(--rose)}
+.sw.on{background:var(--gold);color:var(--ink);border-color:var(--gold);transform:translateY(-3px)}
+.pakad-phrase{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.ph-sep{color:var(--dim-2);font-family:var(--mono);font-size:12px}
+
+/* role cards */
+.role{display:flex;gap:14px;align-items:flex-start}
+.role .big{font-family:var(--head);font-size:44px;line-height:1;color:var(--gold);min-width:52px}
+.role--alt .big{color:var(--sage)}
+
+/* usage bars */
+.usage{display:flex;flex-direction:column;gap:10px;margin-top:8px}
+.ubar{display:grid;grid-template-columns:44px 1fr 74px;gap:12px;align-items:center}
+.ubar .n{font-family:var(--mono);font-size:14px;color:var(--text)}
+.utrack{height:9px;background:rgba(255,255,255,.06);border-radius:99px;overflow:hidden}
+.ufill{height:100%;width:0;border-radius:99px;background:var(--gold);transition:width 1s ease}
+.ufill.low{background:var(--rose)}
+.ubar .v{font-family:var(--mono);font-size:10.5px;color:var(--dim-2);text-align:right}
+
+/* timeline steps */
+.steps{display:grid;gap:10px;margin-top:16px;counter-reset:s}
+.stepline{display:grid;grid-template-columns:34px 1fr;gap:14px;align-items:start;padding:12px 14px;
+  border:1px solid var(--border);border-radius:11px;background:rgba(255,255,255,.02);transition:border-color .2s,transform .2s}
+.stepline:hover{border-color:var(--gold-dim);transform:translateX(3px)}
+.stepline .i{font-family:var(--mono);font-size:11px;color:var(--gold);border:1px solid var(--gold-dim);
+  border-radius:8px;height:26px;display:grid;place-items:center}
+.stepline .t{font-size:14.5px;color:var(--dim)}
+.stepline .t b{color:var(--text)}
+
+/* split */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--border);border-radius:var(--r);overflow:hidden}
+@media(max-width:760px){.split{grid-template-columns:1fr}}
+.side{padding:22px;transition:background .25s}
+.side + .side{border-left:1px solid var(--border)}
+@media(max-width:760px){.side + .side{border-left:none;border-top:1px solid var(--border)}}
+.side:hover{background:rgba(255,255,255,.025)}
+.side h3{font-family:var(--head);font-weight:400;font-size:22px;margin-bottom:8px}
+.side .mono{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim-2)}
+.side ul{list-style:none;margin-top:12px}
+.side li{font-size:14px;color:var(--dim);padding:6px 0 6px 16px;position:relative}
+.side li::before{content:"";position:absolute;left:0;top:15px;width:6px;height:6px;border-radius:50%;background:var(--gold)}
+
+/* table */
+.tblwrap{overflow-x:auto;border:1px solid var(--border);border-radius:var(--r);margin-top:18px}
+table{border-collapse:collapse;width:100%;min-width:620px;font-size:14.5px}
+thead th{position:sticky;top:0;background:var(--surface-2);font-family:var(--mono);font-size:10.5px;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--dim);text-align:left;padding:14px 16px;
+  border-bottom:1px solid var(--border-strong);font-weight:500}
+tbody td{padding:13px 16px;border-bottom:1px solid var(--border);color:var(--dim)}
+tbody td:first-child{color:var(--text);font-weight:500}
+tbody tr:nth-child(even){background:rgba(255,255,255,.018)}
+tbody tr:hover td{background:rgba(211,163,77,.05);color:var(--text)}
+tbody tr:last-child td{border-bottom:none}
+
+/* accordion */
+details{border:1px solid var(--border);border-radius:11px;background:rgba(255,255,255,.02);margin-bottom:10px;overflow:hidden}
+details[open]{border-color:var(--gold-dim);background:rgba(211,163,77,.04)}
+summary{cursor:pointer;padding:15px 18px;font-size:15px;color:var(--text);list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:var(--mono);color:var(--gold);font-size:16px}
+details[open] summary::after{content:"–"}
+details .dbody{padding:0 18px 16px;color:var(--dim);font-size:14.5px}
+
+/* recall cards */
+.recall{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px}
+@media(max-width:860px){.recall{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:460px){.recall{grid-template-columns:1fr}}
+.rc{border:1px solid var(--border);border-radius:12px;padding:16px;background:var(--surface)}
+.rc .k{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim-2)}
+.rc .v{font-family:var(--head);font-size:22px;margin-top:6px;color:var(--text)}
+.mnemonic{margin-top:22px;padding:20px 22px;border-radius:var(--r);border:1px dashed var(--gold-dim);
+  background:var(--gold-dim);font-family:var(--head);font-style:italic;font-size:19px;color:var(--gold)}
+
+footer{margin-top:70px;padding:34px 0 46px;border-top:1px solid var(--border);
+  font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--dim-2);text-transform:uppercase}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+.rv:nth-child(2){transition-delay:.06s}.rv:nth-child(3){transition-delay:.12s}
+.rv:nth-child(4){transition-delay:.18s}.rv:nth-child(5){transition-delay:.24s}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}
+  .pth{stroke-dashoffset:0}
+  .step .bar{height:var(--h)}
+}
+
+.step.av .nm{color:#b3a396}
+.step.vadi .nm{color:var(--gold)}
+.step.samvadi .nm{color:var(--gold)}
+.step.both .nm{color:var(--sage)}
+.step.av:hover .bar{background:rgba(255,255,255,.10);border-color:var(--border-strong)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:14px;font-family:var(--mono);font-size:10.5px;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--dim-2)}
+.legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+
+<header class="hero">
+  <div class="hero-notes"><span style="left:39%;bottom:-10px;animation-duration:12.8s;animation-delay:12.49s">Ga</span><span style="left:77%;bottom:-10px;animation-duration:15.8s;animation-delay:4.29s">Mȃ</span><span style="left:47%;bottom:-10px;animation-duration:13.9s;animation-delay:1.82s">Pa</span><span style="left:58%;bottom:-10px;animation-duration:18.2s;animation-delay:0.2s">Ni</span><span style="left:5%;bottom:-10px;animation-duration:21.8s;animation-delay:1.48s">Sa̱</span><span style="left:65%;bottom:-10px;animation-duration:17.1s;animation-delay:5.9s">Ga</span><span style="left:95%;bottom:-10px;animation-duration:19.7s;animation-delay:6.04s">Mȃ</span><span style="left:28%;bottom:-10px;animation-duration:17.9s;animation-delay:10.96s">Pa</span><span style="left:86%;bottom:-10px;animation-duration:14.2s;animation-delay:2.41s">Ni</span><span style="left:96%;bottom:-10px;animation-duration:19.6s;animation-delay:5.08s">Sa̱</span><span style="left:49%;bottom:-10px;animation-duration:14.8s;animation-delay:13.56s">Ga</span><span style="left:42%;bottom:-10px;animation-duration:20.1s;animation-delay:8.02s">Mȃ</span><span style="left:24%;bottom:-10px;animation-duration:17.9s;animation-delay:10.05s">Pa</span><span style="left:59%;bottom:-10px;animation-duration:13.6s;animation-delay:9.46s">Ni</span></div>
+  <div class="wrap">
+    <div class="kicker">Class 11 · Music Theory · Chapter 8</div>
+    <h1>Raga Bihag</h1>
+    <div class="h1sub">The whole chapter — scene by scene, told as a story</div>
+    <p class="hero-lead">Bihag is the sweet Raga of the second prahar of night — when the city falls quiet and the mind begins to sing. This page walks you through it like a student at a riyaz: first the story, then the notes, then the pakad, and finally exam preparation. Scroll down; each scene opens as you reach it.</p>
+    <div class="chips"><span class="chip">Thaat — Bilawal</span><span class="chip">Jati — Sampoorna-Sampoorna</span><span class="chip">Vadi — Ga</span><span class="chip">Samvadi — Ni</span><span class="chip">Time — second prahar of night</span><span class="chip">Rasa — Shringar-devotion</span></div>
+    <div class="hint">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8b7c70" stroke-width="2"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+      Scroll · press the buttons to run the animations
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="scene rv">
+    <div class="slabel"><span class="num">01</span>Scene 01 · Story</div>
+    <h2>The second prahar of night</h2>
+    <p class="story">“The city is asleep now,” says the guru. “Sing Bihag at this hour — this Raga speaks into the silence of the night.” The student asks how. The guru says — when you rest on ‘Ga’, the night itself begins to listen.</p>
+    <div class="body"><p>Bihag belongs to the <b>second prahar of night</b> (about 9 to 12). Its character is sweet, tender and expressive — which is why it is taken as a Raga of both <b>Shringar</b> and <b>devotion</b>.</p></div>
+    <div class="grid g4"><div class="card rv"><div class="kv">Time</div><div class="vv">second prahar of night (9–12)</div></div><div class="card rv"><div class="kv">Nature</div><div class="vv">sweet, avaroha-pradhan, meend-pradhan</div></div><div class="card rv"><div class="kv">Mood</div><div class="vv">Shringar and devotion</div></div><div class="card rv"><div class="kv">Special</div><div class="vv">both Madhyams; alpatva of ‘Re-Dha’</div></div></div>
+  </section>
+
+  <section class="scene rv">
+    <div class="slabel"><span class="num">02</span>Scene 02 · Thaat and notes</div>
+    <h2>Two Madhyams, no Komal at all</h2>
+    <p class="story">“Look,” says the guru, “Bihag has not a single Komal note — but it has two Madhyams. That is its secret.”</p>
+    <div class="body"><p>Bihag comes from <b>Bilawal Thaat</b> but also takes <b>Tivra Madhyam</b> — hence it is called ‘Chhayalag’. <b>Shuddha Ma</b> appears in the descent as ‘Ma Ga’, and <b>Tivra Mȃ</b> in the ascent as ‘Ga Mȃ Pa’. <b>Re and Dha</b> are generally absent from the ascent.</p></div>
+    <div class="card card--hero">
+      <div class="ladder"><div class="step shuddha" style="--h:70px"><div class="bar"></div><div class="nm">Sa</div><div class="tag">Shuddha</div></div><div class="step av" style="--h:96px"><div class="bar"></div><div class="nm">Re</div><div class="tag">descent only</div></div><div class="step vadi" style="--h:122px"><div class="bar"></div><div class="nm">Ga</div><div class="tag">Vadi</div></div><div class="step both" style="--h:150px"><div class="bar"></div><div class="nm">Ma / Mȃ</div><div class="tag">Shuddha + Tivra</div></div><div class="step shuddha" style="--h:176px"><div class="bar"></div><div class="nm">Pa</div><div class="tag">Shuddha</div></div><div class="step av" style="--h:200px"><div class="bar"></div><div class="nm">Dha</div><div class="tag">descent only</div></div><div class="step samvadi" style="--h:226px"><div class="bar"></div><div class="nm">Ni</div><div class="tag">Samvadi</div></div></div>
+      <div class="legend"><span><i style="background:#f3e9df"></i>Shuddha note</span><span><i style="background:#b3a396"></i>descent only</span><span><i style="background:#d3a34d"></i>Vadi / Samvadi</span></div>
+      <p style="margin-top:14px;color:var(--dim);font-size:14px">Remember — the balance of ‘Ga Mȃ Pa’ and ‘Ma Ga’ is Bihag itself; push either too far and the Raga begins to sound like Yaman or Bilawal.</p>
+    </div>
+  </section>
+
+  <section class="scene rv">
+    <div class="slabel"><span class="num">03</span>Scene 03 · Aroha and avaroha</div>
+    <h2>A straight climb, both Madhyams coming down</h2>
+    <p class="story">“Going up, only Tivra Ma,” says the guru, “coming down, both Shuddha and Tivra Ma.”</p>
+    <div class="body"><p>Aroha — <b>Sa Ga Mȃ Pa Ni Sa̱</b>; avaroha — <b>Sa̱ Ni Dha Pa Ma Ga Mȃ Ga Re Sa</b>. Both use seven notes, so the Jati is <b>Sampoorna-Sampoorna</b>. Press the buttons to watch the lines draw themselves.</p></div>
+    <div class="row">
+      <button class="btn" data-btn="a">Show aroha</button>
+      <button class="btn btn--ghost" data-btn="d">Show avaroha</button>
+    </div>
+    <div class="pathbox">
+    <svg viewBox="0 0 720 268" role="img" aria-label="aroha and avaroha">
+      <line x1="36" y1="246" x2="690" y2="246" stroke="rgba(255,255,255,.10)"/>
+      <polyline class="pth" data-k="a" stroke="#d3a34d" points="60,214 180,178 300,142 420,106 540,70 660,38"/>
+      <polyline class="pth" data-k="d" stroke="#c9556f" points="60,38 160,66 260,94 360,122 460,150 560,180 660,212"/>
+      <circle class="dot" data-k="a" cx="60" cy="214" r="5.5" fill="#d3a34d"/><circle class="dot" data-k="a" cx="180" cy="178" r="5.5" fill="#d3a34d"/><circle class="dot" data-k="a" cx="300" cy="142" r="5.5" fill="#d3a34d"/><circle class="dot" data-k="a" cx="420" cy="106" r="5.5" fill="#d3a34d"/><circle class="dot" data-k="a" cx="540" cy="70" r="5.5" fill="#d3a34d"/><circle class="dot" data-k="a" cx="660" cy="38" r="5.5" fill="#d3a34d"/><circle class="dot" data-k="d" cx="60" cy="38" r="5" fill="#c9556f"/><circle class="dot" data-k="d" cx="160" cy="66" r="5" fill="#c9556f"/><circle class="dot" data-k="d" cx="260" cy="94" r="5" fill="#c9556f"/><circle class="dot" data-k="d" cx="360" cy="122" r="5" fill="#c9556f"/><circle class="dot" data-k="d" cx="460" cy="150" r="5" fill="#c9556f"/><circle class="dot" data-k="d" cx="560" cy="180" r="5" fill="#c9556f"/><circle class="dot" data-k="d" cx="660" cy="212" r="5" fill="#c9556f"/><text class="lbl" x="51" y="238">Sa</text><text class="lbl" x="171" y="202">Ga</text><text class="lbl" x="291" y="166">Mȃ</text><text class="lbl" x="411" y="130">Pa</text><text class="lbl" x="531" y="94">Ni</text><text class="lbl" x="651" y="62">Sa̱</text><text class="lbl" x="51" y="26">Sa̱</text><text class="lbl" x="151" y="54">Ni</text><text class="lbl" x="251" y="82">Dha</text><text class="lbl" x="351" y="110">Pa</text><text class="lbl" x="451" y="138">Ma</text><text class="lbl" x="551" y="168">Ga</text><text class="lbl" x="651" y="200">Re</text>
+      <text class="lbl" x="36" y="20" fill="#d3a34d">aroha ↑</text>
+      <text class="lbl" x="560" y="20" fill="#c9556f">avaroha ↓</text>
+    </svg></div>
+  </section>
+
+  <section class="scene rv">
+    <div class="slabel"><span class="num">04</span>Scene 04 · Pakad</div>
+    <h2>The phrase that names the Raga</h2>
+    <p class="story">“Learn this little phrase,” says the guru, “and you will know Bihag the moment you hear it.”</p>
+    <div class="body"><p>The pakad is <b>Ga Mȃ Pa, Ma Ga, Ga Re Sa</b>. Press ‘play’ — the notes light up one by one. This is exactly what ‘identify the Raga’ questions test.</p></div>
+    <div class="card">
+      <div class="pakad"><span class="sw ">Ga</span><span class="sw ">Mȃ</span><span class="sw ">Pa</span><span class="ph-sep">·</span><span class="sw ">Ma</span><span class="sw ">Ga</span><span class="sw ">Re</span><span class="sw ">Sa</span></div>
+      <div class="row" style="margin-top:18px"><button class="btn" id="playPakad">Play</button></div>
+    </div>
+  </section>
+
+  <section class="scene rv">
+    <div class="slabel"><span class="num">05</span>Scene 05 · Vadi and Samvadi</div>
+    <h2>King ‘Ga’, minister ‘Ni’</h2>
+    <p class="story">“Bihag’s king is Gandhar,” says the guru, “and its minister is Nishad.”</p>
+    <div class="body"><p><b>Ga</b> is the Vadi — the alap rests on it, and both ‘Ga Mȃ Pa’ and ‘Ga Re Sa’ relate to it. <b>Ni</b> is the Samvadi — the ‘Ni Sa̱’ pair brightens the upper part. Resting on ‘Ga’ is Bihag’s life.</p></div>
+    <div class="grid g2">
+      <div class="card role"><div class="big">ग</div><div><div class="kv">Vadi (king)</div>
+        <div class="vv" style="margin-top:4px">Ga · Gandhar</div></div></div>
+      <div class="card role role--alt"><div class="big">नि</div><div><div class="kv">Samvadi (minister)</div>
+        <div class="vv" style="margin-top:4px">Ni · Nishad</div></div></div>
+    </div>
+  </section>
+
+  <section class="scene rv">
+    <div class="slabel"><span class="num">06</span>Scene 06 · Alpatva</div>
+    <h2>‘Re’ and ‘Dha’ — two guests</h2>
+    <p class="story">“Rishabh and Dhaivat come, but rarely,” says the guru. “Use them freely and the Raga starts sounding like Bilawal.”</p>
+    <div class="body"><p>In Bihag, <b>‘Re’ and ‘Dha’ have alpatva</b>; ‘Re’ appears mostly in the descent as ‘Ga Re Sa’, and ‘Dha’ also mostly in the descent. This restraint preserves the identity of ‘Ga Mȃ Pa’ and the brightness of ‘Ni Sa̱’.</p></div>
+    <div class="card">
+      <div class="kv" style="margin-bottom:12px">how often it is used</div>
+      <div class="usage"><div class="ubar"><div class="n">Ga</div><div class="utrack"><div class="ufill " data-w="90%"></div></div><div class="v">very often</div></div><div class="ubar"><div class="n">Ni</div><div class="utrack"><div class="ufill " data-w="62%"></div></div><div class="v">in pairs</div></div><div class="ubar"><div class="n">Ma</div><div class="utrack"><div class="ufill " data-w="70%"></div></div><div class="v">in descent</div></div><div class="ubar"><div class="n">Mȃ</div><div class="utrack"><div class="ufill " data-w="55%"></div></div><div class="v">in ascent</div></div><div class="ubar"><div class="n">Pa</div><div class="utrack"><div class="ufill " data-w="46%"></div></div><div class="v">normal</div></div><div class="ubar"><div class="n">Re</div><div class="utrack"><div class="ufill low" data-w="22%"></div></div><div class="v">rare</div></div><div class="ubar"><div class="n">Dha</div><div class="utrack"><div class="ufill low" data-w="26%"></div></div><div class="v">rare</div></div></div>
+    </div>
+  </section>
+
+  <section class="scene rv">
+    <div class="slabel"><span class="num">07</span>Scene 07 · Time and rasa</div>
+    <h2>A sweet Raga of the night</h2>
+    <p class="story">“Bihag belongs to the night,” says the guru, “yet it carries a morning-like calm.”</p>
+    <div class="body"><p>Rasa — <b>Shringar</b> and <b>devotion</b>. With no Komal note at all, the prominence of ‘Ga’, the balance of the two Madhyams and the brightness of ‘Ni Sa̱’ still make it tender and sweet.</p></div>
+    <div class="grid g2">
+      <div class="card"><div class="kv">Rasa</div><div class="vv">Shringar · Bhakti</div></div>
+      <div class="card"><div class="kv">Time</div><div class="vv">Second prahar of the night</div></div>
+    </div>
+  </section>
+
+  <section class="scene rv">
+    <div class="slabel"><span class="num">08</span>Scene 08 · Planning the alap</div>
+    <h2>The order in which the Raga opens</h2>
+    <p class="story">“First rest on ‘Ga’,” says the guru. “Then take brightness from ‘Mȃ’ — don’t rush.”</p>
+    <div class="body"><p>Six steps of alap — rest on ‘Ga’, rise to ‘Ga Mȃ Pa’, reach the upper part ‘Ni Sa̱’, descend through ‘Ma Ga Mȃ Ga’, return to ‘Re Sa’, and close with nyasa.</p></div>
+    <div class="steps"><div class="stepline"><div class="i">01</div><div class="t">Rest on ‘Ga’</div></div><div class="stepline"><div class="i">02</div><div class="t">Rise to ‘Ga Mȃ Pa’</div></div><div class="stepline"><div class="i">03</div><div class="t">Upper part up to ‘Ni Sa̱’</div></div><div class="stepline"><div class="i">04</div><div class="t">Descend through ‘Ma Ga Mȃ Ga’</div></div><div class="stepline"><div class="i">05</div><div class="t">Return to ‘Re Sa’</div></div><div class="stepline"><div class="i">06</div><div class="t">Nyasa on ‘Ga’ or ‘Sa’</div></div></div>
+  </section>
+
+  <section class="scene rv">
+    <div class="slabel"><span class="num">09</span>Scene 09 · Two angs</div>
+    <h2>The Kalyan-ang and the Bilawal-ang</h2>
+    <p class="story">“Bihag is a balance of two angs,” says the guru. “One gives brightness, the other sweetness.”</p>
+    <div class="body"><p>‘Ga Mȃ Pa’ gives the brightness of the <b>Kalyan-ang</b> and ‘Ma Ga’ the sweetness of the <b>Bilawal-ang</b>. If the Kalyan-ang grows, the Raga sounds like Yaman; if the Bilawal-ang grows, like Bilawal.</p></div>
+    <div class="split">
+      <div class="side">
+        <div class="mono">Kalyan-ang</div>
+        <h3>gives brightness</h3>
+        <ul><li>the pair ‘Ga Mȃ Pa’</li><li>Tivra Ma in ascent</li><li>too much and it sounds like Yaman</li></ul>
+      </div>
+      <div class="side">
+        <div class="mono">Bilawal-ang</div>
+        <h3>gives sweetness</h3>
+        <ul><li>‘Ma Ga’ and ‘Ma Ga Mȃ Ga’</li><li>Shuddha Ma in descent</li><li>too much and it sounds like Bilawal</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene rv">
+    <div class="slabel"><span class="num">10</span>Scene 10 · Comparison</div>
+    <h2>Bihag, Yaman and Bilawal</h2>
+    <div class="body"><p>All three turn on Madhyam — Shuddha, Tivra, or both. That one difference changes the character of each.</p></div>
+    <div class="tblwrap"><table>
+      <thead><tr><th>Basis</th><th>Bihag</th><th>Yaman</th><th>Bilawal</th></tr></thead>
+      <tbody><tr><td>Thaat</td><td>Bilawal</td><td>Kalyan</td><td>Bilawal</td></tr><tr><td>Madhyam</td><td>Shuddha + Tivra</td><td>only Tivra</td><td>only Shuddha</td></tr><tr><td>Jati</td><td>Sampoorna-Sampoorna</td><td>Sampoorna-Sampoorna</td><td>Sampoorna-Sampoorna</td></tr><tr><td>Vadi</td><td>Ga</td><td>Ga</td><td>Dha</td></tr><tr><td>‘Re’ in aroha</td><td>generally absent</td><td>present</td><td>present</td></tr><tr><td>Time</td><td>second prahar of night</td><td>first prahar of night</td><td>morning</td></tr><tr><td>Character</td><td>Shringar-devotion</td><td>Shringar</td><td>cheerful</td></tr></tbody>
+    </table></div>
+  </section>
+
+  <section class="scene rv">
+    <div class="slabel"><span class="num">11</span>Scene 11 · Exam corner</div>
+    <h2>How to score full marks</h2>
+    <div class="body"><p>When writing an introduction, always include these eight points. Click to open each.</p></div>
+    <details><summary>What must a Raga introduction contain?</summary><div class="dbody">Thaat → Jati → Vadi-Samvadi → time → aroha-avaroha (marking Ma and Mȃ) → pakad → characteristic pairs → rasa. End with a one-line conclusion.</div></details><details><summary>Structure of a 5-mark answer?</summary><div class="dbody">Introduction (Bilawal Thaat + Tivra Ma) → the place of both Madhyams → pakad and chalan → prominence of ‘Ga’, alpatva of ‘Re-Dha’ → balance of Kalyan-ang and Bilawal-ang → comparison (Yaman/Bilawal) → time, rasa and importance.</div></details><details><summary>Most frequently asked questions?</summary><div class="dbody">Introduction of Bihag; aroha-avaroha; pakad; the use of both Madhyams; alpatva of ‘Re-Dha’; Bihag vs Yaman; Bihag vs Bilawal; Bihagda and Maru Bihag.</div></details><details><summary>Care while writing the Madhyams?</summary><div class="dbody">Keep ‘Ma’ and ‘Mȃ’ clearly apart — ‘Ga Mȃ Pa’ in ascent and ‘Ma Ga Mȃ Ga’ in descent. Missing the mark loses marks.</div></details>
+  </section>
+
+  <section class="scene rv">
+    <div class="slabel"><span class="num">12</span>Scene 12 · Recall</div>
+    <h2>Bihag at a glance</h2>
+    <div class="recall"><div class="rc rv"><div class="k">Thaat</div><div class="v">Bilawal</div></div><div class="rc rv"><div class="k">Jati</div><div class="v">Sampoorna-Sampoorna</div></div><div class="rc rv"><div class="k">Vadi</div><div class="v">Ga</div></div><div class="rc rv"><div class="k">Samvadi</div><div class="v">Ni</div></div><div class="rc rv"><div class="k">Madhyam</div><div class="v">Shuddha + Tivra</div></div><div class="rc rv"><div class="k">Alpatva</div><div class="v">Re, Dha</div></div><div class="rc rv"><div class="k">Rasa</div><div class="v">Shringar-devotion</div></div><div class="rc rv"><div class="k">Time</div><div class="v">second prahar of night</div></div></div>
+    <div class="mnemonic">Mnemonic — “Two Madhyams, one king ‘Ga’; ‘Ga Mȃ Pa’ names the Raga; Bihag in the second prahar of night — that is its light.”</div>
+  </section>
+
+  <footer>Chapter 8 · Raga Bihag · Class 11 Music Theory — notes (English)</footer>
+</main>
+
+<script>
+const prog=document.getElementById('prog');
+addEventListener('scroll',()=>{const h=document.documentElement;
+  prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';},{passive:true});
+
+const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+// ladder: grow bars + mark steps
+const ladder=document.querySelectorAll('.step');
+const io2=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){
+  ladder.forEach((s,i)=>setTimeout(()=>s.classList.add('in'),i*70));io2.disconnect();}})},{threshold:.3});
+if(ladder.length)io2.observe(ladder[0]);
+
+// aroha / avaroha paths
+function showPath(which){
+  document.querySelectorAll('.pth').forEach(p=>p.classList.toggle('on',p.dataset.k===which));
+  document.querySelectorAll('.dot').forEach(d=>d.classList.toggle('on',d.dataset.k===which));
+  document.querySelectorAll('[data-btn]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.btn===which)));
+}
+document.querySelectorAll('[data-btn]').forEach(b=>b.addEventListener('click',()=>showPath(b.dataset.btn)));
+// show aroha by default so the chart is never empty
+window.addEventListener('load',()=>setTimeout(()=>showPath('a'),350));
+
+// pakad sequence
+const playBtn=document.getElementById('playPakad');
+if(playBtn){playBtn.addEventListener('click',()=>{
+  const chips=[...document.querySelectorAll('.sw')];
+  chips.forEach(c=>c.classList.remove('on'));
+  chips.forEach((c,i)=>setTimeout(()=>{
+    chips.forEach(x=>x.classList.remove('on'));
+    c.classList.add('on');
+    if(i===chips.length-1)setTimeout(()=>{chips.forEach(x=>x.classList.add('on'));},420);
+  },i*380));
+});}
+
+// usage bars
+const io3=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){
+  e.target.querySelectorAll('.ufill').forEach((f,i)=>setTimeout(()=>{f.style.width=f.dataset.w;},i*120));
+  io3.unobserve(e.target);}})},{threshold:.35});
+const ub=document.querySelector('.usage');if(ub)io3.observe(ub);
+</script>
+</body>
+</html>

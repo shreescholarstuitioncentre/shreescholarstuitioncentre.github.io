@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>तानसेन, भातखंडे और पलुस्कर — अध्याय 5 नोट्स</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Tiro+Devanagari+Hindi:ital@0;1&family=Mukta:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#100e0d; --ink-2:#161312; --surface:#1b1716; --surface-2:#221d1b;
+  --border:rgba(255,255,255,.09); --border-strong:rgba(255,255,255,.16);
+  --text:#f3e9df; --dim:#b3a396; --dim-2:#8b7c70;
+  --gold:#d3a34d; --gold-dim:rgba(211,163,77,.16);
+  --rose:#c9556f; --rose-dim:rgba(201,85,111,.16);
+  --sage:#7f9c74; --sage-dim:rgba(127,156,116,.16);
+  --head:"'Tiro Devanagari Hindi', Georgia, serif"; --body:"'Mukta', 'Noto Sans Devanagari', system-ui, sans-serif";
+  --mono:'IBM Plex Mono',ui-monospace,monospace;
+  --r:14px;
+}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--text);font-family:var(--body);line-height:1.75;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(900px 520px at 78% -8%,rgba(211,163,77,.10),transparent 62%),
+             radial-gradient(700px 480px at 6% 12%,rgba(201,85,111,.08),transparent 60%)}
+.wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:0 22px}
+
+/* progress */
+#prog{position:fixed;top:0;left:0;height:2px;width:0;background:var(--gold);z-index:60;transition:width .12s linear}
+
+/* hero */
+.hero{min-height:92vh;display:flex;flex-direction:column;justify-content:center;padding:84px 0 56px;position:relative}
+.kicker{font-family:var(--mono);font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:10px}
+.kicker::before{content:"";width:26px;height:1px;background:var(--gold);display:inline-block}
+h1{font-family:var(--head);font-weight:400;font-size:clamp(46px,8.5vw,92px);line-height:1.02;margin:18px 0 6px;letter-spacing:-.01em}
+h1 em{font-style:italic;color:var(--gold)}
+.h1sub{font-family:var(--head);font-size:clamp(18px,2.6vw,26px);color:var(--dim);margin-bottom:22px}
+.hero-lead{max-width:64ch;color:var(--dim);font-size:16.5px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 0}
+.chip{font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;padding:7px 12px;border:1px solid var(--border);
+  border-radius:999px;color:var(--dim);background:rgba(255,255,255,.02)}
+.chip b{color:var(--gold);font-weight:500}
+.hint{margin-top:30px;font-family:var(--mono);font-size:11px;color:var(--dim-2);letter-spacing:.08em;display:flex;align-items:center;gap:8px}
+.hint svg{animation:nudge 2.4s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+.hero-notes{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.hero-notes span{position:absolute;font-family:var(--mono);font-size:13px;color:rgba(211,163,77,.30);
+  animation:float 16s linear infinite}
+@keyframes float{0%{transform:translateY(20px);opacity:0}12%{opacity:1}88%{opacity:1}100%{transform:translateY(-120px);opacity:0}}
+
+/* scene shell */
+.scene{padding:64px 0 12px;position:relative}
+.scene + .scene{border-top:1px solid var(--border)}
+.slabel{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);
+  display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.slabel .num{width:30px;height:30px;border:1px solid var(--gold-dim);border-radius:50%;display:grid;place-items:center;
+  font-size:10.5px;color:var(--gold);background:var(--gold-dim);flex:none}
+h2{font-family:var(--head);font-weight:400;font-size:clamp(27px,4.2vw,42px);line-height:1.14;margin-bottom:16px}
+.story{font-family:var(--head);font-style:italic;font-size:clamp(17px,2.2vw,21px);color:var(--gold);
+  border-left:2px solid var(--gold-dim);padding:6px 0 6px 20px;margin:0 0 20px;max-width:62ch}
+.body p{color:var(--dim);max-width:70ch;margin-bottom:12px}
+.body p b{color:var(--text);font-weight:600}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:22px}
+.card--hero{background:linear-gradient(180deg,var(--surface-2),var(--surface));border-color:var(--border-strong);padding:26px}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:760px){.g2,.g4{grid-template-columns:1fr}}
+.kv{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim-2)}
+.kv + .vv{margin-top:6px;font-size:15px;color:var(--text)}
+.btn{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);
+  background:var(--gold);border:none;border-radius:999px;padding:11px 20px;cursor:pointer;transition:transform .18s ease,filter .18s ease}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.06)}
+.btn--ghost{background:transparent;color:var(--gold);border:1px solid var(--gold-dim)}
+.btn--ghost[aria-pressed="true"]{background:var(--gold-dim)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+/* note ladder */
+.ladder{display:flex;align-items:flex-end;gap:10px;margin-top:8px;min-height:190px}
+.step{flex:1;min-width:0;text-align:center;cursor:default}
+.bar{border-radius:8px 8px 3px 3px;background:rgba(255,255,255,.07);border:1px solid var(--border);
+  display:grid;place-items:end center;padding-bottom:8px;transition:background .25s,border-color .25s,transform .25s;height:0}
+.step.in .bar{height:var(--h)}
+.step .nm{font-size:19px;margin-top:9px;color:var(--text)}
+.step .tag{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:var(--dim-2);text-transform:uppercase}
+.step.komal .nm{color:var(--rose)}
+.step:hover .bar,.step.hot .bar{background:var(--rose-dim);border-color:var(--rose);transform:translateY(-4px)}
+.step.shuddha:hover .bar{background:var(--sage-dim);border-color:var(--sage)}
+
+/* svg paths */
+.pathbox{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:14px;margin-top:16px}
+.pathbox svg{width:100%;height:auto;display:block}
+.pth{fill:none;stroke-width:2.4;stroke-linecap:round;stroke-dasharray:1200;stroke-dashoffset:1200;transition:stroke-dashoffset 1.5s ease}
+.pth.on{stroke-dashoffset:0}
+.lbl{font-family:'IBM Plex Mono',monospace;font-size:11px;fill:#b3a396}
+.dot{opacity:0;transition:opacity .4s ease}
+.dot.on{opacity:1}
+
+/* pakad */
+.pakad{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}
+.sw{font-family:var(--mono);font-size:15px;padding:10px 15px;border-radius:10px;border:1px solid var(--border);
+  background:rgba(255,255,255,.03);color:var(--text);transition:all .25s ease}
+.sw.k{color:var(--rose)}
+.sw.on{background:var(--gold);color:var(--ink);border-color:var(--gold);transform:translateY(-3px)}
+.pakad-phrase{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.ph-sep{color:var(--dim-2);font-family:var(--mono);font-size:12px}
+
+/* role cards */
+.role{display:flex;gap:14px;align-items:flex-start}
+.role .big{font-family:var(--head);font-size:44px;line-height:1;color:var(--gold);min-width:52px}
+.role--alt .big{color:var(--sage)}
+
+/* usage bars */
+.usage{display:flex;flex-direction:column;gap:10px;margin-top:8px}
+.ubar{display:grid;grid-template-columns:44px 1fr 74px;gap:12px;align-items:center}
+.ubar .n{font-family:var(--mono);font-size:14px;color:var(--text)}
+.utrack{height:9px;background:rgba(255,255,255,.06);border-radius:99px;overflow:hidden}
+.ufill{height:100%;width:0;border-radius:99px;background:var(--gold);transition:width 1s ease}
+.ufill.low{background:var(--rose)}
+.ubar .v{font-family:var(--mono);font-size:10.5px;color:var(--dim-2);text-align:right}
+
+/* timeline steps */
+.steps{display:grid;gap:10px;margin-top:16px;counter-reset:s}
+.stepline{display:grid;grid-template-columns:34px 1fr;gap:14px;align-items:start;padding:12px 14px;
+  border:1px solid var(--border);border-radius:11px;background:rgba(255,255,255,.02);transition:border-color .2s,transform .2s}
+.stepline:hover{border-color:var(--gold-dim);transform:translateX(3px)}
+.stepline .i{font-family:var(--mono);font-size:11px;color:var(--gold);border:1px solid var(--gold-dim);
+  border-radius:8px;height:26px;display:grid;place-items:center}
+.stepline .t{font-size:14.5px;color:var(--dim)}
+.stepline .t b{color:var(--text)}
+
+/* split */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--border);border-radius:var(--r);overflow:hidden}
+@media(max-width:760px){.split{grid-template-columns:1fr}}
+.side{padding:22px;transition:background .25s}
+.side + .side{border-left:1px solid var(--border)}
+@media(max-width:760px){.side + .side{border-left:none;border-top:1px solid var(--border)}}
+.side:hover{background:rgba(255,255,255,.025)}
+.side h3{font-family:var(--head);font-weight:400;font-size:22px;margin-bottom:8px}
+.side .mono{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim-2)}
+.side ul{list-style:none;margin-top:12px}
+.side li{font-size:14px;color:var(--dim);padding:6px 0 6px 16px;position:relative}
+.side li::before{content:"";position:absolute;left:0;top:15px;width:6px;height:6px;border-radius:50%;background:var(--gold)}
+
+/* table */
+.tblwrap{overflow-x:auto;border:1px solid var(--border);border-radius:var(--r);margin-top:18px}
+table{border-collapse:collapse;width:100%;min-width:620px;font-size:14.5px}
+thead th{position:sticky;top:0;background:var(--surface-2);font-family:var(--mono);font-size:10.5px;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--dim);text-align:left;padding:14px 16px;
+  border-bottom:1px solid var(--border-strong);font-weight:500}
+tbody td{padding:13px 16px;border-bottom:1px solid var(--border);color:var(--dim)}
+tbody td:first-child{color:var(--text);font-weight:500}
+tbody tr:nth-child(even){background:rgba(255,255,255,.018)}
+tbody tr:hover td{background:rgba(211,163,77,.05);color:var(--text)}
+tbody tr:last-child td{border-bottom:none}
+
+/* accordion */
+details{border:1px solid var(--border);border-radius:11px;background:rgba(255,255,255,.02);margin-bottom:10px;overflow:hidden}
+details[open]{border-color:var(--gold-dim);background:rgba(211,163,77,.04)}
+summary{cursor:pointer;padding:15px 18px;font-size:15px;color:var(--text);list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:var(--mono);color:var(--gold);font-size:16px}
+details[open] summary::after{content:"–"}
+details .dbody{padding:0 18px 16px;color:var(--dim);font-size:14.5px}
+
+/* recall cards */
+.recall{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px}
+@media(max-width:860px){.recall{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:460px){.recall{grid-template-columns:1fr}}
+.rc{border:1px solid var(--border);border-radius:12px;padding:16px;background:var(--surface)}
+.rc .k{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim-2)}
+.rc .v{font-family:var(--head);font-size:22px;margin-top:6px;color:var(--text)}
+.mnemonic{margin-top:22px;padding:20px 22px;border-radius:var(--r);border:1px dashed var(--gold-dim);
+  background:var(--gold-dim);font-family:var(--head);font-style:italic;font-size:19px;color:var(--gold)}
+
+footer{margin-top:70px;padding:34px 0 46px;border-top:1px solid var(--border);
+  font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--dim-2);text-transform:uppercase}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+.rv:nth-child(2){transition-delay:.06s}.rv:nth-child(3){transition-delay:.12s}
+.rv:nth-child(4){transition-delay:.18s}.rv:nth-child(5){transition-delay:.24s}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}
+  .pth{stroke-dashoffset:0}
+  .step .bar{height:var(--h)}
+}
+
+.tl{position:relative;margin-top:26px;padding:10px 0 0}
+.tl::before{content:"";position:absolute;left:0;right:0;top:52px;height:1px;background:var(--border-strong)}
+.tlbar{position:absolute;left:0;top:52px;height:1px;background:var(--gold);width:0;transition:width 1.4s ease}
+.tl.in .tlbar{width:100%}
+.tlnodes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;position:relative}
+@media(max-width:760px){.tlnodes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tlnode{text-align:center;padding-top:0}
+.tlnode .yr{font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--gold);height:38px;display:flex;align-items:flex-end;justify-content:center}
+.tlnode .dot{width:11px;height:11px;border-radius:50%;background:var(--ink);border:2px solid var(--gold);margin:6px auto 12px;position:relative;z-index:2}
+.tlnode .nm{font-size:14px;color:var(--text)}
+.tlnode .ds{font-size:12px;color:var(--dim-2);margin-top:4px}
+.thaat{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:16px}
+@media(max-width:760px){.thaat{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.th{border:1px solid var(--border);border-radius:10px;padding:11px 12px;background:rgba(255,255,255,.02);transition:all .22s}
+.th:hover{border-color:var(--gold);background:rgba(211,163,77,.08);transform:translateY(-2px)}
+.th .n{font-size:14px;color:var(--text)}
+.th .s{font-family:var(--mono);font-size:10px;color:var(--dim-2);margin-top:5px;letter-spacing:.04em}
+.works{display:flex;flex-direction:column;gap:9px;margin-top:14px}
+.wk{display:grid;grid-template-columns:1fr auto;gap:12px;padding:12px 15px;border:1px solid var(--border);
+  border-radius:10px;background:rgba(255,255,255,.02);font-size:14px;color:var(--dim)}
+.wk b{color:var(--text);font-weight:600}
+.wk .y{font-family:var(--mono);font-size:11px;color:var(--gold)}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+
+<header class="hero">
+  <div class="hero-notes"><span style="left:81%;bottom:-10px;animation-duration:14.7s;animation-delay:11.09s">सं</span><span style="left:67%;bottom:-10px;animation-duration:20.5s;animation-delay:9.25s">गी</span><span style="left:69%;bottom:-10px;animation-duration:16.6s;animation-delay:4.69s">त</span><span style="left:6%;bottom:-10px;animation-duration:13.3s;animation-delay:11.16s">रा</span><span style="left:24%;bottom:-10px;animation-duration:15.8s;animation-delay:12.71s">ग</span><span style="left:19%;bottom:-10px;animation-duration:18.9s;animation-delay:3.39s">सं</span><span style="left:24%;bottom:-10px;animation-duration:14.8s;animation-delay:0.61s">गी</span><span style="left:28%;bottom:-10px;animation-duration:14.1s;animation-delay:2.97s">त</span><span style="left:67%;bottom:-10px;animation-duration:19.8s;animation-delay:9.95s">रा</span><span style="left:68%;bottom:-10px;animation-duration:20.9s;animation-delay:8.58s">ग</span><span style="left:10%;bottom:-10px;animation-duration:14.2s;animation-delay:4.32s">सं</span><span style="left:89%;bottom:-10px;animation-duration:16.1s;animation-delay:7.19s">गी</span></div>
+  <div class="wrap">
+    <div class="kicker">कक्षा 11 · संगीत शास्त्र · अध्याय 5</div>
+    <h1>तीन नाम, एक संगीत</h1>
+    <div class="h1sub">तानसेन · भातखंडे · पलुस्कर — पूरा अध्याय कहानी की तरह</div>
+    <p class="hero-lead">एक ने रागों को आवाज़ दी, एक ने उन्हें शास्त्र में बाँधा और एक ने उन्हें हर घर तक पहुँचाया। यह पेज तीनों की कहानी दृश्य-दर-दृश्य सुनाएगा — पहले जीवन, फिर योगदान, और अंत में परीक्षा की तैयारी।</p>
+    <div class="chips"><span class="chip">तानसेन — लगभग 1506–1586</span><span class="chip">भातखंडे — 1860–1936</span><span class="chip">पलुस्कर — 1872–1931</span><span class="chip">थाट — 10</span><span class="chip">संस्था — मरिस कॉलेज</span><span class="chip">संस्था — गांधर्व महाविद्यालय</span></div>
+    <div class="hint">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8b7c70" stroke-width="2"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+      स्क्रॉल कीजिए · कार्ड पर हाथ रखकर देखिए
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="scene rv">
+    <div class="slabel"><span class="num">01</span>दृश्य 01 · कहानी</div>
+    <h2>गुरु का एक सवाल</h2>
+    <p class="story">“बताओ,” गुरु पूछते हैं, “संगीत को तीन लोगों ने बदला — कौन?” शिष्य सोचता है। गुरु कहते हैं — तानसेन ने इसे दरबार तक पहुँचाया, भातखंडे ने इसे किताबों में बाँधा, और पलुस्कर ने इसे स्कूलों में पहुँचाया।</p>
+    <div class="body"><p>तीनों का योगदान अलग-अलग है — <b>तानसेन</b> रचनात्मक (राग, ध्रुपद, दरबार), <b>भातखंडे</b> शास्त्रीय (थाट, लिपि, संकलन) और <b>पलुस्कर</b> सामाजिक-शैक्षिक (संगीत शिक्षा सबके लिए)।</p></div>
+    <div class="grid g4"><div class="card rv"><div class="kv">तानसेन</div><div class="vv">राग-रचना और दरबारी परंपरा</div></div><div class="card rv"><div class="kv">भातखंडे</div><div class="vv">थाट-पद्धति, लिपि, संग्रह</div></div><div class="card rv"><div class="kv">पलुस्कर</div><div class="vv">संगीत-शिक्षा और संस्था</div></div><div class="card rv"><div class="kv">सूत्र</div><div class="vv">रचना → शास्त्र → शिक्षा</div></div></div>
+  </section>
+
+  <section class="scene rv">
+    <div class="slabel"><span class="num">02</span>दृश्य 02 · समयरेखा</div>
+    <h2>चार सदियाँ, तीन जीवन</h2>
+    <div class="body"><p>तानसेन 16वीं सदी में, भातखंडे और पलुस्कर 19वीं-20वीं सदी में — बीच की खाई को इन्हीं दोनों ने भरा।</p></div>
+    <div class="tl rv"><div class="tlbar"></div><div class="tlnodes"><div class="tlnode"><div class="yr">1506–1586</div><div class="dot"></div><div class="nm">तानसेन</div><div class="ds">अकबर का दरबार</div></div><div class="tlnode"><div class="yr">1860–1936</div><div class="dot"></div><div class="nm">पं. वि. ना. भातखंडे</div><div class="ds">थाट व लिपि</div></div><div class="tlnode"><div class="yr">1872–1931</div><div class="dot"></div><div class="nm">पं. वि. दि. पलुस्कर</div><div class="ds">संगीत-शिक्षा</div></div><div class="tlnode"><div class="yr">आज</div><div class="dot"></div><div class="nm">हम</div><div class="ds">परीक्षा और मंच</div></div></div></div>
+  </section>
+
+  <section class="scene rv">
+    <div class="slabel"><span class="num">03</span>दृश्य 03 · तानसेन</div>
+    <h2>बेहट से दिल्ली तक</h2>
+    <p class="story">“बेहट का एक लड़का,” गुरु कहते हैं, “रीवा से होकर अकबर के दरबार तक पहुँचा — और वहाँ ‘मियाँ’ कहलाया।”</p>
+    <div class="body"><p>जन्म लगभग <b>1506</b>, ग्वालियर के निकट <b>बेहट</b>; बचपन का नाम <b>रामतनु</b>; पिता मकरंद पांडे; गुरु <b>स्वामी हरिदास</b>। पहले रीवा के राजा रामचंद्र सिंह के दरबार में, फिर लगभग <b>1562</b> में अकबर के दरबार में — ‘तानसेन’ व ‘मियाँ’ उपाधि के साथ। मृत्यु लगभग <b>1586</b>; समाधि ग्वालियर में।</p></div>
+    <div class="grid g4"><div class="card"><div class="kv">जन्म</div><div class="vv" style="font-size:14px;margin-top:6px">लगभग 1506 · बेहट</div></div><div class="card"><div class="kv">नाम</div><div class="vv" style="font-size:14px;margin-top:6px">रामतनु → तानसेन</div></div><div class="card"><div class="kv">गुरु</div><div class="vv" style="font-size:14px;margin-top:6px">स्वामी हरिदास</div></div><div class="card"><div class="kv">दरबार</div><div class="vv" style="font-size:14px;margin-top:6px">रीवा → अकबर</div></div><div class="card"><div class="kv">उपाधि</div><div class="vv" style="font-size:14px;margin-top:6px">तानसेन · मियाँ</div></div><div class="card"><div class="kv">समाधि</div><div class="vv" style="font-size:14px;margin-top:6px">ग्वालियर</div></div></div>
+  </section>
+
+  <section class="scene rv">
+    <div class="slabel"><span class="num">04</span>दृश्य 04 · तानसेन का योगदान</div>
+    <h2>राग जिनके नाम में ‘मियाँ’ है</h2>
+    <p class="story">“सुनो,” गुरु कहते हैं, “कुछ राग आज भी उनका नाम लिए चलते हैं।”</p>
+    <div class="body"><p><b>ध्रुपद</b> को दरबारी गरिमा मिली; उनसे जुड़े राग — <b>मियाँ की तोड़ी, दरबारी कान्हड़ा, मियाँ मल्हार, मियाँ की सारंग</b>। परंपरा में दीपक और मेघ मल्हार की कथाएँ भी इन्हीं से जुड़ी हैं। अकबर के नवरत्नों में स्थान; पुत्र <b>बिलास खाँ</b>, <b>तानरस खाँ</b> आदि से परंपरा आगे बढ़ी।</p></div>
+    <div class="card"><div class="pakad"><span class="sw">मियाँ की तोड़ी</span><span class="sw">दरबारी कान्हड़ा</span><span class="sw">मियाँ मल्हार</span><span class="sw">मियाँ की सारंग</span></div></div>
+  </section>
+
+  <section class="scene rv">
+    <div class="slabel"><span class="num">05</span>दृश्य 05 · भातखंडे का जीवन</div>
+    <h2>वकील से संगीत-शास्त्री तक</h2>
+    <p class="story">“उन्होंने पहले कानून पढ़ा,” गुरु कहते हैं, “फिर संगीत को कानून जैसा साफ़ बनाया।”</p>
+    <div class="body"><p>जन्म <b>1860</b>, मुंबई; पेशा वकालत। उन्होंने घरानों से राग-रूप संग्रह किए, तुलना की और एक <b>सुव्यवस्थित शास्त्र</b> खड़ा किया। <b>1916</b> में अखिल भारतीय संगीत सम्मेलन की परंपरा में सक्रिय भूमिका; <b>1926</b> में लखनऊ में <b>मरिस कॉलेज ऑफ हिन्दुस्तानी म्यूज़िक</b> (आज भातखंडे संगीत विद्यापीठ) की स्थापना। निधन <b>1936</b>।</p></div>
+    <div class="card">
+      <div class="kv">प्रमुख कृतियाँ</div>
+      <div class="works"><div class="wk"><div>हिन्दुस्तानी संगीत पद्धति</div><div class="y">चार भाग — शास्त्रीय आधार</div></div><div class="wk"><div>क्रमिक पुस्तक मालिका</div><div class="y">छह भाग — रागों का क्रमिक संग्रह</div></div><div class="wk"><div>श्री मल्लक्ष संगीतम्</div><div class="y">संस्कृत में लक्षण-ग्रंथ</div></div><div class="wk"><div>भातखंडे स्वरलिपि</div><div class="y">आज भी प्रयोग में</div></div></div>
+    </div>
+  </section>
+
+  <section class="scene rv">
+    <div class="slabel"><span class="num">06</span>दृश्य 06 · दस थाट</div>
+    <h2>पूरे संगीत का नक्शा</h2>
+    <p class="story">“हज़ारों राग,” गुरु कहते हैं, “पर उनके पीछे केवल दस ठाठ।”</p>
+    <div class="body"><p>भातखंडे ने रागों को <b>दस थाटों</b> में बाँटा — <b>बिलावल</b> आधार (सभी शुद्ध), फिर खमाज, काफी, आसावरी, भैरवी, भैरव, कल्याण, मारवा, पूर्वी, तोड़ी। इससे राग सीखना, पहचानना और परीक्षा में लिखना — तीनों सरल हो गए।</p></div>
+    <div class="card card--hero"><div class="thaat"><div class="th"><div class="n">बिलावल</div><div class="s">सभी शुद्ध</div></div><div class="th"><div class="n">खमाज</div><div class="s">नि̱</div></div><div class="th"><div class="n">काफी</div><div class="s">ग̱ नि̱</div></div><div class="th"><div class="n">आसावरी</div><div class="s">ग̱ ध̱ नि̱</div></div><div class="th"><div class="n">भैरवी</div><div class="s">रे̱ ग̱ ध̱ नि̱</div></div><div class="th"><div class="n">भैरव</div><div class="s">रे̱ ध̱</div></div><div class="th"><div class="n">कल्याण</div><div class="s">म॑</div></div><div class="th"><div class="n">मारवा</div><div class="s">रे̱ म॑</div></div><div class="th"><div class="n">पूर्वी</div><div class="s">रे̱ म॑ ध̱</div></div><div class="th"><div class="n">तोड़ी</div><div class="s">रे̱ ग̱ म॑ ध̱</div></div></div></div>
+  </section>
+
+  <section class="scene rv">
+    <div class="slabel"><span class="num">07</span>दृश्य 07 · पलुस्कर का जीवन</div>
+    <h2>संगीत सबके लिए</h2>
+    <p class="story">“उन्होंने संगीत को महलों से निकालकर सड़क तक लाया,” गुरु कहते हैं।</p>
+    <div class="body"><p>जन्म <b>1872</b>, कुरुंदवाड़ (कोल्हापुर); गुरु बालकृष्ण बुवा इचलकरंजी। <b>1901</b> में लाहौर में <b>गांधर्व महाविद्यालय</b> की स्थापना (बाद में मुंबई)। उन्होंने जाति-वर्ग के भेद के बिना संगीत-शिक्षा दी, स्वरलिपि व पाठ्यक्रम बनाए और खयाल-भजन दोनों को लोकप्रिय बनाया। निधन <b>1931</b>।</p></div>
+    <div class="card">
+      <div class="kv">प्रमुख कृतियाँ</div>
+      <div class="works"><div class="wk"><div>संगीत बाल प्रकाश</div><div class="y">सरल भाषा में संगीत-शिक्षा</div></div><div class="wk"><div>गांधर्व महाविद्यालय</div><div class="y">1901, लाहौर → मुंबई</div></div><div class="wk"><div>पलुस्कर स्वरलिपि</div><div class="y">शिक्षण के लिए सरल लिपि</div></div><div class="wk"><div>शिष्य-परंपरा</div><div class="y">पुत्र डी. वी. पलुस्कर सहित</div></div></div>
+    </div>
+  </section>
+
+  <section class="scene rv">
+    <div class="slabel"><span class="num">08</span>दृश्य 08 · तुलना</div>
+    <h2>भातखंडे और पलुस्कर</h2>
+    <div class="body"><p>दोनों का लक्ष्य एक — संगीत का पुनरुद्धार; पर रास्ते अलग।</p></div>
+    <div class="tblwrap"><table>
+      <thead><tr><th>आधार</th><th>भातखंडे</th><th>पलुस्कर</th></tr></thead>
+      <tbody><tr><td>दृष्टि</td><td>शास्त्रीय · विश्लेषणात्मक</td><td>व्यावहारिक · शैक्षिक</td></tr><tr><td>मुख्य योगदान</td><td>दस थाट, स्वरलिपि, ग्रंथ</td><td>संगीत-शिक्षा सबके लिए, संस्था</td></tr><tr><td>संस्था</td><td>मरिस कॉलेज, लखनऊ (1926)</td><td>गांधर्व महाविद्यालय (1901)</td></tr><tr><td>प्रमुख कृति</td><td>हिन्दुस्तानी संगीत पद्धति</td><td>संगीत बाल प्रकाश</td></tr><tr><td>कार्यक्षेत्र</td><td>संपूर्ण भारत का संग्रह</td><td>जन-शिक्षा और प्रचार</td></tr></tbody>
+    </table></div>
+  </section>
+
+  <section class="scene rv">
+    <div class="slabel"><span class="num">09</span>दृश्य 09 · दो रास्ते, एक लक्ष्य</div>
+    <h2>किताब और कक्षा</h2>
+    <p class="story">“एक ने लिखा, दूसरे ने सिखाया,” गुरु कहते हैं। “दोनों के बिना संगीत अधूरा है।”</p>
+    <div class="body"><p>भातखंडे ने रागों को <b>वर्गीकृत</b> किया और लिपि दी; पलुस्कर ने उसी ज्ञान को <b>पाठ्यक्रम</b> और <b>कक्षा</b> तक पहुँचाया। इसीलिए आज विश्वविद्यालय में थाट पढ़ाया जाता है और संगीत-विद्यालयों में गायन सिखाया जाता है।</p></div>
+    <div class="split">
+      <div class="side"><div class="mono">भातखंडे</div><h3>शोध और शास्त्र</h3><ul><li>दस थाट की पद्धति</li><li>स्वरलिपि का मानकीकरण</li><li>घरानों से राग-संग्रह</li></ul></div>
+      <div class="side"><div class="mono">पलुस्कर</div><h3>शिक्षा और समाज</h3><ul><li>सबके लिए संगीत-शिक्षा</li><li>महाविद्यालय की स्थापना</li><li>सरल पाठ्यक्रम व पुस्तकें</li></ul></div>
+    </div>
+  </section>
+
+  <section class="scene rv">
+    <div class="slabel"><span class="num">10</span>दृश्य 10 · आज क्या बचा</div>
+    <h2>विरासत रोज़ काम आती है</h2>
+    <div class="grid g4"><div class="card"><div class="kv">थाट</div><div class="vv" style="font-size:14px;margin-top:6px">परीक्षा में हर राग का थाट पूछा जाता है</div></div><div class="card"><div class="kv">स्वरलिपि</div><div class="vv" style="font-size:14px;margin-top:6px">बंदिश लिखने का ढाँचा</div></div><div class="card"><div class="kv">संस्थाएँ</div><div class="vv" style="font-size:14px;margin-top:6px">विद्यापीठ और महाविद्यालय</div></div><div class="card"><div class="kv">समारोह</div><div class="vv" style="font-size:14px;margin-top:6px">ग्वालियर में तानसेन समारोह</div></div></div>
+  </section>
+
+  <section class="scene rv">
+    <div class="slabel"><span class="num">11</span>दृश्य 11 · परीक्षा कोना</div>
+    <h2>पूरे अंक पाने की तैयारी</h2>
+    <div class="body"><p>जीवन-परिचय के उत्तर में ये बातें अवश्य दें। नीचे क्लिक करके खोलिए।</p></div>
+    <details><summary>जीवन-परिचय का ढाँचा क्या है?</summary><div class="dbody">जन्म (स्थान-वर्ष) → परिवार/गुरु → शिक्षा या प्रारंभिक जीवन → मुख्य पद/दरबार → योगदान (3-4 बिंदु) → प्रमुख कृतियाँ → निधन → निष्कर्ष।</div></details><details><summary>5 अंक के उत्तर में क्या जोड़ें?</summary><div class="dbody">योगदान को बिंदुओं में लिखिए और एक उदाहरण दीजिए — जैसे भातखंडे के दस थाट, पलुस्कर की संस्था, तानसेन के राग।</div></details><details><summary>सबसे अधिक पूछे जाने वाले प्रश्न?</summary><div class="dbody">तानसेन का जीवन व योगदान; भातखंडे की थाट-पद्धति; पलुस्कर की संगीत-शिक्षा में भूमिका; भातखंडे-पलुस्कर तुलना; तानसेन के राग; संस्थाओं की स्थापना-तिथियाँ।</div></details><details><summary>तिथियाँ भूल जाएँ तो?</summary><div class="dbody">केवल वर्ष लिखिए (1506, 1860, 1872, 1901, 1916, 1926, 1931, 1936) — तिथि गलत लिखने से अंक कटते हैं, वर्ष सही रहने से नहीं।</div></details>
+  </section>
+
+  <section class="scene rv">
+    <div class="slabel"><span class="num">12</span>दृश्य 12 · स्मरण-सूत्र</div>
+    <h2>एक नज़र में तीनों</h2>
+    <div class="recall"><div class="rc rv"><div class="k">तानसेन</div><div class="v">1506–1586</div></div><div class="rc rv"><div class="k">गुरु</div><div class="v">स्वामी हरिदास</div></div><div class="rc rv"><div class="k">भातखंडे</div><div class="v">1860–1936</div></div><div class="rc rv"><div class="k">थाट</div><div class="v">दस</div></div><div class="rc rv"><div class="k">पलुस्कर</div><div class="v">1872–1931</div></div><div class="rc rv"><div class="k">संस्था</div><div class="v">गांधर्व महाविद्यालय</div></div><div class="rc rv"><div class="k">मरिस कॉलेज</div><div class="v">1926, लखनऊ</div></div><div class="rc rv"><div class="k">समाधि</div><div class="v">ग्वालियर</div></div></div>
+    <div class="mnemonic">स्मरण-सूत्र — “तानसेन ने गाया, भातखंडे ने लिखा, पलुस्कर ने सिखाया — तीनों ने संगीत को अमर बनाया।”</div>
+  </section>
+
+  <footer>अध्याय 5 · तानसेन, भातखंडे और पलुस्कर · कक्षा 11 संगीत शास्त्र — नोट्स (हिन्दी)</footer>
+</main>
+
+<script>
+const prog=document.getElementById('prog');
+addEventListener('scroll',()=>{const h=document.documentElement;
+  prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';},{passive:true});
+
+const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+// ladder: grow bars + mark steps
+const ladder=document.querySelectorAll('.step');
+const io2=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){
+  ladder.forEach((s,i)=>setTimeout(()=>s.classList.add('in'),i*70));io2.disconnect();}})},{threshold:.3});
+if(ladder.length)io2.observe(ladder[0]);
+
+// aroha / avaroha paths
+function showPath(which){
+  document.querySelectorAll('.pth').forEach(p=>p.classList.toggle('on',p.dataset.k===which));
+  document.querySelectorAll('.dot').forEach(d=>d.classList.toggle('on',d.dataset.k===which));
+  document.querySelectorAll('[data-btn]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.btn===which)));
+}
+document.querySelectorAll('[data-btn]').forEach(b=>b.addEventListener('click',()=>showPath(b.dataset.btn)));
+// show aroha by default so the chart is never empty
+window.addEventListener('load',()=>setTimeout(()=>showPath('a'),350));
+
+// pakad sequence
+const playBtn=document.getElementById('playPakad');
+if(playBtn){playBtn.addEventListener('click',()=>{
+  const chips=[...document.querySelectorAll('.sw')];
+  chips.forEach(c=>c.classList.remove('on'));
+  chips.forEach((c,i)=>setTimeout(()=>{
+    chips.forEach(x=>x.classList.remove('on'));
+    c.classList.add('on');
+    if(i===chips.length-1)setTimeout(()=>{chips.forEach(x=>x.classList.add('on'));},420);
+  },i*380));
+});}
+
+// usage bars
+const io3=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){
+  e.target.querySelectorAll('.ufill').forEach((f,i)=>setTimeout(()=>{f.style.width=f.dataset.w;},i*120));
+  io3.unobserve(e.target);}})},{threshold:.35});
+const ub=document.querySelector('.usage');if(ub)io3.observe(ub);
+</script>
+</body>
+</html>

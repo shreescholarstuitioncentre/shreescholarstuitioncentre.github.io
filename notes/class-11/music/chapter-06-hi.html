@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>तीनताल, एकताल और चौताल — अध्याय 6 नोट्स</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Tiro+Devanagari+Hindi:ital@0;1&family=Mukta:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#100e0d; --ink-2:#161312; --surface:#1b1716; --surface-2:#221d1b;
+  --border:rgba(255,255,255,.09); --border-strong:rgba(255,255,255,.16);
+  --text:#f3e9df; --dim:#b3a396; --dim-2:#8b7c70;
+  --gold:#d3a34d; --gold-dim:rgba(211,163,77,.16);
+  --rose:#c9556f; --rose-dim:rgba(201,85,111,.16);
+  --sage:#7f9c74; --sage-dim:rgba(127,156,116,.16);
+  --head:"'Tiro Devanagari Hindi', Georgia, serif"; --body:"'Mukta', 'Noto Sans Devanagari', system-ui, sans-serif";
+  --mono:'IBM Plex Mono',ui-monospace,monospace;
+  --r:14px;
+}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--text);font-family:var(--body);line-height:1.75;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(900px 520px at 78% -8%,rgba(211,163,77,.10),transparent 62%),
+             radial-gradient(700px 480px at 6% 12%,rgba(201,85,111,.08),transparent 60%)}
+.wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:0 22px}
+
+/* progress */
+#prog{position:fixed;top:0;left:0;height:2px;width:0;background:var(--gold);z-index:60;transition:width .12s linear}
+
+/* hero */
+.hero{min-height:92vh;display:flex;flex-direction:column;justify-content:center;padding:84px 0 56px;position:relative}
+.kicker{font-family:var(--mono);font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:10px}
+.kicker::before{content:"";width:26px;height:1px;background:var(--gold);display:inline-block}
+h1{font-family:var(--head);font-weight:400;font-size:clamp(46px,8.5vw,92px);line-height:1.02;margin:18px 0 6px;letter-spacing:-.01em}
+h1 em{font-style:italic;color:var(--gold)}
+.h1sub{font-family:var(--head);font-size:clamp(18px,2.6vw,26px);color:var(--dim);margin-bottom:22px}
+.hero-lead{max-width:64ch;color:var(--dim);font-size:16.5px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 0}
+.chip{font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;padding:7px 12px;border:1px solid var(--border);
+  border-radius:999px;color:var(--dim);background:rgba(255,255,255,.02)}
+.chip b{color:var(--gold);font-weight:500}
+.hint{margin-top:30px;font-family:var(--mono);font-size:11px;color:var(--dim-2);letter-spacing:.08em;display:flex;align-items:center;gap:8px}
+.hint svg{animation:nudge 2.4s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+.hero-notes{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.hero-notes span{position:absolute;font-family:var(--mono);font-size:13px;color:rgba(211,163,77,.30);
+  animation:float 16s linear infinite}
+@keyframes float{0%{transform:translateY(20px);opacity:0}12%{opacity:1}88%{opacity:1}100%{transform:translateY(-120px);opacity:0}}
+
+/* scene shell */
+.scene{padding:64px 0 12px;position:relative}
+.scene + .scene{border-top:1px solid var(--border)}
+.slabel{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);
+  display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.slabel .num{width:30px;height:30px;border:1px solid var(--gold-dim);border-radius:50%;display:grid;place-items:center;
+  font-size:10.5px;color:var(--gold);background:var(--gold-dim);flex:none}
+h2{font-family:var(--head);font-weight:400;font-size:clamp(27px,4.2vw,42px);line-height:1.14;margin-bottom:16px}
+.story{font-family:var(--head);font-style:italic;font-size:clamp(17px,2.2vw,21px);color:var(--gold);
+  border-left:2px solid var(--gold-dim);padding:6px 0 6px 20px;margin:0 0 20px;max-width:62ch}
+.body p{color:var(--dim);max-width:70ch;margin-bottom:12px}
+.body p b{color:var(--text);font-weight:600}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:22px}
+.card--hero{background:linear-gradient(180deg,var(--surface-2),var(--surface));border-color:var(--border-strong);padding:26px}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:760px){.g2,.g4{grid-template-columns:1fr}}
+.kv{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim-2)}
+.kv + .vv{margin-top:6px;font-size:15px;color:var(--text)}
+.btn{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);
+  background:var(--gold);border:none;border-radius:999px;padding:11px 20px;cursor:pointer;transition:transform .18s ease,filter .18s ease}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.06)}
+.btn--ghost{background:transparent;color:var(--gold);border:1px solid var(--gold-dim)}
+.btn--ghost[aria-pressed="true"]{background:var(--gold-dim)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+/* note ladder */
+.ladder{display:flex;align-items:flex-end;gap:10px;margin-top:8px;min-height:190px}
+.step{flex:1;min-width:0;text-align:center;cursor:default}
+.bar{border-radius:8px 8px 3px 3px;background:rgba(255,255,255,.07);border:1px solid var(--border);
+  display:grid;place-items:end center;padding-bottom:8px;transition:background .25s,border-color .25s,transform .25s;height:0}
+.step.in .bar{height:var(--h)}
+.step .nm{font-size:19px;margin-top:9px;color:var(--text)}
+.step .tag{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:var(--dim-2);text-transform:uppercase}
+.step.komal .nm{color:var(--rose)}
+.step:hover .bar,.step.hot .bar{background:var(--rose-dim);border-color:var(--rose);transform:translateY(-4px)}
+.step.shuddha:hover .bar{background:var(--sage-dim);border-color:var(--sage)}
+
+/* svg paths */
+.pathbox{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:14px;margin-top:16px}
+.pathbox svg{width:100%;height:auto;display:block}
+.pth{fill:none;stroke-width:2.4;stroke-linecap:round;stroke-dasharray:1200;stroke-dashoffset:1200;transition:stroke-dashoffset 1.5s ease}
+.pth.on{stroke-dashoffset:0}
+.lbl{font-family:'IBM Plex Mono',monospace;font-size:11px;fill:#b3a396}
+.dot{opacity:0;transition:opacity .4s ease}
+.dot.on{opacity:1}
+
+/* pakad */
+.pakad{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}
+.sw{font-family:var(--mono);font-size:15px;padding:10px 15px;border-radius:10px;border:1px solid var(--border);
+  background:rgba(255,255,255,.03);color:var(--text);transition:all .25s ease}
+.sw.k{color:var(--rose)}
+.sw.on{background:var(--gold);color:var(--ink);border-color:var(--gold);transform:translateY(-3px)}
+.pakad-phrase{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.ph-sep{color:var(--dim-2);font-family:var(--mono);font-size:12px}
+
+/* role cards */
+.role{display:flex;gap:14px;align-items:flex-start}
+.role .big{font-family:var(--head);font-size:44px;line-height:1;color:var(--gold);min-width:52px}
+.role--alt .big{color:var(--sage)}
+
+/* usage bars */
+.usage{display:flex;flex-direction:column;gap:10px;margin-top:8px}
+.ubar{display:grid;grid-template-columns:44px 1fr 74px;gap:12px;align-items:center}
+.ubar .n{font-family:var(--mono);font-size:14px;color:var(--text)}
+.utrack{height:9px;background:rgba(255,255,255,.06);border-radius:99px;overflow:hidden}
+.ufill{height:100%;width:0;border-radius:99px;background:var(--gold);transition:width 1s ease}
+.ufill.low{background:var(--rose)}
+.ubar .v{font-family:var(--mono);font-size:10.5px;color:var(--dim-2);text-align:right}
+
+/* timeline steps */
+.steps{display:grid;gap:10px;margin-top:16px;counter-reset:s}
+.stepline{display:grid;grid-template-columns:34px 1fr;gap:14px;align-items:start;padding:12px 14px;
+  border:1px solid var(--border);border-radius:11px;background:rgba(255,255,255,.02);transition:border-color .2s,transform .2s}
+.stepline:hover{border-color:var(--gold-dim);transform:translateX(3px)}
+.stepline .i{font-family:var(--mono);font-size:11px;color:var(--gold);border:1px solid var(--gold-dim);
+  border-radius:8px;height:26px;display:grid;place-items:center}
+.stepline .t{font-size:14.5px;color:var(--dim)}
+.stepline .t b{color:var(--text)}
+
+/* split */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--border);border-radius:var(--r);overflow:hidden}
+@media(max-width:760px){.split{grid-template-columns:1fr}}
+.side{padding:22px;transition:background .25s}
+.side + .side{border-left:1px solid var(--border)}
+@media(max-width:760px){.side + .side{border-left:none;border-top:1px solid var(--border)}}
+.side:hover{background:rgba(255,255,255,.025)}
+.side h3{font-family:var(--head);font-weight:400;font-size:22px;margin-bottom:8px}
+.side .mono{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim-2)}
+.side ul{list-style:none;margin-top:12px}
+.side li{font-size:14px;color:var(--dim);padding:6px 0 6px 16px;position:relative}
+.side li::before{content:"";position:absolute;left:0;top:15px;width:6px;height:6px;border-radius:50%;background:var(--gold)}
+
+/* table */
+.tblwrap{overflow-x:auto;border:1px solid var(--border);border-radius:var(--r);margin-top:18px}
+table{border-collapse:collapse;width:100%;min-width:620px;font-size:14.5px}
+thead th{position:sticky;top:0;background:var(--surface-2);font-family:var(--mono);font-size:10.5px;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--dim);text-align:left;padding:14px 16px;
+  border-bottom:1px solid var(--border-strong);font-weight:500}
+tbody td{padding:13px 16px;border-bottom:1px solid var(--border);color:var(--dim)}
+tbody td:first-child{color:var(--text);font-weight:500}
+tbody tr:nth-child(even){background:rgba(255,255,255,.018)}
+tbody tr:hover td{background:rgba(211,163,77,.05);color:var(--text)}
+tbody tr:last-child td{border-bottom:none}
+
+/* accordion */
+details{border:1px solid var(--border);border-radius:11px;background:rgba(255,255,255,.02);margin-bottom:10px;overflow:hidden}
+details[open]{border-color:var(--gold-dim);background:rgba(211,163,77,.04)}
+summary{cursor:pointer;padding:15px 18px;font-size:15px;color:var(--text);list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:var(--mono);color:var(--gold);font-size:16px}
+details[open] summary::after{content:"–"}
+details .dbody{padding:0 18px 16px;color:var(--dim);font-size:14.5px}
+
+/* recall cards */
+.recall{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px}
+@media(max-width:860px){.recall{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:460px){.recall{grid-template-columns:1fr}}
+.rc{border:1px solid var(--border);border-radius:12px;padding:16px;background:var(--surface)}
+.rc .k{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim-2)}
+.rc .v{font-family:var(--head);font-size:22px;margin-top:6px;color:var(--text)}
+.mnemonic{margin-top:22px;padding:20px 22px;border-radius:var(--r);border:1px dashed var(--gold-dim);
+  background:var(--gold-dim);font-family:var(--head);font-style:italic;font-size:19px;color:var(--gold)}
+
+footer{margin-top:70px;padding:34px 0 46px;border-top:1px solid var(--border);
+  font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--dim-2);text-transform:uppercase}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+.rv:nth-child(2){transition-delay:.06s}.rv:nth-child(3){transition-delay:.12s}
+.rv:nth-child(4){transition-delay:.18s}.rv:nth-child(5){transition-delay:.24s}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}
+  .pth{stroke-dashoffset:0}
+  .step .bar{height:var(--h)}
+}
+
+.beatgrid{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+.beat{flex:1 1 46px;min-width:44px;text-align:center;border:1px solid var(--border);border-radius:9px;
+  padding:9px 4px;background:rgba(255,255,255,.02);transition:all .2s ease}
+.beat .bn{font-family:var(--mono);font-size:9.5px;color:var(--dim-2);letter-spacing:.06em}
+.beat .bb{font-size:13px;margin-top:4px;color:var(--text);white-space:nowrap}
+.beat .bm{font-family:var(--mono);font-size:10px;margin-top:4px;color:var(--dim-2);height:12px}
+.beat.sam{border-color:var(--gold);background:rgba(211,163,77,.10)}
+.beat.tali .bm{color:var(--gold)}
+.beat.khali .bm{color:var(--rose)}
+.beat.vib{border-left:2px solid rgba(211,163,77,.5)}
+.beat.on{background:var(--gold);border-color:var(--gold);transform:translateY(-4px)}
+.beat.on .bn,.beat.on .bb,.beat.on .bm{color:var(--ink)}
+.counter{display:flex;align-items:baseline;gap:12px;margin-top:14px}
+.counter .big{font-family:var(--head);font-size:40px;color:var(--gold);line-height:1}
+.counter .lbl{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim-2)}
+.lay{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
+@media(max-width:760px){.lay{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.laycard{border:1px solid var(--border);border-radius:12px;padding:16px;background:var(--surface);transition:all .25s}
+.laycard.on{border-color:var(--gold);background:rgba(211,163,77,.08)}
+.laycard .t{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim-2)}
+.laycard .v{font-family:var(--head);font-size:28px;margin-top:6px}
+.laycard .d{font-size:12.5px;color:var(--dim);margin-top:4px}
+.lipi{font-family:var(--mono);font-size:13.5px;background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--r);padding:18px;overflow-x:auto;white-space:pre;line-height:2;color:var(--text)}
+.lipi b{color:var(--gold)}
+.lipi i{color:var(--dim-2);font-style:normal}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+
+<header class="hero">
+  <div class="hero-notes"><span style="left:51%;bottom:-10px;animation-duration:20.9s;animation-delay:4.32s">धा</span><span style="left:52%;bottom:-10px;animation-duration:18.5s;animation-delay:7.51s">धिन</span><span style="left:73%;bottom:-10px;animation-duration:19.8s;animation-delay:3.6s">ता</span><span style="left:76%;bottom:-10px;animation-duration:15.0s;animation-delay:0.12s">0</span><span style="left:5%;bottom:-10px;animation-duration:14.2s;animation-delay:5.71s">×</span><span style="left:22%;bottom:-10px;animation-duration:15.6s;animation-delay:12.74s">धा</span><span style="left:35%;bottom:-10px;animation-duration:18.0s;animation-delay:8.51s">धिन</span><span style="left:10%;bottom:-10px;animation-duration:17.7s;animation-delay:1.56s">ता</span><span style="left:58%;bottom:-10px;animation-duration:19.7s;animation-delay:11.27s">0</span><span style="left:30%;bottom:-10px;animation-duration:15.9s;animation-delay:0.95s">×</span><span style="left:63%;bottom:-10px;animation-duration:18.4s;animation-delay:1.63s">धा</span><span style="left:18%;bottom:-10px;animation-duration:14.1s;animation-delay:1.28s">धिन</span></div>
+  <div class="wrap">
+    <div class="kicker">कक्षा 11 · संगीत शास्त्र · अध्याय 6</div>
+    <h1>तीनताल · एकताल · चौताल</h1>
+    <div class="h1sub">पूरा अध्याय — दृश्य-दर-दृश्य, कहानी की तरह</div>
+    <p class="hero-lead">ताल वह घड़ी है जिस पर संगीत चलता है। यह पेज आपको तीन तालों से मिलाएगा — पहले कहानी, फिर मात्राएँ, फिर ठेके और लयकारी, और अंत में परीक्षा की तैयारी। नीचे स्क्रॉल कीजिए और ‘चलाइए’ दबाकर मात्राएँ गिनते जाइए।</p>
+    <div class="chips"><span class="chip">तीनताल — 16 मात्रा</span><span class="chip">एकताल — 12 मात्रा</span><span class="chip">चौताल — 12 मात्रा</span><span class="chip">वाद्य — तबला / पखावज</span><span class="chip">लयकारी — दुगुन तक</span><span class="chip">लिपि — × 0 |</span></div>
+    <div class="hint">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8b7c70" stroke-width="2"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+      स्क्रॉल कीजिए · ‘चलाइए’ दबाकर मात्रा-गति देखिए
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="scene rv">
+    <div class="slabel"><span class="num">01</span>दृश्य 01 · कहानी</div>
+    <h2>जिस घड़ी पर संगीत चलता है</h2>
+    <p class="story">“देखो,” गुरु कहते हैं, “गायक सुर गाता है, पर समय ताल पकड़ता है।” शिष्य पूछता है — ताल क्या है? गुरु कहते हैं — ताल वह घेरा है जिसमें मात्राएँ बराबर-बराबर गिनी जाती हैं और हर घेरा ‘सम’ पर लौटता है।</p>
+    <div class="body"><p>तीनताल, एकताल और चौताल — तीनों <b>आवर्ती (चक्रीय)</b> तालें हैं। हर ताल की अपनी <b>मात्रा, विभाग, ताली, खाली और ठेका</b> होता है, और हर आवर्तन <b>सम</b> पर आकर ठहरता है।</p></div>
+    <div class="grid g4"><div class="card rv"><div class="kv">तीनताल</div><div class="vv">16 मात्रा · 4+4+4+4</div></div><div class="card rv"><div class="kv">एकताल</div><div class="vv">12 मात्रा · 2×6</div></div><div class="card rv"><div class="kv">चौताल</div><div class="vv">12 मात्रा · 4+4+4</div></div><div class="card rv"><div class="kv">वाद्य</div><div class="vv">तीनताल-एकताल तबला, चौताल पखावज</div></div></div>
+  </section>
+
+  <section class="scene rv">
+    <div class="slabel"><span class="num">02</span>दृश्य 02 · ताल के सात अंग</div>
+    <h2>मात्रा से आवर्तन तक</h2>
+    <p class="story">“हर शब्द का अपना काम है,” गुरु कहते हैं। “मात्रा गिनती है, सम घर है, खाली साँस है।”</p>
+    <div class="body"><p><b>मात्रा</b> — एक आघात/इकाई; <b>विभाग</b> — मात्राओं का समूह; <b>सम</b> — पहला और मुख्य आघात; <b>ताली</b> — हाथ से बजने वाला भाग (×); <b>खाली</b> — जहाँ हाथ हटाया जाता है (0); <b>आवर्तन</b> — एक पूरा चक्र; <b>ठेका</b> — ताल के बोल।</p></div>
+    <div class="grid g4">
+      <div class="card"><div class="kv">मात्रा</div><div class="vv">1</div></div>
+      <div class="card"><div class="kv">विभाग</div><div class="vv">|</div></div>
+      <div class="card"><div class="kv">ताली</div><div class="vv">×</div></div>
+      <div class="card"><div class="kv">खाली</div><div class="vv">0</div></div>
+    </div>
+  </section>
+
+  <section class="scene rv">
+    <div class="slabel"><span class="num">03</span>दृश्य 03 · तीनताल</div>
+    <h2>सोलह मात्रा, चार विभाग</h2>
+    <p class="story">“सबसे पहले तीनताल,” गुरु कहते हैं। “सोलह मात्रा — चार-चार का घर, और नौवीं पर खाली।”</p>
+    <div class="body"><p>तीनताल — <b>16 मात्रा</b>, विभाग <b>4+4+4+4</b>, ताली <b>1, 5, 13</b>, खाली <b>9</b>। ठेका — धा धिन धिन धा | धिन धिन धा धिन | धा तिन तिन ता | ता धिन धिन धा। ‘चलाइए’ दबाकर मात्राएँ गिनिए।</p></div>
+    <div class="card card--hero">
+      <div class="beatgrid" id="teen"><div class="beat sam"><div class="bn">1</div><div class="bb">धा</div><div class="bm">सम</div></div><div class="beat"><div class="bn">2</div><div class="bb">धिन</div><div class="bm"></div></div><div class="beat"><div class="bn">3</div><div class="bb">धिन</div><div class="bm"></div></div><div class="beat"><div class="bn">4</div><div class="bb">धा</div><div class="bm"></div></div><div class="beat tali"><div class="bn">5</div><div class="bb">धिन</div><div class="bm">×</div></div><div class="beat"><div class="bn">6</div><div class="bb">धिन</div><div class="bm"></div></div><div class="beat"><div class="bn">7</div><div class="bb">धा</div><div class="bm"></div></div><div class="beat"><div class="bn">8</div><div class="bb">धिन</div><div class="bm"></div></div><div class="beat khali"><div class="bn">9</div><div class="bb">धा</div><div class="bm">0</div></div><div class="beat"><div class="bn">10</div><div class="bb">तिन</div><div class="bm"></div></div><div class="beat"><div class="bn">11</div><div class="bb">तिन</div><div class="bm"></div></div><div class="beat"><div class="bn">12</div><div class="bb">ता</div><div class="bm"></div></div><div class="beat tali"><div class="bn">13</div><div class="bb">ता</div><div class="bm">×</div></div><div class="beat"><div class="bn">14</div><div class="bb">धिन</div><div class="bm"></div></div><div class="beat"><div class="bn">15</div><div class="bb">धिन</div><div class="bm"></div></div><div class="beat"><div class="bn">16</div><div class="bb">धा</div><div class="bm"></div></div></div>
+      <div class="row" style="margin-top:16px;align-items:center">
+        <button class="btn" data-play="teen">चलाइए</button>
+        <div class="counter"><div class="big" id="teen-count">0</div><div class="lbl">मात्रा</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene rv">
+    <div class="slabel"><span class="num">04</span>दृश्य 04 · एकताल</div>
+    <h2>बारह मात्रा, छह विभाग</h2>
+    <p class="story">“अब एकताल,” गुरु कहते हैं। “बारह मात्रा, दो-दो के छह घर — और दो खाली।”</p>
+    <div class="body"><p>एकताल — <b>12 मात्रा</b>, विभाग <b>2+2+2+2+2+2</b>, ताली <b>1, 5, 9, 11</b>, खाली <b>3, 7</b>। ठेका — धिं धिं धागे तिरकिट | तू ना कत् ता | धागे तिरकिट धी ना। यह खयाल और तराने में प्रयुक्त होता है।</p></div>
+    <div class="card">
+      <div class="beatgrid" id="ek"><div class="beat sam"><div class="bn">1</div><div class="bb">धिं</div><div class="bm">सम</div></div><div class="beat"><div class="bn">2</div><div class="bb">धिं</div><div class="bm"></div></div><div class="beat khali"><div class="bn">3</div><div class="bb">धागे</div><div class="bm">0</div></div><div class="beat"><div class="bn">4</div><div class="bb">तिरकिट</div><div class="bm"></div></div><div class="beat tali"><div class="bn">5</div><div class="bb">तू</div><div class="bm">×</div></div><div class="beat"><div class="bn">6</div><div class="bb">ना</div><div class="bm"></div></div><div class="beat khali"><div class="bn">7</div><div class="bb">कत्</div><div class="bm">0</div></div><div class="beat"><div class="bn">8</div><div class="bb">ता</div><div class="bm"></div></div><div class="beat tali"><div class="bn">9</div><div class="bb">धागे</div><div class="bm">×</div></div><div class="beat"><div class="bn">10</div><div class="bb">तिरकिट</div><div class="bm"></div></div><div class="beat tali"><div class="bn">11</div><div class="bb">धी</div><div class="bm">×</div></div><div class="beat"><div class="bn">12</div><div class="bb">ना</div><div class="bm"></div></div></div>
+      <div class="row" style="margin-top:16px;align-items:center">
+        <button class="btn btn--ghost" data-play="ek">चलाइए</button>
+        <div class="counter"><div class="big" id="ek-count">0</div><div class="lbl">मात्रा</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene rv">
+    <div class="slabel"><span class="num">05</span>दृश्य 05 · चौताल</div>
+    <h2>ध्रुपद का ताल</h2>
+    <p class="story">“चौताल पखावज पर बजता है,” गुरु कहते हैं। “यही ध्रुपद की गंभीरता है।”</p>
+    <div class="body"><p>चौताल — <b>12 मात्रा</b>, विभाग <b>4+4+4</b>, ताली <b>1, 5, 9, 11</b>, खाली <b>3, 7</b>। ठेका — धा धा दिन ता | किट धा दिन ता | तेटे कता गदि घेने। ध्रुपद-गायन और पखावज का प्रमुख ताल।</p></div>
+    <div class="card">
+      <div class="beatgrid" id="chau"><div class="beat sam"><div class="bn">1</div><div class="bb">धा</div><div class="bm">सम</div></div><div class="beat"><div class="bn">2</div><div class="bb">धा</div><div class="bm"></div></div><div class="beat khali"><div class="bn">3</div><div class="bb">दिन</div><div class="bm">0</div></div><div class="beat"><div class="bn">4</div><div class="bb">ता</div><div class="bm"></div></div><div class="beat tali"><div class="bn">5</div><div class="bb">किट</div><div class="bm">×</div></div><div class="beat"><div class="bn">6</div><div class="bb">धा</div><div class="bm"></div></div><div class="beat khali"><div class="bn">7</div><div class="bb">दिन</div><div class="bm">0</div></div><div class="beat"><div class="bn">8</div><div class="bb">ता</div><div class="bm"></div></div><div class="beat tali"><div class="bn">9</div><div class="bb">तेटे</div><div class="bm">×</div></div><div class="beat"><div class="bn">10</div><div class="bb">कता</div><div class="bm"></div></div><div class="beat tali"><div class="bn">11</div><div class="bb">गदि</div><div class="bm">×</div></div><div class="beat"><div class="bn">12</div><div class="bb">घेने</div><div class="bm"></div></div></div>
+      <div class="row" style="margin-top:16px;align-items:center">
+        <button class="btn btn--ghost" data-play="chau">चलाइए</button>
+        <div class="counter"><div class="big" id="chau-count">0</div><div class="lbl">मात्रा</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene rv">
+    <div class="slabel"><span class="num">06</span>दृश्य 06 · लयकारी</div>
+    <h2>एक मात्रा में दो, तीन, चार</h2>
+    <p class="story">“लय बढ़ाना नहीं,” गुरु कहते हैं, “मात्रा के भीतर स्वर बढ़ाना — यही लयकारी है।”</p>
+    <div class="body"><p>बराबर में एक मात्रा पर एक बोल; <b>दुगुन</b> में दो; <b>तिगुन</b> में तीन; <b>चौगुन</b> में चार। तीनताल (16) में — 16 · 32 · 48 · 64; एकताल व चौताल (12) में — 12 · 24 · 36 · 48। नीचे बटन दबाकर देखिए।</p></div>
+    <div class="lay"><div class="laycard on" data-lay="1" data-total="16" data-note="तीनताल में 16 बोल"><div class="t">बराबर</div><div class="v">16</div><div class="d">1×</div></div><div class="laycard " data-lay="2" data-total="16" data-note="तीनताल में 32 बोल"><div class="t">दुगुन</div><div class="v">32</div><div class="d">2×</div></div><div class="laycard " data-lay="3" data-total="16" data-note="तीनताल में 48 बोल"><div class="t">तिगुन</div><div class="v">48</div><div class="d">3×</div></div><div class="laycard " data-lay="4" data-total="16" data-note="तीनताल में 64 बोल"><div class="t">चौगुन</div><div class="v">64</div><div class="d">4×</div></div></div>
+    <div class="counter" style="margin-top:16px"><div class="big" id="layOut">16</div>
+      <div class="lbl" id="layNote">तीनताल में 16 बोल</div></div>
+    <p style="margin-top:10px;color:var(--dim);font-size:14px">गणना का सूत्र — कुल बोल = मात्रा × लयकारी का गुणक।</p>
+  </section>
+
+  <section class="scene rv">
+    <div class="slabel"><span class="num">07</span>दृश्य 07 · ताली, खाली और सम</div>
+    <h2>× , 0 और घर</h2>
+    <p class="story">“जहाँ हाथ पड़े वह ताली, जहाँ उठे वह खाली,” गुरु कहते हैं, “और जहाँ लौटकर आए — वह सम।”</p>
+    <div class="body"><p><b>×</b> = ताली, <b>0</b> = खाली, <b>|</b> = विभाग, <b>सम</b> = पहली मात्रा। खाली से ताल में ‘खुलाव’ और ‘हल्कापन’ आता है; सम पर सब कुछ ठहरता है — इसीलिए गायक और वादक दोनों सम पर मिलते हैं।</p></div>
+    <div class="grid g4">
+      <div class="card"><div class="kv">ताली</div><div class="vv">×</div></div>
+      <div class="card"><div class="kv">खाली</div><div class="vv">0</div></div>
+      <div class="card"><div class="kv">विभाग</div><div class="vv">|</div></div>
+      <div class="card"><div class="kv">सम</div><div class="vv">1</div></div>
+    </div>
+  </section>
+
+  <section class="scene rv">
+    <div class="slabel"><span class="num">08</span>दृश्य 08 · तुलना</div>
+    <h2>तीन ताल, एक नज़र में</h2>
+    <div class="body"><p>मात्रा, विभाग, ताली-खाली और वाद्य — इन्हीं से तीनों की पहचान बनती है।</p></div>
+    <div class="tblwrap"><table>
+      <thead><tr><th>आधार</th><th>तीनताल</th><th>एकताल</th><th>चौताल</th></tr></thead>
+      <tbody><tr><td>मात्रा</td><td>16</td><td>12</td><td>12</td></tr><tr><td>विभाग</td><td>4+4+4+4</td><td>2+2+2+2+2+2</td><td>4+4+4</td></tr><tr><td>ताली</td><td>1, 5, 13</td><td>1, 5, 9, 11</td><td>1, 5, 9, 11</td></tr><tr><td>खाली</td><td>9</td><td>3, 7</td><td>3, 7</td></tr><tr><td>वाद्य</td><td>तबला</td><td>तबला</td><td>पखावज</td></tr><tr><td>प्रयोग</td><td>खयाल, तराना, गत, कथक</td><td>खयाल, तराना</td><td>ध्रुपद, धमार</td></tr></tbody>
+    </table></div>
+  </section>
+
+  <section class="scene rv">
+    <div class="slabel"><span class="num">09</span>दृश्य 09 · ताल-लिपि</div>
+    <h2>लिखने का ढाँचा</h2>
+    <p class="story">“परीक्षा में लिपि ठीक लिखोगे तो अंक पूरे मिलेंगे,” गुरु कहते हैं।</p>
+    <div class="body"><p>मात्रा-संख्या के नीचे बोल, विभाग पर खड़ी रेखा, ताली पर <b>×</b>, खाली पर <b>0</b> और सम को मोटा कीजिए। नीचे तीनताल का नमूना देखिए।</p></div>
+    <div class="lipi"><b>तीनताल — 16 मात्रा</b>
+<i>वि.</i> 1   2    3    4   <i>|</i> 5    6    7    8   <i>|</i> 9    10   11   12  <i>|</i> 13   14   15   16
+     <b>धा</b> धिन धिन <b>धा</b> <i>|</i> धिन धिन <b>धा</b> धिन <i>|</i> धा  तिन  तिन  ता  <i>|</i> ता  धिन धिन <b>धा</b>
+     <b>×</b>              <i>|</i> ×              <i>|</i> 0              <i>|</i> ×
+</div>
+  </section>
+
+  <section class="scene rv">
+    <div class="slabel"><span class="num">10</span>दृश्य 10 · कहाँ क्या बजता है</div>
+    <h2>ताल और उनका प्रयोग</h2>
+    <div class="body"><p>ताल केवल तालियों का खेल नहीं — हर ताल का अपना स्वभाव और स्थान है।</p></div>
+    <div class="grid g2"><div class="card"><div class="kv">तीनताल</div><div class="vv" style="font-size:14px;margin-top:6px">खयाल, तराना, गत, कथक — सबसे सर्वग्राही</div></div><div class="card"><div class="kv">एकताल</div><div class="vv" style="font-size:14px;margin-top:6px">खयाल और तराने में; गंभीर विलंबित गायन</div></div><div class="card"><div class="kv">चौताल</div><div class="vv" style="font-size:14px;margin-top:6px">ध्रुपद-धमार; पखावज की गरिमा</div></div><div class="card"><div class="kv">झपताल</div><div class="vv" style="font-size:14px;margin-top:6px">10 मात्रा; खयाल और कथक में</div></div></div>
+  </section>
+
+  <section class="scene rv">
+    <div class="slabel"><span class="num">11</span>दृश्य 11 · परीक्षा कोना</div>
+    <h2>पूरे अंक पाने की तैयारी</h2>
+    <div class="body"><p>ताल पर उत्तर लिखते समय ये बातें अवश्य दें। नीचे क्लिक करके खोलिए।</p></div>
+    <details><summary>ताल का उत्तर कैसे लिखें?</summary><div class="dbody">परिभाषा → मात्रा → विभाग → ताली → खाली → ठेका → लयकारी → प्रयोग। अंत में एक पंक्ति। ठेका लिखते समय विभागों पर खड़ी रेखा अवश्य लगाएँ।</div></details><details><summary>लयकारी की गणना कैसे करें?</summary><div class="dbody">कुल बोल = मात्रा × गुणक। तीनताल: 16×2=32 (दुगुन), 16×3=48 (तिगुन), 16×4=64 (चौगुन)। एकताल/चौताल: 24, 36, 48।</div></details><details><summary>सबसे अधिक पूछे जाने वाले प्रश्न?</summary><div class="dbody">तीनताल का विवरण व ठेका; एकताल-चौताल का परिचय; ताली-खाली-सम; आवर्तन; तीनों तालों में अंतर; लयकारी; ताल-लिपि लिखना।</div></details><details><summary>ताली और खाली में अंतर?</summary><div class="dbody">ताली पर हाथ से आघात होता है (×), खाली पर हाथ हटाया जाता है (0)। खाली ताल को हल्का और ‘खुला’ बनाती है; सम पर सब लौटता है।</div></details>
+  </section>
+
+  <section class="scene rv">
+    <div class="slabel"><span class="num">12</span>दृश्य 12 · स्मरण-सूत्र</div>
+    <h2>एक नज़र में तीन ताल</h2>
+    <div class="recall"><div class="rc rv"><div class="k">तीनताल</div><div class="v">16 · 4+4+4+4</div></div><div class="rc rv"><div class="k">एकताल</div><div class="v">12 · 2×6</div></div><div class="rc rv"><div class="k">चौताल</div><div class="v">12 · 4+4+4</div></div><div class="rc rv"><div class="k">खाली</div><div class="v">तीनताल 9</div></div><div class="rc rv"><div class="k">खाली</div><div class="v">एकताल 3, 7</div></div><div class="rc rv"><div class="k">खाली</div><div class="v">चौताल 3, 7</div></div><div class="rc rv"><div class="k">वाद्य</div><div class="v">तबला / पखावज</div></div><div class="rc rv"><div class="k">लिपि</div><div class="v">× 0 |</div></div></div>
+    <div class="mnemonic">स्मरण-सूत्र — “सोलह का घर तीनताल, बारह में एकताल; चौताल पखावज का राज — सम पर मिलते सब के साज।”</div>
+  </section>
+
+  <footer>अध्याय 6 · तीनताल, एकताल और चौताल · कक्षा 11 संगीत शास्त्र — नोट्स (हिन्दी)</footer>
+</main>
+
+<script>
+const prog=document.getElementById('prog');
+addEventListener('scroll',()=>{const h=document.documentElement;
+  prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';},{passive:true});
+
+const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+// ladder: grow bars + mark steps
+const ladder=document.querySelectorAll('.step');
+const io2=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){
+  ladder.forEach((s,i)=>setTimeout(()=>s.classList.add('in'),i*70));io2.disconnect();}})},{threshold:.3});
+if(ladder.length)io2.observe(ladder[0]);
+
+// aroha / avaroha paths
+function showPath(which){
+  document.querySelectorAll('.pth').forEach(p=>p.classList.toggle('on',p.dataset.k===which));
+  document.querySelectorAll('.dot').forEach(d=>d.classList.toggle('on',d.dataset.k===which));
+  document.querySelectorAll('[data-btn]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.btn===which)));
+}
+document.querySelectorAll('[data-btn]').forEach(b=>b.addEventListener('click',()=>showPath(b.dataset.btn)));
+// show aroha by default so the chart is never empty
+window.addEventListener('load',()=>setTimeout(()=>showPath('a'),350));
+
+// pakad sequence
+const playBtn=document.getElementById('playPakad');
+if(playBtn){playBtn.addEventListener('click',()=>{
+  const chips=[...document.querySelectorAll('.sw')];
+  chips.forEach(c=>c.classList.remove('on'));
+  chips.forEach((c,i)=>setTimeout(()=>{
+    chips.forEach(x=>x.classList.remove('on'));
+    c.classList.add('on');
+    if(i===chips.length-1)setTimeout(()=>{chips.forEach(x=>x.classList.add('on'));},420);
+  },i*380));
+});}
+
+// usage bars
+const io3=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){
+  e.target.querySelectorAll('.ufill').forEach((f,i)=>setTimeout(()=>{f.style.width=f.dataset.w;},i*120));
+  io3.unobserve(e.target);}})},{threshold:.35});
+const ub=document.querySelector('.usage');if(ub)io3.observe(ub);
+
+// beat grid player
+document.querySelectorAll('[data-play]').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const grid=document.getElementById(btn.dataset.play);
+    const beats=[...grid.querySelectorAll('.beat')];
+    const counter=document.getElementById(btn.dataset.play+'-count');
+    beats.forEach(b=>b.classList.remove('on'));
+    beats.forEach((b,i)=>setTimeout(()=>{
+      beats.forEach(x=>x.classList.remove('on'));
+      b.classList.add('on');
+      if(counter)counter.textContent=(i+1);
+      if(i===beats.length-1)setTimeout(()=>{
+        beats.forEach(x=>x.classList.add('on'));
+        if(counter)counter.textContent=beats.length;
+      },520);
+    },i*260));
+  });
+});
+
+// layakari selector
+const layData={1:'1',2:'2',3:'3',4:'4'};
+document.querySelectorAll('[data-lay]').forEach(b=>{
+  b.addEventListener('click',()=>{
+    document.querySelectorAll('[data-lay]').forEach(x=>x.classList.toggle('on',x===b));
+    const f=Number(b.dataset.lay);
+    const total=Number(b.dataset.total);
+    const out=document.getElementById('layOut');
+    if(out)out.textContent=total*f;
+    const note=document.getElementById('layNote');
+    if(note)note.textContent=b.dataset.note;
+  });
+});
+</script>
+</body>
+</html>
