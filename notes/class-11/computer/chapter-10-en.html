@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Class 11 Computer Science — Chapter 10: Tuples & Dictionaries (Notes)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Serif+Devanagari:wght@400;600&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --font-display:'Instrument Serif', 'Noto Serif Devanagari', Georgia, 'Times New Roman', serif;
+  --font-body:'IBM Plex Sans', 'Noto Sans Devanagari', 'Segoe UI', system-ui, sans-serif;
+  --font-mono:'IBM Plex Mono', ui-monospace, 'SF Mono', Consolas, monospace;
+  --bg:#faf7f2; --surface:#ffffff; --surface-2:#f4efe7; --ink:#241c15; --ink-2:#5b5048;
+  --line:rgba(36,28,21,.12); --line-2:rgba(36,28,21,.22);
+  --terra:#b8451f; --terra-dim:rgba(184,69,31,.10);
+  --sage:#5a7d2a; --sage-dim:rgba(90,125,42,.12);
+  --gold:#a5761b; --gold-dim:rgba(165,118,27,.12);
+  --rose:#9b2c3d; --rose-dim:rgba(155,44,61,.10);
+  --shadow:0 1px 2px rgba(36,28,21,.06), 0 8px 24px -12px rgba(36,28,21,.18);
+  --maxw:1080px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#14110e; --surface:#1c1815; --surface-2:#241f1a; --ink:#f3ece3; --ink-2:#b3a698;
+    --line:rgba(243,236,227,.12); --line-2:rgba(243,236,227,.22);
+    --terra:#e07a4f; --terra-dim:rgba(224,122,79,.14);
+    --sage:#9dc06a; --sage-dim:rgba(157,192,106,.14);
+    --gold:#dcb055; --gold-dim:rgba(220,176,85,.14);
+    --rose:#e88495; --rose-dim:rgba(232,132,149,.14);
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 12px 30px -14px rgba(0,0,0,.6);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; scroll-padding-top:76px}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:var(--font-body); font-size:17px; line-height:1.72;
+  overflow-wrap:break-word; -webkit-font-smoothing:antialiased;
+  background-image:
+    radial-gradient(ellipse 70% 50% at 12% -6%, var(--terra-dim) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 92% 4%, var(--sage-dim) 0%, transparent 60%),
+    radial-gradient(circle, var(--line) 1px, transparent 1px);
+  background-size:auto, auto, 26px 26px;
+}
+.wrap{max-width:var(--maxw); margin:0 auto; padding:0 24px}
+h1,h2,h3,h4{font-family:var(--font-display); font-weight:600; letter-spacing:-.01em; line-height:1.18; margin:0}
+p{margin:0 0 1em}
+a{color:var(--terra); text-decoration-thickness:1px; text-underline-offset:3px}
+code{font-family:var(--font-mono); font-size:.86em; background:var(--terra-dim); color:var(--terra); padding:1px 5px; border-radius:4px}
+
+/* progress + theme */
+#bar{position:fixed; top:0; left:0; height:3px; width:0%; background:var(--terra); z-index:60; transition:width .1s linear}
+#theme{position:fixed; top:14px; right:16px; z-index:60; width:38px; height:38px; border-radius:50%;
+  border:1px solid var(--line-2); background:var(--surface); color:var(--ink); cursor:pointer; font-size:15px; box-shadow:var(--shadow)}
+#theme:hover{border-color:var(--terra); color:var(--terra)}
+
+/* hero */
+.hero{padding:78px 0 40px; position:relative}
+.hero__kicker{font-family:var(--font-mono); font-size:11.5px; letter-spacing:.22em; text-transform:uppercase; color:var(--terra); margin-bottom:18px}
+.hero__title{font-size:clamp(42px,7vw,78px); line-height:.98; letter-spacing:-.03em}
+.hero__sub{font-size:clamp(17px,1.5vw,21px); color:var(--ink-2); max-width:62ch; margin-top:18px}
+.hero__chips{display:flex; flex-wrap:wrap; gap:8px; margin-top:26px}
+.chip{font-family:var(--font-mono); font-size:11px; letter-spacing:.06em; text-transform:uppercase;
+  padding:5px 11px; border-radius:999px; border:1px solid var(--line-2); color:var(--ink-2); background:var(--surface)}
+.chip--t{color:var(--terra); border-color:var(--terra); background:var(--terra-dim)}
+.hero__rule{height:1px; background:linear-gradient(90deg,var(--line-2),transparent); margin:34px 0 0}
+
+/* nav */
+.pillnav{position:sticky; top:0; z-index:50; background:color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter:blur(10px); border-bottom:1px solid var(--line); padding:10px 0}
+.pillnav__in{display:flex; gap:6px; overflow-x:auto; scrollbar-width:none}
+.pillnav__in::-webkit-scrollbar{display:none}
+.pillnav a{flex:0 0 auto; font-family:var(--font-mono); font-size:11px; letter-spacing:.04em;
+  padding:6px 11px; border-radius:999px; color:var(--ink-2); text-decoration:none; border:1px solid transparent}
+.pillnav a:hover{color:var(--terra); border-color:var(--line-2); background:var(--surface)}
+
+/* section heads */
+.sec{padding:64px 0 8px}
+.sec__head{display:grid; grid-template-columns:64px 1fr; gap:18px; align-items:start; margin-bottom:26px}
+.sec__num{font-family:var(--font-mono); font-size:12px; letter-spacing:.1em; color:var(--terra);
+  border-top:2px solid var(--terra); padding-top:8px}
+.sec__head h2{font-size:clamp(27px,3.4vw,38px)}
+.sec__head p{color:var(--ink-2); margin:8px 0 0; max-width:70ch; font-size:16px}
+
+/* cards + grids */
+.grid{display:grid; gap:16px}
+.grid--2{grid-template-columns:repeat(2,1fr)}
+.grid--3{grid-template-columns:repeat(3,1fr)}
+.grid--auto{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.grid > *{min-width:0}
+.card{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:20px 22px; box-shadow:var(--shadow)}
+.card--flat{box-shadow:none; background:var(--surface-2)}
+.card--t{border-left:3px solid var(--terra)}
+.card--s{border-left:3px solid var(--sage)}
+.card--g{border-left:3px solid var(--gold)}
+.card--r{border-left:3px solid var(--rose)}
+.card h3{font-size:20px; margin-bottom:6px}
+.card h4{font-size:16px; font-family:var(--font-body); font-weight:700; letter-spacing:0; margin-bottom:4px}
+.card p{font-size:15px; color:var(--ink-2); margin-bottom:8px}
+.card p:last-child{margin-bottom:0}
+.label{font-family:var(--font-mono); font-size:10.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--terra); margin-bottom:10px; display:flex; align-items:center; gap:7px}
+.label::before{content:''; width:7px; height:7px; border-radius:50%; background:currentColor}
+.label--s{color:var(--sage)} .label--g{color:var(--gold)} .label--r{color:var(--rose)}
+
+ul.tick,ul.dot{list-style:none; padding:0; margin:0; font-size:15px; color:var(--ink-2)}
+ul.tick li,ul.dot li{position:relative; padding-left:20px; margin-bottom:7px}
+ul.tick li::before{content:'✓'; position:absolute; left:0; color:var(--sage); font-weight:700}
+ul.dot li::before{content:'›'; position:absolute; left:2px; color:var(--terra); font-weight:700}
+
+/* callouts */
+.note{border-radius:12px; padding:16px 20px; margin:22px 0; border-left:4px solid var(--gold);
+  background:var(--gold-dim); font-size:15px}
+.note strong{color:var(--ink)}
+.note--warn{border-color:var(--rose); background:var(--rose-dim)}
+.note--ok{border-color:var(--sage); background:var(--sage-dim)}
+
+/* tables */
+.tbl-wrap{background:var(--surface); border:1px solid var(--line); border-radius:14px; overflow:hidden; box-shadow:var(--shadow); margin:18px 0}
+.tbl-scroll{overflow-x:auto}
+table.data{width:100%; border-collapse:collapse; font-size:14.5px}
+table.data th{background:var(--surface-2); font-family:var(--font-mono); font-size:10.5px; letter-spacing:.1em;
+  text-transform:uppercase; color:var(--ink-2); text-align:left; padding:11px 14px; border-bottom:1px solid var(--line-2); white-space:nowrap}
+table.data td{padding:11px 14px; border-bottom:1px solid var(--line); vertical-align:top}
+table.data tbody tr:nth-child(even){background:color-mix(in srgb, var(--surface-2) 55%, transparent)}
+table.data tbody tr:last-child td{border-bottom:none}
+table.data td:first-child{font-weight:600; color:var(--ink)}
+
+/* kpi */
+.kpis{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:14px; margin:22px 0}
+.kpi{background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:16px 18px}
+.kpi__v{font-family:var(--font-display); font-size:34px; line-height:1; color:var(--terra); font-variant-numeric:tabular-nums}
+.kpi__l{font-family:var(--font-mono); font-size:10px; letter-spacing:.13em; text-transform:uppercase; color:var(--ink-2); margin-top:8px}
+
+/* story */
+.story{position:relative; margin-top:8px}
+.story__rail{position:absolute; left:23px; top:6px; bottom:6px; width:2px; background:var(--line-2); border-radius:2px; overflow:hidden}
+.story__fill{width:100%; height:0%; background:linear-gradient(180deg,var(--terra),var(--gold)); transition:height .18s ease-out}
+.step{position:relative; padding:0 0 30px 64px}
+.step__dot{position:absolute; left:8px; top:2px; width:32px; height:32px; border-radius:50%;
+  background:var(--surface); border:2px solid var(--terra); color:var(--terra); display:grid; place-items:center;
+  font-family:var(--font-mono); font-size:12px; font-weight:600; z-index:2}
+.step__card{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:18px 22px; box-shadow:var(--shadow)}
+.step__day{font-family:var(--font-mono); font-size:10.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--gold); margin-bottom:6px}
+.step__card h3{font-size:21px; margin-bottom:6px}
+.step__card p{font-size:15px; color:var(--ink-2); margin:0 0 10px}
+.step__learn{font-size:14px; border-top:1px dashed var(--line-2); padding-top:9px; color:var(--ink)}
+.step__learn b{color:var(--terra); font-weight:600}
+.step__art{float:right; margin:0 0 6px 14px; width:74px; height:74px; opacity:.95}
+@media (max-width:640px){ .step__art{display:none} .step{padding-left:52px} .story__rail{left:19px} .step__dot{left:4px} }
+
+/* reveal animation */
+.reveal{opacity:0; transform:translateY(16px); transition:opacity .55s ease, transform .55s ease}
+.reveal.in{opacity:1; transform:none}
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:.001ms !important; transition-duration:.001ms !important}
+  .reveal{opacity:1; transform:none}
+  html{scroll-behavior:auto}
+}
+
+/* footer */
+.foot{margin-top:70px; border-top:1px solid var(--line); padding:28px 0 60px; color:var(--ink-2); font-size:14px}
+.foot__grid{display:grid; grid-template-columns:1fr auto; gap:20px; align-items:end}
+.foot strong{color:var(--ink)}
+
+@media (max-width:820px){
+  .grid--2,.grid--3{grid-template-columns:1fr}
+  .sec__head{grid-template-columns:1fr; gap:6px}
+  .sec__num{border-top:none; border-left:2px solid var(--terra); padding:0 0 0 10px}
+  body{font-size:16px}
+  .hero{padding:56px 0 30px}
+}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<button id="theme" aria-label="Theme">☾</button>
+
+<header class="hero wrap">
+  <div class="hero__kicker">Class 11 · Computer Science · Chapter 10</div>
+  <h1 class="hero__title">Tuples &amp; Dictionaries</h1>
+  <p class="hero__sub">Two data structures with opposite natures — a tuple is fixed once made, a dictionary looks values up by name and keeps changing. Learn it first as a story, then as point-wise notes.</p>
+  <div class="hero__chips">
+    <span class="chip chip--t">Story + notes</span>
+    <span class="chip">Tuple</span>
+    <span class="chip">Immutability</span>
+    <span class="chip">Dictionary</span>
+    <span class="chip">key-value</span>
+  </div>
+  <div class="hero__rule"></div>
+</header>
+
+<nav class="pillnav">
+  <div class="wrap pillnav__in">
+    <a href="#story">Story</a>
+    <a href="#tuple">Tuple</a>
+    <a href="#tmethods">Tuple methods</a>
+    <a href="#pack">Packing</a>
+    <a href="#compare">Tuple vs list</a>
+    <a href="#dict">Dictionary</a>
+    <a href="#dmethods">Dict methods</a>
+    <a href="#nested">Nested</a>
+    <a href="#comp">Comprehension</a>
+    <a href="#programs">Programs</a>
+    <a href="#errors">Mistakes</a>
+    <a href="#revision">Revision</a>
+  </div>
+</nav>
+
+<!-- ================= STORY ================= -->
+<section class="sec wrap" id="story">
+  <div class="sec__head reveal">
+    <div class="sec__num">01</div>
+    <div>
+      <h2>Story: Aman's cricket team</h2>
+      <p>Aman has to manage both the school team and the scorebook. The team, once chosen, does not change — the score changes every ball. That is the whole chapter in one sentence. Scroll on.</p>
+    </div>
+  </div>
+
+  <div class="story" id="story">
+    <div class="story__rail"><div class="story__fill" id="storyFill"></div></div>
+
+    <article class="step reveal">
+      <div class="step__dot">1</div>
+      <div class="step__card">
+        <svg class="step__art" viewBox="0 0 64 64" fill="none" stroke="var(--terra)" stroke-width="2.2" stroke-linecap="round">
+          <circle cx="32" cy="32" r="20"/><path d="M32 12v40M12 32h40" stroke="var(--sage)"/>
+          <circle cx="32" cy="32" r="4" fill="var(--terra)"/>
+        </svg>
+        <div class="step__day">Monday</div>
+        <h3>The team is fixed — a tuple</h3>
+        <p>Aman wrote the team as <code>team = ('Rohit', 'Aman', 'Kabir', 'Dev')</code>. The moment it was made it became <b>immutable</b> — changing a name means building a new tuple. He also learnt the one-player tuple: <code>('Rohit',)</code>; without the comma, <code>('Rohit')</code> is just a string.</p>
+        <div class="step__learn"><b>Lesson:</b> a tuple is ordered and immutable; the lone comma makes the tuple.</div>
+      </div>
+    </article>
+
+    <article class="step reveal">
+      <div class="step__dot">2</div>
+      <div class="step__card">
+        <svg class="step__art" viewBox="0 0 64 64" fill="none" stroke="var(--gold)" stroke-width="2.2" stroke-linecap="round">
+          <path d="M12 12h40v40H12z"/><path d="M12 26h40M26 26v26" stroke="var(--sage)"/>
+          <circle cx="19" cy="19" r="3" fill="var(--gold)"/><circle cx="33" cy="19" r="3" fill="var(--gold)"/>
+        </svg>
+        <div class="step__day">Tuesday</div>
+        <h3>The scorebook — a dictionary</h3>
+        <p>To keep scores he made a dictionary: <code>score = {'Rohit': 32, 'Aman': 18}</code>. Here the name is the <b>key</b> and the runs are the <b>value</b>. Asking for an unknown name with <code>score['Virat']</code> raises KeyError, while <code>score.get('Virat', 0)</code> calmly returns 0.</p>
+        <div class="step__learn"><b>Lesson:</b> a key finds its value at once; get() is safe when the key may be missing, [] is not.</div>
+      </div>
+    </article>
+
+    <article class="step reveal">
+      <div class="step__dot">3</div>
+      <div class="step__card">
+        <svg class="step__art" viewBox="0 0 64 64" fill="none" stroke="var(--sage)" stroke-width="2.2" stroke-linecap="round">
+          <path d="M10 48l14-14 8 8 22-22"/><path d="M46 20h8v8" stroke="var(--sage)"/>
+          <circle cx="24" cy="34" r="3" fill="var(--sage)"/>
+        </svg>
+        <div class="step__day">Wednesday</div>
+        <h3>Runs changed, a player added</h3>
+        <p>Rohit moved from 32 to 45 — <code>score['Rohit'] = 45</code> changed the value of the same key. Then a new player came: <code>score['Kiran'] = 0</code> added a new key. To merge another dictionary he used <code>update()</code>.</p>
+        <div class="step__learn"><b>Lesson:</b> d[k] = v adds the key when absent and changes it when present.</div>
+      </div>
+    </article>
+
+    <article class="step reveal">
+      <div class="step__dot">4</div>
+      <div class="step__card">
+        <svg class="step__art" viewBox="0 0 64 64" fill="none" stroke="var(--rose)" stroke-width="2.2" stroke-linecap="round">
+          <path d="M14 20h36l-4 30H18z"/><path d="M24 20V12h16v8" stroke="var(--rose)"/>
+          <path d="M26 34l12 12M38 34L26 46" stroke="var(--rose)"/>
+        </svg>
+        <div class="step__day">Thursday</div>
+        <h3>Cleaning up</h3>
+        <p>After the practice match some names had to go. <code>del score['Dev']</code> removed one silently, <code>score.pop('Kabir')</code> removed and returned the runs, and <code>popitem()</code> returned the last inserted pair. At the end <code>clear()</code> emptied the dictionary.</p>
+        <div class="step__learn"><b>Lesson:</b> del only removes, pop removes and returns the value, clear empties everything.</div>
+      </div>
+    </article>
+
+    <article class="step reveal">
+      <div class="step__dot">5</div>
+      <div class="step__card">
+        <svg class="step__art" viewBox="0 0 64 64" fill="none" stroke="var(--gold)" stroke-width="2.2" stroke-linecap="round">
+          <path d="M8 52h48"/><rect x="14" y="34" width="8" height="18"/><rect x="28" y="22" width="8" height="30"/><rect x="42" y="12" width="8" height="40"/>
+        </svg>
+        <div class="step__day">Friday</div>
+        <h3>The scoreboard and the topper</h3>
+        <p>To print the whole board he used <code>for k, v in score.items():</code> — unpacking separated key and value. The highest scorer came from <code>max(score, key=score.get)</code>; note that <code>max(score)</code> would only give the alphabetically largest name, not the top score.</p>
+        <div class="step__learn"><b>Lesson:</b> items() plus unpacking is the traversal; use key=dict.get for the topper.</div>
+      </div>
+    </article>
+
+    <article class="step reveal">
+      <div class="step__dot">6</div>
+      <div class="step__card">
+        <svg class="step__art" viewBox="0 0 64 64" fill="none" stroke="var(--terra)" stroke-width="2.2" stroke-linecap="round">
+          <rect x="8" y="14" width="48" height="36" rx="4"/><path d="M8 26h48M26 26v24" stroke="var(--sage)"/>
+          <circle cx="17" cy="20" r="2.5" fill="var(--terra)"/><circle cx="35" cy="35" r="2.5" fill="var(--terra)"/>
+        </svg>
+        <div class="step__day">Saturday</div>
+        <h3>Together — a tuple as a key</h3>
+        <p>For match-wise scores Aman wrote <code>runs = {('Match1', 'Rohit'): 45}</code>. A tuple is immutable and hashable, so it can be a key — using a list raises <code>TypeError: unhashable type</code>. And <code>items()</code> handed pairs back as tuples.</p>
+        <div class="step__learn"><b>Lesson:</b> tuples and dictionaries are partners — the tuple becomes a key, items() returns tuples.</div>
+      </div>
+    </article>
+
+    <article class="step reveal">
+      <div class="step__dot">7</div>
+      <div class="step__card">
+        <svg class="step__art" viewBox="0 0 64 64" fill="none" stroke="var(--sage)" stroke-width="2.2" stroke-linecap="round">
+          <path d="M16 12h24l10 10v30H16z"/><path d="M40 12v10h10"/>
+          <path d="M24 30h16M24 38h16M24 46h10" stroke="var(--sage)"/>
+        </svg>
+        <div class="step__day">Sunday</div>
+        <h3>Aman's notes</h3>
+        <p>Aman wrote his notes: a tuple for fixed data (team, coordinates), a dictionary for data looked up by name (scores, phone numbers). And three mistakes to avoid — <code>(5)</code> is not a tuple, <code>d.keys()[0]</code> does not work, and <code>d['x'] += 1</code> raises KeyError.</p>
+        <div class="step__learn"><b>Lesson:</b> choosing the right structure is half the answer — avoiding the mistakes is the other half.</div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ================= TUPLE ================= -->
+<section class="sec wrap" id="tuple">
+  <div class="sec__head reveal">
+    <div class="sec__num">02</div>
+    <div>
+      <h2>What is a tuple?</h2>
+      <p>An ordered, immutable collection of values, usually written in parentheses ().</p>
+    </div>
+  </div>
+
+  <div class="grid grid--2">
+    <div class="card card--s reveal">
+      <div class="label label--s">Creating</div>
+      <ul class="tick">
+        <li><code>t = (10, 20, 30)</code> — with brackets</li>
+        <li><code>t = 10, 20, 30</code> — the comma makes it</li>
+        <li><code>t = (5,)</code> — a one-element tuple</li>
+        <li><code>t = tuple([1, 2])</code> — from a list</li>
+        <li><code>t = ()</code> — an empty tuple</li>
+      </ul>
+    </div>
+    <div class="card card--t reveal">
+      <div class="label">Reading</div>
+      <ul class="dot">
+        <li><code>t[0]</code> first, <code>t[-1]</code> last</li>
+        <li><code>t[1:3]</code> a slice — the result is also a tuple</li>
+        <li><code>t[::-1]</code> the reversed tuple</li>
+        <li>Out of range <code>t[9]</code> → IndexError</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="note note--warn reveal"><strong>Immutability:</strong> <code>t[0] = 99</code> raises <b>TypeError: 'tuple' object does not support item assignment</b>. To change it, build a new tuple — <code>t = (99,) + t[1:]</code>.</div>
+
+  <div class="tbl-wrap reveal">
+    <div class="tbl-scroll">
+      <table class="data">
+        <thead><tr><th>Expression (t = (10, 20, 30, 40))</th><th>Result</th></tr></thead>
+        <tbody>
+          <tr><td>t[1]</td><td>20</td></tr>
+          <tr><td>t[-1]</td><td>40</td></tr>
+          <tr><td>t[1:3]</td><td>(20, 30)</td></tr>
+          <tr><td>t + (50,)</td><td>(10, 20, 30, 40, 50)</td></tr>
+          <tr><td>t * 2</td><td>a new tuple of eight elements</td></tr>
+          <tr><td>20 in t</td><td>True</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TUPLE METHODS ================= -->
+<section class="sec wrap" id="tmethods">
+  <div class="sec__head reveal">
+    <div class="sec__num">03</div>
+    <div>
+      <h2>Tuple methods and built-ins</h2>
+      <p>Because it is immutable, a tuple has only two methods — the rest of the work is done by built-in functions.</p>
+    </div>
+  </div>
+  <div class="grid grid--3">
+    <div class="card card--t reveal"><h3>count(x)</h3><p>How often a value occurs — <code>(10, 20, 20).count(20)</code> → 2</p></div>
+    <div class="card card--g reveal"><h3>index(x)</h3><p>The first position — <code>(10, 20, 30).index(30)</code> → 2; ValueError if absent</p></div>
+    <div class="card card--s reveal"><h3>len, sum, max, min</h3><p><code>len</code> → 4, <code>sum</code> → 100, <code>max</code> → 40, <code>min</code> → 10</p></div>
+  </div>
+  <div class="note reveal"><strong>Remember:</strong> <code>sorted(t)</code> returns a list, not a tuple. And a tuple has no <code>append</code>, <code>remove</code> or <code>sort</code> — trying gives AttributeError.</div>
+</section>
+
+<!-- ================= PACKING ================= -->
+<section class="sec wrap" id="pack">
+  <div class="sec__head reveal">
+    <div class="sec__num">04</div>
+    <div>
+      <h2>Packing, unpacking and swapping</h2>
+      <p>The most practical use of a tuple — binding several values together and then opening them again.</p>
+    </div>
+  </div>
+  <div class="grid grid--2">
+    <div class="card card--s reveal">
+      <div class="label label--s">Packing</div>
+      <p><code>t = 10, 20, 30</code> — three values bound into one tuple; the brackets are only for clarity.</p>
+      <p><code>return min(a), max(a)</code> — what a function does when returning several values.</p>
+    </div>
+    <div class="card card--t reveal">
+      <div class="label">Unpacking</div>
+      <p><code>a, b, c = (10, 20, 30)</code> → a = 10, b = 20, c = 30</p>
+      <p>A wrong count gives <b>ValueError</b>; the rest can go to <code>*rest</code> — <code>first, *rest = (1, 2, 3)</code></p>
+    </div>
+  </div>
+  <div class="note note--ok reveal"><strong>Swap:</strong> <code>a, b = b, a</code> — the tuple (b, a) is built on the right and then unpacked, so no third variable is needed. The most popular unpacking example.</div>
+</section>
+
+<!-- ================= COMPARE ================= -->
+<section class="sec wrap" id="compare">
+  <div class="sec__head reveal">
+    <div class="sec__num">05</div>
+    <div>
+      <h2>Tuple versus list</h2>
+      <p>The difference is not size but nature — one cannot change, the other can.</p>
+    </div>
+  </div>
+  <div class="tbl-wrap reveal">
+    <div class="tbl-scroll">
+      <table class="data">
+        <thead><tr><th>Point</th><th>Tuple</th><th>List</th></tr></thead>
+        <tbody>
+          <tr><td>Mutability</td><td>immutable</td><td>mutable</td></tr>
+          <tr><td>Brackets</td><td>( )</td><td>[ ]</td></tr>
+          <tr><td>Methods</td><td>count, index</td><td>append, remove, sort and more</td></tr>
+          <tr><td>Can be a key?</td><td>yes (hashable)</td><td>no (unhashable)</td></tr>
+          <tr><td>Use</td><td>fixed data — team, coordinates</td><td>changing data — marks, names</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DICT ================= -->
+<section class="sec wrap" id="dict">
+  <div class="sec__head reveal">
+    <div class="sec__num">06</div>
+    <div>
+      <h2>What is a dictionary?</h2>
+      <p>A collection of key-value pairs in curly braces {}, where every key is unique and immutable.</p>
+    </div>
+  </div>
+
+  <div class="grid grid--2">
+    <div class="card card--s reveal">
+      <div class="label label--s">Rules for keys</div>
+      <ul class="tick">
+        <li>Unique — writing a key twice lets the later value win</li>
+        <li>Immutable — int, str and tuple work</li>
+        <li>A list, set or dictionary cannot be a key</li>
+        <li>A value may be of any type</li>
+      </ul>
+    </div>
+    <div class="card card--t reveal">
+      <div class="label">Two ways to read</div>
+      <p><code>d['name']</code> — the value for an existing key; <b>KeyError</b> if absent.</p>
+      <p><code>d.get('name')</code> — <b>None</b> if absent; <code>d.get('name', 0)</code> gives a default.</p>
+      <p style="font-size:13px">get() does not add the key to the dictionary.</p>
+    </div>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi reveal"><div class="kpi__v">1</div><div class="kpi__l">key = one value</div></div>
+    <div class="kpi reveal"><div class="kpi__v">O(1)</div><div class="kpi__l">lookup speed by key</div></div>
+    <div class="kpi reveal"><div class="kpi__v">{ }</div><div class="kpi__l">empty dict (not a set)</div></div>
+    <div class="kpi reveal"><div class="kpi__v">3.7+</div><div class="kpi__l">insertion order kept</div></div>
+  </div>
+</section>
+
+<!-- ================= DICT METHODS ================= -->
+<section class="sec wrap" id="dmethods">
+  <div class="sec__head reveal">
+    <div class="sec__num">07</div>
+    <div>
+      <h2>Dictionary methods</h2>
+      <p>Four jobs — reading, adding or changing, removing, and getting information.</p>
+    </div>
+  </div>
+  <div class="tbl-wrap reveal">
+    <div class="tbl-scroll">
+      <table class="data">
+        <thead><tr><th>method</th><th>Job</th><th>Example (d = {'a': 1})</th></tr></thead>
+        <tbody>
+          <tr><td>d[k] = v</td><td>add a key or change a value</td><td>d['b'] = 2 → {'a': 1, 'b': 2}</td></tr>
+          <tr><td>get(k, default)</td><td>read safely</td><td>d.get('x', 0) → 0</td></tr>
+          <tr><td>keys / values / items</td><td>view objects</td><td>list(d.items()) → [('a', 1)]</td></tr>
+          <tr><td>update(d2)</td><td>merge another dictionary</td><td>new keys added, matching keys changed</td></tr>
+          <tr><td>setdefault(k, v)</td><td>add if absent and return the value</td><td>d.setdefault('c', 3) → 3</td></tr>
+          <tr><td>pop(k) / popitem()</td><td>remove and return value / pair</td><td>d.pop('a') → 1</td></tr>
+          <tr><td>del d[k] / clear()</td><td>remove / empty it</td><td>del d['a'] → {}</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="note note--warn reveal"><strong>Care:</strong> <code>+</code>, <code>append()</code> or <code>extend()</code> do not work on dictionaries — merging is done with <code>update()</code>. And <code>d.keys()[0]</code> raises TypeError; wrap it in <code>list()</code> first.</div>
+</section>
+
+<!-- ================= NESTED ================= -->
+<section class="sec wrap" id="nested">
+  <div class="sec__head reveal">
+    <div class="sec__num">08</div>
+    <div>
+      <h2>Traversal and nested dictionaries</h2>
+      <p>A dictionary inside a dictionary — real data (like JSON) usually looks like this.</p>
+    </div>
+  </div>
+  <div class="grid grid--2">
+    <div class="card card--t reveal">
+      <div class="label">Three ways to walk it</div>
+      <ul class="dot">
+        <li><code>for k in d:</code> — keys only</li>
+        <li><code>for v in d.values():</code> — values only</li>
+        <li><code>for k, v in d.items():</code> — both, by unpacking</li>
+      </ul>
+    </div>
+    <div class="card card--s reveal">
+      <div class="label label--s">Nested</div>
+      <p><code>students = {'Ravi': {'age': 15, 'city': 'Delhi'}}</code></p>
+      <p>Read: <code>students['Ravi']['age']</code> → 15</p>
+      <p>Walk: <code>for name, info in students.items(): print(name, info['age'])</code></p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= COMPREHENSION ================= -->
+<section class="sec wrap" id="comp">
+  <div class="sec__head reveal">
+    <div class="sec__num">09</div>
+    <div>
+      <h2>Dictionary comprehension</h2>
+      <p>A new dictionary in one line — like a list comprehension, written as key: value.</p>
+    </div>
+  </div>
+  <div class="card card--flat reveal">
+    <div class="label label--g">Examples</div>
+    <ul class="tick">
+      <li><code>{x: x * x for x in range(1, 4)}</code> → {1: 1, 2: 4, 3: 9}</li>
+      <li><code>{k: v for k, v in marks.items() if v &gt;= 40}</code> → only those who passed</li>
+      <li><code>{k: v * 2 for k, v in d.items()}</code> → every value doubled</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= PROGRAMS ================= -->
+<section class="sec wrap" id="programs">
+  <div class="sec__head reveal">
+    <div class="sec__num">10</div>
+    <div>
+      <h2>Three useful programs</h2>
+      <p>These three questions appear most in boards — counting frequency, finding the topper and a phone book.</p>
+    </div>
+  </div>
+  <div class="grid grid--3">
+    <div class="card card--t reveal">
+      <div class="label">Frequency</div>
+      <p><code>freq = {}</code><br><code>for ch in 'banana':</code><br><code>&nbsp;&nbsp;freq[ch] = freq.get(ch, 0) + 1</code></p>
+      <p>→ {'b': 1, 'a': 3, 'n': 2}</p>
+    </div>
+    <div class="card card--s reveal">
+      <div class="label label--s">Topper</div>
+      <p><code>marks = {'Ravi': 85, 'Sita': 92}</code><br><code>top = max(marks, key=marks.get)</code></p>
+      <p>→ 'Sita'</p>
+    </div>
+    <div class="card card--g reveal">
+      <div class="label label--g">Phone book</div>
+      <p><code>book = {'Ravi': '98765...'}</code><br><code>book['Sita'] = '91234...'</code><br><code>print(book.get('Amit', 'Not found'))</code></p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ERRORS ================= -->
+<section class="sec wrap" id="errors">
+  <div class="sec__head reveal">
+    <div class="sec__num">11</div>
+    <div>
+      <h2>Common mistakes</h2>
+      <p>Marks are lost here — see every mistake with its fix.</p>
+    </div>
+  </div>
+  <div class="tbl-wrap reveal">
+    <div class="tbl-scroll">
+      <table class="data">
+        <thead><tr><th>Mistake</th><th>What happens</th><th>Fix</th></tr></thead>
+        <tbody>
+          <tr><td><code>t = (5)</code></td><td>it is an int, not a tuple</td><td><code>t = (5,)</code></td></tr>
+          <tr><td><code>t[0] = 99</code></td><td>TypeError</td><td><code>t = (99,) + t[1:]</code></td></tr>
+          <tr><td><code>t.append(4)</code></td><td>AttributeError</td><td><code>t = t + (4,)</code></td></tr>
+          <tr><td><code>a, b = (1, 2, 3)</code></td><td>ValueError</td><td><code>a, b, *rest = t</code></td></tr>
+          <tr><td><code>d['x']</code> (no key)</td><td>KeyError</td><td><code>d.get('x')</code></td></tr>
+          <tr><td><code>'Ravi' in d</code></td><td>False (in checks keys)</td><td><code>'Ravi' in d.values()</code></td></tr>
+          <tr><td><code>d1 + d2</code></td><td>TypeError</td><td><code>d1.update(d2)</code></td></tr>
+          <tr><td><code>d['x'] += 1</code></td><td>KeyError</td><td><code>d['x'] = d.get('x', 0) + 1</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ================= REVISION ================= -->
+<section class="sec wrap" id="revision">
+  <div class="sec__head reveal">
+    <div class="sec__num">12</div>
+    <div>
+      <h2>Revision at a glance</h2>
+      <p>Run through this table before the exam — every row is a likely question.</p>
+    </div>
+  </div>
+  <div class="tbl-wrap reveal">
+    <div class="tbl-scroll">
+      <table class="data">
+        <thead><tr><th>Topic</th><th>What to remember</th></tr></thead>
+        <tbody>
+          <tr><td>Tuple</td><td>ordered + immutable; (5,) versus (5)</td></tr>
+          <tr><td>Tuple methods</td><td>only count() and index()</td></tr>
+          <tr><td>Unpacking</td><td>a, b = b, a swaps; *rest takes the rest</td></tr>
+          <tr><td>Tuple vs list</td><td>a tuple can be a key, a list cannot</td></tr>
+          <tr><td>Dictionary</td><td>keys unique and immutable; values anything</td></tr>
+          <tr><td>d[k] vs get()</td><td>KeyError versus None/default</td></tr>
+          <tr><td>Traversal</td><td>for k, v in d.items()</td></tr>
+          <tr><td>Nested</td><td>d['a']['b']</td></tr>
+          <tr><td>Comprehension</td><td>{x: x*x for x in range(1, 4)}</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="grid grid--2">
+    <div class="card card--flat reveal">
+      <div class="label label--g">Exam tips</div>
+      <ul class="dot">
+        <li>Write <b>definition + example + output</b> — all three.</li>
+        <li>In a tuple question write "build a new tuple", never "change it".</li>
+        <li>In a dictionary question state first whether the key exists.</li>
+      </ul>
+    </div>
+    <div class="card card--flat reveal">
+      <div class="label">Quick glossary</div>
+      <ul class="dot">
+        <li><b>hashable</b> — can be hashed (tuple, string, int)</li>
+        <li><b>unhashable</b> — list, set, dictionary</li>
+        <li><b>packing</b> — binding values into a tuple</li>
+        <li><b>unpacking</b> — splitting a tuple into names</li>
+        <li><b>view object</b> — what keys/values/items return</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap foot__grid">
+    <div>
+      <p><strong>Class 11 Computer Science · Chapter 10 — Tuples &amp; Dictionaries</strong><br>
+      Notes prepared to match the UP Board, CBSE and ISC syllabus.</p>
+      <p style="font-size:13px; margin:0">For practice questions, see the solved PDF for this chapter.</p>
+    </div>
+    <div style="font-family:var(--font-mono); font-size:11px; letter-spacing:.1em; text-transform:uppercase">Notes · 2026</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var bar=document.getElementById('bar');
+  var story=document.getElementById('story');
+  var fill=document.getElementById('storyFill');
+  function onScroll(){
+    var h=document.documentElement;
+    var max=h.scrollHeight-h.clientHeight;
+    bar.style.width=(max>0?(h.scrollTop/max)*100:0)+'%';
+    if(story&&fill){
+      var r=story.getBoundingClientRect();
+      var vh=window.innerHeight;
+      var p=(vh-r.top)/(r.height);
+      p=Math.max(0,Math.min(1,p));
+      fill.style.height=(p*100)+'%';
+    }
+  }
+  addEventListener('scroll',onScroll,{passive:true});
+  addEventListener('resize',onScroll);
+  onScroll();
+
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  },{threshold:.14, rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.reveal').forEach(function(el,i){
+    el.style.transitionDelay=Math.min(i%4,3)*60+'ms';
+    io.observe(el);
+  });
+
+  document.querySelectorAll('[data-count]').forEach(function(el){
+    var target=parseFloat(el.getAttribute('data-count'));
+    var suffix=el.getAttribute('data-suffix')||'';
+    var prefix=el.getAttribute('data-prefix')||'';
+    var started=false;
+    var obs=new IntersectionObserver(function(es){
+      es.forEach(function(en){
+        if(en.isIntersecting&&!started){
+          started=true;
+          var t0=performance.now(), dur=900;
+          function tick(t){
+            var k=Math.min(1,(t-t0)/dur);
+            var v=target*k;
+            el.textContent=prefix+(target%1?v.toFixed(1):Math.round(v))+suffix;
+            if(k<1) requestAnimationFrame(tick);
+          }
+          requestAnimationFrame(tick);
+        }
+      });
+    },{threshold:.6});
+    obs.observe(el);
+  });
+
+  var btn=document.getElementById('theme');
+  btn.addEventListener('click',function(){
+    var cur=document.documentElement.getAttribute('data-theme');
+    document.documentElement.setAttribute('data-theme',cur==='dark'?'light':'dark');
+    btn.textContent=cur==='dark'?'☾':'☀';
+  });
+})();
+</script>
+</body>
+</html>

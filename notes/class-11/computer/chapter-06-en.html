@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Class 11 Computer Science — Chapter 6: Flow of Control (Notes)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Serif+Devanagari:wght@400;600&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --font-display:'Instrument Serif', 'Noto Serif Devanagari', Georgia, 'Times New Roman', serif;
+  --font-body:'IBM Plex Sans', 'Noto Sans Devanagari', 'Segoe UI', system-ui, sans-serif;
+  --font-mono:'IBM Plex Mono', ui-monospace, 'SF Mono', Consolas, monospace;
+  --bg:#faf7f2; --surface:#ffffff; --surface-2:#f4efe7; --ink:#241c15; --ink-2:#5b5048;
+  --line:rgba(36,28,21,.12); --line-2:rgba(36,28,21,.22);
+  --terra:#b8451f; --terra-dim:rgba(184,69,31,.10);
+  --sage:#5a7d2a; --sage-dim:rgba(90,125,42,.12);
+  --gold:#a5761b; --gold-dim:rgba(165,118,27,.12);
+  --rose:#9b2c3d; --rose-dim:rgba(155,44,61,.10);
+  --shadow:0 1px 2px rgba(36,28,21,.06), 0 8px 24px -12px rgba(36,28,21,.18);
+  --maxw:1080px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#14110e; --surface:#1c1815; --surface-2:#241f1a; --ink:#f3ece3; --ink-2:#b3a698;
+    --line:rgba(243,236,227,.12); --line-2:rgba(243,236,227,.22);
+    --terra:#e07a4f; --terra-dim:rgba(224,122,79,.14);
+    --sage:#9dc06a; --sage-dim:rgba(157,192,106,.14);
+    --gold:#dcb055; --gold-dim:rgba(220,176,85,.14);
+    --rose:#e88495; --rose-dim:rgba(232,132,149,.14);
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 12px 30px -14px rgba(0,0,0,.6);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; scroll-padding-top:76px}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:var(--font-body); font-size:17px; line-height:1.72;
+  overflow-wrap:break-word; -webkit-font-smoothing:antialiased;
+  background-image:
+    radial-gradient(ellipse 70% 50% at 12% -6%, var(--terra-dim) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 92% 4%, var(--sage-dim) 0%, transparent 60%),
+    radial-gradient(circle, var(--line) 1px, transparent 1px);
+  background-size:auto, auto, 26px 26px;
+}
+.wrap{max-width:var(--maxw); margin:0 auto; padding:0 24px}
+h1,h2,h3,h4{font-family:var(--font-display); font-weight:600; letter-spacing:-.01em; line-height:1.18; margin:0}
+p{margin:0 0 1em}
+a{color:var(--terra); text-decoration-thickness:1px; text-underline-offset:3px}
+code{font-family:var(--font-mono); font-size:.86em; background:var(--terra-dim); color:var(--terra); padding:1px 5px; border-radius:4px}
+
+/* progress + theme */
+#bar{position:fixed; top:0; left:0; height:3px; width:0%; background:var(--terra); z-index:60; transition:width .1s linear}
+#theme{position:fixed; top:14px; right:16px; z-index:60; width:38px; height:38px; border-radius:50%;
+  border:1px solid var(--line-2); background:var(--surface); color:var(--ink); cursor:pointer; font-size:15px; box-shadow:var(--shadow)}
+#theme:hover{border-color:var(--terra); color:var(--terra)}
+
+/* hero */
+.hero{padding:78px 0 40px; position:relative}
+.hero__kicker{font-family:var(--font-mono); font-size:11.5px; letter-spacing:.22em; text-transform:uppercase; color:var(--terra); margin-bottom:18px}
+.hero__title{font-size:clamp(42px,7vw,78px); line-height:.98; letter-spacing:-.03em}
+.hero__sub{font-size:clamp(17px,1.5vw,21px); color:var(--ink-2); max-width:62ch; margin-top:18px}
+.hero__chips{display:flex; flex-wrap:wrap; gap:8px; margin-top:26px}
+.chip{font-family:var(--font-mono); font-size:11px; letter-spacing:.06em; text-transform:uppercase;
+  padding:5px 11px; border-radius:999px; border:1px solid var(--line-2); color:var(--ink-2); background:var(--surface)}
+.chip--t{color:var(--terra); border-color:var(--terra); background:var(--terra-dim)}
+.hero__rule{height:1px; background:linear-gradient(90deg,var(--line-2),transparent); margin:34px 0 0}
+
+/* nav */
+.pillnav{position:sticky; top:0; z-index:50; background:color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter:blur(10px); border-bottom:1px solid var(--line); padding:10px 0}
+.pillnav__in{display:flex; gap:6px; overflow-x:auto; scrollbar-width:none}
+.pillnav__in::-webkit-scrollbar{display:none}
+.pillnav a{flex:0 0 auto; font-family:var(--font-mono); font-size:11px; letter-spacing:.04em;
+  padding:6px 11px; border-radius:999px; color:var(--ink-2); text-decoration:none; border:1px solid transparent}
+.pillnav a:hover{color:var(--terra); border-color:var(--line-2); background:var(--surface)}
+
+/* section heads */
+.sec{padding:64px 0 8px}
+.sec__head{display:grid; grid-template-columns:64px 1fr; gap:18px; align-items:start; margin-bottom:26px}
+.sec__num{font-family:var(--font-mono); font-size:12px; letter-spacing:.1em; color:var(--terra);
+  border-top:2px solid var(--terra); padding-top:8px}
+.sec__head h2{font-size:clamp(27px,3.4vw,38px)}
+.sec__head p{color:var(--ink-2); margin:8px 0 0; max-width:70ch; font-size:16px}
+
+/* cards + grids */
+.grid{display:grid; gap:16px}
+.grid--2{grid-template-columns:repeat(2,1fr)}
+.grid--3{grid-template-columns:repeat(3,1fr)}
+.grid--auto{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.grid > *{min-width:0}
+.card{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:20px 22px; box-shadow:var(--shadow)}
+.card--flat{box-shadow:none; background:var(--surface-2)}
+.card--t{border-left:3px solid var(--terra)}
+.card--s{border-left:3px solid var(--sage)}
+.card--g{border-left:3px solid var(--gold)}
+.card--r{border-left:3px solid var(--rose)}
+.card h3{font-size:20px; margin-bottom:6px}
+.card h4{font-size:16px; font-family:var(--font-body); font-weight:700; letter-spacing:0; margin-bottom:4px}
+.card p{font-size:15px; color:var(--ink-2); margin-bottom:8px}
+.card p:last-child{margin-bottom:0}
+.label{font-family:var(--font-mono); font-size:10.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--terra); margin-bottom:10px; display:flex; align-items:center; gap:7px}
+.label::before{content:''; width:7px; height:7px; border-radius:50%; background:currentColor}
+.label--s{color:var(--sage)} .label--g{color:var(--gold)} .label--r{color:var(--rose)}
+
+ul.tick,ul.dot{list-style:none; padding:0; margin:0; font-size:15px; color:var(--ink-2)}
+ul.tick li,ul.dot li{position:relative; padding-left:20px; margin-bottom:7px}
+ul.tick li::before{content:'✓'; position:absolute; left:0; color:var(--sage); font-weight:700}
+ul.dot li::before{content:'›'; position:absolute; left:2px; color:var(--terra); font-weight:700}
+
+/* callouts */
+.note{border-radius:12px; padding:16px 20px; margin:22px 0; border-left:4px solid var(--gold);
+  background:var(--gold-dim); font-size:15px}
+.note strong{color:var(--ink)}
+.note--warn{border-color:var(--rose); background:var(--rose-dim)}
+.note--ok{border-color:var(--sage); background:var(--sage-dim)}
+
+/* tables */
+.tbl-wrap{background:var(--surface); border:1px solid var(--line); border-radius:14px; overflow:hidden; box-shadow:var(--shadow); margin:18px 0}
+.tbl-scroll{overflow-x:auto}
+table.data{width:100%; border-collapse:collapse; font-size:14.5px}
+table.data th{background:var(--surface-2); font-family:var(--font-mono); font-size:10.5px; letter-spacing:.1em;
+  text-transform:uppercase; color:var(--ink-2); text-align:left; padding:11px 14px; border-bottom:1px solid var(--line-2); white-space:nowrap}
+table.data td{padding:11px 14px; border-bottom:1px solid var(--line); vertical-align:top}
+table.data tbody tr:nth-child(even){background:color-mix(in srgb, var(--surface-2) 55%, transparent)}
+table.data tbody tr:last-child td{border-bottom:none}
+table.data td:first-child{font-weight:600; color:var(--ink)}
+
+/* kpi */
+.kpis{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:14px; margin:22px 0}
+.kpi{background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:16px 18px}
+.kpi__v{font-family:var(--font-display); font-size:34px; line-height:1; color:var(--terra); font-variant-numeric:tabular-nums}
+.kpi__l{font-family:var(--font-mono); font-size:10px; letter-spacing:.13em; text-transform:uppercase; color:var(--ink-2); margin-top:8px}
+
+/* story */
+.story{position:relative; margin-top:8px}
+.story__rail{position:absolute; left:23px; top:6px; bottom:6px; width:2px; background:var(--line-2); border-radius:2px; overflow:hidden}
+.story__fill{width:100%; height:0%; background:linear-gradient(180deg,var(--terra),var(--gold)); transition:height .18s ease-out}
+.step{position:relative; padding:0 0 30px 64px}
+.step__dot{position:absolute; left:8px; top:2px; width:32px; height:32px; border-radius:50%;
+  background:var(--surface); border:2px solid var(--terra); color:var(--terra); display:grid; place-items:center;
+  font-family:var(--font-mono); font-size:12px; font-weight:600; z-index:2}
+.step__card{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:18px 22px; box-shadow:var(--shadow)}
+.step__day{font-family:var(--font-mono); font-size:10.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--gold); margin-bottom:6px}
+.step__card h3{font-size:21px; margin-bottom:6px}
+.step__card p{font-size:15px; color:var(--ink-2); margin:0 0 10px}
+.step__learn{font-size:14px; border-top:1px dashed var(--line-2); padding-top:9px; color:var(--ink)}
+.step__learn b{color:var(--terra); font-weight:600}
+.step__art{float:right; margin:0 0 6px 14px; width:74px; height:74px; opacity:.95}
+@media (max-width:640px){ .step__art{display:none} .step{padding-left:52px} .story__rail{left:19px} .step__dot{left:4px} }
+
+/* reveal animation */
+.reveal{opacity:0; transform:translateY(16px); transition:opacity .55s ease, transform .55s ease}
+.reveal.in{opacity:1; transform:none}
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:.001ms !important; transition-duration:.001ms !important}
+  .reveal{opacity:1; transform:none}
+  html{scroll-behavior:auto}
+}
+
+/* footer */
+.foot{margin-top:70px; border-top:1px solid var(--line); padding:28px 0 60px; color:var(--ink-2); font-size:14px}
+.foot__grid{display:grid; grid-template-columns:1fr auto; gap:20px; align-items:end}
+.foot strong{color:var(--ink)}
+
+@media (max-width:820px){
+  .grid--2,.grid--3{grid-template-columns:1fr}
+  .sec__head{grid-template-columns:1fr; gap:6px}
+  .sec__num{border-top:none; border-left:2px solid var(--terra); padding:0 0 0 10px}
+  body{font-size:16px}
+  .hero{padding:56px 0 30px}
+}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<button id="theme" aria-label="Theme">☾</button>
+
+<header class="hero wrap">
+  <div class="hero__kicker">Class 11 · Computer Science · Chapter 6</div>
+  <h1 class="hero__title">Flow of Control</h1>
+  <p class="hero__sub">The order in which a program's instructions run — that is flow of control. Three structures (sequence, selection, iteration) and four jump statements. Story first, then notes.</p>
+  <div class="hero__chips">
+    <span class="chip chip--t">Story + notes</span>
+    <span class="chip">if / elif / else</span>
+    <span class="chip">for</span>
+    <span class="chip">while</span>
+    <span class="chip">break / continue</span>
+  </div>
+  <div class="hero__rule"></div>
+</header>
+
+<nav class="pillnav">
+  <div class="wrap pillnav__in">
+    <a href="#story">Story</a>
+    <a href="#flow">Three structures</a>
+    <a href="#if">if</a>
+    <a href="#elif">if-elif-else</a>
+    <a href="#for">for + range</a>
+    <a href="#while">while</a>
+    <a href="#jumps">break/continue</a>
+    <a href="#nested">Nested + patterns</a>
+    <a href="#programs">Programs</a>
+    <a href="#errors">Mistakes</a>
+    <a href="#revision">Revision</a>
+  </div>
+</nav>
+
+<section class="sec wrap" id="story">
+  <div class="sec__head reveal">
+    <div class="sec__num">01</div>
+    <div>
+      <h2>Story: one day in Aarav's life</h2>
+      <p>His whole day runs in three ways — some jobs in order, some on a condition, some again and again. Those are exactly the three structures of this chapter.</p>
+    </div>
+  </div>
+
+  <div class="story" id="story">
+    <div class="story__rail"><div class="story__fill" id="storyFill"></div></div>
+
+    <article class="step reveal">
+      <div class="step__dot">1</div>
+      <div class="step__card">
+        <svg class="step__art" viewBox="0 0 64 64" fill="none" stroke="var(--terra)" stroke-width="2.2" stroke-linecap="round">
+          <circle cx="32" cy="18" r="7"/><path d="M32 25v16M24 32h16M32 41l-7 11M32 41l7 11" stroke="var(--sage)"/>
+        </svg>
+        <div class="step__day">Monday</div>
+        <h3>In order — sequence</h3>
+        <p>Wake up, brush, breakfast, school. No condition, no repetition — the instructions simply run top to bottom. The part of a program without if and without a loop runs the same way.</p>
+        <div class="step__learn"><b>Lesson:</b> the default flow is top to bottom — that is sequence.</div>
+      </div>
+    </article>
+
+    <article class="step reveal">
+      <div class="step__dot">2</div>
+      <div class="step__card">
+        <svg class="step__art" viewBox="0 0 64 64" fill="none" stroke="var(--rose)" stroke-width="2.2" stroke-linecap="round">
+          <rect x="26" y="8" width="12" height="48" rx="6"/><circle cx="32" cy="18" r="4" fill="var(--rose)"/>
+          <circle cx="32" cy="32" r="4" fill="var(--gold)"/><circle cx="32" cy="46" r="4" fill="var(--sage)"/>
+        </svg>
+        <div class="step__day">Tuesday</div>
+        <h3>On a condition — <code>if</code></h3>
+        <p>If the signal is red, stop. In code: <code>if signal == 'red':</code> with <code>stop()</code> indented below. When the condition is True the inner block runs; when False it is skipped.</p>
+        <div class="step__learn"><b>Lesson:</b> if needs a colon and indentation — otherwise IndentationError.</div>
+      </div>
+    </article>
+
+    <article class="step reveal">
+      <div class="step__dot">3</div>
+      <div class="step__card">
+        <svg class="step__art" viewBox="0 0 64 64" fill="none" stroke="var(--gold)" stroke-width="2.2" stroke-linecap="round">
+          <path d="M32 12v10"/><path d="M20 30l12-8 12 8"/><path d="M20 30v10M44 30v10" stroke="var(--sage)"/>
+          <rect x="14" y="40" width="12" height="10" rx="2"/><rect x="38" y="40" width="12" height="10" rx="2"/>
+        </svg>
+        <div class="step__day">Wednesday</div>
+        <h3>Two roads — <code>if-else</code></h3>
+        <p>If it is raining take the umbrella, otherwise the cap. In code <code>if rain:</code> … <code>else:</code> … — exactly one branch always runs, never both.</p>
+        <div class="step__learn"><b>Lesson:</b> in if-else exactly one branch runs — that is selection.</div>
+      </div>
+    </article>
+
+    <article class="step reveal">
+      <div class="step__dot">4</div>
+      <div class="step__card">
+        <svg class="step__art" viewBox="0 0 64 64" fill="none" stroke="var(--sage)" stroke-width="2.2" stroke-linecap="round">
+          <path d="M14 12h36M14 12v10M32 22v10M50 32v10" stroke="var(--sage)"/>
+          <rect x="8" y="22" width="12" height="9" rx="2"/><rect x="26" y="32" width="12" height="9" rx="2"/><rect x="44" y="42" width="12" height="9" rx="2"/>
+        </svg>
+        <div class="step__day">Thursday</div>
+        <h3>Many conditions — <code>if-elif-else</code></h3>
+        <p>Grades from marks: above 90 an A, above 75 a B, above 60 a C, else a D. In code <code>if m &gt;= 90:</code> … <code>elif m &gt;= 75:</code> … <code>else:</code>. Conditions are tested from the top, so write them largest first.</p>
+        <div class="step__learn"><b>Lesson:</b> elif conditions are checked in order; a wrong order gives a wrong result.</div>
+      </div>
+    </article>
+
+    <article class="step reveal">
+      <div class="step__dot">5</div>
+      <div class="step__card">
+        <svg class="step__art" viewBox="0 0 64 64" fill="none" stroke="var(--terra)" stroke-width="2.2" stroke-linecap="round">
+          <path d="M10 20h44M10 32h44M10 44h44" stroke="var(--sage)"/>
+          <circle cx="20" cy="20" r="3" fill="var(--terra)"/><circle cx="32" cy="32" r="3" fill="var(--terra)"/><circle cx="44" cy="44" r="3" fill="var(--terra)"/>
+        </svg>
+        <div class="step__day">Friday</div>
+        <h3>Ten a day — a <code>for</code> loop</h3>
+        <p>Ten push-ups daily: <code>for i in range(10):</code> with <code>pushup()</code> below. The count ran 0 to 9 — ten times. When he had to count 1 to 10 he wrote <code>range(1, 11)</code>, because the stop value is excluded.</p>
+        <div class="step__learn"><b>Lesson:</b> range(stop) gives 0 to stop-1; range(start, stop) gives start to stop-1.</div>
+      </div>
+    </article>
+
+    <article class="step reveal">
+      <div class="step__dot">6</div>
+      <div class="step__card">
+        <svg class="step__art" viewBox="0 0 64 64" fill="none" stroke="var(--gold)" stroke-width="2.2" stroke-linecap="round">
+          <circle cx="32" cy="32" r="18"/><path d="M32 20v12l8 6" stroke="var(--gold)"/>
+          <path d="M50 16l6-4M14 16L8 12" stroke="var(--sage)"/>
+        </svg>
+        <div class="step__day">Saturday</div>
+        <h3>Until — <code>while</code>, and two jumps</h3>
+        <p>Eat until the plate is empty: <code>while plate != 'empty':</code>. A bitter piece in between meant <code>continue</code> (skip it, take the next bite), and a broken plate meant <code>break</code> (end the loop at once). Forgetting to change the counter in while makes the loop infinite.</p>
+        <div class="step__learn"><b>Lesson:</b> break = leave the loop, continue = next round, pass = do nothing.</div>
+      </div>
+    </article>
+
+    <article class="step reveal">
+      <div class="step__dot">7</div>
+      <div class="step__card">
+        <svg class="step__art" viewBox="0 0 64 64" fill="none" stroke="var(--sage)" stroke-width="2.2" stroke-linecap="round">
+          <path d="M10 16h44M10 30h44M10 44h44" stroke="var(--sage)"/>
+          <path d="M18 10v40M32 10v40M46 10v40" stroke="var(--line-2)"/>
+        </svg>
+        <div class="step__day">Sunday</div>
+        <h3>A loop inside a loop — patterns</h3>
+        <p>He had to draw a square of stars: 3 rows, 4 stars each. So <code>for i in range(3):</code> with <code>for j in range(4): print('*', end='')</code> inside, then <code>print()</code> after each row. The same frame builds patterns like 1 / 12 / 123.</p>
+        <div class="step__learn"><b>Lesson:</b> in a nested loop the outer loop sets the row and the inner loop the column.</div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="sec wrap" id="flow">
+  <div class="sec__head reveal">
+    <div class="sec__num">02</div>
+    <div>
+      <h2>The three structures</h2>
+      <p>Every program is built from these three — however large it grows.</p>
+    </div>
+  </div>
+  <div class="grid grid--3">
+    <div class="card card--t reveal"><h3>Sequence</h3><p>Instructions one after another, no condition — three assignments and a print.</p></div>
+    <div class="card card--g reveal"><h3>Selection</h3><p>A path chosen by a condition — if, if-else, if-elif-else, nested if.</p></div>
+    <div class="card card--s reveal"><h3>Iteration</h3><p>Repeating work — for (count known) and while (condition decides).</p></div>
+  </div>
+  <div class="note note--ok reveal"><strong>Remember:</strong> in Python a block is made by <b>indentation</b>, not by braces { }. Wrong indentation gives <code>IndentationError</code>.</div>
+</section>
+
+<section class="sec wrap" id="if">
+  <div class="sec__head reveal">
+    <div class="sec__num">03</div>
+    <div>
+      <h2>if and if-else</h2>
+      <p>One condition, two possible roads.</p>
+    </div>
+  </div>
+  <div class="grid grid--2">
+    <div class="card card--t reveal">
+      <div class="label">if</div>
+      <p><code>if marks &gt;= 40:</code><br><code>&nbsp;&nbsp;&nbsp;&nbsp;print('Pass')</code></p>
+      <p>If the condition is False nothing happens and the program moves on.</p>
+    </div>
+    <div class="card card--s reveal">
+      <div class="label label--s">if-else</div>
+      <p><code>if marks &gt;= 40:</code><br><code>&nbsp;&nbsp;&nbsp;&nbsp;print('Pass')</code><br><code>else:</code><br><code>&nbsp;&nbsp;&nbsp;&nbsp;print('Fail')</code></p>
+      <p>One of the two branches always runs.</p>
+    </div>
+  </div>
+  <div class="note note--warn reveal"><strong>Care:</strong> <code>if x = 5:</code> is a SyntaxError — comparison needs <code>==</code>. And nothing follows <code>else</code> except a colon.</div>
+</section>
+
+<section class="sec wrap" id="elif">
+  <div class="sec__head reveal">
+    <div class="sec__num">04</div>
+    <div>
+      <h2>if-elif-else and nested if</h2>
+      <p>Many conditions — the order is everything.</p>
+    </div>
+  </div>
+  <div class="card card--flat reveal">
+    <p><code>if m &gt;= 90: g = 'A'</code><br>
+       <code>elif m &gt;= 75: g = 'B'</code><br>
+       <code>elif m &gt;= 60: g = 'C'</code><br>
+       <code>else: g = 'D'</code></p>
+  </div>
+  <div class="grid grid--2">
+    <div class="card card--t reveal">
+      <div class="label">The rule of order</div>
+      <p>Write the largest condition first. With <code>if m &gt;= 60</code> at the top, even 95 would get a C.</p>
+    </div>
+    <div class="card card--g reveal">
+      <div class="label label--g">Nested if</div>
+      <p><code>if m &gt;= 40:</code><br><code>&nbsp;&nbsp;if m &gt;= 75: print('First')</code><br><code>&nbsp;&nbsp;else: print('Pass')</code></p>
+      <p>A condition inside a condition — indentation makes the levels.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec wrap" id="for">
+  <div class="sec__head reveal">
+    <div class="sec__num">05</div>
+    <div>
+      <h2>The for loop and range()</h2>
+      <p>When the number of repetitions is known in advance, for is best.</p>
+    </div>
+  </div>
+  <div class="tbl-wrap reveal">
+    <div class="tbl-scroll">
+      <table class="data">
+        <thead><tr><th>Form</th><th>Values</th><th>How many</th></tr></thead>
+        <tbody>
+          <tr><td>range(5)</td><td>0, 1, 2, 3, 4</td><td>5</td></tr>
+          <tr><td>range(1, 6)</td><td>1, 2, 3, 4, 5</td><td>5</td></tr>
+          <tr><td>range(2, 11, 2)</td><td>2, 4, 6, 8, 10</td><td>5</td></tr>
+          <tr><td>range(10, 0, -2)</td><td>10, 8, 6, 4, 2</td><td>5</td></tr>
+          <tr><td>range(5, 1)</td><td>none</td><td>0</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="note reveal"><strong>Over strings and lists:</strong> <code>for ch in 'abc':</code> and <code>for x in [10, 20]:</code> — no range needed; the loop runs once per element.</div>
+</section>
+
+<section class="sec wrap" id="while">
+  <div class="sec__head reveal">
+    <div class="sec__num">06</div>
+    <div>
+      <h2>The while loop</h2>
+      <p>As long as the condition is true — keep repeating.</p>
+    </div>
+  </div>
+  <div class="card card--flat reveal">
+    <p><code>n = 1</code><br><code>while n &lt;= 5:</code><br><code>&nbsp;&nbsp;&nbsp;&nbsp;print(n)</code><br><code>&nbsp;&nbsp;&nbsp;&nbsp;n = n + 1&nbsp;&nbsp;# forget this and the loop never ends</code></p>
+  </div>
+  <div class="grid grid--2">
+    <div class="card card--t reveal">
+      <div class="label">for vs while</div>
+      <p><b>for</b> — the count is known (ten times).<br><b>while</b> — depends on a condition; how many rounds is unknown (until the password is right).</p>
+    </div>
+    <div class="card card--r reveal">
+      <div class="label label--r">Causes of an infinite loop</div>
+      <ul class="dot">
+        <li>Forgetting to change the counter</li>
+        <li>A condition that never becomes False</li>
+        <li>Changing in the wrong direction</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec wrap" id="jumps">
+  <div class="sec__head reveal">
+    <div class="sec__num">07</div>
+    <div>
+      <h2>break, continue and pass</h2>
+      <p>Three jump statements — three different jobs.</p>
+    </div>
+  </div>
+  <div class="grid grid--3">
+    <div class="card card--r reveal"><h3>break</h3><p>Ends the loop at once. <code>for i in range(1, 6): if i == 3: break</code> → only 1, 2 printed.</p></div>
+    <div class="card card--g reveal"><h3>continue</h3><p>Skips the rest of the body for the next round. Same loop prints 1, 2, 4, 5.</p></div>
+    <div class="card card--s reveal"><h3>pass</h3><p>Does nothing — fills an empty block so no SyntaxError appears.</p></div>
+  </div>
+  <div class="note note--ok reveal"><strong>loop-else:</strong> in <code>for … else:</code> the else runs only when the loop finishes <b>without break</b> — the neat way to test a prime.</div>
+</section>
+
+<section class="sec wrap" id="nested">
+  <div class="sec__head reveal">
+    <div class="sec__num">08</div>
+    <div>
+      <h2>Nested loops and patterns</h2>
+      <p>Outer loop for the row, inner loop for the column — the formula for every pattern.</p>
+    </div>
+  </div>
+  <div class="grid grid--2">
+    <div class="card card--t reveal">
+      <div class="label">A square of stars</div>
+      <p><code>for i in range(3):</code><br><code>&nbsp;&nbsp;for j in range(4): print('*', end='')</code><br><code>&nbsp;&nbsp;print()</code></p>
+      <p>→ 3 rows, 4 stars each</p>
+    </div>
+    <div class="card card--g reveal">
+      <div class="label label--g">1 / 12 / 123</div>
+      <p><code>for i in range(1, 4):</code><br><code>&nbsp;&nbsp;for j in range(1, i + 1): print(j, end='')</code><br><code>&nbsp;&nbsp;print()</code></p>
+      <p>→ the inner limit depends on the outer variable</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec wrap" id="programs">
+  <div class="sec__head reveal">
+    <div class="sec__num">09</div>
+    <div>
+      <h2>Four useful programs</h2>
+      <p>These four are asked most in boards.</p>
+    </div>
+  </div>
+  <div class="grid grid--2">
+    <div class="card card--s reveal">
+      <div class="label label--s">Sum 1 to n</div>
+      <p><code>s = 0</code><br><code>for i in range(1, n + 1): s += i</code><br>n = 10 → 55</p>
+    </div>
+    <div class="card card--t reveal">
+      <div class="label">Factorial</div>
+      <p><code>f = 1</code><br><code>for i in range(1, n + 1): f *= i</code><br>n = 5 → 120</p>
+    </div>
+    <div class="card card--g reveal">
+      <div class="label label--g">Prime test</div>
+      <p><code>for i in range(2, n):</code><br><code>&nbsp;&nbsp;if n % i == 0: print('Not prime'); break</code><br><code>else: print('Prime')</code></p>
+    </div>
+    <div class="card card--r reveal">
+      <div class="label label--r">Sum of digits</div>
+      <p><code>while n &gt; 0:</code><br><code>&nbsp;&nbsp;s += n % 10; n //= 10</code><br>1234 → 10</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec wrap" id="errors">
+  <div class="sec__head reveal">
+    <div class="sec__num">10</div>
+    <div>
+      <h2>Common mistakes</h2>
+      <p>Every mistake with its fix — the exam safety net.</p>
+    </div>
+  </div>
+  <div class="tbl-wrap reveal">
+    <div class="tbl-scroll">
+      <table class="data">
+        <thead><tr><th>Mistake</th><th>What happens</th><th>Fix</th></tr></thead>
+        <tbody>
+          <tr><td><code>if x = 5:</code></td><td>SyntaxError</td><td><code>if x == 5:</code></td></tr>
+          <tr><td>no colon or indent</td><td>IndentationError</td><td><code>if …:</code> and 4 spaces</td></tr>
+          <tr><td><code>range(1, 10)</code> for 1–10</td><td>10 is missed (45)</td><td><code>range(1, 11)</code> (55)</td></tr>
+          <tr><td>no <code>n = n + 1</code> in while</td><td>infinite loop</td><td>change the counter</td></tr>
+          <tr><td><code>&gt;</code> instead of <code>&gt;=</code></td><td>the boundary value is wrong</td><td>use <code>&gt;=</code> to include it</td></tr>
+          <tr><td>grade conditions reversed</td><td>everyone gets one grade</td><td>largest first</td></tr>
+          <tr><td><code>print</code> outside the loop</td><td>only the last value shows</td><td>indent it inside</td></tr>
+          <tr><td>break to exit the outer loop</td><td>only the inner loop ends</td><td>use a flag variable</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="sec wrap" id="revision">
+  <div class="sec__head reveal">
+    <div class="sec__num">11</div>
+    <div>
+      <h2>Revision at a glance</h2>
+      <p>Run through this table before the exam — every row is a likely question.</p>
+    </div>
+  </div>
+  <div class="tbl-wrap reveal">
+    <div class="tbl-scroll">
+      <table class="data">
+        <thead><tr><th>Topic</th><th>What to remember</th></tr></thead>
+        <tbody>
+          <tr><td>Three structures</td><td>sequence, selection, iteration</td></tr>
+          <tr><td>if / if-else</td><td>one condition; if-else always runs one branch</td></tr>
+          <tr><td>if-elif-else</td><td>conditions largest first</td></tr>
+          <tr><td>for + range</td><td>stop excluded; range(1, 11) = 1–10</td></tr>
+          <tr><td>while</td><td>forget the counter and it loops forever</td></tr>
+          <tr><td>break / continue / pass</td><td>leave loop / next round / nothing</td></tr>
+          <tr><td>loop-else</td><td>else runs only when there was no break</td></tr>
+          <tr><td>Nested loops</td><td>row x column; the base of patterns</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="grid grid--2">
+    <div class="card card--flat reveal">
+      <div class="label label--g">Exam tips</div>
+      <ul class="dot">
+        <li>Write <b>code + output + reason</b> — all three.</li>
+        <li>Dry-run a loop with two values before answering.</li>
+        <li>For a pattern, fix the row count first, then the column count.</li>
+      </ul>
+    </div>
+    <div class="card card--flat reveal">
+      <div class="label">Quick glossary</div>
+      <ul class="dot">
+        <li><b>iteration</b> — one round of a loop</li>
+        <li><b>infinite loop</b> — one that never stops</li>
+        <li><b>dry run</b> — checking by hand with values</li>
+        <li><b>nested</b> — one inside another</li>
+        <li><b>flag</b> — a variable that remembers yes/no</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap foot__grid">
+    <div>
+      <p><strong>Class 11 Computer Science · Chapter 6 — Flow of Control</strong><br>
+      Notes prepared to match the UP Board, CBSE and ISC syllabus.</p>
+      <p style="font-size:13px; margin:0">For practice questions, see the solved PDF for this chapter.</p>
+    </div>
+    <div style="font-family:var(--font-mono); font-size:11px; letter-spacing:.1em; text-transform:uppercase">Notes · 2026</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var bar=document.getElementById('bar');
+  var story=document.getElementById('story');
+  var fill=document.getElementById('storyFill');
+  function onScroll(){
+    var h=document.documentElement;
+    var max=h.scrollHeight-h.clientHeight;
+    bar.style.width=(max>0?(h.scrollTop/max)*100:0)+'%';
+    if(story&&fill){
+      var r=story.getBoundingClientRect();
+      var vh=window.innerHeight;
+      var p=(vh-r.top)/(r.height);
+      p=Math.max(0,Math.min(1,p));
+      fill.style.height=(p*100)+'%';
+    }
+  }
+  addEventListener('scroll',onScroll,{passive:true});
+  addEventListener('resize',onScroll);
+  onScroll();
+
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  },{threshold:.14, rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.reveal').forEach(function(el,i){
+    el.style.transitionDelay=Math.min(i%4,3)*60+'ms';
+    io.observe(el);
+  });
+
+  document.querySelectorAll('[data-count]').forEach(function(el){
+    var target=parseFloat(el.getAttribute('data-count'));
+    var suffix=el.getAttribute('data-suffix')||'';
+    var prefix=el.getAttribute('data-prefix')||'';
+    var started=false;
+    var obs=new IntersectionObserver(function(es){
+      es.forEach(function(en){
+        if(en.isIntersecting&&!started){
+          started=true;
+          var t0=performance.now(), dur=900;
+          function tick(t){
+            var k=Math.min(1,(t-t0)/dur);
+            var v=target*k;
+            el.textContent=prefix+(target%1?v.toFixed(1):Math.round(v))+suffix;
+            if(k<1) requestAnimationFrame(tick);
+          }
+          requestAnimationFrame(tick);
+        }
+      });
+    },{threshold:.6});
+    obs.observe(el);
+  });
+
+  var btn=document.getElementById('theme');
+  btn.addEventListener('click',function(){
+    var cur=document.documentElement.getAttribute('data-theme');
+    document.documentElement.setAttribute('data-theme',cur==='dark'?'light':'dark');
+    btn.textContent=cur==='dark'?'☾':'☀';
+  });
+})();
+</script>
+</body>
+</html>

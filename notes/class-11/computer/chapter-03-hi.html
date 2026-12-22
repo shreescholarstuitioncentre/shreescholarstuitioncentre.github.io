@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Class 11 Computer Science — अध्याय 3: उभरती हुई प्रवृत्तियाँ (नोट्स)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Serif+Devanagari:wght@400;600&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --font-display:'Instrument Serif', 'Noto Serif Devanagari', Georgia, 'Times New Roman', serif;
+  --font-body:'IBM Plex Sans', 'Noto Sans Devanagari', 'Segoe UI', system-ui, sans-serif;
+  --font-mono:'IBM Plex Mono', ui-monospace, 'SF Mono', Consolas, monospace;
+  --bg:#faf7f2; --surface:#ffffff; --surface-2:#f4efe7; --ink:#241c15; --ink-2:#5b5048;
+  --line:rgba(36,28,21,.12); --line-2:rgba(36,28,21,.22);
+  --terra:#b8451f; --terra-dim:rgba(184,69,31,.10);
+  --sage:#5a7d2a; --sage-dim:rgba(90,125,42,.12);
+  --gold:#a5761b; --gold-dim:rgba(165,118,27,.12);
+  --rose:#9b2c3d; --rose-dim:rgba(155,44,61,.10);
+  --shadow:0 1px 2px rgba(36,28,21,.06), 0 8px 24px -12px rgba(36,28,21,.18);
+  --maxw:1080px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#14110e; --surface:#1c1815; --surface-2:#241f1a; --ink:#f3ece3; --ink-2:#b3a698;
+    --line:rgba(243,236,227,.12); --line-2:rgba(243,236,227,.22);
+    --terra:#e07a4f; --terra-dim:rgba(224,122,79,.14);
+    --sage:#9dc06a; --sage-dim:rgba(157,192,106,.14);
+    --gold:#dcb055; --gold-dim:rgba(220,176,85,.14);
+    --rose:#e88495; --rose-dim:rgba(232,132,149,.14);
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 12px 30px -14px rgba(0,0,0,.6);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; scroll-padding-top:76px}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:var(--font-body); font-size:17px; line-height:1.72;
+  overflow-wrap:break-word; -webkit-font-smoothing:antialiased;
+  background-image:
+    radial-gradient(ellipse 70% 50% at 12% -6%, var(--terra-dim) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 92% 4%, var(--sage-dim) 0%, transparent 60%),
+    radial-gradient(circle, var(--line) 1px, transparent 1px);
+  background-size:auto, auto, 26px 26px;
+}
+.wrap{max-width:var(--maxw); margin:0 auto; padding:0 24px}
+h1,h2,h3,h4{font-family:var(--font-display); font-weight:600; letter-spacing:-.01em; line-height:1.18; margin:0}
+p{margin:0 0 1em}
+a{color:var(--terra); text-decoration-thickness:1px; text-underline-offset:3px}
+code{font-family:var(--font-mono); font-size:.86em; background:var(--terra-dim); color:var(--terra); padding:1px 5px; border-radius:4px}
+
+/* progress + theme */
+#bar{position:fixed; top:0; left:0; height:3px; width:0%; background:var(--terra); z-index:60; transition:width .1s linear}
+#theme{position:fixed; top:14px; right:16px; z-index:60; width:38px; height:38px; border-radius:50%;
+  border:1px solid var(--line-2); background:var(--surface); color:var(--ink); cursor:pointer; font-size:15px; box-shadow:var(--shadow)}
+#theme:hover{border-color:var(--terra); color:var(--terra)}
+
+/* hero */
+.hero{padding:78px 0 40px; position:relative}
+.hero__kicker{font-family:var(--font-mono); font-size:11.5px; letter-spacing:.22em; text-transform:uppercase; color:var(--terra); margin-bottom:18px}
+.hero__title{font-size:clamp(42px,7vw,78px); line-height:.98; letter-spacing:-.03em}
+.hero__sub{font-size:clamp(17px,1.5vw,21px); color:var(--ink-2); max-width:62ch; margin-top:18px}
+.hero__chips{display:flex; flex-wrap:wrap; gap:8px; margin-top:26px}
+.chip{font-family:var(--font-mono); font-size:11px; letter-spacing:.06em; text-transform:uppercase;
+  padding:5px 11px; border-radius:999px; border:1px solid var(--line-2); color:var(--ink-2); background:var(--surface)}
+.chip--t{color:var(--terra); border-color:var(--terra); background:var(--terra-dim)}
+.hero__rule{height:1px; background:linear-gradient(90deg,var(--line-2),transparent); margin:34px 0 0}
+
+/* nav */
+.pillnav{position:sticky; top:0; z-index:50; background:color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter:blur(10px); border-bottom:1px solid var(--line); padding:10px 0}
+.pillnav__in{display:flex; gap:6px; overflow-x:auto; scrollbar-width:none}
+.pillnav__in::-webkit-scrollbar{display:none}
+.pillnav a{flex:0 0 auto; font-family:var(--font-mono); font-size:11px; letter-spacing:.04em;
+  padding:6px 11px; border-radius:999px; color:var(--ink-2); text-decoration:none; border:1px solid transparent}
+.pillnav a:hover{color:var(--terra); border-color:var(--line-2); background:var(--surface)}
+
+/* section heads */
+.sec{padding:64px 0 8px}
+.sec__head{display:grid; grid-template-columns:64px 1fr; gap:18px; align-items:start; margin-bottom:26px}
+.sec__num{font-family:var(--font-mono); font-size:12px; letter-spacing:.1em; color:var(--terra);
+  border-top:2px solid var(--terra); padding-top:8px}
+.sec__head h2{font-size:clamp(27px,3.4vw,38px)}
+.sec__head p{color:var(--ink-2); margin:8px 0 0; max-width:70ch; font-size:16px}
+
+/* cards + grids */
+.grid{display:grid; gap:16px}
+.grid--2{grid-template-columns:repeat(2,1fr)}
+.grid--3{grid-template-columns:repeat(3,1fr)}
+.grid--auto{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.grid > *{min-width:0}
+.card{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:20px 22px; box-shadow:var(--shadow)}
+.card--flat{box-shadow:none; background:var(--surface-2)}
+.card--t{border-left:3px solid var(--terra)}
+.card--s{border-left:3px solid var(--sage)}
+.card--g{border-left:3px solid var(--gold)}
+.card--r{border-left:3px solid var(--rose)}
+.card h3{font-size:20px; margin-bottom:6px}
+.card h4{font-size:16px; font-family:var(--font-body); font-weight:700; letter-spacing:0; margin-bottom:4px}
+.card p{font-size:15px; color:var(--ink-2); margin-bottom:8px}
+.card p:last-child{margin-bottom:0}
+.label{font-family:var(--font-mono); font-size:10.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--terra); margin-bottom:10px; display:flex; align-items:center; gap:7px}
+.label::before{content:''; width:7px; height:7px; border-radius:50%; background:currentColor}
+.label--s{color:var(--sage)} .label--g{color:var(--gold)} .label--r{color:var(--rose)}
+
+ul.tick,ul.dot{list-style:none; padding:0; margin:0; font-size:15px; color:var(--ink-2)}
+ul.tick li,ul.dot li{position:relative; padding-left:20px; margin-bottom:7px}
+ul.tick li::before{content:'✓'; position:absolute; left:0; color:var(--sage); font-weight:700}
+ul.dot li::before{content:'›'; position:absolute; left:2px; color:var(--terra); font-weight:700}
+
+/* callouts */
+.note{border-radius:12px; padding:16px 20px; margin:22px 0; border-left:4px solid var(--gold);
+  background:var(--gold-dim); font-size:15px}
+.note strong{color:var(--ink)}
+.note--warn{border-color:var(--rose); background:var(--rose-dim)}
+.note--ok{border-color:var(--sage); background:var(--sage-dim)}
+
+/* tables */
+.tbl-wrap{background:var(--surface); border:1px solid var(--line); border-radius:14px; overflow:hidden; box-shadow:var(--shadow); margin:18px 0}
+.tbl-scroll{overflow-x:auto}
+table.data{width:100%; border-collapse:collapse; font-size:14.5px}
+table.data th{background:var(--surface-2); font-family:var(--font-mono); font-size:10.5px; letter-spacing:.1em;
+  text-transform:uppercase; color:var(--ink-2); text-align:left; padding:11px 14px; border-bottom:1px solid var(--line-2); white-space:nowrap}
+table.data td{padding:11px 14px; border-bottom:1px solid var(--line); vertical-align:top}
+table.data tbody tr:nth-child(even){background:color-mix(in srgb, var(--surface-2) 55%, transparent)}
+table.data tbody tr:last-child td{border-bottom:none}
+table.data td:first-child{font-weight:600; color:var(--ink)}
+
+/* kpi */
+.kpis{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:14px; margin:22px 0}
+.kpi{background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:16px 18px}
+.kpi__v{font-family:var(--font-display); font-size:34px; line-height:1; color:var(--terra); font-variant-numeric:tabular-nums}
+.kpi__l{font-family:var(--font-mono); font-size:10px; letter-spacing:.13em; text-transform:uppercase; color:var(--ink-2); margin-top:8px}
+
+/* story */
+.story{position:relative; margin-top:8px}
+.story__rail{position:absolute; left:23px; top:6px; bottom:6px; width:2px; background:var(--line-2); border-radius:2px; overflow:hidden}
+.story__fill{width:100%; height:0%; background:linear-gradient(180deg,var(--terra),var(--gold)); transition:height .18s ease-out}
+.step{position:relative; padding:0 0 30px 64px}
+.step__dot{position:absolute; left:8px; top:2px; width:32px; height:32px; border-radius:50%;
+  background:var(--surface); border:2px solid var(--terra); color:var(--terra); display:grid; place-items:center;
+  font-family:var(--font-mono); font-size:12px; font-weight:600; z-index:2}
+.step__card{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:18px 22px; box-shadow:var(--shadow)}
+.step__day{font-family:var(--font-mono); font-size:10.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--gold); margin-bottom:6px}
+.step__card h3{font-size:21px; margin-bottom:6px}
+.step__card p{font-size:15px; color:var(--ink-2); margin:0 0 10px}
+.step__learn{font-size:14px; border-top:1px dashed var(--line-2); padding-top:9px; color:var(--ink)}
+.step__learn b{color:var(--terra); font-weight:600}
+.step__art{float:right; margin:0 0 6px 14px; width:74px; height:74px; opacity:.95}
+@media (max-width:640px){ .step__art{display:none} .step{padding-left:52px} .story__rail{left:19px} .step__dot{left:4px} }
+
+/* reveal animation */
+.reveal{opacity:0; transform:translateY(16px); transition:opacity .55s ease, transform .55s ease}
+.reveal.in{opacity:1; transform:none}
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:.001ms !important; transition-duration:.001ms !important}
+  .reveal{opacity:1; transform:none}
+  html{scroll-behavior:auto}
+}
+
+/* footer */
+.foot{margin-top:70px; border-top:1px solid var(--line); padding:28px 0 60px; color:var(--ink-2); font-size:14px}
+.foot__grid{display:grid; grid-template-columns:1fr auto; gap:20px; align-items:end}
+.foot strong{color:var(--ink)}
+
+@media (max-width:820px){
+  .grid--2,.grid--3{grid-template-columns:1fr}
+  .sec__head{grid-template-columns:1fr; gap:6px}
+  .sec__num{border-top:none; border-left:2px solid var(--terra); padding:0 0 0 10px}
+  body{font-size:16px}
+  .hero{padding:56px 0 30px}
+}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<button id="theme" aria-label="Theme">☾</button>
+
+<header class="hero wrap">
+  <div class="hero__kicker">Class 11 · Computer Science · अध्याय 3</div>
+  <h1 class="hero__title">उभरती हुई प्रवृत्तियाँ</h1>
+  <p class="hero__sub">आज की तकनीक सिर्फ़ कंप्यूटर तक सीमित नहीं — वह खेत, अस्पताल, बैंक और सरकार तक पहुँच चुकी है। यह अध्याय उन्हीं नई तकनीकों का नक्शा है: AI, ML, IoT, क्लाउड, ब्लॉकचेन और उनके सामाजिक सवाल।</p>
+  <div class="hero__chips">
+    <span class="chip chip--t">कहानी + नोट्स</span>
+    <span class="chip">AI / ML</span>
+    <span class="chip">IoT</span>
+    <span class="chip">क्लाउड</span>
+    <span class="chip">ब्लॉकचेन</span>
+  </div>
+  <div class="hero__rule"></div>
+</header>
+
+<nav class="pillnav">
+  <div class="wrap pillnav__in">
+    <a href="#story">कहानी</a>
+    <a href="#ai">AI</a>
+    <a href="#ml">ML</a>
+    <a href="#dl">DL / NN</a>
+    <a href="#nlp">NLP / CV</a>
+    <a href="#iot">IoT</a>
+    <a href="#bigdata">Big Data</a>
+    <a href="#cloud">क्लाउड</a>
+    <a href="#chain">ब्लॉकचेन</a>
+    <a href="#xr">VR / AR</a>
+    <a href="#society">समाज</a>
+    <a href="#revision">रिवीजन</a>
+  </div>
+</nav>
+
+<section class="sec wrap" id="story">
+  <div class="sec__head reveal">
+    <div class="sec__num">01</div>
+    <div>
+      <h2>कहानी: एक परिवार, एक हफ़्ता, सात तकनीकें</h2>
+      <p>मीरा के परिवार में हर किसी के काम में कोई नई तकनीक घुसी हुई है — बिना शोर किए। इसी हफ़्ते मीरा ने उन सबके नाम याद किए।</p>
+    </div>
+  </div>
+
+  <div class="story" id="story">
+    <div class="story__rail"><div class="story__fill" id="storyFill"></div></div>
+
+    <article class="step reveal">
+      <div class="step__dot">1</div>
+      <div class="step__card">
+        <svg class="step__art" viewBox="0 0 64 64" fill="none" stroke="var(--sage)" stroke-width="2.2" stroke-linecap="round">
+          <path d="M8 48h48M14 48V28h12v20M38 48V20h12v28"/>
+          <circle cx="20" cy="20" r="4" stroke="var(--gold)"/><path d="M20 24v4M20 20l10-6" stroke="var(--gold)"/>
+        </svg>
+        <div class="step__day">सोमवार</div>
+        <h3>खेत में सेंसर</h3>
+        <p>मीरा के पापा ने खेत में मिट्टी की नमी के सेंसर लगाए — वे हर 10 मिनट पर डेटा भेजते हैं, और सिंचाई अपने आप चालू हो जाती है। यह <b>IoT</b> है: रोज़ की चीज़ें इंटरनेट से जुड़कर डेटा भेजती हैं। इतने सारे रीडिंग से जो विशाल डेटा बना, वही <b>Big Data</b> है।</p>
+        <div class="step__learn"><b>सीख:</b> IoT = सेंसर + नेटवर्क + निर्णय; और उससे बहता डेटा = Big Data।</div>
+      </div>
+    </article>
+
+    <article class="step reveal">
+      <div class="step__dot">2</div>
+      <div class="step__card">
+        <svg class="step__art" viewBox="0 0 64 64" fill="none" stroke="var(--terra)" stroke-width="2.2" stroke-linecap="round">
+          <rect x="10" y="16" width="44" height="30" rx="3"/><path d="M22 54h20M32 46v8" stroke="var(--sage)"/>
+          <path d="M18 34l6-8 6 8 6-6 6 6" stroke="var(--gold)"/>
+        </svg>
+        <div class="step__day">मंगलवार</div>
+        <h3>बैंक में AI</h3>
+        <p>माँ के बैंक में एक अजीब लेन-देन पर रोक लग गई — सिस्टम ने पैटर्न पहचानकर कहा “यह सामान्य नहीं”। यह <b>Machine Learning</b> था: हज़ारों पुराने लेन-देन से सीखा हुआ मॉडल। ग्राहकों के सवाल का जवाब देने वाला चैटबॉट <b>NLP</b> से चलता है।</p>
+        <div class="step__learn"><b>सीख:</b> ML डेटा से पैटर्न सीखता है; NLP भाषा समझता है।</div>
+      </div>
+    </article>
+
+    <article class="step reveal">
+      <div class="step__dot">3</div>
+      <div class="step__card">
+        <svg class="step__art" viewBox="0 0 64 64" fill="none" stroke="var(--gold)" stroke-width="2.2" stroke-linecap="round">
+          <path d="M12 30h40v22H12z"/><path d="M12 30l20-14 20 14" stroke="var(--gold)"/>
+          <path d="M26 40h12M32 34v12" stroke="var(--rose)"/>
+        </svg>
+        <div class="step__day">बुधवार</div>
+        <h3>अस्पताल में मशीन की आँख</h3>
+        <p>दादी की छाती की X-ray जाँचने में सॉफ्टवेयर ने डॉक्टर की मदद की — इसे <b>Computer Vision</b> कहते हैं। रिपोर्ट अंग्रेज़ी में थी, सॉफ्टवेयर ने हिंदी में बदल दी — यह अनुवाद भी NLP का काम है।</p>
+        <div class="step__learn"><b>सीख:</b> Computer Vision चित्र समझता है; NLP भाषा।</div>
+      </div>
+    </article>
+
+    <article class="step reveal">
+      <div class="step__dot">4</div>
+      <div class="step__card">
+        <svg class="step__art" viewBox="0 0 64 64" fill="none" stroke="var(--sage)" stroke-width="2.2" stroke-linecap="round">
+          <path d="M18 44a8 8 0 0 1 2-15 10 10 0 0 1 19-2 8 8 0 0 1 7 17z"/>
+          <path d="M24 50h16M28 56h8" stroke="var(--sage)"/>
+        </svg>
+        <div class="step__day">गुरुवार</div>
+        <h3>स्कूल का काम बादल में</h3>
+        <p>मीरा का प्रोजेक्ट स्कूल के सर्वर पर नहीं, <b>क्लाउड</b> में है — जहाँ से भी खोलो, वहीं मिलता है। सॉफ्टवेयर सेवा के रूप में मिला (SaaS), मंच (PaaS) और सर्वर (IaaS) — तीनों मॉडल उसने पहचाने।</p>
+        <div class="step__learn"><b>सीख:</b> क्लाउड = किराए पर कंप्यूटिंग; IaaS, PaaS, SaaS तीन सेवा-मॉडल।</div>
+      </div>
+    </article>
+
+    <article class="step reveal">
+      <div class="step__dot">5</div>
+      <div class="step__card">
+        <svg class="step__art" viewBox="0 0 64 64" fill="none" stroke="var(--terra)" stroke-width="2.2" stroke-linecap="round">
+          <rect x="8" y="24" width="14" height="16" rx="2"/><rect x="26" y="24" width="14" height="16" rx="2"/><rect x="44" y="24" width="14" height="16" rx="2"/>
+          <path d="M22 32h4M40 32h4" stroke="var(--gold)"/>
+        </svg>
+        <div class="step__day">शुक्रवार</div>
+        <h3>ज़मीन का रिकॉर्ड</h3>
+        <p>चाचा ने ज़मीन का रिकॉर्ड <b>ब्लॉकचेन</b> पर दर्ज कराया — एक बार लिखा गया रिकॉर्ड बिना पकड़े बदला नहीं जा सकता, क्योंकि हर ब्लॉक अपने पिछले ब्लॉक के hash से जुड़ा है और कई कंप्यूटरों पर प्रतिलिपि रहती है।</p>
+        <div class="step__learn"><b>सीख:</b> ब्लॉकचेन = विकेंद्रीकृत, अपरिवर्तनीय बहीखाता।</div>
+      </div>
+    </article>
+
+    <article class="step reveal">
+      <div class="step__dot">6</div>
+      <div class="step__card">
+        <svg class="step__art" viewBox="0 0 64 64" fill="none" stroke="var(--gold)" stroke-width="2.2" stroke-linecap="round">
+          <path d="M14 24h28v18H14z"/><path d="M42 30l10-4v14l-10-4" stroke="var(--gold)"/>
+          <circle cx="22" cy="46" r="4"/><circle cx="34" cy="46" r="4"/>
+        </svg>
+        <div class="step__day">शनिवार</div>
+        <h3>घर पर VR और AR</h3>
+        <p>मीरा ने <b>VR</b> हेडसेट से संग्रहालय देखा (पूरी दुनिया बनी हुई) और फ़ोन के कैमरे से <b>AR</b> में कुर्सी अपने कमरे में रखकर देखी (असली दुनिया पर परत)। घर की सफ़ाई करने वाला रोबोट <b>रोबोटिक्स</b> का उदाहरण है — सेंसर, प्रोसेसर और मोटर का मेल।</p>
+        <div class="step__learn"><b>सीख:</b> VR = काल्पनिक दुनिया, AR = असली दुनिया पर जानकारी की परत।</div>
+      </div>
+    </article>
+
+    <article class="step reveal">
+      <div class="step__dot">7</div>
+      <div class="step__card">
+        <svg class="step__art" viewBox="0 0 64 64" fill="none" stroke="var(--sage)" stroke-width="2.2" stroke-linecap="round">
+          <path d="M14 20h36v20H14z"/><path d="M22 48h20M32 40v8" stroke="var(--sage)"/>
+          <path d="M26 26l12 8M38 26l-12 8" stroke="var(--rose)"/>
+        </svg>
+        <div class="step__day">रविवार</div>
+        <h3>पुराना लैपटॉप, नई आदत</h3>
+        <p>घर का पुराना लैपटॉप मीरा ने कचरे में नहीं फेंका — डेटा मिटाकर प्रमाणित <b>ई-कचरा</b> रीसाइक्लर को दिया। साथ में उसने अपना <b>डिजिटल फुटप्रिंट</b> जाँचा और पासवर्ड बदले। तकनीक का लाभ तभी है जब उपयोग जिम्मेदार हो।</p>
+        <div class="step__learn"><b>सीख:</b> तकनीक + ज़िम्मेदारी = डिजिटल नागरिकता।</div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="sec wrap" id="ai">
+  <div class="sec__head reveal">
+    <div class="sec__num">02</div>
+    <div>
+      <h2>कृत्रिम बुद्धि (AI)</h2>
+      <p>मशीनों में सीखने, तर्क करने और निर्णय लेने की क्षमता।</p>
+    </div>
+  </div>
+  <div class="grid grid--3">
+    <div class="card card--t reveal"><h3>Narrow AI</h3><p>एक ही काम में माहिर — चेहरा पहचान, अनुवाद, सिफ़ारिश। आज का सारा AI यही है।</p></div>
+    <div class="card card--g reveal"><h3>General AI</h3><p>हर काम में मानव जैसी बुद्धि — अभी सैद्धांतिक।</p></div>
+    <div class="card card--s reveal"><h3>Super AI</h3><p>मानव से आगे — कल्पना व शोध का विषय।</p></div>
+  </div>
+  <div class="note note--ok reveal"><strong>अनुप्रयोग:</strong> चिकित्सा में निदान, खेती में फ़सल सलाह, शिक्षा में व्यक्तिगत सामग्री, चैटबॉट, धोखाधड़ी पकड़ना, स्वायत्त वाहन। <b>सीमाएँ:</b> पूर्वाग्रह, निजता, पारदर्शिता और जवाबदेही के सवाल।</div>
+</section>
+
+<section class="sec wrap" id="ml">
+  <div class="sec__head reveal">
+    <div class="sec__num">03</div>
+    <div>
+      <h2>मशीन लर्निंग (ML)</h2>
+      <p>नियम देने के बजाय डेटा से पैटर्न सीखना — यही AI की सबसे बड़ी शाखा है।</p>
+    </div>
+  </div>
+  <div class="tbl-wrap reveal">
+    <div class="tbl-scroll">
+      <table class="data">
+        <thead><tr><th>प्रकार</th><th>कैसे सीखता है</th><th>उदाहरण</th></tr></thead>
+        <tbody>
+          <tr><td>Supervised</td><td>लेबल वाले डेटा से — इनपुट और सही उत्तर दोनों</td><td>स्पैम पहचान, अंकों से ग्रेड अनुमान</td></tr>
+          <tr><td>Unsupervised</td><td>बिना लेबल — डेटा में समूह खोजता है</td><td>ग्राहकों का समूहीकरण, सिफ़ारिश</td></tr>
+          <tr><td>Reinforcement</td><td>इनाम/दंड से — सही कदम पर अंक</td><td>खेल खेलना, रोबोट का चलना</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="note note--warn reveal"><strong>याद रखें:</strong> ML का आधार <b>प्रशिक्षण डेटा</b> है। डेटा पक्षपाती तो परिणाम पक्षपाती — इसे AI bias कहते हैं।</div>
+</section>
+
+<section class="sec wrap" id="dl">
+  <div class="sec__head reveal">
+    <div class="sec__num">04</div>
+    <div>
+      <h2>डीप लर्निंग और न्यूरल नेटवर्क</h2>
+      <p>ML की वह शाखा जो मस्तिष्क के न्यूरॉन से प्रेरित बहु-परतीय नेटवर्क पर चलती है।</p>
+    </div>
+  </div>
+  <div class="grid grid--2">
+    <div class="card card--t reveal">
+      <div class="label">कैसे बनता है</div>
+      <p>इनपुट परत → कई छिपी परतें → आउटपुट परत। हर जोड़ (weight) को डेटा से समायोजित किया जाता है, ताकि भविष्यवाणी सुधरे।</p>
+    </div>
+    <div class="card card--s reveal">
+      <div class="label label--s">कहाँ काम आता है</div>
+      <p>चेहरा पहचान, आवाज़ पहचान, स्वायत्त वाहन, चिकित्सा इमेजिंग, भाषा अनुवाद। डेटा जितना अधिक, परिणाम उतना बेहतर — पर खर्च व जटिलता भी बढ़ती है।</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec wrap" id="nlp">
+  <div class="sec__head reveal">
+    <div class="sec__num">05</div>
+    <div>
+      <h2>NLP और Computer Vision</h2>
+      <p>मशीन की भाषा-समझ और मशीन की आँख।</p>
+    </div>
+  </div>
+  <div class="grid grid--2">
+    <div class="card card--g reveal">
+      <div class="label label--g">NLP</div>
+      <ul class="dot">
+        <li>अनुवाद, सारांश, भावना विश्लेषण</li>
+        <li>चैटबॉट और आवाज़ सहायक (Alexa, Google Assistant)</li>
+        <li>हिंदी जैसी भाषाओं के लिए डेटा व मॉडल अभी सुधर रहे हैं</li>
+      </ul>
+    </div>
+    <div class="card card--t reveal">
+      <div class="label">Computer Vision</div>
+      <ul class="dot">
+        <li>चित्र/वीडियो से जानकारी निकालना</li>
+        <li>चेहरा अनलॉक, नंबर प्लेट पहचान, X-ray विश्लेषण</li>
+        <li>चुनौतियाँ: रोशनी, नकली चित्र (deepfake), निजता</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec wrap" id="iot">
+  <div class="sec__head reveal">
+    <div class="sec__num">06</div>
+    <div>
+      <h2>इंटरनेट ऑफ़ थिंग्स (IoT)</h2>
+      <p>रोज़ की चीज़ों का नेटवर्क — जो महसूस करती हैं, डेटा भेजती हैं और काम करती हैं।</p>
+    </div>
+  </div>
+  <div class="grid grid--3">
+    <div class="card card--s reveal"><h3>चार हिस्से</h3><p>सेंसर (महसूस), कनेक्टिविटी (भेजना), प्रोसेसिंग (समझना), एक्शन/ऐप (काम)।</p></div>
+    <div class="card card--t reveal"><h3>उदाहरण</h3><p>स्मार्ट घर (बल्ब, लॉक), स्मार्ट खेती (नमी, ड्रोन), पहनने योग्य (घड़ी), ट्रैफ़िक सेंसर।</p></div>
+    <div class="card card--r reveal"><h3>चुनौतियाँ</h3><p>सुरक्षा (कमज़ोर डिफ़ॉल्ट पासवर्ड), निजता, बिजली, और बहुत सारे डिवाइस का प्रबंधन।</p></div>
+  </div>
+</section>
+
+<section class="sec wrap" id="bigdata">
+  <div class="sec__head reveal">
+    <div class="sec__num">07</div>
+    <div>
+      <h2>Big Data</h2>
+      <p>इतना बड़ा डेटा जो सामान्य सॉफ्टवेयर से सँभाला न जा सके — और जिससे पैटर्न निकाले जाएँ।</p>
+    </div>
+  </div>
+  <div class="tbl-wrap reveal">
+    <div class="tbl-scroll">
+      <table class="data">
+        <thead><tr><th>V</th><th>अर्थ</th></tr></thead>
+        <tbody>
+          <tr><td>Volume</td><td>मात्रा — टेराबाइट से पेटाबाइट</td></tr>
+          <tr><td>Velocity</td><td>गति — सेकंडों में आता डेटा</td></tr>
+          <tr><td>Variety</td><td>विविधता — टेक्स्ट, चित्र, वीडियो, सेंसर</td></tr>
+          <tr><td>Veracity</td><td>विश्वसनीयता — डेटा सही है या नहीं</td></tr>
+          <tr><td>Value</td><td>उपयोगिता — क्या निर्णय निकलता है</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="note reveal"><strong>विश्लेषण के प्रकार:</strong> वर्णनात्मक (क्या हुआ), निदानात्मक (क्यों), पूर्वानुमानात्मक (आगे क्या), निर्देशात्मक (क्या करें)। बड़े डेटा के लिए Hadoop/Spark जैसे औज़ार प्रयोग होते हैं।</div>
+</section>
+
+<section class="sec wrap" id="cloud">
+  <div class="sec__head reveal">
+    <div class="sec__num">08</div>
+    <div>
+      <h2>क्लाउड कंप्यूटिंग</h2>
+      <p>कंप्यूटिंग शक्ति, स्टोरेज और सॉफ्टवेयर — इंटरनेट से, किराए पर।</p>
+    </div>
+  </div>
+  <div class="tbl-wrap reveal">
+    <div class="tbl-scroll">
+      <table class="data">
+        <thead><tr><th>मॉडल</th><th>क्या मिलता है</th><th>उदाहरण</th></tr></thead>
+        <tbody>
+          <tr><td>IaaS</td><td>सर्वर, स्टोरेज, नेटवर्क</td><td>AWS EC2, Azure VM</td></tr>
+          <tr><td>PaaS</td><td>ऐप चलाने का मंच</td><td>Google App Engine, Heroku</td></tr>
+          <tr><td>SaaS</td><td>तैयार सॉफ्टवेयर</td><td>Gmail, Google Docs, Zoom</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="grid grid--2">
+    <div class="card card--s reveal">
+      <div class="label label--s">लाभ</div>
+      <p>सर्वर खरीदने की ज़रूरत नहीं, ज़रूरत पर बढ़ाएँ-घटाएँ, कहीं से भी पहुँच, बैकअप और सुरक्षा प्रदाता के हाथ।</p>
+    </div>
+    <div class="card card--r reveal">
+      <div class="label label--r">सीमाएँ</div>
+      <p>इंटरनेट पर निर्भरता, डेटा कहाँ रहता है इसकी चिंता, लंबे समय में खर्च और एक प्रदाता में फँसना (vendor lock-in)।</p>
+    </div>
+  </div>
+  <div class="note note--ok reveal"><strong>Grid computing से अंतर:</strong> ग्रिड में कई संस्थाओं के कंप्यूटर मिलकर एक बड़ा काम करते हैं (वैज्ञानिक गणना), जबकि क्लाउड एक प्रदाता की सेवा है जिसे माँग पर बढ़ाया-घटाया जा सकता है।</div>
+</section>
+
+<section class="sec wrap" id="chain">
+  <div class="sec__head reveal">
+    <div class="sec__num">09</div>
+    <div>
+      <h2>ब्लॉकचेन</h2>
+      <p>लेन-देन की विकेंद्रीकृत बहीखाता — जिसे बदलना लगभग असंभव है।</p>
+    </div>
+  </div>
+  <div class="grid grid--3">
+    <div class="card card--t reveal"><h3>ब्लॉक</h3><p>लेन-देन का समूह + समय + पिछले ब्लॉक का hash।</p></div>
+    <div class="card card--g reveal"><h3>hash</h3><p>डेटा का डिजिटल फ़िंगरप्रिंट; एक अक्षर बदला तो hash बदल जाता है।</p></div>
+    <div class="card card--s reveal"><h3>विकेंद्रीकरण</h3><p>हर नोड के पास प्रतिलिपि — कोई एक केंद्र नहीं जिसे धोखा दिया जाए।</p></div>
+  </div>
+  <div class="note note--ok reveal"><strong>उपयोग:</strong> क्रिप्टोकरेंसी, आपूर्ति श्रृंखला (कहाँ से आया), भूमि रिकॉर्ड, डिजिटल प्रमाणपत्र और स्मार्ट कॉन्ट्रैक्ट (शर्त पूरी होते ही अपने आप निष्पादन)।</div>
+</section>
+
+<section class="sec wrap" id="xr">
+  <div class="sec__head reveal">
+    <div class="sec__num">10</div>
+    <div>
+      <h2>VR, AR और रोबोटिक्स</h2>
+      <p>अनुभव की नई परतें — और मशीनें जो काम करती हैं।</p>
+    </div>
+  </div>
+  <div class="tbl-wrap reveal">
+    <div class="tbl-scroll">
+      <table class="data">
+        <thead><tr><th>तकनीक</th><th>क्या करती है</th><th>उदाहरण</th></tr></thead>
+        <tbody>
+          <tr><td>VR</td><td>पूरी काल्पनिक दुनिया बनाती है</td><td>संग्रहालय का भ्रमण, उड़ान प्रशिक्षण</td></tr>
+          <tr><td>AR</td><td>असली दुनिया पर जानकारी की परत</td><td>फ़र्नीचर का नक्शा, AR पाठ्यपुस्तक</td></tr>
+          <tr><td>MR</td><td>दोनों का मेल — वस्तुएँ बातचीत करती हैं</td><td>सर्जरी में मार्गदर्शन</td></tr>
+          <tr><td>3D प्रिंटिंग</td><td>परत-दर-परत वस्तु बनाना</td><td>मॉडल, स्पेयर पार्ट, कृत्रिम अंग</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="note reveal"><strong>रोबोट के तीन हिस्से:</strong> सेंसर (देखना-महसूसना), कंट्रोलर (सोचना), एक्चुएटर/मोटर (करना)। औद्योगिक रोबोट कारखाने में वेल्डिंग-पेंटिंग करते हैं, ड्रोन खेती और आपदा में मदद करते हैं।</div>
+</section>
+
+<section class="sec wrap" id="society">
+  <div class="sec__head reveal">
+    <div class="sec__num">11</div>
+    <div>
+      <h2>समाज पर असर</h2>
+      <p>हर नई तकनीक के साथ एक ज़िम्मेदारी भी आती है।</p>
+    </div>
+  </div>
+  <div class="grid grid--2">
+    <div class="card card--s reveal">
+      <div class="label label--s">फ़ायदे</div>
+      <ul class="tick">
+        <li>शिक्षा, स्वास्थ्य और बैंकिंग घर बैठे</li>
+        <li>नई नौकरियाँ और छोटे व्यापार को बाज़ार</li>
+        <li>किसान को मौसम व भाव की जानकारी</li>
+        <li>सरकारी सेवाएँ पारदर्शी (DBT, डिजिलॉकर)</li>
+      </ul>
+    </div>
+    <div class="card card--r reveal">
+      <div class="label label--r">चुनौतियाँ</div>
+      <ul class="dot">
+        <li>डिजिटल डिवाइड — जिनके पास पहुँच नहीं</li>
+        <li>निजता, निगरानी और डेटा का व्यापार</li>
+        <li>AI पूर्वाग्रह और नौकरियों पर दबाव</li>
+        <li>ई-कचरा और ऊर्जा की खपत</li>
+      </ul>
+    </div>
+  </div>
+  <div class="note note--warn reveal"><strong>सुरक्षित उपयोग:</strong> मज़बूत पासवर्ड व 2FA, ऐप की अनुमतियाँ जाँचें, बिना पुष्टि फ़ॉरवर्ड न करें, और पुराने उपकरण प्रमाणित रीसाइक्लर को दें।</div>
+</section>
+
+<section class="sec wrap" id="revision">
+  <div class="sec__head reveal">
+    <div class="sec__num">12</div>
+    <div>
+      <h2>रिवीजन: एक नज़र में</h2>
+      <p>परीक्षा से पहले यही सारणी दोहराएँ — हर पंक्ति एक संभावित प्रश्न है।</p>
+    </div>
+  </div>
+  <div class="tbl-wrap reveal">
+    <div class="tbl-scroll">
+      <table class="data">
+        <thead><tr><th>तकनीक</th><th>एक पंक्ति में</th></tr></thead>
+        <tbody>
+          <tr><td>AI</td><td>मशीन में मानव-सदृश बुद्धि</td></tr>
+          <tr><td>ML</td><td>डेटा से पैटर्न सीखना — supervised, unsupervised, reinforcement</td></tr>
+          <tr><td>DL / NN</td><td>बहु-परतीय न्यूरल नेटवर्क</td></tr>
+          <tr><td>NLP</td><td>भाषा समझना — अनुवाद, चैटबॉट</td></tr>
+          <tr><td>Computer Vision</td><td>चित्र समझना — चेहरा, X-ray</td></tr>
+          <tr><td>IoT</td><td>सेंसर + नेटवर्क + काम</td></tr>
+          <tr><td>Big Data</td><td>Volume, Velocity, Variety, Veracity, Value</td></tr>
+          <tr><td>क्लाउड</td><td>IaaS, PaaS, SaaS; किराए पर कंप्यूटिंग</td></tr>
+          <tr><td>ब्लॉकचेन</td><td>hash से जुड़े ब्लॉक, विकेंद्रीकृत</td></tr>
+          <tr><td>VR / AR</td><td>काल्पनिक दुनिया / असली पर परत</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="grid grid--2">
+    <div class="card card--flat reveal">
+      <div class="label label--g">परीक्षा टिप</div>
+      <ul class="dot">
+        <li>हर तकनीक का एक उदाहरण अवश्य लिखें — अंक वहीं मिलते हैं।</li>
+        <li>"कौन-सी तकनीक" वाले प्रश्न में पहले नाम, फिर कारण।</li>
+        <li>IaaS/PaaS/SaaS को उदाहरण के साथ याद रखें।</li>
+      </ul>
+    </div>
+    <div class="card card--flat reveal">
+      <div class="label">झटपट शब्दावली</div>
+      <ul class="dot">
+        <li><b>training data</b> — जिससे मॉडल सीखता है</li>
+        <li><b>bias</b> — डेटा से आया पूर्वाग्रह</li>
+        <li><b>sensor</b> — महसूस करने वाला</li>
+        <li><b>hash</b> — डेटा का फ़िंगरप्रिंट</li>
+        <li><b>deepfake</b> — AI से बना नकली वीडियो</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap foot__grid">
+    <div>
+      <p><strong>Class 11 Computer Science · अध्याय 3 — उभरती हुई प्रवृत्तियाँ</strong><br>
+      यह पेज UP Board, CBSE और ISC के पाठ्यक्रम के अनुसार बनाए गए नोट्स हैं।</p>
+      <p style="font-size:13px; margin:0">प्रश्न-अभ्यास के लिए इसी अध्याय की हल की गई PDF देखें।</p>
+    </div>
+    <div style="font-family:var(--font-mono); font-size:11px; letter-spacing:.1em; text-transform:uppercase">Notes · 2026</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var bar=document.getElementById('bar');
+  var story=document.getElementById('story');
+  var fill=document.getElementById('storyFill');
+  function onScroll(){
+    var h=document.documentElement;
+    var max=h.scrollHeight-h.clientHeight;
+    bar.style.width=(max>0?(h.scrollTop/max)*100:0)+'%';
+    if(story&&fill){
+      var r=story.getBoundingClientRect();
+      var vh=window.innerHeight;
+      var p=(vh-r.top)/(r.height);
+      p=Math.max(0,Math.min(1,p));
+      fill.style.height=(p*100)+'%';
+    }
+  }
+  addEventListener('scroll',onScroll,{passive:true});
+  addEventListener('resize',onScroll);
+  onScroll();
+
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  },{threshold:.14, rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.reveal').forEach(function(el,i){
+    el.style.transitionDelay=Math.min(i%4,3)*60+'ms';
+    io.observe(el);
+  });
+
+  document.querySelectorAll('[data-count]').forEach(function(el){
+    var target=parseFloat(el.getAttribute('data-count'));
+    var suffix=el.getAttribute('data-suffix')||'';
+    var prefix=el.getAttribute('data-prefix')||'';
+    var started=false;
+    var obs=new IntersectionObserver(function(es){
+      es.forEach(function(en){
+        if(en.isIntersecting&&!started){
+          started=true;
+          var t0=performance.now(), dur=900;
+          function tick(t){
+            var k=Math.min(1,(t-t0)/dur);
+            var v=target*k;
+            el.textContent=prefix+(target%1?v.toFixed(1):Math.round(v))+suffix;
+            if(k<1) requestAnimationFrame(tick);
+          }
+          requestAnimationFrame(tick);
+        }
+      });
+    },{threshold:.6});
+    obs.observe(el);
+  });
+
+  var btn=document.getElementById('theme');
+  btn.addEventListener('click',function(){
+    var cur=document.documentElement.getAttribute('data-theme');
+    document.documentElement.setAttribute('data-theme',cur==='dark'?'light':'dark');
+    btn.textContent=cur==='dark'?'☾':'☀';
+  });
+})();
+</script>
+</body>
+</html>

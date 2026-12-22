@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Class 11 Computer Science — Chapter 11: Societal Impact (Notes)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Serif+Devanagari:wght@400;600&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --font-display:'Instrument Serif', 'Noto Serif Devanagari', Georgia, 'Times New Roman', serif;
+  --font-body:'IBM Plex Sans', 'Noto Sans Devanagari', 'Segoe UI', system-ui, sans-serif;
+  --font-mono:'IBM Plex Mono', ui-monospace, 'SF Mono', Consolas, monospace;
+  --bg:#faf7f2; --surface:#ffffff; --surface-2:#f4efe7; --ink:#241c15; --ink-2:#5b5048;
+  --line:rgba(36,28,21,.12); --line-2:rgba(36,28,21,.22);
+  --terra:#b8451f; --terra-dim:rgba(184,69,31,.10);
+  --sage:#5a7d2a; --sage-dim:rgba(90,125,42,.12);
+  --gold:#a5761b; --gold-dim:rgba(165,118,27,.12);
+  --rose:#9b2c3d; --rose-dim:rgba(155,44,61,.10);
+  --shadow:0 1px 2px rgba(36,28,21,.06), 0 8px 24px -12px rgba(36,28,21,.18);
+  --maxw:1080px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#14110e; --surface:#1c1815; --surface-2:#241f1a; --ink:#f3ece3; --ink-2:#b3a698;
+    --line:rgba(243,236,227,.12); --line-2:rgba(243,236,227,.22);
+    --terra:#e07a4f; --terra-dim:rgba(224,122,79,.14);
+    --sage:#9dc06a; --sage-dim:rgba(157,192,106,.14);
+    --gold:#dcb055; --gold-dim:rgba(220,176,85,.14);
+    --rose:#e88495; --rose-dim:rgba(232,132,149,.14);
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 12px 30px -14px rgba(0,0,0,.6);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; scroll-padding-top:76px}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:var(--font-body); font-size:17px; line-height:1.72;
+  overflow-wrap:break-word; -webkit-font-smoothing:antialiased;
+  background-image:
+    radial-gradient(ellipse 70% 50% at 12% -6%, var(--terra-dim) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 92% 4%, var(--sage-dim) 0%, transparent 60%),
+    radial-gradient(circle, var(--line) 1px, transparent 1px);
+  background-size:auto, auto, 26px 26px;
+}
+.wrap{max-width:var(--maxw); margin:0 auto; padding:0 24px}
+h1,h2,h3,h4{font-family:var(--font-display); font-weight:600; letter-spacing:-.01em; line-height:1.18; margin:0}
+p{margin:0 0 1em}
+a{color:var(--terra); text-decoration-thickness:1px; text-underline-offset:3px}
+code{font-family:var(--font-mono); font-size:.86em; background:var(--terra-dim); color:var(--terra); padding:1px 5px; border-radius:4px}
+
+/* progress + theme */
+#bar{position:fixed; top:0; left:0; height:3px; width:0%; background:var(--terra); z-index:60; transition:width .1s linear}
+#theme{position:fixed; top:14px; right:16px; z-index:60; width:38px; height:38px; border-radius:50%;
+  border:1px solid var(--line-2); background:var(--surface); color:var(--ink); cursor:pointer; font-size:15px; box-shadow:var(--shadow)}
+#theme:hover{border-color:var(--terra); color:var(--terra)}
+
+/* hero */
+.hero{padding:78px 0 40px; position:relative}
+.hero__kicker{font-family:var(--font-mono); font-size:11.5px; letter-spacing:.22em; text-transform:uppercase; color:var(--terra); margin-bottom:18px}
+.hero__title{font-size:clamp(42px,7vw,78px); line-height:.98; letter-spacing:-.03em}
+.hero__sub{font-size:clamp(17px,1.5vw,21px); color:var(--ink-2); max-width:62ch; margin-top:18px}
+.hero__chips{display:flex; flex-wrap:wrap; gap:8px; margin-top:26px}
+.chip{font-family:var(--font-mono); font-size:11px; letter-spacing:.06em; text-transform:uppercase;
+  padding:5px 11px; border-radius:999px; border:1px solid var(--line-2); color:var(--ink-2); background:var(--surface)}
+.chip--t{color:var(--terra); border-color:var(--terra); background:var(--terra-dim)}
+.hero__rule{height:1px; background:linear-gradient(90deg,var(--line-2),transparent); margin:34px 0 0}
+
+/* nav */
+.pillnav{position:sticky; top:0; z-index:50; background:color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter:blur(10px); border-bottom:1px solid var(--line); padding:10px 0}
+.pillnav__in{display:flex; gap:6px; overflow-x:auto; scrollbar-width:none}
+.pillnav__in::-webkit-scrollbar{display:none}
+.pillnav a{flex:0 0 auto; font-family:var(--font-mono); font-size:11px; letter-spacing:.04em;
+  padding:6px 11px; border-radius:999px; color:var(--ink-2); text-decoration:none; border:1px solid transparent}
+.pillnav a:hover{color:var(--terra); border-color:var(--line-2); background:var(--surface)}
+
+/* section heads */
+.sec{padding:64px 0 8px}
+.sec__head{display:grid; grid-template-columns:64px 1fr; gap:18px; align-items:start; margin-bottom:26px}
+.sec__num{font-family:var(--font-mono); font-size:12px; letter-spacing:.1em; color:var(--terra);
+  border-top:2px solid var(--terra); padding-top:8px}
+.sec__head h2{font-size:clamp(27px,3.4vw,38px)}
+.sec__head p{color:var(--ink-2); margin:8px 0 0; max-width:70ch; font-size:16px}
+
+/* cards + grids */
+.grid{display:grid; gap:16px}
+.grid--2{grid-template-columns:repeat(2,1fr)}
+.grid--3{grid-template-columns:repeat(3,1fr)}
+.grid--auto{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.grid > *{min-width:0}
+.card{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:20px 22px; box-shadow:var(--shadow)}
+.card--flat{box-shadow:none; background:var(--surface-2)}
+.card--t{border-left:3px solid var(--terra)}
+.card--s{border-left:3px solid var(--sage)}
+.card--g{border-left:3px solid var(--gold)}
+.card--r{border-left:3px solid var(--rose)}
+.card h3{font-size:20px; margin-bottom:6px}
+.card h4{font-size:16px; font-family:var(--font-body); font-weight:700; letter-spacing:0; margin-bottom:4px}
+.card p{font-size:15px; color:var(--ink-2); margin-bottom:8px}
+.card p:last-child{margin-bottom:0}
+.label{font-family:var(--font-mono); font-size:10.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--terra); margin-bottom:10px; display:flex; align-items:center; gap:7px}
+.label::before{content:''; width:7px; height:7px; border-radius:50%; background:currentColor}
+.label--s{color:var(--sage)} .label--g{color:var(--gold)} .label--r{color:var(--rose)}
+
+ul.tick,ul.dot{list-style:none; padding:0; margin:0; font-size:15px; color:var(--ink-2)}
+ul.tick li,ul.dot li{position:relative; padding-left:20px; margin-bottom:7px}
+ul.tick li::before{content:'✓'; position:absolute; left:0; color:var(--sage); font-weight:700}
+ul.dot li::before{content:'›'; position:absolute; left:2px; color:var(--terra); font-weight:700}
+
+/* callouts */
+.note{border-radius:12px; padding:16px 20px; margin:22px 0; border-left:4px solid var(--gold);
+  background:var(--gold-dim); font-size:15px}
+.note strong{color:var(--ink)}
+.note--warn{border-color:var(--rose); background:var(--rose-dim)}
+.note--ok{border-color:var(--sage); background:var(--sage-dim)}
+
+/* tables */
+.tbl-wrap{background:var(--surface); border:1px solid var(--line); border-radius:14px; overflow:hidden; box-shadow:var(--shadow); margin:18px 0}
+.tbl-scroll{overflow-x:auto}
+table.data{width:100%; border-collapse:collapse; font-size:14.5px}
+table.data th{background:var(--surface-2); font-family:var(--font-mono); font-size:10.5px; letter-spacing:.1em;
+  text-transform:uppercase; color:var(--ink-2); text-align:left; padding:11px 14px; border-bottom:1px solid var(--line-2); white-space:nowrap}
+table.data td{padding:11px 14px; border-bottom:1px solid var(--line); vertical-align:top}
+table.data tbody tr:nth-child(even){background:color-mix(in srgb, var(--surface-2) 55%, transparent)}
+table.data tbody tr:last-child td{border-bottom:none}
+table.data td:first-child{font-weight:600; color:var(--ink)}
+
+/* kpi */
+.kpis{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:14px; margin:22px 0}
+.kpi{background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:16px 18px}
+.kpi__v{font-family:var(--font-display); font-size:34px; line-height:1; color:var(--terra); font-variant-numeric:tabular-nums}
+.kpi__l{font-family:var(--font-mono); font-size:10px; letter-spacing:.13em; text-transform:uppercase; color:var(--ink-2); margin-top:8px}
+
+/* story */
+.story{position:relative; margin-top:8px}
+.story__rail{position:absolute; left:23px; top:6px; bottom:6px; width:2px; background:var(--line-2); border-radius:2px; overflow:hidden}
+.story__fill{width:100%; height:0%; background:linear-gradient(180deg,var(--terra),var(--gold)); transition:height .18s ease-out}
+.step{position:relative; padding:0 0 30px 64px}
+.step__dot{position:absolute; left:8px; top:2px; width:32px; height:32px; border-radius:50%;
+  background:var(--surface); border:2px solid var(--terra); color:var(--terra); display:grid; place-items:center;
+  font-family:var(--font-mono); font-size:12px; font-weight:600; z-index:2}
+.step__card{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:18px 22px; box-shadow:var(--shadow)}
+.step__day{font-family:var(--font-mono); font-size:10.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--gold); margin-bottom:6px}
+.step__card h3{font-size:21px; margin-bottom:6px}
+.step__card p{font-size:15px; color:var(--ink-2); margin:0 0 10px}
+.step__learn{font-size:14px; border-top:1px dashed var(--line-2); padding-top:9px; color:var(--ink)}
+.step__learn b{color:var(--terra); font-weight:600}
+.step__art{float:right; margin:0 0 6px 14px; width:74px; height:74px; opacity:.95}
+@media (max-width:640px){ .step__art{display:none} .step{padding-left:52px} .story__rail{left:19px} .step__dot{left:4px} }
+
+/* reveal animation */
+.reveal{opacity:0; transform:translateY(16px); transition:opacity .55s ease, transform .55s ease}
+.reveal.in{opacity:1; transform:none}
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:.001ms !important; transition-duration:.001ms !important}
+  .reveal{opacity:1; transform:none}
+  html{scroll-behavior:auto}
+}
+
+/* footer */
+.foot{margin-top:70px; border-top:1px solid var(--line); padding:28px 0 60px; color:var(--ink-2); font-size:14px}
+.foot__grid{display:grid; grid-template-columns:1fr auto; gap:20px; align-items:end}
+.foot strong{color:var(--ink)}
+
+@media (max-width:820px){
+  .grid--2,.grid--3{grid-template-columns:1fr}
+  .sec__head{grid-template-columns:1fr; gap:6px}
+  .sec__num{border-top:none; border-left:2px solid var(--terra); padding:0 0 0 10px}
+  body{font-size:16px}
+  .hero{padding:56px 0 30px}
+}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<button id="theme" aria-label="Theme">☾</button>
+
+<header class="hero wrap">
+  <div class="hero__kicker">Class 11 · Computer Science · Chapter 11</div>
+  <h1 class="hero__title">Societal Impact</h1>
+  <p class="hero__sub">Technology is not just a tool — it reshapes society, safety, the environment and ethics. This page explains the whole chapter first as a story, then as point-wise notes.</p>
+  <div class="hero__chips">
+    <span class="chip chip--t">Story + notes</span>
+    <span class="chip">Digital footprint</span>
+    <span class="chip">Cyber safety</span>
+    <span class="chip">E-waste</span>
+    <span class="chip">Digital divide</span>
+    <span class="chip">Cyber law</span>
+  </div>
+  <div class="hero__rule"></div>
+</header>
+
+<nav class="pillnav">
+  <div class="wrap pillnav__in">
+    <a href="#story">Story</a>
+    <a href="#footprint">Footprint</a>
+    <a href="#cyber">Cyber safety</a>
+    <a href="#malware">Malware</a>
+    <a href="#divide">Divide</a>
+    <a href="#ewaste">E-waste</a>
+    <a href="#ipr">IPR</a>
+    <a href="#privacy">Privacy</a>
+    <a href="#netiquette">Netiquette</a>
+    <a href="#health">Health</a>
+    <a href="#green">Green IT</a>
+    <a href="#ai">AI</a>
+    <a href="#law">Law</a>
+    <a href="#revision">Revision</a>
+  </div>
+</nav>
+
+<!-- ================= STORY ================= -->
+<section class="sec wrap" id="story">
+  <div class="sec__head reveal">
+    <div class="sec__num">01</div>
+    <div>
+      <h2>Story: Riya's one week</h2>
+      <p>Riya is a Class 11 student. This week she got her first smartphone — and with it, seven lessons that cover this entire chapter. Scroll on; the story moves with you.</p>
+    </div>
+  </div>
+
+  <div class="story" id="story">
+    <div class="story__rail"><div class="story__fill" id="storyFill"></div></div>
+
+    <article class="step reveal">
+      <div class="step__dot">1</div>
+      <div class="step__card">
+        <svg class="step__art" viewBox="0 0 64 64" fill="none" stroke="var(--terra)" stroke-width="2.2" stroke-linecap="round">
+          <rect x="20" y="6" width="24" height="52" rx="5"/><line x1="29" y1="51" x2="35" y2="51"/>
+          <path d="M8 22c-3 4-3 16 0 20M56 22c3 4 3 16 0 20" stroke="var(--sage)"/>
+        </svg>
+        <div class="step__day">Monday</div>
+        <h3>The first day, the first trail</h3>
+        <p>Riya made a profile, posted two selfies and signed up for a quiz app. Without noticing, she had started her <b>digital footprint</b> — some of it deliberate (active), the rest recorded quietly (passive: cookies, IP address, browsing time).</p>
+        <div class="step__learn"><b>Lesson:</b> everything that goes online leaves a mark — and that mark lasts.</div>
+      </div>
+    </article>
+
+    <article class="step reveal">
+      <div class="step__dot">2</div>
+      <div class="step__card">
+        <svg class="step__art" viewBox="0 0 64 64" fill="none" stroke="var(--gold)" stroke-width="2.2" stroke-linecap="round">
+          <rect x="6" y="14" width="52" height="36" rx="4"/><path d="M6 18l26 18 26-18"/>
+          <circle cx="50" cy="46" r="9" fill="var(--surface)" stroke="var(--rose)"/><path d="M46 46l3 3 6-6" stroke="var(--rose)"/>
+        </svg>
+        <div class="step__day">Tuesday</div>
+        <h3>“You won ₹5 lakh”</h3>
+        <p>An email arrived — a page that looked exactly like her bank, and a link. Riya checked the address first: <code>sbi-kyc-update.xyz</code>, not the bank's domain. It was <b>phishing</b>. She did not click, and reported the mail as spam.</p>
+        <div class="step__learn"><b>Lesson:</b> a message that creates greed or fear is a warning. Check the URL, never click blind.</div>
+      </div>
+    </article>
+
+    <article class="step reveal">
+      <div class="step__dot">3</div>
+      <div class="step__card">
+        <svg class="step__art" viewBox="0 0 64 64" fill="none" stroke="var(--sage)" stroke-width="2.2" stroke-linecap="round">
+          <path d="M16 10h20l12 12v32H16z"/><path d="M36 10v12h12"/>
+          <circle cx="32" cy="38" r="9" stroke="var(--sage)"/><path d="M32 34v5l3 3" stroke="var(--sage)"/>
+        </svg>
+        <div class="step__day">Wednesday</div>
+        <h3>“Bank officer” on the phone</h3>
+        <p>A caller said her account would be closed and asked for the OTP. Riya hung up. Her account had <b>2FA</b>, so even a leaked password would not open it. She blocked the number and confirmed with the bank on its official line.</p>
+        <div class="step__learn"><b>Lesson:</b> no bank ever asks for an OTP, PIN or CVV. The OTP is the key to the transaction itself.</div>
+      </div>
+    </article>
+
+    <article class="step reveal">
+      <div class="step__dot">4</div>
+      <div class="step__card">
+        <svg class="step__art" viewBox="0 0 64 64" fill="none" stroke="var(--rose)" stroke-width="2.2" stroke-linecap="round">
+          <circle cx="24" cy="22" r="8"/><path d="M8 50c0-9 7-14 16-14s16 5 16 14"/>
+          <circle cx="46" cy="20" r="6"/><path d="M40 34c8 1 14 6 14 14"/>
+          <path d="M30 12l14 16M44 12L30 28" stroke="var(--rose)" stroke-width="2"/>
+        </svg>
+        <div class="step__day">Thursday</div>
+        <h3>Mockery in the class group</h3>
+        <p>A classmate's photo drew insulting comments in the group. Riya took screenshots, told the admin and the teacher, had the messages removed and stood by the victim. This was <b>cyber bullying</b> — staying silent is also participation.</p>
+        <div class="step__learn"><b>Lesson:</b> keep proof → block and report → tell an adult → complain at cybercrime.gov.in if needed.</div>
+      </div>
+    </article>
+
+    <article class="step reveal">
+      <div class="step__dot">5</div>
+      <div class="step__card">
+        <svg class="step__art" viewBox="0 0 64 64" fill="none" stroke="var(--gold)" stroke-width="2.2" stroke-linecap="round">
+          <path d="M14 46l6-26h24l6 26z"/><path d="M20 20l-6-8M44 20l6-8"/>
+          <path d="M26 32l12 12M38 32L26 44" stroke="var(--sage)"/>
+        </svg>
+        <div class="step__day">Friday</div>
+        <h3>Selling the old phone</h3>
+        <p>An eight-year-old laptop and a dead phone lay at home. Riya backed up the data, did a <b>factory reset</b>, logged out of every account, and handed both to a certified e-waste recycler — not the dustbin, not a bonfire.</p>
+        <div class="step__learn"><b>Lesson:</b> e-waste is poison plus data, a double risk. Follow the 3R: Reduce, Reuse, Recycle.</div>
+      </div>
+    </article>
+
+    <article class="step reveal">
+      <div class="step__dot">6</div>
+      <div class="step__card">
+        <svg class="step__art" viewBox="0 0 64 64" fill="none" stroke="var(--sage)" stroke-width="2.2" stroke-linecap="round">
+          <path d="M8 52h48"/><path d="M16 52V28l16-12 16 12v24"/>
+          <path d="M26 40h12M32 34v12" stroke="var(--gold)"/>
+          <path d="M8 20c6-6 12-6 18 0M38 20c6-6 12-6 18 0" stroke="var(--sage)" stroke-width="1.8"/>
+        </svg>
+        <div class="step__day">Saturday</div>
+        <h3>Her friend missed class</h3>
+        <p>Pooja, a friend in the village, missed the online class — no network at home, costly data, nobody to teach her. That is the <b>digital divide</b>. Riya told her about the CSC centre at the panchayat and about downloaded lectures.</p>
+        <div class="step__learn"><b>Lesson:</b> the divide is not only about devices — access, cost, skills and language all separate people.</div>
+      </div>
+    </article>
+
+    <article class="step reveal">
+      <div class="step__dot">7</div>
+      <div class="step__card">
+        <svg class="step__art" viewBox="0 0 64 64" fill="none" stroke="var(--terra)" stroke-width="2.2" stroke-linecap="round">
+          <circle cx="32" cy="26" r="16"/><path d="M32 10v6M32 36v6M16 26h6M42 26h6"/>
+          <path d="M22 46h20M26 52h12" stroke="var(--sage)"/>
+        </svg>
+        <div class="step__day">Sunday</div>
+        <h3>Riya's “digital citizenship” list</h3>
+        <p>Riya wrote her own rules on one page: strong separate passwords, 2FA everywhere, a weekly privacy-settings check, no forwarding without proof, respect for others' privacy, a limit on screen time, and proper disposal of old devices.</p>
+        <div class="step__learn"><b>Lesson:</b> technology is neither good nor bad by itself — responsible use is what we call digital citizenship.</div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ================= 1 FOOTPRINT ================= -->
+<section class="sec wrap" id="footprint">
+  <div class="sec__head reveal">
+    <div class="sec__num">02</div>
+    <div>
+      <h2>Digital footprint</h2>
+      <p>The digital trail left by everything we do online — and the base of our online reputation.</p>
+    </div>
+  </div>
+
+  <div class="grid grid--2">
+    <div class="card card--s reveal">
+      <div class="label label--s">Active</div>
+      <h3>What we do knowingly</h3>
+      <ul class="tick">
+        <li>Social media posts, comments and likes</li>
+        <li>Photos and videos we upload</li>
+        <li>Forms, surveys and sign-ups</li>
+        <li>Emails, chats and online reviews</li>
+      </ul>
+    </div>
+    <div class="card card--t reveal">
+      <div class="label">Passive</div>
+      <h3>What is recorded automatically</h3>
+      <ul class="dot">
+        <li>IP address and location</li>
+        <li>Browser history and cookies</li>
+        <li>Device and operating-system details</li>
+        <li>Time spent per page, clicks and searches</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="note note--warn reveal"><strong>Risk:</strong> a footprint never fully disappears — screenshots, search-engine caches and web archives survive. It can lead to identity theft, stalking, bullying and damage to reputation.</div>
+
+  <div class="card card--flat reveal">
+    <div class="label label--g">Six ways to control it</div>
+    <div class="grid grid--3">
+      <ul class="tick"><li>Think before posting</li><li>Strict privacy settings</li></ul>
+      <ul class="tick"><li>No personal data in public</li><li>Review old posts</li></ul>
+      <ul class="tick"><li>Limit cookies and tracking</li><li>Close unused accounts</li></ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 2 CYBER ================= -->
+<section class="sec wrap" id="cyber">
+  <div class="sec__head reveal">
+    <div class="sec__num">03</div>
+    <div>
+      <h2>Cyber safety and cyber crime</h2>
+      <p>Cyber crime = an unlawful act using a computer or network. Cyber security = the practices that prevent it.</p>
+    </div>
+  </div>
+
+  <div class="tbl-wrap reveal">
+    <div class="tbl-scroll">
+      <table class="data">
+        <thead><tr><th>Threat</th><th>What it does</th><th>Stay safe</th></tr></thead>
+        <tbody>
+          <tr><td>Phishing</td><td>Fake mail or site steals passwords, OTPs, card data</td><td>Check the URL, never click, never share an OTP</td></tr>
+          <tr><td>Ransomware</td><td>Encrypts files and demands money</td><td>Regular backups, updates, antivirus</td></tr>
+          <tr><td>Identity theft</td><td>Uses your data to commit fraud in your name</td><td>Do not share documents, use 2FA and strong passwords</td></tr>
+          <tr><td>Cyber bullying</td><td>Abuse, threats, trolling</td><td>Block, report, keep proof, tell an adult</td></tr>
+          <tr><td>Spyware / keylogger</td><td>Secretly records keystrokes and passwords</td><td>Apps only from official stores, check permissions</td></tr>
+          <tr><td>Spam</td><td>Unwanted bulk mail, often with fraud links</td><td>Spam filter, never reply, block the sender</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi reveal"><div class="kpi__v">2FA</div><div class="kpi__l">Most effective single step</div></div>
+    <div class="kpi reveal"><div class="kpi__v" data-count="1930">1930</div><div class="kpi__l">Financial fraud helpline</div></div>
+    <div class="kpi reveal"><div class="kpi__v">3R</div><div class="kpi__l">E-waste rule</div></div>
+    <div class="kpi reveal"><div class="kpi__v">20-20-20</div><div class="kpi__l">Eye-care rule</div></div>
+  </div>
+
+  <div class="grid grid--2">
+    <div class="card card--t reveal">
+      <div class="label">Safety habits</div>
+      <ul class="tick">
+        <li>A long, different password for every account</li>
+        <li>Keep 2FA switched on</li>
+        <li>Never share OTP, PIN or CVV</li>
+        <li>No banking on public Wi-Fi</li>
+        <li>Software updates and regular backups</li>
+      </ul>
+    </div>
+    <div class="card card--r reveal">
+      <div class="label label--r">Where to report</div>
+      <ul class="dot">
+        <li><b>cybercrime.gov.in</b> — the reporting portal</li>
+        <li><b>1930</b> — financial fraud (call fast)</li>
+        <li><b>1098</b> — cases involving children</li>
+        <li><b>1909</b> — report spam SMS</li>
+        <li>Keep proof: screenshots, mail headers, receipts</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 3 MALWARE ================= -->
+<section class="sec wrap" id="malware">
+  <div class="sec__head reveal">
+    <div class="sec__num">04</div>
+    <div>
+      <h2>Types of malware</h2>
+      <p>Malware (malicious software) is written to damage a system, steal data or open unauthorised access.</p>
+    </div>
+  </div>
+
+  <div class="grid grid--3">
+    <div class="card card--t reveal"><h3>Virus</h3><p>Attaches to a file and spreads when it runs; damages files and the boot sector.</p></div>
+    <div class="card card--g reveal"><h3>Worm</h3><p>Spreads by itself across a network with no host file, eating bandwidth as it goes.</p></div>
+    <div class="card card--s reveal"><h3>Trojan</h3><p>Arrives as a useful app, then opens a back door or steals data.</p></div>
+    <div class="card card--r reveal"><h3>Spyware / keylogger</h3><p>Quietly records keystrokes, passwords and screens and sends them out.</p></div>
+    <div class="card card--t reveal"><h3>Adware</h3><p>Floods the screen with unwanted ads and hijacks the browser.</p></div>
+    <div class="card card--g reveal"><h3>Ransomware</h3><p>Encrypts files and demands a ransom — backups are the real defence.</p></div>
+  </div>
+
+  <div class="note reveal"><strong>Symptoms:</strong> a slow computer, constant pop-ups, unknown programs starting by themselves, files vanishing, heavy network use, antivirus switching itself off.</div>
+</section>
+
+<!-- ================= 4 DIVIDE ================= -->
+<section class="sec wrap" id="divide">
+  <div class="sec__head reveal">
+    <div class="sec__num">05</div>
+    <div>
+      <h2>The digital divide</h2>
+      <p>Inequality in access to digital technology — not only “is there internet” but also “can it actually be used”.</p>
+    </div>
+  </div>
+
+  <div class="grid grid--2">
+    <div class="card card--t reveal">
+      <div class="label">Causes</div>
+      <ul class="dot">
+        <li><b>Access:</b> weak networks and power cuts in villages</li>
+        <li><b>Affordability:</b> expensive devices and data</li>
+        <li><b>Skills:</b> little digital literacy or training</li>
+        <li><b>Language and content:</b> little useful local-language material</li>
+      </ul>
+    </div>
+    <div class="card card--s reveal">
+      <div class="label label--s">Solutions</div>
+      <ul class="tick">
+        <li>Cheap broadband, public Wi-Fi, reliable power</li>
+        <li>Digital India, CSC and community centres</li>
+        <li>School computer labs and teacher training</li>
+        <li>Local-language content and literacy camps</li>
+        <li>Assistive technology for persons with disabilities</li>
+      </ul>
+    </div>
+  </div>
+  <div class="note note--warn reveal"><strong>Most affected:</strong> rural areas, poor families, girls and women, the elderly, persons with disabilities and unorganised workers — for them online education, services and jobs stay out of reach.</div>
+</section>
+
+<!-- ================= 5 E-WASTE ================= -->
+<section class="sec wrap" id="ewaste">
+  <div class="sec__head reveal">
+    <div class="sec__num">06</div>
+    <div>
+      <h2>E-waste</h2>
+      <p>Discarded electronic devices — phones, computers, chargers, batteries, bulbs, TVs, printers and cables.</p>
+    </div>
+  </div>
+
+  <div class="grid grid--3">
+    <div class="card card--s reveal"><div class="label label--s">Reduce</div><p>Buy only what is needed; think repair or upgrade before replacing.</p></div>
+    <div class="card card--g reveal"><div class="label label--g">Reuse</div><p>Donate, sell or repurpose a device that still works.</p></div>
+    <div class="card card--t reveal"><div class="label">Recycle</div><p>Give it to a certified e-waste recycler or the maker's take-back scheme.</p></div>
+  </div>
+
+  <div class="grid grid--2" style="margin-top:16px">
+    <div class="card card--r reveal">
+      <div class="label label--r">Hazards</div>
+      <ul class="dot">
+        <li>Lead, mercury, cadmium and arsenic reach soil and water</li>
+        <li>Open burning releases toxic gases such as dioxins</li>
+        <li>Workers and children suffer in informal recycling</li>
+        <li>Data can be recovered from a discarded device</li>
+      </ul>
+    </div>
+    <div class="card card--s reveal">
+      <div class="label label--s">Right practice</div>
+      <ul class="tick">
+        <li>Never in normal waste, never burnt</li>
+        <li>Erase data fully before disposal</li>
+        <li>EPR — the maker's take-back duty</li>
+        <li>Buy energy-efficient, durable devices</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 6 IPR ================= -->
+<section class="sec wrap" id="ipr">
+  <div class="sec__head reveal">
+    <div class="sec__num">07</div>
+    <div>
+      <h2>Intellectual property and licences</h2>
+      <p>Legal rights over creations of the mind — an incentive for the creator and protection against copying.</p>
+    </div>
+  </div>
+
+  <div class="tbl-wrap reveal">
+    <div class="tbl-scroll">
+      <table class="data">
+        <thead><tr><th>Right</th><th>Covers</th><th>Example</th></tr></thead>
+        <tbody>
+          <tr><td>Copyright</td><td>Creative works</td><td>Books, songs, films, software code</td></tr>
+          <tr><td>Patent</td><td>A new, useful invention</td><td>A new machine or technical process</td></tr>
+          <tr><td>Trademark</td><td>Brand name, logo, identity mark</td><td>A company name or product symbol</td></tr>
+          <tr><td>Industrial design</td><td>The shape or look of a product</td><td>A bottle or a phone's design</td></tr>
+          <tr><td>Geographical indication</td><td>A region's special product</td><td>Darjeeling tea, Banarasi saree</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="grid grid--2">
+    <div class="card card--r reveal">
+      <div class="label label--r">Software piracy</div>
+      <p>Copying, sharing or selling software without a licence — a copyright violation. Forms: soft lifting, hard-disk loading, internet piracy (cracks and key generators), counterfeiting.</p>
+      <p>Harm: legal action, the risk of viruses and malware, no updates or support.</p>
+    </div>
+    <div class="card card--s reveal">
+      <div class="label label--s">Licence types</div>
+      <ul class="dot">
+        <li><b>Proprietary:</b> paid, limited use, code secret</li>
+        <li><b>Open source:</b> code available, modify and share (Linux, Python)</li>
+        <li><b>Freeware:</b> free, but the code stays closed</li>
+        <li><b>Shareware:</b> free trial, payment later</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 7 PRIVACY ================= -->
+<section class="sec wrap" id="privacy">
+  <div class="sec__head reveal">
+    <div class="sec__num">08</div>
+    <div>
+      <h2>Data privacy and cookies</h2>
+      <p>Privacy is control over your own data: which data, given to whom, used how. Security is the technical protection; privacy is about rights and consent.</p>
+    </div>
+  </div>
+
+  <div class="grid grid--3">
+    <div class="card reveal"><h3>Session cookies</h3><p>Keep you logged in; they end when the browser closes.</p></div>
+    <div class="card reveal"><h3>Persistent cookies</h3><p>Remember language, preferences and “remember me” settings.</p></div>
+    <div class="card reveal"><h3>Third-party cookies</h3><p>Ad companies join activity across many sites to build a profile.</p></div>
+  </div>
+
+  <div class="note note--ok reveal"><strong>Law:</strong> in India the <b>DPDP Act 2023</b> sets rules for collecting and using personal data and gives rights of consent and grievance; cyber crimes fall under the <b>IT Act 2000</b>.</div>
+</section>
+
+<!-- ================= 8 NETIQUETTE ================= -->
+<section class="sec wrap" id="netiquette">
+  <div class="sec__head reveal">
+    <div class="sec__num">09</div>
+    <div>
+      <h2>Netiquette and social media manners</h2>
+      <p>Netiquette = net + etiquette, the rules of online behaviour. Written words carry no tone, so clarity and respect matter.</p>
+    </div>
+  </div>
+  <div class="grid grid--2">
+    <div class="card card--s reveal">
+      <div class="label label--s">Do</div>
+      <ul class="tick">
+        <li>A clear subject line, short and specific</li>
+        <li>Respect others' privacy and copyright</li>
+        <li>Be kind about mistakes, never humiliate publicly</li>
+        <li>Give information with its source</li>
+      </ul>
+    </div>
+    <div class="card card--r reveal">
+      <div class="label label--r">Do not</div>
+      <ul class="dot">
+        <li>Write in ALL CAPS (it reads as shouting)</li>
+        <li>Send spam, chain mails or rumours</li>
+        <li>Fire off angry messages (flaming)</li>
+        <li>Forward anything unverified</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 9 HEALTH ================= -->
+<section class="sec wrap" id="health">
+  <div class="sec__head reveal">
+    <div class="sec__num">10</div>
+    <div>
+      <h2>Health effects and ergonomics</h2>
+      <p>Long screen hours and poor posture take a toll. The fix is simple — it only has to become a habit.</p>
+    </div>
+  </div>
+  <div class="grid grid--2">
+    <div class="card card--r reveal">
+      <div class="label label--r">Problems</div>
+      <ul class="dot">
+        <li>Eye strain: dryness, burning, blurred vision, headache</li>
+        <li>RSI: pain in wrist, fingers and shoulder</li>
+        <li>Neck, waist and back pain</li>
+        <li>Fatigue, less sleep, physical inactivity</li>
+      </ul>
+    </div>
+    <div class="card card--s reveal">
+      <div class="label label--s">Prevention</div>
+      <ul class="tick">
+        <li><b>20-20-20:</b> every 20 minutes look 20 feet away for 20 seconds</li>
+        <li>Screen top at eye level, distance 50–70 cm</li>
+        <li>Elbows at 90°, feet on the floor, back supported</li>
+        <li>A 5-minute break and stretch every hour</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 10 GREEN ================= -->
+<section class="sec wrap" id="green">
+  <div class="sec__head reveal">
+    <div class="sec__num">11</div>
+    <div>
+      <h2>Green computing</h2>
+      <p>Energy-efficient, environment-friendly computing — less electricity, less carbon, less e-waste.</p>
+    </div>
+  </div>
+  <div class="grid grid--3">
+    <div class="card reveal"><h3>Devices</h3><p>LED monitors, Energy Star or BEE-rated equipment, print only when needed.</p></div>
+    <div class="card reveal"><h3>Usage</h3><p>Sleep or hibernate, switch off when idle, unplug chargers, virtualise servers.</p></div>
+    <div class="card reveal"><h3>Disposal</h3><p>The 3R, take-back schemes, certified recycling, longer device life.</p></div>
+  </div>
+</section>
+
+<!-- ================= 11 AI ================= -->
+<section class="sec wrap" id="ai">
+  <div class="sec__head reveal">
+    <div class="sec__num">12</div>
+    <div>
+      <h2>AI and automation: the social impact</h2>
+      <p>AI is a tool — its effect depends on the rules and values with which society adopts it.</p>
+    </div>
+  </div>
+  <div class="grid grid--2">
+    <div class="card card--s reveal">
+      <div class="label label--s">Benefits</div>
+      <ul class="tick">
+        <li>Earlier diagnosis in medicine, advice in farming</li>
+        <li>Translation and voice assistants (a boon for the disabled)</li>
+        <li>24x7 service through chatbots, new kinds of jobs</li>
+      </ul>
+    </div>
+    <div class="card card--r reveal">
+      <div class="label label--r">Challenges</div>
+      <ul class="dot">
+        <li>Pressure on repetitive jobs, a widening skills gap</li>
+        <li>Bias — discrimination learnt from training data</li>
+        <li>Questions of privacy, transparency and accountability</li>
+        <li>Deepfakes and misinformation</li>
+      </ul>
+    </div>
+  </div>
+  <div class="note reveal"><strong>Remedies:</strong> diverse and balanced data, fairness audits, transparent AI, human oversight (human in the loop), data-protection law and continuous retraining.</div>
+</section>
+
+<!-- ================= 12 LAW ================= -->
+<section class="sec wrap" id="law">
+  <div class="sec__head reveal">
+    <div class="sec__num">13</div>
+    <div>
+      <h2>Cyber law in India and how to complain</h2>
+      <p>The law works only when a crime is reported — hiding it out of shame or fear only increases the damage.</p>
+    </div>
+  </div>
+  <div class="tbl-wrap reveal">
+    <div class="tbl-scroll">
+      <table class="data">
+        <thead><tr><th>Law / section</th><th>What it covers</th></tr></thead>
+        <tbody>
+          <tr><td>IT Act 2000 (amended 2008)</td><td>India's main cyber law — legal recognition of electronic documents, definition of cyber crimes</td></tr>
+          <tr><td>Section 66C</td><td>Identity theft — misuse of another's password or digital signature</td></tr>
+          <tr><td>Section 66D</td><td>Cheating by impersonation</td></tr>
+          <tr><td>Section 66E</td><td>Violation of privacy — sharing private images without consent</td></tr>
+          <tr><td>Section 67</td><td>Publishing obscene material</td></tr>
+          <tr><td>DPDP Act 2023</td><td>Protection of personal data — consent, purpose limitation, right to complain</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="note note--warn reveal"><strong>Four steps to complain:</strong> (1) preserve evidence — screenshots, mails, receipts (2) inform the bank or platform at once, block the card or change passwords (3) complain at cybercrime.gov.in or call 1930 (4) file an FIR with the local cyber cell if needed.</div>
+</section>
+
+<!-- ================= REVISION ================= -->
+<section class="sec wrap" id="revision">
+  <div class="sec__head reveal">
+    <div class="sec__num">14</div>
+    <div>
+      <h2>Revision: the whole chapter at a glance</h2>
+      <p>Run through this table before the exam — every row is a likely question.</p>
+    </div>
+  </div>
+  <div class="tbl-wrap reveal">
+    <div class="tbl-scroll">
+      <table class="data">
+        <thead><tr><th>Topic</th><th>What to remember</th></tr></thead>
+        <tbody>
+          <tr><td>Digital footprint</td><td>Active (deliberate) + passive (cookies, IP); never fully erased</td></tr>
+          <tr><td>Phishing</td><td>Fake mail or site; no bank ever asks for an OTP</td></tr>
+          <tr><td>2FA</td><td>Password plus a second factor; the most effective single step</td></tr>
+          <tr><td>Malware</td><td>Virus (file), worm (self-spreading), Trojan (disguised), spyware (spy)</td></tr>
+          <tr><td>Digital divide</td><td>Inequality of access, cost, skills and language</td></tr>
+          <tr><td>E-waste</td><td>3R + EPR; toxic lead and mercury</td></tr>
+          <tr><td>IPR</td><td>Copyright, patent, trademark, design, GI</td></tr>
+          <tr><td>Privacy</td><td>Cookies, consent, DPDP Act 2023</td></tr>
+          <tr><td>Health</td><td>20-20-20, correct posture, breaks</td></tr>
+          <tr><td>Law</td><td>IT Act 2000 — 66C, 66D, 66E, 67</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="grid grid--2">
+    <div class="card card--flat reveal">
+      <div class="label label--g">Exam tips</div>
+      <ul class="dot">
+        <li>Write in the pattern <b>point + example + conclusion</b>.</li>
+        <li>In a case question, name the problem first (“this is phishing”).</li>
+        <li>For safety answers, include three things: technology, habit, reporting.</li>
+      </ul>
+    </div>
+    <div class="card card--flat reveal">
+      <div class="label">Quick glossary</div>
+      <ul class="dot">
+        <li><b>Phishing</b> — trapping you in a net</li>
+        <li><b>Spoofing</b> — faking an identity</li>
+        <li><b>EPR</b> — the producer's take-back duty</li>
+        <li><b>Netiquette</b> — online etiquette</li>
+        <li><b>Deepfake</b> — an AI-made fake video</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap foot__grid">
+    <div>
+      <p><strong>Class 11 Computer Science · Chapter 11 — Societal Impact</strong><br>
+      Notes prepared to match the UP Board, CBSE and ISC syllabus.</p>
+      <p style="font-size:13px; margin:0">For practice questions, see the solved PDF for this chapter.</p>
+    </div>
+    <div style="font-family:var(--font-mono); font-size:11px; letter-spacing:.1em; text-transform:uppercase">Notes · 2026</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var bar=document.getElementById('bar');
+  var story=document.getElementById('story');
+  var fill=document.getElementById('storyFill');
+  function onScroll(){
+    var h=document.documentElement;
+    var max=h.scrollHeight-h.clientHeight;
+    bar.style.width=(max>0?(h.scrollTop/max)*100:0)+'%';
+    if(story&&fill){
+      var r=story.getBoundingClientRect();
+      var vh=window.innerHeight;
+      var p=(vh-r.top)/(r.height);
+      p=Math.max(0,Math.min(1,p));
+      fill.style.height=(p*100)+'%';
+    }
+  }
+  addEventListener('scroll',onScroll,{passive:true});
+  addEventListener('resize',onScroll);
+  onScroll();
+
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  },{threshold:.14, rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.reveal').forEach(function(el,i){
+    el.style.transitionDelay=Math.min(i%4,3)*60+'ms';
+    io.observe(el);
+  });
+
+  document.querySelectorAll('[data-count]').forEach(function(el){
+    var target=parseFloat(el.getAttribute('data-count'));
+    var suffix=el.getAttribute('data-suffix')||'';
+    var prefix=el.getAttribute('data-prefix')||'';
+    var started=false;
+    var obs=new IntersectionObserver(function(es){
+      es.forEach(function(en){
+        if(en.isIntersecting&&!started){
+          started=true;
+          var t0=performance.now(), dur=900;
+          function tick(t){
+            var k=Math.min(1,(t-t0)/dur);
+            var v=target*k;
+            el.textContent=prefix+(target%1?v.toFixed(1):Math.round(v))+suffix;
+            if(k<1) requestAnimationFrame(tick);
+          }
+          requestAnimationFrame(tick);
+        }
+      });
+    },{threshold:.6});
+    obs.observe(el);
+  });
+
+  var btn=document.getElementById('theme');
+  btn.addEventListener('click',function(){
+    var cur=document.documentElement.getAttribute('data-theme');
+    document.documentElement.setAttribute('data-theme',cur==='dark'?'light':'dark');
+    btn.textContent=cur==='dark'?'☾':'☀';
+  });
+})();
+</script>
+</body>
+</html>

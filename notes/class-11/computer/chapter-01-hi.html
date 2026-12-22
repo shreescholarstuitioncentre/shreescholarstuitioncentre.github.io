@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Class 11 Computer Science — अध्याय 1: कंप्यूटर सिस्टम (नोट्स)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Serif+Devanagari:wght@400;600&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --font-display:'Instrument Serif', 'Noto Serif Devanagari', Georgia, 'Times New Roman', serif;
+  --font-body:'IBM Plex Sans', 'Noto Sans Devanagari', 'Segoe UI', system-ui, sans-serif;
+  --font-mono:'IBM Plex Mono', ui-monospace, 'SF Mono', Consolas, monospace;
+  --bg:#faf7f2; --surface:#ffffff; --surface-2:#f4efe7; --ink:#241c15; --ink-2:#5b5048;
+  --line:rgba(36,28,21,.12); --line-2:rgba(36,28,21,.22);
+  --terra:#b8451f; --terra-dim:rgba(184,69,31,.10);
+  --sage:#5a7d2a; --sage-dim:rgba(90,125,42,.12);
+  --gold:#a5761b; --gold-dim:rgba(165,118,27,.12);
+  --rose:#9b2c3d; --rose-dim:rgba(155,44,61,.10);
+  --shadow:0 1px 2px rgba(36,28,21,.06), 0 8px 24px -12px rgba(36,28,21,.18);
+  --maxw:1080px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#14110e; --surface:#1c1815; --surface-2:#241f1a; --ink:#f3ece3; --ink-2:#b3a698;
+    --line:rgba(243,236,227,.12); --line-2:rgba(243,236,227,.22);
+    --terra:#e07a4f; --terra-dim:rgba(224,122,79,.14);
+    --sage:#9dc06a; --sage-dim:rgba(157,192,106,.14);
+    --gold:#dcb055; --gold-dim:rgba(220,176,85,.14);
+    --rose:#e88495; --rose-dim:rgba(232,132,149,.14);
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 12px 30px -14px rgba(0,0,0,.6);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; scroll-padding-top:76px}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:var(--font-body); font-size:17px; line-height:1.72;
+  overflow-wrap:break-word; -webkit-font-smoothing:antialiased;
+  background-image:
+    radial-gradient(ellipse 70% 50% at 12% -6%, var(--terra-dim) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 92% 4%, var(--sage-dim) 0%, transparent 60%),
+    radial-gradient(circle, var(--line) 1px, transparent 1px);
+  background-size:auto, auto, 26px 26px;
+}
+.wrap{max-width:var(--maxw); margin:0 auto; padding:0 24px}
+h1,h2,h3,h4{font-family:var(--font-display); font-weight:600; letter-spacing:-.01em; line-height:1.18; margin:0}
+p{margin:0 0 1em}
+a{color:var(--terra); text-decoration-thickness:1px; text-underline-offset:3px}
+code{font-family:var(--font-mono); font-size:.86em; background:var(--terra-dim); color:var(--terra); padding:1px 5px; border-radius:4px}
+
+/* progress + theme */
+#bar{position:fixed; top:0; left:0; height:3px; width:0%; background:var(--terra); z-index:60; transition:width .1s linear}
+#theme{position:fixed; top:14px; right:16px; z-index:60; width:38px; height:38px; border-radius:50%;
+  border:1px solid var(--line-2); background:var(--surface); color:var(--ink); cursor:pointer; font-size:15px; box-shadow:var(--shadow)}
+#theme:hover{border-color:var(--terra); color:var(--terra)}
+
+/* hero */
+.hero{padding:78px 0 40px; position:relative}
+.hero__kicker{font-family:var(--font-mono); font-size:11.5px; letter-spacing:.22em; text-transform:uppercase; color:var(--terra); margin-bottom:18px}
+.hero__title{font-size:clamp(42px,7vw,78px); line-height:.98; letter-spacing:-.03em}
+.hero__sub{font-size:clamp(17px,1.5vw,21px); color:var(--ink-2); max-width:62ch; margin-top:18px}
+.hero__chips{display:flex; flex-wrap:wrap; gap:8px; margin-top:26px}
+.chip{font-family:var(--font-mono); font-size:11px; letter-spacing:.06em; text-transform:uppercase;
+  padding:5px 11px; border-radius:999px; border:1px solid var(--line-2); color:var(--ink-2); background:var(--surface)}
+.chip--t{color:var(--terra); border-color:var(--terra); background:var(--terra-dim)}
+.hero__rule{height:1px; background:linear-gradient(90deg,var(--line-2),transparent); margin:34px 0 0}
+
+/* nav */
+.pillnav{position:sticky; top:0; z-index:50; background:color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter:blur(10px); border-bottom:1px solid var(--line); padding:10px 0}
+.pillnav__in{display:flex; gap:6px; overflow-x:auto; scrollbar-width:none}
+.pillnav__in::-webkit-scrollbar{display:none}
+.pillnav a{flex:0 0 auto; font-family:var(--font-mono); font-size:11px; letter-spacing:.04em;
+  padding:6px 11px; border-radius:999px; color:var(--ink-2); text-decoration:none; border:1px solid transparent}
+.pillnav a:hover{color:var(--terra); border-color:var(--line-2); background:var(--surface)}
+
+/* section heads */
+.sec{padding:64px 0 8px}
+.sec__head{display:grid; grid-template-columns:64px 1fr; gap:18px; align-items:start; margin-bottom:26px}
+.sec__num{font-family:var(--font-mono); font-size:12px; letter-spacing:.1em; color:var(--terra);
+  border-top:2px solid var(--terra); padding-top:8px}
+.sec__head h2{font-size:clamp(27px,3.4vw,38px)}
+.sec__head p{color:var(--ink-2); margin:8px 0 0; max-width:70ch; font-size:16px}
+
+/* cards + grids */
+.grid{display:grid; gap:16px}
+.grid--2{grid-template-columns:repeat(2,1fr)}
+.grid--3{grid-template-columns:repeat(3,1fr)}
+.grid--auto{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.grid > *{min-width:0}
+.card{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:20px 22px; box-shadow:var(--shadow)}
+.card--flat{box-shadow:none; background:var(--surface-2)}
+.card--t{border-left:3px solid var(--terra)}
+.card--s{border-left:3px solid var(--sage)}
+.card--g{border-left:3px solid var(--gold)}
+.card--r{border-left:3px solid var(--rose)}
+.card h3{font-size:20px; margin-bottom:6px}
+.card h4{font-size:16px; font-family:var(--font-body); font-weight:700; letter-spacing:0; margin-bottom:4px}
+.card p{font-size:15px; color:var(--ink-2); margin-bottom:8px}
+.card p:last-child{margin-bottom:0}
+.label{font-family:var(--font-mono); font-size:10.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--terra); margin-bottom:10px; display:flex; align-items:center; gap:7px}
+.label::before{content:''; width:7px; height:7px; border-radius:50%; background:currentColor}
+.label--s{color:var(--sage)} .label--g{color:var(--gold)} .label--r{color:var(--rose)}
+
+ul.tick,ul.dot{list-style:none; padding:0; margin:0; font-size:15px; color:var(--ink-2)}
+ul.tick li,ul.dot li{position:relative; padding-left:20px; margin-bottom:7px}
+ul.tick li::before{content:'✓'; position:absolute; left:0; color:var(--sage); font-weight:700}
+ul.dot li::before{content:'›'; position:absolute; left:2px; color:var(--terra); font-weight:700}
+
+/* callouts */
+.note{border-radius:12px; padding:16px 20px; margin:22px 0; border-left:4px solid var(--gold);
+  background:var(--gold-dim); font-size:15px}
+.note strong{color:var(--ink)}
+.note--warn{border-color:var(--rose); background:var(--rose-dim)}
+.note--ok{border-color:var(--sage); background:var(--sage-dim)}
+
+/* tables */
+.tbl-wrap{background:var(--surface); border:1px solid var(--line); border-radius:14px; overflow:hidden; box-shadow:var(--shadow); margin:18px 0}
+.tbl-scroll{overflow-x:auto}
+table.data{width:100%; border-collapse:collapse; font-size:14.5px}
+table.data th{background:var(--surface-2); font-family:var(--font-mono); font-size:10.5px; letter-spacing:.1em;
+  text-transform:uppercase; color:var(--ink-2); text-align:left; padding:11px 14px; border-bottom:1px solid var(--line-2); white-space:nowrap}
+table.data td{padding:11px 14px; border-bottom:1px solid var(--line); vertical-align:top}
+table.data tbody tr:nth-child(even){background:color-mix(in srgb, var(--surface-2) 55%, transparent)}
+table.data tbody tr:last-child td{border-bottom:none}
+table.data td:first-child{font-weight:600; color:var(--ink)}
+
+/* kpi */
+.kpis{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:14px; margin:22px 0}
+.kpi{background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:16px 18px}
+.kpi__v{font-family:var(--font-display); font-size:34px; line-height:1; color:var(--terra); font-variant-numeric:tabular-nums}
+.kpi__l{font-family:var(--font-mono); font-size:10px; letter-spacing:.13em; text-transform:uppercase; color:var(--ink-2); margin-top:8px}
+
+/* story */
+.story{position:relative; margin-top:8px}
+.story__rail{position:absolute; left:23px; top:6px; bottom:6px; width:2px; background:var(--line-2); border-radius:2px; overflow:hidden}
+.story__fill{width:100%; height:0%; background:linear-gradient(180deg,var(--terra),var(--gold)); transition:height .18s ease-out}
+.step{position:relative; padding:0 0 30px 64px}
+.step__dot{position:absolute; left:8px; top:2px; width:32px; height:32px; border-radius:50%;
+  background:var(--surface); border:2px solid var(--terra); color:var(--terra); display:grid; place-items:center;
+  font-family:var(--font-mono); font-size:12px; font-weight:600; z-index:2}
+.step__card{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:18px 22px; box-shadow:var(--shadow)}
+.step__day{font-family:var(--font-mono); font-size:10.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--gold); margin-bottom:6px}
+.step__card h3{font-size:21px; margin-bottom:6px}
+.step__card p{font-size:15px; color:var(--ink-2); margin:0 0 10px}
+.step__learn{font-size:14px; border-top:1px dashed var(--line-2); padding-top:9px; color:var(--ink)}
+.step__learn b{color:var(--terra); font-weight:600}
+.step__art{float:right; margin:0 0 6px 14px; width:74px; height:74px; opacity:.95}
+@media (max-width:640px){ .step__art{display:none} .step{padding-left:52px} .story__rail{left:19px} .step__dot{left:4px} }
+
+/* reveal animation */
+.reveal{opacity:0; transform:translateY(16px); transition:opacity .55s ease, transform .55s ease}
+.reveal.in{opacity:1; transform:none}
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:.001ms !important; transition-duration:.001ms !important}
+  .reveal{opacity:1; transform:none}
+  html{scroll-behavior:auto}
+}
+
+/* footer */
+.foot{margin-top:70px; border-top:1px solid var(--line); padding:28px 0 60px; color:var(--ink-2); font-size:14px}
+.foot__grid{display:grid; grid-template-columns:1fr auto; gap:20px; align-items:end}
+.foot strong{color:var(--ink)}
+
+@media (max-width:820px){
+  .grid--2,.grid--3{grid-template-columns:1fr}
+  .sec__head{grid-template-columns:1fr; gap:6px}
+  .sec__num{border-top:none; border-left:2px solid var(--terra); padding:0 0 0 10px}
+  body{font-size:16px}
+  .hero{padding:56px 0 30px}
+}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<button id="theme" aria-label="Theme">☾</button>
+
+<header class="hero wrap">
+  <div class="hero__kicker">Class 11 · Computer Science · अध्याय 1</div>
+  <h1 class="hero__title">कंप्यूटर सिस्टम</h1>
+  <p class="hero__sub">कंप्यूटर एक मशीन है, पर उसके हिस्से और उनका काम समझ लें तो सब आसान हो जाता है — इनपुट से आउटपुट तक का सफ़र, मेमोरी, सॉफ्टवेयर और बूटिंग।</p>
+  <div class="hero__chips">
+    <span class="chip chip--t">कहानी + नोट्स</span>
+    <span class="chip">CPU</span>
+    <span class="chip">मेमोरी</span>
+    <span class="chip">I/O</span>
+    <span class="chip">सॉफ्टवेयर</span>
+  </div>
+  <div class="hero__rule"></div>
+</header>
+
+<nav class="pillnav">
+  <div class="wrap pillnav__in">
+    <a href="#story">कहानी</a>
+    <a href="#ipo">IPO चक्र</a>
+    <a href="#cpu">CPU</a>
+    <a href="#memory">मेमोरी</a>
+    <a href="#io">इनपुट/आउटपुट</a>
+    <a href="#software">सॉफ्टवेयर</a>
+    <a href="#os">ऑपरेटिंग सिस्टम</a>
+    <a href="#booting">बूटिंग</a>
+    <a href="#gen">पीढ़ियाँ</a>
+    <a href="#revision">रिवीजन</a>
+  </div>
+</nav>
+
+<section class="sec wrap" id="story">
+  <div class="sec__head reveal">
+    <div class="sec__num">01</div>
+    <div>
+      <h2>कहानी: स्कूल का नया कंप्यूटर लैब</h2>
+      <p>स्कूल में नया कंप्यूटर लैब खुला। मीरा ने एक हफ़्ते में उसके हर हिस्से को नाम से पहचानना सीख लिया।</p>
+    </div>
+  </div>
+
+  <div class="story" id="story">
+    <div class="story__rail"><div class="story__fill" id="storyFill"></div></div>
+
+    <article class="step reveal">
+      <div class="step__dot">1</div>
+      <div class="step__card">
+        <svg class="step__art" viewBox="0 0 64 64" fill="none" stroke="var(--terra)" stroke-width="2.2" stroke-linecap="round">
+          <rect x="8" y="14" width="32" height="22" rx="2"/><path d="M24 36v6H14v6h20v-6h-6v-6" stroke="var(--sage)"/>
+          <rect x="46" y="20" width="10" height="30" rx="2"/>
+        </svg>
+        <div class="step__day">सोमवार</div>
+        <h3>पहला दिन — हार्डवेयर के नाम</h3>
+        <p>मॉनिटर, कीबोर्ड, माउस और CPU का बक्सा — ये सब <b>हार्डवेयर</b> हैं, यानी छू सकने वाले हिस्से। मीरा ने सीखा कि CPU का बक्सा ही असली कंप्यूटर है — बाकी सब उससे बात करने के साधन हैं।</p>
+        <div class="step__learn"><b>सीख:</b> हार्डवेयर = भौतिक हिस्से; सॉफ्टवेयर = निर्देश जो उन्हें चलाते हैं।</div>
+      </div>
+    </article>
+
+    <article class="step reveal">
+      <div class="step__dot">2</div>
+      <div class="step__card">
+        <svg class="step__art" viewBox="0 0 64 64" fill="none" stroke="var(--gold)" stroke-width="2.2" stroke-linecap="round">
+          <rect x="6" y="22" width="14" height="20" rx="2"/><rect x="26" y="18" width="14" height="28" rx="2"/><rect x="46" y="22" width="14" height="20" rx="2"/>
+          <path d="M20 32h6M40 32h6" stroke="var(--sage)"/>
+        </svg>
+        <div class="step__day">मंगलवार</div>
+        <h3>टाइप किया, छपा आया — IPO</h3>
+        <p>मीरा ने कीबोर्ड से नाम टाइप किया (<b>Input</b>), CPU ने उसे संसाधित किया (<b>Process</b>) और मॉनिटर पर नाम दिखा (<b>Output</b>)। साथ में नाम मेमोरी में रखा गया (<b>Storage</b>)। यही इनपुट-प्रोसेस-आउटपुट चक्र है।</p>
+        <div class="step__learn"><b>सीख:</b> हर काम इन्हीं चार चरणों से गुज़रता है — इनपुट, प्रोसेस, आउटपुट, स्टोरेज।</div>
+      </div>
+    </article>
+
+    <article class="step reveal">
+      <div class="step__dot">3</div>
+      <div class="step__card">
+        <svg class="step__art" viewBox="0 0 64 64" fill="none" stroke="var(--sage)" stroke-width="2.2" stroke-linecap="round">
+          <rect x="16" y="16" width="32" height="32" rx="4"/><path d="M24 24h16v6H24zM24 34h16v6H24z" stroke="var(--sage)"/>
+        </svg>
+        <div class="step__day">बुधवार</div>
+        <h3>CPU के अंदर — दिमाग़</h3>
+        <p>CPU के दो हिस्से हैं: <b>ALU</b> जो जोड़-घटाना और तुलना करता है, और <b>CU</b> जो बताता है कि कौन-सा काम कब होगा। इनके साथ छोटे-छोटे <b>रजिस्टर</b> हैं, जो तुरंत काम आने वाला डेटा रखते हैं। गति <b>GHz</b> में नापी जाती है।</p>
+        <div class="step__learn"><b>सीख:</b> ALU = गणना, CU = नियंत्रण, रजिस्टर = सबसे तेज़ जगह।</div>
+      </div>
+    </article>
+
+    <article class="step reveal">
+      <div class="step__dot">4</div>
+      <div class="step__card">
+        <svg class="step__art" viewBox="0 0 64 64" fill="none" stroke="var(--gold)" stroke-width="2.2" stroke-linecap="round">
+          <rect x="14" y="12" width="36" height="12" rx="2"/><rect x="14" y="28" width="36" height="12" rx="2"/>
+          <rect x="14" y="44" width="36" height="8" rx="2"/>
+        </svg>
+        <div class="step__day">गुरुवार</div>
+        <h3>मेमोरी — काम वाली और स्थायी</h3>
+        <p>चल रहे प्रोग्राम <b>RAM</b> में रहते हैं, जो बिजली जाने पर खाली हो जाती है (<b>volatile</b>)। शुरुआती निर्देश <b>ROM</b> में स्थायी रूप से रहते हैं। और फ़ाइलें <b>हार्ड डिस्क/SSD</b> में सुरक्षित रहती हैं। बीच में <b>cache</b> बैठती है, जो CPU को तेज़ डेटा देती है।</p>
+        <div class="step__learn"><b>सीख:</b> रजिस्टर > cache > RAM > SSD/HDD — गति घटती, क्षमता बढ़ती।</div>
+      </div>
+    </article>
+
+    <article class="step reveal">
+      <div class="step__dot">5</div>
+      <div class="step__card">
+        <svg class="step__art" viewBox="0 0 64 64" fill="none" stroke="var(--terra)" stroke-width="2.2" stroke-linecap="round">
+          <path d="M12 22h40v20H12z"/><path d="M20 30h10M20 36h16" stroke="var(--sage)"/>
+          <path d="M22 48h20" stroke="var(--gold)"/>
+        </svg>
+        <div class="step__day">शुक्रवार</div>
+        <h3>सॉफ्टवेयर के दो परिवार</h3>
+        <p><b>सिस्टम सॉफ्टवेयर</b> मशीन को चलाता है — ऑपरेटिंग सिस्टम, डिवाइस ड्राइवर, भाषा अनुवादक और यूटिलिटी। <b>एप्लिकेशन सॉफ्टवेयर</b> हमारा काम करता है — MS Word, ब्राउज़र, गेम, कैलकुलेटर। दोनों मिलकर कंप्यूटर को उपयोगी बनाते हैं।</p>
+        <div class="step__learn"><b>सीख:</b> सिस्टम सॉफ्टवेयर = मशीन के लिए, एप्लिकेशन = हमारे लिए।</div>
+      </div>
+    </article>
+
+    <article class="step reveal">
+      <div class="step__dot">6</div>
+      <div class="step__card">
+        <svg class="step__art" viewBox="0 0 64 64" fill="none" stroke="var(--sage)" stroke-width="2.2" stroke-linecap="round">
+          <circle cx="32" cy="32" r="18"/><path d="M32 14v18l12 8" stroke="var(--sage)"/>
+          <circle cx="32" cy="32" r="3" fill="var(--terra)"/>
+        </svg>
+        <div class="step__day">शनिवार</div>
+        <h3>बटन दबाया — बूटिंग शुरू</h3>
+        <p>बिजली चालू करते ही <b>BIOS</b> (ROM में) <b>POST</b> चलाता है — जाँचता है कि RAM, कीबोर्ड, डिस्क ठीक हैं। फिर ऑपरेटिंग सिस्टम डिस्क से RAM में आता है। इसे <b>कोल्ड बूटिंग</b> कहते हैं; चलते हुए कंप्यूटर को रीस्टार्ट करना <b>वार्म बूटिंग</b> है।</p>
+        <div class="step__learn"><b>सीख:</b> बूटिंग = कंप्यूटर को चालू करके काम के लायक बनाना; BIOS + POST उसकी शुरुआत।</div>
+      </div>
+    </article>
+
+    <article class="step reveal">
+      <div class="step__dot">7</div>
+      <div class="step__card">
+        <svg class="step__art" viewBox="0 0 64 64" fill="none" stroke="var(--gold)" stroke-width="2.2" stroke-linecap="round">
+          <rect x="8" y="40" width="16" height="10" rx="2"/><rect x="28" y="30" width="12" height="20" rx="2"/><rect x="44" y="16" width="12" height="34" rx="2"/>
+        </svg>
+        <div class="step__day">रविवार</div>
+        <h3>पुराने से नए तक</h3>
+        <p>लैब में एक पुराना कंप्यूटर भी था — वैक्यूम ट्यूब वाले ज़माने का नहीं, पर 10 साल पुराना। मीरा ने पीढ़ियाँ समझीं: वैक्यूम ट्यूब → ट्रांजिस्टर → IC → माइक्रोप्रोसेसर → AI। और आकार के अनुसार — सुपर कंप्यूटर (PARAM), मेनफ़्रेम, मिनी, माइक्रो।</p>
+        <div class="step__learn"><b>सीख:</b> हर पीढ़ी में आकार घटा, गति और क्षमता बढ़ी।</div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="sec wrap" id="ipo">
+  <div class="sec__head reveal">
+    <div class="sec__num">02</div>
+    <div>
+      <h2>कंप्यूटर और IPO चक्र</h2>
+      <p>डेटा लो, प्रोसेस करो, परिणाम दो — बस यही काम है।</p>
+    </div>
+  </div>
+  <div class="grid grid--3">
+    <div class="card card--t reveal"><h3>Input</h3><p>कीबोर्ड, माउस, स्कैनर, माइक — डेटा अंदर।</p></div>
+    <div class="card card--g reveal"><h3>Process</h3><p>CPU गणना, तुलना और निर्णय करता है; मेमोरी डेटा रखती है।</p></div>
+    <div class="card card--s reveal"><h3>Output</h3><p>मॉनिटर, प्रिंटर, स्पीकर — परिणाम बाहर।</p></div>
+  </div>
+  <div class="note note--ok reveal"><strong>विशेषताएँ:</strong> तेज़, सटीक, थकान रहित, बड़ी मेमोरी, स्वचालित — पर अपनी बुद्धि नहीं; जो कहा जाए वही करता है (<b>GIGO</b> — गलत इनपुट तो गलत आउटपुट)।</div>
+</section>
+
+<section class="sec wrap" id="cpu">
+  <div class="sec__head reveal">
+    <div class="sec__num">03</div>
+    <div>
+      <h2>CPU — केंद्रीय प्रसंस्करण इकाई</h2>
+      <p>तीन हिस्से और तीन बसें — पूरा नियंत्रण यहीं से।</p>
+    </div>
+  </div>
+  <div class="tbl-wrap reveal">
+    <div class="tbl-scroll">
+      <table class="data">
+        <thead><tr><th>हिस्सा</th><th>काम</th></tr></thead>
+        <tbody>
+          <tr><td>ALU</td><td>जोड़, घटाव, गुणा, भाग और तुलना</td></tr>
+          <tr><td>CU</td><td>निर्देश पढ़कर सभी इकाइयों को निर्देश देना</td></tr>
+          <tr><td>रजिस्टर</td><td>तुरंत काम का डेटा (PC, IR, ACC)</td></tr>
+          <tr><td>डेटा बस</td><td>डेटा ले जाना</td></tr>
+          <tr><td>एड्रेस बस</td><td>मेमोरी का पता भेजना (एक दिशा)</td></tr>
+          <tr><td>कंट्रोल बस</td><td>नियंत्रण संकेत भेजना</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="note reveal"><strong>निर्देश चक्र:</strong> Fetch (निर्देश लाओ) → Decode (समझो) → Execute (चलाओ) → Store (परिणाम रखो)। घड़ी की गति GHz में, और आज के CPU में कई <b>कोर</b> होते हैं।</div>
+</section>
+
+<section class="sec wrap" id="memory">
+  <div class="sec__head reveal">
+    <div class="sec__num">04</div>
+    <div>
+      <h2>मेमोरी</h2>
+      <p>प्राथमिक (तेज़, छोटी) और द्वितीयक (धीमी, बड़ी)।</p>
+    </div>
+  </div>
+  <div class="tbl-wrap reveal">
+    <div class="tbl-scroll">
+      <table class="data">
+        <thead><tr><th>प्रकार</th><th>विशेषता</th></tr></thead>
+        <tbody>
+          <tr><td>RAM</td><td>अस्थिर (volatile), चालू प्रोग्राम; SRAM तेज़ व महँगी, DRAM सस्ती</td></tr>
+          <tr><td>ROM</td><td>स्थायी; PROM, EPROM, EEPROM — BIOS यहीं</td></tr>
+          <tr><td>Cache</td><td>CPU के पास, सबसे तेज़; L1, L2, L3</td></tr>
+          <tr><td>HDD / SSD</td><td>स्थायी भंडारण; SSD तेज़, हिलते हिस्से नहीं</td></tr>
+          <tr><td>ऑप्टिकल / पेन ड्राइव</td><td>CD/DVD, फ़्लैश — ले जाने योग्य</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="note note--ok reveal"><strong>इकाइयाँ:</strong> 8 बिट = 1 बाइट, 1024 बाइट = 1 KB, 1024 KB = 1 MB, 1024 MB = 1 GB, 1024 GB = 1 TB। <b>क्रम:</b> रजिस्टर → cache → RAM → द्वितीयक।</div>
+</section>
+
+<section class="sec wrap" id="io">
+  <div class="sec__head reveal">
+    <div class="sec__num">05</div>
+    <div>
+      <h2>इनपुट और आउटपुट डिवाइस</h2>
+      <p>दोनों तरफ़ के दरवाज़े — और उनके नाम।</p>
+    </div>
+  </div>
+  <div class="grid grid--2">
+    <div class="card card--t reveal">
+      <div class="label">इनपुट</div>
+      <ul class="dot">
+        <li>कीबोर्ड, माउस, जॉयस्टिक, टचस्क्रीन</li>
+        <li>स्कैनर, बारकोड रीडर, वेबकैम, माइक</li>
+        <li><b>OMR</b> — परीक्षा की शीट, <b>OCR</b> — छपे अक्षर पढ़ना, <b>MICR</b> — चेक की संख्या</li>
+        <li>बायोमेट्रिक — फ़िंगरप्रिंट, आँख</li>
+      </ul>
+    </div>
+    <div class="card card--s reveal">
+      <div class="label label--s">आउटपुट</div>
+      <ul class="dot">
+        <li>मॉनिटर (LCD/LED), प्रोजेक्टर, स्पीकर</li>
+        <li><b>इम्पैक्ट</b> प्रिंटर — डॉट मैट्रिक्स, लाइन प्रिंटर (शोर, कार्बन कॉपी)</li>
+        <li><b>नॉन-इम्पैक्ट</b> — इंकजेट, लेज़र, थर्मल (शांत, तेज़)</li>
+        <li>प्लॉटर — नक्शे और डिज़ाइन; 3D प्रिंटर</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec wrap" id="software">
+  <div class="sec__head reveal">
+    <div class="sec__num">06</div>
+    <div>
+      <h2>सॉफ्टवेयर</h2>
+      <p>दो परिवार — और बीच में फ़र्मवेयर।</p>
+    </div>
+  </div>
+  <div class="grid grid--2">
+    <div class="card card--g reveal">
+      <div class="label label--g">सिस्टम सॉफ्टवेयर</div>
+      <ul class="tick">
+        <li>ऑपरेटिंग सिस्टम (Windows, Linux, Android)</li>
+        <li>भाषा अनुवादक — कंपाइलर, इंटरप्रेटर, असेंबलर</li>
+        <li>डिवाइस ड्राइवर</li>
+        <li>यूटिलिटी — एंटीवायरस, बैकअप, कंप्रेसर</li>
+      </ul>
+    </div>
+    <div class="card card--t reveal">
+      <div class="label">एप्लिकेशन सॉफ्टवेयर</div>
+      <ul class="dot">
+        <li>सामान्य — Word, Excel, ब्राउज़र</li>
+        <li>विशिष्ट — बहीखाता, अस्पताल प्रबंधन, CAD</li>
+        <li><b>फ़र्मवेयर</b> — ROM में रखा सॉफ्टवेयर (BIOS)</li>
+      </ul>
+    </div>
+  </div>
+  <div class="note note--ok reveal"><strong>भाषा स्तर:</strong> मशीन भाषा (0-1) → असेंबली (mnemonics) → उच्च-स्तरीय (Python, C++)। उच्च-स्तरीय भाषा को मशीन भाषा में बदलने का काम कंपाइलर/इंटरप्रेटर करते हैं।</div>
+</section>
+
+<section class="sec wrap" id="os">
+  <div class="sec__head reveal">
+    <div class="sec__num">07</div>
+    <div>
+      <h2>ऑपरेटिंग सिस्टम</h2>
+      <p>हार्डवेयर और उपयोगकर्ता के बीच का प्रबंधक।</p>
+    </div>
+  </div>
+  <div class="grid grid--3">
+    <div class="card card--t reveal"><h3>कार्य</h3><p>प्रोसेस, मेमोरी, फ़ाइल और डिवाइस का प्रबंधन; सुरक्षा और यूज़र इंटरफ़ेस (GUI/CLI)।</p></div>
+    <div class="card card--g reveal"><h3>प्रकार</h3><p>बैच, मल्टीप्रोग्रामिंग, टाइम-शेयरिंग, रियल-टाइम, वितरित, मोबाइल।</p></div>
+    <div class="card card--s reveal"><h3>उदाहरण</h3><p>Windows, Linux, macOS, Android, iOS — सर्वर पर Unix/Linux।</p></div>
+  </div>
+</section>
+
+<section class="sec wrap" id="booting">
+  <div class="sec__head reveal">
+    <div class="sec__num">08</div>
+    <div>
+      <h2>बूटिंग</h2>
+      <p>बिजली से काम तक का सफ़र — पाँच कदम।</p>
+    </div>
+  </div>
+  <div class="card card--flat reveal">
+    <ul class="tick">
+      <li>बिजली चालू → CPU ROM में BIOS तक पहुँचता है</li>
+      <li>BIOS <b>POST</b> चलाता है — RAM, कीबोर्ड, डिस्क की जाँच</li>
+      <li>बूट डिवाइस खोजी जाती है (हार्ड डिस्क/SSD)</li>
+      <li>ऑपरेटिंग सिस्टम डिस्क से RAM में लोड होता है</li>
+      <li>डेस्कटॉप/लॉगिन स्क्रीन आती है — कंप्यूटर तैयार</li>
+    </ul>
+  </div>
+  <div class="note note--warn reveal"><strong>कोल्ड बनाम वार्म:</strong> बंद कंप्यूटर को चालू करना कोल्ड बूटिंग; चलते हुए को रीस्टार्ट करना वार्म बूटिंग (Ctrl+Alt+Del)। बूटिंग में गड़बड़ हो तो <b>safe mode</b> या रिकवरी विकल्प काम आते हैं।</div>
+</section>
+
+<section class="sec wrap" id="gen">
+  <div class="sec__head reveal">
+    <div class="sec__num">09</div>
+    <div>
+      <h2>पीढ़ियाँ और वर्गीकरण</h2>
+      <p>पाँच पीढ़ियाँ, और आकार के चार वर्ग।</p>
+    </div>
+  </div>
+  <div class="tbl-wrap reveal">
+    <div class="tbl-scroll">
+      <table class="data">
+        <thead><tr><th>पीढ़ी</th><th>तकनीक</th><th>विशेष</th></tr></thead>
+        <tbody>
+          <tr><td>पहली (1940–56)</td><td>वैक्यूम ट्यूब</td><td>बड़ा, गर्म, मशीन भाषा</td></tr>
+          <tr><td>दूसरी (1956–63)</td><td>ट्रांजिस्टर</td><td>छोटा, असेंबली भाषा</td></tr>
+          <tr><td>तीसरी (1964–71)</td><td>IC</td><td>कीबोर्ड-मॉनिटर, OS</td></tr>
+          <tr><td>चौथी (1971–80)</td><td>माइक्रोप्रोसेसर</td><td>PC, GUI, नेटवर्क</td></tr>
+          <tr><td>पाँचवीं (1980+)</td><td>VLSI / AI</td><td>समानांतर प्रोसेसिंग, AI</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="note note--ok reveal"><strong>आकार से:</strong> सुपर कंप्यूटर (PARAM, मौसम व शोध), मेनफ़्रेम (बैंक, रेलवे), मिनी (विभाग), माइक्रो (PC, लैपटॉप)। <b>प्रकार से:</b> एनालॉग, डिजिटल, हाइब्रिड; और <b>एम्बेडेड</b> — वॉशिंग मशीन, AC, कार।</div>
+</section>
+
+<section class="sec wrap" id="revision">
+  <div class="sec__head reveal">
+    <div class="sec__num">10</div>
+    <div>
+      <h2>रिवीजन: एक नज़र में</h2>
+      <p>परीक्षा से पहले यही सारणी दोहराएँ।</p>
+    </div>
+  </div>
+  <div class="tbl-wrap reveal">
+    <div class="tbl-scroll">
+      <table class="data">
+        <thead><tr><th>टॉपिक</th><th>याद रखने योग्य बात</th></tr></thead>
+        <tbody>
+          <tr><td>IPO</td><td>इनपुट → प्रोसेस → आउटपुट (+ स्टोरेज)</td></tr>
+          <tr><td>CPU</td><td>ALU + CU + रजिस्टर; GHz में गति</td></tr>
+          <tr><td>बसें</td><td>डेटा, एड्रेस (एक दिशा), कंट्रोल</td></tr>
+          <tr><td>RAM / ROM</td><td>अस्थिर / स्थायी</td></tr>
+          <tr><td>मेमोरी क्रम</td><td>रजिस्टर → cache → RAM → द्वितीयक</td></tr>
+          <tr><td>प्रिंटर</td><td>इम्पैक्ट (डॉट मैट्रिक्स) / नॉन-इम्पैक्ट (लेज़र)</td></tr>
+          <tr><td>सॉफ्टवेयर</td><td>सिस्टम (OS, अनुवादक) / एप्लिकेशन</td></tr>
+          <tr><td>बूटिंग</td><td>BIOS → POST → OS लोड</td></tr>
+          <tr><td>पीढ़ियाँ</td><td>ट्यूब → ट्रांजिस्टर → IC → μP → AI</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="grid grid--2">
+    <div class="card card--flat reveal">
+      <div class="label label--g">परीक्षा टिप</div>
+      <ul class="dot">
+        <li>ब्लॉक डायग्राम में पाँचों भाग नामांकित करें।</li>
+        <li>RAM और ROM का अंतर तीन बिंदुओं में लिखें।</li>
+        <li>प्रिंटर के प्रश्न में "कार्बन कॉपी" वाला उदाहरण जोड़ें।</li>
+      </ul>
+    </div>
+    <div class="card card--flat reveal">
+      <div class="label">झटपट शब्दावली</div>
+      <ul class="dot">
+        <li><b>GIGO</b> — गलत इनपुट, गलत आउटपुट</li>
+        <li><b>volatile</b> — बिजली जाने पर खाली</li>
+        <li><b>firmware</b> — ROM में सॉफ्टवेयर</li>
+        <li><b>POST</b> — शुरुआती जाँच</li>
+        <li><b>core</b> — CPU के अंदर प्रोसेसर</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap foot__grid">
+    <div>
+      <p><strong>Class 11 Computer Science · अध्याय 1 — कंप्यूटर सिस्टम</strong><br>
+      यह पेज UP Board, CBSE और ISC के पाठ्यक्रम के अनुसार बनाए गए नोट्स हैं।</p>
+      <p style="font-size:13px; margin:0">प्रश्न-अभ्यास के लिए इसी अध्याय की हल की गई PDF देखें।</p>
+    </div>
+    <div style="font-family:var(--font-mono); font-size:11px; letter-spacing:.1em; text-transform:uppercase">Notes · 2026</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var bar=document.getElementById('bar');
+  var story=document.getElementById('story');
+  var fill=document.getElementById('storyFill');
+  function onScroll(){
+    var h=document.documentElement;
+    var max=h.scrollHeight-h.clientHeight;
+    bar.style.width=(max>0?(h.scrollTop/max)*100:0)+'%';
+    if(story&&fill){
+      var r=story.getBoundingClientRect();
+      var vh=window.innerHeight;
+      var p=(vh-r.top)/(r.height);
+      p=Math.max(0,Math.min(1,p));
+      fill.style.height=(p*100)+'%';
+    }
+  }
+  addEventListener('scroll',onScroll,{passive:true});
+  addEventListener('resize',onScroll);
+  onScroll();
+
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  },{threshold:.14, rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.reveal').forEach(function(el,i){
+    el.style.transitionDelay=Math.min(i%4,3)*60+'ms';
+    io.observe(el);
+  });
+
+  document.querySelectorAll('[data-count]').forEach(function(el){
+    var target=parseFloat(el.getAttribute('data-count'));
+    var suffix=el.getAttribute('data-suffix')||'';
+    var prefix=el.getAttribute('data-prefix')||'';
+    var started=false;
+    var obs=new IntersectionObserver(function(es){
+      es.forEach(function(en){
+        if(en.isIntersecting&&!started){
+          started=true;
+          var t0=performance.now(), dur=900;
+          function tick(t){
+            var k=Math.min(1,(t-t0)/dur);
+            var v=target*k;
+            el.textContent=prefix+(target%1?v.toFixed(1):Math.round(v))+suffix;
+            if(k<1) requestAnimationFrame(tick);
+          }
+          requestAnimationFrame(tick);
+        }
+      });
+    },{threshold:.6});
+    obs.observe(el);
+  });
+
+  var btn=document.getElementById('theme');
+  btn.addEventListener('click',function(){
+    var cur=document.documentElement.getAttribute('data-theme');
+    document.documentElement.setAttribute('data-theme',cur==='dark'?'light':'dark');
+    btn.textContent=cur==='dark'?'☾':'☀';
+  });
+})();
+</script>
+</body>
+</html>

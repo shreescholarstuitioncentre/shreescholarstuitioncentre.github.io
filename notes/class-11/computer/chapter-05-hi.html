@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Class 11 Computer Science — अध्याय 5: पायथन की शुरुआत (नोट्स)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Serif+Devanagari:wght@400;600&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --font-display:'Instrument Serif', 'Noto Serif Devanagari', Georgia, 'Times New Roman', serif;
+  --font-body:'IBM Plex Sans', 'Noto Sans Devanagari', 'Segoe UI', system-ui, sans-serif;
+  --font-mono:'IBM Plex Mono', ui-monospace, 'SF Mono', Consolas, monospace;
+  --bg:#faf7f2; --surface:#ffffff; --surface-2:#f4efe7; --ink:#241c15; --ink-2:#5b5048;
+  --line:rgba(36,28,21,.12); --line-2:rgba(36,28,21,.22);
+  --terra:#b8451f; --terra-dim:rgba(184,69,31,.10);
+  --sage:#5a7d2a; --sage-dim:rgba(90,125,42,.12);
+  --gold:#a5761b; --gold-dim:rgba(165,118,27,.12);
+  --rose:#9b2c3d; --rose-dim:rgba(155,44,61,.10);
+  --shadow:0 1px 2px rgba(36,28,21,.06), 0 8px 24px -12px rgba(36,28,21,.18);
+  --maxw:1080px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#14110e; --surface:#1c1815; --surface-2:#241f1a; --ink:#f3ece3; --ink-2:#b3a698;
+    --line:rgba(243,236,227,.12); --line-2:rgba(243,236,227,.22);
+    --terra:#e07a4f; --terra-dim:rgba(224,122,79,.14);
+    --sage:#9dc06a; --sage-dim:rgba(157,192,106,.14);
+    --gold:#dcb055; --gold-dim:rgba(220,176,85,.14);
+    --rose:#e88495; --rose-dim:rgba(232,132,149,.14);
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 12px 30px -14px rgba(0,0,0,.6);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; scroll-padding-top:76px}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:var(--font-body); font-size:17px; line-height:1.72;
+  overflow-wrap:break-word; -webkit-font-smoothing:antialiased;
+  background-image:
+    radial-gradient(ellipse 70% 50% at 12% -6%, var(--terra-dim) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 92% 4%, var(--sage-dim) 0%, transparent 60%),
+    radial-gradient(circle, var(--line) 1px, transparent 1px);
+  background-size:auto, auto, 26px 26px;
+}
+.wrap{max-width:var(--maxw); margin:0 auto; padding:0 24px}
+h1,h2,h3,h4{font-family:var(--font-display); font-weight:600; letter-spacing:-.01em; line-height:1.18; margin:0}
+p{margin:0 0 1em}
+a{color:var(--terra); text-decoration-thickness:1px; text-underline-offset:3px}
+code{font-family:var(--font-mono); font-size:.86em; background:var(--terra-dim); color:var(--terra); padding:1px 5px; border-radius:4px}
+
+/* progress + theme */
+#bar{position:fixed; top:0; left:0; height:3px; width:0%; background:var(--terra); z-index:60; transition:width .1s linear}
+#theme{position:fixed; top:14px; right:16px; z-index:60; width:38px; height:38px; border-radius:50%;
+  border:1px solid var(--line-2); background:var(--surface); color:var(--ink); cursor:pointer; font-size:15px; box-shadow:var(--shadow)}
+#theme:hover{border-color:var(--terra); color:var(--terra)}
+
+/* hero */
+.hero{padding:78px 0 40px; position:relative}
+.hero__kicker{font-family:var(--font-mono); font-size:11.5px; letter-spacing:.22em; text-transform:uppercase; color:var(--terra); margin-bottom:18px}
+.hero__title{font-size:clamp(42px,7vw,78px); line-height:.98; letter-spacing:-.03em}
+.hero__sub{font-size:clamp(17px,1.5vw,21px); color:var(--ink-2); max-width:62ch; margin-top:18px}
+.hero__chips{display:flex; flex-wrap:wrap; gap:8px; margin-top:26px}
+.chip{font-family:var(--font-mono); font-size:11px; letter-spacing:.06em; text-transform:uppercase;
+  padding:5px 11px; border-radius:999px; border:1px solid var(--line-2); color:var(--ink-2); background:var(--surface)}
+.chip--t{color:var(--terra); border-color:var(--terra); background:var(--terra-dim)}
+.hero__rule{height:1px; background:linear-gradient(90deg,var(--line-2),transparent); margin:34px 0 0}
+
+/* nav */
+.pillnav{position:sticky; top:0; z-index:50; background:color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter:blur(10px); border-bottom:1px solid var(--line); padding:10px 0}
+.pillnav__in{display:flex; gap:6px; overflow-x:auto; scrollbar-width:none}
+.pillnav__in::-webkit-scrollbar{display:none}
+.pillnav a{flex:0 0 auto; font-family:var(--font-mono); font-size:11px; letter-spacing:.04em;
+  padding:6px 11px; border-radius:999px; color:var(--ink-2); text-decoration:none; border:1px solid transparent}
+.pillnav a:hover{color:var(--terra); border-color:var(--line-2); background:var(--surface)}
+
+/* section heads */
+.sec{padding:64px 0 8px}
+.sec__head{display:grid; grid-template-columns:64px 1fr; gap:18px; align-items:start; margin-bottom:26px}
+.sec__num{font-family:var(--font-mono); font-size:12px; letter-spacing:.1em; color:var(--terra);
+  border-top:2px solid var(--terra); padding-top:8px}
+.sec__head h2{font-size:clamp(27px,3.4vw,38px)}
+.sec__head p{color:var(--ink-2); margin:8px 0 0; max-width:70ch; font-size:16px}
+
+/* cards + grids */
+.grid{display:grid; gap:16px}
+.grid--2{grid-template-columns:repeat(2,1fr)}
+.grid--3{grid-template-columns:repeat(3,1fr)}
+.grid--auto{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.grid > *{min-width:0}
+.card{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:20px 22px; box-shadow:var(--shadow)}
+.card--flat{box-shadow:none; background:var(--surface-2)}
+.card--t{border-left:3px solid var(--terra)}
+.card--s{border-left:3px solid var(--sage)}
+.card--g{border-left:3px solid var(--gold)}
+.card--r{border-left:3px solid var(--rose)}
+.card h3{font-size:20px; margin-bottom:6px}
+.card h4{font-size:16px; font-family:var(--font-body); font-weight:700; letter-spacing:0; margin-bottom:4px}
+.card p{font-size:15px; color:var(--ink-2); margin-bottom:8px}
+.card p:last-child{margin-bottom:0}
+.label{font-family:var(--font-mono); font-size:10.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--terra); margin-bottom:10px; display:flex; align-items:center; gap:7px}
+.label::before{content:''; width:7px; height:7px; border-radius:50%; background:currentColor}
+.label--s{color:var(--sage)} .label--g{color:var(--gold)} .label--r{color:var(--rose)}
+
+ul.tick,ul.dot{list-style:none; padding:0; margin:0; font-size:15px; color:var(--ink-2)}
+ul.tick li,ul.dot li{position:relative; padding-left:20px; margin-bottom:7px}
+ul.tick li::before{content:'✓'; position:absolute; left:0; color:var(--sage); font-weight:700}
+ul.dot li::before{content:'›'; position:absolute; left:2px; color:var(--terra); font-weight:700}
+
+/* callouts */
+.note{border-radius:12px; padding:16px 20px; margin:22px 0; border-left:4px solid var(--gold);
+  background:var(--gold-dim); font-size:15px}
+.note strong{color:var(--ink)}
+.note--warn{border-color:var(--rose); background:var(--rose-dim)}
+.note--ok{border-color:var(--sage); background:var(--sage-dim)}
+
+/* tables */
+.tbl-wrap{background:var(--surface); border:1px solid var(--line); border-radius:14px; overflow:hidden; box-shadow:var(--shadow); margin:18px 0}
+.tbl-scroll{overflow-x:auto}
+table.data{width:100%; border-collapse:collapse; font-size:14.5px}
+table.data th{background:var(--surface-2); font-family:var(--font-mono); font-size:10.5px; letter-spacing:.1em;
+  text-transform:uppercase; color:var(--ink-2); text-align:left; padding:11px 14px; border-bottom:1px solid var(--line-2); white-space:nowrap}
+table.data td{padding:11px 14px; border-bottom:1px solid var(--line); vertical-align:top}
+table.data tbody tr:nth-child(even){background:color-mix(in srgb, var(--surface-2) 55%, transparent)}
+table.data tbody tr:last-child td{border-bottom:none}
+table.data td:first-child{font-weight:600; color:var(--ink)}
+
+/* kpi */
+.kpis{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:14px; margin:22px 0}
+.kpi{background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:16px 18px}
+.kpi__v{font-family:var(--font-display); font-size:34px; line-height:1; color:var(--terra); font-variant-numeric:tabular-nums}
+.kpi__l{font-family:var(--font-mono); font-size:10px; letter-spacing:.13em; text-transform:uppercase; color:var(--ink-2); margin-top:8px}
+
+/* story */
+.story{position:relative; margin-top:8px}
+.story__rail{position:absolute; left:23px; top:6px; bottom:6px; width:2px; background:var(--line-2); border-radius:2px; overflow:hidden}
+.story__fill{width:100%; height:0%; background:linear-gradient(180deg,var(--terra),var(--gold)); transition:height .18s ease-out}
+.step{position:relative; padding:0 0 30px 64px}
+.step__dot{position:absolute; left:8px; top:2px; width:32px; height:32px; border-radius:50%;
+  background:var(--surface); border:2px solid var(--terra); color:var(--terra); display:grid; place-items:center;
+  font-family:var(--font-mono); font-size:12px; font-weight:600; z-index:2}
+.step__card{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:18px 22px; box-shadow:var(--shadow)}
+.step__day{font-family:var(--font-mono); font-size:10.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--gold); margin-bottom:6px}
+.step__card h3{font-size:21px; margin-bottom:6px}
+.step__card p{font-size:15px; color:var(--ink-2); margin:0 0 10px}
+.step__learn{font-size:14px; border-top:1px dashed var(--line-2); padding-top:9px; color:var(--ink)}
+.step__learn b{color:var(--terra); font-weight:600}
+.step__art{float:right; margin:0 0 6px 14px; width:74px; height:74px; opacity:.95}
+@media (max-width:640px){ .step__art{display:none} .step{padding-left:52px} .story__rail{left:19px} .step__dot{left:4px} }
+
+/* reveal animation */
+.reveal{opacity:0; transform:translateY(16px); transition:opacity .55s ease, transform .55s ease}
+.reveal.in{opacity:1; transform:none}
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:.001ms !important; transition-duration:.001ms !important}
+  .reveal{opacity:1; transform:none}
+  html{scroll-behavior:auto}
+}
+
+/* footer */
+.foot{margin-top:70px; border-top:1px solid var(--line); padding:28px 0 60px; color:var(--ink-2); font-size:14px}
+.foot__grid{display:grid; grid-template-columns:1fr auto; gap:20px; align-items:end}
+.foot strong{color:var(--ink)}
+
+@media (max-width:820px){
+  .grid--2,.grid--3{grid-template-columns:1fr}
+  .sec__head{grid-template-columns:1fr; gap:6px}
+  .sec__num{border-top:none; border-left:2px solid var(--terra); padding:0 0 0 10px}
+  body{font-size:16px}
+  .hero{padding:56px 0 30px}
+}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<button id="theme" aria-label="Theme">☾</button>
+
+<header class="hero wrap">
+  <div class="hero__kicker">Class 11 · Computer Science · अध्याय 5</div>
+  <h1 class="hero__title">पायथन की शुरुआत</h1>
+  <p class="hero__sub">पायथन पढ़ने में अंग्रेज़ी जैसी आसान भाषा है — पर उसके अपने नियम हैं: इंडेंटेशन, केस-सेंसिटिव नाम, और हर चीज़ का एक टाइप। पहले कहानी, फिर बिंदुवार नोट्स।</p>
+  <div class="hero__chips">
+    <span class="chip chip--t">कहानी + नोट्स</span>
+    <span class="chip">print / input</span>
+    <span class="chip">डेटा टाइप</span>
+    <span class="chip">ऑपरेटर</span>
+    <span class="chip">त्रुटियाँ</span>
+  </div>
+  <div class="hero__rule"></div>
+</header>
+
+<nav class="pillnav">
+  <div class="wrap pillnav__in">
+    <a href="#story">कहानी</a>
+    <a href="#python">पायथन</a>
+    <a href="#modes">दो मोड</a>
+    <a href="#vars">चर</a>
+    <a href="#types">टाइप</a>
+    <a href="#io">print/input</a>
+    <a href="#ops">ऑपरेटर</a>
+    <a href="#convert">रूपांतरण</a>
+    <a href="#errors">त्रुटियाँ</a>
+    <a href="#revision">रिवीजन</a>
+  </div>
+</nav>
+
+<section class="sec wrap" id="story">
+  <div class="sec__head reveal">
+    <div class="sec__num">01</div>
+    <div>
+      <h2>कहानी: अमन का पहला पायथन प्रोग्राम</h2>
+      <p>अमन को कक्षा के अंकों का औसत निकालना है — काग़ज़-कलम से नहीं, पायथन से। इसी हफ़्ते उसने भाषा की हर बुनियादी बात सीखी।</p>
+    </div>
+  </div>
+
+  <div class="story" id="story">
+    <div class="story__rail"><div class="story__fill" id="storyFill"></div></div>
+
+    <article class="step reveal">
+      <div class="step__dot">1</div>
+      <div class="step__card">
+        <svg class="step__art" viewBox="0 0 64 64" fill="none" stroke="var(--terra)" stroke-width="2.2" stroke-linecap="round">
+          <rect x="8" y="14" width="48" height="36" rx="4"/><path d="M16 24l6 5-6 5M26 34h8" stroke="var(--sage)"/>
+        </svg>
+        <div class="step__day">सोमवार</div>
+        <h3>पहला प्रॉम्प्ट <code>&gt;&gt;&gt;</code></h3>
+        <p>अमन ने IDLE खोला और लिखा <code>print('Hello')</code> — तुरंत नतीजा आया। यह <b>interactive mode</b> है: एक-एक पंक्ति चलती है। फिर उसने वही कोड <code>hello.py</code> फ़ाइल में लिखकर Run किया — यह <b>script mode</b> है, जहाँ पूरा प्रोग्राम एक साथ चलता है।</p>
+        <div class="step__learn"><b>सीख:</b> >>> वाला प्रॉम्प्ट interactive; .py फ़ाइल script — बड़े प्रोग्राम फ़ाइल में ही लिखें।</div>
+      </div>
+    </article>
+
+    <article class="step reveal">
+      <div class="step__dot">2</div>
+      <div class="step__card">
+        <svg class="step__art" viewBox="0 0 64 64" fill="none" stroke="var(--gold)" stroke-width="2.2" stroke-linecap="round">
+          <rect x="10" y="18" width="18" height="14" rx="3"/><rect x="36" y="18" width="18" height="14" rx="3"/>
+          <path d="M19 32v8M45 32v8" stroke="var(--sage)"/><path d="M12 48h40" stroke="var(--sage)"/>
+        </svg>
+        <div class="step__day">मंगलवार</div>
+        <h3>चर बने — <code>marks = 85</code></h3>
+        <p>अमन ने लिखा <code>name = 'Aman'</code> और <code>marks = 85</code>। यहाँ कोई टाइप घोषित नहीं करना पड़ा — पायथन ने खुद समझ लिया कि 85 पूर्णांक है और 'Aman' स्ट्रिंग। <code>type(marks)</code> से <code>&lt;class 'int'&gt;</code> दिखा। यही <b>dynamic typing</b> है।</p>
+        <div class="step__learn"><b>सीख:</b> चर एक नाम है जो मान से जुड़ता है; टाइप पायथन खुद तय करता है।</div>
+      </div>
+    </article>
+
+    <article class="step reveal">
+      <div class="step__dot">3</div>
+      <div class="step__card">
+        <svg class="step__art" viewBox="0 0 64 64" fill="none" stroke="var(--sage)" stroke-width="2.2" stroke-linecap="round">
+          <path d="M12 22h40v8H12zM12 34h40v8H12z" stroke="var(--sage)"/>
+          <path d="M20 26h6M20 38h6" stroke="var(--gold)"/>
+        </svg>
+        <div class="step__day">बुधवार</div>
+        <h3>इनपुट लिया — और जाल में फँसा</h3>
+        <p>उसने लिखा <code>m = input('Marks: ')</code> और फिर <code>m + 5</code> — <b>TypeError</b> आया, क्योंकि <code>input()</code> सदा <b>स्ट्रिंग</b> लौटाता है। समाधान: <code>m = int(input('Marks: '))</code>।</p>
+        <div class="step__learn"><b>सीख:</b> input() स्ट्रिंग देता है; गणना से पहले int() या float() से बदलें।</div>
+      </div>
+    </article>
+
+    <article class="step reveal">
+      <div class="step__dot">4</div>
+      <div class="step__card">
+        <svg class="step__art" viewBox="0 0 64 64" fill="none" stroke="var(--terra)" stroke-width="2.2" stroke-linecap="round">
+          <path d="M14 20h36v24H14z"/><path d="M20 28h12M20 36h20" stroke="var(--sage)"/>
+          <path d="M50 20v24" stroke="var(--gold)"/>
+        </svg>
+        <div class="step__day">गुरुवार</div>
+        <h3>छपाई सजाई</h3>
+        <p>अंक दिखाने के लिए <code>print('Name:', name)</code> से दोनों एक पंक्ति में आए (sep = स्पेस)। <code>print('A', 'B', sep='-', end='!')</code> से 'A-B!' मिला। और सबसे साफ़ तरीका — <code>print(f'{name} got {marks}')</code>।</p>
+        <div class="step__learn"><b>सीख:</b> sep डिफ़ॉल्ट स्पेस, end डिफ़ॉल्ट नई पंक्ति; f-string सबसे आसान।</div>
+      </div>
+    </article>
+
+    <article class="step reveal">
+      <div class="step__dot">5</div>
+      <div class="step__card">
+        <svg class="step__art" viewBox="0 0 64 64" fill="none" stroke="var(--gold)" stroke-width="2.2" stroke-linecap="round">
+          <path d="M14 44V20M14 20h10M24 32h10M34 32h10" stroke="var(--gold)"/>
+          <circle cx="14" cy="44" r="3" fill="var(--terra)"/>
+        </svg>
+        <div class="step__day">शुक्रवार</div>
+        <h3>औसत निकाला</h3>
+        <p><code>total = 85 + 90 + 78</code> → 253, और <code>avg = total / 3</code> → 84.33 (दशमलव के साथ)। जब उसने <code>total // 3</code> लिखा तो 84 आया — पूर्णांक विभाजन। <code>10 % 3</code> से 1 (शेष) समझा, और <code>2 ** 3</code> से 8।</p>
+        <div class="step__learn"><b>सीख:</b> / दशमलव देता है, // पूर्णांक, % शेष, ** घात।</div>
+      </div>
+    </article>
+
+    <article class="step reveal">
+      <div class="step__dot">6</div>
+      <div class="step__card">
+        <svg class="step__art" viewBox="0 0 64 64" fill="none" stroke="var(--sage)" stroke-width="2.2" stroke-linecap="round">
+          <path d="M32 14l10 6v12c0 10-10 16-10 16s-10-6-10-16V20z"/>
+          <path d="M27 32l4 4 7-8" stroke="var(--sage)"/>
+        </svg>
+        <div class="step__day">शनिवार</div>
+        <h3>पास या फेल — शर्त</h3>
+        <p>उसने लिखा <code>print(avg &gt;= 40)</code> — True आया। दो शर्तें जोड़ने के लिए <code>(avg &gt;= 40) and (attendance &gt;= 75)</code>। उसने यह भी देखा कि <code>bool('')</code> → False पर <code>bool('0')</code> → True, क्योंकि '0' एक अक्षर है, खाली नहीं।</p>
+        <div class="step__learn"><b>सीख:</b> तुलना True/False देती है; and, or, not से शर्तें जुड़ती हैं।</div>
+      </div>
+    </article>
+
+    <article class="step reveal">
+      <div class="step__dot">7</div>
+      <div class="step__card">
+        <svg class="step__art" viewBox="0 0 64 64" fill="none" stroke="var(--rose)" stroke-width="2.2" stroke-linecap="round">
+          <circle cx="32" cy="32" r="18"/><path d="M22 22l20 20M42 22L22 42" stroke="var(--rose)"/>
+        </svg>
+        <div class="step__day">रविवार</div>
+        <h3>पाँच गलतियाँ जो सब करते हैं</h3>
+        <p>अमन ने अपनी गलतियाँ लिखीं: <code>print 'Hello'</code> → SyntaxError (कोष्ठक ज़रूरी), <code>Name</code> और <code>name</code> अलग (केस-सेंसिटिव), <code>'5' + 5</code> → TypeError, <code>int('12.5')</code> → ValueError, और <code>10 / 0</code> → ZeroDivisionError।</p>
+        <div class="step__learn"><b>सीख:</b> त्रुटि का नाम पढ़ना सीखें — वही बताता है कि क्या सुधारना है।</div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="sec wrap" id="python">
+  <div class="sec__head reveal">
+    <div class="sec__num">02</div>
+    <div>
+      <h2>पायथन क्या है?</h2>
+      <p>उच्च-स्तरीय, इंटरप्रेटेड, सामान्य-प्रयोजन की भाषा — गुइडो वैन रॉसम द्वारा विकसित, पहला संस्करण 1991 में।</p>
+    </div>
+  </div>
+  <div class="grid grid--3">
+    <div class="card card--t reveal"><h3>आसान</h3><p>अंग्रेज़ी जैसा व्याकरण; कोष्ठक { } और सेमीकोलन की ज़रूरत नहीं।</p></div>
+    <div class="card card--g reveal"><h3>इंटरप्रेटेड</h3><p>पंक्ति-दर-पंक्ति चलती है — अलग कंपाइल चरण नहीं, इसलिए सीखना आसान।</p></div>
+    <div class="card card--s reveal"><h3>मुफ़्त व ओपन सोर्स</h3><p>python.org से मुफ़्त; बड़ा समुदाय और हज़ारों तैयार लाइब्रेरी।</p></div>
+  </div>
+  <div class="note note--ok reveal"><strong>कहाँ उपयोग:</strong> वेब (Django/Flask), डेटा साइंस (pandas, NumPy), AI/ML (TensorFlow, scikit-learn), स्वचालन (scripting), शिक्षा और वैज्ञानिक गणना।</div>
+</section>
+
+<section class="sec wrap" id="modes">
+  <div class="sec__head reveal">
+    <div class="sec__num">03</div>
+    <div>
+      <h2>दो मोड — Interactive और Script</h2>
+      <p>एक-एक पंक्ति या पूरा प्रोग्राम — दोनों के अपने फ़ायदे हैं।</p>
+    </div>
+  </div>
+  <div class="tbl-wrap reveal">
+    <div class="tbl-scroll">
+      <table class="data">
+        <thead><tr><th>बिंदु</th><th>Interactive mode</th><th>Script mode</th></tr></thead>
+        <tbody>
+          <tr><td>पहचान</td><td><code>&gt;&gt;&gt;</code> प्रॉम्प्ट</td><td><code>.py</code> फ़ाइल</td></tr>
+          <tr><td>चलने का तरीका</td><td>हर पंक्ति तुरंत</td><td>पूरा प्रोग्राम एक साथ</td></tr>
+          <tr><td>सहेजना</td><td>नहीं</td><td>हाँ, फ़ाइल में</td></tr>
+          <tr><td>उपयोग</td><td>छोटी जाँच, सीखना</td><td>असली प्रोजेक्ट</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="note reveal"><strong>चलाने के तरीके:</strong> IDLE में F5, या टर्मिनल में <code>python hello.py</code>, या VS Code का Run बटन। फ़ाइल का एक्सटेंशन <code>.py</code> और बाइटकोड का <code>.pyc</code>।</div>
+</section>
+
+<section class="sec wrap" id="vars">
+  <div class="sec__head reveal">
+    <div class="sec__num">04</div>
+    <div>
+      <h2>चर, नाम और कीवर्ड</h2>
+      <p>नाम के पाँच नियम — और एक आदत (केस-सेंसिटिव)।</p>
+    </div>
+  </div>
+  <div class="grid grid--2">
+    <div class="card card--s reveal">
+      <div class="label label--s">नाम के नियम</div>
+      <ul class="tick">
+        <li>अक्षर या <code>_</code> से शुरू — अंक से नहीं</li>
+        <li>केवल अक्षर, अंक और <code>_</code></li>
+        <li>कीवर्ड नहीं (<code>class</code>, <code>if</code>, <code>for</code>)</li>
+        <li>केस-सेंसिटिव — <code>Name</code> ≠ <code>name</code></li>
+        <li>स्पेस या विशेष चिह्न नहीं</li>
+      </ul>
+    </div>
+    <div class="card card--t reveal">
+      <div class="label">कीवर्ड</div>
+      <p>पायथन में लगभग 35 आरक्षित शब्द हैं — जैसे <code>if</code>, <code>else</code>, <code>for</code>, <code>while</code>, <code>def</code>, <code>return</code>, <code>import</code>, <code>True</code>, <code>False</code>, <code>None</code>।</p>
+      <p style="font-size:13px">इन्हें चर का नाम बनाने पर SyntaxError आता है।</p>
+    </div>
+  </div>
+  <div class="note note--ok reveal"><strong>कई असाइनमेंट:</strong> <code>a, b = 5, 10</code> एक ही पंक्ति में; और स्वैप <code>a, b = b, a</code>। पायथन में स्थिरांक (constant) का अलग कीवर्ड नहीं — परंपरा से नाम बड़े अक्षरों में लिखते हैं, जैसे <code>PI = 3.14</code>।</div>
+</section>
+
+<section class="sec wrap" id="types">
+  <div class="sec__head reveal">
+    <div class="sec__num">05</div>
+    <div>
+      <h2>डेटा टाइप</h2>
+      <p>पाँच बुनियादी टाइप — और <code>type()</code> से जाँच।</p>
+    </div>
+  </div>
+  <div class="tbl-wrap reveal">
+    <div class="tbl-scroll">
+      <table class="data">
+        <thead><tr><th>टाइप</th><th>उदाहरण</th><th>type() का नतीजा</th></tr></thead>
+        <tbody>
+          <tr><td>int</td><td>10, -5, 0</td><td>&lt;class 'int'&gt;</td></tr>
+          <tr><td>float</td><td>3.14, -0.5, 2.0</td><td>&lt;class 'float'&gt;</td></tr>
+          <tr><td>str</td><td>'Aman', "5", ''</td><td>&lt;class 'str'&gt;</td></tr>
+          <tr><td>bool</td><td>True, False</td><td>&lt;class 'bool'&gt;</td></tr>
+          <tr><td>complex</td><td>2 + 3j</td><td>&lt;class 'complex'&gt;</td></tr>
+          <tr><td>NoneType</td><td>None</td><td>&lt;class 'NoneType'&gt;</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="note reveal"><strong>गलत-सही मान:</strong> <code>bool(0)</code>, <code>bool('')</code>, <code>bool([])</code> → False; बाकी सब True। ध्यान दें — <code>bool('0')</code> True है, क्योंकि वह खाली स्ट्रिंग नहीं।</div>
+</section>
+
+<section class="sec wrap" id="io">
+  <div class="sec__head reveal">
+    <div class="sec__num">06</div>
+    <div>
+      <h2>print() और input()</h2>
+      <p>आउटपुट सजाना और इनपुट लेना — रोज़ का काम।</p>
+    </div>
+  </div>
+  <div class="grid grid--2">
+    <div class="card card--t reveal">
+      <div class="label">print()</div>
+      <p><code>print('A', 'B')</code> → A B (sep = स्पेस)</p>
+      <p><code>print('A', 'B', sep='-')</code> → A-B</p>
+      <p><code>print('Hi', end='!')</code> → नई पंक्ति नहीं</p>
+      <p><code>print(f'{name} got {marks}')</code> → सबसे साफ़ तरीका</p>
+    </div>
+    <div class="card card--s reveal">
+      <div class="label label--s">input()</div>
+      <p><code>name = input('Name: ')</code> — प्रॉम्प्ट दिखाकर स्ट्रिंग लौटाता है।</p>
+      <p><code>age = int(input('Age: '))</code> — संख्या चाहिए तो बदलें।</p>
+      <p style="font-size:13px">input() का नतीजा सदा str — इसलिए '5' + 5 नहीं चलता।</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec wrap" id="ops">
+  <div class="sec__head reveal">
+    <div class="sec__num">07</div>
+    <div>
+      <h2>ऑपरेटर</h2>
+      <p>चार परिवार — गणित, तुलना, तर्क और असाइनमेंट।</p>
+    </div>
+  </div>
+  <div class="tbl-wrap reveal">
+    <div class="tbl-scroll">
+      <table class="data">
+        <thead><tr><th>प्रकार</th><th>ऑपरेटर</th><th>उदाहरण</th></tr></thead>
+        <tbody>
+          <tr><td>गणित</td><td>+ − * / // % **</td><td>10 / 3 → 3.33, 10 // 3 → 3, 10 % 3 → 1, 2 ** 3 → 8</td></tr>
+          <tr><td>तुलना</td><td>== != &gt; &lt; &gt;= &lt;=</td><td>10 == 10.0 → True</td></tr>
+          <tr><td>तर्क</td><td>and, or, not</td><td>(5 &gt; 3) and (2 &gt; 4) → False</td></tr>
+          <tr><td>असाइनमेंट</td><td>= += −= *= /=</td><td>x += 5 का अर्थ x = x + 5</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="note note--warn reveal"><strong>ध्यान:</strong> <code>=</code> मान देता है, <code>==</code> तुलना करता है। और ऋणात्मक संख्याओं पर <code>-7 // 2</code> → −4, <code>-7 % 2</code> → 1 (पायथन नीचे की ओर पूर्णांक बनाता है)।</div>
+</section>
+
+<section class="sec wrap" id="convert">
+  <div class="sec__head reveal">
+    <div class="sec__num">08</div>
+    <div>
+      <h2>टाइप रूपांतरण</h2>
+      <p>अपने आप होने वाला (implicit) और हमारे द्वारा किया गया (explicit)।</p>
+    </div>
+  </div>
+  <div class="grid grid--2">
+    <div class="card card--s reveal">
+      <div class="label label--s">Implicit</div>
+      <p><code>5 + 2.5</code> → 7.5 — पायथन int को float में बदल देता है, डेटा नहीं खोता।</p>
+      <p style="font-size:13px">यह स्वतः होता है, इसलिए कोई कोड नहीं लिखना पड़ता।</p>
+    </div>
+    <div class="card card--t reveal">
+      <div class="label">Explicit</div>
+      <p><code>int('12')</code> → 12, <code>float('12')</code> → 12.0, <code>str(45)</code> → '45'</p>
+      <p><code>int(3.9)</code> → 3 (दशमलव कटता है, round नहीं)</p>
+      <p><code>int('12.5')</code> → ValueError — पहले float() करें</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec wrap" id="errors">
+  <div class="sec__head reveal">
+    <div class="sec__num">09</div>
+    <div>
+      <h2>त्रुटियाँ और सुधार</h2>
+      <p>त्रुटि का नाम पढ़ना सीखें — वही रास्ता दिखाता है।</p>
+    </div>
+  </div>
+  <div class="tbl-wrap reveal">
+    <div class="tbl-scroll">
+      <table class="data">
+        <thead><tr><th>त्रुटि</th><th>कब आती है</th><th>उदाहरण</th></tr></thead>
+        <tbody>
+          <tr><td>SyntaxError</td><td>व्याकरण गलत</td><td><code>print 'Hello'</code> — कोष्ठक नहीं</td></tr>
+          <tr><td>IndentationError</td><td>इंडेंटेशन गलत</td><td>ब्लॉक के अंदर स्पेस नहीं</td></tr>
+          <tr><td>NameError</td><td>चर परिभाषित नहीं</td><td><code>print(total)</code> जब total बना ही नहीं</td></tr>
+          <tr><td>TypeError</td><td>गलत टाइप का मेल</td><td><code>'5' + 5</code></td></tr>
+          <tr><td>ValueError</td><td>सही टाइप, गलत मान</td><td><code>int('12.5')</code></td></tr>
+          <tr><td>ZeroDivisionError</td><td>शून्य से भाग</td><td><code>10 / 0</code></td></tr>
+          <tr><td>IndexError</td><td>सूची/स्ट्रिंग की सीमा पार</td><td><code>'abc'[5]</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="note note--warn reveal"><strong>टिप्पणी (comment):</strong> <code>#</code> के बाद की बात पायथन नहीं पढ़ता — कोड समझाने के लिए लिखें। और इंडेंटेशन के लिए 4 स्पेस मानक हैं; मिली-जुली स्पेस-टैब से IndentationError आता है।</div>
+</section>
+
+<section class="sec wrap" id="revision">
+  <div class="sec__head reveal">
+    <div class="sec__num">10</div>
+    <div>
+      <h2>रिवीजन: एक नज़र में</h2>
+      <p>परीक्षा से पहले यही सारणी दोहराएँ — हर पंक्ति एक संभावित प्रश्न है।</p>
+    </div>
+  </div>
+  <div class="tbl-wrap reveal">
+    <div class="tbl-scroll">
+      <table class="data">
+        <thead><tr><th>टॉपिक</th><th>याद रखने योग्य बात</th></tr></thead>
+        <tbody>
+          <tr><td>परिचय</td><td>गुइडो वैन रॉसम, 1991, इंटरप्रेटेड, ओपन सोर्स</td></tr>
+          <tr><td>मोड</td><td>&gt;&gt;&gt; interactive, .py script</td></tr>
+          <tr><td>चर</td><td>केस-सेंसिटिव; अंक से शुरू नहीं; कीवर्ड नहीं</td></tr>
+          <tr><td>टाइप</td><td>int, float, str, bool, complex, NoneType</td></tr>
+          <tr><td>input()</td><td>सदा str; संख्या के लिए int()/float()</td></tr>
+          <tr><td>print()</td><td>sep, end, f-string</td></tr>
+          <tr><td>ऑपरेटर</td><td>/ , // , % , ** ; and/or/not</td></tr>
+          <tr><td>रूपांतरण</td><td>implicit (5+2.5) और explicit (int(), float(), str())</td></tr>
+          <tr><td>त्रुटियाँ</td><td>Syntax, Indentation, Name, Type, Value, ZeroDivision</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="grid grid--2">
+    <div class="card card--flat reveal">
+      <div class="label label--g">परीक्षा टिप</div>
+      <ul class="dot">
+        <li>आउटपुट वाले प्रश्न में पहले मान रखकर हाथ से चलाएँ।</li>
+        <li>त्रुटि पहचानने वाले प्रश्न में त्रुटि का <b>नाम</b> लिखें, केवल "गलत है" नहीं।</li>
+        <li><code>/</code> और <code>//</code> का अंतर एक पंक्ति में साफ़ लिखें।</li>
+      </ul>
+    </div>
+    <div class="card card--flat reveal">
+      <div class="label">झटपट शब्दावली</div>
+      <ul class="dot">
+        <li><b>interpreter</b> — पंक्ति-दर-पंक्ति चलाने वाला</li>
+        <li><b>dynamic typing</b> — टाइप चलते समय तय</li>
+        <li><b>keyword</b> — आरक्षित शब्द</li>
+        <li><b>f-string</b> — f'…{x}…' वाला स्ट्रिंग</li>
+        <li><b>cast</b> — टाइप बदलना</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap foot__grid">
+    <div>
+      <p><strong>Class 11 Computer Science · अध्याय 5 — पायथन की शुरुआत</strong><br>
+      यह पेज UP Board, CBSE और ISC के पाठ्यक्रम के अनुसार बनाए गए नोट्स हैं।</p>
+      <p style="font-size:13px; margin:0">प्रश्न-अभ्यास के लिए इसी अध्याय की हल की गई PDF देखें।</p>
+    </div>
+    <div style="font-family:var(--font-mono); font-size:11px; letter-spacing:.1em; text-transform:uppercase">Notes · 2026</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var bar=document.getElementById('bar');
+  var story=document.getElementById('story');
+  var fill=document.getElementById('storyFill');
+  function onScroll(){
+    var h=document.documentElement;
+    var max=h.scrollHeight-h.clientHeight;
+    bar.style.width=(max>0?(h.scrollTop/max)*100:0)+'%';
+    if(story&&fill){
+      var r=story.getBoundingClientRect();
+      var vh=window.innerHeight;
+      var p=(vh-r.top)/(r.height);
+      p=Math.max(0,Math.min(1,p));
+      fill.style.height=(p*100)+'%';
+    }
+  }
+  addEventListener('scroll',onScroll,{passive:true});
+  addEventListener('resize',onScroll);
+  onScroll();
+
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  },{threshold:.14, rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.reveal').forEach(function(el,i){
+    el.style.transitionDelay=Math.min(i%4,3)*60+'ms';
+    io.observe(el);
+  });
+
+  document.querySelectorAll('[data-count]').forEach(function(el){
+    var target=parseFloat(el.getAttribute('data-count'));
+    var suffix=el.getAttribute('data-suffix')||'';
+    var prefix=el.getAttribute('data-prefix')||'';
+    var started=false;
+    var obs=new IntersectionObserver(function(es){
+      es.forEach(function(en){
+        if(en.isIntersecting&&!started){
+          started=true;
+          var t0=performance.now(), dur=900;
+          function tick(t){
+            var k=Math.min(1,(t-t0)/dur);
+            var v=target*k;
+            el.textContent=prefix+(target%1?v.toFixed(1):Math.round(v))+suffix;
+            if(k<1) requestAnimationFrame(tick);
+          }
+          requestAnimationFrame(tick);
+        }
+      });
+    },{threshold:.6});
+    obs.observe(el);
+  });
+
+  var btn=document.getElementById('theme');
+  btn.addEventListener('click',function(){
+    var cur=document.documentElement.getAttribute('data-theme');
+    document.documentElement.setAttribute('data-theme',cur==='dark'?'light':'dark');
+    btn.textContent=cur==='dark'?'☾':'☀';
+  });
+})();
+</script>
+</body>
+</html>

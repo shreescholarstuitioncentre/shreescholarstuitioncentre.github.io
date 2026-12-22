@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Class 11 Computer Science — अध्याय 8: स्ट्रिंग्स (नोट्स)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Serif+Devanagari:wght@400;600&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --font-display:'Instrument Serif', 'Noto Serif Devanagari', Georgia, 'Times New Roman', serif;
+  --font-body:'IBM Plex Sans', 'Noto Sans Devanagari', 'Segoe UI', system-ui, sans-serif;
+  --font-mono:'IBM Plex Mono', ui-monospace, 'SF Mono', Consolas, monospace;
+  --bg:#faf7f2; --surface:#ffffff; --surface-2:#f4efe7; --ink:#241c15; --ink-2:#5b5048;
+  --line:rgba(36,28,21,.12); --line-2:rgba(36,28,21,.22);
+  --terra:#b8451f; --terra-dim:rgba(184,69,31,.10);
+  --sage:#5a7d2a; --sage-dim:rgba(90,125,42,.12);
+  --gold:#a5761b; --gold-dim:rgba(165,118,27,.12);
+  --rose:#9b2c3d; --rose-dim:rgba(155,44,61,.10);
+  --shadow:0 1px 2px rgba(36,28,21,.06), 0 8px 24px -12px rgba(36,28,21,.18);
+  --maxw:1080px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#14110e; --surface:#1c1815; --surface-2:#241f1a; --ink:#f3ece3; --ink-2:#b3a698;
+    --line:rgba(243,236,227,.12); --line-2:rgba(243,236,227,.22);
+    --terra:#e07a4f; --terra-dim:rgba(224,122,79,.14);
+    --sage:#9dc06a; --sage-dim:rgba(157,192,106,.14);
+    --gold:#dcb055; --gold-dim:rgba(220,176,85,.14);
+    --rose:#e88495; --rose-dim:rgba(232,132,149,.14);
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 12px 30px -14px rgba(0,0,0,.6);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; scroll-padding-top:76px}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:var(--font-body); font-size:17px; line-height:1.72;
+  overflow-wrap:break-word; -webkit-font-smoothing:antialiased;
+  background-image:
+    radial-gradient(ellipse 70% 50% at 12% -6%, var(--terra-dim) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 92% 4%, var(--sage-dim) 0%, transparent 60%),
+    radial-gradient(circle, var(--line) 1px, transparent 1px);
+  background-size:auto, auto, 26px 26px;
+}
+.wrap{max-width:var(--maxw); margin:0 auto; padding:0 24px}
+h1,h2,h3,h4{font-family:var(--font-display); font-weight:600; letter-spacing:-.01em; line-height:1.18; margin:0}
+p{margin:0 0 1em}
+a{color:var(--terra); text-decoration-thickness:1px; text-underline-offset:3px}
+code{font-family:var(--font-mono); font-size:.86em; background:var(--terra-dim); color:var(--terra); padding:1px 5px; border-radius:4px}
+
+/* progress + theme */
+#bar{position:fixed; top:0; left:0; height:3px; width:0%; background:var(--terra); z-index:60; transition:width .1s linear}
+#theme{position:fixed; top:14px; right:16px; z-index:60; width:38px; height:38px; border-radius:50%;
+  border:1px solid var(--line-2); background:var(--surface); color:var(--ink); cursor:pointer; font-size:15px; box-shadow:var(--shadow)}
+#theme:hover{border-color:var(--terra); color:var(--terra)}
+
+/* hero */
+.hero{padding:78px 0 40px; position:relative}
+.hero__kicker{font-family:var(--font-mono); font-size:11.5px; letter-spacing:.22em; text-transform:uppercase; color:var(--terra); margin-bottom:18px}
+.hero__title{font-size:clamp(42px,7vw,78px); line-height:.98; letter-spacing:-.03em}
+.hero__sub{font-size:clamp(17px,1.5vw,21px); color:var(--ink-2); max-width:62ch; margin-top:18px}
+.hero__chips{display:flex; flex-wrap:wrap; gap:8px; margin-top:26px}
+.chip{font-family:var(--font-mono); font-size:11px; letter-spacing:.06em; text-transform:uppercase;
+  padding:5px 11px; border-radius:999px; border:1px solid var(--line-2); color:var(--ink-2); background:var(--surface)}
+.chip--t{color:var(--terra); border-color:var(--terra); background:var(--terra-dim)}
+.hero__rule{height:1px; background:linear-gradient(90deg,var(--line-2),transparent); margin:34px 0 0}
+
+/* nav */
+.pillnav{position:sticky; top:0; z-index:50; background:color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter:blur(10px); border-bottom:1px solid var(--line); padding:10px 0}
+.pillnav__in{display:flex; gap:6px; overflow-x:auto; scrollbar-width:none}
+.pillnav__in::-webkit-scrollbar{display:none}
+.pillnav a{flex:0 0 auto; font-family:var(--font-mono); font-size:11px; letter-spacing:.04em;
+  padding:6px 11px; border-radius:999px; color:var(--ink-2); text-decoration:none; border:1px solid transparent}
+.pillnav a:hover{color:var(--terra); border-color:var(--line-2); background:var(--surface)}
+
+/* section heads */
+.sec{padding:64px 0 8px}
+.sec__head{display:grid; grid-template-columns:64px 1fr; gap:18px; align-items:start; margin-bottom:26px}
+.sec__num{font-family:var(--font-mono); font-size:12px; letter-spacing:.1em; color:var(--terra);
+  border-top:2px solid var(--terra); padding-top:8px}
+.sec__head h2{font-size:clamp(27px,3.4vw,38px)}
+.sec__head p{color:var(--ink-2); margin:8px 0 0; max-width:70ch; font-size:16px}
+
+/* cards + grids */
+.grid{display:grid; gap:16px}
+.grid--2{grid-template-columns:repeat(2,1fr)}
+.grid--3{grid-template-columns:repeat(3,1fr)}
+.grid--auto{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.grid > *{min-width:0}
+.card{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:20px 22px; box-shadow:var(--shadow)}
+.card--flat{box-shadow:none; background:var(--surface-2)}
+.card--t{border-left:3px solid var(--terra)}
+.card--s{border-left:3px solid var(--sage)}
+.card--g{border-left:3px solid var(--gold)}
+.card--r{border-left:3px solid var(--rose)}
+.card h3{font-size:20px; margin-bottom:6px}
+.card h4{font-size:16px; font-family:var(--font-body); font-weight:700; letter-spacing:0; margin-bottom:4px}
+.card p{font-size:15px; color:var(--ink-2); margin-bottom:8px}
+.card p:last-child{margin-bottom:0}
+.label{font-family:var(--font-mono); font-size:10.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--terra); margin-bottom:10px; display:flex; align-items:center; gap:7px}
+.label::before{content:''; width:7px; height:7px; border-radius:50%; background:currentColor}
+.label--s{color:var(--sage)} .label--g{color:var(--gold)} .label--r{color:var(--rose)}
+
+ul.tick,ul.dot{list-style:none; padding:0; margin:0; font-size:15px; color:var(--ink-2)}
+ul.tick li,ul.dot li{position:relative; padding-left:20px; margin-bottom:7px}
+ul.tick li::before{content:'✓'; position:absolute; left:0; color:var(--sage); font-weight:700}
+ul.dot li::before{content:'›'; position:absolute; left:2px; color:var(--terra); font-weight:700}
+
+/* callouts */
+.note{border-radius:12px; padding:16px 20px; margin:22px 0; border-left:4px solid var(--gold);
+  background:var(--gold-dim); font-size:15px}
+.note strong{color:var(--ink)}
+.note--warn{border-color:var(--rose); background:var(--rose-dim)}
+.note--ok{border-color:var(--sage); background:var(--sage-dim)}
+
+/* tables */
+.tbl-wrap{background:var(--surface); border:1px solid var(--line); border-radius:14px; overflow:hidden; box-shadow:var(--shadow); margin:18px 0}
+.tbl-scroll{overflow-x:auto}
+table.data{width:100%; border-collapse:collapse; font-size:14.5px}
+table.data th{background:var(--surface-2); font-family:var(--font-mono); font-size:10.5px; letter-spacing:.1em;
+  text-transform:uppercase; color:var(--ink-2); text-align:left; padding:11px 14px; border-bottom:1px solid var(--line-2); white-space:nowrap}
+table.data td{padding:11px 14px; border-bottom:1px solid var(--line); vertical-align:top}
+table.data tbody tr:nth-child(even){background:color-mix(in srgb, var(--surface-2) 55%, transparent)}
+table.data tbody tr:last-child td{border-bottom:none}
+table.data td:first-child{font-weight:600; color:var(--ink)}
+
+/* kpi */
+.kpis{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:14px; margin:22px 0}
+.kpi{background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:16px 18px}
+.kpi__v{font-family:var(--font-display); font-size:34px; line-height:1; color:var(--terra); font-variant-numeric:tabular-nums}
+.kpi__l{font-family:var(--font-mono); font-size:10px; letter-spacing:.13em; text-transform:uppercase; color:var(--ink-2); margin-top:8px}
+
+/* story */
+.story{position:relative; margin-top:8px}
+.story__rail{position:absolute; left:23px; top:6px; bottom:6px; width:2px; background:var(--line-2); border-radius:2px; overflow:hidden}
+.story__fill{width:100%; height:0%; background:linear-gradient(180deg,var(--terra),var(--gold)); transition:height .18s ease-out}
+.step{position:relative; padding:0 0 30px 64px}
+.step__dot{position:absolute; left:8px; top:2px; width:32px; height:32px; border-radius:50%;
+  background:var(--surface); border:2px solid var(--terra); color:var(--terra); display:grid; place-items:center;
+  font-family:var(--font-mono); font-size:12px; font-weight:600; z-index:2}
+.step__card{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:18px 22px; box-shadow:var(--shadow)}
+.step__day{font-family:var(--font-mono); font-size:10.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--gold); margin-bottom:6px}
+.step__card h3{font-size:21px; margin-bottom:6px}
+.step__card p{font-size:15px; color:var(--ink-2); margin:0 0 10px}
+.step__learn{font-size:14px; border-top:1px dashed var(--line-2); padding-top:9px; color:var(--ink)}
+.step__learn b{color:var(--terra); font-weight:600}
+.step__art{float:right; margin:0 0 6px 14px; width:74px; height:74px; opacity:.95}
+@media (max-width:640px){ .step__art{display:none} .step{padding-left:52px} .story__rail{left:19px} .step__dot{left:4px} }
+
+/* reveal animation */
+.reveal{opacity:0; transform:translateY(16px); transition:opacity .55s ease, transform .55s ease}
+.reveal.in{opacity:1; transform:none}
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:.001ms !important; transition-duration:.001ms !important}
+  .reveal{opacity:1; transform:none}
+  html{scroll-behavior:auto}
+}
+
+/* footer */
+.foot{margin-top:70px; border-top:1px solid var(--line); padding:28px 0 60px; color:var(--ink-2); font-size:14px}
+.foot__grid{display:grid; grid-template-columns:1fr auto; gap:20px; align-items:end}
+.foot strong{color:var(--ink)}
+
+@media (max-width:820px){
+  .grid--2,.grid--3{grid-template-columns:1fr}
+  .sec__head{grid-template-columns:1fr; gap:6px}
+  .sec__num{border-top:none; border-left:2px solid var(--terra); padding:0 0 0 10px}
+  body{font-size:16px}
+  .hero{padding:56px 0 30px}
+}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<button id="theme" aria-label="Theme">☾</button>
+
+<header class="hero wrap">
+  <div class="hero__kicker">Class 11 · Computer Science · अध्याय 8</div>
+  <h1 class="hero__title">स्ट्रिंग्स</h1>
+  <p class="hero__sub">स्ट्रिंग अक्षरों का क्रम है — और एक बार बनने के बाद बदलती नहीं। इसकी हर शक्ति (slicing, methods, traversal) इसी नियम से निकलती है। पहले कहानी, फिर बिंदुवार नोट्स।</p>
+  <div class="hero__chips">
+    <span class="chip chip--t">कहानी + नोट्स</span>
+    <span class="chip">अपरिवर्तनीय</span>
+    <span class="chip">Slicing</span>
+    <span class="chip">Methods</span>
+    <span class="chip">Traversal</span>
+  </div>
+  <div class="hero__rule"></div>
+</header>
+
+<nav class="pillnav">
+  <div class="wrap pillnav__in">
+    <a href="#story">कहानी</a>
+    <a href="#string">स्ट्रिंग</a>
+    <a href="#slice">Slicing</a>
+    <a href="#immutable">अपरिवर्तनीयता</a>
+    <a href="#ops">ऑपरेटर</a>
+    <a href="#case">केस</a>
+    <a href="#search">खोज</a>
+    <a href="#modify">बदलाव</a>
+    <a href="#test">जाँच</a>
+    <a href="#programs">प्रोग्राम</a>
+    <a href="#errors">गलतियाँ</a>
+    <a href="#revision">रिवीजन</a>
+  </div>
+</nav>
+
+<!-- ================= STORY ================= -->
+<section class="sec wrap" id="story">
+  <div class="sec__head reveal">
+    <div class="sec__num">01</div>
+    <div>
+      <h2>कहानी: नेहा का स्कॉलरशिप फ़ॉर्म</h2>
+      <p>नेहा को स्कॉलरशिप फ़ॉर्म भरना है — नाम, पता, रोल नंबर, सब स्ट्रिंग में। इसी हफ़्ते उसने स्ट्रिंग की हर बात सीखी। स्क्रॉल करें, कहानी आगे बढ़ेगी।</p>
+    </div>
+  </div>
+
+  <div class="story" id="story">
+    <div class="story__rail"><div class="story__fill" id="storyFill"></div></div>
+
+    <article class="step reveal">
+      <div class="step__dot">1</div>
+      <div class="step__card">
+        <svg class="step__art" viewBox="0 0 64 64" fill="none" stroke="var(--terra)" stroke-width="2.2" stroke-linecap="round">
+          <rect x="12" y="8" width="40" height="48" rx="4"/><path d="M20 20h24M20 30h24M20 40h14" stroke="var(--sage)"/>
+        </svg>
+        <div class="step__day">सोमवार</div>
+        <h3>नाम लिखा — स्ट्रिंग बनी</h3>
+        <p>नेहा ने लिखा: <code>name = 'Neha Sharma'</code>। कोटेशन (एकल, दोहरे या तीन) ही स्ट्रिंग बनाते हैं। हर अक्षर का index है — <code>name[0]</code> = 'N', <code>name[-1]</code> = 'a' (अंतिम), और <code>len(name)</code> = 11 (स्पेस भी एक अक्षर है)।</p>
+        <div class="step__learn"><b>सीख:</b> स्ट्रिंग अक्षरों का क्रम है; गिनती 0 से, ऋणात्मक index अंत से।</div>
+      </div>
+    </article>
+
+    <article class="step reveal">
+      <div class="step__dot">2</div>
+      <div class="step__card">
+        <svg class="step__art" viewBox="0 0 64 64" fill="none" stroke="var(--gold)" stroke-width="2.2" stroke-linecap="round">
+          <path d="M8 20h48M8 20v28M56 20v28"/><path d="M20 48V28M32 48V24M44 48V32" stroke="var(--sage)"/>
+        </svg>
+        <div class="step__day">मंगलवार</div>
+        <h3>फ़ॉर्म में सिर्फ़ पहला नाम चाहिए</h3>
+        <p>फ़ॉर्म में पहला नाम अलग माँगा था। नेहा ने slicing से निकाला: <code>name[0:4]</code> = 'Neha', और उपनाम <code>name[5:]</code> = 'Sharma'। स्पेस index 4 पर है, इसलिए 5 से शुरू किया। उलटा देखने के लिए <code>name[::-1]</code> — 'amrahS aheN'।</p>
+        <div class="step__learn"><b>सीख:</b> s[start:stop] में start शामिल, stop बाहर; स्लाइस नई स्ट्रिंग देता है।</div>
+      </div>
+    </article>
+
+    <article class="step reveal">
+      <div class="step__dot">3</div>
+      <div class="step__card">
+        <svg class="step__art" viewBox="0 0 64 64" fill="none" stroke="var(--rose)" stroke-width="2.2" stroke-linecap="round">
+          <circle cx="32" cy="32" r="18"/><path d="M24 32h16M32 24v16" stroke="var(--rose)"/>
+          <path d="M14 50l8-8M50 50l-8-8" stroke="var(--sage)"/>
+        </svg>
+        <div class="step__day">बुधवार</div>
+        <h3>गलती सुधारनी थी — पर स्ट्रिंग बदली नहीं</h3>
+        <p>नाम में 'Neha' की जगह 'Reha' लिखना था, तो उसने सोचा <code>name[0] = 'R'</code> — पर <b>TypeError</b> आया। स्ट्रिंग अपरिवर्तनीय है! सही तरीका: नई स्ट्रिंग बनाओ — <code>name = 'R' + name[1:]</code> या <code>name = name.replace('N', 'R')</code>।</p>
+        <div class="step__learn"><b>सीख:</b> अक्षर सीधे नहीं बदलता; हर बदलाव एक नई स्ट्रिंग बनाता है।</div>
+      </div>
+    </article>
+
+    <article class="step reveal">
+      <div class="step__dot">4</div>
+      <div class="step__card">
+        <svg class="step__art" viewBox="0 0 64 64" fill="none" stroke="var(--sage)" stroke-width="2.2" stroke-linecap="round">
+          <path d="M18 44V22l14-10 14 10v22z"/><path d="M26 44V32h12v12" stroke="var(--gold)"/>
+        </svg>
+        <div class="step__day">गुरुवार</div>
+        <h3>नाम बड़े अक्षरों में, स्पेस हटाकर</h3>
+        <p>फ़ॉर्म में नाम बड़े अक्षरों में चाहिए था — <code>name.upper()</code> से 'NEHA SHARMA'। हर शब्द का पहला अक्षर बड़ा करने के लिए <code>title()</code>। और पुराने फ़ॉर्म से चिपके स्पेस हटाने के लिए <code>name.strip()</code> — याद रखें, मूल <code>name</code> नहीं बदला, नतीजा नई स्ट्रिंग में आया।</p>
+        <div class="step__learn"><b>सीख:</b> upper/lower/title/strip सब नई स्ट्रिंग लौटाते हैं — सँभालना पड़ता है।</div>
+      </div>
+    </article>
+
+    <article class="step reveal">
+      <div class="step__dot">5</div>
+      <div class="step__card">
+        <svg class="step__art" viewBox="0 0 64 64" fill="none" stroke="var(--gold)" stroke-width="2.2" stroke-linecap="round">
+          <circle cx="28" cy="28" r="12"/><path d="M37 37l12 12" stroke="var(--sage)"/>
+          <path d="M22 28h12M28 22v12" stroke="var(--gold)"/>
+        </svg>
+        <div class="step__day">शुक्रवार</div>
+        <h3>पता और खोज</h3>
+        <p>पता एक ही स्ट्रिंग में था — <code>addr.split(',')</code> से टुकड़ों की सूची बनी। बाद में उन्हें <code>', '.join(parts)</code> से फिर जोड़ा। खोज के लिए <code>addr.find('Delhi')</code> (न मिलने पर -1), <code>addr.index('Delhi')</code> (न मिलने पर ValueError) और <code>addr.count('a')</code> चला।</p>
+        <div class="step__learn"><b>सीख:</b> split स्ट्रिंग से सूची, join सूची से स्ट्रिंग; find सुरक्षित, index सख़्त।</div>
+      </div>
+    </article>
+
+    <article class="step reveal">
+      <div class="step__dot">6</div>
+      <div class="step__card">
+        <svg class="step__art" viewBox="0 0 64 64" fill="none" stroke="var(--terra)" stroke-width="2.2" stroke-linecap="round">
+          <path d="M12 32c6-10 14-10 20 0s14 10 20 0" stroke="var(--terra)"/>
+          <circle cx="12" cy="32" r="3" fill="var(--sage)"/><circle cx="52" cy="32" r="3" fill="var(--sage)"/>
+        </svg>
+        <div class="step__day">शनिवार</div>
+        <h3>रोल नंबर और पैलिंड्रोम</h3>
+        <p>नेहा ने अपने रोल नंबर के अक्षरों से पैलिंड्रोम जाँचा: <code>'madam' == 'madam'[::-1]</code> → True। स्वर गिने <code>for ch in s.lower(): if ch in 'aeiou'</code> से, और <code>ord('A')</code> = 65, <code>chr(65)</code> = 'A' से ASCII भी समझा।</p>
+        <div class="step__learn"><b>सीख:</b> s[::-1] उलट देता है — पैलिंड्रोम की सबसे छोटी जाँच; ord/chr उल्टे फंक्शन हैं।</div>
+      </div>
+    </article>
+
+    <article class="step reveal">
+      <div class="step__dot">7</div>
+      <div class="step__card">
+        <svg class="step__art" viewBox="0 0 64 64" fill="none" stroke="var(--sage)" stroke-width="2.2" stroke-linecap="round">
+          <path d="M16 12h24l10 10v30H16z"/><path d="M40 12v10h10"/>
+          <path d="M24 30h16M24 38h16M24 46h10" stroke="var(--sage)"/>
+        </svg>
+        <div class="step__day">रविवार</div>
+        <h3>नेहा के नोट्स</h3>
+        <p>नेहा ने लिखा: स्ट्रिंग अपरिवर्तनीय है, इसलिए हर method का नतीजा सँभालो (<code>name = name.strip()</code>)। slicing में stop बाहर रहता है। केस-सेंसिटिव है — 'Neha' और 'neha' अलग। और तीन गलतियाँ: <code>s(0)</code> नहीं, <code>s[0]</code>; <code>find</code> और <code>index</code> एक जैसे नहीं; <code>join</code> में सब स्ट्रिंग होने चाहिए।</p>
+        <div class="step__learn"><b>सीख:</b> स्ट्रिंग के आधे प्रश्न केवल तीन चीज़ों से हल होते हैं — index, slice, method का नतीजा।</div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ================= STRING ================= -->
+<section class="sec wrap" id="string">
+  <div class="sec__head reveal">
+    <div class="sec__num">02</div>
+    <div>
+      <h2>स्ट्रिंग क्या है?</h2>
+      <p>अक्षरों का क्रम, कोटेशन में लिखा हुआ — और अपरिवर्तनीय (immutable)।</p>
+    </div>
+  </div>
+
+  <div class="grid grid--2">
+    <div class="card card--s reveal">
+      <div class="label label--s">बनाना</div>
+      <ul class="tick">
+        <li><code>s = 'Ravi'</code> — एकल कोटेशन</li>
+        <li><code>s = "Ravi"</code> — दोहरे कोटेशन</li>
+        <li><code>s = '''line1 line2'''</code> — कई पंक्तियाँ</li>
+        <li><code>str(45)</code> → '45'</li>
+        <li><code>input('Name: ')</code> — सदैव स्ट्रिंग</li>
+      </ul>
+    </div>
+    <div class="card card--t reveal">
+      <div class="label">पढ़ना</div>
+      <ul class="dot">
+        <li><code>s[0]</code> पहला, <code>s[-1]</code> अंतिम</li>
+        <li><code>s[1:4]</code> स्लाइस — नई स्ट्रिंग</li>
+        <li><code>len(s)</code> लंबाई (स्पेस भी गिना जाता है)</li>
+        <li>सीमा से बाहर → IndexError</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="tbl-wrap reveal">
+    <div class="tbl-scroll">
+      <table class="data">
+        <thead><tr><th>s = 'PYTHON'</th><th>मान</th><th>नियम</th></tr></thead>
+        <tbody>
+          <tr><td>s[0] / s[-6]</td><td>'P'</td><td>पहला अक्षर (दोनों तरह से)</td></tr>
+          <tr><td>s[5] / s[-1]</td><td>'N'</td><td>अंतिम अक्षर</td></tr>
+          <tr><td>s[1:4]</td><td>'YTH'</td><td>start शामिल, stop बाहर</td></tr>
+          <tr><td>s[::2]</td><td>'PTO'</td><td>हर दूसरा अक्षर</td></tr>
+          <tr><td>s[::-1]</td><td>'NOHTYP'</td><td>उलटी स्ट्रिंग</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SLICE ================= -->
+<section class="sec wrap" id="slice">
+  <div class="sec__head reveal">
+    <div class="sec__num">03</div>
+    <div>
+      <h2>Slicing के नियम</h2>
+      <p>s[start:stop:step] — तीन चीज़ें, तीन डिफ़ॉल्ट।</p>
+    </div>
+  </div>
+  <div class="grid grid--3">
+    <div class="card card--t reveal"><h3>start</h3><p>कहाँ से शुरू — डिफ़ॉल्ट 0, और यह अक्षर <b>शामिल</b> होता है।</p></div>
+    <div class="card card--g reveal"><h3>stop</h3><p>कहाँ तक — डिफ़ॉल्ट अंत, और यह अक्षर <b>बाहर</b> रहता है।</p></div>
+    <div class="card card--s reveal"><h3>step</h3><p>कूद — डिफ़ॉल्ट 1; ऋणात्मक step स्ट्रिंग उलट देता है।</p></div>
+  </div>
+  <div class="note note--ok reveal"><strong>तीन बातें:</strong> स्लाइस सदैव नई स्ट्रिंग देता है; सीमा से बाहर जाने पर त्रुटि नहीं होती (<code>s[0:100]</code> पूरी स्ट्रिंग); और खाली परिणाम भी संभव है (<code>s[10:20]</code> → '')।</div>
+</section>
+
+<!-- ================= IMMUTABLE ================= -->
+<section class="sec wrap" id="immutable">
+  <div class="sec__head reveal">
+    <div class="sec__num">04</div>
+    <div>
+      <h2>अपरिवर्तनीयता</h2>
+      <p>स्ट्रिंग का कोई अक्षर उसी जगह नहीं बदला जा सकता — यही इस अध्याय का सबसे महत्वपूर्ण नियम।</p>
+    </div>
+  </div>
+  <div class="grid grid--2">
+    <div class="card card--r reveal">
+      <div class="label label--r">नहीं चलेगा</div>
+      <p><code>s = 'Hello'; s[0] = 'J'</code> → <b>TypeError: 'str' object does not support item assignment</b></p>
+    </div>
+    <div class="card card--s reveal">
+      <div class="label label--s">सही तरीका</div>
+      <p><code>s = 'J' + s[1:]</code> → 'Jello'</p>
+      <p><code>s = s.replace('H', 'J')</code> → 'Jello'</p>
+      <p><code>s = s[:2] + 'X' + s[3:]</code> — बीच का अक्षर बदलना</p>
+    </div>
+  </div>
+  <div class="note note--warn reveal"><strong>इसका असर:</strong> <code>upper()</code>, <code>strip()</code>, <code>replace()</code> जैसे सभी methods नई स्ट्रिंग लौटाते हैं — इसलिए <code>s.upper()</code> अकेले लिखने से s नहीं बदलता; लिखना पड़ता है <code>s = s.upper()</code>।</div>
+</section>
+
+<!-- ================= OPS ================= -->
+<section class="sec wrap" id="ops">
+  <div class="sec__head reveal">
+    <div class="sec__num">05</div>
+    <div>
+      <h2>ऑपरेटर</h2>
+      <p>जोड़ना, दोहराना, सदस्यता और तुलना — चार ऑपरेटर, चार अलग व्यवहार।</p>
+    </div>
+  </div>
+  <div class="tbl-wrap reveal">
+    <div class="tbl-scroll">
+      <table class="data">
+        <thead><tr><th>ऑपरेटर</th><th>काम</th><th>उदाहरण</th></tr></thead>
+        <tbody>
+          <tr><td>+</td><td>जोड़ना (concatenation)</td><td>'Hello' + 'World' → 'HelloWorld'</td></tr>
+          <tr><td>*</td><td>दोहराना</td><td>'ab' * 3 → 'ababab'; 'ab' * 0 → ''</td></tr>
+          <tr><td>in / not in</td><td>सदस्यता (True/False)</td><td>'a' in 'cat' → True</td></tr>
+          <tr><td>== , &lt; , &gt;</td><td>तुलना (ASCII क्रम)</td><td>'apple' &lt; 'banana' → True</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="note note--warn reveal"><strong>दो जाल:</strong> <code>'5' + 5</code> → <b>TypeError</b> (स्ट्रिंग और संख्या नहीं जुड़ते; <code>str(5)</code> या <code>int('5')</code> करें)। और तुलना केस-सेंसिटिव है — बड़े अक्षर छोटे से पहले आते हैं, इसलिए <code>'Z' &lt; 'a'</code> → True।</div>
+</section>
+
+<!-- ================= CASE ================= -->
+<section class="sec wrap" id="case">
+  <div class="sec__head reveal">
+    <div class="sec__num">06</div>
+    <div>
+      <h2>केस बदलने वाले methods</h2>
+      <p>पाँच methods — हर एक का नतीजा नई स्ट्रिंग।</p>
+    </div>
+  </div>
+  <div class="grid grid--3">
+    <div class="card card--t reveal"><h3>upper() / lower()</h3><p>'hello'.upper() → 'HELLO'<br>'HELLO'.lower() → 'hello'</p></div>
+    <div class="card card--g reveal"><h3>title()</h3><p>'hello world'.title() → 'Hello World' — हर शब्द का पहला अक्षर</p></div>
+    <div class="card card--s reveal"><h3>capitalize()</h3><p>'hello world'.capitalize() → 'Hello world' — केवल पहला अक्षर</p></div>
+  </div>
+  <div class="note reveal"><strong>swapcase()</strong> — हर अक्षर का केस उलट देता है: 'Hello'.swapcase() → 'hELLO'। यही सबसे अलग व्यवहार है, इसलिए प्रश्न में अक्सर आता है।</div>
+</section>
+
+<!-- ================= SEARCH ================= -->
+<section class="sec wrap" id="search">
+  <div class="sec__head reveal">
+    <div class="sec__num">07</div>
+    <div>
+      <h2>खोजने वाले methods</h2>
+      <p>find और index में एक ही अंतर पूरा प्रश्न तय कर देता है।</p>
+    </div>
+  </div>
+  <div class="tbl-wrap reveal">
+    <div class="tbl-scroll">
+      <table class="data">
+        <thead><tr><th>method</th><th>क्या देता है</th><th>उदाहरण</th></tr></thead>
+        <tbody>
+          <tr><td>find(x)</td><td>पहला index, न मिलने पर <b>-1</b></td><td>'Hello World'.find('o') → 4</td></tr>
+          <tr><td>rfind(x)</td><td>अंतिम index</td><td>'Hello World'.rfind('o') → 7</td></tr>
+          <tr><td>index(x)</td><td>पहला index, न मिलने पर <b>ValueError</b></td><td>'Hello'.index('l') → 2</td></tr>
+          <tr><td>count(x)</td><td>कितनी बार आया</td><td>'banana'.count('a') → 3</td></tr>
+          <tr><td>startswith / endswith</td><td>True/False</td><td>'Hello'.startswith('He') → True</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="note note--ok reveal"><strong>सुरक्षित तरीका:</strong> जहाँ खोज विफल हो सके वहाँ <code>find()</code> या <code>in</code> प्रयोग करें; <code>index()</code> तब जब पक्का हो कि पाठ मौजूद है।</div>
+</section>
+
+<!-- ================= MODIFY ================= -->
+<section class="sec wrap" id="modify">
+  <div class="sec__head reveal">
+    <div class="sec__num">08</div>
+    <div>
+      <h2>बदलाव और विभाजन</h2>
+      <p>चार methods जो रोज़ काम आते हैं — और सबसे अधिक पूछे जाते हैं।</p>
+    </div>
+  </div>
+  <div class="grid grid--2">
+    <div class="card card--t reveal">
+      <div class="label">replace() और strip()</div>
+      <p><code>'Hello'.replace('l', 'L')</code> → 'HeLLo' — सभी स्थान बदलता है।</p>
+      <p><code>'  hi  '.strip()</code> → 'hi'; <code>lstrip()</code> बाएँ, <code>rstrip()</code> दाएँ।</p>
+    </div>
+    <div class="card card--s reveal">
+      <div class="label label--s">split() और join()</div>
+      <p><code>'a b'.split()</code> → ['a', 'b'] — सूची बनती है।</p>
+      <p><code>'-'.join(['a', 'b'])</code> → 'a-b' — सूची से स्ट्रिंग।</p>
+      <p style="font-size:13px">join में सभी अवयव स्ट्रिंग होने चाहिए, वरना TypeError।</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TEST ================= -->
+<section class="sec wrap" id="test">
+  <div class="sec__head reveal">
+    <div class="sec__num">09</div>
+    <div>
+      <h2>जाँच methods और बिल्ट-इन</h2>
+      <p>ये True/False देते हैं — इनपुट की वैधता जाँचने में सबसे उपयोगी।</p>
+    </div>
+  </div>
+  <div class="grid grid--3">
+    <div class="card reveal"><h3>isalpha / isdigit</h3><p>'abc'.isalpha() → True, 'a1' → False; '123'.isdigit() → True</p></div>
+    <div class="card reveal"><h3>isalnum / isspace</h3><p>'a1'.isalnum() → True; ' '.isspace() → True</p></div>
+    <div class="card reveal"><h3>isupper / islower</h3><p>'HELLO'.isupper() → True; 'hello'.islower() → True</p></div>
+  </div>
+  <div class="note reveal"><strong>बिल्ट-इन:</strong> <code>len('Hello')</code> = 5, <code>max('hello')</code> = 'o', <code>min</code> = 'e', <code>sorted('bca')</code> = ['a', 'b', 'c'] (सूची), <code>ord('A')</code> = 65, <code>chr(65)</code> = 'A'। छोटा अक्षर = बड़ा + 32, इसलिए <code>chr(ord('A') + 32)</code> = 'a'।</div>
+</section>
+
+<!-- ================= PROGRAMS ================= -->
+<section class="sec wrap" id="programs">
+  <div class="sec__head reveal">
+    <div class="sec__num">10</div>
+    <div>
+      <h2>चार काम के प्रोग्राम</h2>
+      <p>यही चार प्रश्न बोर्ड में बार-बार आते हैं।</p>
+    </div>
+  </div>
+  <div class="grid grid--2">
+    <div class="card card--s reveal">
+      <div class="label label--s">पैलिंड्रोम</div>
+      <p><code>s = input()</code><br><code>if s == s[::-1]: print('Palindrome')</code><br><code>else: print('Not palindrome')</code></p>
+    </div>
+    <div class="card card--t reveal">
+      <div class="label">स्वर गिनना</div>
+      <p><code>c = 0</code><br><code>for ch in s.lower():</code><br><code>&nbsp;&nbsp;if ch in 'aeiou': c += 1</code></p>
+    </div>
+    <div class="card card--g reveal">
+      <div class="label label--g">उलटना (लूप से)</div>
+      <p><code>r = ''</code><br><code>for ch in s: r = ch + r</code><br><code>print(r)</code></p>
+    </div>
+    <div class="card card--r reveal">
+      <div class="label label--r">शब्द गिनना</div>
+      <p><code>print(len(s.split()))</code><br>बिना आर्ग्युमेंट split सभी whitespace पर तोड़ता है — दोहरे स्पेस भी सँभल जाते हैं।</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ERRORS ================= -->
+<section class="sec wrap" id="errors">
+  <div class="sec__head reveal">
+    <div class="sec__num">11</div>
+    <div>
+      <h2>सामान्य गलतियाँ</h2>
+      <p>हर गलती के साथ सुधार — परीक्षा में यही बचाव है।</p>
+    </div>
+  </div>
+  <div class="tbl-wrap reveal">
+    <div class="tbl-scroll">
+      <table class="data">
+        <thead><tr><th>गलती</th><th>क्या होता है</th><th>सुधार</th></tr></thead>
+        <tbody>
+          <tr><td><code>s[0] = 'J'</code></td><td>TypeError</td><td><code>s = 'J' + s[1:]</code></td></tr>
+          <tr><td><code>s.upper()</code> अकेले</td><td>s नहीं बदलता</td><td><code>s = s.upper()</code></td></tr>
+          <tr><td><code>s(0)</code></td><td>TypeError</td><td><code>s[0]</code></td></tr>
+          <tr><td><code>s[10]</code></td><td>IndexError</td><td><code>len(s)</code> से जाँचें</td></tr>
+          <tr><td><code>index()</code> न मिलने पर</td><td>ValueError</td><td><code>find()</code> या <code>in</code></td></tr>
+          <tr><td><code>'-'.join([1, 2])</code></td><td>TypeError</td><td><code>'-'.join(str(x) for x in [1, 2])</code></td></tr>
+          <tr><td><code>len(s.split(' '))</code> दोहरे स्पेस पर</td><td>गिनती बढ़ जाती है</td><td><code>len(s.split())</code></td></tr>
+          <tr><td>'Madam' == 'madaM'</td><td>False (केस-सेंसिटिव)</td><td><code>s.lower()</code> से तुलना</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ================= REVISION ================= -->
+<section class="sec wrap" id="revision">
+  <div class="sec__head reveal">
+    <div class="sec__num">12</div>
+    <div>
+      <h2>रिवीजन: एक नज़र में</h2>
+      <p>परीक्षा से पहले यही सारणी दोहराएँ — हर पंक्ति एक संभावित प्रश्न है।</p>
+    </div>
+  </div>
+  <div class="tbl-wrap reveal">
+    <div class="tbl-scroll">
+      <table class="data">
+        <thead><tr><th>टॉपिक</th><th>याद रखने योग्य बात</th></tr></thead>
+        <tbody>
+          <tr><td>स्ट्रिंग</td><td>अक्षरों का क्रम, अपरिवर्तनीय</td></tr>
+          <tr><td>Indexing</td><td>0 से; -1 अंतिम; बाहर जाने पर IndexError</td></tr>
+          <tr><td>Slicing</td><td>start शामिल, stop बाहर; s[::-1] उलटी</td></tr>
+          <tr><td>अपरिवर्तनीयता</td><td>s[0] = 'J' TypeError; नई स्ट्रिंग बनाएँ</td></tr>
+          <tr><td>ऑपरेटर</td><td>+ , * , in , तुलना (ASCII)</td></tr>
+          <tr><td>केस</td><td>upper, lower, title, capitalize, swapcase</td></tr>
+          <tr><td>खोज</td><td>find -1, index ValueError</td></tr>
+          <tr><td>बदलाव</td><td>replace, strip, split, join</td></tr>
+          <tr><td>जाँच</td><td>isalpha, isdigit, isalnum, isspace</td></tr>
+          <tr><td>बिल्ट-इन</td><td>len, max, min, sorted, ord, chr</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="grid grid--2">
+    <div class="card card--flat reveal">
+      <div class="label label--g">परीक्षा टिप</div>
+      <ul class="dot">
+        <li>स्लाइस का उत्तर देने से पहले अक्षरों के नीचे index लिखें (0, 1, 2...)</li>
+        <li>method का नतीजा सँभालना न भूलें — स्ट्रिंग बदलती नहीं</li>
+        <li>केस-सेंसिटिविटी हर तुलना में जाँचें</li>
+      </ul>
+    </div>
+    <div class="card card--flat reveal">
+      <div class="label">झटपट शब्दावली</div>
+      <ul class="dot">
+        <li><b>immutable</b> — जिसे बदला न जा सके</li>
+        <li><b>slice</b> — स्ट्रिंग का टुकड़ा</li>
+        <li><b>concatenation</b> — + से जोड़ना</li>
+        <li><b>token</b> — split से बना टुकड़ा</li>
+        <li><b>ASCII</b> — अक्षरों का संख्या-कोड</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap foot__grid">
+    <div>
+      <p><strong>Class 11 Computer Science · अध्याय 8 — स्ट्रिंग्स</strong><br>
+      यह पेज UP Board, CBSE और ISC के पाठ्यक्रम के अनुसार बनाए गए नोट्स हैं।</p>
+      <p style="font-size:13px; margin:0">प्रश्न-अभ्यास के लिए इसी अध्याय की हल की गई PDF देखें।</p>
+    </div>
+    <div style="font-family:var(--font-mono); font-size:11px; letter-spacing:.1em; text-transform:uppercase">Notes · 2026</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var bar=document.getElementById('bar');
+  var story=document.getElementById('story');
+  var fill=document.getElementById('storyFill');
+  function onScroll(){
+    var h=document.documentElement;
+    var max=h.scrollHeight-h.clientHeight;
+    bar.style.width=(max>0?(h.scrollTop/max)*100:0)+'%';
+    if(story&&fill){
+      var r=story.getBoundingClientRect();
+      var vh=window.innerHeight;
+      var p=(vh-r.top)/(r.height);
+      p=Math.max(0,Math.min(1,p));
+      fill.style.height=(p*100)+'%';
+    }
+  }
+  addEventListener('scroll',onScroll,{passive:true});
+  addEventListener('resize',onScroll);
+  onScroll();
+
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  },{threshold:.14, rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.reveal').forEach(function(el,i){
+    el.style.transitionDelay=Math.min(i%4,3)*60+'ms';
+    io.observe(el);
+  });
+
+  document.querySelectorAll('[data-count]').forEach(function(el){
+    var target=parseFloat(el.getAttribute('data-count'));
+    var suffix=el.getAttribute('data-suffix')||'';
+    var prefix=el.getAttribute('data-prefix')||'';
+    var started=false;
+    var obs=new IntersectionObserver(function(es){
+      es.forEach(function(en){
+        if(en.isIntersecting&&!started){
+          started=true;
+          var t0=performance.now(), dur=900;
+          function tick(t){
+            var k=Math.min(1,(t-t0)/dur);
+            var v=target*k;
+            el.textContent=prefix+(target%1?v.toFixed(1):Math.round(v))+suffix;
+            if(k<1) requestAnimationFrame(tick);
+          }
+          requestAnimationFrame(tick);
+        }
+      });
+    },{threshold:.6});
+    obs.observe(el);
+  });
+
+  var btn=document.getElementById('theme');
+  btn.addEventListener('click',function(){
+    var cur=document.documentElement.getAttribute('data-theme');
+    document.documentElement.setAttribute('data-theme',cur==='dark'?'light':'dark');
+    btn.textContent=cur==='dark'?'☾':'☀';
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Class 11 Computer Science — Chapter 5: Getting Started with Python (Notes)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Serif+Devanagari:wght@400;600&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --font-display:'Instrument Serif', 'Noto Serif Devanagari', Georgia, 'Times New Roman', serif;
+  --font-body:'IBM Plex Sans', 'Noto Sans Devanagari', 'Segoe UI', system-ui, sans-serif;
+  --font-mono:'IBM Plex Mono', ui-monospace, 'SF Mono', Consolas, monospace;
+  --bg:#faf7f2; --surface:#ffffff; --surface-2:#f4efe7; --ink:#241c15; --ink-2:#5b5048;
+  --line:rgba(36,28,21,.12); --line-2:rgba(36,28,21,.22);
+  --terra:#b8451f; --terra-dim:rgba(184,69,31,.10);
+  --sage:#5a7d2a; --sage-dim:rgba(90,125,42,.12);
+  --gold:#a5761b; --gold-dim:rgba(165,118,27,.12);
+  --rose:#9b2c3d; --rose-dim:rgba(155,44,61,.10);
+  --shadow:0 1px 2px rgba(36,28,21,.06), 0 8px 24px -12px rgba(36,28,21,.18);
+  --maxw:1080px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#14110e; --surface:#1c1815; --surface-2:#241f1a; --ink:#f3ece3; --ink-2:#b3a698;
+    --line:rgba(243,236,227,.12); --line-2:rgba(243,236,227,.22);
+    --terra:#e07a4f; --terra-dim:rgba(224,122,79,.14);
+    --sage:#9dc06a; --sage-dim:rgba(157,192,106,.14);
+    --gold:#dcb055; --gold-dim:rgba(220,176,85,.14);
+    --rose:#e88495; --rose-dim:rgba(232,132,149,.14);
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 12px 30px -14px rgba(0,0,0,.6);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; scroll-padding-top:76px}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:var(--font-body); font-size:17px; line-height:1.72;
+  overflow-wrap:break-word; -webkit-font-smoothing:antialiased;
+  background-image:
+    radial-gradient(ellipse 70% 50% at 12% -6%, var(--terra-dim) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 92% 4%, var(--sage-dim) 0%, transparent 60%),
+    radial-gradient(circle, var(--line) 1px, transparent 1px);
+  background-size:auto, auto, 26px 26px;
+}
+.wrap{max-width:var(--maxw); margin:0 auto; padding:0 24px}
+h1,h2,h3,h4{font-family:var(--font-display); font-weight:600; letter-spacing:-.01em; line-height:1.18; margin:0}
+p{margin:0 0 1em}
+a{color:var(--terra); text-decoration-thickness:1px; text-underline-offset:3px}
+code{font-family:var(--font-mono); font-size:.86em; background:var(--terra-dim); color:var(--terra); padding:1px 5px; border-radius:4px}
+
+/* progress + theme */
+#bar{position:fixed; top:0; left:0; height:3px; width:0%; background:var(--terra); z-index:60; transition:width .1s linear}
+#theme{position:fixed; top:14px; right:16px; z-index:60; width:38px; height:38px; border-radius:50%;
+  border:1px solid var(--line-2); background:var(--surface); color:var(--ink); cursor:pointer; font-size:15px; box-shadow:var(--shadow)}
+#theme:hover{border-color:var(--terra); color:var(--terra)}
+
+/* hero */
+.hero{padding:78px 0 40px; position:relative}
+.hero__kicker{font-family:var(--font-mono); font-size:11.5px; letter-spacing:.22em; text-transform:uppercase; color:var(--terra); margin-bottom:18px}
+.hero__title{font-size:clamp(42px,7vw,78px); line-height:.98; letter-spacing:-.03em}
+.hero__sub{font-size:clamp(17px,1.5vw,21px); color:var(--ink-2); max-width:62ch; margin-top:18px}
+.hero__chips{display:flex; flex-wrap:wrap; gap:8px; margin-top:26px}
+.chip{font-family:var(--font-mono); font-size:11px; letter-spacing:.06em; text-transform:uppercase;
+  padding:5px 11px; border-radius:999px; border:1px solid var(--line-2); color:var(--ink-2); background:var(--surface)}
+.chip--t{color:var(--terra); border-color:var(--terra); background:var(--terra-dim)}
+.hero__rule{height:1px; background:linear-gradient(90deg,var(--line-2),transparent); margin:34px 0 0}
+
+/* nav */
+.pillnav{position:sticky; top:0; z-index:50; background:color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter:blur(10px); border-bottom:1px solid var(--line); padding:10px 0}
+.pillnav__in{display:flex; gap:6px; overflow-x:auto; scrollbar-width:none}
+.pillnav__in::-webkit-scrollbar{display:none}
+.pillnav a{flex:0 0 auto; font-family:var(--font-mono); font-size:11px; letter-spacing:.04em;
+  padding:6px 11px; border-radius:999px; color:var(--ink-2); text-decoration:none; border:1px solid transparent}
+.pillnav a:hover{color:var(--terra); border-color:var(--line-2); background:var(--surface)}
+
+/* section heads */
+.sec{padding:64px 0 8px}
+.sec__head{display:grid; grid-template-columns:64px 1fr; gap:18px; align-items:start; margin-bottom:26px}
+.sec__num{font-family:var(--font-mono); font-size:12px; letter-spacing:.1em; color:var(--terra);
+  border-top:2px solid var(--terra); padding-top:8px}
+.sec__head h2{font-size:clamp(27px,3.4vw,38px)}
+.sec__head p{color:var(--ink-2); margin:8px 0 0; max-width:70ch; font-size:16px}
+
+/* cards + grids */
+.grid{display:grid; gap:16px}
+.grid--2{grid-template-columns:repeat(2,1fr)}
+.grid--3{grid-template-columns:repeat(3,1fr)}
+.grid--auto{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.grid > *{min-width:0}
+.card{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:20px 22px; box-shadow:var(--shadow)}
+.card--flat{box-shadow:none; background:var(--surface-2)}
+.card--t{border-left:3px solid var(--terra)}
+.card--s{border-left:3px solid var(--sage)}
+.card--g{border-left:3px solid var(--gold)}
+.card--r{border-left:3px solid var(--rose)}
+.card h3{font-size:20px; margin-bottom:6px}
+.card h4{font-size:16px; font-family:var(--font-body); font-weight:700; letter-spacing:0; margin-bottom:4px}
+.card p{font-size:15px; color:var(--ink-2); margin-bottom:8px}
+.card p:last-child{margin-bottom:0}
+.label{font-family:var(--font-mono); font-size:10.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--terra); margin-bottom:10px; display:flex; align-items:center; gap:7px}
+.label::before{content:''; width:7px; height:7px; border-radius:50%; background:currentColor}
+.label--s{color:var(--sage)} .label--g{color:var(--gold)} .label--r{color:var(--rose)}
+
+ul.tick,ul.dot{list-style:none; padding:0; margin:0; font-size:15px; color:var(--ink-2)}
+ul.tick li,ul.dot li{position:relative; padding-left:20px; margin-bottom:7px}
+ul.tick li::before{content:'✓'; position:absolute; left:0; color:var(--sage); font-weight:700}
+ul.dot li::before{content:'›'; position:absolute; left:2px; color:var(--terra); font-weight:700}
+
+/* callouts */
+.note{border-radius:12px; padding:16px 20px; margin:22px 0; border-left:4px solid var(--gold);
+  background:var(--gold-dim); font-size:15px}
+.note strong{color:var(--ink)}
+.note--warn{border-color:var(--rose); background:var(--rose-dim)}
+.note--ok{border-color:var(--sage); background:var(--sage-dim)}
+
+/* tables */
+.tbl-wrap{background:var(--surface); border:1px solid var(--line); border-radius:14px; overflow:hidden; box-shadow:var(--shadow); margin:18px 0}
+.tbl-scroll{overflow-x:auto}
+table.data{width:100%; border-collapse:collapse; font-size:14.5px}
+table.data th{background:var(--surface-2); font-family:var(--font-mono); font-size:10.5px; letter-spacing:.1em;
+  text-transform:uppercase; color:var(--ink-2); text-align:left; padding:11px 14px; border-bottom:1px solid var(--line-2); white-space:nowrap}
+table.data td{padding:11px 14px; border-bottom:1px solid var(--line); vertical-align:top}
+table.data tbody tr:nth-child(even){background:color-mix(in srgb, var(--surface-2) 55%, transparent)}
+table.data tbody tr:last-child td{border-bottom:none}
+table.data td:first-child{font-weight:600; color:var(--ink)}
+
+/* kpi */
+.kpis{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:14px; margin:22px 0}
+.kpi{background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:16px 18px}
+.kpi__v{font-family:var(--font-display); font-size:34px; line-height:1; color:var(--terra); font-variant-numeric:tabular-nums}
+.kpi__l{font-family:var(--font-mono); font-size:10px; letter-spacing:.13em; text-transform:uppercase; color:var(--ink-2); margin-top:8px}
+
+/* story */
+.story{position:relative; margin-top:8px}
+.story__rail{position:absolute; left:23px; top:6px; bottom:6px; width:2px; background:var(--line-2); border-radius:2px; overflow:hidden}
+.story__fill{width:100%; height:0%; background:linear-gradient(180deg,var(--terra),var(--gold)); transition:height .18s ease-out}
+.step{position:relative; padding:0 0 30px 64px}
+.step__dot{position:absolute; left:8px; top:2px; width:32px; height:32px; border-radius:50%;
+  background:var(--surface); border:2px solid var(--terra); color:var(--terra); display:grid; place-items:center;
+  font-family:var(--font-mono); font-size:12px; font-weight:600; z-index:2}
+.step__card{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:18px 22px; box-shadow:var(--shadow)}
+.step__day{font-family:var(--font-mono); font-size:10.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--gold); margin-bottom:6px}
+.step__card h3{font-size:21px; margin-bottom:6px}
+.step__card p{font-size:15px; color:var(--ink-2); margin:0 0 10px}
+.step__learn{font-size:14px; border-top:1px dashed var(--line-2); padding-top:9px; color:var(--ink)}
+.step__learn b{color:var(--terra); font-weight:600}
+.step__art{float:right; margin:0 0 6px 14px; width:74px; height:74px; opacity:.95}
+@media (max-width:640px){ .step__art{display:none} .step{padding-left:52px} .story__rail{left:19px} .step__dot{left:4px} }
+
+/* reveal animation */
+.reveal{opacity:0; transform:translateY(16px); transition:opacity .55s ease, transform .55s ease}
+.reveal.in{opacity:1; transform:none}
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:.001ms !important; transition-duration:.001ms !important}
+  .reveal{opacity:1; transform:none}
+  html{scroll-behavior:auto}
+}
+
+/* footer */
+.foot{margin-top:70px; border-top:1px solid var(--line); padding:28px 0 60px; color:var(--ink-2); font-size:14px}
+.foot__grid{display:grid; grid-template-columns:1fr auto; gap:20px; align-items:end}
+.foot strong{color:var(--ink)}
+
+@media (max-width:820px){
+  .grid--2,.grid--3{grid-template-columns:1fr}
+  .sec__head{grid-template-columns:1fr; gap:6px}
+  .sec__num{border-top:none; border-left:2px solid var(--terra); padding:0 0 0 10px}
+  body{font-size:16px}
+  .hero{padding:56px 0 30px}
+}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<button id="theme" aria-label="Theme">☾</button>
+
+<header class="hero wrap">
+  <div class="hero__kicker">Class 11 · Computer Science · Chapter 5</div>
+  <h1 class="hero__title">Getting Started with Python</h1>
+  <p class="hero__sub">Python reads almost like English — but it has its own rules: indentation, case-sensitive names, and a type behind every value. Story first, then point-wise notes.</p>
+  <div class="hero__chips">
+    <span class="chip chip--t">Story + notes</span>
+    <span class="chip">print / input</span>
+    <span class="chip">Data types</span>
+    <span class="chip">Operators</span>
+    <span class="chip">Errors</span>
+  </div>
+  <div class="hero__rule"></div>
+</header>
+
+<nav class="pillnav">
+  <div class="wrap pillnav__in">
+    <a href="#story">Story</a>
+    <a href="#python">Python</a>
+    <a href="#modes">Two modes</a>
+    <a href="#vars">Variables</a>
+    <a href="#types">Types</a>
+    <a href="#io">print/input</a>
+    <a href="#ops">Operators</a>
+    <a href="#convert">Conversion</a>
+    <a href="#errors">Errors</a>
+    <a href="#revision">Revision</a>
+  </div>
+</nav>
+
+<section class="sec wrap" id="story">
+  <div class="sec__head reveal">
+    <div class="sec__num">01</div>
+    <div>
+      <h2>Story: Aman's first Python program</h2>
+      <p>Aman has to work out the class average — not with pen and paper, but in Python. This week he learnt every basic of the language.</p>
+    </div>
+  </div>
+
+  <div class="story" id="story">
+    <div class="story__rail"><div class="story__fill" id="storyFill"></div></div>
+
+    <article class="step reveal">
+      <div class="step__dot">1</div>
+      <div class="step__card">
+        <svg class="step__art" viewBox="0 0 64 64" fill="none" stroke="var(--terra)" stroke-width="2.2" stroke-linecap="round">
+          <rect x="8" y="14" width="48" height="36" rx="4"/><path d="M16 24l6 5-6 5M26 34h8" stroke="var(--sage)"/>
+        </svg>
+        <div class="step__day">Monday</div>
+        <h3>The first prompt <code>&gt;&gt;&gt;</code></h3>
+        <p>Aman opened IDLE and typed <code>print('Hello')</code> — the result came at once. That is <b>interactive mode</b>: one line at a time. Then he put the same code in a file <code>hello.py</code> and ran it — that is <b>script mode</b>, where the whole program runs together.</p>
+        <div class="step__learn"><b>Lesson:</b> the >>> prompt is interactive; a .py file is script — real programs belong in a file.</div>
+      </div>
+    </article>
+
+    <article class="step reveal">
+      <div class="step__dot">2</div>
+      <div class="step__card">
+        <svg class="step__art" viewBox="0 0 64 64" fill="none" stroke="var(--gold)" stroke-width="2.2" stroke-linecap="round">
+          <rect x="10" y="18" width="18" height="14" rx="3"/><rect x="36" y="18" width="18" height="14" rx="3"/>
+          <path d="M19 32v8M45 32v8" stroke="var(--sage)"/><path d="M12 48h40" stroke="var(--sage)"/>
+        </svg>
+        <div class="step__day">Tuesday</div>
+        <h3>Variables — <code>marks = 85</code></h3>
+        <p>He wrote <code>name = 'Aman'</code> and <code>marks = 85</code>. No type had to be declared — Python worked out that 85 is an integer and 'Aman' a string. <code>type(marks)</code> showed <code>&lt;class 'int'&gt;</code>. That is <b>dynamic typing</b>.</p>
+        <div class="step__learn"><b>Lesson:</b> a variable is a name tied to a value; Python decides the type itself.</div>
+      </div>
+    </article>
+
+    <article class="step reveal">
+      <div class="step__dot">3</div>
+      <div class="step__card">
+        <svg class="step__art" viewBox="0 0 64 64" fill="none" stroke="var(--sage)" stroke-width="2.2" stroke-linecap="round">
+          <path d="M12 22h40v8H12zM12 34h40v8H12z" stroke="var(--sage)"/>
+          <path d="M20 26h6M20 38h6" stroke="var(--gold)"/>
+        </svg>
+        <div class="step__day">Wednesday</div>
+        <h3>Input — and straight into a trap</h3>
+        <p>He wrote <code>m = input('Marks: ')</code> and then <code>m + 5</code> — <b>TypeError</b>, because <code>input()</code> always returns a <b>string</b>. The fix: <code>m = int(input('Marks: '))</code>.</p>
+        <div class="step__learn"><b>Lesson:</b> input() gives a string; convert with int() or float() before doing maths.</div>
+      </div>
+    </article>
+
+    <article class="step reveal">
+      <div class="step__dot">4</div>
+      <div class="step__card">
+        <svg class="step__art" viewBox="0 0 64 64" fill="none" stroke="var(--terra)" stroke-width="2.2" stroke-linecap="round">
+          <path d="M14 20h36v24H14z"/><path d="M20 28h12M20 36h20" stroke="var(--sage)"/>
+          <path d="M50 20v24" stroke="var(--gold)"/>
+        </svg>
+        <div class="step__day">Thursday</div>
+        <h3>Dressing up the output</h3>
+        <p>To show the marks he wrote <code>print('Name:', name)</code> — both on one line (sep is a space). <code>print('A', 'B', sep='-', end='!')</code> gave 'A-B!'. And the cleanest way — <code>print(f'{name} got {marks}')</code>.</p>
+        <div class="step__learn"><b>Lesson:</b> sep defaults to a space, end to a newline; the f-string is easiest.</div>
+      </div>
+    </article>
+
+    <article class="step reveal">
+      <div class="step__dot">5</div>
+      <div class="step__card">
+        <svg class="step__art" viewBox="0 0 64 64" fill="none" stroke="var(--gold)" stroke-width="2.2" stroke-linecap="round">
+          <path d="M14 44V20M14 20h10M24 32h10M34 32h10" stroke="var(--gold)"/>
+          <circle cx="14" cy="44" r="3" fill="var(--terra)"/>
+        </svg>
+        <div class="step__day">Friday</div>
+        <h3>The average</h3>
+        <p><code>total = 85 + 90 + 78</code> → 253, and <code>avg = total / 3</code> → 84.33 (with decimals). When he wrote <code>total // 3</code> he got 84 — integer division. <code>10 % 3</code> gave 1 (the remainder) and <code>2 ** 3</code> gave 8.</p>
+        <div class="step__learn"><b>Lesson:</b> / gives decimals, // gives a whole number, % the remainder, ** the power.</div>
+      </div>
+    </article>
+
+    <article class="step reveal">
+      <div class="step__dot">6</div>
+      <div class="step__card">
+        <svg class="step__art" viewBox="0 0 64 64" fill="none" stroke="var(--sage)" stroke-width="2.2" stroke-linecap="round">
+          <path d="M32 14l10 6v12c0 10-10 16-10 16s-10-6-10-16V20z"/>
+          <path d="M27 32l4 4 7-8" stroke="var(--sage)"/>
+        </svg>
+        <div class="step__day">Saturday</div>
+        <h3>Pass or fail — a condition</h3>
+        <p>He wrote <code>print(avg &gt;= 40)</code> — True. Two conditions joined with <code>(avg &gt;= 40) and (attendance &gt;= 75)</code>. He also saw that <code>bool('')</code> → False but <code>bool('0')</code> → True, because '0' is a character, not empty.</p>
+        <div class="step__learn"><b>Lesson:</b> comparisons give True/False; and, or, not join conditions.</div>
+      </div>
+    </article>
+
+    <article class="step reveal">
+      <div class="step__dot">7</div>
+      <div class="step__card">
+        <svg class="step__art" viewBox="0 0 64 64" fill="none" stroke="var(--rose)" stroke-width="2.2" stroke-linecap="round">
+          <circle cx="32" cy="32" r="18"/><path d="M22 22l20 20M42 22L22 42" stroke="var(--rose)"/>
+        </svg>
+        <div class="step__day">Sunday</div>
+        <h3>Five mistakes everyone makes</h3>
+        <p>Aman listed his: <code>print 'Hello'</code> → SyntaxError (brackets needed), <code>Name</code> and <code>name</code> are different (case-sensitive), <code>'5' + 5</code> → TypeError, <code>int('12.5')</code> → ValueError, and <code>10 / 0</code> → ZeroDivisionError.</p>
+        <div class="step__learn"><b>Lesson:</b> learn to read the error's name — it tells you exactly what to fix.</div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="sec wrap" id="python">
+  <div class="sec__head reveal">
+    <div class="sec__num">02</div>
+    <div>
+      <h2>What is Python?</h2>
+      <p>A high-level, interpreted, general-purpose language — developed by Guido van Rossum, first released in 1991.</p>
+    </div>
+  </div>
+  <div class="grid grid--3">
+    <div class="card card--t reveal"><h3>Simple</h3><p>English-like syntax; no braces { } and no semicolons.</p></div>
+    <div class="card card--g reveal"><h3>Interpreted</h3><p>Runs line by line — no separate compile step, which makes learning easy.</p></div>
+    <div class="card card--s reveal"><h3>Free and open source</h3><p>Free from python.org; a huge community and thousands of ready libraries.</p></div>
+  </div>
+  <div class="note note--ok reveal"><strong>Where it is used:</strong> the web (Django/Flask), data science (pandas, NumPy), AI/ML (TensorFlow, scikit-learn), automation and scripting, education and scientific computing.</div>
+</section>
+
+<section class="sec wrap" id="modes">
+  <div class="sec__head reveal">
+    <div class="sec__num">03</div>
+    <div>
+      <h2>Two modes — interactive and script</h2>
+      <p>One line at a time, or the whole program — each has its use.</p>
+    </div>
+  </div>
+  <div class="tbl-wrap reveal">
+    <div class="tbl-scroll">
+      <table class="data">
+        <thead><tr><th>Point</th><th>Interactive mode</th><th>Script mode</th></tr></thead>
+        <tbody>
+          <tr><td>How it looks</td><td><code>&gt;&gt;&gt;</code> prompt</td><td>a <code>.py</code> file</td></tr>
+          <tr><td>How it runs</td><td>each line at once</td><td>the whole program together</td></tr>
+          <tr><td>Saved?</td><td>no</td><td>yes, in a file</td></tr>
+          <tr><td>Used for</td><td>quick checks, learning</td><td>real projects</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="note reveal"><strong>Ways to run:</strong> F5 in IDLE, or <code>python hello.py</code> in a terminal, or the Run button in VS Code. The file extension is <code>.py</code>; compiled bytecode is <code>.pyc</code>.</div>
+</section>
+
+<section class="sec wrap" id="vars">
+  <div class="sec__head reveal">
+    <div class="sec__num">04</div>
+    <div>
+      <h2>Variables, names and keywords</h2>
+      <p>Five rules for names — and one habit (case-sensitivity).</p>
+    </div>
+  </div>
+  <div class="grid grid--2">
+    <div class="card card--s reveal">
+      <div class="label label--s">Rules for names</div>
+      <ul class="tick">
+        <li>Start with a letter or <code>_</code> — never a digit</li>
+        <li>Only letters, digits and <code>_</code></li>
+        <li>Not a keyword (<code>class</code>, <code>if</code>, <code>for</code>)</li>
+        <li>Case-sensitive — <code>Name</code> is not <code>name</code></li>
+        <li>No spaces or special characters</li>
+      </ul>
+    </div>
+    <div class="card card--t reveal">
+      <div class="label">Keywords</div>
+      <p>Python has about 35 reserved words — such as <code>if</code>, <code>else</code>, <code>for</code>, <code>while</code>, <code>def</code>, <code>return</code>, <code>import</code>, <code>True</code>, <code>False</code>, <code>None</code>.</p>
+      <p style="font-size:13px">Using one as a variable name raises SyntaxError.</p>
+    </div>
+  </div>
+  <div class="note note--ok reveal"><strong>Multiple assignment:</strong> <code>a, b = 5, 10</code> on one line; and the swap <code>a, b = b, a</code>. Python has no keyword for constants — by convention the name is written in capitals, as <code>PI = 3.14</code>.</div>
+</section>
+
+<section class="sec wrap" id="types">
+  <div class="sec__head reveal">
+    <div class="sec__num">05</div>
+    <div>
+      <h2>Data types</h2>
+      <p>Five basic types — and <code>type()</code> to check.</p>
+    </div>
+  </div>
+  <div class="tbl-wrap reveal">
+    <div class="tbl-scroll">
+      <table class="data">
+        <thead><tr><th>Type</th><th>Example</th><th>type() result</th></tr></thead>
+        <tbody>
+          <tr><td>int</td><td>10, -5, 0</td><td>&lt;class 'int'&gt;</td></tr>
+          <tr><td>float</td><td>3.14, -0.5, 2.0</td><td>&lt;class 'float'&gt;</td></tr>
+          <tr><td>str</td><td>'Aman', "5", ''</td><td>&lt;class 'str'&gt;</td></tr>
+          <tr><td>bool</td><td>True, False</td><td>&lt;class 'bool'&gt;</td></tr>
+          <tr><td>complex</td><td>2 + 3j</td><td>&lt;class 'complex'&gt;</td></tr>
+          <tr><td>NoneType</td><td>None</td><td>&lt;class 'NoneType'&gt;</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="note reveal"><strong>Truthy and falsy:</strong> <code>bool(0)</code>, <code>bool('')</code>, <code>bool([])</code> → False; everything else is True. Note that <code>bool('0')</code> is True, because it is not an empty string.</div>
+</section>
+
+<section class="sec wrap" id="io">
+  <div class="sec__head reveal">
+    <div class="sec__num">06</div>
+    <div>
+      <h2>print() and input()</h2>
+      <p>Dressing the output and taking the input — the daily work.</p>
+    </div>
+  </div>
+  <div class="grid grid--2">
+    <div class="card card--t reveal">
+      <div class="label">print()</div>
+      <p><code>print('A', 'B')</code> → A B (sep is a space)</p>
+      <p><code>print('A', 'B', sep='-')</code> → A-B</p>
+      <p><code>print('Hi', end='!')</code> → no new line</p>
+      <p><code>print(f'{name} got {marks}')</code> → the cleanest way</p>
+    </div>
+    <div class="card card--s reveal">
+      <div class="label label--s">input()</div>
+      <p><code>name = input('Name: ')</code> — shows the prompt and returns a string.</p>
+      <p><code>age = int(input('Age: '))</code> — convert when a number is needed.</p>
+      <p style="font-size:13px">input() always gives str — that is why '5' + 5 fails.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec wrap" id="ops">
+  <div class="sec__head reveal">
+    <div class="sec__num">07</div>
+    <div>
+      <h2>Operators</h2>
+      <p>Four families — arithmetic, comparison, logical and assignment.</p>
+    </div>
+  </div>
+  <div class="tbl-wrap reveal">
+    <div class="tbl-scroll">
+      <table class="data">
+        <thead><tr><th>Kind</th><th>Operators</th><th>Example</th></tr></thead>
+        <tbody>
+          <tr><td>Arithmetic</td><td>+ − * / // % **</td><td>10 / 3 → 3.33, 10 // 3 → 3, 10 % 3 → 1, 2 ** 3 → 8</td></tr>
+          <tr><td>Comparison</td><td>== != &gt; &lt; &gt;= &lt;=</td><td>10 == 10.0 → True</td></tr>
+          <tr><td>Logical</td><td>and, or, not</td><td>(5 &gt; 3) and (2 &gt; 4) → False</td></tr>
+          <tr><td>Assignment</td><td>= += −= *= /=</td><td>x += 5 means x = x + 5</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="note note--warn reveal"><strong>Care:</strong> <code>=</code> assigns, <code>==</code> compares. And with negative numbers <code>-7 // 2</code> → −4, <code>-7 % 2</code> → 1 (Python rounds down to the floor).</div>
+</section>
+
+<section class="sec wrap" id="convert">
+  <div class="sec__head reveal">
+    <div class="sec__num">08</div>
+    <div>
+      <h2>Type conversion</h2>
+      <p>What happens by itself (implicit) and what we do (explicit).</p>
+    </div>
+  </div>
+  <div class="grid grid--2">
+    <div class="card card--s reveal">
+      <div class="label label--s">Implicit</div>
+      <p><code>5 + 2.5</code> → 7.5 — Python turns the int into a float without losing data.</p>
+      <p style="font-size:13px">It happens automatically, so no code is needed.</p>
+    </div>
+    <div class="card card--t reveal">
+      <div class="label">Explicit</div>
+      <p><code>int('12')</code> → 12, <code>float('12')</code> → 12.0, <code>str(45)</code> → '45'</p>
+      <p><code>int(3.9)</code> → 3 (the decimal is cut, not rounded)</p>
+      <p><code>int('12.5')</code> → ValueError — use float() first</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec wrap" id="errors">
+  <div class="sec__head reveal">
+    <div class="sec__num">09</div>
+    <div>
+      <h2>Errors and how to read them</h2>
+      <p>Learn the error's name — it shows the way.</p>
+    </div>
+  </div>
+  <div class="tbl-wrap reveal">
+    <div class="tbl-scroll">
+      <table class="data">
+        <thead><tr><th>Error</th><th>When it comes</th><th>Example</th></tr></thead>
+        <tbody>
+          <tr><td>SyntaxError</td><td>grammar is wrong</td><td><code>print 'Hello'</code> — no brackets</td></tr>
+          <tr><td>IndentationError</td><td>indentation is wrong</td><td>a block without spaces</td></tr>
+          <tr><td>NameError</td><td>variable not defined</td><td><code>print(total)</code> when total was never made</td></tr>
+          <tr><td>TypeError</td><td>wrong types combined</td><td><code>'5' + 5</code></td></tr>
+          <tr><td>ValueError</td><td>right type, wrong value</td><td><code>int('12.5')</code></td></tr>
+          <tr><td>ZeroDivisionError</td><td>dividing by zero</td><td><code>10 / 0</code></td></tr>
+          <tr><td>IndexError</td><td>past the end of a list or string</td><td><code>'abc'[5]</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="note note--warn reveal"><strong>Comments:</strong> anything after <code>#</code> is ignored by Python — use it to explain code. And 4 spaces is the standard indent; mixing tabs and spaces causes IndentationError.</div>
+</section>
+
+<section class="sec wrap" id="revision">
+  <div class="sec__head reveal">
+    <div class="sec__num">10</div>
+    <div>
+      <h2>Revision at a glance</h2>
+      <p>Run through this table before the exam — every row is a likely question.</p>
+    </div>
+  </div>
+  <div class="tbl-wrap reveal">
+    <div class="tbl-scroll">
+      <table class="data">
+        <thead><tr><th>Topic</th><th>What to remember</th></tr></thead>
+        <tbody>
+          <tr><td>Introduction</td><td>Guido van Rossum, 1991, interpreted, open source</td></tr>
+          <tr><td>Modes</td><td>>>> interactive, .py script</td></tr>
+          <tr><td>Variables</td><td>case-sensitive; no leading digit; not a keyword</td></tr>
+          <tr><td>Types</td><td>int, float, str, bool, complex, NoneType</td></tr>
+          <tr><td>input()</td><td>always str; use int()/float() for numbers</td></tr>
+          <tr><td>print()</td><td>sep, end, f-string</td></tr>
+          <tr><td>Operators</td><td>/ , // , % , ** ; and/or/not</td></tr>
+          <tr><td>Conversion</td><td>implicit (5+2.5) and explicit (int(), float(), str())</td></tr>
+          <tr><td>Errors</td><td>Syntax, Indentation, Name, Type, Value, ZeroDivision</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="grid grid--2">
+    <div class="card card--flat reveal">
+      <div class="label label--g">Exam tips</div>
+      <ul class="dot">
+        <li>In an output question, dry-run with the values on paper first.</li>
+        <li>In an error question, name the error — do not just write "wrong".</li>
+        <li>State the / versus // difference in one clear line.</li>
+      </ul>
+    </div>
+    <div class="card card--flat reveal">
+      <div class="label">Quick glossary</div>
+      <ul class="dot">
+        <li><b>interpreter</b> — runs code line by line</li>
+        <li><b>dynamic typing</b> — the type is decided at run time</li>
+        <li><b>keyword</b> — a reserved word</li>
+        <li><b>f-string</b> — a string written as f'…{x}…'</li>
+        <li><b>cast</b> — converting a type</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap foot__grid">
+    <div>
+      <p><strong>Class 11 Computer Science · Chapter 5 — Getting Started with Python</strong><br>
+      Notes prepared to match the UP Board, CBSE and ISC syllabus.</p>
+      <p style="font-size:13px; margin:0">For practice questions, see the solved PDF for this chapter.</p>
+    </div>
+    <div style="font-family:var(--font-mono); font-size:11px; letter-spacing:.1em; text-transform:uppercase">Notes · 2026</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var bar=document.getElementById('bar');
+  var story=document.getElementById('story');
+  var fill=document.getElementById('storyFill');
+  function onScroll(){
+    var h=document.documentElement;
+    var max=h.scrollHeight-h.clientHeight;
+    bar.style.width=(max>0?(h.scrollTop/max)*100:0)+'%';
+    if(story&&fill){
+      var r=story.getBoundingClientRect();
+      var vh=window.innerHeight;
+      var p=(vh-r.top)/(r.height);
+      p=Math.max(0,Math.min(1,p));
+      fill.style.height=(p*100)+'%';
+    }
+  }
+  addEventListener('scroll',onScroll,{passive:true});
+  addEventListener('resize',onScroll);
+  onScroll();
+
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  },{threshold:.14, rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.reveal').forEach(function(el,i){
+    el.style.transitionDelay=Math.min(i%4,3)*60+'ms';
+    io.observe(el);
+  });
+
+  document.querySelectorAll('[data-count]').forEach(function(el){
+    var target=parseFloat(el.getAttribute('data-count'));
+    var suffix=el.getAttribute('data-suffix')||'';
+    var prefix=el.getAttribute('data-prefix')||'';
+    var started=false;
+    var obs=new IntersectionObserver(function(es){
+      es.forEach(function(en){
+        if(en.isIntersecting&&!started){
+          started=true;
+          var t0=performance.now(), dur=900;
+          function tick(t){
+            var k=Math.min(1,(t-t0)/dur);
+            var v=target*k;
+            el.textContent=prefix+(target%1?v.toFixed(1):Math.round(v))+suffix;
+            if(k<1) requestAnimationFrame(tick);
+          }
+          requestAnimationFrame(tick);
+        }
+      });
+    },{threshold:.6});
+    obs.observe(el);
+  });
+
+  var btn=document.getElementById('theme');
+  btn.addEventListener('click',function(){
+    var cur=document.documentElement.getAttribute('data-theme');
+    document.documentElement.setAttribute('data-theme',cur==='dark'?'light':'dark');
+    btn.textContent=cur==='dark'?'☾':'☀';
+  });
+})();
+</script>
+</body>
+</html>
