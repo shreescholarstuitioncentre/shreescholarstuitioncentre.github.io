@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Indo-Islamic Architecture — Chapter 8 as a Story</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet"/>
+<style>
+:root{--body:'IBM Plex Sans','Segoe UI',sans-serif;--display:'Instrument Serif',Georgia,serif;--mono:'IBM Plex Mono',monospace}
+
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#faf5ec; --bg2:#f3ead9; --surface:#fffdf8; --ink:#241c14; --ink2:#5a4a3a;
+  --line:rgba(36,28,20,.14); --line2:rgba(36,28,20,.28);
+  --red:#9a3412; --ochre:#b45309; --gold:#d99a2b; --olive:#4d6b1f; --clay:#c2694a;
+  --shadow:0 1px 2px rgba(36,28,20,.06),0 8px 24px -12px rgba(36,28,20,.25);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#151210; --bg2:#1c1815; --surface:#221d19; --ink:#f2e9dc; --ink2:#b8a692;
+    --line:rgba(242,233,220,.14); --line2:rgba(242,233,220,.3);
+    --red:#e0703f; --ochre:#e0a04a; --gold:#e8bc5e; --olive:#9dbb63; --clay:#d98a6b;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px -14px rgba(0,0,0,.7);
+  }
+}
+html{scroll-behavior:smooth}
+body{
+  background:
+    radial-gradient(1200px 600px at 80% -10%, color-mix(in srgb, var(--gold) 12%, transparent), transparent 60%),
+    radial-gradient(900px 500px at -10% 30%, color-mix(in srgb, var(--clay) 10%, transparent), transparent 60%),
+    var(--bg);
+  color:var(--ink); font-family:var(--body); line-height:1.7;
+  -webkit-font-smoothing:antialiased; overflow-x:hidden;
+}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2)}
+
+/* progress */
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--red),var(--gold));z-index:60}
+
+/* nav */
+nav.dots{position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:50;display:flex;flex-direction:column;gap:12px}
+nav.dots a{width:9px;height:9px;border-radius:50%;background:var(--line2);display:block;transition:.25s;position:relative}
+nav.dots a:hover,nav.dots a.on{background:var(--red);transform:scale(1.45)}
+nav.dots a span{position:absolute;right:20px;top:-5px;white-space:nowrap;font:600 11px/1 var(--mono);letter-spacing:.08em;
+  background:var(--surface);border:1px solid var(--line);color:var(--ink);padding:5px 8px;border-radius:5px;opacity:0;pointer-events:none;transition:.2s}
+nav.dots a:hover span{opacity:1}
+@media (max-width:820px){nav.dots{display:none}}
+
+/* hero */
+header.hero{position:relative;min-height:92vh;display:flex;align-items:center;overflow:hidden;
+  border-bottom:1px solid var(--line)}
+.hero-art{position:absolute;inset:0;z-index:0;opacity:.9}
+.hero-art svg{width:100%;height:100%}
+.hero-in{position:relative;z-index:2;padding:70px 0 90px}
+.hero .kicker{display:inline-flex;gap:10px;align-items:center;border:1px solid var(--line2);border-radius:999px;
+  padding:6px 14px;background:color-mix(in srgb,var(--surface) 70%,transparent);backdrop-filter:blur(6px)}
+h1{font-family:var(--display);font-size:clamp(34px,6.4vw,68px);line-height:1.05;letter-spacing:-.015em;margin:22px 0 14px;font-weight:400}
+h1 em{font-style:italic;color:var(--red)}
+.hero p.lead{font-size:clamp(16px,2.1vw,21px);color:var(--ink2);max-width:56ch;margin-bottom:28px}
+.meta{display:flex;flex-wrap:wrap;gap:10px}
+.meta span{font:600 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--line);
+  padding:7px 11px;border-radius:5px;color:var(--ink2);background:var(--surface)}
+
+/* sections */
+section{padding:78px 0;border-bottom:1px solid var(--line);position:relative}
+.s-head{display:flex;align-items:baseline;gap:16px;margin-bottom:10px}
+.s-num{font:600 12px/1 var(--mono);letter-spacing:.14em;color:var(--red);padding-top:8px}
+h2{font-family:var(--display);font-size:clamp(26px,4vw,42px);line-height:1.15;font-weight:400;letter-spacing:-.01em}
+.s-sub{color:var(--ink2);max-width:64ch;margin:8px 0 34px;font-size:16.5px}
+p+p{margin-top:14px}
+.prose{max-width:66ch;font-size:16.5px}
+.prose strong{color:var(--red);font-weight:600}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.08s}.rv.d2{transition-delay:.16s}.rv.d3{transition-delay:.24s}.rv.d4{transition-delay:.32s}
+
+/* cards */
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:900px){.g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.g2,.g3,.g4{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 20px 22px;box-shadow:var(--shadow);
+  min-width:0;transition:transform .3s,border-color .3s}
+.card:hover{transform:translateY(-3px);border-color:var(--line2)}
+.card h3{font-size:16px;font-weight:600;margin-bottom:6px;letter-spacing:-.01em}
+.card p{font-size:14.6px;color:var(--ink2);line-height:1.65}
+.card .tag{font:600 10.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--red);display:block;margin-bottom:10px}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:26px 0 6px}
+@media (max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--shadow)}
+.stat b{display:block;font-family:var(--display);font-size:clamp(28px,4.4vw,40px);line-height:1;color:var(--red);font-weight:400}
+.stat small{display:block;margin-top:8px;font-size:13px;color:var(--ink2);line-height:1.5}
+
+/* story beats */
+.beats{position:relative;margin-top:26px;padding-left:34px}
+.beats:before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:2px;
+  background:linear-gradient(var(--clay),var(--gold),var(--olive));opacity:.45}
+.beat{position:relative;margin-bottom:26px}
+.beat:before{content:"";position:absolute;left:-31px;top:7px;width:12px;height:12px;border-radius:50%;
+  background:var(--bg);border:2.5px solid var(--red)}
+.beat h4{font-size:15.5px;font-weight:600;margin-bottom:4px}
+.beat p{font-size:15px;color:var(--ink2)}
+
+/* palette */
+.pal{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:8px}
+@media (max-width:820px){.pal{grid-template-columns:repeat(2,1fr)}}
+.sw{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface)}
+.sw .chip{height:78px;position:relative;overflow:hidden}
+.sw .chip:after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(255,255,255,.28),transparent 55%)}
+.sw .fill{position:absolute;inset:0;transform:scaleY(0);transform-origin:bottom;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.sw.in .fill{transform:scaleY(1)}
+.sw .txt{padding:12px 13px 14px}
+.sw .txt b{display:block;font-size:14px}
+.sw .txt small{display:block;color:var(--ink2);font-size:12.5px;line-height:1.5;margin-top:3px}
+
+/* timeline */
+.tl{margin-top:20px;display:grid;gap:14px}
+.per{border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:18px 20px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.per .fillbar{position:absolute;left:0;top:0;bottom:0;width:0;background:color-mix(in srgb,var(--gold) 16%,transparent);transition:width 1.1s cubic-bezier(.2,.7,.2,1)}
+.per.in .fillbar{width:100%}
+.per .row{position:relative;display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
+.per .yr{font:600 12px/1 var(--mono);letter-spacing:.1em;color:var(--red);border:1px solid var(--line2);
+  border-radius:5px;padding:6px 9px;white-space:nowrap}
+.per h4{font-size:16px;font-weight:600;margin-bottom:3px}
+.per p{font-size:14.6px;color:var(--ink2);max-width:70ch}
+
+/* split */
+.split{display:grid;grid-template-columns:1.05fr .95fr;gap:22px;align-items:start}
+@media (max-width:880px){.split{grid-template-columns:1fr}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:var(--shadow)}
+.panel h3{font-size:17px;margin-bottom:10px}
+ul.tick{list-style:none;display:grid;gap:9px;margin-top:6px}
+ul.tick li{font-size:14.8px;color:var(--ink2);padding-left:20px;position:relative}
+ul.tick li:before{content:"";position:absolute;left:0;top:8px;width:7px;height:7px;border-radius:2px;background:var(--olive);transform:rotate(45deg)}
+
+/* quote */
+blockquote{border-left:3px solid var(--red);padding:6px 0 6px 20px;margin:26px 0;font-family:var(--display);
+  font-size:clamp(19px,2.6vw,26px);line-height:1.45;color:var(--ink)}
+blockquote cite{display:block;margin-top:10px;font:600 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink2);font-style:normal}
+
+/* chips */
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.chip-t{border:1px dashed var(--line2);border-radius:999px;padding:8px 14px;font-size:13.6px;color:var(--ink2);background:color-mix(in srgb,var(--surface) 60%,transparent)}
+.chip-t b{color:var(--ink);font-weight:600}
+
+/* quiz */
+details{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:14px 16px;margin-bottom:10px;box-shadow:var(--shadow)}
+details summary{cursor:pointer;font-size:15px;font-weight:500;list-style:none;display:flex;gap:12px;align-items:flex-start}
+details summary::-webkit-details-marker{display:none}
+details summary:before{content:"?";font:600 11px/1 var(--mono);color:var(--red);border:1px solid var(--line2);border-radius:4px;padding:4px 6px;flex:none}
+details[open] summary:before{content:"!"}
+details .ans{margin-top:10px;padding-left:34px;color:var(--ink2);font-size:14.6px}
+details .ans b{color:var(--olive)}
+
+/* footer */
+footer{padding:44px 0 70px;color:var(--ink2);font-size:13.6px}
+footer .note{border-top:1px solid var(--line);padding-top:20px;max-width:70ch}
+
+/* decorative svg line draw */
+.draw path,.draw line,.draw circle{stroke-dasharray:var(--len,600);stroke-dashoffset:var(--len,600);transition:stroke-dashoffset 1.6s ease}
+.in .draw path,.in .draw line,.in .draw circle{stroke-dashoffset:0}
+
+@media (prefers-reduced-motion: reduce){
+  *{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}
+  .sw .fill{transform:none}
+  .per .fillbar{width:100%}
+  .draw path,.draw line,.draw circle{stroke-dashoffset:0}
+}
+
+
+:root{--red:#1f4a6b;--ochre:#a8762a;--gold:#c9a227;--olive:#4f6b3a;--clay:#c2694a;--river:#8a6a2f}
+@media (prefers-color-scheme: dark){
+  :root{--red:#8fc0e0;--ochre:#e0a95c;--gold:#e6c15e;--olive:#a3c078;--clay:#d98a6b;--river:#e0c07a}
+}
+.locrow{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px dashed var(--line);font-size:14.6px}
+.locrow:last-child{border-bottom:0}
+.locrow span{color:var(--ink2)}
+.locrow b{font-weight:600;text-align:right}
+table.cmp{width:100%;border-collapse:collapse;font-size:14.4px;margin-top:6px}
+table.cmp th,table.cmp td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+table.cmp th{font:600 11px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink2)}
+table.cmp td:first-child{font-weight:600;color:var(--river);white-space:nowrap}
+.hand{max-width:180px;margin-bottom:18px}
+.mini{display:grid;grid-template-columns:250px 1fr;gap:26px;align-items:center}
+@media (max-width:700px){.mini{grid-template-columns:1fr}}
+.note-box{border-left:3px solid var(--gold);background:color-mix(in srgb,var(--gold) 9%,transparent);
+  padding:14px 16px;border-radius:0 10px 10px 0;font-size:14.6px;color:var(--ink2);margin-top:16px}
+.tag.river{color:var(--river)}
+.duo{display:grid;gap:14px}
+.duo .row{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);
+  border-radius:10px;background:var(--surface)}
+.duo .dot{width:9px;height:9px;border-radius:50%;flex:none;margin-top:7px}
+.duo b{font-size:14.4px}
+.duo small{display:block;color:var(--ink2);font-size:12.9px;line-height:1.5}
+
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<nav class="dots" aria-label="Sections"><a href="#s1" aria-label="Story"><span>Story</span></a><a href="#s2" aria-label="Facts"><span>Facts</span></a><a href="#s3" aria-label="Elements"><span>Elements</span></a><a href="#s4" aria-label="Three phases"><span>Three phases</span></a><a href="#s5" aria-label="Masterworks"><span>Masterworks</span></a><a href="#s6" aria-label="Timeline"><span>Timeline</span></a><a href="#s7" aria-label="Why"><span>Why</span></a><a href="#s8" aria-label="Quiz"><span>Quiz</span></a></nav>
+
+<header class="hero" id="top">
+  <div class="hero-art">
+<svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs>
+    <linearGradient id="sky8" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f6e8cf"/><stop offset="55%" stop-color="#eed7b4"/><stop offset="100%" stop-color="#dcc099"/>
+    </linearGradient>
+    <linearGradient id="marble8" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fbf6ea"/><stop offset="100%" stop-color="#d8cbb2"/>
+    </linearGradient>
+    <linearGradient id="stone8" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#b0705a"/><stop offset="100%" stop-color="#7a4436"/>
+    </linearGradient>
+    <linearGradient id="water8" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4f8fa8"/><stop offset="100%" stop-color="#1f4a6b"/>
+    </linearGradient>
+  </defs>
+  <rect width="1440" height="900" fill="url(#sky8)"/>
+  <circle cx="300" cy="190" r="70" fill="#f7d79a" opacity=".8"/>
+  <!-- mosque -->
+  <g>
+    <rect x="520" y="560" width="400" height="200" fill="url(#marble8)"/>
+    <path d="M520 560 q200 -190 400 0z" fill="url(#marble8)"/>
+    <path d="M560 560 q160 -150 320 0z" fill="#efe6d2"/>
+    <path d="M700 560 q20 -34 40 0 q-20 -8 -40 0z" fill="#8a6a2f"/>
+    <path d="M720 430 v-26" stroke="#8a6a2f" stroke-width="6"/>
+    <circle cx="720" cy="400" r="7" fill="#c9a227"/>
+    <!-- arches -->
+    <g fill="#3a4a52">
+      <path d="M560 760 V660 q30 -50 60 0 V760z"/>
+      <path d="M660 760 V650 q30 -54 60 0 V760z"/>
+      <path d="M760 760 V650 q30 -54 60 0 V760z"/>
+      <path d="M860 760 V660 q30 -50 60 0 V760z"/>
+    </g>
+    <!-- minarets -->
+    <g fill="url(#marble8)">
+      <rect x="470" y="480" width="34" height="280"/>
+      <rect x="936" y="480" width="34" height="280"/>
+    </g>
+    <g fill="#c9a227">
+      <circle cx="487" cy="474" r="12"/><circle cx="953" cy="474" r="12"/>
+    </g>
+  </g>
+  <!-- charbagh water channel -->
+  <path d="M700 760 h40 v90 h-40z" fill="url(#water8)" opacity=".85"/>
+  <g stroke="#bfe0ec" stroke-width="2" opacity=".4" fill="none">
+    <path d="M706 790 h28 M706 810 h28"/>
+  </g>
+  <!-- jali pattern block -->
+  <g opacity=".35" stroke="#8a6a2f" stroke-width="1.4" fill="none">
+    <path d="M120 640 l30 -30 l30 30 l-30 30z"/>
+    <path d="M180 640 l30 -30 l30 30 l-30 30z"/>
+    <path d="M120 700 l30 -30 l30 30 l-30 30z"/>
+    <path d="M180 700 l30 -30 l30 30 l-30 30z"/>
+  </g>
+  <path d="M0 830 H1440 V900 H0Z" fill="#cdb08a" opacity=".75"/>
+</svg>
+</div>
+  <div class="wrap hero-in">
+    <span class="kicker mono">Class 11 · Fine Arts · Chapter 8</span>
+    <h1>Two traditions,<br/><em>one new language</em></h1>
+    <p class="lead">When the Islamic dome and arch met Indian stone, chhatri and jali, the architecture was born whose peak is the Taj Mahal.</p>
+    <div class="meta"><span>Based on NCERT</span><span>English edition</span><span>Story + visuals + facts</span></div>
+  </div>
+</header>
+
+<section id="s1">
+  <div class="wrap">
+    <div class="s-head"><span class="s-num">01</span><h2>The story: the first stone, the first dome</h2></div>
+    <p class="s-sub">Islamic architecture in India began with the stones of temples, then found its own language — and ended at the Taj Mahal.</p>
+    <div class="mini">
+      <div class="hand rv">
+<svg viewBox="0 0 320 200" class="draw" aria-hidden="true" style="width:100%;height:auto">
+  <g fill="none" stroke="var(--line2)" stroke-width="2" style="--len:900">
+    <rect x="30" y="40" width="260" height="130"/>
+    <rect x="120" y="24" width="80" height="16"/>
+    <path d="M160 40 V70"/>
+    <path d="M100 100 q60 -60 120 0 v40 h-120z"/>
+  </g>
+  <g fill="none" stroke="var(--gold)" stroke-width="2" style="--len:400">
+    <path d="M150 24 v-10 h20 v10"/>
+    <circle cx="160" cy="100" r="10"/>
+  </g>
+  <g fill="var(--river)" opacity=".8">
+    <rect x="140" y="140" width="40" height="20" rx="3"/>
+  </g>
+  <g fill="var(--ochre)" opacity=".6">
+    <circle cx="60" cy="60" r="2.4"/><circle cx="260" cy="60" r="2.4"/>
+  </g>
+</svg>
+</div>
+      <div class="beats"><div class="beat rv d1"><h4>1199: the Qutb Minar begins</h4><p>Qutb-ud-din Aibak began the Qutb Minar at Delhi — red sandstone, tapering upward; Iltutmish later completed it.</p></div><div class="beat rv d2"><h4>A mosque from temple stones</h4><p>The Quwwat-ul-Islam mosque was built of stone reused from Hindu and Jain temples — which is why Indian ornament is still visible in it.</p></div><div class="beat rv d3"><h4>1311: the first true dome</h4><p>The Alai Darwaza carries the first true dome and true arch — after this the language of Indo-Islamic architecture was settled.</p></div><div class="beat rv d4"><h4>1648: the Taj Mahal</h4><p>Shah Jahan built the Taj Mahal in white marble in memory of Mumtaz Mahal — charbagh, double dome, gem inlay and perfect symmetry.</p></div></div>
+    </div>
+    <blockquote class="rv">This architecture is not an example of borrowing but of assimilation — the two traditions made one new language together.<cite>The heart of this chapter</cite></blockquote>
+  </div>
+</section>
+
+<section id="s2">
+  <div class="wrap">
+    <div class="s-head"><span class="s-num">02</span><h2>The facts: four numbers and twelve sites</h2></div>
+    <p class="s-sub">The figures asked for directly</p>
+    <div class="stats"><div class="stat rv d1"><b data-to="1199">0</b><small><strong>CE: the Qutb Minar begun</strong><br/>Qutb-ud-din Aibak; completed by Iltutmish</small></div><div class="stat rv d2"><b data-to="72.5">0</b><small><strong>metres: the Qutb Minar</strong><br/>Five storeys; red stone and marble</small></div><div class="stat rv d3"><b data-to="1632">0</b><small><strong>CE: the Taj Mahal begun</strong><br/>The main building finished by 1648</small></div><div class="stat rv d4"><b data-to="1983">0</b><small><strong>Taj Mahal at UNESCO</strong><br/>Declared a World Heritage Site</small></div></div>
+    <div class="split" style="margin-top:28px">
+      <div class="panel rv"><h3>Identity at a glance</h3><div class="locrow"><span>First dynasty</span><b>The Slave dynasty (1206)</b></div><div class="locrow"><span>Material</span><b>Red sandstone, marble, brick, lime</b></div><div class="locrow"><span>Language and script</span><b>Persian-Arabic; calligraphy</b></div><div class="locrow"><span>Indian elements</span><b>Chhatri, jharokha, verandah, lotus, jali</b></div><div class="locrow"><span>Islamic elements</span><b>Arch, dome, minaret, mihrab, sahn</b></div><div class="locrow"><span>Custodian</span><b>Archaeological Survey of India</b></div></div>
+      <div class="panel rv d2">
+        <h3>What is a charbagh?</h3>
+        <p style="font-size:14.8px;color:var(--ink2)">A **charbagh** is a garden divided into four parts, crossed by two water channels with a tank at the centre. It is read as a symbol of the paradise with four rivers described in the Quran.</p>
+        <div class="note-box">Humayun's tomb is the first great charbagh tomb, and the Taj Mahal is the peak of that tradition.</div>
+        <div style="margin-top:16px">
+<svg viewBox="0 0 320 200" class="draw" aria-hidden="true" style="width:100%;height:auto">
+  <g fill="none" stroke="var(--line2)" stroke-width="2" style="--len:900">
+    <rect x="30" y="40" width="260" height="130"/>
+    <rect x="120" y="24" width="80" height="16"/>
+    <path d="M160 40 V70"/>
+    <path d="M100 100 q60 -60 120 0 v40 h-120z"/>
+  </g>
+  <g fill="none" stroke="var(--gold)" stroke-width="2" style="--len:400">
+    <path d="M150 24 v-10 h20 v10"/>
+    <circle cx="160" cy="100" r="10"/>
+  </g>
+  <g fill="var(--river)" opacity=".8">
+    <rect x="140" y="140" width="40" height="20" rx="3"/>
+  </g>
+  <g fill="var(--ochre)" opacity=".6">
+    <circle cx="60" cy="60" r="2.4"/><circle cx="260" cy="60" r="2.4"/>
+  </g>
+</svg>
+</div>
+      </div>
+    </div>
+    <h3 style="margin:34px 0 6px;font-size:18px">Sites worth remembering</h3>
+    <div class="rv" style="overflow-x:auto">
+      <table class="cmp">
+        <thead><tr><th>Site / building</th><th>State / place</th><th>Key feature</th></tr></thead>
+        <tbody><tr><td>Qutb Minar</td><td>Delhi</td><td>1199; 72.5 m; red stone</td></tr><tr><td>Quwwat-ul-Islam</td><td>Delhi</td><td>A mosque of reused temple stone</td></tr><tr><td>Adhai Din ka Jhonpra</td><td>Ajmer</td><td>1206; a Sanskrit college stood here</td></tr><tr><td>Alai Darwaza</td><td>Delhi</td><td>1311; the first true dome and arch</td></tr><tr><td>Lodi tombs</td><td>Delhi</td><td>The tradition of the double dome</td></tr><tr><td>Humayun's tomb</td><td>Delhi</td><td>1565–72; the first charbagh tomb</td></tr><tr><td>Fatehpur Sikri</td><td>Near Agra</td><td>1571; Buland Darwaza 54 m</td></tr><tr><td>Taj Mahal</td><td>Agra</td><td>1632–48; white marble</td></tr><tr><td>Jama Masjid</td><td>Delhi</td><td>1656; Shah Jahan</td></tr><tr><td>Gol Gumbaz</td><td>Bijapur</td><td>Whispering gallery; a vast dome</td></tr><tr><td>Charminar</td><td>Hyderabad</td><td>1591; four minarets</td></tr><tr><td>Bara Imambara</td><td>Lucknow</td><td>1784; the maze</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="s3">
+  <div class="wrap">
+    <div class="s-head"><span class="s-num">03</span><h2>The elements: a meeting of two traditions</h2></div>
+    <p class="s-sub">Islamic architecture gave the forms and the Indian tradition ornamented them — the new style came out of that meeting.</p>
+    <div class="split">
+      <div class="panel rv"><h3>Islamic elements</h3><div class="duo"><div class="row"><span class="dot" style="background:var(--red)"></span><div><b>Arch</b><small>The curved top of a doorway or window</small></div></div><div class="row"><span class="dot" style="background:var(--red)"></span><div><b>Dome</b><small>A hemispherical roof — a symbol of the sky</small></div></div><div class="row"><span class="dot" style="background:var(--red)"></span><div><b>Minaret</b><small>A tall tower for the call to prayer</small></div></div><div class="row"><span class="dot" style="background:var(--red)"></span><div><b>Mihrab and qibla</b><small>The niche that shows the direction of prayer</small></div></div><div class="row"><span class="dot" style="background:var(--red)"></span><div><b>Sahn</b><small>The open courtyard of a mosque</small></div></div><div class="row"><span class="dot" style="background:var(--red)"></span><div><b>Calligraphy</b><small>Verses of the Quran — ornament and message</small></div></div></div></div>
+      <div class="panel rv d2"><h3>Indian elements</h3><div class="duo"><div class="row"><span class="dot" style="background:var(--river)"></span><div><b>Chhatri</b><small>A small domed pavilion on pillars</small></div></div><div class="row"><span class="dot" style="background:var(--river)"></span><div><b>Jharokha</b><small>A small balcony projecting from the wall</small></div></div><div class="row"><span class="dot" style="background:var(--river)"></span><div><b>Jali</b><small>A perforated stone screen — air, light, privacy</small></div></div><div class="row"><span class="dot" style="background:var(--river)"></span><div><b>Bracket</b><small>The Indian device that supports eaves</small></div></div><div class="row"><span class="dot" style="background:var(--river)"></span><div><b>Lotus</b><small>The lotus-bud fringes of the Alai Darwaza</small></div></div><div class="row"><span class="dot" style="background:var(--river)"></span><div><b>Local material</b><small>Red stone, marble, brick, timber</small></div></div></div></div>
+    </div>
+    <div class="note-box rv">Remember: arch-dome-minaret are Islamic; chhatri-jharokha-jali-lotus are Indian. Their meeting is what 'Indo-Islamic' means.</div>
+  </div>
+</section>
+
+<section id="s4">
+  <div class="wrap">
+    <div class="s-head"><span class="s-num">04</span><h2>Three phases: Sultanate, provincial, Mughal</h2></div>
+    <p class="s-sub">Each phase chose its own material and ornament — which is why the three look different.</p>
+    <div class="grid g3"><div class="card rv d1"><span class="tag river">01</span><h3>Delhi Sultanate</h3><p style="font:600 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);margin-bottom:8px">1206–1526</p><ul class='tick'><li>It began with reused stone</li><li>The Alai Darwaza — the first true dome and arch</li><li>Tughlaq age — plainness and strong stone</li><li>Lodi age — the tradition of the double dome</li><li>Examples: Qutb Minar, Alai Darwaza, Lodi tombs</li></ul></div><div class="card rv d2"><span class="tag river">02</span><h3>Provincial styles</h3><p style="font:600 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);margin-bottom:8px">14th–16th century</p><ul class='tick'><li>Bengal — brick and terracotta, sloping roofs</li><li>Gujarat — jali and jharokhas</li><li>Malwa-Mandu — the tomb of Hoshang Shah</li><li>Deccan — Gol Gumbaz, Charminar</li><li>Jaunpur — tall arches; Kashmir — timber</li></ul></div><div class="card rv d3"><span class="tag river">03</span><h3>Mughal style</h3><p style="font:600 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);margin-bottom:8px">1526–1857</p><ul class='tick'><li>Humayun's tomb — the first charbagh tomb</li><li>Akbar — Fatehpur Sikri, red stone</li><li>Jahangir — the beginning of marble and pietra dura</li><li>Shah Jahan — the Taj, Jama Masjid, Red Fort</li><li>Aurangzeb — greater size, less ornament</li></ul></div></div>
+    <div class="panel rv" style="margin-top:24px;overflow-x:auto">
+      <h3>The three phases at a glance</h3>
+      <table class="cmp">
+        <thead><tr><th></th><th>Sultanate</th>
+        <th>Provincial</th>
+        <th>Mughal</th></tr></thead>
+        <tbody><tr><td>Material</td><td>Reused stone, red stone</td><td>Local material</td><td>Red stone → white marble</td></tr><tr><td>Dome</td><td>Plain and heavy</td><td>Regional forms</td><td>Double, onion-shaped</td></tr><tr><td>Ornament</td><td>Sparse</td><td>Terracotta, jali, timber</td><td>Calligraphy, pietra dura, jali</td></tr><tr><td>Chief work</td><td>Alai Darwaza</td><td>Gol Gumbaz</td><td>Taj Mahal</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="s5">
+  <div class="wrap">
+    <div class="s-head"><span class="s-num">05</span><h2>Masterworks: six to remember by name</h2></div>
+    <p class="s-sub">An exam asks for the name of the building and one feature — these six are the most common.</p>
+    <div class="grid g2"><div class="card rv d1"><h3>Qutb Minar</h3><p>Begun 1199; about 72.5 m; five storeys; red sandstone and marble; a World Heritage Site since 1993.</p></div><div class="card rv d2"><h3>Alai Darwaza</h3><p>1311; Alauddin Khalji; the first building in India with a true dome and a true arch; lotus-bud fringes.</p></div><div class="card rv d3"><h3>Humayun's tomb</h3><p>1565–72; Haji Begum; India's first great charbagh tomb; the double dome — the forerunner of the Taj Mahal.</p></div><div class="card rv d4"><h3>Fatehpur Sikri</h3><p>1571; Akbar; the Buland Darwaza (54 m), Panch Mahal, Diwan-i-Khas, the dargah of Salim Chishti.</p></div><div class="card rv d4"><h3>Taj Mahal</h3><p>1632–48; Shah Jahan; white marble; charbagh, four minarets, pietra dura; a World Heritage Site since 1983.</p></div><div class="card rv d4"><h3>Gol Gumbaz</h3><p>Bijapur; Muhammad Adil Shah; a vast dome and a whispering gallery — the Deccani style.</p></div></div>
+  </div>
+</section>
+
+<section id="s6">
+  <div class="wrap">
+    <div class="s-head"><span class="s-num">06</span><h2>Timeline: 1199 to 1784</h2></div>
+    <p class="s-sub">Keep this order of dates — the 'who and when' questions come straight from it.</p>
+    <div class="tl"><div class="per rv d1"><div class="fillbar"></div><div class="row"><span class="yr">1199</span><div><h4>The Qutb Minar begun</h4><p>Qutb-ud-din Aibak; completed by Iltutmish.</p></div></div></div><div class="per rv d2"><div class="fillbar"></div><div class="row"><span class="yr">1206</span><div><h4>The Slave dynasty founded</h4><p>The first dynasty of the Delhi Sultanate.</p></div></div></div><div class="per rv d3"><div class="fillbar"></div><div class="row"><span class="yr">1311</span><div><h4>The Alai Darwaza</h4><p>Alauddin Khalji; the first true dome and arch.</p></div></div></div><div class="per rv d3"><div class="fillbar"></div><div class="row"><span class="yr">1565–72</span><div><h4>Humayun's tomb</h4><p>Haji Begum; the first charbagh tomb.</p></div></div></div><div class="per rv d3"><div class="fillbar"></div><div class="row"><span class="yr">1571</span><div><h4>Fatehpur Sikri</h4><p>Akbar; the Buland Darwaza and Panch Mahal.</p></div></div></div><div class="per rv d3"><div class="fillbar"></div><div class="row"><span class="yr">1632–48</span><div><h4>The Taj Mahal</h4><p>Shah Jahan; white marble and gem inlay.</p></div></div></div><div class="per rv d3"><div class="fillbar"></div><div class="row"><span class="yr">1656</span><div><h4>Jama Masjid, Delhi</h4><p>Shah Jahan; among the largest mosques in India.</p></div></div></div><div class="per rv d3"><div class="fillbar"></div><div class="row"><span class="yr">1591 / 1656</span><div><h4>Charminar / Gol Gumbaz</h4><p>The Deccani style of Hyderabad and Bijapur.</p></div></div></div><div class="per rv d3"><div class="fillbar"></div><div class="row"><span class="yr">1784</span><div><h4>Bara Imambara</h4><p>Lucknow; the Awadhi style and its maze.</p></div></div></div></div>
+  </div>
+</section>
+
+<section id="s7">
+  <div class="wrap">
+    <div class="s-head"><span class="s-num">07</span><h2>Why does this chapter matter?</h2></div>
+    <p class="s-sub">This architecture is the greatest proof of India's capacity for cultural synthesis — and it is still our identity.</p>
+    <div class="grid g2"><div class="card rv d1"><h3>Synthesis</h3><p>Islamic forms and Indian craft made a new language — not borrowing but assimilation.</p></div><div class="card rv d2"><h3>Technique</h3><p>The true dome and arch, the double dome and the vast dome — three technical achievements developed here.</p></div><div class="card rv d3"><h3>Identity</h3><p>The Taj Mahal, the Qutb Minar and the Red Fort are symbols of India today.</p></div><div class="card rv d4"><h3>A conservation challenge</h3><p>Air pollution, tourism, damp and the pollution of the Yamuna are the four great threats.</p></div></div>
+    <div class="note-box rv">Remember: Alai Darwaza = first true dome; Humayun's tomb = first charbagh; Taj Mahal = the peak.</div>
+    <h3 style="margin:34px 0 12px;font-size:18px">Words that earn marks</h3>
+    <div class="chips rv"><span class="chip-t"><b>Mihrab</b> — The niche showing the direction of prayer</span><span class="chip-t"><b>Qibla</b> — The direction of Mecca</span><span class="chip-t"><b>Sahn</b> — The open courtyard of a mosque</span><span class="chip-t"><b>Minaret</b> — The tall tower for the call to prayer</span><span class="chip-t"><b>Charbagh</b> — A garden in four parts</span><span class="chip-t"><b>Pietra dura</b> — Gem inlay (parchin kari)</span><span class="chip-t"><b>Chhatri</b> — A small domed pavilion — an Indian element</span><span class="chip-t"><b>Jali</b> — A perforated stone screen</span></div>
+  </div>
+</section>
+
+<section id="s8">
+  <div class="wrap">
+    <div class="s-head"><span class="s-num">08</span><h2>Test yourself — five short questions</h2></div>
+    <div style="margin-top:22px"><details><summary>How tall is the Qutb Minar and who completed it?</summary><div class="ans"><b>→</b> About 72.5 m; begun by Qutb-ud-din Aibak and completed by Iltutmish.</div></details><details><summary>What is the historical importance of the Alai Darwaza?</summary><div class="ans"><b>→</b> It is the first building in India with a true dome and a true arch; 1311 CE.</div></details><details><summary>Whose forerunner is Humayun's tomb, and why?</summary><div class="ans"><b>→</b> The Taj Mahal's — because the charbagh, the double dome and the stone-marble combination appear here first.</div></details><details><summary>Which three elements in this chapter are Indian?</summary><div class="ans"><b>→</b> Chhatri, jharokha and jali (along with brackets and the lotus motif).</div></details><details><summary>What is the famous feature of the Gol Gumbaz?</summary><div class="ans"><b>→</b> Its whispering gallery — a whisper in one corner is heard at the other; at Bijapur.</div></details></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap"><div class="note">These notes follow Chapter 8 of NCERT 'An Introduction to Indian Art' (Class 11) and the Class 11 Fine Arts syllabi of CBSE, the UP Board and ICSE. They are a study summary, not a copy of any particular year's question paper.</div></div>
+</footer>
+
+<script>
+(function(){
+  var bar=document.getElementById('bar');
+  var secs=[].slice.call(document.querySelectorAll('section[id],header[id]'));
+  var links=[].slice.call(document.querySelectorAll('nav.dots a'));
+  function onScroll(){
+    var h=document.documentElement;
+    var p=h.scrollTop/(h.scrollHeight-h.clientHeight||1);
+    bar.style.width=(p*100)+'%';
+    var cur=secs[0];
+    secs.forEach(function(s){ if(s.getBoundingClientRect().top<=140) cur=s; });
+    links.forEach(function(a){ a.classList.toggle('on',a.getAttribute('href')==='#'+cur.id); });
+  }
+  document.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  },{threshold:.16});
+  document.querySelectorAll('.rv,.sw,.per').forEach(function(el){ io.observe(el); });
+
+  var co=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(!e.isIntersecting) return;
+      var el=e.target, target=parseInt(el.dataset.to,10), suf=el.dataset.suf||'';
+      var t0=null;
+      function step(ts){ if(!t0)t0=ts; var k=Math.min(1,(ts-t0)/1100);
+        el.textContent=Math.round(target*(1-Math.pow(1-k,3)))+suf; if(k<1)requestAnimationFrame(step); }
+      requestAnimationFrame(step); co.unobserve(el);
+    });
+  },{threshold:.5});
+  document.querySelectorAll('[data-to]').forEach(function(el){ co.observe(el); });
+})();
+</script>
+</body>
+</html>

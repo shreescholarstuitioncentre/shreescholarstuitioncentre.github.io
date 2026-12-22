@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Arts of the Indus Valley — Chapter 2 as a Story</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet"/>
+<style>
+:root{--body:'IBM Plex Sans','Segoe UI',sans-serif;--display:'Instrument Serif',Georgia,serif;--mono:'IBM Plex Mono',monospace}
+
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#faf5ec; --bg2:#f3ead9; --surface:#fffdf8; --ink:#241c14; --ink2:#5a4a3a;
+  --line:rgba(36,28,20,.14); --line2:rgba(36,28,20,.28);
+  --red:#9a3412; --ochre:#b45309; --gold:#d99a2b; --olive:#4d6b1f; --clay:#c2694a;
+  --shadow:0 1px 2px rgba(36,28,20,.06),0 8px 24px -12px rgba(36,28,20,.25);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#151210; --bg2:#1c1815; --surface:#221d19; --ink:#f2e9dc; --ink2:#b8a692;
+    --line:rgba(242,233,220,.14); --line2:rgba(242,233,220,.3);
+    --red:#e0703f; --ochre:#e0a04a; --gold:#e8bc5e; --olive:#9dbb63; --clay:#d98a6b;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px -14px rgba(0,0,0,.7);
+  }
+}
+html{scroll-behavior:smooth}
+body{
+  background:
+    radial-gradient(1200px 600px at 80% -10%, color-mix(in srgb, var(--gold) 12%, transparent), transparent 60%),
+    radial-gradient(900px 500px at -10% 30%, color-mix(in srgb, var(--clay) 10%, transparent), transparent 60%),
+    var(--bg);
+  color:var(--ink); font-family:var(--body); line-height:1.7;
+  -webkit-font-smoothing:antialiased; overflow-x:hidden;
+}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2)}
+
+/* progress */
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--red),var(--gold));z-index:60}
+
+/* nav */
+nav.dots{position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:50;display:flex;flex-direction:column;gap:12px}
+nav.dots a{width:9px;height:9px;border-radius:50%;background:var(--line2);display:block;transition:.25s;position:relative}
+nav.dots a:hover,nav.dots a.on{background:var(--red);transform:scale(1.45)}
+nav.dots a span{position:absolute;right:20px;top:-5px;white-space:nowrap;font:600 11px/1 var(--mono);letter-spacing:.08em;
+  background:var(--surface);border:1px solid var(--line);color:var(--ink);padding:5px 8px;border-radius:5px;opacity:0;pointer-events:none;transition:.2s}
+nav.dots a:hover span{opacity:1}
+@media (max-width:820px){nav.dots{display:none}}
+
+/* hero */
+header.hero{position:relative;min-height:92vh;display:flex;align-items:center;overflow:hidden;
+  border-bottom:1px solid var(--line)}
+.hero-art{position:absolute;inset:0;z-index:0;opacity:.9}
+.hero-art svg{width:100%;height:100%}
+.hero-in{position:relative;z-index:2;padding:70px 0 90px}
+.hero .kicker{display:inline-flex;gap:10px;align-items:center;border:1px solid var(--line2);border-radius:999px;
+  padding:6px 14px;background:color-mix(in srgb,var(--surface) 70%,transparent);backdrop-filter:blur(6px)}
+h1{font-family:var(--display);font-size:clamp(34px,6.4vw,68px);line-height:1.05;letter-spacing:-.015em;margin:22px 0 14px;font-weight:400}
+h1 em{font-style:italic;color:var(--red)}
+.hero p.lead{font-size:clamp(16px,2.1vw,21px);color:var(--ink2);max-width:56ch;margin-bottom:28px}
+.meta{display:flex;flex-wrap:wrap;gap:10px}
+.meta span{font:600 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--line);
+  padding:7px 11px;border-radius:5px;color:var(--ink2);background:var(--surface)}
+
+/* sections */
+section{padding:78px 0;border-bottom:1px solid var(--line);position:relative}
+.s-head{display:flex;align-items:baseline;gap:16px;margin-bottom:10px}
+.s-num{font:600 12px/1 var(--mono);letter-spacing:.14em;color:var(--red);padding-top:8px}
+h2{font-family:var(--display);font-size:clamp(26px,4vw,42px);line-height:1.15;font-weight:400;letter-spacing:-.01em}
+.s-sub{color:var(--ink2);max-width:64ch;margin:8px 0 34px;font-size:16.5px}
+p+p{margin-top:14px}
+.prose{max-width:66ch;font-size:16.5px}
+.prose strong{color:var(--red);font-weight:600}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.08s}.rv.d2{transition-delay:.16s}.rv.d3{transition-delay:.24s}.rv.d4{transition-delay:.32s}
+
+/* cards */
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:900px){.g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.g2,.g3,.g4{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 20px 22px;box-shadow:var(--shadow);
+  min-width:0;transition:transform .3s,border-color .3s}
+.card:hover{transform:translateY(-3px);border-color:var(--line2)}
+.card h3{font-size:16px;font-weight:600;margin-bottom:6px;letter-spacing:-.01em}
+.card p{font-size:14.6px;color:var(--ink2);line-height:1.65}
+.card .tag{font:600 10.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--red);display:block;margin-bottom:10px}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:26px 0 6px}
+@media (max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--shadow)}
+.stat b{display:block;font-family:var(--display);font-size:clamp(28px,4.4vw,40px);line-height:1;color:var(--red);font-weight:400}
+.stat small{display:block;margin-top:8px;font-size:13px;color:var(--ink2);line-height:1.5}
+
+/* story beats */
+.beats{position:relative;margin-top:26px;padding-left:34px}
+.beats:before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:2px;
+  background:linear-gradient(var(--clay),var(--gold),var(--olive));opacity:.45}
+.beat{position:relative;margin-bottom:26px}
+.beat:before{content:"";position:absolute;left:-31px;top:7px;width:12px;height:12px;border-radius:50%;
+  background:var(--bg);border:2.5px solid var(--red)}
+.beat h4{font-size:15.5px;font-weight:600;margin-bottom:4px}
+.beat p{font-size:15px;color:var(--ink2)}
+
+/* palette */
+.pal{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:8px}
+@media (max-width:820px){.pal{grid-template-columns:repeat(2,1fr)}}
+.sw{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface)}
+.sw .chip{height:78px;position:relative;overflow:hidden}
+.sw .chip:after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(255,255,255,.28),transparent 55%)}
+.sw .fill{position:absolute;inset:0;transform:scaleY(0);transform-origin:bottom;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.sw.in .fill{transform:scaleY(1)}
+.sw .txt{padding:12px 13px 14px}
+.sw .txt b{display:block;font-size:14px}
+.sw .txt small{display:block;color:var(--ink2);font-size:12.5px;line-height:1.5;margin-top:3px}
+
+/* timeline */
+.tl{margin-top:20px;display:grid;gap:14px}
+.per{border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:18px 20px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.per .fillbar{position:absolute;left:0;top:0;bottom:0;width:0;background:color-mix(in srgb,var(--gold) 16%,transparent);transition:width 1.1s cubic-bezier(.2,.7,.2,1)}
+.per.in .fillbar{width:100%}
+.per .row{position:relative;display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
+.per .yr{font:600 12px/1 var(--mono);letter-spacing:.1em;color:var(--red);border:1px solid var(--line2);
+  border-radius:5px;padding:6px 9px;white-space:nowrap}
+.per h4{font-size:16px;font-weight:600;margin-bottom:3px}
+.per p{font-size:14.6px;color:var(--ink2);max-width:70ch}
+
+/* split */
+.split{display:grid;grid-template-columns:1.05fr .95fr;gap:22px;align-items:start}
+@media (max-width:880px){.split{grid-template-columns:1fr}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:var(--shadow)}
+.panel h3{font-size:17px;margin-bottom:10px}
+ul.tick{list-style:none;display:grid;gap:9px;margin-top:6px}
+ul.tick li{font-size:14.8px;color:var(--ink2);padding-left:20px;position:relative}
+ul.tick li:before{content:"";position:absolute;left:0;top:8px;width:7px;height:7px;border-radius:2px;background:var(--olive);transform:rotate(45deg)}
+
+/* quote */
+blockquote{border-left:3px solid var(--red);padding:6px 0 6px 20px;margin:26px 0;font-family:var(--display);
+  font-size:clamp(19px,2.6vw,26px);line-height:1.45;color:var(--ink)}
+blockquote cite{display:block;margin-top:10px;font:600 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink2);font-style:normal}
+
+/* chips */
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.chip-t{border:1px dashed var(--line2);border-radius:999px;padding:8px 14px;font-size:13.6px;color:var(--ink2);background:color-mix(in srgb,var(--surface) 60%,transparent)}
+.chip-t b{color:var(--ink);font-weight:600}
+
+/* quiz */
+details{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:14px 16px;margin-bottom:10px;box-shadow:var(--shadow)}
+details summary{cursor:pointer;font-size:15px;font-weight:500;list-style:none;display:flex;gap:12px;align-items:flex-start}
+details summary::-webkit-details-marker{display:none}
+details summary:before{content:"?";font:600 11px/1 var(--mono);color:var(--red);border:1px solid var(--line2);border-radius:4px;padding:4px 6px;flex:none}
+details[open] summary:before{content:"!"}
+details .ans{margin-top:10px;padding-left:34px;color:var(--ink2);font-size:14.6px}
+details .ans b{color:var(--olive)}
+
+/* footer */
+footer{padding:44px 0 70px;color:var(--ink2);font-size:13.6px}
+footer .note{border-top:1px solid var(--line);padding-top:20px;max-width:70ch}
+
+/* decorative svg line draw */
+.draw path,.draw line,.draw circle{stroke-dasharray:var(--len,600);stroke-dashoffset:var(--len,600);transition:stroke-dashoffset 1.6s ease}
+.in .draw path,.in .draw line,.in .draw circle{stroke-dashoffset:0}
+
+@media (prefers-reduced-motion: reduce){
+  *{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}
+  .sw .fill{transform:none}
+  .per .fillbar{width:100%}
+  .draw path,.draw line,.draw circle{stroke-dashoffset:0}
+}
+
+
+:root{--red:#a33a1a;--ochre:#a8641f;--gold:#c9a227;--olive:#4f6b3a;--clay:#c2694a;--river:#0f6b6b}
+@media (prefers-color-scheme: dark){
+  :root{--red:#e0805c;--ochre:#e0a45c;--gold:#e6c15e;--olive:#a3c078;--clay:#d98a6b;--river:#5ec4bd}
+}
+.locrow{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px dashed var(--line);font-size:14.6px}
+.locrow:last-child{border-bottom:0}
+.locrow span{color:var(--ink2)}
+.locrow b{font-weight:600;text-align:right}
+table.cmp{width:100%;border-collapse:collapse;font-size:14.4px;margin-top:6px}
+table.cmp th,table.cmp td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+table.cmp th{font:600 11px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink2)}
+table.cmp td:first-child{font-weight:600;color:var(--river);white-space:nowrap}
+.hand{max-width:120px;margin-bottom:18px}
+.mini{display:grid;grid-template-columns:220px 1fr;gap:26px;align-items:center}
+@media (max-width:700px){.mini{grid-template-columns:1fr}}
+.note-box{border-left:3px solid var(--gold);background:color-mix(in srgb,var(--gold) 9%,transparent);
+  padding:14px 16px;border-radius:0 10px 10px 0;font-size:14.6px;color:var(--ink2);margin-top:16px}
+.tag.river{color:var(--river)}
+
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<nav class="dots" aria-label="Sections"><a href="#s1" aria-label="Story"><span>Story</span></a><a href="#s2" aria-label="Facts"><span>Facts</span></a><a href="#s3" aria-label="The city"><span>The city</span></a><a href="#s4" aria-label="The arts"><span>The arts</span></a><a href="#s5" aria-label="Script"><span>Script</span></a><a href="#s6" aria-label="Phases"><span>Phases</span></a><a href="#s7" aria-label="Why"><span>Why</span></a><a href="#s8" aria-label="Quiz"><span>Quiz</span></a></nav>
+
+<header class="hero" id="top">
+  <div class="hero-art">
+<svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs>
+    <linearGradient id="sky2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f7e9cd"/><stop offset="58%" stop-color="#efd0a6"/><stop offset="100%" stop-color="#e0b58a"/>
+    </linearGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2f8f8a"/><stop offset="100%" stop-color="#0f4f52"/>
+    </linearGradient>
+    <linearGradient id="brick" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#b4643c"/><stop offset="100%" stop-color="#7a3d22"/>
+    </linearGradient>
+    <linearGradient id="brick2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#9a5230"/><stop offset="100%" stop-color="#5e2c17"/>
+    </linearGradient>
+  </defs>
+  <rect width="1440" height="900" fill="url(#sky2)"/>
+  <circle cx="1120" cy="210" r="78" fill="#f6d79c" opacity=".8"/>
+  <g opacity=".28" fill="#8a5a3b">
+    <path d="M0 560 L200 470 L400 545 L620 460 L840 540 L1060 470 L1280 550 L1440 500 L1440 900 L0 900Z"/>
+  </g>
+  <!-- brick city -->
+  <g fill="url(#brick2)">
+    <rect x="180" y="470" width="150" height="330"/>
+    <rect x="360" y="420" width="110" height="380"/>
+    <rect x="500" y="500" width="180" height="300"/>
+    <rect x="720" y="450" width="130" height="350"/>
+    <rect x="880" y="500" width="160" height="300"/>
+    <rect x="1080" y="440" width="120" height="360"/>
+    <rect x="1230" y="490" width="150" height="310"/>
+  </g>
+  <g fill="url(#brick)" opacity=".92">
+    <rect x="160" y="640" width="200" height="160"/>
+    <rect x="480" y="660" width="220" height="140"/>
+    <rect x="860" y="650" width="200" height="150"/>
+    <rect x="1200" y="660" width="220" height="140"/>
+  </g>
+  <!-- brick courses -->
+  <g stroke="#3a1d10" stroke-width="1.2" opacity=".25">
+    <path d="M160 680 H360 M160 720 H360 M160 760 H360"/>
+    <path d="M480 700 H700 M480 740 H700"/>
+    <path d="M860 690 H1060 M860 730 H1060"/>
+    <path d="M1200 700 H1420 M1200 740 H1420"/>
+  </g>
+  <!-- citadel platform -->
+  <path d="M600 640 h240 v90 h-240 z" fill="#8a4a2a"/>
+  <path d="M640 600 h160 v40 h-160 z" fill="#a35a33"/>
+  <!-- river -->
+  <path d="M0 860 Q360 820 720 852 Q1080 884 1440 846 L1440 900 L0 900Z" fill="url(#water)" opacity=".9"/>
+  <g stroke="#bfe7e2" stroke-width="2" opacity=".35" fill="none">
+    <path d="M60 878 q60 -8 120 0 q60 8 120 0"/>
+    <path d="M700 886 q60 -8 120 0 q60 8 120 0"/>
+  </g>
+  <!-- seal motif -->
+  <g transform="translate(1140,600)" opacity=".9">
+    <rect width="120" height="120" rx="6" fill="#6b3a22"/>
+    <rect x="8" y="8" width="104" height="104" rx="4" fill="none" stroke="#e8c9a0" stroke-width="1.6" opacity=".7"/>
+    <path d="M30 88 q10 -30 32 -34 q22 -4 30 12 q6 12 -8 16 l-46 2 q-12 -2 -8 4z" fill="#e8c9a0" opacity=".85"/>
+    <path d="M46 58 q-4 -14 2 -22" stroke="#e8c9a0" stroke-width="2" fill="none" opacity=".85"/>
+    <g fill="#e8c9a0" opacity=".8">
+      <circle cx="30" cy="26" r="3"/><rect x="44" y="22" width="14" height="3" rx="1.5"/>
+      <rect x="64" y="22" width="9" height="3" rx="1.5"/><circle cx="84" cy="26" r="3"/>
+    </g>
+  </g>
+</svg>
+</div>
+  <div class="wrap hero-in">
+    <span class="kicker mono">Class 11 · Fine Arts · Chapter 2</span>
+    <h1>Out of the earth came<br/><em>a whole city</em></h1>
+    <p class="lead">Brick towns, covered drains, carved seals and bronze figures — the story of the Indus Valley Civilisation, which knew how to write but whose script still cannot be read.</p>
+    <div class="meta"><span>Based on NCERT</span><span>English edition</span><span>Story + visuals + facts</span></div>
+  </div>
+</header>
+
+<section id="s1">
+  <div class="wrap">
+    <div class="s-head"><span class="s-num">01</span><h2>The story: from two mounds to a civilisation</h2></div>
+    <p class="s-sub">The oldest city found in India was not recorded in any book. It lay buried in the earth.</p>
+    <div class="mini">
+      <div class="hand rv">
+<svg viewBox="0 0 120 120" class="draw" aria-hidden="true" style="width:100%;height:auto">
+  <g fill="none" stroke="var(--river)" stroke-width="2.2" style="--len:520">
+    <rect x="6" y="6" width="108" height="108" rx="6"/>
+    <rect x="15" y="15" width="90" height="90" rx="3" opacity=".5"/>
+    <path d="M32 84 q10 -26 30 -30 q20 -4 27 10 q5 11 -8 14 l-42 2 q-10 -2 -7 4z"/>
+    <path d="M48 56 q-3 -12 2 -19"/>
+  </g>
+  <g fill="var(--gold)">
+    <circle cx="32" cy="30" r="2.6"/><rect x="44" y="27" width="12" height="2.6" rx="1.3"/>
+    <rect x="62" y="27" width="8" height="2.6" rx="1.3"/><circle cx="80" cy="30" r="2.6"/>
+  </g>
+</svg>
+</div>
+      <div class="beats"><div class="beat rv d1"><h4>1921: the first spade at Harappa</h4><p>On the bank of the Ravi in Punjab, Daya Ram Sahni began digging a mound. Out came burnt bricks, seals and pottery — remains that matched no known history.</p></div><div class="beat rv d2"><h4>1922: Mohenjodaro</h4><p>The next year R. D. Banerji excavated on the bank of the Indus. Local people called the place 'Mohenjodaro' — the mound of the dead. Beneath it lay a planned city: straight streets, covered drains, a great bath.</p></div><div class="beat rv d3"><h4>1924: the world is told</h4><p>John Marshall, then Director General of the Archaeological Survey, announced the discoveries. Only then was it clear that this was an independent urban civilisation contemporary with Egypt and Mesopotamia.</p></div><div class="beat rv d4"><h4>Today: hundreds of sites</h4><p>Hundreds of sites are now known — Harappa, Mohenjodaro, Dholavira, Rakhigarhi, Lothal, Kalibangan. In 2021 Dholavira became India's first Indus-period World Heritage Site.</p></div></div>
+    </div>
+    <blockquote class="rv">This civilisation is known not for its palaces but for its order — identical bricks, straight streets and covered drains.<cite>The heart of this chapter</cite></blockquote>
+  </div>
+</section>
+
+<section id="s2">
+  <div class="wrap">
+    <div class="s-head"><span class="s-num">02</span><h2>The facts: when, where and how big</h2></div>
+    <p class="s-sub">The four numbers examiners ask for most</p>
+    <div class="stats"><div class="stat rv d1"><b data-to="2600">0</b><small><strong>BCE: the mature phase begins</strong><br/>The urban, developed Harappan age starts</small></div><div class="stat rv d2"><b data-to="1900">0</b><small><strong>BCE: the decline</strong><br/>Cities were abandoned, trade fell away</small></div><div class="stat rv d3"><b data-to="1921">0</b><small><strong>year of discovery</strong><br/>The first excavation at Harappa</small></div><div class="stat rv d4"><b data-to="2021">0</b><small><strong>Dholavira at UNESCO</strong><br/>India's first Indus-period World Heritage Site</small></div></div>
+    <div class="split" style="margin-top:28px">
+      <div class="panel rv"><h3>Name and identity</h3><div class="locrow"><span>Other name</span><b>Indus Valley Civilisation / Harappan Civilisation</b></div><div class="locrow"><span>Age</span><b>Bronze Age (iron was not used)</b></div><div class="locrow"><span>Region</span><b>The Indus and its tributaries</b></div><div class="locrow"><span>Largest site in India</span><b>Rakhigarhi (Haryana)</b></div><div class="locrow"><span>Easternmost site</span><b>Alamgirpur (Meerut, U.P.)</b></div><div class="locrow"><span>First excavation</span><b>Harappa, 1921</b></div></div>
+      <div class="panel rv d2">
+        <h3>What 'Mohenjodaro' means</h3>
+        <p style="font-size:14.8px;color:var(--ink2)">In Sindhi, **mohen** means dead and **jodaro** means mound — the mound of the dead. The name later became the identity of the city across the world.</p>
+        <div class="note-box">Harappa now lies in Punjab province of Pakistan, on the Ravi — which is why the civilisation is also called the Harappan Civilisation.</div>
+      </div>
+    </div>
+    <h3 style="margin:34px 0 6px;font-size:18px">Eight sites worth remembering</h3>
+    <div class="rv" style="overflow-x:auto">
+      <table class="cmp">
+        <thead><tr><th></th><th>State / region</th>
+        <th>Key feature</th></tr></thead>
+        <tbody><tr><td>Harappa</td><td>Punjab (Pak.)</td><td>First excavation, granaries, the Male Torso</td></tr><tr><td>Mohenjodaro</td><td>Sindh (Pak.)</td><td>The Great Bath, the Dancing Girl, the Priest-King</td></tr><tr><td>Dholavira</td><td>Kutch, Gujarat</td><td>Water reservoirs, the ten-sign signboard</td></tr><tr><td>Rakhigarhi</td><td>Hisar, Haryana</td><td>Largest Harappan site in India</td></tr><tr><td>Lothal</td><td>Gujarat</td><td>Dockyard and bead-making</td></tr><tr><td>Kalibangan</td><td>Rajasthan</td><td>A ploughed field, fire altars</td></tr><tr><td>Chanhudaro</td><td>Sindh (Pak.)</td><td>Beads and craft workshops</td></tr><tr><td>Alamgirpur</td><td>Meerut, U.P.</td><td>The easternmost site of the civilisation</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="s3">
+  <div class="wrap">
+    <div class="s-head"><span class="s-num">03</span><h2>The city: a plan made of brick</h2></div>
+    <p class="s-sub">Indus cities were thought out first and built afterwards. Streets, drains and bricks all followed one rule.</p>
+    <div class="grid g3"><div class="card rv d1"><span class="tag river">01</span><h3>Grid layout</h3><p>Streets ran straight north-south and east-west — a chessboard plan.</p></div><div class="card rv d2"><span class="tag river">02</span><h3>Citadel + lower town</h3><p>A raised, fortified administrative part above; the residential town below.</p></div><div class="card rv d3"><span class="tag river">03</span><h3>Burnt bricks 4 : 2 : 1</h3><p>The ratio of length : breadth : thickness is the same across the whole region.</p></div><div class="card rv d4"><span class="tag river">04</span><h3>Covered drains</h3><p>Drains on a fixed gradient, with soak pits at intervals for cleaning.</p></div><div class="card rv d4"><span class="tag river">05</span><h3>Wells and dustbins</h3><p>Public wells, bathing platforms and dustbins along the streets.</p></div><div class="card rv d4"><span class="tag river">06</span><h3>The Great Bath</h3><p>In the citadel at Mohenjodaro; burnt brick with a bitumen layer.</p></div></div>
+    <div class="split" style="margin-top:26px">
+      <div class="panel rv"><h3>The Great Bath at a glance</h3><div class="locrow"><span>Location</span><b>Inside the citadel at Mohenjodaro</b></div><div class="locrow"><span>Size</span><b>About 12 × 7 m, roughly 2.5 m deep</b></div><div class="locrow"><span>Material</span><b>Burnt bricks; a bitumen layer outside to make it watertight</b></div><div class="locrow"><span>Details</span><b>Steps at both ends, rooms above, an outlet drain below</b></div><div class="locrow"><span>Likely use</span><b>Ritual bathing or purification</b></div></div>
+      <div class="panel rv d2"><div style="padding:8px 0">
+<svg viewBox="0 0 340 180" class="draw" aria-hidden="true" style="width:100%;height:auto">
+  <g fill="none" stroke="var(--line2)" stroke-width="2" style="--len:900">
+    <path d="M20 150 H320"/>
+    <path d="M50 150 V96 H290 V150"/>
+    <path d="M50 96 L50 78 M290 96 L290 78"/>
+    <path d="M50 78 Q170 44 290 78"/>
+    <path d="M96 150 V116 H150 V150 M190 150 V116 H244 V150"/>
+  </g>
+  <g stroke="var(--river)" stroke-width="2" fill="none" style="--len:400">
+    <path d="M66 138 q40 -10 80 0 q40 10 80 0 q30 -7 48 -2"/>
+    <path d="M66 126 q40 -10 80 0 q40 10 80 0 q30 -7 48 -2" opacity=".6"/>
+  </g>
+  <g fill="var(--ochre)" opacity=".8">
+    <rect x="86" y="86" width="10" height="6"/><rect x="110" y="86" width="10" height="6"/>
+    <rect x="134" y="86" width="10" height="6"/><rect x="158" y="86" width="10" height="6"/>
+  </g>
+</svg>
+</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="s4">
+  <div class="wrap">
+    <div class="s-head"><span class="s-num">04</span><h2>The arts: five materials, five stories</h2></div>
+    <p class="s-sub">Indus artists used both local and distant materials. Each material gave birth to a different art form.</p>
+    <div class="pal"><div class="sw rv d1"><div class="chip"><div class="fill" style="background:#8d8a80"></div></div><div class="txt"><b>Steatite</b><small>A soft stone (soapstone)<br/>Seals and the Priest-King</small></div></div><div class="sw rv d2"><div class="chip"><div class="fill" style="background:#a33a1a"></div></div><div class="txt"><b>Red sandstone</b><small>The Sikri stone<br/>The naturalistic Male Torso</small></div></div><div class="sw rv d3"><div class="chip"><div class="fill" style="background:#8a6a35"></div></div><div class="txt"><b>Bronze</b><small>Copper + tin<br/>The Dancing Girl and the humped bull</small></div></div><div class="sw rv d4"><div class="chip"><div class="fill" style="background:#b4643c"></div></div><div class="txt"><b>Terracotta</b><small>Fired clay<br/>Mother goddess, animals and toys</small></div></div><div class="sw rv d4"><div class="chip"><div class="fill" style="background:#c08a4a"></div></div><div class="txt"><b>Carnelian</b><small>A semi-precious stone<br/>Beads — at Lothal and Chanhudaro</small></div></div></div>
+    <div class="grid g3" style="margin-top:26px"><div class="card rv d1"><h3>Seals</h3><p>Square steatite seals carved with an animal and the script; the unicorn is commonest; the Pashupati seal shows a three-faced figure in a yogic posture.</p></div><div class="card rv d2"><h3>Dancing Girl</h3><p>Mohenjodaro; bronze, lost-wax cast; about 10.5 cm; in tribhanga, the left arm heavy with bangles.</p></div><div class="card rv d3"><h3>Priest-King</h3><p>Mohenjodaro; steatite; a bearded seated figure with a trefoil-patterned shawl on the shoulder.</p></div><div class="card rv d4"><h3>Male Torso</h3><p>Harappa; red sandstone; only the torso survives — famous for its subtle anatomy.</p></div><div class="card rv d4"><h3>Mother goddess</h3><p>Terracotta; with a broad fan-shaped headdress; found in houses — a sign of household worship.</p></div><div class="card rv d4"><h3>Pottery</h3><p>Red ware painted in black; animals, leaves and geometric patterns.</p></div></div>
+  </div>
+</section>
+
+<section id="s5">
+  <div class="wrap">
+    <div class="s-head"><span class="s-num">05</span><h2>Script and daily life: what could not be read</h2></div>
+    <p class="s-sub">The Indus script is one of the world's great unsolved puzzles. Even without it, we know a great deal about that society.</p>
+    <div class="split">
+      <div class="panel rv"><h3>The script</h3><ul class="tick"><li><b>Undeciphered</b> — Still unread — no bilingual inscription has been found.</li><li><b>Right to left</b> — Inferred from signs crowding at the end of a line.</li><li><b>About 400–600 signs</b> — An average text has only five signs — short messages.</li><li><b>Logo-syllabic</b> — Both pictographic and alphabetic elements are present.</li></ul></div>
+      <div class="panel rv d2"><h3>Daily life and economy</h3><ul class="tick"><li><b>Weights</b> — Cubical chert weights in the binary series 1, 2, 4, 8, 16.</li><li><b>Cotton</b> — The first cultivators of cotton — the Greeks called it 'sindon'.</li><li><b>Trade</b> — Mesopotamian records mention 'Meluhha'; the dockyard at Lothal.</li><li><b>Crafts</b> — Guilds of bead-makers, seal-cutters, potters, jewellers and metalworkers.</li><li><b>Ornaments</b> — Gold, silver, carnelian, lapis lazuli, shell and ivory.</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="s6">
+  <div class="wrap">
+    <div class="s-head"><span class="s-num">06</span><h2>Three phases, one journey</h2></div>
+    <p class="s-sub">The Indus civilisation was not built in a day, and did not end in one either.</p>
+    <div class="tl"><div class="per rv d1"><div class="fillbar"></div><div class="row"><span class="yr">Early Harappan</span><div><h4>about 3300–2600 BCE</h4><p>Farming and villages expand; pottery, copper tools and early seals; towns are still small.</p></div></div></div><div class="per rv d2"><div class="fillbar"></div><div class="row"><span class="yr">Mature Harappan</span><div><h4>about 2600–1900 BCE</h4><p>The golden age of cities — grid planning, covered drains, the Great Bath, seals, script, uniform weights and long-distance trade.</p></div></div></div><div class="per rv d3"><div class="fillbar"></div><div class="row"><span class="yr">Late Harappan</span><div><h4>about 1900–1300 BCE</h4><p>Cities were abandoned; script, seals and uniform weights vanish; people moved into small villages; trade declined.</p></div></div></div></div>
+    <div class="panel rv" style="margin-top:26px;overflow-x:auto">
+      <h3>Mohenjodaro and Harappa</h3>
+      <table class="cmp">
+        <thead><tr><th></th><th>Mohenjodaro</th><th>Harappa</th></tr></thead>
+        <tbody><tr><td>Location</td><td>On the Indus, Sindh</td><td>On the Ravi, Punjab</td></tr><tr><td>Meaning of the name</td><td>'Mound of the dead'</td><td>The civilisation named after the site</td></tr><tr><td>Chief gifts</td><td>Great Bath, Dancing Girl, Priest-King, Pashupati seal</td><td>Granaries, Male Torso, the first excavation</td></tr><tr><td>Special</td><td>Bath and assembly hall inside the citadel</td><td>Brick granaries and fortification</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="s7">
+  <div class="wrap">
+    <div class="s-head"><span class="s-num">07</span><h2>Why does this chapter matter?</h2></div>
+    <p class="s-sub">The Indus civilisation is India's first urban civilisation — and its art is the most reliable document of that society.</p>
+    <div class="grid g2"><div class="card rv d1"><h3>The first city</h3><p>Cities, drains, public buildings and civic discipline appear in India first here.</p></div><div class="card rv d2"><h3>A document of art</h3><p>Dress, ornament, instruments, vessels and daily life are all recorded in the images and seals.</p></div><div class="card rv d3"><h3>A lesson in water</h3><p>Covered drains, wells and the reservoirs of Dholavira remain a model for town planning today.</p></div><div class="card rv d4"><h3>A conservation challenge</h3><p>Salinity, moisture, unplanned building and illicit trade are serious threats at all four sites.</p></div></div>
+    <div class="note-box rv">Remember: the remains here rest on brick and clay, not stone — which makes their conservation both harder and more necessary.</div>
+    <h3 style="margin:34px 0 12px;font-size:18px">Words that earn marks</h3>
+    <div class="chips rv"><span class="chip-t"><b>Steatite</b> — A soft stone used for seals</span><span class="chip-t"><b>Terracotta</b> — Fired clay</span><span class="chip-t"><b>Lost-wax casting</b> — Casting an image from a wax model</span><span class="chip-t"><b>Citadel</b> — The raised, fortified part of a city</span><span class="chip-t"><b>Unicorn</b> — A mythical one-horned animal on seals</span><span class="chip-t"><b>Carnelian</b> — The semi-precious stone used for beads</span><span class="chip-t"><b>Meluhha</b> — The Mesopotamian name for the Indus region</span><span class="chip-t"><b>Sindon</b> — The Greek name for cotton</span></div>
+  </div>
+</section>
+
+<section id="s8">
+  <div class="wrap">
+    <div class="s-head"><span class="s-num">08</span><h2>Test yourself — five short questions</h2></div>
+    <div style="margin-top:22px"><details><summary>Who excavated Harappa, and when?</summary><div class="ans"><b>→</b> Daya Ram Sahni, in 1921. Mohenjodaro was excavated by R. D. Banerji in 1922.</div></details><details><summary>Where is the Great Bath and how was it made watertight?</summary><div class="ans"><b>→</b> In the citadel at Mohenjodaro; a layer of bitumen was laid outside the burnt-brick wall.</div></details><details><summary>What is the Dancing Girl made of, and by which method?</summary><div class="ans"><b>→</b> Bronze, by the lost-wax method; found at Mohenjodaro, about 10.5 cm high.</div></details><details><summary>Give two facts about the Indus script.</summary><div class="ans"><b>→</b> It remains undeciphered and was written right to left; about 400–600 signs are counted.</div></details><details><summary>Which is the largest Harappan site in India?</summary><div class="ans"><b>→</b> Rakhigarhi, in Hisar district, Haryana.</div></details></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap"><div class="note">These notes follow Chapter 2 of NCERT 'An Introduction to Indian Art' (Class 11) and the Class 11 Fine Arts syllabi of CBSE, the UP Board and ICSE. They are a study summary, not a copy of any particular year's question paper.</div></div>
+</footer>
+
+<script>
+(function(){
+  var bar=document.getElementById('bar');
+  var secs=[].slice.call(document.querySelectorAll('section[id],header[id]'));
+  var links=[].slice.call(document.querySelectorAll('nav.dots a'));
+  function onScroll(){
+    var h=document.documentElement;
+    var p=h.scrollTop/(h.scrollHeight-h.clientHeight||1);
+    bar.style.width=(p*100)+'%';
+    var cur=secs[0];
+    secs.forEach(function(s){ if(s.getBoundingClientRect().top<=140) cur=s; });
+    links.forEach(function(a){ a.classList.toggle('on',a.getAttribute('href')==='#'+cur.id); });
+  }
+  document.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  },{threshold:.16});
+  document.querySelectorAll('.rv,.sw,.per').forEach(function(el){ io.observe(el); });
+
+  var co=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(!e.isIntersecting) return;
+      var el=e.target, target=parseInt(el.dataset.to,10), suf=el.dataset.suf||'';
+      var t0=null;
+      function step(ts){ if(!t0)t0=ts; var k=Math.min(1,(ts-t0)/1100);
+        el.textContent=Math.round(target*(1-Math.pow(1-k,3)))+suf; if(k<1)requestAnimationFrame(step); }
+      requestAnimationFrame(step); co.unobserve(el);
+    });
+  },{threshold:.5});
+  document.querySelectorAll('[data-to]').forEach(function(el){ co.observe(el); });
+})();
+</script>
+</body>
+</html>

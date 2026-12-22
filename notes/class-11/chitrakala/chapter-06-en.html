@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Temple Architecture and Sculpture — Chapter 6 as a Story</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet"/>
+<style>
+:root{--body:'IBM Plex Sans','Segoe UI',sans-serif;--display:'Instrument Serif',Georgia,serif;--mono:'IBM Plex Mono',monospace}
+
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#faf5ec; --bg2:#f3ead9; --surface:#fffdf8; --ink:#241c14; --ink2:#5a4a3a;
+  --line:rgba(36,28,20,.14); --line2:rgba(36,28,20,.28);
+  --red:#9a3412; --ochre:#b45309; --gold:#d99a2b; --olive:#4d6b1f; --clay:#c2694a;
+  --shadow:0 1px 2px rgba(36,28,20,.06),0 8px 24px -12px rgba(36,28,20,.25);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#151210; --bg2:#1c1815; --surface:#221d19; --ink:#f2e9dc; --ink2:#b8a692;
+    --line:rgba(242,233,220,.14); --line2:rgba(242,233,220,.3);
+    --red:#e0703f; --ochre:#e0a04a; --gold:#e8bc5e; --olive:#9dbb63; --clay:#d98a6b;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px -14px rgba(0,0,0,.7);
+  }
+}
+html{scroll-behavior:smooth}
+body{
+  background:
+    radial-gradient(1200px 600px at 80% -10%, color-mix(in srgb, var(--gold) 12%, transparent), transparent 60%),
+    radial-gradient(900px 500px at -10% 30%, color-mix(in srgb, var(--clay) 10%, transparent), transparent 60%),
+    var(--bg);
+  color:var(--ink); font-family:var(--body); line-height:1.7;
+  -webkit-font-smoothing:antialiased; overflow-x:hidden;
+}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2)}
+
+/* progress */
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--red),var(--gold));z-index:60}
+
+/* nav */
+nav.dots{position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:50;display:flex;flex-direction:column;gap:12px}
+nav.dots a{width:9px;height:9px;border-radius:50%;background:var(--line2);display:block;transition:.25s;position:relative}
+nav.dots a:hover,nav.dots a.on{background:var(--red);transform:scale(1.45)}
+nav.dots a span{position:absolute;right:20px;top:-5px;white-space:nowrap;font:600 11px/1 var(--mono);letter-spacing:.08em;
+  background:var(--surface);border:1px solid var(--line);color:var(--ink);padding:5px 8px;border-radius:5px;opacity:0;pointer-events:none;transition:.2s}
+nav.dots a:hover span{opacity:1}
+@media (max-width:820px){nav.dots{display:none}}
+
+/* hero */
+header.hero{position:relative;min-height:92vh;display:flex;align-items:center;overflow:hidden;
+  border-bottom:1px solid var(--line)}
+.hero-art{position:absolute;inset:0;z-index:0;opacity:.9}
+.hero-art svg{width:100%;height:100%}
+.hero-in{position:relative;z-index:2;padding:70px 0 90px}
+.hero .kicker{display:inline-flex;gap:10px;align-items:center;border:1px solid var(--line2);border-radius:999px;
+  padding:6px 14px;background:color-mix(in srgb,var(--surface) 70%,transparent);backdrop-filter:blur(6px)}
+h1{font-family:var(--display);font-size:clamp(34px,6.4vw,68px);line-height:1.05;letter-spacing:-.015em;margin:22px 0 14px;font-weight:400}
+h1 em{font-style:italic;color:var(--red)}
+.hero p.lead{font-size:clamp(16px,2.1vw,21px);color:var(--ink2);max-width:56ch;margin-bottom:28px}
+.meta{display:flex;flex-wrap:wrap;gap:10px}
+.meta span{font:600 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--line);
+  padding:7px 11px;border-radius:5px;color:var(--ink2);background:var(--surface)}
+
+/* sections */
+section{padding:78px 0;border-bottom:1px solid var(--line);position:relative}
+.s-head{display:flex;align-items:baseline;gap:16px;margin-bottom:10px}
+.s-num{font:600 12px/1 var(--mono);letter-spacing:.14em;color:var(--red);padding-top:8px}
+h2{font-family:var(--display);font-size:clamp(26px,4vw,42px);line-height:1.15;font-weight:400;letter-spacing:-.01em}
+.s-sub{color:var(--ink2);max-width:64ch;margin:8px 0 34px;font-size:16.5px}
+p+p{margin-top:14px}
+.prose{max-width:66ch;font-size:16.5px}
+.prose strong{color:var(--red);font-weight:600}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.08s}.rv.d2{transition-delay:.16s}.rv.d3{transition-delay:.24s}.rv.d4{transition-delay:.32s}
+
+/* cards */
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:900px){.g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.g2,.g3,.g4{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 20px 22px;box-shadow:var(--shadow);
+  min-width:0;transition:transform .3s,border-color .3s}
+.card:hover{transform:translateY(-3px);border-color:var(--line2)}
+.card h3{font-size:16px;font-weight:600;margin-bottom:6px;letter-spacing:-.01em}
+.card p{font-size:14.6px;color:var(--ink2);line-height:1.65}
+.card .tag{font:600 10.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--red);display:block;margin-bottom:10px}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:26px 0 6px}
+@media (max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--shadow)}
+.stat b{display:block;font-family:var(--display);font-size:clamp(28px,4.4vw,40px);line-height:1;color:var(--red);font-weight:400}
+.stat small{display:block;margin-top:8px;font-size:13px;color:var(--ink2);line-height:1.5}
+
+/* story beats */
+.beats{position:relative;margin-top:26px;padding-left:34px}
+.beats:before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:2px;
+  background:linear-gradient(var(--clay),var(--gold),var(--olive));opacity:.45}
+.beat{position:relative;margin-bottom:26px}
+.beat:before{content:"";position:absolute;left:-31px;top:7px;width:12px;height:12px;border-radius:50%;
+  background:var(--bg);border:2.5px solid var(--red)}
+.beat h4{font-size:15.5px;font-weight:600;margin-bottom:4px}
+.beat p{font-size:15px;color:var(--ink2)}
+
+/* palette */
+.pal{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:8px}
+@media (max-width:820px){.pal{grid-template-columns:repeat(2,1fr)}}
+.sw{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface)}
+.sw .chip{height:78px;position:relative;overflow:hidden}
+.sw .chip:after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(255,255,255,.28),transparent 55%)}
+.sw .fill{position:absolute;inset:0;transform:scaleY(0);transform-origin:bottom;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.sw.in .fill{transform:scaleY(1)}
+.sw .txt{padding:12px 13px 14px}
+.sw .txt b{display:block;font-size:14px}
+.sw .txt small{display:block;color:var(--ink2);font-size:12.5px;line-height:1.5;margin-top:3px}
+
+/* timeline */
+.tl{margin-top:20px;display:grid;gap:14px}
+.per{border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:18px 20px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.per .fillbar{position:absolute;left:0;top:0;bottom:0;width:0;background:color-mix(in srgb,var(--gold) 16%,transparent);transition:width 1.1s cubic-bezier(.2,.7,.2,1)}
+.per.in .fillbar{width:100%}
+.per .row{position:relative;display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
+.per .yr{font:600 12px/1 var(--mono);letter-spacing:.1em;color:var(--red);border:1px solid var(--line2);
+  border-radius:5px;padding:6px 9px;white-space:nowrap}
+.per h4{font-size:16px;font-weight:600;margin-bottom:3px}
+.per p{font-size:14.6px;color:var(--ink2);max-width:70ch}
+
+/* split */
+.split{display:grid;grid-template-columns:1.05fr .95fr;gap:22px;align-items:start}
+@media (max-width:880px){.split{grid-template-columns:1fr}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:var(--shadow)}
+.panel h3{font-size:17px;margin-bottom:10px}
+ul.tick{list-style:none;display:grid;gap:9px;margin-top:6px}
+ul.tick li{font-size:14.8px;color:var(--ink2);padding-left:20px;position:relative}
+ul.tick li:before{content:"";position:absolute;left:0;top:8px;width:7px;height:7px;border-radius:2px;background:var(--olive);transform:rotate(45deg)}
+
+/* quote */
+blockquote{border-left:3px solid var(--red);padding:6px 0 6px 20px;margin:26px 0;font-family:var(--display);
+  font-size:clamp(19px,2.6vw,26px);line-height:1.45;color:var(--ink)}
+blockquote cite{display:block;margin-top:10px;font:600 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink2);font-style:normal}
+
+/* chips */
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.chip-t{border:1px dashed var(--line2);border-radius:999px;padding:8px 14px;font-size:13.6px;color:var(--ink2);background:color-mix(in srgb,var(--surface) 60%,transparent)}
+.chip-t b{color:var(--ink);font-weight:600}
+
+/* quiz */
+details{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:14px 16px;margin-bottom:10px;box-shadow:var(--shadow)}
+details summary{cursor:pointer;font-size:15px;font-weight:500;list-style:none;display:flex;gap:12px;align-items:flex-start}
+details summary::-webkit-details-marker{display:none}
+details summary:before{content:"?";font:600 11px/1 var(--mono);color:var(--red);border:1px solid var(--line2);border-radius:4px;padding:4px 6px;flex:none}
+details[open] summary:before{content:"!"}
+details .ans{margin-top:10px;padding-left:34px;color:var(--ink2);font-size:14.6px}
+details .ans b{color:var(--olive)}
+
+/* footer */
+footer{padding:44px 0 70px;color:var(--ink2);font-size:13.6px}
+footer .note{border-top:1px solid var(--line);padding-top:20px;max-width:70ch}
+
+/* decorative svg line draw */
+.draw path,.draw line,.draw circle{stroke-dasharray:var(--len,600);stroke-dashoffset:var(--len,600);transition:stroke-dashoffset 1.6s ease}
+.in .draw path,.in .draw line,.in .draw circle{stroke-dashoffset:0}
+
+@media (prefers-reduced-motion: reduce){
+  *{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}
+  .sw .fill{transform:none}
+  .per .fillbar{width:100%}
+  .draw path,.draw line,.draw circle{stroke-dashoffset:0}
+}
+
+
+:root{--red:#9a3f1f;--ochre:#b06a1f;--gold:#c9a227;--olive:#4f6b3a;--clay:#c2694a;--river:#4a5a6b}
+@media (prefers-color-scheme: dark){
+  :root{--red:#e08a5c;--ochre:#e0a95c;--gold:#e6c15e;--olive:#a3c078;--clay:#d98a6b;--river:#93a7bd}
+}
+.locrow{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px dashed var(--line);font-size:14.6px}
+.locrow:last-child{border-bottom:0}
+.locrow span{color:var(--ink2)}
+.locrow b{font-weight:600;text-align:right}
+table.cmp{width:100%;border-collapse:collapse;font-size:14.4px;margin-top:6px}
+table.cmp th,table.cmp td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+table.cmp th{font:600 11px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink2)}
+table.cmp td:first-child{font-weight:600;color:var(--river);white-space:nowrap}
+.hand{max-width:190px;margin-bottom:18px}
+.mini{display:grid;grid-template-columns:260px 1fr;gap:26px;align-items:center}
+@media (max-width:700px){.mini{grid-template-columns:1fr}}
+.note-box{border-left:3px solid var(--gold);background:color-mix(in srgb,var(--gold) 9%,transparent);
+  padding:14px 16px;border-radius:0 10px 10px 0;font-size:14.6px;color:var(--ink2);margin-top:16px}
+.tag.river{color:var(--river)}
+.stylecard{border:1px solid var(--line);border-radius:16px;background:var(--surface);padding:22px;box-shadow:var(--shadow)}
+.stylecard h3{font-family:var(--display);font-size:23px;font-weight:400;margin-bottom:4px}
+.stylecard .where{font:600 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--river);margin-bottom:12px}
+.stylecard ul{list-style:none;display:grid;gap:8px;margin-top:10px}
+.stylecard li{font-size:14.4px;color:var(--ink2);padding-left:18px;position:relative}
+.stylecard li:before{content:"";position:absolute;left:0;top:8px;width:6px;height:6px;border-radius:50%;background:var(--red)}
+
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<nav class="dots" aria-label="Sections"><a href="#s1" aria-label="Story"><span>Story</span></a><a href="#s2" aria-label="Facts"><span>Facts</span></a><a href="#s3" aria-label="Parts"><span>Parts</span></a><a href="#s4" aria-label="Three styles"><span>Three styles</span></a><a href="#s5" aria-label="Sculpture"><span>Sculpture</span></a><a href="#s6" aria-label="Timeline"><span>Timeline</span></a><a href="#s7" aria-label="Why"><span>Why</span></a><a href="#s8" aria-label="Quiz"><span>Quiz</span></a></nav>
+
+<header class="hero" id="top">
+  <div class="hero-art">
+<svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs>
+    <linearGradient id="sky6" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f8ecd4"/><stop offset="55%" stop-color="#f1d9b0"/><stop offset="100%" stop-color="#e0bf95"/>
+    </linearGradient>
+    <linearGradient id="st" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#c9a377"/><stop offset="100%" stop-color="#8a6642"/>
+    </linearGradient>
+    <linearGradient id="st2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#b98a5e"/><stop offset="100%" stop-color="#6d4a2e"/>
+    </linearGradient>
+  </defs>
+  <rect width="1440" height="900" fill="url(#sky6)"/>
+  <circle cx="300" cy="200" r="74" fill="#f7d79a" opacity=".85"/>
+  <!-- Nagara temple -->
+  <g>
+    <path d="M520 800 V560 L640 300 L760 560 V800Z" fill="url(#st)"/>
+    <path d="M600 800 V600 L640 500 L680 600 V800Z" fill="url(#st2)" opacity=".9"/>
+    <ellipse cx="640" cy="300" rx="34" ry="12" fill="#a87b52"/>
+    <rect x="630" y="252" width="20" height="40" fill="#a87b52"/>
+    <path d="M640 252 v-18" stroke="#8a6642" stroke-width="5"/>
+    <rect x="470" y="640" width="90" height="160" fill="url(#st2)"/>
+    <rect x="720" y="640" width="90" height="160" fill="url(#st2)"/>
+    <path d="M470 640 h90 M720 640 h90" stroke="#5e3f26" stroke-width="3"/>
+  </g>
+  <!-- Dravida vimana -->
+  <g>
+    <rect x="960" y="600" width="200" height="200" fill="url(#st2)"/>
+    <path d="M960 600 h200 l-24 -44 h-152z" fill="url(#st)"/>
+    <path d="M984 556 h152 l-22 -40 h-108z" fill="url(#st)"/>
+    <path d="M1006 516 h108 l-20 -34 h-68z" fill="url(#st)"/>
+    <path d="M1026 482 h68 l-34 -40z" fill="#a87b52"/>
+    <circle cx="1060" cy="434" r="8" fill="#c9a227"/>
+    <!-- gopuram gate -->
+    <path d="M1230 800 V660 l60 -60 l60 60 V800Z" fill="url(#st2)"/>
+    <path d="M1250 800 V690 h80 V800Z" fill="#4a3320"/>
+  </g>
+  <!-- base -->
+  <path d="M0 800 H1440 V900 H0Z" fill="#cdb08a" opacity=".85"/>
+  <g stroke="#a87b52" stroke-width="2" opacity=".5">
+    <path d="M0 830 H1440 M0 860 H1440"/>
+  </g>
+</svg>
+</div>
+  <div class="wrap hero-in">
+    <span class="kicker mono">Class 11 · Fine Arts · Chapter 6</span>
+    <h1>From stone to sky,<br/><em>the journey of the temple</em></h1>
+    <p class="lead">From cave to temple, and from temple to tower — this chapter shows how India built a house for its deity, and what it carved on that house.</p>
+    <div class="meta"><span>Based on NCERT</span><span>English edition</span><span>Story + visuals + facts</span></div>
+  </div>
+</header>
+
+<section id="s1">
+  <div class="wrap">
+    <div class="s-head"><span class="s-num">01</span><h2>The story: from cave to tower</h2></div>
+    <p class="s-sub">The story of the temple begins with a simple room in which the deity was placed, and ends on a tall tower.</p>
+    <div class="mini">
+      <div class="hand rv">
+<svg viewBox="0 0 340 200" class="draw" aria-hidden="true" style="width:100%;height:auto">
+  <g fill="none" stroke="var(--line2)" stroke-width="2" style="--len:900">
+    <path d="M20 176 H320"/>
+    <path d="M40 176 V120 h70 v56"/>
+    <path d="M110 176 V104 h70 v72"/>
+    <path d="M180 176 V88 h56 v88"/>
+    <path d="M236 176 V120 h64 v56"/>
+    <path d="M180 88 L208 40 L236 88"/>
+    <path d="M208 40 v-16"/>
+  </g>
+  <g fill="none" stroke="var(--gold)" stroke-width="2" style="--len:300">
+    <circle cx="208" cy="28" r="5"/>
+    <path d="M196 74 h24"/>
+  </g>
+  <g fill="var(--river)" opacity=".7">
+    <circle cx="60" cy="140" r="2.4"/><circle cx="145" cy="130" r="2.4"/><circle cx="268" cy="140" r="2.4"/>
+  </g>
+</svg>
+</div>
+      <div class="beats"><div class="beat rv d1"><h4>The first step: Deogarh</h4><p>In the Gupta age the Dashavatara temple was built at Deogarh (Lalitpur, U.P.) — the first panchayatana temple, with four small shrines at the corners and the main tower in the middle.</p></div><div class="beat rv d2"><h4>The race for height: Khajuraho</h4><p>The Chandela kings built about twenty temples at Khajuraho in the 10th and 11th centuries — the Kandariya Mahadeva is the largest, its tower about 31 m high.</p></div><div class="beat rv d3"><h4>A wonder of shape: Konark</h4><p>In the 13th century the Sun temple at Konark in Odisha was built in the form of a chariot — 24 wheels, 7 horses, and countless scenes of life carved in stone.</p></div><div class="beat rv d4"><h4>The pride of the south: Thanjavur</h4><p>Rajaraja Chola built the Brihadeshvara temple in 1010 CE — a vimana about 66 m high, still among the tallest temple structures in south India.</p></div></div>
+    </div>
+    <blockquote class="rv">A temple is not merely a house of stone — it is a picture of the cosmos, raised on the grid of the Vastu Purusha Mandala.<cite>The heart of this chapter</cite></blockquote>
+  </div>
+</section>
+
+<section id="s2">
+  <div class="wrap">
+    <div class="s-head"><span class="s-num">02</span><h2>The facts: three styles, four numbers</h2></div>
+    <p class="s-sub">The figures and names that come up directly in exams</p>
+    <div class="stats"><div class="stat rv d1"><b data-to="3">0</b><small><strong>major styles</strong><br/>Nagara, Dravida and Vesara</small></div><div class="stat rv d2"><b data-to="66">0</b><small><strong>metres: the Thanjavur vimana</strong><br/>The Brihadeshvara temple, 1010 CE</small></div><div class="stat rv d3"><b data-to="31">0</b><small><strong>metres: Kandariya Mahadeva</strong><br/>The tallest tower at Khajuraho</small></div><div class="stat rv d4"><b data-to="1986">0</b><small><strong>Khajuraho at UNESCO</strong><br/>Declared a World Heritage Site</small></div></div>
+    <div class="split" style="margin-top:28px">
+      <div class="panel rv"><h3>Identity at a glance</h3><div class="locrow"><span>Core of the temple</span><b>Garbhagriha — where the deity stands</b></div><div class="locrow"><span>Northern style</span><b>Nagara — a curvilinear tower</b></div><div class="locrow"><span>Southern style</span><b>Dravida — a stepped vimana and gopurams</b></div><div class="locrow"><span>Mixed style</span><b>Vesara — Nagara + Dravida in the Deccan</b></div><div class="locrow"><span>Planning grid</span><b>The Vastu Purusha Mandala</b></div><div class="locrow"><span>Custodian</span><b>Archaeological Survey of India</b></div></div>
+      <div class="panel rv d2">
+        <h3>What is the Vastu Purusha Mandala?</h3>
+        <p style="font-size:14.8px;color:var(--ink2)">Before a temple is built, a square grid is imagined on the ground, with deities and directions assigned to its parts — this is the **Vastu Purusha Mandala**. The temple is raised on that grid, which is why a temple is called a 'picture of the cosmos'.</p>
+        <div class="note-box">That is also why symmetry is essential in a temple plan — the left and right sides must balance exactly.</div>
+        <div style="margin-top:16px">
+<svg viewBox="0 0 340 200" class="draw" aria-hidden="true" style="width:100%;height:auto">
+  <g fill="none" stroke="var(--line2)" stroke-width="2" style="--len:900">
+    <path d="M20 176 H320"/>
+    <path d="M40 176 V120 h70 v56"/>
+    <path d="M110 176 V104 h70 v72"/>
+    <path d="M180 176 V88 h56 v88"/>
+    <path d="M236 176 V120 h64 v56"/>
+    <path d="M180 88 L208 40 L236 88"/>
+    <path d="M208 40 v-16"/>
+  </g>
+  <g fill="none" stroke="var(--gold)" stroke-width="2" style="--len:300">
+    <circle cx="208" cy="28" r="5"/>
+    <path d="M196 74 h24"/>
+  </g>
+  <g fill="var(--river)" opacity=".7">
+    <circle cx="60" cy="140" r="2.4"/><circle cx="145" cy="130" r="2.4"/><circle cx="268" cy="140" r="2.4"/>
+  </g>
+</svg>
+</div>
+      </div>
+    </div>
+    <h3 style="margin:34px 0 6px;font-size:18px">Sites worth remembering</h3>
+    <div class="rv" style="overflow-x:auto">
+      <table class="cmp">
+        <thead><tr><th></th><th>State / region</th><th>Key feature</th></tr></thead>
+        <tbody><tr><td>Deogarh</td><td>Lalitpur, U.P.</td><td>Gupta; Dashavatara temple, the first panchayatana</td></tr><tr><td>Bhitargaon</td><td>Kanpur, U.P.</td><td>Gupta; a brick temple with terracotta panels</td></tr><tr><td>Khajuraho</td><td>Chhatarpur, M.P.</td><td>Chandela; Kandariya Mahadeva, Lakshmana temple</td></tr><tr><td>Konark</td><td>Puri, Odisha</td><td>13th century; the Sun temple in chariot form</td></tr><tr><td>Lingaraja</td><td>Bhubaneswar, Odisha</td><td>Kalinga style; 11th century</td></tr><tr><td>Mahabalipuram</td><td>Tamil Nadu</td><td>Pallava; the rathas, Arjuna's Penance</td></tr><tr><td>Kanchipuram</td><td>Tamil Nadu</td><td>Pallava; the Kailasanatha temple</td></tr><tr><td>Thanjavur</td><td>Tamil Nadu</td><td>Chola; the Brihadeshvara, 1010 CE</td></tr><tr><td>Aihole-Pattadakal</td><td>Karnataka</td><td>Chalukya; the Virupaksha temple</td></tr><tr><td>Belur-Halebidu</td><td>Karnataka</td><td>Hoysala; soapstone, star-shaped plan</td></tr><tr><td>Ellora (Cave 16)</td><td>Maharashtra</td><td>Rashtrakuta; the Kailasa temple</td></tr><tr><td>Madurai</td><td>Tamil Nadu</td><td>Nayaka; the Meenakshi temple, vast gopurams</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="s3">
+  <div class="wrap">
+    <div class="s-head"><span class="s-num">03</span><h2>The parts of a temple: each piece, each job</h2></div>
+    <p class="s-sub">A temple is a plan in which every part has a fixed place and function. These names are asked directly.</p>
+    <div class="grid g3"><div class="card rv d1"><span class="tag river">01</span><h3>Garbhagriha</h3><p>The innermost sacred chamber — 'garbha' means the womb; the main deity is installed here.</p></div><div class="card rv d2"><span class="tag river">02</span><h3>Mandapa</h3><p>A pillared hall where devotees gather; sometimes with an ardhamandapa and a mahamandapa.</p></div><div class="card rv d3"><span class="tag river">03</span><h3>Shikhara / vimana</h3><p>The tower above the sanctum — a curvilinear 'shikhara' in the north, a stepped 'vimana' in the south.</p></div><div class="card rv d4"><span class="tag river">04</span><h3>Amalaka and kalasha</h3><p>The ribbed disc (amalaka) at the top of the tower and the pot finial (kalasha) above it — auspicious signs.</p></div><div class="card rv d4"><span class="tag river">05</span><h3>Gopuram</h3><p>The tall gateway tower in the south — the signature of the temple town.</p></div><div class="card rv d4"><span class="tag river">06</span><h3>Prakara and dhwajastambha</h3><p>The enclosing wall and the tall flagstaff in front; a Shiva temple also has a Nandi mandapa.</p></div></div>
+  </div>
+</section>
+
+<section id="s4">
+  <div class="wrap">
+    <div class="s-head"><span class="s-num">04</span><h2>Three styles: north, south and the Deccan</h2></div>
+    <p class="s-sub">A style is identified by the shape of its tower, its boundary wall and its gateway — the three points most useful in an exam.</p>
+    <div class="grid g3"><div class="stylecard rv d1"><h3>Nagara</h3><div class="where">North India</div><ul><li>A curvilinear tower, curving inward as it rises</li><li>A circumambulation path around the sanctum</li><li>Amalaka and kalasha at the top</li><li>Often four smaller shrines at the corners (panchayatana)</li><li>Sub-types: Latina, Phamsana, Valabhi</li><li>Examples: Khajuraho, Konark, Lingaraja</li></ul></div><div class="stylecard rv d2"><h3>Dravida</h3><div class="where">South India</div><ul><li>A stepped, pyramid-like vimana</li><li>A tall boundary wall (prakara) all around</li><li>A vast gopuram at the entrance</li><li>A kalasha on the vimana; horseshoe windows called kudu</li><li>A temple tank (pushkarini) and a Nandi mandapa</li><li>Examples: Thanjavur, Mahabalipuram, Madurai</li></ul></div><div class="stylecard rv d3"><h3>Vesara</h3><div class="where">The Deccan</div><ul><li>A blend of Nagara and Dravida</li><li>Developed under the Chalukyas and Hoysalas</li><li>A star-shaped plan (Hoysala)</li><li>Minute carving on soapstone</li><li>Lathe-turned pillars</li><li>Examples: Belur, Halebidu, Somnathpur</li></ul></div></div>
+    <div class="panel rv" style="margin-top:24px;overflow-x:auto">
+      <h3>The three styles at a glance</h3>
+      <table class="cmp">
+        <thead><tr><th></th><th>Nagara</th><th>Dravida</th><th>Vesara</th></tr></thead>
+        <tbody><tr><td>Tower</td><td>Curvilinear</td><td>Stepped vimana</td><td>Mixed</td></tr><tr><td>Wall</td><td>Usually none</td><td>Tall prakara</td><td>Prakara</td></tr><tr><td>Entrance</td><td>A direct doorway</td><td>A vast gopuram</td><td>Gopuram + mandapa</td></tr><tr><td>Stone</td><td>Sandstone</td><td>Granite</td><td>Soapstone</td></tr><tr><td>Chief example</td><td>Khajuraho</td><td>Thanjavur</td><td>Belur-Halebidu</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="s5">
+  <div class="wrap">
+    <div class="s-head"><span class="s-num">05</span><h2>Sculpture: deities, feeling and stone</h2></div>
+    <p class="s-sub">Temple walls are never left bare — every panel carries a story, a deity or a mood.</p>
+    <div class="grid g3"><div class="card rv d1"><h3>Nataraja</h3><p>Shiva dancing — a symbol of creation, preservation and destruction; finest in Chola bronze.</p></div><div class="card rv d2"><h3>Ardhanarishvara</h3><p>Half Shiva, half Parvati — the non-duality of male and nature.</p></div><div class="card rv d3"><h3>Lingodbhava</h3><p>Shiva emerging from the pillar of fire — infinity and unbounded power.</p></div><div class="card rv d4"><h3>Mahishasuramardini</h3><p>Durga's victory over Mahishasura — a symbol of power and justice; famous at Mahabalipuram.</p></div><div class="card rv d4"><h3>Gajalakshmi</h3><p>Lakshmi on a lotus, bathed by elephants — a symbol of prosperity.</p></div><div class="card rv d4"><h3>Saptamatrika</h3><p>The seven mother goddesses — an ancient symbol of collective power.</p></div></div>
+    <div class="pal" style="margin-top:26px"><div class="sw rv d1"><div class="chip"><div class="fill" style="background:#b98a5e"></div></div><div class="txt"><b>Sandstone</b><small>Khajuraho, Konark<br/>Temple walls and towers</small></div></div><div class="sw rv d2"><div class="chip"><div class="fill" style="background:#4a5a6b"></div></div><div class="txt"><b>Granite</b><small>Thanjavur, Chola period<br/>Vast vimanas and dvarapalas</small></div></div><div class="sw rv d3"><div class="chip"><div class="fill" style="background:#6b6f66"></div></div><div class="txt"><b>Soapstone</b><small>Belur, Halebidu<br/>Minute carving and star plans</small></div></div><div class="sw rv d4"><div class="chip"><div class="fill" style="background:#d9cfc0"></div></div><div class="txt"><b>Marble</b><small>North India<br/>Walls and floors of some temples</small></div></div><div class="sw rv d4"><div class="chip"><div class="fill" style="background:#8a6a35"></div></div><div class="txt"><b>Bronze</b><small>Chola period<br/>Festival images — Nataraja and others</small></div></div></div>
+  </div>
+</section>
+
+<section id="s6">
+  <div class="wrap">
+    <div class="s-head"><span class="s-num">06</span><h2>Timeline: 5th to 17th century</h2></div>
+    <p class="s-sub">Temple architecture developed with the dynasties — remember this order.</p>
+    <div class="tl"><div class="per rv d1"><div class="fillbar"></div><div class="row"><span class="yr">5th–6th century</span><div><h4>Gupta period</h4><p>Deogarh, Bhitargaon, Sanchi Temple 17 — the first structural temples and towers.</p></div></div></div><div class="per rv d2"><div class="fillbar"></div><div class="row"><span class="yr">7th–8th century</span><div><h4>Pallava and Chalukya</h4><p>The rathas of Mahabalipuram, the Kailasanatha at Kanchipuram; Aihole-Pattadakal.</p></div></div></div><div class="per rv d3"><div class="fillbar"></div><div class="row"><span class="yr">8th century</span><div><h4>Rashtrakuta</h4><p>Ellora Cave 16 — the Kailasa temple, carved out of the hill.</p></div></div></div><div class="per rv d3"><div class="fillbar"></div><div class="row"><span class="yr">10th–11th century</span><div><h4>Chandela</h4><p>Khajuraho — Kandariya Mahadeva, Lakshmana, Vishvanatha.</p></div></div></div><div class="per rv d3"><div class="fillbar"></div><div class="row"><span class="yr">11th century</span><div><h4>Chola</h4><p>The Brihadeshvara at Thanjavur (1010 CE), Gangaikondacholapuram.</p></div></div></div><div class="per rv d3"><div class="fillbar"></div><div class="row"><span class="yr">12th century</span><div><h4>Hoysala</h4><p>Belur, Halebidu, Somnathpur — star plans and soapstone.</p></div></div></div><div class="per rv d3"><div class="fillbar"></div><div class="row"><span class="yr">13th century</span><div><h4>Eastern Ganga</h4><p>The Sun temple at Konark — a chariot plan.</p></div></div></div><div class="per rv d3"><div class="fillbar"></div><div class="row"><span class="yr">17th century</span><div><h4>Nayaka</h4><p>The Meenakshi temple at Madurai — vast gopurams.</p></div></div></div></div>
+  </div>
+</section>
+
+<section id="s7">
+  <div class="wrap">
+    <div class="s-head"><span class="s-num">07</span><h2>Why does this chapter matter?</h2></div>
+    <p class="s-sub">A temple is not only a religious building — it is a document of the technology, economy, politics and aesthetic sense of its age.</p>
+    <div class="grid g2"><div class="card rv d1"><h3>A feat of technique</h3><p>A 66 m vimana and a temple carved out of a hill — without modern machines.</p></div><div class="card rv d2"><h3>A signature of style</h3><p>From the tower and gateway alone we can tell which region a temple belongs to.</p></div><div class="card rv d3"><h3>A document of society</h3><p>Donation inscriptions tell us who gave what and when; even the names of craftsmen survive.</p></div><div class="card rv d4"><h3>A conservation challenge</h3><p>Weathering of sandstone, air pollution, tourism and seepage are the four great threats.</p></div></div>
+    <div class="note-box rv">Remember: shikhara = north; vimana + gopuram = south; star plan + soapstone = Hoysala (Vesara).</div>
+    <h3 style="margin:34px 0 12px;font-size:18px">Words that earn marks</h3>
+    <div class="chips rv"><span class="chip-t"><b>Garbhagriha</b> — The main sacred chamber</span><span class="chip-t"><b>Mandapa</b> — A pillared assembly hall</span><span class="chip-t"><b>Shikhara</b> — The tower of a north Indian temple</span><span class="chip-t"><b>Vimana</b> — The tower of a south Indian temple</span><span class="chip-t"><b>Amalaka</b> — The ribbed disc at the top of a shikhara</span><span class="chip-t"><b>Gopuram</b> — The great gateway tower of the south</span><span class="chip-t"><b>Prakara</b> — The enclosing wall</span><span class="chip-t"><b>Vastu Purusha Mandala</b> — The planning grid of a temple</span></div>
+  </div>
+</section>
+
+<section id="s8">
+  <div class="wrap">
+    <div class="s-head"><span class="s-num">08</span><h2>Test yourself — five short questions</h2></div>
+    <div style="margin-top:22px"><details><summary>What is the difference between a shikhara and a vimana?</summary><div class="ans"><b>→</b> A shikhara is the curvilinear tower of a north Indian temple; a vimana is the stepped, pyramid-like tower of a south Indian temple.</div></details><details><summary>Give two features of the Nagara style.</summary><div class="ans"><b>→</b> A curvilinear tower with amalaka and kalasha at the top; often a panchayatana plan.</div></details><details><summary>Which dynasty built the Khajuraho temples, and which is the largest?</summary><div class="ans"><b>→</b> The Chandelas; the Kandariya Mahadeva is the largest.</div></details><details><summary>In what form is the Sun temple at Konark built?</summary><div class="ans"><b>→</b> In the form of a chariot — 24 wheels and 7 horses; 13th century.</div></details><details><summary>Give two features of Hoysala temples.</summary><div class="ans"><b>→</b> A star-shaped plan and minute carving on soapstone; lathe-turned pillars.</div></details></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap"><div class="note">These notes follow Chapter 6 of NCERT 'An Introduction to Indian Art' (Class 11) and the Class 11 Fine Arts syllabi of CBSE, the UP Board and ICSE. They are a study summary, not a copy of any particular year's question paper.</div></div>
+</footer>
+
+<script>
+(function(){
+  var bar=document.getElementById('bar');
+  var secs=[].slice.call(document.querySelectorAll('section[id],header[id]'));
+  var links=[].slice.call(document.querySelectorAll('nav.dots a'));
+  function onScroll(){
+    var h=document.documentElement;
+    var p=h.scrollTop/(h.scrollHeight-h.clientHeight||1);
+    bar.style.width=(p*100)+'%';
+    var cur=secs[0];
+    secs.forEach(function(s){ if(s.getBoundingClientRect().top<=140) cur=s; });
+    links.forEach(function(a){ a.classList.toggle('on',a.getAttribute('href')==='#'+cur.id); });
+  }
+  document.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  },{threshold:.16});
+  document.querySelectorAll('.rv,.sw,.per').forEach(function(el){ io.observe(el); });
+
+  var co=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(!e.isIntersecting) return;
+      var el=e.target, target=parseInt(el.dataset.to,10), suf=el.dataset.suf||'';
+      var t0=null;
+      function step(ts){ if(!t0)t0=ts; var k=Math.min(1,(ts-t0)/1100);
+        el.textContent=Math.round(target*(1-Math.pow(1-k,3)))+suf; if(k<1)requestAnimationFrame(step); }
+      requestAnimationFrame(step); co.unobserve(el);
+    });
+  },{threshold:.5});
+  document.querySelectorAll('[data-to]').forEach(function(el){ co.observe(el); });
+})();
+</script>
+</body>
+</html>

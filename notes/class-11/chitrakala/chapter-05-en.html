@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Later Mural Traditions — Chapter 5 as a Story</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet"/>
+<style>
+:root{--body:'IBM Plex Sans','Segoe UI',sans-serif;--display:'Instrument Serif',Georgia,serif;--mono:'IBM Plex Mono',monospace}
+
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#faf5ec; --bg2:#f3ead9; --surface:#fffdf8; --ink:#241c14; --ink2:#5a4a3a;
+  --line:rgba(36,28,20,.14); --line2:rgba(36,28,20,.28);
+  --red:#9a3412; --ochre:#b45309; --gold:#d99a2b; --olive:#4d6b1f; --clay:#c2694a;
+  --shadow:0 1px 2px rgba(36,28,20,.06),0 8px 24px -12px rgba(36,28,20,.25);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#151210; --bg2:#1c1815; --surface:#221d19; --ink:#f2e9dc; --ink2:#b8a692;
+    --line:rgba(242,233,220,.14); --line2:rgba(242,233,220,.3);
+    --red:#e0703f; --ochre:#e0a04a; --gold:#e8bc5e; --olive:#9dbb63; --clay:#d98a6b;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px -14px rgba(0,0,0,.7);
+  }
+}
+html{scroll-behavior:smooth}
+body{
+  background:
+    radial-gradient(1200px 600px at 80% -10%, color-mix(in srgb, var(--gold) 12%, transparent), transparent 60%),
+    radial-gradient(900px 500px at -10% 30%, color-mix(in srgb, var(--clay) 10%, transparent), transparent 60%),
+    var(--bg);
+  color:var(--ink); font-family:var(--body); line-height:1.7;
+  -webkit-font-smoothing:antialiased; overflow-x:hidden;
+}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2)}
+
+/* progress */
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--red),var(--gold));z-index:60}
+
+/* nav */
+nav.dots{position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:50;display:flex;flex-direction:column;gap:12px}
+nav.dots a{width:9px;height:9px;border-radius:50%;background:var(--line2);display:block;transition:.25s;position:relative}
+nav.dots a:hover,nav.dots a.on{background:var(--red);transform:scale(1.45)}
+nav.dots a span{position:absolute;right:20px;top:-5px;white-space:nowrap;font:600 11px/1 var(--mono);letter-spacing:.08em;
+  background:var(--surface);border:1px solid var(--line);color:var(--ink);padding:5px 8px;border-radius:5px;opacity:0;pointer-events:none;transition:.2s}
+nav.dots a:hover span{opacity:1}
+@media (max-width:820px){nav.dots{display:none}}
+
+/* hero */
+header.hero{position:relative;min-height:92vh;display:flex;align-items:center;overflow:hidden;
+  border-bottom:1px solid var(--line)}
+.hero-art{position:absolute;inset:0;z-index:0;opacity:.9}
+.hero-art svg{width:100%;height:100%}
+.hero-in{position:relative;z-index:2;padding:70px 0 90px}
+.hero .kicker{display:inline-flex;gap:10px;align-items:center;border:1px solid var(--line2);border-radius:999px;
+  padding:6px 14px;background:color-mix(in srgb,var(--surface) 70%,transparent);backdrop-filter:blur(6px)}
+h1{font-family:var(--display);font-size:clamp(34px,6.4vw,68px);line-height:1.05;letter-spacing:-.015em;margin:22px 0 14px;font-weight:400}
+h1 em{font-style:italic;color:var(--red)}
+.hero p.lead{font-size:clamp(16px,2.1vw,21px);color:var(--ink2);max-width:56ch;margin-bottom:28px}
+.meta{display:flex;flex-wrap:wrap;gap:10px}
+.meta span{font:600 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--line);
+  padding:7px 11px;border-radius:5px;color:var(--ink2);background:var(--surface)}
+
+/* sections */
+section{padding:78px 0;border-bottom:1px solid var(--line);position:relative}
+.s-head{display:flex;align-items:baseline;gap:16px;margin-bottom:10px}
+.s-num{font:600 12px/1 var(--mono);letter-spacing:.14em;color:var(--red);padding-top:8px}
+h2{font-family:var(--display);font-size:clamp(26px,4vw,42px);line-height:1.15;font-weight:400;letter-spacing:-.01em}
+.s-sub{color:var(--ink2);max-width:64ch;margin:8px 0 34px;font-size:16.5px}
+p+p{margin-top:14px}
+.prose{max-width:66ch;font-size:16.5px}
+.prose strong{color:var(--red);font-weight:600}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.08s}.rv.d2{transition-delay:.16s}.rv.d3{transition-delay:.24s}.rv.d4{transition-delay:.32s}
+
+/* cards */
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:900px){.g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.g2,.g3,.g4{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 20px 22px;box-shadow:var(--shadow);
+  min-width:0;transition:transform .3s,border-color .3s}
+.card:hover{transform:translateY(-3px);border-color:var(--line2)}
+.card h3{font-size:16px;font-weight:600;margin-bottom:6px;letter-spacing:-.01em}
+.card p{font-size:14.6px;color:var(--ink2);line-height:1.65}
+.card .tag{font:600 10.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--red);display:block;margin-bottom:10px}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:26px 0 6px}
+@media (max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--shadow)}
+.stat b{display:block;font-family:var(--display);font-size:clamp(28px,4.4vw,40px);line-height:1;color:var(--red);font-weight:400}
+.stat small{display:block;margin-top:8px;font-size:13px;color:var(--ink2);line-height:1.5}
+
+/* story beats */
+.beats{position:relative;margin-top:26px;padding-left:34px}
+.beats:before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:2px;
+  background:linear-gradient(var(--clay),var(--gold),var(--olive));opacity:.45}
+.beat{position:relative;margin-bottom:26px}
+.beat:before{content:"";position:absolute;left:-31px;top:7px;width:12px;height:12px;border-radius:50%;
+  background:var(--bg);border:2.5px solid var(--red)}
+.beat h4{font-size:15.5px;font-weight:600;margin-bottom:4px}
+.beat p{font-size:15px;color:var(--ink2)}
+
+/* palette */
+.pal{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:8px}
+@media (max-width:820px){.pal{grid-template-columns:repeat(2,1fr)}}
+.sw{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface)}
+.sw .chip{height:78px;position:relative;overflow:hidden}
+.sw .chip:after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(255,255,255,.28),transparent 55%)}
+.sw .fill{position:absolute;inset:0;transform:scaleY(0);transform-origin:bottom;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.sw.in .fill{transform:scaleY(1)}
+.sw .txt{padding:12px 13px 14px}
+.sw .txt b{display:block;font-size:14px}
+.sw .txt small{display:block;color:var(--ink2);font-size:12.5px;line-height:1.5;margin-top:3px}
+
+/* timeline */
+.tl{margin-top:20px;display:grid;gap:14px}
+.per{border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:18px 20px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.per .fillbar{position:absolute;left:0;top:0;bottom:0;width:0;background:color-mix(in srgb,var(--gold) 16%,transparent);transition:width 1.1s cubic-bezier(.2,.7,.2,1)}
+.per.in .fillbar{width:100%}
+.per .row{position:relative;display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
+.per .yr{font:600 12px/1 var(--mono);letter-spacing:.1em;color:var(--red);border:1px solid var(--line2);
+  border-radius:5px;padding:6px 9px;white-space:nowrap}
+.per h4{font-size:16px;font-weight:600;margin-bottom:3px}
+.per p{font-size:14.6px;color:var(--ink2);max-width:70ch}
+
+/* split */
+.split{display:grid;grid-template-columns:1.05fr .95fr;gap:22px;align-items:start}
+@media (max-width:880px){.split{grid-template-columns:1fr}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:var(--shadow)}
+.panel h3{font-size:17px;margin-bottom:10px}
+ul.tick{list-style:none;display:grid;gap:9px;margin-top:6px}
+ul.tick li{font-size:14.8px;color:var(--ink2);padding-left:20px;position:relative}
+ul.tick li:before{content:"";position:absolute;left:0;top:8px;width:7px;height:7px;border-radius:2px;background:var(--olive);transform:rotate(45deg)}
+
+/* quote */
+blockquote{border-left:3px solid var(--red);padding:6px 0 6px 20px;margin:26px 0;font-family:var(--display);
+  font-size:clamp(19px,2.6vw,26px);line-height:1.45;color:var(--ink)}
+blockquote cite{display:block;margin-top:10px;font:600 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink2);font-style:normal}
+
+/* chips */
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.chip-t{border:1px dashed var(--line2);border-radius:999px;padding:8px 14px;font-size:13.6px;color:var(--ink2);background:color-mix(in srgb,var(--surface) 60%,transparent)}
+.chip-t b{color:var(--ink);font-weight:600}
+
+/* quiz */
+details{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:14px 16px;margin-bottom:10px;box-shadow:var(--shadow)}
+details summary{cursor:pointer;font-size:15px;font-weight:500;list-style:none;display:flex;gap:12px;align-items:flex-start}
+details summary::-webkit-details-marker{display:none}
+details summary:before{content:"?";font:600 11px/1 var(--mono);color:var(--red);border:1px solid var(--line2);border-radius:4px;padding:4px 6px;flex:none}
+details[open] summary:before{content:"!"}
+details .ans{margin-top:10px;padding-left:34px;color:var(--ink2);font-size:14.6px}
+details .ans b{color:var(--olive)}
+
+/* footer */
+footer{padding:44px 0 70px;color:var(--ink2);font-size:13.6px}
+footer .note{border-top:1px solid var(--line);padding-top:20px;max-width:70ch}
+
+/* decorative svg line draw */
+.draw path,.draw line,.draw circle{stroke-dasharray:var(--len,600);stroke-dashoffset:var(--len,600);transition:stroke-dashoffset 1.6s ease}
+.in .draw path,.in .draw line,.in .draw circle{stroke-dashoffset:0}
+
+@media (prefers-reduced-motion: reduce){
+  *{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}
+  .sw .fill{transform:none}
+  .per .fillbar{width:100%}
+  .draw path,.draw line,.draw circle{stroke-dashoffset:0}
+}
+
+
+:root{--red:#9a3412;--ochre:#b45309;--gold:#c9a227;--olive:#4f6b3a;--clay:#c2694a;--river:#2f6b4f}
+@media (prefers-color-scheme: dark){
+  :root{--red:#e0805c;--ochre:#e0a45c;--gold:#e6c15e;--olive:#a3c078;--clay:#d98a6b;--river:#7fc4a4}
+}
+.locrow{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px dashed var(--line);font-size:14.6px}
+.locrow:last-child{border-bottom:0}
+.locrow span{color:var(--ink2)}
+.locrow b{font-weight:600;text-align:right}
+table.cmp{width:100%;border-collapse:collapse;font-size:14.4px;margin-top:6px}
+table.cmp th,table.cmp td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+table.cmp th{font:600 11px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink2)}
+table.cmp td:first-child{font-weight:600;color:var(--river);white-space:nowrap}
+.hand{max-width:170px;margin-bottom:18px}
+.mini{display:grid;grid-template-columns:240px 1fr;gap:26px;align-items:center}
+@media (max-width:700px){.mini{grid-template-columns:1fr}}
+.note-box{border-left:3px solid var(--gold);background:color-mix(in srgb,var(--gold) 9%,transparent);
+  padding:14px 16px;border-radius:0 10px 10px 0;font-size:14.6px;color:var(--ink2);margin-top:16px}
+.tag.river{color:var(--river)}
+.layers{display:grid;gap:10px;margin-top:6px}
+.layer{display:flex;gap:12px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.layer .sw2{width:34px;height:34px;border-radius:7px;flex:none;border:1px solid var(--line2)}
+.layer b{font-size:14.4px}
+.layer small{display:block;color:var(--ink2);font-size:12.8px;line-height:1.5}
+
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<nav class="dots" aria-label="Sections"><a href="#s1" aria-label="Story"><span>Story</span></a><a href="#s2" aria-label="Facts"><span>Facts</span></a><a href="#s3" aria-label="Technique"><span>Technique</span></a><a href="#s4" aria-label="Masterworks"><span>Masterworks</span></a><a href="#s5" aria-label="Grammar"><span>Grammar</span></a><a href="#s6" aria-label="Timeline"><span>Timeline</span></a><a href="#s7" aria-label="Why"><span>Why</span></a><a href="#s8" aria-label="Quiz"><span>Quiz</span></a></nav>
+
+<header class="hero" id="top">
+  <div class="hero-art">
+<svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs>
+    <linearGradient id="night5" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#241a16"/><stop offset="60%" stop-color="#3a2a22"/><stop offset="100%" stop-color="#1b1310"/>
+    </linearGradient>
+    <radialGradient id="lamp5" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#f6cf8a" stop-opacity=".95"/>
+      <stop offset="45%" stop-color="#d99a4a" stop-opacity=".45"/>
+      <stop offset="100%" stop-color="#d99a4a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="wall5" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#6b4a35"/><stop offset="100%" stop-color="#3a271c"/>
+    </linearGradient>
+  </defs>
+  <rect width="1440" height="900" fill="url(#night5)"/>
+  <circle cx="980" cy="430" r="300" fill="url(#lamp5)"/>
+  <!-- cave interior -->
+  <path d="M120 900 V420 Q300 200 560 250 Q720 280 820 400 Q900 500 900 900 Z" fill="url(#wall5)"/>
+  <path d="M240 900 V470 Q380 300 560 330 Q680 352 760 460 Q800 520 800 900 Z" fill="#241812" opacity=".85"/>
+  <!-- arch of cave mouth -->
+  <path d="M900 900 V470 Q1030 300 1180 470 V900 Z" fill="#120c09" opacity=".9"/>
+  <!-- painted figures on wall (abstract) -->
+  <g opacity=".85">
+    <circle cx="380" cy="520" r="26" fill="#c2694a"/>
+    <path d="M354 610 q26 -46 52 0 q-26 18 -52 0z" fill="#c2694a"/>
+    <path d="M356 610 q-14 40 4 78" stroke="#c2694a" stroke-width="10" fill="none" stroke-linecap="round"/>
+    <circle cx="470" cy="548" r="20" fill="#d9a24a" opacity=".9"/>
+    <path d="M450 620 q20 -36 40 0 q-20 14 -40 0z" fill="#d9a24a" opacity=".9"/>
+    <circle cx="560" cy="512" r="22" fill="#8a5a3a"/>
+    <path d="M538 600 q22 -40 44 0 q-22 16 -44 0z" fill="#8a5a3a"/>
+  </g>
+  <!-- hanging rock -->
+  <path d="M640 250 q40 60 20 120 q-10 40 -46 30 q-30 -10 -20 -70 q10 -60 46 -80z" fill="#1b1310" opacity=".9"/>
+  <!-- lamp flame -->
+  <g transform="translate(1150,700)">
+    <ellipse cx="0" cy="46" rx="52" ry="12" fill="#7a4a2a"/>
+    <path d="M0 40 q-18 -26 0 -52 q18 26 0 52z" fill="#f2c169"/>
+    <path d="M0 34 q-9 -14 0 -30 q9 16 0 30z" fill="#fde7b0"/>
+  </g>
+  <!-- floor -->
+  <path d="M0 860 H1440 V900 H0Z" fill="#120c09" opacity=".7"/>
+</svg>
+</div>
+  <div class="wrap hero-in">
+    <span class="kicker mono">Class 11 · Fine Arts · Chapter 5</span>
+    <h1>Inside the hill,<br/><em>the walls speak</em></h1>
+    <p class="lead">The paintings in the Ajanta caves still tell their stories after a thousand years. This chapter is about the technique of the mural, its colours, and its grammar of storytelling.</p>
+    <div class="meta"><span>Based on NCERT</span><span>English edition</span><span>Story + visuals + facts</span></div>
+  </div>
+</header>
+
+<section id="s1">
+  <div class="wrap">
+    <div class="s-head"><span class="s-num">01</span><h2>The story: 1819, a hunter and a wall</h2></div>
+    <p class="s-sub">Ajanta was not brought to the world's notice by an artist but by chance — and then its walls became history.</p>
+    <div class="mini">
+      <div class="hand rv">
+<svg viewBox="0 0 320 200" class="draw" aria-hidden="true" style="width:100%;height:auto">
+  <g fill="none" stroke="var(--line2)" stroke-width="2" style="--len:900">
+    <path d="M16 178 H304"/>
+    <path d="M40 178 V96 Q160 26 280 96 V178"/>
+    <path d="M120 178 V150 h80 v28"/>
+  </g>
+  <g stroke="var(--red)" stroke-width="2" fill="none" style="--len:400">
+    <circle cx="120" cy="96" r="13"/><path d="M108 132 q12 -24 24 0"/>
+    <circle cx="190" cy="106" r="10"/><path d="M181 134 q9 -18 18 0"/>
+  </g>
+  <g stroke="var(--gold)" stroke-width="1.8" fill="none" style="--len:300">
+    <circle cx="120" cy="96" r="20" opacity=".7"/>
+  </g>
+  <g fill="var(--river)" opacity=".75">
+    <circle cx="70" cy="150" r="2.2"/><circle cx="250" cy="146" r="2.2"/>
+  </g>
+</svg>
+</div>
+      <div class="beats"><div class="beat rv d1"><h4>1819: following a tiger</h4><p>The British officer John Smith was hunting in the Waghora valley. He saw a cave mouth in the hillside — and inside, paintings on the walls.</p></div><div class="beat rv d2"><h4>Two phases, one site</h4><p>Later study showed that the paintings belong to two different periods — the first from the 2nd century BCE to the 1st century CE (Satavahana), the second from the 5th century CE (Vakataka).</p></div><div class="beat rv d3"><h4>Caves 1, 16 and 17</h4><p>The caves of the second phase are the richest — the Padmapani and Vajrapani bodhisattvas, the 'Dying Princess', and the many Jatakas of Cave 17.</p></div><div class="beat rv d4"><h4>Today: a World Heritage Site</h4><p>In 1983 Ajanta was declared a UNESCO World Heritage Site. Scholars are still working out how its colours and technique were achieved.</p></div></div>
+    </div>
+    <blockquote class="rv">The paintings of Ajanta belong to no single artist — they are the record of centuries of collective labour and faith.<cite>The heart of this chapter</cite></blockquote>
+  </div>
+</section>
+
+<section id="s2">
+  <div class="wrap">
+    <div class="s-head"><span class="s-num">02</span><h2>The facts: where, when and how many</h2></div>
+    <p class="s-sub">Four numbers and ten sites</p>
+    <div class="stats"><div class="stat rv d1"><b data-to="30">0</b><small><strong>caves (approximately)</strong><br/>In the Waghora valley, Maharashtra</small></div><div class="stat rv d2"><b data-to="1819">0</b><small><strong>year of rediscovery</strong><br/>By John Smith</small></div><div class="stat rv d3"><b data-to="5">0</b><small><strong>century CE: the second phase</strong><br/>The Vakataka age — the most famous paintings</small></div><div class="stat rv d4"><b data-to="1983">0</b><small><strong>UNESCO status</strong><br/>Declared a World Heritage Site</small></div></div>
+    <div class="split" style="margin-top:28px">
+      <div class="panel rv"><h3>Identity at a glance</h3><div class="locrow"><span>Location</span><b>Aurangabad (Chhatrapati Sambhajinagar), Maharashtra</b></div><div class="locrow"><span>River</span><b>Waghora</b></div><div class="locrow"><span>First phase</span><b>2nd century BCE – 1st century CE</b></div><div class="locrow"><span>Second phase</span><b>5th century CE (Vakataka)</b></div><div class="locrow"><span>Technique</span><b>Mural — painted on a lime plaster ground</b></div><div class="locrow"><span>Subject</span><b>Buddhist Jataka stories and the life of the Buddha</b></div></div>
+      <div class="panel rv d2">
+        <h3>What is a mural?</h3>
+        <p style="font-size:14.8px;color:var(--ink2)">A **mural** is a permanent painting made on a wall or ceiling. At Ajanta the work was done first on a clay plaster, then on a fine lime layer — which is why the paintings survive after a thousand years.</p>
+        <div class="note-box">The Ajanta paintings are murals in the fresco-secco manner — the colours were applied to a dry plaster ground, not into wet plaster.</div>
+        <div style="margin-top:16px">
+<svg viewBox="0 0 320 200" class="draw" aria-hidden="true" style="width:100%;height:auto">
+  <g fill="none" stroke="var(--line2)" stroke-width="2" style="--len:900">
+    <path d="M16 178 H304"/>
+    <path d="M40 178 V96 Q160 26 280 96 V178"/>
+    <path d="M120 178 V150 h80 v28"/>
+  </g>
+  <g stroke="var(--red)" stroke-width="2" fill="none" style="--len:400">
+    <circle cx="120" cy="96" r="13"/><path d="M108 132 q12 -24 24 0"/>
+    <circle cx="190" cy="106" r="10"/><path d="M181 134 q9 -18 18 0"/>
+  </g>
+  <g stroke="var(--gold)" stroke-width="1.8" fill="none" style="--len:300">
+    <circle cx="120" cy="96" r="20" opacity=".7"/>
+  </g>
+  <g fill="var(--river)" opacity=".75">
+    <circle cx="70" cy="150" r="2.2"/><circle cx="250" cy="146" r="2.2"/>
+  </g>
+</svg>
+</div>
+      </div>
+    </div>
+    <h3 style="margin:34px 0 6px;font-size:18px">Sites worth remembering</h3>
+    <div class="rv" style="overflow-x:auto">
+      <table class="cmp">
+        <thead><tr><th></th><th>State / region</th><th>Key feature</th></tr></thead>
+        <tbody><tr><td>Ajanta</td><td>Maharashtra</td><td>About 30 caves; Jataka paintings, bodhisattvas</td></tr><tr><td>Bagh</td><td>Dhar, M.P.</td><td>Cave 4 — the procession of musicians</td></tr><tr><td>Badami</td><td>Karnataka</td><td>Chalukya; paintings of Vishnu in Cave 3</td></tr><tr><td>Sittanavasal</td><td>Tamil Nadu</td><td>Pandya; Jain paintings, the lotus pond</td></tr><tr><td>Jogimara</td><td>Chhattisgarh</td><td>3rd century BCE; the earliest painted cave</td></tr><tr><td>Ellora</td><td>Maharashtra</td><td>Cave 16, the Kailasa temple; Jain paintings in caves 32–33</td></tr><tr><td>Armamalai</td><td>Tamil Nadu</td><td>A Jain painted cave</td></tr><tr><td>Panamalai</td><td>Tamil Nadu</td><td>Pallava-period paintings</td></tr><tr><td>Kailasanatha temple</td><td>Kanchipuram</td><td>Pallava; paintings on the ceiling</td></tr><tr><td>Tirumalaipuram</td><td>Tamil Nadu</td><td>Pandya-period paintings</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="s3">
+  <div class="wrap">
+    <div class="s-head"><span class="s-num">03</span><h2>The technique: how the wall was prepared</h2></div>
+    <p class="s-sub">The Ajanta paintings survived because the wall was prepared over months. Colour was never put straight on to bare rock.</p>
+    <div class="split" style="align-items:center">
+      <div class="panel rv"><div class="layers"><div class="layer rv d1"><span class="sw2" style="background:#8a5a3a"></span><div><b>First layer — coarse clay</b><small>Clay, dung, husk and vegetable fibre made a thick layer that levelled and strengthened the surface.</small></div></div><div class="layer rv d2"><span class="sw2" style="background:#8a5a3a"></span><div><b>Second layer — fine lime</b><small>A thin layer of lime and sand, rubbed smooth so that the line would read clearly.</small></div></div><div class="layer rv d3"><span class="sw2" style="background:#8a5a3a"></span><div><b>Third layer — the painting</b><small>A dark outline first, then the colours filled in; finally the detail and the expression of the eyes.</small></div></div><div class="layer rv d4"><span class="sw2" style="background:#8a5a3a"></span><div><b>Burnishing</b><small>The surface was gently rubbed to a sheen, which made the colours look deeper and last longer.</small></div></div></div></div>
+      <div class="panel rv d2"><div style="padding:8px 0">
+<svg viewBox="0 0 300 180" class="draw" aria-hidden="true" style="width:100%;height:auto">
+  <g fill="none" stroke="var(--line2)" stroke-width="2" style="--len:800">
+    <path d="M20 60 H280 M20 100 H280 M20 140 H280"/>
+    <path d="M20 60 V140 M280 60 V140"/>
+  </g>
+  <g fill="var(--ochre)" opacity=".35"><rect x="22" y="62" width="256" height="36"/></g>
+  <g fill="var(--clay)" opacity=".4"><rect x="22" y="102" width="256" height="36"/></g>
+  <g fill="var(--river)" opacity=".25"><rect x="22" y="62" width="256" height="10"/></g>
+  <g stroke="var(--gold)" stroke-width="2" fill="none" style="--len:200">
+    <path d="M60 80 q30 -12 60 0 q30 12 60 0"/>
+  </g>
+</svg>
+</div></div>
+    </div>
+    <h3 style="margin:32px 0 6px;font-size:18px">Where the colours came from</h3>
+    <div class="pal"><div class="sw rv d1"><div class="chip"><div class="fill" style="background:#a33a1a"></div></div><div class="txt"><b>Red ochre</b><small>Ochre / haematite<br/>Bodies and garments</small></div></div><div class="sw rv d2"><div class="chip"><div class="fill" style="background:#c08a2e"></div></div><div class="txt"><b>Yellow ochre</b><small>Ochre<br/>Ornament and detail</small></div></div><div class="sw rv d3"><div class="chip"><div class="fill" style="background:#2b2521"></div></div><div class="txt"><b>Lamp black</b><small>Soot from a lamp<br/>Outlines and hair</small></div></div><div class="sw rv d4"><div class="chip"><div class="fill" style="background:#f2ead8"></div></div><div class="txt"><b>White</b><small>Lime / kaolin<br/>Highlights and light</small></div></div><div class="sw rv d4"><div class="chip"><div class="fill" style="background:#b4643c"></div></div><div class="txt"><b>Terracotta</b><small>Fired clay<br/>Brownish red</small></div></div><div class="sw rv d4"><div class="chip"><div class="fill" style="background:#2f6b4f"></div></div><div class="txt"><b>Green</b><small>Terre verte (glauconite)<br/>Leaves and garments</small></div></div><div class="sw rv d4"><div class="chip"><div class="fill" style="background:#2f4a7a"></div></div><div class="txt"><b>Blue</b><small>Lapis lazuli<br/>Sky and ornament — imported</small></div></div></div>
+    <div class="note-box rv">Note: the blue came from lapis lazuli in Afghanistan — which is why it appears only at important sites such as Ajanta and Bagh.</div>
+  </div>
+</section>
+
+<section id="s4">
+  <div class="wrap">
+    <div class="s-head"><span class="s-num">04</span><h2>Masterworks: five paintings to remember</h2></div>
+    <p class="s-sub">The Ajanta paintings are not decoration — they bring Buddhist stories to life on the wall.</p>
+    <div class="grid g3"><div class="card rv d1"><span class="tag river">01</span><h3>Padmapani Bodhisattva</h3><p>Cave 1; holding a lotus, calm and compassionate; the gentle tilt of the face makes it the most famous face in Indian painting.</p></div><div class="card rv d2"><span class="tag river">02</span><h3>Vajrapani Bodhisattva</h3><p>Cave 1; paired with Padmapani; a symbol of strength and protection.</p></div><div class="card rv d3"><span class="tag river">03</span><h3>The Dying Princess</h3><p>Cave 16; a woman collapsing in grief — the height of expressive painting; the inscription of Cave 16 names Varahadeva.</p></div><div class="card rv d4"><span class="tag river">04</span><h3>Mahajanaka Jataka</h3><p>Cave 1; the story of King Mahajanaka — a journey of renunciation and wisdom.</p></div><div class="card rv d4"><span class="tag river">05</span><h3>The Jatakas of Cave 17</h3><p>The largest number of Jataka paintings are here — Simhala Avadana, Vessantara, Sutasoma, Vidhurapandita, Chhaddanta.</p></div><div class="card rv d4"><span class="tag river">06</span><h3>The Mahaparinirvana</h3><p>Cave 26; the Buddha's last repose — a calm and solemn scene.</p></div></div>
+  </div>
+</section>
+
+<section id="s5">
+  <div class="wrap">
+    <div class="s-head"><span class="s-num">05</span><h2>The grammar of the paintings: how to read a mural</h2></div>
+    <p class="s-sub">The Ajanta painter did not use Western perspective. He made his own language instead — and it worked completely.</p>
+    <div class="grid g3"><div class="card rv d1"><h3>No linear perspective</h3><p>Figures were not made smaller to show distance; size was decided by importance.</p></div><div class="card rv d2"><h3>No shading</h3><p>Colours are flat; depth comes from line and from the contrast of colour.</p></div><div class="card rv d3"><h3>Continuous narrative</h3><p>Several episodes of a story run together in one panel — read right to left or bottom to top.</p></div><div class="card rv d4"><h3>Overlapping figures</h3><p>Figures overlap one another, which creates a sense of crowd and depth.</p></div><div class="card rv d4"><h3>Line and eyes</h3><p>The outline is strong and the eyes are the centre of expression; the gestures of the hands carry the mood.</p></div><div class="card rv d4"><h3>Living feeling</h3><p>Dance, grief, compassion and calm — every mood is carried by the face and the pose of the body.</p></div></div>
+  </div>
+</section>
+
+<section id="s6">
+  <div class="wrap">
+    <div class="s-head"><span class="s-num">06</span><h2>Timeline: from cave to cave</h2></div>
+    <p class="s-sub">The mural tradition began at Ajanta and spread to Bagh, Badami, Sittanavasal and Ellora.</p>
+    <div class="tl"><div class="per rv d1"><div class="fillbar"></div><div class="row"><span class="yr">3rd century BCE</span><div><h4>Jogimara</h4><p>Chhattisgarh; India's earliest painted cave — a dancing couple.</p></div></div></div><div class="per rv d2"><div class="fillbar"></div><div class="row"><span class="yr">2nd century BCE</span><div><h4>Ajanta caves 9 and 10</h4><p>The earliest chaitya caves; the Chhaddanta Jataka in Cave 10.</p></div></div></div><div class="per rv d3"><div class="fillbar"></div><div class="row"><span class="yr">5th century CE</span><div><h4>Ajanta caves 1, 2, 16, 17, 19, 26</h4><p>The Vakataka age — the most famous paintings; patronage of Varahadeva and Upendragupta.</p></div></div></div><div class="per rv d3"><div class="fillbar"></div><div class="row"><span class="yr">5th–6th century CE</span><div><h4>Bagh</h4><p>Madhya Pradesh; the procession of musicians in Cave 4.</p></div></div></div><div class="per rv d3"><div class="fillbar"></div><div class="row"><span class="yr">6th century CE</span><div><h4>Badami</h4><p>Karnataka; the Chalukya age; paintings of Vishnu.</p></div></div></div><div class="per rv d3"><div class="fillbar"></div><div class="row"><span class="yr">7th century CE</span><div><h4>Sittanavasal</h4><p>Tamil Nadu; the Pandya age; Jain paintings — the lotus pond.</p></div></div></div><div class="per rv d3"><div class="fillbar"></div><div class="row"><span class="yr">8th–10th century CE</span><div><h4>Ellora</h4><p>Cave 16, the Kailasa temple; Jain paintings in caves 32–33.</p></div></div></div></div>
+  </div>
+</section>
+
+<section id="s7">
+  <div class="wrap">
+    <div class="s-head"><span class="s-num">07</span><h2>Why does this chapter matter?</h2></div>
+    <p class="s-sub">Ajanta is the greatest evidence we have of Indian painting — and still a school for artists.</p>
+    <div class="grid g2"><div class="card rv d1"><h3>A mural tradition</h3><p>The technique, colours and method of wall painting became the standard from here.</p></div><div class="card rv d2"><h3>Narrative painting</h3><p>The art of turning Jataka stories into scenes is a mark of Indian painting.</p></div><div class="card rv d3"><h3>Expression</h3><p>The tradition of conveying feeling through face and eyes carried on into Rajput and Pahari painting.</p></div><div class="card rv d4"><h3>A conservation challenge</h3><p>Moisture, seepage, tourism and light are the four great threats to these paintings.</p></div></div>
+    <div class="note-box rv">Remember: Ajanta = Jataka stories + mural technique + Padmapani; Bagh = music; Badami = Vishnu; Sittanavasal = Jain.</div>
+    <h3 style="margin:34px 0 12px;font-size:18px">Words that earn marks</h3>
+    <div class="chips rv"><span class="chip-t"><b>Mural</b> — A painting on a wall</span><span class="chip-t"><b>Fresco-secco</b> — Painting on a dry plaster ground</span><span class="chip-t"><b>Jataka</b> — A story of the Buddha's former births</span><span class="chip-t"><b>Bodhisattva</b> — A being vowed to the path of knowledge</span><span class="chip-t"><b>Chaitya</b> — A prayer hall</span><span class="chip-t"><b>Lapis lazuli</b> — The blue semi-precious stone</span><span class="chip-t"><b>Terre verte</b> — The green mineral pigment</span><span class="chip-t"><b>Continuous narrative</b> — Several episodes in one panel</span></div>
+  </div>
+</section>
+
+<section id="s8">
+  <div class="wrap">
+    <div class="s-head"><span class="s-num">08</span><h2>Test yourself — five short questions</h2></div>
+    <div style="margin-top:22px"><details><summary>Who discovered Ajanta, and when?</summary><div class="ans"><b>→</b> John Smith, in 1819, in the Waghora valley.</div></details><details><summary>What are the two phases of the Ajanta paintings?</summary><div class="ans"><b>→</b> The first, 2nd century BCE to 1st century CE (Satavahana); the second, 5th century CE (Vakataka).</div></details><details><summary>In which cave is the Padmapani Bodhisattva, and what does he hold?</summary><div class="ans"><b>→</b> Cave 1; he holds a lotus, calm and compassionate.</div></details><details><summary>Where did the blue in the Ajanta paintings come from?</summary><div class="ans"><b>→</b> From lapis lazuli, imported from Afghanistan.</div></details><details><summary>The Sittanavasal paintings belong to which religion and dynasty?</summary><div class="ans"><b>→</b> The Jain religion; the Pandya dynasty (7th century).</div></details></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap"><div class="note">These notes follow Chapter 5 of NCERT 'An Introduction to Indian Art' (Class 11) and the Class 11 Fine Arts syllabi of CBSE, the UP Board and ICSE. They are a study summary, not a copy of any particular year's question paper.</div></div>
+</footer>
+
+<script>
+(function(){
+  var bar=document.getElementById('bar');
+  var secs=[].slice.call(document.querySelectorAll('section[id],header[id]'));
+  var links=[].slice.call(document.querySelectorAll('nav.dots a'));
+  function onScroll(){
+    var h=document.documentElement;
+    var p=h.scrollTop/(h.scrollHeight-h.clientHeight||1);
+    bar.style.width=(p*100)+'%';
+    var cur=secs[0];
+    secs.forEach(function(s){ if(s.getBoundingClientRect().top<=140) cur=s; });
+    links.forEach(function(a){ a.classList.toggle('on',a.getAttribute('href')==='#'+cur.id); });
+  }
+  document.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  },{threshold:.16});
+  document.querySelectorAll('.rv,.sw,.per').forEach(function(el){ io.observe(el); });
+
+  var co=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(!e.isIntersecting) return;
+      var el=e.target, target=parseInt(el.dataset.to,10), suf=el.dataset.suf||'';
+      var t0=null;
+      function step(ts){ if(!t0)t0=ts; var k=Math.min(1,(ts-t0)/1100);
+        el.textContent=Math.round(target*(1-Math.pow(1-k,3)))+suf; if(k<1)requestAnimationFrame(step); }
+      requestAnimationFrame(step); co.unobserve(el);
+    });
+  },{threshold:.5});
+  document.querySelectorAll('[data-to]').forEach(function(el){ co.observe(el); });
+})();
+</script>
+</body>
+</html>
