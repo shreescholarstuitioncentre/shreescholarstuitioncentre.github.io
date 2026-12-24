@@ -128,6 +128,10 @@ function ntFileFor(subjectName, subject, chapter, medium) {
 
 function ntPlanByMonths(months) {
 
+    if (Number(months) === 1) {
+        return SSTC_TRIAL_PLAN;
+    }
+
     for (let i = 0; i < ntPlans.length; i++) {
         if (Number(ntPlans[i].months) === Number(months)) {
             return ntPlans[i];
@@ -1426,7 +1430,7 @@ function ntRenderPlans(subjectName, isRenew) {
 
     plansBox.innerHTML = "";
 
-    ntPlans.forEach(function (plan) {
+ [SSTC_TRIAL_PLAN].concat(ntPlans).forEach(function (plan) {
 
         const button = document.createElement("button");
         button.type = "button";
@@ -1442,7 +1446,9 @@ function ntRenderPlans(subjectName, isRenew) {
         label.textContent = plan.label;
 
         const perMonth = document.createElement("small");
-        perMonth.textContent = "≈ ₹" + Math.round(plan.price / plan.months) + " / month";
+                perMonth.textContent = plan.trial
+            ? "7 din ke liye · pehli baar try karo"
+            : "≈ ₹" + Math.round(plan.price / plan.months) + " / month";
 
         main.appendChild(label);
         main.appendChild(perMonth);
@@ -1694,7 +1700,11 @@ async function ntConfirmRent() {
 
     try {
 
-        const result = await callRentalApi("rentnotes", { subject: ntModalSubject, months: ntModalMonths });
+         const result = await callRentalApi("rentnotes", {
+            subject: ntModalSubject,
+            months: ntModalMonths,
+            trial: Number(ntModalMonths) === 1 ? 1 : 0
+        });
 
         expectResultType(result, "notes_rent_requested");
 
